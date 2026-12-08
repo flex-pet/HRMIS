@@ -1226,10 +1226,20 @@ html[data-theme="dark"] .pw-eye{color:#bec6d2}
     var secret = $('secret').value.trim();
     if (!empCode || !secret) { msg($('loginMsg'), 'أدخل رقم الموظف والـ PIN أو الكود المؤقت | Enter your employee number and PIN or temporary code', 'err'); return; }
     $('loginBtn').disabled = true; signingIn();
-    fetchT(apiUrl(), {
-      method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: 'login', empCode: empCode, secret: secret, client: clientId() })
-    }).then(function (r) { return r.json(); }).then(function (j) {
+    /* an admin signing in from a browser that is not approved yet is asked for a one-time pairing code made on an approved device */
+    var sendLogin = function (pair) {
+      var body = { action: 'login', empCode: empCode, secret: secret, client: clientId() }; if (pair) body.pair = pair;
+      return fetchT(apiUrl(), { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }).then(function (r) { return r.json(); });
+    };
+    sendLogin('').then(function (j) {
+      if (j && !j.ok && /^PAIR\|/.test(String(j.error || ''))) {
+        var pc = window.prompt(String(j.error).replace(/^PAIR\|/, '') + '\n\n' + L('كود الربط:', 'Pairing code:'), '');
+        if (!pc) throw new Error(String(j.error).replace(/^PAIR\|/, ''));
+        return sendLogin(String(pc).trim());
+      }
+      return j;
+    }).then(function (j) {
+      if (j && !j.ok && j.error) j.error = String(j.error).replace(/^PAIR\|/, '');
       if (!j || !j.ok) throw new Error((j && j.error) || 'حصل خطأ، حاول تاني | Something went wrong, try again');
       $('secret').value = '';
       if (j.needsPin) {
