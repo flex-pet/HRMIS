@@ -856,7 +856,7 @@ document.addEventListener('click',function(ev){
   else if(a==='bg-home-reset'){ev.preventDefault();if(confirm(L('استعادة صورة الصفحة الرئيسية الافتراضية؟','Restore the default home page image?')))if(suiteBgSet(SUITE_HOME_BG_KEY,''))suiteApplyAppearance()}
   else if(a==='top-color-reset'){ev.preventDefault();if(confirm(L('استعادة لون الشريط العلوي الافتراضي؟','Restore the default header-bar color?'))){suiteBgSet(SUITE_TOP_COLOR_KEY,'');var ci=document.getElementById('suiteTopColorInput');if(ci)ci.value='#102b4e';suiteApplyAppearance()}}
   else if(a==='menu-color-reset'){ev.preventDefault();if(confirm(L('استعادة لون وشفافية القوائم الافتراضية؟','Restore the default menu color and transparency?'))){suiteBgSet(SUITE_MENU_COLOR_KEY,'');suiteBgSet(SUITE_MENU_OP_KEY,'');var mi=document.getElementById('suiteMenuColorInput');if(mi)mi.value='#102b4e';var mr=document.querySelector('[data-menu-op]');if(mr)mr.value=88;var ml=document.getElementById('suiteMenuOpVal');if(ml)ml.textContent='88%';suiteApplyAppearance()}}
-  else if(a==='doc-scan-settings'){ev.preventDefault();if(typeof DOC!=='undefined'){DOC.msg='';DOC.msgType='';docScan()}}
+  else if(a==='doc-scan-settings'){ev.preventDefault();if(typeof DOC!=='undefined'){DOC.msg='';DOC.msgType='';docScan(false,true)}}
 },true);
 document.addEventListener('change',function(ev){var t=ev.target;if(!t)return;if(t.id==='suiteHeaderBgFile'&&t.files&&t.files[0]){suiteStoreBg(t.files[0],SUITE_HEADER_BG_KEY);t.value=''}if(t.id==='suiteHomeBgFile'&&t.files&&t.files[0]){suiteStoreBg(t.files[0],SUITE_HOME_BG_KEY);t.value=''}if(t.id==='suiteTopColorInput'){suiteBgSet(SUITE_TOP_COLOR_KEY,t.value);suiteApplyAppearance()}if(t.id==='suiteMenuColorInput'){suiteBgSet(SUITE_MENU_COLOR_KEY,t.value);suiteApplyAppearance()}},true);
 document.addEventListener('input',function(ev){var t=ev.target;if(t&&t.hasAttribute&&t.hasAttribute('data-app-op')){try{localStorage.setItem(SUITE_HOME_BG_OP_KEY,String(Number(t.value)/100))}catch(e){}var l=document.getElementById('suiteHomeOpVal');if(l)l.textContent=t.value+'%';suiteApplyAppearance()}
@@ -4164,7 +4164,7 @@ document.addEventListener('click',function(ev){
   else if(a==='tmx-fix-day-save'){tmxFixDaySave()}
   else if(a==='doc-open'){docOpen(el.getAttribute('data-code')||STATE.emp.code,el.getAttribute('data-set')||'')}
   else if(a==='doc-quick'){docQuick(el.getAttribute('data-code')||STATE.emp.code,(el.getAttribute('data-ids')||'').split(','))}
-  else if(a==='doc-root'){docRoot(true).then(function(){return docScan()}).catch(function(e){if(e&&e.name==='AbortError')return;DOC.msg=String(e&&e.message||e);DOC.msgType='crit';render()})}
+  else if(a==='doc-root'){docRoot(true).then(function(){return docScan(false,true)}).catch(function(e){if(e&&e.name==='AbortError')return;DOC.msg=String(e&&e.message||e);DOC.msgType='crit';render()})}
   else if(a==='doc-change-folders'){docChangeFolders()}
   else if(a==='doc-output-folder'){docPickOutputOnly()}
   else if(a==='doc-make'){var dids=[].slice.call(document.querySelectorAll('.docsel:checked')).map(function(c){return c.getAttribute('data-id')});if(!dids.length)alert(L('حدّد مستند واحد على الأقل.','Select at least one document.'));else docMake(DOC.code,dids)}
@@ -18166,12 +18166,12 @@ async function docChooseOutputFolder(){
 }
 /* Choose the DOCX templates first, then the exact output folder. */
 /* the template scan keeps its busy status until the final message is set */
-function docScan(keep){DOC.scanBusy=true;try{render()}catch(_e){}return docScan0().finally(function(){if(!keep){DOC.scanBusy=false;try{render()}catch(_e){}}})}
+function docScan(keep,force){if(!force&&DOC.scanned&&DOC.scanAt&&Date.now()-DOC.scanAt<20*60000&&DOC.tpl&&Object.keys(DOC.tpl).length)return Promise.resolve();DOC.scanBusy=true;try{render()}catch(_e){}return docScan0().finally(function(){if(!keep){DOC.scanBusy=false;try{render()}catch(_e){}}})}
 async function docChangeFolders(){
   DOC.msg='';DOC.msgType='';DOC.needOut=false;
   try{
     await docRoot(true);
-    await docScan(true);
+    await docScan(true,true);
     DOC.msg=L('تم تحديد مجلد القوالب. اختر الآن مجلد حفظ المستندات الناتجة.','Templates folder selected. Now choose where the generated documents should be saved.');
     DOC.msgType='info';DOC.needOut=true;DOC.scanBusy=false;render();
     try{
@@ -18220,10 +18220,12 @@ async function docScan0(){
   try{
     var root=await docRoot(false),dir=await docTplDir(root),files=[];
     /* V323: scan up to 3 levels deep (Templates/Contracts/file.docx and Templates/file.docx) */
-    for await(var e of dir.values()){
-      if(e.kind==='file'&&/\.docx$/i.test(e.name))files.push({name:e.name,h:e,norm:docNorm(e.name)});
-      else if(e.kind==='directory'){try{for await(var sf of e.values()){if(sf.kind==='file'&&/\.docx$/i.test(sf.name))files.push({name:sf.name,h:sf,norm:docNorm(sf.name)});else if(sf.kind==='directory'){try{for await(var ssf of sf.values())if(ssf.kind==='file'&&/\.docx$/i.test(ssf.name))files.push({name:ssf.name,h:ssf,norm:docNorm(ssf.name)})}catch(_sse){}}}}catch(_se){}}
-    }
+    /* the sub-folders are listed side by side (in parallel), not one after the other */
+    var addF=function(x){if(x.kind==='file'&&/\.docx$/i.test(x.name))files.push({name:x.name,h:x,norm:docNorm(x.name)})};
+    var listAll=async function(d){var out=[];try{for await(var x of d.values())out.push(x)}catch(_l){}return out};
+    var lv1=await listAll(dir),sub1=[];lv1.forEach(function(x){if(x.kind==='directory')sub1.push(x);else addF(x)});
+    var lv2=await Promise.all(sub1.map(listAll)),sub2=[];lv2.forEach(function(l){l.forEach(function(x){if(x.kind==='directory')sub2.push(x);else addF(x)})});
+    var lv3=await Promise.all(sub2.map(listAll));lv3.forEach(function(l){l.forEach(addF)});
     files.sort(function(a,b){
       function rank(f){if(/^hr[_\s-]*letter[_\s-]*template\.docx$/i.test(f.name))return 0;if(/^hr[_\s-]*letter[_\s-]*template\s*\(\d+\)\.docx$/i.test(f.name))return 1;return 2}
       var d=rank(a)-rank(b);return d||a.name.localeCompare(b.name);
@@ -18235,7 +18237,7 @@ async function docScan0(){
       var chosen=exact[0]||files.filter(function(f){return matches.some(function(k){var key=docNorm(k);return key&&f.norm.indexOf(key)===0})}).sort(function(a,b){return a.norm.length-b.norm.length})[0];
       if(chosen)DOC.tpl[id]=chosen;
     });
-    DOC.scanned=true;DOC.tplIsRoot=(dir===root);
+    DOC.scanned=true;DOC.scanAt=Date.now();DOC.tplIsRoot=(dir===root);
     if(CLOUD.dir&&dir===root){DOC.tpl={};DOC.templateNames=[];var sn=DOC.tplSeen||{},sf=(sn.files||[]),shc=sf.filter(function(f){return /shortcut/.test(f.mime)&&/templat/i.test(f.name)}),fl=(sn.folders||[]);
       DOC.msg=sn.err?L('تعذّر قراءة فولدر النظام على Google Drive: ','Could not read the system folder in Google Drive: ')+sn.err
         :shc.length?L('«'+shc[0].name+'» جوه Flex PET HR System ده اختصار (Shortcut) مش فولدر حقيقي، والبرنامج مش بيقدر يقرا جواه. انقل فولدر Templates نفسه جوه Flex PET HR System: في drive.google.com كليك يمين على Templates ← Organize ← Move، واختار Flex PET HR System، وامسح الاختصار.','"'+shc[0].name+'" inside Flex PET HR System is a shortcut, not a real folder, and the program cannot read inside it. Move the Templates folder itself into Flex PET HR System: in drive.google.com right-click Templates → Organize → Move, choose Flex PET HR System, and delete the shortcut.')
@@ -19131,7 +19133,7 @@ function vEfile(){
   return h}
 function vDocs(){
   var e=wfEmp(DOC.code),h='<h2>'+L('مستندات الموظف','Employee documents')+(e?' \u00b7 '+esc(e.code)+' \u00b7 '+esc(e.name):'')+'</h2><div class="pbline"><div><button class="mini" data-act="emp-open" data-code="'+esc(DOC.code)+'">'+L('رجوع لملف الموظف','Back to the employee')+'</button> <button class="mini" data-act="doc-change-folders">'+L('Change Folder','Change Folder')+'</button></div></div>';
-  if(DOC.scanBusy)h+='<div class="banner info">'+L('جاري قراءة القوالب ...','Reading the templates ...')+'</div>';
+  if(DOC.scanBusy)h+='<div class="banner info">'+L('جاري تحميل القوالب ...','Loading the templates ...')+'</div>';
   if(DOC.msg)h+='<div class="banner '+(DOC.msgType==='ok'?'ok':(DOC.msgType==='warn'?'warn':'crit'))+'">'+esc(DOC.msg)+'</div>';
   if(!e)return h+'<div class="banner warn">'+L('اختر موظف من دليل الموظفين.','Choose an employee from the directory.')+'</div>';
   h+='<div class="note">'+L('مجلد القوالب: ','Templates folder: ')+esc(DOC.dirName||(DOC.root&&DOC.root.name)||L('غير محدد','Not selected'))+' · '+L('مجلد الحفظ: ','Save folder: ')+esc(DOC.outName||L('غير محدد — سيطلبه النظام قبل التصدير','Not selected — choose it using Change Folder'))+((DOC.needOut||CLOUD.dir)?' <button class="mini ebtn" data-act="doc-output-folder">'+L('اختيار مجلد الحفظ','Choose save folder')+'</button>':'')+'</div>';
