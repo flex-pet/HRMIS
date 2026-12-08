@@ -209,6 +209,9 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:center}
 th{color:var(--muted);font-weight:600;font-size:13px}
 .pcard{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.phwrap{display:flex;flex-direction:column;align-items:center;gap:6px;flex:0 0 auto}.phact{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.phb{width:auto;margin:0;padding:3px 9px;font-size:11.5px;border-radius:999px;background:transparent;color:var(--navy);border:1px solid var(--line);cursor:pointer}.phb.del{color:#b42318}.phb.ok{background:var(--navy);color:#fff;border-color:var(--navy)}
+#phMsg{max-width:160px;text-align:center}body.viewing .phact,body.viewing #phMsg{display:none}.photo.preview{outline:3px dashed #f59e0b;outline-offset:2px}
 .photo{width:88px;height:88px;border-radius:50%;flex:0 0 88px;border:2px solid var(--line);background:#e8edf5;color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.12)}
 .photo img{width:100%;height:100%;object-fit:cover;display:block}
 .pmain{flex:1 1 200px;min-width:0}
@@ -562,7 +565,10 @@ html[data-theme="dark"] .pw-eye{color:#bec6d2}
     <!-- HOME -->
     <div data-pane="home">
       <div class="card pcard">
-        <div class="photo" id="pPhoto"><span id="pInit">؟</span></div>
+        <div class="phwrap"><div class="photo" id="pPhoto"><span id="pInit">؟</span></div>
+          <div class="phact" id="phAct"><button type="button" class="phb" id="phChange"></button><button type="button" class="phb del" id="phDel" title=""></button>
+            <span id="phConfirm" class="hidden"><button type="button" class="phb ok" id="phSave"></button><button type="button" class="phb" id="phCancel"></button></span></div>
+          <input type="file" id="phFile" accept="image/*" class="hidden"><div class="small" id="phMsg"></div></div>
         <div class="pmain">
           <div class="pname" id="pName">—</div>
           <div class="psub" id="pNameEn" dir="ltr" style="text-align:start"></div>
@@ -2027,7 +2033,6 @@ html[data-theme="dark"] .pw-eye{color:#bec6d2}
       return '<div class="pfrow"><label for="' + id + '">' + bi(x[1], x[2]) + '</label>' + inp + '<div class="pfcur small">' + esc(L('الحالي: ', 'Now: ') + (pfShow(x[0], cur) || '—')) + '</div></div>';
     }).join('');
     var left = 3 - (f.att || []).length;
-    rows += '<div class="pfrow"><label for="pf_photo">' + bi('صورتي الشخصية (اختياري)', 'My profile photo (optional)') + '</label><input id="pf_photo" type="file" accept="image/*">' + (d.Photo ? '<div class="pfcur small">' + esc(L('فيه صورة جديدة مرفقة بالطلب، اختار غيرها لو عاوز تبدّلها', 'A new photo is attached; pick another to replace it')) + '</div>' : '<div class="pfcur small">' + esc(L('صورة واضحة للوجه، JPG أو PNG. بتتغيّر بعد اعتماد HR', 'A clear face photo, JPG or PNG. It changes after HR approves')) + '</div>') + '</div>';
     return '<div class="xform" id="pfForm"><p class="small">' + biText('غيّر الحقول اللي محتاجة تعديل بس، والباقي سيبه زي ما هو. | Change only the fields that need updating and leave the rest as they are.') + '</p>' + rows +
       '<label for="pf_note">' + bi('ملاحظات (اختياري)', 'Notes (optional)') + '</label><textarea id="pf_note" maxlength="300">' + esc(f.note || '') + '</textarea>' +
       ((f.att || []).length ? '<div class="meta">' + esc(L('مرفقات موجودة: ', 'Existing attachments: ') + f.att.map(function (a) { return a.name; }).join('، ')) + '</div>' : '') +
@@ -2038,10 +2043,8 @@ html[data-theme="dark"] .pw-eye{color:#bec6d2}
     var f = PF.form; if (!f) return;
     var changes = {}, n = 0;
     PF_FIELDS.forEach(function (x) { var el = $('pf_' + x[0]); if (!el) return; var v = String(el.value || '').replace(/\s+/g, ' ').trim(); if (v !== pfCurrent(x[0])) { changes[x[0]] = v; n++; } });
-    var ph = ($('pf_photo') || {}).files && $('pf_photo').files[0] || null;
-    if (ph && !/^image\//.test(ph.type)) { msg($('pfFormMsg'), 'الصورة لازم تكون ملف صورة | The photo must be an image', 'err'); return; }
-    if (ph || (f.data && f.data.Photo)) { changes.Photo = 'Y'; n++; }
-    if (!ph && changes.Photo && !((f.att || []).some(function (a) { return /^PHOTO_/.test(a.name); }))) { msg($('pfFormMsg'), 'اختار الصورة | Choose the photo', 'err'); return; }
+    var ph = null;   /* the photo is changed directly from the profile card now, not through a data change request */
+    if (f.data && f.data.Photo && f.reqId) { changes.Photo = 'Y'; n++; }   /* an older pending request that already has a photo keeps it */
     if (!n) { msg($('pfFormMsg'), 'مفيش أي تغيير عن بياناتك الحالية | Nothing differs from your current data', 'err'); return; }
     var fs = Array.prototype.slice.call(($('pf_files') || {}).files || []);
     if (ph) fs.push(ph);
@@ -2257,13 +2260,60 @@ html[data-theme="dark"] .pw-eye{color:#bec6d2}
   }
 
   function loadPhoto(p) {
-    if (state.photoTried || !p.HasPhoto) return;
-    state.photoTried = true;
+    if (state.photoTried) return;
+    state.photoTried = true; phButtons();
+    if (!p.HasPhoto) return;
     api('photo').then(function (j) {
       var src = j.photo || j.url || '';
-      if (/^data:image\//.test(src) || /^https:\/\//.test(src)) showPhoto(src);
+      if (/^data:image\//.test(src) || /^https:\/\//.test(src)) { showPhoto(src); state.hasPhoto = true; phButtons(); }
     }).catch(function () {});
   }
+  /* ----- my photo: add / change / delete straight from the card (no request) ----- */
+  var PH = { pending: null };
+  function phButtons() {
+    $('phChange').innerHTML = state.hasPhoto ? bi('تغيير الصورة', 'Change photo') : bi('إضافة صورة', 'Add photo');
+    $('phDel').innerHTML = bi('حذف', 'Delete'); $('phDel').classList.toggle('hidden', !state.hasPhoto || !!PH.pending);
+    $('phChange').classList.toggle('hidden', !!PH.pending);
+    $('phSave').innerHTML = bi('حفظ الصورة', 'Save photo'); $('phCancel').innerHTML = bi('إلغاء', 'Cancel');
+    $('phConfirm').classList.toggle('hidden', !PH.pending);
+  }
+  function phMsg(t, k) { var el = $('phMsg'); el.textContent = t ? pickBi(t) : ''; el.style.color = k === 'err' ? '#b42318' : k === 'ok' ? '#15803d' : ''; }
+  /* the picture is cut to a centred square and made 512 px (JPEG), so it is light and every photo looks the same */
+  function phSquare(file) {
+    return new Promise(function (res, rej) {
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onload = function () {
+        try { var w = im.naturalWidth, h = im.naturalHeight, side = Math.min(w, h), out = Math.min(512, side), c = document.createElement('canvas'); c.width = out; c.height = out;
+          var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, out, out); g.drawImage(im, (w - side) / 2, (h - side) / 2, side, side, 0, 0, out, out);
+          URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', 0.86)); } catch (e) { URL.revokeObjectURL(url); rej(e); } };
+      im.onerror = function () { URL.revokeObjectURL(url); rej(new Error('الصورة دي مش مدعومة، جرّب JPG أو PNG | This picture is not supported, try JPG or PNG')); };
+      im.src = url;
+    });
+  }
+  function phPreview(src) { var box = $('pPhoto'); box.querySelectorAll('img').forEach(function (i) { i.remove(); }); if (src) showPhoto(src); else $('pInit').style.display = ''; box.classList.toggle('preview', !!PH.pending); }
+  $('phChange').addEventListener('click', function () { $('phFile').value = ''; $('phFile').click(); });
+  $('phFile').addEventListener('change', function () {
+    var file = this.files && this.files[0]; if (!file) return;
+    if (!/^image\//.test(file.type || 'image/')) { phMsg('اختار ملف صورة | Choose an image file', 'err'); return; }
+    phMsg('');
+    phSquare(file).then(function (data) {
+      PH.pending = { data: data, before: (($('pPhoto').querySelector('img') || {}).src) || '' };
+      phPreview(data); phButtons(); phMsg('ده شكل صورتك، دوس "حفظ الصورة" | This is how it looks, press "Save photo"');
+    }).catch(function (e) { phMsg(e.message, 'err'); });
+  });
+  $('phCancel').addEventListener('click', function () { var b = PH.pending && PH.pending.before; PH.pending = null; phPreview(b || ''); phButtons(); phMsg(''); });
+  $('phSave').addEventListener('click', function () {
+    if (!PH.pending) return; var data = PH.pending.data, btn = $('phSave'); btn.disabled = true; phMsg('جاري الحفظ … | Saving …');
+    api('photoSet', { file: { mime: 'image/jpeg', data: data.slice(data.indexOf(',') + 1) } }).then(function (j) {
+      PH.pending = null; state.hasPhoto = true; phPreview(j.photo || data); phButtons(); phMsg('اتحفظت صورتك | Your photo was saved', 'ok');
+    }).catch(function (e) { if (!handleError(e)) phMsg(e.message, 'err'); }).then(function () { btn.disabled = false; });
+  });
+  $('phDel').addEventListener('click', function () {
+    if (!window.confirm(L('تحذف صورتك من البوابة؟', 'Delete your photo from the portal?'))) return;
+    var btn = $('phDel'); btn.disabled = true; phMsg('جاري الحذف … | Deleting …');
+    api('photoDelete').then(function () { state.hasPhoto = false; PH.pending = null; phPreview(''); phButtons(); phMsg('اتحذفت صورتك | Your photo was deleted', 'ok'); })
+      .catch(function (e) { if (!handleError(e)) phMsg(e.message, 'err'); }).then(function () { btn.disabled = false; });
+  });
 
   /* ----- notifications (bell) ----- */
 
@@ -2895,7 +2945,7 @@ html[data-theme="dark"] .pw-eye{color:#bec6d2}
   });
 
   function resetPhoto() {
-    state.photoTried = false;
+    state.photoTried = false; state.hasPhoto = false; if (typeof PH !== 'undefined') PH.pending = null; try { $('pPhoto').classList.remove('preview'); $('phMsg').textContent = ''; } catch (e) {}
     $('pPhoto').querySelectorAll('img').forEach(function (i) { i.remove(); });
     $('pInit').style.display = '';
   }
