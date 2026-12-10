@@ -474,6 +474,87 @@ html[data-theme="dark"] .attf{background:#181f26}
 html[data-theme="dark"] .kcard{background:#1c1c1c}
 html[data-theme="dark"] .kcard b{color:#9db8e6}
 html[data-theme="dark"] .pw-eye{color:#bec6d2}
+
+/* request statusbar, thread, inbox tools */
+.sbar{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin-top:10px;font-size:12px}
+.sbar .sb{position:relative;flex:1 1 0;min-width:92px;padding:6px 10px 6px 14px;background:#eef1f6;color:#475569;text-align:center;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%);margin-inline-end:-4px}
+html[dir="rtl"] .sbar .sb{clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 50%,100% 100%,10px 100%,0 50%)}
+.sbar .sb:first-child{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%)}
+html[dir="rtl"] .sbar .sb:first-child{clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%)}
+.sbar .sb b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbar .sb small{display:block;font-size:10.5px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbar .sb.done{background:#dcfce7;color:#166534}.sbar .sb.current{background:#fde68a;color:#78350f;font-weight:700}.sbar .sb.rejected{background:#fee2e2;color:#991b1b}.sbar .sb.skipped{opacity:.5}.sbar .sb.withdrawn{background:#e5e7eb;color:#374151}
+html[data-theme="dark"] .sbar .sb{background:#1d2229;color:#cad2dc}html[data-theme="dark"] .sbar .sb.done{background:#133123;color:#bcf5e5}html[data-theme="dark"] .sbar .sb.current{background:#4a3410;color:#fcd9a0}html[data-theme="dark"] .sbar .sb.rejected{background:#3a1414;color:#f2a3a3}html[data-theme="dark"] .sbar .sb.withdrawn{background:#2a2d31}
+.thbtn{margin-top:8px;font-size:12.5px;padding:5px 10px}
+#thModal{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:3000;display:flex;align-items:flex-start;justify-content:center;padding:4vh 10px;overflow:auto}
+#thModal.hidden{display:none}
+#thModal .tbx{background:var(--card,#fff);color:inherit;border-radius:12px;max-width:620px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.25);display:flex;flex-direction:column;max-height:92vh}
+html[data-theme="dark"] #thModal .tbx{background:#1c1c1c}
+#thModal .thd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+#thModal .tbody{padding:12px 14px;overflow:auto;flex:1}
+#thModal .tnew{padding:10px 14px;border-top:1px solid var(--line)}
+#thModal .tnew textarea{width:100%;min-height:60px}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl li{position:relative;padding:0 0 12px;padding-inline-start:26px}
+.tl li:before{content:"";position:absolute;inset-inline-start:8px;top:18px;bottom:-2px;width:2px;background:var(--line)}
+.tl li:last-child:before{display:none}
+.tl .dot{position:absolute;inset-inline-start:0;top:2px;width:18px;height:18px;border-radius:50%;background:#e2e8f0;font-size:11px;line-height:18px;text-align:center}
+.tl .dot.ok{background:#dcfce7;color:#166534}.tl .dot.no{background:#fee2e2;color:#991b1b}.tl .dot.cm{background:#dbeafe;color:#1e40af}
+.tl .tt{font-size:13px}.tl .tm{font-size:11.5px;opacity:.7}
+.tl .bub{margin-top:4px;background:#f1f5f9;border-radius:8px;padding:7px 10px;font-size:13px;white-space:pre-wrap;word-break:break-word}
+.tl .bub.me{background:#e0f2fe}
+html[data-theme="dark"] .tl .bub{background:#262b31}html[data-theme="dark"] .tl .bub.me{background:#14303f}
+.ibx{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;padding:8px;border:1px solid var(--line);border-radius:8px}
+.ibx input[type=search]{flex:1 1 160px;min-width:140px}
+.ibx select{width:auto;flex:0 1 auto}
+.ibx label{display:flex;align-items:center;gap:4px;font-size:12.5px;white-space:nowrap}
+.ibx .ibulk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%;border-top:1px dashed var(--line);padding-top:6px}
+.ibx .ibulk.hidden{display:none}
+.ibx .ibulk input[type=text]{flex:1 1 180px}
+.ibgh{font-weight:700;font-size:13px;margin:12px 0 6px;padding:4px 8px;border-radius:6px;background:#f1f5f9}
+html[data-theme="dark"] .ibgh{background:#262b31}
+.req .ibsel{width:auto!important;margin:0;margin-inline-end:8px;vertical-align:middle;transform:scale(1.2);cursor:pointer}
+.req.flash{animation:reqflash 2.2s ease}
+@keyframes reqflash{0%,40%{box-shadow:0 0 0 3px #f59e0b}100%{box-shadow:none}}
+#noteNeed{padding:8px 12px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+#noteNeed:empty{display:none}
+#noteNeed button{text-align:start;font-size:13px}
+
+.docgrp{margin:12px 0 6px;font-weight:700;font-size:13.5px}
+.docrow{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px}
+.docrow .dn{flex:1;min-width:0}.docrow .dn b{display:block;font-size:13.5px;word-break:break-word}.docrow .dn small{opacity:.7;font-size:11.5px}
+.docrow button{width:auto!important;padding:6px 12px;font-size:12.5px}
+.ddates{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.ddate{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12.5px}
+.ddate b{display:block;font-size:13px}.ddate.ok{border-color:#86efac}.ddate.soon{border-color:#fbbf24;background:#fffbeb}.ddate.past{border-color:#fca5a5;background:#fef2f2}
+html[data-theme="dark"] .ddate.soon{background:#2e2410}html[data-theme="dark"] .ddate.past{background:#2f1111}
+.calhd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}.calhd h2{flex:1;text-align:center;font-size:17px}
+.calhd button{width:auto!important;padding:6px 12px}
+.calsw{display:flex;gap:4px;width:100%;justify-content:center}.calsw.hidden{display:none}.calsw button.on{background:var(--brand,#0f766e);color:#fff}
+.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.calg .dh{font-size:11.5px;font-weight:700;text-align:center;padding:4px 0;opacity:.75}
+.calg .dc{min-height:74px;border:1px solid var(--line);border-radius:6px;padding:3px 4px;font-size:11px;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+.calg .dc.emp{border:0;background:transparent}
+.calg .dc .dn{font-weight:700;font-size:12px}
+.calg .dc.off{background:#f1f5f9}.calg .dc.hol{background:#fef3c7}.calg .dc.today{outline:2px solid #2563eb;outline-offset:-2px}
+html[data-theme="dark"] .calg .dc.off{background:#20252b}html[data-theme="dark"] .calg .dc.hol{background:#33290f}
+.ce{border-radius:4px;padding:1px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10.5px}
+.ce.Leave{background:#dbeafe;color:#1e3a8a}.ce.Mission{background:#ede9fe;color:#5b21b6}.ce.Permission{background:#e0f2fe;color:#075985}.ce.shift{background:#f1f5f9;color:#334155}.ce.holn{background:transparent;color:#92400e;padding:0}
+.ce.pending{background-image:repeating-linear-gradient(45deg,transparent 0 4px,rgba(255,255,255,.55) 4px 7px);border:1px dashed currentColor}
+html[data-theme="dark"] .ce.Leave{background:#1e2f55;color:#c7d7fe}html[data-theme="dark"] .ce.Mission{background:#2e2350;color:#ddd6fe}html[data-theme="dark"] .ce.Permission{background:#123447;color:#bae6fd}html[data-theme="dark"] .ce.shift{background:#262b31;color:#cbd5e1}html[data-theme="dark"] .ce.holn{color:#fcd34d}
+.callg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:11.5px;align-items:center}
+.callg span{display:inline-flex;align-items:center;gap:4px}.callg i{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid var(--line)}
+.tcal{overflow:auto;border:1px solid var(--line);border-radius:8px}
+.tcal table{border-collapse:collapse;font-size:11px;min-width:100%}
+.tcal th,.tcal td{border:1px solid var(--line);padding:0;text-align:center;min-width:24px;height:26px}
+.tcal th.nm,.tcal td.nm{position:sticky;inset-inline-start:0;background:var(--card,#fff);text-align:start;padding:2px 8px;min-width:130px;white-space:nowrap;z-index:1}
+html[data-theme="dark"] .tcal th.nm,html[data-theme="dark"] .tcal td.nm{background:#1c1c1c}
+.tcal td.off,.tcal th.off{background:#f1f5f9}.tcal td.hol,.tcal th.hol{background:#fef3c7}
+html[data-theme="dark"] .tcal td.off,html[data-theme="dark"] .tcal th.off{background:#20252b}html[data-theme="dark"] .tcal td.hol,html[data-theme="dark"] .tcal th.hol{background:#33290f}
+.tcal td.Leave{background:#93c5fd}.tcal td.Mission{background:#c4b5fd}.tcal td.Permission{background:#bae6fd}.tcal td.pending{opacity:.55}
+.tcal th.today{outline:2px solid #2563eb;outline-offset:-2px}
+.calout{margin-top:10px;font-size:13px}
+@media (max-width:560px){.calg .dc{min-height:56px}.ce{font-size:9.5px}}
 </style>
 </head>
 <body>
@@ -491,9 +572,11 @@ html[data-theme="dark"] .pw-eye{color:#bec6d2}
 <div id="notePanel" class="hidden">
   <div class="nh"><b><span class="bi"><span class="a">الإشعارات</span><span class="e">Notifications</span></span></b>
     <span><button class="sec" id="noteSound" type="button" aria-pressed="true" title=""></button> <button class="sec" id="noteAll" type="button"><span class="bi"><span class="a">تعليم الكل كمقروء</span><span class="e">Mark all read</span></span></button></span></div>
+  <div id="noteNeed"></div>
   <div id="noteList"></div>
 </div>
 <div id="navOverlay" class="hidden"></div>
+<div id="thModal" class="hidden" role="dialog" aria-modal="true"><div class="tbx"><div class="thd"><b id="thTitle"></b><button type="button" class="sec" id="thClose" aria-label="Close">&#10005;</button></div><div class="tbody" id="thBody"></div><div class="tnew" id="thNew"><textarea id="thText" maxlength="500"></textarea><div id="thMsg"></div><button type="button" id="thSend"></button></div></div></div>
 <div id="greetOv" class="hidden" role="dialog" aria-modal="true"><div id="greetBox" class="gbox"><div id="greetFx" class="gfx" aria-hidden="true"></div><h2 id="greetTitle"></h2><div id="greetBody"></div><div id="greetImgs"></div><button type="button" id="greetClose" class="btn-block"><span class="bi"><span class="a">شكرًا &#127799;</span><span class="e">Thank you &#127799;</span></span></button></div></div>
     <nav class="tabs" id="tabs">
   <div class="navhead"><span class="bi"><span class="a">القائمة</span><span class="e">Menu</span></span></div>
@@ -501,6 +584,8 @@ html[data-theme="dark"] .pw-eye{color:#bec6d2}
       <button data-tab="new"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg></span><span class="bi"><span class="a">طلب جديد</span><span class="e">New request</span></span></button>
       <button data-tab="mine"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="M9 10h6M9 14h6M9 18h4"/></svg></span><span class="bi"><span class="a">طلباتي</span><span class="e">My requests</span></span></button>
       <button data-tab="salary"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span><span class="bi"><span class="a">المرتب</span><span class="e">Payslip</span></span></button>
+      <button data-tab="docs"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><span class="bi"><span class="a">مستنداتي</span><span class="e">My documents</span></span></button>
+      <button data-tab="cal"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 18h2"/></svg></span><span class="bi"><span class="a">التقويم</span><span class="e">Calendar</span></span></button>
       <button data-tab="mgr" id="mgrTab" class="hidden"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></span><span class="bi"><span class="a">طلبات الإدارة</span><span class="e">Management requests</span></span></button>
       <button data-tab="staff" id="staffTab" class="hidden"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span><span class="bi"><span class="a">فريقي</span><span class="e">My team</span></span></button>
       <button data-tab="ros" id="rosTab" class="hidden"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h3M14 13h3M7 17h3"/></svg></span><span class="bi"><span class="a">جداول العمل</span><span class="e">Work schedules</span></span></button>
@@ -941,6 +1026,23 @@ html[data-theme="dark"] .pw-eye{color:#bec6d2}
     </div>
 
     <!-- SALARY -->
+    <div data-pane="docs" class="hidden">
+      <div class="card">
+        <h2><span class="bi line"><span class="a">مستنداتي</span><span class="e">My documents</span></span></h2>
+        <div id="docsMsg"></div>
+        <div id="docsWrap"><p class="small">جاري التحميل... | Loading...</p></div>
+        <p class="small bi" style="margin-top:10px"><span class="a">المستندات دي من ملفك عند HR. لو في مستند ناقص أو غلط، كلم HR. أنت بس اللي بتشوف مستنداتك.</span><span class="e">These come from your file at HR. If a document is missing or wrong, contact HR. Only you can see your documents.</span></p>
+      </div>
+    </div>
+    <div data-pane="cal" class="hidden">
+      <div class="card">
+        <div class="calhd"><button type="button" class="sec" id="calPrev" aria-label="prev">&#8249;</button><h2 id="calTitle" style="margin:0"></h2><button type="button" class="sec" id="calNext" aria-label="next">&#8250;</button>
+          <span class="calsw hidden" id="calSw"><button type="button" class="sec on" data-calv="me"><span class="bi"><span class="a">تقويمي</span><span class="e">My calendar</span></span></button><button type="button" class="sec" data-calv="team"><span class="bi"><span class="a">تقويم فريقي</span><span class="e">My team</span></span></button></span></div>
+        <div id="calMsg"></div>
+        <div id="calWrap"><p class="small">جاري التحميل... | Loading...</p></div>
+        <div class="callg" id="calLegend"></div>
+      </div>
+    </div>
     <div data-pane="salary" class="hidden">
       <div class="card">
         <h2><span class="bi line"><span class="a">قسيمة الراتب</span><span class="e">Payslip</span></span></h2>
@@ -1096,16 +1198,26 @@ html[data-theme="dark"] .pw-eye{color:#bec6d2}
     return { ar: m[0], en: m[1], cls: r.Status };
   }
   /* the approval path of a request: each step with its person and state */
+  function sbDate(at) { var d = new Date(at); if (!at || isNaN(d)) return ''; var p2 = function (n) { return ('0' + n).slice(-2); }; return p2(d.getDate()) + '/' + p2(d.getMonth() + 1) + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes()); }
   function stepsHtml(r) {
-    var st = r.Steps || [];
-    if (st.length < 2) return '';
-    var ico = { done: '\u2713 ', current: '\u23F3 ', rejected: '\u2717 ', next: '', skipped: '' };
-    return '<div class="steps">' + st.map(function (x, i) {
-      var lb = WF_LBL[x.lv] || [x.lv, x.lv], who = pair(x.nameAr, x.nameEn), by = x.by && x.by !== x.code ? pair(x.byAr, x.byEn) : '';
-      var t = ico[x.state] + pair(lb[0], lb[1].charAt(0).toUpperCase() + lb[1].slice(1)) + (who ? ' (' + who + ')' : '') + (by ? ' · ' + L('بواسطة ', 'by ') + by + (x.forAr ? L(' بالنيابة', ' on behalf') : '') : '');
-      return (i ? '<span class="ar">' + (LANG === 'en' ? '\u2192' : '\u2190') + '</span>' : '') + '<span class="st ' + esc(x.state) + '">' + esc(t) + '</span>';
-    }).join('') + '</div>';
+    var st = r.Steps || [], cells = [], stg = r.Stage || '';
+    var cap = function (t) { return t.charAt(0).toUpperCase() + t.slice(1); };
+    cells.push({ c: 'done', t: L('مُقدَّم', 'Submitted'), s: sbDate(r.SubmittedAt) });
+    if (st.length) st.forEach(function (x) {
+      var lb = WF_LBL[x.lv] || [x.lv, x.lv], who = x.by && x.by !== x.code ? pair(x.byAr, x.byEn) + (x.forAr ? L(' (بالنيابة)', ' (on behalf)') : '') : pair(x.nameAr, x.nameEn);
+      cells.push({ c: x.state, t: (x.state === 'done' ? '✓ ' : x.state === 'rejected' ? '✗ ' : '') + pair(lb[0], cap(lb[1])), s: (who || '') + (x.at ? ' · ' + sbDate(x.at) : '') });
+    });
+    else {
+      cells.push({ c: stg === 'manager' ? 'current' : stg === 'rejected_manager' ? 'rejected' : /hr|approved|rejected_hr/.test(stg) ? 'done' : 'skipped', t: pair(WF_LBL.manager[0], 'Direct manager'), s: '' });
+      cells.push({ c: stg === 'hr' ? 'current' : stg === 'approved' ? 'done' : stg === 'rejected_hr' ? 'rejected' : 'skipped', t: 'HR', s: '' });
+    }
+    var fin = stg === 'approved' ? { c: 'done', t: '✓ ' + L('تمت الموافقة', 'Approved') } : /^rejected/.test(stg) ? { c: 'rejected', t: L('مرفوض', 'Rejected') } : stg === 'withdrawn' ? { c: 'withdrawn', t: L('مسحوب', 'Withdrawn') } : { c: 'next', t: L('القرار النهائي', 'Final decision') };
+    fin.s = ''; cells.push(fin);
+    return '<div class="sbar">' + cells.map(function (x) { return '<div class="sb ' + esc(x.c) + '" title="' + esc(x.t + (x.s ? ' — ' + x.s : '')) + '"><b>' + esc(x.t) + '</b>' + (x.s ? '<small>' + esc(x.s) + '</small>' : '') + '</div>'; }).join('') + '</div>';
   }
+  function thBtn(src, id) { return '<button type="button" class="sec thbtn" data-thread="' + esc(src) + '|' + esc(id) + '">&#128221; ' + bi('السجل والملاحظات', 'History & notes') + '</button>'; }
+  function ibAttrs(o) { return ' data-ib="1" data-src="' + esc(o.src) + '" data-id="' + esc(o.id) + '" data-type="' + esc(o.type || '') + '" data-dept="' + esc(o.dept || '') + '" data-emp="' + esc(o.emp || '') + '" data-at="' + esc(o.at || '') + '" data-dec="' + (o.dec ? '1' : '') + '" data-api="' + esc(o.api || '') + '"'; }
+
 
 
   function apiUrl() { return (localGet(LS_URL) || DEFAULT_URL).trim(); }
@@ -1154,7 +1266,7 @@ html[data-theme="dark"] .pw-eye{color:#bec6d2}
   function api(action, payload) {
     var url = apiUrl();
     if (!url) return Promise.reject(new Error('لازم تضيف رابط الخدمة من إعدادات الاتصال | Add the service link from Connection settings'));
-    if (!/^(me|org|attendance|performance|photo|requests|experience|assets|surveysMine|greetPending|greetImage|notes|staff|staffLeave|salary|types|team|mgrOptions|mgrMine|mgrInbox|hrInbox|approversList|feedbackMine|feedbackTrack|login|deviceLogin|leaveDays)$/.test(action)) { state.loadedAt = {}; state.meAt = 0; }
+    if (!/^(me|org|attendance|performance|photo|requests|experience|assets|surveysMine|greetPending|greetImage|notes|staff|staffLeave|salary|types|team|mgrOptions|mgrMine|mgrInbox|hrInbox|approversList|feedbackMine|feedbackTrack|login|deviceLogin|leaveDays|reqThread|myDocs|myDocGet|calendar)$/.test(action)) { state.loadedAt = {}; state.meAt = 0; }
     var body = Object.assign({ action: action, token: state.token }, payload || {});
     if (state.viewCode && /^(me|org|attendance|performance|photo|requests|experience|assets)$/.test(action)) {
       body.target = state.viewCode;
@@ -1334,6 +1446,8 @@ html[data-theme="dark"] .pw-eye{color:#bec6d2}
     if (name === 'home' && (force || state.viewCode || !state.profile || Date.now() - (state.meAt || 0) > 30000)) loadMe();
     if (name === 'mine') loadRequests();
     if (name === 'salary') loadSalary();
+    if (name === 'docs') loadDocs();
+    if (name === 'cal') loadCal();
     if (name === 'team') { loadTeam(); loadDeleg(); }
     if (name === 'staff') loadStaff();
     if (name === 'mgr') loadMgr();
@@ -2613,9 +2727,9 @@ html[data-theme="dark"] .pw-eye{color:#bec6d2}
     } else if (r.ManagerNote) acts = '<div class="meta">' + esc(L('ملاحظة المدير', 'Manager note')) + ': ' + esc(r.ManagerNote) + '</div>';
     if (!inbox && r.Note) acts += '<div class="meta">' + esc(L('ملاحظة HR', 'HR note')) + ': ' + esc(r.Note) + '</div>';
     var title = r.Kind === 'Hiring' ? L('طلب توظيف', 'Hiring request') : r.Kind === 'Action' ? L('إجراء إداري', 'HR action') + ' · ' + pair((AC_TYPE[r.ActionType] || [r.ActionType])[0], (AC_TYPE[r.ActionType] || [0, r.ActionType])[1]) : L('تكليف بعمل إضافي', 'Overtime assignment');
-    return '<div class="req"><div class="top"><b>' + esc(title + (inbox ? ' · ' + L('من', 'by') + ' ' + (r.EmpName || r.EmpCode) + ' ' + r.EmpCode : '')) + '</b>' +
+    return '<div class="req" data-rid="' + esc(r.ReqID) + '"' + (inbox ? ibAttrs({ src: 'MgrRequests', id: r.ReqID, type: title, dept: r.Dept, emp: (r.EmpName || '') + ' ' + r.EmpCode, at: r.SubmittedAt, dec: !r.WithdrawPending && canDo, api: 'mgrDecide' }) : '') + '><div class="top"><b>' + esc(title + (inbox ? ' · ' + L('من', 'by') + ' ' + (r.EmpName || r.EmpCode) + ' ' + r.EmpCode : '')) + '</b>' +
       '<span class="badge b-' + esc(st.cls) + '">' + bi(st.ar, st.en) + '</span></div>' + body +
-      '<div class="meta">' + esc((r.Kind === 'Action' ? L('الواقعة', 'Incident') : L('المبررات', 'Reason')) + ': ' + r.Details) + '</div>' + (r.Kind === 'Action' ? attHtml(r, 'MgrRequests') : '') + stepsHtml(r) + acts + (extra || '') + '</div>';
+      '<div class="meta">' + esc((r.Kind === 'Action' ? L('الواقعة', 'Incident') : L('المبررات', 'Reason')) + ': ' + r.Details) + '</div>' + (r.Kind === 'Action' ? attHtml(r, 'MgrRequests') : '') + stepsHtml(r) + thBtn('MgrRequests', r.ReqID) + acts + (extra || '') + '</div>';
   }
 
   function loadMgr() {
@@ -2781,9 +2895,9 @@ html[data-theme="dark"] .pw-eye{color:#bec6d2}
     } else if (r.Note || r.DecidedBy) {
       acts = '<div class="meta">' + esc(L('قرارك / ملاحظة HR', 'HR decision note')) + ': ' + esc(r.Note || '—') + (r.DecidedBy ? ' · ' + esc(r.DecidedBy) : '') + '</div>';
     }
-    return '<div class="req"><div class="top"><b>' + esc(pair(r.EmpName, r.EmpNameEn) + ' · ' + r.EmpCode + (r.Dept ? ' · ' + r.Dept : '')) + '</b>' +
+    return '<div class="req" data-rid="' + esc(r.ReqID) + '"' + ibAttrs({ src: r.Source, id: r.ReqID, type: apprTypeName(r.Type), dept: r.Dept, emp: pair(r.EmpName, r.EmpNameEn) + ' ' + r.EmpCode, at: r.SubmittedAt, dec: r.Stage === 'hr', api: 'hrDecide' }) + '><div class="top"><b>' + esc(pair(r.EmpName, r.EmpNameEn) + ' · ' + r.EmpCode + (r.Dept ? ' · ' + r.Dept : '')) + '</b>' +
       '<span class="badge b-' + esc(st.cls) + '">' + bi(st.ar, st.en) + '</span></div>' +
-      '<div class="meta"><b>' + esc(apprTypeName(r.Type)) + '</b> · ' + esc(String(r.SubmittedAt || '').slice(0, 10)) + '</div>' + body + acts + '</div>';
+      '<div class="meta"><b>' + esc(apprTypeName(r.Type)) + '</b> · ' + esc(String(r.SubmittedAt || '').slice(0, 10)) + '</div>' + body + stepsHtml(r) + thBtn(r.Source, r.ReqID) + acts + '</div>';
   }
 
   function renderHr() {
@@ -2807,6 +2921,326 @@ html[data-theme="dark"] .pw-eye{color:#bec6d2}
     if (adm) loadAppr();
   }
   $('hrFilter').addEventListener('change', renderHr);
+
+  /* ----- my documents ----- */
+  function fmtSize(n) { n = +n || 0; return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+  function loadDocs() {
+    msg($('docsMsg'), '', '');
+    if (state.viewCode) { $('docsWrap').innerHTML = '<p class="small">' + biText('المستندات بتظهر لصاحبها بس. | Documents are shown to their owner only.') + '</p>'; return; }
+    $('docsWrap').innerHTML = loadingHtml();
+    api('myDocs').then(function (j) {
+      state.docs = j; var h = '', today = j.today || todayLocal(0);
+      if (j.dates && j.dates.length) {
+        h += '<div class="docgrp">' + esc(L('تواريخ مهمة', 'Key dates')) + '</div><div class="ddates">' + j.dates.map(function (d) {
+          var days = Math.round((Date.parse(d.date) - Date.parse(today)) / 86400000), prob = d.key === 'ProbationEnd', cls = days < 0 ? (prob ? 'ok' : 'past') : days <= 30 ? 'soon' : 'ok';
+          var st = days < 0 ? (prob ? L('عدّت', 'Completed') : L('انتهى', 'Ended')) : days === 0 ? L('النهارده', 'Today') : days <= 30 ? L('باقي ' + days + ' يوم', days + ' days left') : L('ساري', 'Valid');
+          return '<div class="ddate ' + cls + '"><b>' + esc(pair(d.ar, d.en)) + '</b>' + esc(fmtDate(d.date)) + ' · ' + esc(st) + '</div>';
+        }).join('') + '</div>';
+      }
+      var files = j.files || [], grp = function (g, ar, en) {
+        var fs = files.filter(function (f) { return f.group === g; }); if (!fs.length) return '';
+        return '<div class="docgrp">' + esc(L(ar, en)) + ' (' + fs.length + ')</div>' + fs.map(function (f) {
+          return '<div class="docrow"><span aria-hidden="true">&#128196;</span><div class="dn"><b>' + esc(f.name) + '</b><small>' + esc((f.folder ? f.folder + ' · ' : '') + fmtSize(f.size) + ' · ' + noteTime(f.modified).slice(0, 10)) + '</small></div>' +
+            '<button type="button" class="sec" data-docget="' + esc(f.id) + '">' + bi('تنزيل', 'Download') + '</button></div>';
+        }).join('');
+      };
+      h += grp('hr', 'مستندات من HR (عقود وخطابات)', 'From HR (contracts and letters)') + grp('file', 'ملفي عند HR (أوراق التعيين)', 'My file at HR (hiring papers)');
+      if (!files.length) h += '<p class="small">' + biText('لسه مفيش مستندات في ملفك على النظام. | No documents in your file on the system yet.') + '</p>';
+      h += '<div class="docgrp">' + esc(L('قسائم المرتب', 'Payslips')) + '</div><button type="button" class="sec" data-docpay="1" style="width:auto">&#128176; ' + bi('افتح قسائم المرتب', 'Open my payslips') + '</button>';
+      $('docsWrap').innerHTML = h;
+    }).catch(function (e) { if (!handleError(e)) $('docsWrap').innerHTML = errHtml(e); });
+  }
+  function fmtDate(iso) { var p = String(iso || '').split('-'); return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : String(iso || ''); }
+  $('docsWrap').addEventListener('click', function (ev) {
+    if (ev.target.closest('[data-docpay]')) { selectTab('salary'); return; }
+    var b = ev.target.closest('[data-docget]'); if (!b) return;
+    b.disabled = true; msg($('docsMsg'), 'جاري التنزيل… | Downloading…', 'info');
+    api('myDocGet', { request: { id: b.getAttribute('data-docget') } }).then(function (j) {
+      var bin = atob(j.b64), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+      var url = URL.createObjectURL(new Blob([u], { type: j.mime || 'application/octet-stream' })), a = document.createElement('a');
+      a.href = url; a.download = j.name || 'document'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+      msg($('docsMsg'), '', '');
+    }).catch(function (e) { if (!handleError(e)) msg($('docsMsg'), e.message, 'err'); }).then(function () { b.disabled = false; });
+  });
+
+  /* ----- month calendar ----- */
+  var CAL = { month: '', view: 'me', data: {} };
+  var MONTHS_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'], MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var DOW_AR = ['الأحد', 'الاتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت'], DOW_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  function calShift(ym, k) { var y = +ym.slice(0, 4), m = +ym.slice(5, 7) - 1 + k; y += Math.floor(m / 12); m = ((m % 12) + 12) % 12; return y + '-' + ('0' + (m + 1)).slice(-2); }
+  function calDays(j) {
+    var y = +j.month.slice(0, 4), m = +j.month.slice(5, 7), n = new Date(Date.UTC(y, m, 0)).getUTCDate(), out = [], lastSat = 0;
+    for (var d = 1; d <= n; d++) if (new Date(Date.UTC(y, m - 1, d)).getUTCDay() === 6) lastSat = d;
+    for (var i = 1; i <= n; i++) {
+      var iso = j.month + '-' + ('0' + i).slice(-2), dow = new Date(Date.UTC(y, m - 1, i)).getUTCDay();
+      var off = (j.genOff || []).indexOf(dow) >= 0 && !(j.lastSat && dow === 6 && i === lastSat);
+      out.push({ iso: iso, d: i, dow: dow, off: off, hol: (j.holidays || {})[iso] || '' });
+    }
+    return out;
+  }
+  function calHits(items, iso, code) { return (items || []).filter(function (x) { return (!code || x.code === code) && x.from <= iso && x.to >= iso; }); }
+  function calItemText(x) { var t = typeLabel(x.kind) + (x.sub && x.kind === 'Leave' ? ' - ' + subLabel(x.sub) : '') + (x.kind === 'Permission' && x.hours ? ' (' + x.hours + L(' س', 'h') + ')' : ''); return t + (x.status === 'pending' ? L(' · معلق', ' · pending') : ''); }
+  function calRenderMe(j) {
+    var days = calDays(j), today = todayLocal(0), h = '<div class="calg">';
+    for (var k = 0; k < 7; k++) { var dw = (6 + k) % 7; h += '<div class="dh">' + esc(LANG === 'en' ? DOW_EN[dw] : DOW_AR[dw]) + '</div>'; }
+    var lead = (days[0].dow + 1) % 7; for (var e = 0; e < lead; e++) h += '<div class="dc emp"></div>';
+    days.forEach(function (d) {
+      var hits = calHits(j.items, d.iso), sh = (j.roster || {})[d.iso];
+      h += '<div class="dc' + (d.off ? ' off' : '') + (d.hol ? ' hol' : '') + (d.iso === today ? ' today' : '') + '"><span class="dn">' + d.d + '</span>' +
+        (d.hol ? '<span class="ce holn" title="' + esc(d.hol) + '">&#127881; ' + esc(d.hol) + '</span>' : '') +
+        (sh ? '<span class="ce shift" title="' + esc(L('الوردية', 'Shift')) + '">&#128337; ' + esc(sh) + '</span>' : '') +
+        hits.map(function (x) { var t = calItemText(x); return '<span class="ce ' + esc(x.kind) + (x.status === 'pending' ? ' pending' : '') + '" title="' + esc(t) + '">' + esc(t) + '</span>'; }).join('') + '</div>';
+    });
+    h += '</div>';
+    var up = (j.items || []).filter(function (x) { return x.to >= today; }).sort(function (a, b) { return a.from < b.from ? -1 : 1; });
+    if (up.length) h += '<div class="calout"><b>' + esc(L('الجاي في الشهر ده', 'Coming this month')) + '</b><ul style="margin:4px 0;padding-inline-start:18px">' + up.map(function (x) { return '<li>' + esc(fmtDate(x.from) + (x.to !== x.from ? ' → ' + fmtDate(x.to) : '') + ' · ' + calItemText(x)) + '</li>'; }).join('') + '</ul></div>';
+    return h;
+  }
+  function calRenderTeam(j) {
+    var t = j.team || { people: [], items: [] }, days = calDays(j), today = todayLocal(0);
+    if (!t.people.length) return '<p class="small">' + biText('مفيش موظفين تابعين ليك. | You have no direct reports.') + '</p>';
+    var h = '<div class="tcal"><table><thead><tr><th class="nm">' + esc(L('الموظف', 'Employee')) + '</th>' + days.map(function (d) { return '<th class="' + (d.hol ? 'hol' : d.off ? 'off' : '') + (d.iso === today ? ' today' : '') + '" title="' + esc((LANG === 'en' ? DOW_EN[d.dow] : DOW_AR[d.dow]) + (d.hol ? ' · ' + d.hol : '')) + '">' + d.d + '</th>'; }).join('') + '</tr></thead><tbody>';
+    t.people.forEach(function (p) {
+      h += '<tr><td class="nm">' + esc(pair(p.ar, p.en)) + '</td>' + days.map(function (d) {
+        var x = calHits(t.items, d.iso, p.code)[0], cls = (d.hol ? 'hol' : d.off ? 'off' : '');
+        if (x) cls = x.kind + (x.status === 'pending' ? ' pending' : '');
+        var ab = x ? (x.kind === 'Leave' ? L('إج', 'L') : x.kind === 'Mission' ? L('م', 'M') : L('ذ', 'P')) : '';
+        return '<td class="' + esc(cls) + '"' + (x ? ' title="' + esc(pair(p.ar, p.en) + ' · ' + calItemText(x)) + '"' : '') + '>' + esc(ab) + '</td>';
+      }).join('') + '</tr>';
+    });
+    h += '</tbody></table></div>';
+    var outToday = t.people.map(function (p) { var x = calHits(t.items, today, p.code)[0]; return x ? pair(p.ar, p.en) + ' (' + calItemText(x) + ')' : ''; }).filter(Boolean);
+    if (j.month === today.slice(0, 7)) h += '<div class="calout"><b>' + esc(L('مش موجودين النهارده: ', 'Out today: ')) + '</b>' + esc(outToday.length ? outToday.join('، ') : L('الكل موجود', 'Everyone is in')) + '</div>';
+    return h;
+  }
+  function calLegend() {
+    var it = function (c, ar, en) { return '<span><i class="ce ' + c + '"></i>' + esc(L(ar, en)) + '</span>'; };
+    $('calLegend').innerHTML = it('Leave', 'إجازة', 'Leave') + it('Mission', 'مأمورية', 'Mission') + it('Permission', 'إذن', 'Permission') + it('Leave pending', 'معلق', 'Pending') +
+      '<span><i style="background:#f1f5f9"></i>' + esc(L('راحة أسبوعية', 'Weekly off')) + '</span><span><i style="background:#fef3c7"></i>' + esc(L('إجازة رسمية', 'Public holiday')) + '</span>';
+  }
+  function calRender() {
+    var j = CAL.data[CAL.view + '|' + CAL.month], y = +CAL.month.slice(0, 4), m = +CAL.month.slice(5, 7) - 1;
+    $('calTitle').textContent = (LANG === 'en' ? MONTHS_EN[m] : MONTHS_AR[m]) + ' ' + y;
+    $('calPrev').innerHTML = LANG === 'en' ? '&#8249;' : '&#8250;'; $('calNext').innerHTML = LANG === 'en' ? '&#8250;' : '&#8249;';
+    if (!j) return;
+    $('calWrap').innerHTML = CAL.view === 'team' ? calRenderTeam(j) : calRenderMe(j);
+    calLegend();
+  }
+  function loadCal() {
+    msg($('calMsg'), '', '');
+    if (!CAL.month) CAL.month = todayLocal(0).slice(0, 7);
+    var m = state.manager || {}; $('calSw').classList.toggle('hidden', !m.isManager || !!state.viewCode);
+    if (!m.isManager) CAL.view = 'me';
+    $('calSw').querySelectorAll('[data-calv]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-calv') === CAL.view); });
+    if (state.viewCode) { $('calWrap').innerHTML = '<p class="small">' + biText('التقويم بيظهر لصاحبه بس. | The calendar is shown to its owner only.') + '</p>'; return; }
+    var key = CAL.view + '|' + CAL.month;
+    calRender();
+    if (CAL.data[key]) return;
+    $('calWrap').innerHTML = loadingHtml();
+    api('calendar', { request: { month: CAL.month, team: CAL.view === 'team' } }).then(function (j) { CAL.data[key] = j; if (CAL.view + '|' + CAL.month === key) calRender(); })
+      .catch(function (e) { if (!handleError(e)) $('calWrap').innerHTML = errHtml(e); });
+  }
+  $('calPrev').addEventListener('click', function () { CAL.month = calShift(CAL.month, -1); loadCal(); });
+  $('calNext').addEventListener('click', function () { CAL.month = calShift(CAL.month, 1); loadCal(); });
+  $('calSw').addEventListener('click', function (ev) { var b = ev.target.closest('[data-calv]'); if (!b) return; CAL.view = b.getAttribute('data-calv'); loadCal(); });
+
+  /* ----- request thread: history of the request + notes between the employee, the approvers and HR ----- */
+  var TH = { src: '', id: '' };
+  var TH_LV = { manager: ['المدير المباشر', 'Direct manager'], depthead: ['مدير الإدارة', 'Department head'], hr: ['HR', 'HR'], hrmanager: ['مدير HR', 'HR manager'], plant: ['مدير المصنع', 'Plant manager'] };
+  function thWho(w) { return w ? (pair(w.ar, w.en) || w.code || '') : ''; }
+  function thItem(x) {
+    var who = thWho(x.who), lv = TH_LV[x.lv] || null, lvT = lv ? L(lv[0], lv[1]) : '', t = '', dot = '', cls = '';
+    var fw = x.forWho ? L(' بالنيابة عن ', ' on behalf of ') + thWho(x.forWho) : '';
+    if (x.kind === 'submitted') { t = L('قدّم الطلب', 'Submitted the request'); dot = '✉'; }
+    else if (x.kind === 'approved') { t = L('وافق', 'Approved') + (lvT ? ' (' + lvT + ')' : '') + fw; dot = '✓'; cls = 'ok'; }
+    else if (x.kind === 'rejected') { t = L('رفض', 'Rejected') + (lvT ? ' (' + lvT + ')' : '') + fw; dot = '✗'; cls = 'no'; }
+    else if (x.kind === 'edited') { t = L('عدّل الطلب', 'Edited the request'); dot = '✎'; }
+    else if (x.kind === 'withdrawn') { t = L('سحب الطلب', 'Withdrew the request'); dot = '↩'; }
+    else if (x.kind === 'withdraw-asked') { t = L('طلب سحب الطلب', 'Asked to withdraw the request') + (x.status ? ' · ' + x.status : ''); dot = '↩'; }
+    else if (x.kind === 'comment') { t = L('كتب ملاحظة', 'Wrote a note'); dot = '✍'; cls = 'cm'; }
+    var note = x.note ? '<div class="bub' + (x.mine ? ' me' : '') + '">' + esc(x.note) + '</div>' : '';
+    return '<li><span class="dot ' + cls + '">' + dot + '</span><div class="tt"><b>' + esc(who) + '</b> ' + esc(t) + '</div><div class="tm">' + esc(noteTime(x.at)) + '</div>' + note + '</li>';
+  }
+  function thRender(j) {
+    var items = (j && j.items) || [];
+    $('thBody').innerHTML = items.length ? '<ul class="tl">' + items.map(thItem).join('') + '</ul>' : '<p class="small">' + biText('مفيش أحداث لسه. | Nothing yet.') + '</p>';
+    if (j && j.files && j.files.length) $('thBody').innerHTML += '<p class="small" style="margin-top:6px">&#128206; ' + esc(L('مرفقات: ', 'Attachments: ') + j.files.map(function (f) { return f.name; }).join('، ')) + '</p>';
+    var b = $('thBody'); b.scrollTop = b.scrollHeight;
+  }
+  function thLoad() {
+    $('thBody').innerHTML = loadingHtml();
+    return api('reqThread', { request: { source: TH.src, reqId: TH.id } }).then(thRender).catch(function (e) { if (!handleError(e)) $('thBody').innerHTML = errHtml(e); });
+  }
+  function openThread(src, id, title) {
+    TH.src = src === 'MgrRequests' ? 'MgrRequests' : 'Requests'; TH.id = String(id || '');
+    $('thTitle').textContent = (title ? title + ' · ' : '') + L('السجل والملاحظات', 'History & notes');
+    $('thText').value = ''; $('thMsg').innerHTML = '';
+    $('thText').placeholder = L('اكتب ملاحظة أو سؤال… هتوصل لصاحب الطلب واللي بيوافقوا عليه', 'Write a note or a question… it reaches the requester and the approvers');
+    $('thSend').innerHTML = bi('إرسال الملاحظة', 'Send note');
+    $('thNew').classList.toggle('hidden', !!state.viewCode);
+    $('thModal').classList.remove('hidden'); document.body.style.overflow = 'hidden';
+    thLoad();
+  }
+  function closeThread() { $('thModal').classList.add('hidden'); document.body.style.overflow = ''; }
+  $('thClose').addEventListener('click', closeThread);
+  $('thModal').addEventListener('click', function (ev) { if (ev.target === $('thModal')) closeThread(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !$('thModal').classList.contains('hidden')) closeThread(); });
+  $('thSend').addEventListener('click', function () {
+    var t = $('thText').value.trim();
+    if (t.length < 2) { msg($('thMsg'), 'اكتب الملاحظة | Write the note', 'err'); $('thText').focus(); return; }
+    $('thSend').disabled = true;
+    api('reqComment', { request: { source: TH.src, reqId: TH.id, text: t } }).then(function () { $('thText').value = ''; msg($('thMsg'), '', ''); return thLoad(); })
+      .catch(function (e) { if (!handleError(e)) msg($('thMsg'), e.message, 'err'); })
+      .then(function () { $('thSend').disabled = false; });
+  });
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-thread]'); if (!b) return;
+    ev.preventDefault();
+    var v = b.getAttribute('data-thread').split('|'), card = b.closest('.req'), tb = card && card.querySelector('.top b');
+    openThread(v[0], v.slice(1).join('|'), tb ? tb.textContent.trim() : '');
+  });
+
+  /* ----- inbox tools: search, filters, grouping and bulk decisions (team, management and HR inboxes) ----- */
+  var IBX = {};
+  var IBX_LISTS = { teamList: 'teamMsg', mInbox: 'sInboxMsg', hrList: 'hrMsg' };
+  function ibxState(id) { return IBX[id] || (IBX[id] = { q: '', type: '', dept: '', late: false, group: '', sel: {} }); }
+  function ibxCards(list) { return Array.prototype.slice.call(list.querySelectorAll('.req[data-ib]')); }
+  function ibxOpts(cards, attr, cur) {
+    var seen = {}; cards.forEach(function (c) { var v = c.getAttribute(attr); if (v) seen[v] = 1; });
+    var ks = Object.keys(seen).sort();
+    return { n: ks.length, html: ks.map(function (k) { return '<option value="' + esc(k) + '"' + (k === cur ? ' selected' : '') + '>' + esc(k) + '</option>'; }).join('') };
+  }
+  function ibxBar(id) {
+    var list = $(id), bar = list.previousElementSibling && list.previousElementSibling.classList && list.previousElementSibling.classList.contains('ibx') ? list.previousElementSibling : null;
+    if (!bar) { bar = document.createElement('div'); bar.className = 'ibx'; bar.setAttribute('data-ibx', id); list.parentNode.insertBefore(bar, list); }
+    return bar;
+  }
+  function ibxRender(id) {
+    var list = $(id); if (!list) return;
+    var cards = ibxCards(list), st = ibxState(id), bar = ibxBar(id);
+    if (!cards.length) { bar.classList.add('hidden'); return; }
+    bar.classList.remove('hidden');
+    var ty = ibxOpts(cards, 'data-type', st.type), dp = ibxOpts(cards, 'data-dept', st.dept), anyDec = cards.some(function (c) { return c.getAttribute('data-dec'); });
+    bar.innerHTML = '<input type="search" data-ibq placeholder="' + esc(L('بحث بالاسم أو الكود أو النوع…', 'Search by name, code or type…')) + '" value="' + esc(st.q) + '">' +
+      (ty.n > 1 ? '<select data-ibtype><option value="">' + esc(L('كل الأنواع', 'All types')) + '</option>' + ty.html + '</select>' : '') +
+      (dp.n > 1 ? '<select data-ibdept><option value="">' + esc(L('كل الإدارات', 'All departments')) + '</option>' + dp.html + '</select>' : '') +
+      (anyDec ? '<label><input type="checkbox" data-iblate' + (st.late ? ' checked' : '') + '> ' + esc(L('متأخر (أكتر من يومين)', 'Late (over 2 days)')) + '</label>' : '') +
+      '<select data-ibgroup><option value="">' + esc(L('بدون تجميع', 'No grouping')) + '</option><option value="type"' + (st.group === 'type' ? ' selected' : '') + '>' + esc(L('تجميع حسب النوع', 'Group by type')) + '</option>' +
+      (dp.n > 1 ? '<option value="dept"' + (st.group === 'dept' ? ' selected' : '') + '>' + esc(L('تجميع حسب الإدارة', 'Group by department')) + '</option>' : '') +
+      '<option value="emp"' + (st.group === 'emp' ? ' selected' : '') + '>' + esc(L('تجميع حسب الموظف', 'Group by employee')) + '</option></select>' +
+      (anyDec ? '<div class="ibulk' + (Object.keys(st.sel).length ? '' : ' hidden') + '" data-ibbulk><b data-ibcount></b>' +
+        '<button type="button" class="sec" data-iball>' + bi('اختيار الكل', 'Select all') + '</button>' +
+        '<button type="button" data-ibdo="Approved">' + bi('موافقة على المحدد', 'Approve selected') + '</button>' +
+        '<input type="text" data-ibnote maxlength="300" placeholder="' + esc(L('سبب الرفض (إجباري للرفض)', 'Rejection reason (required to reject)')) + '">' +
+        '<button type="button" class="sec" data-ibdo="Rejected">' + bi('رفض المحدد', 'Reject selected') + '</button></div>' : '');
+    ibxApply(id);
+  }
+  function ibxApply(id) {
+    var list = $(id); if (!list) return;
+    var st = ibxState(id), cards = ibxCards(list), q = st.q.toLowerCase(), now = Date.now();
+    list.querySelectorAll('.ibgh').forEach(function (h) { h.remove(); });
+    cards.forEach(function (c) {
+      if (c.getAttribute('data-dec') && !c.querySelector('.ibsel')) {
+        var cb = document.createElement('input'); cb.type = 'checkbox'; cb.className = 'ibsel'; cb.title = L('تحديد', 'Select');
+        cb.checked = !!st.sel[c.getAttribute('data-src') + '|' + c.getAttribute('data-id')];
+        var tb = c.querySelector('.top b') || c.querySelector('.top') || c; tb.insertBefore(cb, tb.firstChild);
+      }
+      var at = Date.parse(c.getAttribute('data-at') || ''), late = c.getAttribute('data-dec') && at && now - at > 2 * 86400000;
+      var ok = (!q || c.textContent.toLowerCase().indexOf(q) >= 0) && (!st.type || c.getAttribute('data-type') === st.type) && (!st.dept || c.getAttribute('data-dept') === st.dept) && (!st.late || late);
+      c.style.display = ok ? '' : 'none';
+    });
+    var vis = cards.filter(function (c) { return c.style.display !== 'none'; });
+    if (st.group) {
+      var key = st.group === 'type' ? 'data-type' : st.group === 'dept' ? 'data-dept' : 'data-emp', groups = {}, order = [];
+      vis.forEach(function (c) { var k = c.getAttribute(key) || L('غير محدد', 'Not set'); if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push(c); });
+      order.sort();
+      order.forEach(function (k) { var h = document.createElement('div'); h.className = 'ibgh'; h.textContent = k + ' (' + groups[k].length + ')'; list.appendChild(h); groups[k].forEach(function (c) { list.appendChild(c); }); });
+    } else {
+      cards.sort(function (a, b) { return +(a.getAttribute('data-ord') || 0) - +(b.getAttribute('data-ord') || 0); }).forEach(function (c) { list.appendChild(c); });
+    }
+    var bar = ibxBar(id), n = Object.keys(st.sel).length, bb = bar.querySelector('[data-ibbulk]');
+    if (bb) { bb.classList.toggle('hidden', !n); var cc = bar.querySelector('[data-ibcount]'); if (cc) cc.textContent = L('محدد: ', 'Selected: ') + n; }
+  }
+  function ibxBulk(id, decision) {
+    var st = ibxState(id), keys = Object.keys(st.sel), list = $(id), bar = ibxBar(id), m = $(IBX_LISTS[id]);
+    if (!keys.length) return;
+    var note = (bar.querySelector('[data-ibnote]') || {}).value || ''; note = note.trim();
+    if (decision === 'Rejected' && note.length < 3) { msg(m, 'اكتب سبب الرفض في الخانة جنب الزرار | Write the rejection reason in the box next to the button', 'err'); return; }
+    var ask = decision === 'Approved' ? L('موافقة على ' + keys.length + ' طلب؟', 'Approve ' + keys.length + ' request(s)?') : L('رفض ' + keys.length + ' طلب بنفس السبب؟', 'Reject ' + keys.length + ' request(s) with the same reason?');
+    if (!window.confirm(ask)) return;
+    bar.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
+    var done = 0, fails = [], i = 0;
+    var next = function () {
+      if (i >= keys.length) {
+        st.sel = {};
+        if (id === 'teamList') loadTeam(); else if (id === 'mInbox') loadMgrLists(); else loadHr();
+        loadMe();
+        msg(m, (fails.length ? 'اتنفذ ' + done + ' من ' + keys.length + '. اللي ما اتنفذش: ' + fails.join('؛ ') + ' | Done ' + done + ' of ' + keys.length : 'تم تنفيذ القرار على ' + done + ' طلب | Decision applied to ' + done + ' request(s)'), fails.length ? 'err' : 'ok');
+        return;
+      }
+      var k = keys[i++], p = k.split('|'), src = p[0], rid = p.slice(1).join('|');
+      var card = list.querySelector('.req[data-ib][data-src="' + src + '"][data-id="' + rid.replace(/"/g, '') + '"]'), apiName = card ? card.getAttribute('data-api') : (id === 'hrList' ? 'hrDecide' : id === 'mInbox' ? 'mgrDecide' : 'decide');
+      var body = { reqId: rid, decision: decision, note: note }; if (apiName === 'hrDecide') body.source = src;
+      msg(m, 'جاري التنفيذ ' + i + ' من ' + keys.length + '… | Working ' + i + ' of ' + keys.length + '…', 'info');
+      api(apiName, body).then(function () { done++; }).catch(function (e) { if (handleError(e)) { keys.length = i; return; } fails.push(rid + ': ' + String(e.message || e).split('|')[0].trim()); }).then(next);
+    };
+    next();
+  }
+  Object.keys(IBX_LISTS).forEach(function (id) {
+    var list = $(id); if (!list) return;
+    var tm = null, mo = new MutationObserver(function (recs) {
+      if (recs.every(function (r) { return Array.prototype.every.call(r.addedNodes, function (n) { return n.nodeType !== 1 || n.classList.contains('ibgh') || n.classList.contains('ibsel') || (n.classList.contains('req') && n.hasAttribute('data-ord')); }); })) return;
+      clearTimeout(tm); tm = setTimeout(function () { ibxCards(list).forEach(function (c, i) { c.setAttribute('data-ord', i); }); var st = ibxState(id), alive = {}; ibxCards(list).forEach(function (c) { var k = c.getAttribute('data-src') + '|' + c.getAttribute('data-id'); if (st.sel[k] && c.getAttribute('data-dec')) alive[k] = 1; }); st.sel = alive; ibxRender(id); }, 30);
+    });
+    mo.observe(list, { childList: true });
+    list.addEventListener('change', function (ev) {
+      var cb = ev.target.closest('.ibsel'); if (!cb) return;
+      var c = cb.closest('.req'), k = c.getAttribute('data-src') + '|' + c.getAttribute('data-id'), st = ibxState(id);
+      if (cb.checked) st.sel[k] = 1; else delete st.sel[k];
+      ibxApply(id);
+    });
+  });
+  document.addEventListener('input', function (ev) { var b = ev.target.closest('.ibx'); if (!b || !ev.target.hasAttribute('data-ibq')) return; var id = b.getAttribute('data-ibx'); ibxState(id).q = ev.target.value; ibxApply(id); });
+  document.addEventListener('change', function (ev) {
+    var b = ev.target.closest('.ibx'); if (!b) return; var id = b.getAttribute('data-ibx'), st = ibxState(id), t = ev.target;
+    if (t.hasAttribute('data-ibtype')) st.type = t.value; else if (t.hasAttribute('data-ibdept')) st.dept = t.value; else if (t.hasAttribute('data-iblate')) st.late = t.checked; else if (t.hasAttribute('data-ibgroup')) st.group = t.value; else return;
+    ibxApply(id);
+  });
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.ibx button'); if (!b) return; var id = b.closest('.ibx').getAttribute('data-ibx'), st = ibxState(id);
+    if (b.hasAttribute('data-iball')) { ibxCards($(id)).forEach(function (c) { if (c.getAttribute('data-dec') && c.style.display !== 'none') { st.sel[c.getAttribute('data-src') + '|' + c.getAttribute('data-id')] = 1; var cb = c.querySelector('.ibsel'); if (cb) cb.checked = true; } }); ibxApply(id); return; }
+    if (b.hasAttribute('data-ibdo')) ibxBulk(id, b.getAttribute('data-ibdo'));
+  });
+
+  /* ----- bell: what is waiting for me, and opening the request a notice is about ----- */
+  function renderNeeds() {
+    var m = state.manager || {}, h = [];
+    if (m.pending) h.push('<button type="button" class="sec" data-need="team">&#9203; ' + esc(L('طلبات فريقك مستنية قرارك: ', 'Team requests waiting for you: ') + m.pending) + '</button>');
+    if (m.mgrPending) h.push('<button type="button" class="sec" data-need="mgr">&#9203; ' + esc(L('طلبات إدارة مستنية قرارك: ', 'Management requests waiting for you: ') + m.mgrPending) + '</button>');
+    if (m.hrPending) h.push('<button type="button" class="sec" data-need="hr">&#9203; ' + esc(L('موافقات HR مستنية قرارك: ', 'HR approvals waiting for you: ') + m.hrPending) + '</button>');
+    $('noteNeed').innerHTML = h.length ? '<b class="small">' + esc(L('مطلوب منك', 'Waiting for you')) + '</b>' + h.join('') : '';
+  }
+  $('noteNeed').addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-need]'); if (!b) return;
+    $('notePanel').classList.add('hidden');
+    var t = b.getAttribute('data-need'); selectTab(t === 'mgr' ? 'staff' : t);
+  });
+  var _renderNotes = renderNotes;
+  renderNotes = function () { _renderNotes.apply(this, arguments); try { renderNeeds(); } catch (e) {} };
+  function flashReq(ref) {
+    if (!ref) return;
+    var tries = 0, t = setInterval(function () {
+      var c = document.querySelector('[data-pane]:not(.hidden) .req[data-rid="' + String(ref).replace(/"/g, '') + '"]');
+      if (c || ++tries > 30) { clearInterval(t); if (c) { c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); } }
+    }, 200);
+  }
+  $('noteList').addEventListener('click', function (ev) {
+    var el = ev.target.closest('.note'); if (!el) return;
+    var kind = el.getAttribute('data-kind'), ref = el.getAttribute('data-ref') || '';
+    if (kind === 'req-comment') { ev.stopImmediatePropagation(); api('notesRead', { ids: [el.getAttribute('data-nid')] }).then(loadNotes).catch(function () {}); $('notePanel').classList.add('hidden'); openThread(ref.charAt(0) === 'M' ? 'MgrRequests' : 'Requests', ref, ''); return; }
+    if (/^(new-for-manager|manager-|hr-)/.test(kind)) flashReq(ref);
+  }, true);
+
 
   /* admin: "enter as" another employee, opened in a new tab (the server refuses it for non-admins and inside an "enter as" session) */
   $('impGo').addEventListener('click', function () {
@@ -3376,14 +3810,14 @@ html[data-theme="dark"] .pw-eye{color:#bec6d2}
   }
   function reqCardHtml(r) {
     var st = stageOf(r);
-    return '<div class="req"><div class="top"><b>' + esc(typeLabel(r.Type) + ' - ' + subLabel(r.SubType)) + '</b>' +
+    return '<div class="req" data-rid="' + esc(r.ReqID) + '"><div class="top"><b>' + esc(typeLabel(r.Type) + ' - ' + subLabel(r.SubType)) + '</b>' +
            '<span class="badge b-' + esc(st.cls) + '">' + bi(st.ar, st.en) + '</span></div>' +
            '<div class="meta">' + esc(whenText(r)) + '</div>' +
            (r.Type === 'Experience' || r.Type === 'Profile' ? (r.Reason ? '<div class="meta">' + esc(L('ملاحظات', 'Notes')) + ': ' + esc(r.Reason) + '</div>' : '') : '<div class="meta">' + esc(L('السبب', 'Reason')) + ': ' + esc(reasonText(r.Reason)) + '</div>') +
            (r.ManagerStatus === 'Approved' ? '<div class="meta">' + esc(L('المدير: وافق', 'Manager: approved')) + (r.ManagerNote ? ' - ' + esc(r.ManagerNote) : '') + '</div>' : '') +
            (r.ManagerStatus === 'Rejected' ? '<div class="meta">' + esc(L('سبب رفض المدير', 'Manager rejection reason')) + ': ' + esc(r.ManagerNote) + '</div>' : '') +
            (r.Note ? '<div class="meta">' + esc(L('ملاحظة HR', 'HR note')) + ': ' + esc(r.Note) + '</div>' : '') +
-           stepsHtml(r) + reqActs(r, 'Requests') + '</div>';
+           stepsHtml(r) + thBtn('Requests', r.ReqID) + reqActs(r, 'Requests') + '</div>';
   }
   function loadRequests() {
     $('reqList').innerHTML = loadingHtml();
@@ -3439,10 +3873,10 @@ html[data-theme="dark"] .pw-eye{color:#bec6d2}
             '<div class="row2" style="margin-top:8px"><button data-decide="Approved" data-id="' + esc(r.ReqID) + '">' + bi('موافقة', 'Approve') + '</button>' +
             '<button class="sec" data-decide="Rejected" data-id="' + esc(r.ReqID) + '">' + bi('رفض', 'Reject') + '</button></div>'
           : (r.ManagerNote ? '<div class="meta">' + esc(L('ملاحظتك', 'Your note')) + ': ' + esc(r.ManagerNote) + '</div>' : '');
-        return '<div class="req"><div class="top"><b>' + esc(r.EmpName || r.EmpCode) + ' · ' + esc(r.EmpCode) + '</b>' +
+        return '<div class="req" data-rid="' + esc(r.ReqID) + '"' + ibAttrs({ src: 'Requests', id: r.ReqID, type: typeLabel(r.Type), emp: (r.EmpName || '') + ' ' + r.EmpCode, at: r.SubmittedAt, dec: !r.WithdrawPending && (r.CanDecide !== undefined ? r.CanDecide : r.Stage === 'manager'), api: 'decide' }) + '><div class="top"><b>' + esc(r.EmpName || r.EmpCode) + ' · ' + esc(r.EmpCode) + '</b>' +
                '<span class="badge b-' + esc(st.cls) + '">' + bi(st.ar, st.en) + '</span></div>' +
                '<div class="meta">' + esc(typeLabel(r.Type) + ' - ' + subLabel(r.SubType) + ' · ' + whenText(r)) + '</div>' +
-               '<div class="meta">' + esc(L('السبب', 'Reason')) + ': ' + esc(reasonText(r.Reason)) + '</div>' + attHtml(r) + stepsHtml(r) + actions + '</div>';
+               '<div class="meta">' + esc(L('السبب', 'Reason')) + ': ' + esc(reasonText(r.Reason)) + '</div>' + attHtml(r) + stepsHtml(r) + thBtn('Requests', r.ReqID) + actions + '</div>';
       }).join('');
     }).catch(function (e) {
       if (!handleError(e)) $('teamList').innerHTML = errHtml(e);
@@ -4039,7 +4473,7 @@ html[data-theme="dark"] .pw-eye{color:#bec6d2}
   var _api = api;
   api = function (action) {
     var p = _api.apply(this, arguments);
-    if (/^(me|org|attendance|performance|photo|requests|experience|assets|surveysMine|greetPending|greetImage|notes|notesRead|greetSeen|staff|staffLeave|salary|types|team|mgrOptions|mgrMine|mgrInbox|hrInbox|approversList|feedbackMine|feedbackTrack|login|deviceLogin|leaveDays|missingDays|logout|delegMine|reqFile)$/.test(action)) return p;
+    if (/^(me|org|attendance|performance|photo|requests|experience|assets|surveysMine|greetPending|greetImage|notes|notesRead|greetSeen|staff|staffLeave|salary|types|team|mgrOptions|mgrMine|mgrInbox|hrInbox|approversList|feedbackMine|feedbackTrack|login|deviceLogin|leaveDays|missingDays|logout|delegMine|reqFile|reqThread|myDocs|myDocGet|calendar)$/.test(action)) return p;
     var b = DR.btn, keys = DR.keys || [], recent = b && Date.now() - DR.btnAt < 120000;
     return p.then(function (j) { if (recent && !(j && (j.ok === false || j.error))) { var o = drAll(), ch = false; keys.forEach(function (k) { if (k in o) { delete o[k]; ch = true; } }); if (ch) drPut(o); if (b.isConnected) drClear(drScope(b)); } return j; });
   };
