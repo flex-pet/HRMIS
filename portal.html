@@ -4284,7 +4284,7 @@ html[dir="rtl"] .pd-navchev{transform:rotate(180deg)}.pd-navg.open .pd-navchev{t
   function mpLoad() {
     var c = mpCard(); if (!c) return;
     if (state.viewCode || !state.token) { c.classList.add('hidden'); return; }
-    api('mpunchInfo').then(function (j) { MP.info = j; mpRender(); }).catch(function () { c.classList.add('hidden'); });
+    api('mpunchInfo').then(function (j) { if (j) j.selfie = false; MP.info = j; mpRender(); }).catch(function () { c.classList.add('hidden'); });
   }
   function mpDev() { var d = devGet(), me = String((state.profile && state.profile.EmpCode) || ''); return d && d.deviceId && d.secret && (!d.empCode || String(d.empCode) === me) ? d : null; }
   function mpRender() {
@@ -4329,7 +4329,7 @@ html[dir="rtl"] .pd-navchev{transform:rotate(180deg)}.pd-navg.open .pd-navchev{t
     return api('mpunchSubmit', { request: req }).then(function (j) {
       MP.busy = false;
       if (j.needReason) { MP.pending = { kind: kind, pos: pos, flagText: j.flagText, dist: j.dist }; mpRender(); msg($('mpMsg'), ''); setTimeout(function () { var t = $('mpReason'); if (t) t.focus(); }, 30); return; }
-      MP.pending = null; MP.selfie = ''; MP.info = j; mpRender();
+      MP.pending = null; MP.selfie = ''; if (j) j.selfie = false; MP.info = j; mpRender();
       var s = j.saved || {}, what = kind === 'In' ? ['الحضور', 'Clock-in'] : ['الانصراف', 'Clock-out'];
       msg($('mpMsg'), s.status === 'Review' ? what[0] + ' اتسجل الساعة ' + s.time + '، وهيتراجع من HR | ' + what[1] + ' saved at ' + s.time + ' and sent to HR for review' : 'تم تسجيل ' + what[0] + ' الساعة ' + s.time + ' | ' + what[1] + ' saved at ' + s.time, s.status === 'Review' ? 'info' : 'ok');
     }).catch(function (e) {
@@ -4350,7 +4350,7 @@ html[dir="rtl"] .pd-navchev{transform:rotate(180deg)}.pd-navg.open .pd-navchev{t
     if (a === 'cancel') { MP.pending = null; MP.selfie = ''; mpRender(); msg($('mpMsg'), ''); return; }
     if (a === 'reason') { var r = String(($('mpReason') || {}).value || '').trim(); if (r.length < 3) { msg($('mpMsg'), 'اكتب السبب | Write the reason', 'err'); return; } if (MP.busy) return; MP.busy = true; var p = MP.pending; mpSend(p.kind, p.pos, r); return; }
     if (a !== 'In' && a !== 'Out') return;
-    if (MP.info && MP.info.selfie && !MP.selfie) {   /* the camera opens from the click itself (phones refuse it later) */
+    if (false) {   /* the selfie option was removed */
       var f = $('mpSelfie'); if (!f) { f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*'; f.setAttribute('capture', 'user'); f.id = 'mpSelfie'; f.className = 'hidden'; document.body.appendChild(f); }
       f.onchange = function () { var file = f.files && f.files[0]; f.value = ''; if (!file) return; mpShrink(file).then(function (b64) { MP.selfie = b64; mpStart(a); }).catch(function (e) { msg($('mpMsg'), String(e.message || e), 'err'); }); };
       f.click(); return;
