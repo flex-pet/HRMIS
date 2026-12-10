@@ -589,6 +589,13 @@ html[data-theme="dark"] .pd-pm{background:#1d2229}html[data-theme="dark"] .pd-it
 .pd-navg{display:flex;align-items:center;gap:8px;color:#94A3B8;font-size:12px;font-weight:700;margin:12px 4px 2px}.pd-navg .pd-gic.sm{color:color-mix(in srgb,var(--gc) 55%,#fff);background:color-mix(in srgb,var(--gc) 30%,transparent)}
 .pd-navpunch{display:flex;gap:8px;margin:8px 0 6px}.pd-navpunch button{flex:1;padding:11px 8px;font-size:14px;border-radius:10px;border:0;color:#fff;font-weight:700;cursor:pointer}
 .pd-navpunch .pd-in{background:#0f766e}.pd-navpunch .pd-out{background:#2563EB}.pd-navpunch button:disabled{opacity:.5;cursor:not-allowed}
+/* clock-in buttons: dark navy with a fingerprint, green for in and red for out */
+.mpbtns button,.mpbtns button.mpout,.pd-navpunch .pd-in,.pd-navpunch .pd-out{background:#0B1F3A!important;color:#fff!important;border:0!important;display:inline-flex!important;align-items:center;justify-content:center;gap:10px}
+.mpbtns button:hover:not(:disabled),.pd-navpunch button:hover:not(:disabled){background:#132c52!important}
+.mp-fp{display:inline-flex;flex:0 0 auto}.mp-fp svg{width:26px;height:26px}.pd-navpunch .mp-fp svg{width:20px;height:20px}
+.mp-fp.in{color:#22C55E}.mp-fp.out{color:#EF4444}
+html[data-theme="dark"] .mpbtns button,html[data-theme="dark"] .pd-navpunch button{background:#0B1F3A!important;outline:1px solid rgba(255,255,255,.12)}
+.pd-navpunch button{border:1px solid rgba(255,255,255,.2)!important;white-space:nowrap;font-size:13px!important;padding:10px 6px!important;gap:6px!important}
 </style>
 </head>
 <body>
@@ -4244,6 +4251,7 @@ html[data-theme="dark"] .pd-pm{background:#1d2229}html[data-theme="dark"] .pd-it
   }
   /* ----- mobile clock-in: office staff punch in / out from their registered phone inside the plant area ----- */
   var MP = { info: null, busy: false, pending: null, selfie: '' };
+  var MP_FP_IN = '<span class="mp-fp in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg></span>', MP_FP_OUT = '<span class="mp-fp out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg></span>';
   function mpCard() {
     var c = $('mpCard'); if (c) return c;
     var host = $('dashPunch'); if (!host) return null;
@@ -4270,7 +4278,7 @@ html[data-theme="dark"] .pd-pm{background:#1d2229}html[data-theme="dark"] .pd-it
         '<textarea id="mpReason" rows="2" maxlength="300" dir="auto" placeholder="' + esc(L('مثلاً: مأمورية عند عميل', 'e.g. a mission at a client')) + '"></textarea>' +
         '<div class="mpbtns"><button type="button" data-mp="reason">' + bi('سجّل بالسبب', 'Punch with the reason') + '</button><button type="button" class="sec" data-mp="cancel">' + bi('إلغاء', 'Cancel') + '</button></div></div>';
     } else {
-      h += '<div class="mpbtns"><button type="button" data-mp="In"' + (noDev || MP.busy ? ' disabled' : '') + '>' + bi('تسجيل حضور', 'Clock in') + '</button><button type="button" data-mp="Out" class="mpout"' + (noDev || MP.busy ? ' disabled' : '') + '>' + bi('تسجيل انصراف', 'Clock out') + '</button></div>';
+      h += '<div class="mpbtns"><button type="button" data-mp="In"' + (noDev || MP.busy ? ' disabled' : '') + '>' + MP_FP_IN + bi('تسجيل حضور', 'Clock in') + '</button><button type="button" data-mp="Out" class="mpout"' + (noDev || MP.busy ? ' disabled' : '') + '>' + MP_FP_OUT + bi('تسجيل انصراف', 'Clock out') + '</button></div>';
     }
     h += '<div id="mpMsg"></div>';
     var keepMsg = $('mpMsg') ? $('mpMsg').innerHTML : '';
@@ -4384,7 +4392,7 @@ html[data-theme="dark"] .pd-pm{background:#1d2229}html[data-theme="dark"] .pd-it
     var nav = $('tabs'); if (!nav || nav.getAttribute('data-pd')) return; nav.setAttribute('data-pd', '1');
     var head = nav.querySelector('.navhead');
     var pun = document.createElement('div'); pun.id = 'pdNavPunch'; pun.className = 'pd-navpunch hidden';
-    pun.innerHTML = '<button type="button" data-mp="In" class="pd-in">' + bi('تسجيل حضور', 'Clock in') + '</button><button type="button" data-mp="Out" class="pd-out">' + bi('تسجيل انصراف', 'Clock out') + '</button>';
+    pun.innerHTML = '<button type="button" data-mp="In" class="pd-in">' + MP_FP_IN + bi('تسجيل حضور', 'Clock in') + '</button><button type="button" data-mp="Out" class="pd-out">' + MP_FP_OUT + bi('تسجيل انصراف', 'Clock out') + '</button>';
     if (head) head.parentNode.insertBefore(pun, head.nextSibling);
     var after = pun, dash = pdTabBtn('dash'); if (dash) { after.parentNode.insertBefore(dash, after.nextSibling); after = dash; }
     PD_GROUPS.forEach(function (g) {
