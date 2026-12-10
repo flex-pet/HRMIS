@@ -596,6 +596,28 @@ html[data-theme="dark"] .pd-pm{background:#1d2229}html[data-theme="dark"] .pd-it
 .mp-fp.in{color:#22C55E}.mp-fp.out{color:#EF4444}
 html[data-theme="dark"] .mpbtns button,html[data-theme="dark"] .pd-navpunch button{background:#0B1F3A!important;outline:1px solid rgba(255,255,255,.12)}
 .pd-navpunch button{border:1px solid rgba(255,255,255,.2)!important;white-space:nowrap;font-size:13px!important;padding:10px 6px!important;gap:6px!important}
+/* clock-in buttons: transparent, the text in the fingerprint colour */
+.mpbtns button[data-mp="In"],.pd-navpunch .pd-in{background:transparent!important;color:#16A34A!important;border:1.5px solid #22C55E!important}
+.mpbtns button[data-mp="Out"],.pd-navpunch .pd-out{background:transparent!important;color:#DC2626!important;border:1.5px solid #EF4444!important}
+.pd-navpunch .pd-in{color:#4ADE80!important}.pd-navpunch .pd-out{color:#F87171!important}
+.mpbtns button[data-mp="In"]:hover:not(:disabled),.pd-navpunch .pd-in:hover:not(:disabled){background:rgba(34,197,94,.1)!important}
+.mpbtns button[data-mp="Out"]:hover:not(:disabled),.pd-navpunch .pd-out:hover:not(:disabled){background:rgba(239,68,68,.1)!important}
+html[data-theme="dark"] .mpbtns button{background:transparent!important;outline:0}
+/* clock-in buttons: transparent, the words in the fingerprint colour */
+.mpbtns button,.mpbtns button.mpout,.pd-navpunch .pd-in,.pd-navpunch .pd-out{background:transparent!important}
+.mpbtns button[data-mp="In"],.pd-navpunch .pd-in{color:#16A34A!important;border:1.5px solid #16A34A!important}
+.mpbtns button[data-mp="Out"],.pd-navpunch .pd-out{color:#DC2626!important;border:1.5px solid #DC2626!important}
+.pd-navpunch .pd-in{color:#4ADE80!important;border-color:#22C55E!important}.pd-navpunch .pd-out{color:#F87171!important;border-color:#EF4444!important}
+.mpbtns button[data-mp="In"]:hover:not(:disabled){background:rgba(22,163,74,.08)!important}.mpbtns button[data-mp="Out"]:hover:not(:disabled){background:rgba(220,38,38,.08)!important}
+.pd-navpunch .pd-in:hover:not(:disabled){background:rgba(34,197,94,.12)!important}.pd-navpunch .pd-out:hover:not(:disabled){background:rgba(239,68,68,.12)!important}
+/* side menu groups: closed until opened */
+#tabs button.pd-gclosed{display:none!important}
+.pd-navg{cursor:pointer;border-radius:9px;padding:8px 6px;margin:4px 0 0!important;color:#CBD5E1!important;font-size:13px!important;user-select:none}
+.pd-navg:hover{background:rgba(255,255,255,.07)}.pd-navg:focus-visible{outline:2px solid #38BDF8;outline-offset:1px}
+.pd-navgt{flex:1}.pd-navchev{font-size:18px;line-height:1;transition:transform .15s;opacity:.8}
+html[dir="rtl"] .pd-navchev{transform:rotate(180deg)}.pd-navg.open .pd-navchev{transform:rotate(90deg)!important}
+.pd-navg .pd-gic.sm{flex-basis:26px;width:26px;height:26px}
+.mpbtns button{white-space:nowrap;gap:8px!important}@media (max-width:420px){.mpbtns button{font-size:15px!important;padding:13px 6px!important}.mpbtns .mp-fp svg{width:22px;height:22px}}
 </style>
 </head>
 <body>
@@ -4396,13 +4418,20 @@ html[data-theme="dark"] .mpbtns button,html[data-theme="dark"] .pd-navpunch butt
     if (head) head.parentNode.insertBefore(pun, head.nextSibling);
     var after = pun, dash = pdTabBtn('dash'); if (dash) { after.parentNode.insertBefore(dash, after.nextSibling); after = dash; }
     PD_GROUPS.forEach(function (g) {
-      var hd = document.createElement('div'); hd.className = 'pd-navg'; hd.setAttribute('data-g', g.id); hd.innerHTML = pdGic(g, true) + bi(g.ar, g.en);
+      var hd = document.createElement('div'); hd.className = 'pd-navg'; hd.setAttribute('data-g', g.id); hd.setAttribute('data-pdng', g.id); hd.setAttribute('role', 'button'); hd.setAttribute('tabindex', '0'); hd.innerHTML = pdGic(g, true) + '<span class="pd-navgt">' + bi(g.ar, g.en) + '</span><span class="pd-navchev" aria-hidden="true">›</span>';
       after.parentNode.insertBefore(hd, after.nextSibling); after = hd;
       g.tabs.forEach(function (t) { var b = pdTabBtn(t); if (!b) return; b.style.setProperty('--gc', g.c); b.setAttribute('data-g', g.id); after.parentNode.insertBefore(b, after.nextSibling); after = b; });
     });
     pdMenuSync();
   }
-  function pdMenuSync() { PD_GROUPS.forEach(function (g) { var hd = document.querySelector('#tabs .pd-navg[data-g="' + g.id + '"]'); if (hd) hd.classList.toggle('hidden', !g.tabs.some(pdVisible)); }); }
+  var PD_NAV_KEY = 'flexpet_nav_open';
+  function pdNavOpen() { try { var a = JSON.parse(localStorage.getItem(PD_NAV_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function pdMenuSync() { var open = pdNavOpen(); PD_GROUPS.forEach(function (g) { var hd = document.querySelector('#tabs .pd-navg[data-g="' + g.id + '"]'), op = open.indexOf(g.id) >= 0;
+    if (hd) { hd.classList.toggle('hidden', !g.tabs.some(pdVisible)); hd.classList.toggle('open', op); hd.setAttribute('aria-expanded', op ? 'true' : 'false'); }
+    g.tabs.forEach(function (t) { var b = pdTabBtn(t); if (b) b.classList.toggle('pd-gclosed', !op); }); }); }
+  function pdNavToggle(id) { var a = pdNavOpen(), k = a.indexOf(id); if (k < 0) a.push(id); else a.splice(k, 1); try { localStorage.setItem(PD_NAV_KEY, JSON.stringify(a)); } catch (e) {} pdMenuSync(); }
+  document.addEventListener('click', function (ev) { var h = ev.target.closest && ev.target.closest('[data-pdng]'); if (h) { ev.preventDefault(); pdNavToggle(h.getAttribute('data-pdng')); } });
+  document.addEventListener('keydown', function (ev) { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target && ev.target.getAttribute && ev.target.getAttribute('data-pdng')) { ev.preventDefault(); pdNavToggle(ev.target.getAttribute('data-pdng')); } });
   var __pdMpRender = mpRender;
   mpRender = function () {
     var r = __pdMpRender.apply(this, arguments), j = MP.info, on = !!(j && j.on && j.eligible && !state.viewCode), np = $('pdNavPunch');
