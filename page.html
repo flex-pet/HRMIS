@@ -473,6 +473,7 @@ html.app-gated .app,html.app-gated #hrBanner,html.app-gated .qtoast{visibility:h
 .usr-issued{border:2px solid #16A34A}.usr-temp{display:flex;align-items:center;gap:12px;margin:6px 0}.usr-temp b{font-size:26px;letter-spacing:3px;color:#14532D;background:#DCFCE7;border-radius:10px;padding:6px 14px}
 #dlg .dbx.usr-dlg{width:min(860px,96vw);max-width:none}.up-sec{border:1px solid var(--line,#d0d7e2);border-radius:10px;margin:0 0 10px;padding:8px 10px}.up-sh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.up-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;border-top:1px dashed var(--line,#e2e8f0);flex-wrap:wrap}.up-n{display:inline-flex;align-items:center;gap:8px;font-size:13px}.up-n .ic{display:inline-flex;width:16px;height:16px}.up-n .ic svg,.up-n .ic img{width:16px!important;height:16px!important}.up-opts{display:inline-flex;gap:4px}.up-o{display:inline-flex;align-items:center;gap:4px;font-size:12px;border:1px solid var(--line,#d0d7e2);border-radius:999px;padding:3px 10px;cursor:pointer}.up-o:has(input:checked).o-h{background:#F3F4F6}.up-o:has(input:checked).o-r{background:#DBEAFE;border-color:#3B82F6}.up-o:has(input:checked).o-w{background:#DCFCE7;border-color:#16A34A}.up-o input{margin:0}.up-acts{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}.up-acts label{display:inline-flex;gap:6px;align-items:center}
 #bExit{display:none!important}
+.home-hello h2.hh-q{font-size:1.15em;font-weight:600;line-height:1.5}
 </style>
 </style>
 <!-- V71: use the application state exposed by __hr and fall back to attendance/performance employee lists for dependable employee-code lookup. -->
@@ -5268,28 +5269,34 @@ function crumbHtml(){
 /* the apps cards keep their order (row by row) and each one sits right under the card above it */
 function appsMasonry(){var g=document.querySelector('#main .apps-grid');if(!g)return;g.classList.add('masonry');var row=4,gap=14;g.querySelectorAll(':scope > .app-card').forEach(function(c){c.style.gridRowEnd='auto';var h=c.getBoundingClientRect().height;c.style.gridRowEnd='span '+Math.ceil((h+gap)/row)})}
 window.addEventListener('resize',function(){clearTimeout(window.__amT);window.__amT=setTimeout(function(){try{appsMasonry()}catch(e){}},120)});
-/* ---- the home greeting: the time greeting on the first visit of each part of the day, then a different line each time you come back home ---- */
+/* ---- the home greeting: one fixed greeting for each of the 4 parts of the day ---- */
 var HELLO_FIRST=[{ar:'صباح الخير{يا}',en:'Good morning{,}'},{ar:'نهارك سعيد{يا}',en:'Good afternoon{,}'},{ar:'مساء الخير{يا}',en:'Good evening{,}'},{ar:'ليلة سعيدة{يا}',en:'Good night{,}'}];
-var HELLO_ANY=[
- {ar:'أهلاً تاني{يا}',en:'Welcome back{,}'},{ar:'منوّر{يا}',en:'Good to see you{,}'},{ar:'جاهز نكمل{يا}؟',en:'Ready to continue{,}?'},{ar:'يومك حلو{يا}',en:'Have a great day{,}'},
- {ar:'كله تمام{يا}؟',en:'All good{,}?'},{ar:'يلا بينا{يا}',en:'Let’s get going{,}'},{ar:'نوّرت البرنامج{يا}',en:'Nice to have you back{,}'},{ar:'إيه الأخبار{يا}؟',en:'What’s new{,}?'},
- {ar:'شغل موفق{يا}',en:'Good luck with today’s work{,}'},{ar:'خطوة بخطوة{يا}، وكله هيخلص',en:'Step by step{,} — it all gets done'},{ar:'الشغل في إيد أمينة{يا}',en:'Everything is in good hands{,}'},
- {ar:'مستعد للمهمة اللي جاية{يا}؟',en:'Ready for the next task{,}?'},{ar:'أهلاً بيك من تاني{يا}',en:'Hello again{,}'},{ar:'ربنا يوفقك{يا}',en:'Wishing you a productive day{,}'},{ar:'كل حاجة جاهزة{يا}',en:'Everything is ready{,}'},
- {ar:'يوم مثمر{يا}',en:'Have a productive one{,}'},{ar:'كنا مستنيينك{يا}',en:'We’ve been waiting for you{,}'},{ar:'تحب نبدأ بإيه{يا}؟',en:'Where shall we start{,}?'},{ar:'خليك فاكر تشرب مية{يا}',en:'Remember to drink some water{,}'},
- {ar:'إنجاز جديد مستنيك{يا}',en:'A new win is waiting for you{,}'},{ar:'فريقك محظوظ بيك{يا}',en:'Your team is lucky to have you{,}'},{ar:'دايماً في الخدمة{يا}',en:'Always at your service{,}'},{ar:'يلا نخلّص اللي ورانا{يا}',en:'Let’s clear the list{,}'},
- {ar:'مبسوطين إنك هنا{يا}',en:'Glad you’re here{,}'},{ar:'خد نفس عميق{يا}، وابدأ',en:'Take a deep breath{,} and let’s begin'}];
-var HELLO_SLOT=[
- [{ar:'صباح الفل{يا}',en:'Morning{,} — hope it’s a good one'},{ar:'صباح النور{يا}',en:'Bright morning{,}'},{ar:'يومك سعيد{يا}',en:'Have a happy day{,}'},{ar:'قهوتك جاهزة{يا}؟',en:'Got your coffee{,}?'},{ar:'بداية يوم موفقة{يا}',en:'Off to a great start{,}'},{ar:'صباح الإنجاز{يا}',en:'A morning full of progress{,}'}],
- [{ar:'نهارك فل{يا}',en:'Hope your day is going well{,}'},{ar:'نص اليوم عدّى{يا}، كمّل',en:'Halfway there{,} — keep going'},{ar:'خد استراحة قصيرة{يا}',en:'Take a short break{,}'},{ar:'العصرية حلوة{يا}',en:'Lovely afternoon{,}'},{ar:'لسه في وقت ننجز كتير{يا}',en:'Still plenty of time to get things done{,}'}],
- [{ar:'مساء الفل{يا}',en:'Lovely evening{,}'},{ar:'مساء النور{يا}',en:'Good evening again{,}'},{ar:'بتقفّل شغل النهارده{يا}؟',en:'Wrapping up today{,}?'},{ar:'يوم طويل{يا}؟ قرّبنا نخلص',en:'Long day{,}? Almost done'},{ar:'برافو على يوم النهارده{يا}',en:'Well done today{,}'}],
- [{ar:'لسه شغال{يا}؟ متتعبش نفسك',en:'Still working{,}? Don’t overdo it'},{ar:'سهرة سعيدة{يا}',en:'Have a nice night{,}'},{ar:'الشغل يستنى للصبح{يا}',en:'Work can wait till morning{,}'},{ar:'تصبح على خير بعد ما تخلص{يا}',en:'Good night once you’re done{,}'},{ar:'ارتاح شوية{يا}، تستاهل',en:'Get some rest{,} — you’ve earned it'}]];
-var HELLO={pick:null,away:true};
-function helloText(slot){var d=new Date(),key=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()+'|'+slot,seen='';try{seen=localStorage.getItem('suite_hello_seen')||''}catch(e){}
- if(seen!==key){try{localStorage.setItem('suite_hello_seen',key)}catch(e){}HELLO.pick=HELLO_FIRST[slot];HELLO.away=false;return HELLO.pick}
- if(HELLO.pick&&!HELLO.away)return HELLO.pick;
- var pool=HELLO_ANY.concat(HELLO_SLOT[slot]),last=-1;try{last=+localStorage.getItem('suite_hello_last')}catch(e){}var i;do{i=Math.floor(Math.random()*pool.length)}while(pool.length>1&&i===last);
- try{localStorage.setItem('suite_hello_last',String(i))}catch(e){}HELLO.pick=pool[i];HELLO.away=false;return HELLO.pick}
-function homeHello(){var h=new Date().getHours(),slot=h>=5&&h<12?0:h>=12&&h<17?1:h>=17&&h<20?2:3;
+var HELLO={away:true};
+function helloText(slot){return HELLO_FIRST[slot]}
+/* ---- weather next to the date in the home greeting (Suez, free Open-Meteo service, refreshed every 30 minutes, hidden when offline) ---- */
+var WX_LAT=29.9668,WX_LON=32.5498,WX_KEY='suite_wx_v1',WX_TTL=30*60*1000,WX={d:null,busy:false};
+try{WX.d=JSON.parse(localStorage.getItem(WX_KEY)||'null')}catch(e){}
+function wxFresh(){return WX.d&&(Date.now()-WX.d.t)<WX_TTL}
+function wxKind(c){c=+c;if(c<=1)return'clear';if(c===2)return'partly';if(c===3)return'cloud';if(c===45||c===48)return'fog';if(c>=95)return'storm';if((c>=71&&c<=77)||c===85||c===86)return'snow';return'rain'}
+function wxDesc(c){c=+c;var M={0:['صافي','Clear'],1:['صافي غالباً','Mostly clear'],2:['غائم جزئياً','Partly cloudy'],3:['غائم','Cloudy'],45:['ضباب','Fog'],48:['ضباب','Fog'],51:['رذاذ خفيف','Light drizzle'],53:['رذاذ','Drizzle'],55:['رذاذ كثيف','Heavy drizzle'],56:['رذاذ متجمد','Freezing drizzle'],57:['رذاذ متجمد','Freezing drizzle'],61:['مطر خفيف','Light rain'],63:['مطر','Rain'],65:['مطر غزير','Heavy rain'],66:['مطر متجمد','Freezing rain'],67:['مطر متجمد','Freezing rain'],71:['ثلج خفيف','Light snow'],73:['ثلج','Snow'],75:['ثلج كثيف','Heavy snow'],77:['حبيبات ثلج','Snow grains'],80:['زخات مطر خفيفة','Light showers'],81:['زخات مطر','Showers'],82:['زخات مطر غزيرة','Heavy showers'],85:['زخات ثلج','Snow showers'],86:['زخات ثلج','Snow showers'],95:['عاصفة رعدية','Thunderstorm'],96:['عاصفة رعدية وبرد','Thunderstorm with hail'],99:['عاصفة رعدية وبرد','Thunderstorm with hail']};var m=M[c]||['',''];return LANG==='ar'?m[0]:m[1]}
+function wxIcon(kind,day){
+ var cl='<path d="M15 38h20a8 8 0 0 0 0-16 11 11 0 0 0-21-2 9 9 0 0 0 1 18z" fill="url(#hhCl)"/>',
+  def='<defs><linearGradient id="hhCl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1F5F9"/><stop offset="1" stop-color="#94A3B8"/></linearGradient></defs>',
+  sv=function(x){return '<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">'+def+x+'</svg>'};
+ if(kind==='partly')return sv((day?'<g stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"><path d="M17 4v4M6 9l3 3M28 9l-3 3M3 20h4"/></g><circle cx="17" cy="19" r="8" fill="#FBBF24"/>':'<path d="M20 5a11 11 0 1 0 9 17A9 9 0 0 1 20 5z" fill="#818CF8"/>')+'<g transform="translate(4 4)">'+cl+'</g>');
+ if(kind==='cloud')return sv('<g transform="translate(0 -8) scale(.85)" opacity=".75">'+cl+'</g><g transform="translate(3 4)">'+cl+'</g>');
+ if(kind==='fog')return sv('<g transform="translate(0 -6)">'+cl+'</g><path d="M8 38h32M12 43h24" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>');
+ if(kind==='rain')return sv('<g transform="translate(0 -8)">'+cl+'</g><g stroke="#3B82F6" stroke-width="3" stroke-linecap="round"><path d="M16 35l-2 5M24 35l-2 5M32 35l-2 5"/></g>');
+ if(kind==='snow')return sv('<g transform="translate(0 -8)">'+cl+'</g><g fill="#60A5FA"><circle cx="15" cy="38" r="2"/><circle cx="24" cy="42" r="2"/><circle cx="33" cy="38" r="2"/></g>');
+ if(kind==='storm')return sv('<g transform="translate(0 -8)">'+cl+'</g><path d="M25 31l-6 9h5l-3 7 8-10h-5l3-6z" fill="#FACC15"/>');
+ return ''}
+function wxLine(){if(!WX.d)return '';var t=Math.round(WX.d.temp),ds=wxDesc(WX.d.code);return ' · '+(LANG==='ar'?'السويس':'Suez')+' '+t+'°'+(ds?' · '+ds:'')}
+function wxFetch(force){if(WX.busy||(!force&&wxFresh()))return;if(typeof fetch!=='function')return;WX.busy=true;
+ fetch('https://api.open-meteo.com/v1/forecast?latitude='+WX_LAT+'&longitude='+WX_LON+'&current=temperature_2m,weather_code,is_day&timezone=Africa%2FCairo').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var c=j&&j.current;if(!c||c.temperature_2m==null)throw 0;
+  WX.d={t:Date.now(),temp:+c.temperature_2m,code:+c.weather_code,day:c.is_day?1:0};try{localStorage.setItem(WX_KEY,JSON.stringify(WX.d))}catch(e){}wxPaint()}).catch(function(){}).then(function(){WX.busy=false})}
+function wxPaint(){try{var h=document.querySelector('.home-hello');if(!h)return;var tmp=document.createElement('div');tmp.innerHTML=homeHello(true);var n=tmp.firstChild;if(n)h.parentNode.replaceChild(n,h)}catch(e){}}
+setInterval(function(){try{if(document.querySelector('.home-hello'))wxFetch(false)}catch(e){}},5*60*1000);
+function homeHello(noFetch){var h=new Date().getHours(),slot=h>=5&&h<12?0:h>=12&&h<17?1:h>=17&&h<20?2:3;
  var g=helloText(slot);
  var nm='';try{if(APP.me){var _w=wfd(),_e=_w&&_w.emps?_w.emps.filter(function(x){return String(x.code)===String(APP.me.code)})[0]:null;nm=_e?(LANG==='ar'?(_e.nameAr||_e.name):(_e.name||_e.nameAr)):APP.me.name}else nm=(HRA&&HRA.me&&HRA.me.name)||ENT.user||''}catch(e){}nm=String(nm||'').trim().split(/\s+/)[0]||'';
  var d=new Date().toLocaleDateString(LANG==='ar'?'ar-EG-u-nu-latn':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -5298,7 +5305,8 @@ function homeHello(){var h=new Date().getHours(),slot=h>=5&&h<12?0:h>=12&&h<17?1
   /* sun */ '<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><defs><radialGradient id="hhSun" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#FFE066"/><stop offset="1" stop-color="#F59E0B"/></radialGradient></defs><g stroke="#F59E0B" stroke-width="3" stroke-linecap="round"><path d="M24 4v5M24 39v5M4 24h5M39 24h5M9.9 9.9l3.5 3.5M34.6 34.6l3.5 3.5M9.9 38.1l3.5-3.5M34.6 13.4l3.5-3.5"/></g><circle cx="24" cy="24" r="10" fill="url(#hhSun)"/></svg>',
   /* sunset */ '<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><defs><linearGradient id="hhSet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FB7185"/><stop offset="1" stop-color="#C2410C"/></linearGradient></defs><path d="M10 34a14 14 0 0 1 28 0z" fill="url(#hhSet)"/><g stroke="#F97316" stroke-width="3" stroke-linecap="round"><path d="M24 10v4M12 18l2.5 2.5M36 18l-2.5 2.5"/></g><path d="M4 38h40" stroke="#7C3AED" stroke-width="3" stroke-linecap="round"/><path d="M12 43h24" stroke="#A855F7" stroke-width="3" stroke-linecap="round"/></svg>',
   /* night */ '<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><defs><linearGradient id="hhMoon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A5B4FC"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs><path d="M30 6a17 17 0 1 0 12 26A14 14 0 0 1 30 6z" fill="url(#hhMoon)"/><path d="M37 9l1.2 2.6 2.8.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4z" fill="#FCD34D"/><circle cx="43" cy="20" r="1.5" fill="#FCD34D"/></svg>'][slot];
- var line=LANG==='ar'?g.ar:g.en;line=line.replace('{يا}',nm?' يا '+nm:'').replace('{,}',nm?', '+nm:'');return '<div class="home-hello"><span class="hh-ic">'+ic+'</span><div><h2>'+esc(line)+'</h2><span>'+esc(d)+'</span></div></div>'}
+ if(!noFetch)wxFetch(false);var wxOld=WX.d&&(Date.now()-WX.d.t)<3*3600*1000;if(wxOld){var k=wxKind(WX.d.code);if(k!=='clear'){var wi=wxIcon(k,slot===3?0:WX.d.day);if(wi)ic=wi}}
+ var line=LANG==='ar'?g.ar:g.en;line=line.replace('{يا}',nm?' يا '+nm:'').replace('{,}',nm?', '+nm:'');return '<div class="home-hello"><span class="hh-ic">'+ic+'</span><div><h2'+(g.q?' class="hh-q"':'')+'>'+esc(line)+'</h2><span>'+esc(d)+(wxOld?'<bdi class="hh-wx">'+esc(wxLine())+'</bdi>':'')+'</span></div></div>'}
 function appsHtml(){
   var secs=navSecs(),g=STATE.appsGroup||'';
   return '<div class="apps-wrap">'+homeHello()+'<div class="apps-hd"><h2>'+esc(L('التطبيقات','Apps'))+'</h2></div><div class="apps-grid">'+
