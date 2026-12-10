@@ -533,6 +533,7 @@ html.app-gated .app,html.app-gated #hrBanner,html.app-gated .qtoast{visibility:h
 .app-pm::after{transform:rotate(90deg)}.app-card.open .app-pm::after{transform:rotate(0deg)}
 .app-tg:hover .app-pm{border-color:var(--brand2,#0f766e);color:var(--brand2,#0f766e)}
 .app-card:not(.open) h3{margin-bottom:0}.app-items[hidden]{display:none!important}
+.app-gic{flex:0 0 30px;width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;color:var(--gc);background:color-mix(in srgb,var(--gc) 13%,transparent);border:1px solid color-mix(in srgb,var(--gc) 25%,transparent)}
 </style>
 </style>
 <!-- V71: use the application state exposed by __hr and fall back to attendance/performance employee lists for dependable employee-code lookup. -->
@@ -5370,7 +5371,7 @@ function homeHello(noFetch){var h=new Date().getHours(),slot=h>=5&&h<12?0:h>=12&
 function appsHtml(){
   var secs=navSecs(),g=STATE.appsGroup||'';
   return '<div class="apps-wrap">'+'<div class="home-top">'+homeHello()+dayCardHtml()+'</div>'+favCardHtml()+'<div class="apps-hd"><h2>'+esc(L('التطبيقات','Apps'))+'</h2></div><div class="apps-grid">'+
-    secs.map(function(sc){var op=appsOpenHas(sc.id)||g===sc.id;return '<section class="app-card'+(g===sc.id?' hl':'')+(op?' open':'')+'" id="app-'+esc(sc.id)+'"><h3><button type="button" class="app-tg" data-apptg="'+esc(sc.id)+'" aria-expanded="'+(op?'true':'false')+'"><span class="app-tt">'+esc(sc.title)+'</span><span class="app-pm" aria-hidden="true"></span></button></h3><div class="app-items"'+(op?'':' hidden')+'>'+
+    secs.map(function(sc){var op=appsOpenHas(sc.id)||g===sc.id;return '<section class="app-card'+(g===sc.id?' hl':'')+(op?' open':'')+'" id="app-'+esc(sc.id)+'"><h3><button type="button" class="app-tg" data-apptg="'+esc(sc.id)+'" aria-expanded="'+(op?'true':'false')+'">'+appGrpIcon(sc.id)+'<span class="app-tt">'+esc(sc.title)+'</span><span class="app-pm" aria-hidden="true"></span></button></h3><div class="app-items"'+(op?'':' hidden')+'>'+
       sc.items.map(function(it){return '<button type="button" data-act="nav" data-v="'+esc(it[0])+'"><span class="ic">'+it[2]+'</span><span>'+esc(it[1])+'</span>'+favStar(it[0])+'</button>'}).join('')+'</div></section>'}).join('')+'</div></div>'}
 /* ---- global search ---- */
 var CMDK={open:false,q:'',sel:0,items:[]};
@@ -6317,6 +6318,20 @@ function appsOpenHas(id){return appsOpenList().indexOf(String(id))>=0}
 document.addEventListener('click',function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest('[data-apptg]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();
  var id=b.getAttribute('data-apptg'),card=b.closest('.app-card'),a=appsOpenList(),k=a.indexOf(id),open=k<0;if(open)a.push(id);else a.splice(k,1);try{localStorage.setItem(appsOpenKey(),JSON.stringify(a))}catch(e){}
  if(card){card.classList.toggle('open',open);var it=card.querySelector('.app-items');if(it)it.hidden=!open}b.setAttribute('aria-expanded',open?'true':'false');try{appsMasonry()}catch(e){}},true);
+/* ---- a coloured icon for each home list title ---- */
+var APP_GRP_IC={
+ workspace:['#2563EB','<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>'],
+ orgmp:['#7C3AED','<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/>'],
+ people:['#0EA5E9','<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'],
+ recruit:['#DB2777','<circle cx="10" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 9-5.2"/><circle cx="17.5" cy="17.5" r="3"/><path d="M21.5 21.5l-1.8-1.8"/>'],
+ timepay:['#F59E0B','<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>'],
+ payroll:['#16A34A','<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>'],
+ development:['#EA580C','<path d="M12 2l2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 17l-5.9 3.2 1.3-6.6L2.5 9l6.6-.8z"/>'],
+ hrtools:['#DC2626','<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>'],
+ portal:['#0D9488','<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/><circle cx="12" cy="9" r="2.5"/><path d="M8.5 14.5a4 4 0 0 1 7 0"/>'],
+ reports:['#475569','<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>']};
+function appGrpIcon(id){var x=APP_GRP_IC[id]||['#64748B','<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'];
+ return '<span class="app-gic" style="--gc:'+x[0]+'"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+x[1]+'</svg></span>'}
 function $(s){return document.querySelector(s)}
 function busy(msg){var b=$('#busy');if(msg==null){b.style.display='none';return}b.style.display='flex';$('#busyMsg').textContent=msg;return new Promise(function(r){setTimeout(r,40)})}
 async function filesFromHandle(h){var out=[];for await (var e of h.entries()){if(e[1].kind==='file'&&/\.(xlsx|xlsm)$/i.test(e[0])){try{out.push(await e[1].getFile())}catch(x){}}}return out}
