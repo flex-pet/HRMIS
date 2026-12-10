@@ -6452,7 +6452,7 @@ function vMpunch(){if(!daySrvOn())return '<h2>'+esc(L('بصمة الموبايل
  if(appIsSuper())h+=mphCfgHtml();
  return h}
 function mphJoin(v){return Array.isArray(v)?v.join(', '):String(v==null?'':v)}
-function mphCfgHtml(){var c=MPH.cfg,h='<section class="card mph-cfg"><div class="mph-cfg-h"><h3 style="margin:0">'+esc(L('إعدادات البصمة من الموبايل','Mobile clock-in settings'))+'</h3><button class="mini" data-mph="cfgtoggle">'+esc(MPH.cfgOpen?L('إخفاء','Hide'):L('عرض','Show'))+'</button></div>';
+function mphCfgHtml(){var c=MPH.cfg,h='<section class="card mph-cfg" data-nodraft="1"><div class="mph-cfg-h"><h3 style="margin:0">'+esc(L('إعدادات البصمة من الموبايل','Mobile clock-in settings'))+'</h3><button class="mini" data-mph="cfgtoggle">'+esc(MPH.cfgOpen?L('إخفاء','Hide'):L('عرض','Show'))+'</button></div>';
  if(!MPH.cfgOpen)return h+'<p class="sub" style="margin:6px 0 0">'+(c?esc((c.on?L('شغّالة','On'):L('مقفولة','Off'))+' · '+L('المواقع: ','Sites: ')+(c.sites||[]).length+(MPH.eligible!=null?' · '+L('الموظفين المسموح لهم: ','Allowed employees: ')+MPH.eligible:'')):esc(MPH.cfgErr||L('جاري التحميل…','Loading…')))+'</p></section>';
  if(!c)return h+'<p class="sub">'+esc(MPH.cfgErr||L('جاري التحميل…','Loading…'))+'</p></section>';
  var sites=(c.sites||[]);
