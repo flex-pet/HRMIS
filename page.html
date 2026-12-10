@@ -474,6 +474,58 @@ html.app-gated .app,html.app-gated #hrBanner,html.app-gated .qtoast{visibility:h
 #dlg .dbx.usr-dlg{width:min(860px,96vw);max-width:none}.up-sec{border:1px solid var(--line,#d0d7e2);border-radius:10px;margin:0 0 10px;padding:8px 10px}.up-sh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.up-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;border-top:1px dashed var(--line,#e2e8f0);flex-wrap:wrap}.up-n{display:inline-flex;align-items:center;gap:8px;font-size:13px}.up-n .ic{display:inline-flex;width:16px;height:16px}.up-n .ic svg,.up-n .ic img{width:16px!important;height:16px!important}.up-opts{display:inline-flex;gap:4px}.up-o{display:inline-flex;align-items:center;gap:4px;font-size:12px;border:1px solid var(--line,#d0d7e2);border-radius:999px;padding:3px 10px;cursor:pointer}.up-o:has(input:checked).o-h{background:#F3F4F6}.up-o:has(input:checked).o-r{background:#DBEAFE;border-color:#3B82F6}.up-o:has(input:checked).o-w{background:#DCFCE7;border-color:#16A34A}.up-o input{margin:0}.up-acts{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}.up-acts label{display:inline-flex;gap:6px;align-items:center}
 #bExit{display:none!important}
 .home-hello h2.hh-q{font-size:1.15em;font-weight:600;line-height:1.5}
+.app-items button{position:relative;padding-inline-end:30px}
+.fav-st{position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);display:inline-flex;padding:3px;border-radius:6px;opacity:0;transition:opacity .15s;cursor:pointer}
+.fav-st svg{fill:none;stroke:#94a3b8;stroke-width:1.8;stroke-linejoin:round}
+.app-items button:hover .fav-st,.fav-chip:hover .fav-st,.fav-st:focus{opacity:1}.fav-st:hover{background:rgba(245,158,11,.12)}.fav-st:hover svg{stroke:#F59E0B}
+.fav-st.on{opacity:1}.fav-st.on svg,.fav-h svg,.fav-crumb.on svg{fill:#FBBF24;stroke:#F59E0B}
+.fav-card{margin-bottom:14px}.fav-card h3 .fav-tip{margin-inline-start:auto;font-size:11px;font-weight:400;color:var(--muted)}
+.fav-h{display:inline-flex}.fav-h svg{width:16px;height:16px}
+.fav-items{display:flex;flex-wrap:wrap;gap:8px}
+.fav-chip{position:relative;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface2,#f8fafc);color:inherit;font:inherit;font-size:13px;padding-block:7px;padding-inline:10px 32px;border-radius:10px;cursor:pointer}
+.fav-chip:hover{border-color:var(--brand2,#0f766e)}.fav-chip .ic{display:inline-flex;width:18px;height:18px}.fav-chip .ic svg{width:18px;height:18px}
+.fav-chip.dragging{opacity:.45}.fav-chip.over{outline:2px dashed var(--brand2,#0f766e);outline-offset:2px}
+.nav-fav-h{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;opacity:.85;padding:8px 10px 4px}
+.fav-crumb{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:transparent;color:var(--muted,#64748b);font:inherit;font-size:12px;padding:3px 9px;border-radius:8px;cursor:pointer}
+.fav-crumb svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}.fav-crumb:hover{color:#B45309;border-color:#F59E0B}.fav-crumb.on{color:#B45309;border-color:#FCD34D;background:#FFFBEB}
+.home-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:4px 0 16px}.home-top .home-hello{margin:0;flex:1 1 300px}
+.day-card{flex:0 1 440px;min-width:300px;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:10px 12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.day-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}.day-h b{font-size:14px}.day-h .day-n{flex:1;font-size:12px;color:var(--muted)}
+.day-empty{font-size:12.5px;color:var(--muted);padding:6px 2px 4px}
+.day-list{display:flex;flex-direction:column;gap:2px;max-height:228px;overflow:auto}
+.day-it{display:flex;align-items:center;gap:9px;padding:6px 6px;border-radius:9px;border:1px solid transparent;position:relative}
+.day-it.go{cursor:pointer}.day-it.go:hover{background:var(--surface2,#f1f5f9)}
+.day-it.next{background:#EFF6FF;border-color:#BFDBFE}.day-it.late .day-tm{color:#B91C1C}
+.day-it.done .day-tt{text-decoration:line-through;opacity:.55}.day-it.done .day-tm{opacity:.5}
+.day-ck{flex:0 0 18px;width:18px;height:18px;border:2px solid #94A3B8;border-radius:5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;background:#fff}
+.day-ck:hover{border-color:var(--brand2,#0f766e)}.day-ck.on{background:var(--brand2,#0f766e);border-color:var(--brand2,#0f766e)}.day-ck.on::after{content:'';width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.day-tm{flex:0 0 auto;min-width:62px;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap}
+.day-bd{flex:1;min-width:0;display:flex;flex-direction:column}.day-tt{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day-meta{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);flex-wrap:wrap}
+.day-sc{display:inline-flex;align-items:center;gap:3px}.day-sc .ic{display:inline-flex;width:12px;height:12px}.day-sc .ic svg{width:12px;height:12px}
+.day-in{color:#1D4ED8;font-weight:600}.day-late{color:#B91C1C;font-weight:600}
+.day-ed{opacity:0;cursor:pointer;padding:2px 6px;border-radius:6px;font-size:13px;color:var(--muted)}.day-it:hover .day-ed{opacity:1}.day-ed:hover{background:rgba(0,0,0,.06)}
+.day-dlg{width:min(560px,94vw)!important}
+.day-f{display:flex;flex-direction:column;gap:10px}.day-row{display:flex;flex-direction:column;gap:4px;font-size:12.5px}.day-row>span{font-weight:600;color:var(--muted)}
+.day-row input,.day-row select{font:inherit;font-size:13.5px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:inherit}
+.day-row small{color:var(--muted);font-size:11px}.day-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.day-sep{font-weight:700;font-size:13px;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
+.day-wd{display:flex;flex-wrap:wrap;gap:6px}.day-wdl{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;cursor:pointer;font-size:12.5px}.day-wdl input{display:none}.day-wdl.on{background:var(--brand2,#0f766e);border-color:var(--brand2,#0f766e);color:#fff}
+.day-err{color:#B91C1C;font-size:12.5px;min-height:1em}.day-act{display:flex;gap:8px;align-items:center}.day-act .day-del{margin-inline-start:auto;color:#B91C1C}
+.day-mgr{margin:10px 0 14px}.day-mgr-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+#dayToasts{position:fixed;bottom:16px;inset-inline-end:16px;z-index:99990;display:flex;flex-direction:column;gap:10px;width:min(360px,92vw)}
+.day-toast{background:var(--surface,#fff);color:inherit;border:1px solid #BFDBFE;border-inline-start:4px solid #2563EB;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.22);padding:10px 12px;animation:dtIn .25s ease-out}
+@keyframes dtIn{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+.dt-h{display:flex;align-items:center;gap:8px}.dt-h b{flex:1;font-size:14px}.dt-x{border:0;background:transparent;font-size:18px;cursor:pointer;color:var(--muted);line-height:1}
+.dt-b{font-size:12.5px;color:var(--muted);margin:4px 0 8px}.dt-a{display:flex;gap:6px;flex-wrap:wrap}
+@media (max-width:700px){.day-card{flex:1 1 100%;min-width:0}.day-2{grid-template-columns:1fr}}
+
+.day-by{color:#7C3AED;font-weight:600}.day-ro{background:#F5F3FF;border:1px solid #DDD6FE;color:#5B21B6;border-radius:8px;padding:8px 10px;font-size:12.5px}
+.day-recs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px}.day-recs>span{color:var(--muted);font-weight:600}.day-recs b{font-weight:500;background:var(--surface2,#f1f5f9);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.day-chk{display:inline-flex!important;align-items:center;gap:6px;font-weight:400!important;color:inherit!important;padding-top:8px}.day-where{margin-inline-start:auto;font-size:11px;color:var(--muted)}.day-act .day-del+.day-where{margin-inline-start:12px}
+.day-tvbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0}.day-rep{color:var(--muted);font-size:11px}
+.day-imp{background:#FFFBEB;border:1px solid #FCD34D;border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:13px}
+.day-tbl tr.t-late td:first-child{border-inline-start:3px solid #DC2626}.day-tbl tr.t-done td,.day-tbl tr.t-ended td{opacity:.6}
 </style>
 </style>
 <!-- V71: use the application state exposed by __hr and fall back to attendance/performance employee lists for dependable employee-code lookup. -->
@@ -2104,7 +2156,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='2026-12-10f';
+var HRA_CODE_EXPECTED='2026-12-10g';
 document.addEventListener('input',function(ev){var t=ev.target;if(t&&t.id==='ps_acc_q'){PS.q=t.value;var q=PS.q.trim().toLowerCase();document.querySelectorAll('#ps_acc_tb tr').forEach(function(tr){tr.style.display=!q||tr.getAttribute('data-s').indexOf(q)>=0?'':'none'})}});
 document.addEventListener('change',function(ev){var t=ev.target;if(t&&t.id==='ps_acc_f'){PS.accF=t.value;render()}});
 /* ----- Portal settings: backups, audit log, e-mails ----- */
@@ -4695,6 +4747,7 @@ document.addEventListener('change',function(ev){var el=ev.target;if(!el)return;i
     var ty=String(el.type||'').toLowerCase();
     if(/^(password|file|hidden|button|submit|reset|image|search)$/.test(ty))return '';
     if(/pin|pass|secret|otp|token|^cl_|^hra_/i.test((el.id||'')+' '+(el.name||'')))return '';
+    if(el.closest&&el.closest('[data-nodraft]'))return '';
     if(!formBox(el))return '';
     var k='';
     if(el.id)k='#'+el.id;
@@ -5309,9 +5362,9 @@ function homeHello(noFetch){var h=new Date().getHours(),slot=h>=5&&h<12?0:h>=12&
  var line=LANG==='ar'?g.ar:g.en;line=line.replace('{يا}',nm?' يا '+nm:'').replace('{,}',nm?', '+nm:'');return '<div class="home-hello"><span class="hh-ic">'+ic+'</span><div><h2'+(g.q?' class="hh-q"':'')+'>'+esc(line)+'</h2><span>'+esc(d)+(wxOld?'<bdi class="hh-wx">'+esc(wxLine())+'</bdi>':'')+'</span></div></div>'}
 function appsHtml(){
   var secs=navSecs(),g=STATE.appsGroup||'';
-  return '<div class="apps-wrap">'+homeHello()+'<div class="apps-hd"><h2>'+esc(L('التطبيقات','Apps'))+'</h2></div><div class="apps-grid">'+
+  return '<div class="apps-wrap">'+'<div class="home-top">'+homeHello()+dayCardHtml()+'</div>'+favCardHtml()+'<div class="apps-hd"><h2>'+esc(L('التطبيقات','Apps'))+'</h2></div><div class="apps-grid">'+
     secs.map(function(sc){return '<section class="app-card'+(g===sc.id?' hl':'')+'" id="app-'+esc(sc.id)+'"><h3>'+esc(sc.title)+'<span class="n">'+sc.items.length+'</span></h3><div class="app-items">'+
-      sc.items.map(function(it){return '<button type="button" data-act="nav" data-v="'+esc(it[0])+'"><span class="ic">'+it[2]+'</span><span>'+esc(it[1])+'</span></button>'}).join('')+'</div></section>'}).join('')+'</div></div>'}
+      sc.items.map(function(it){return '<button type="button" data-act="nav" data-v="'+esc(it[0])+'"><span class="ic">'+it[2]+'</span><span>'+esc(it[1])+'</span>'+favStar(it[0])+'</button>'}).join('')+'</div></section>'}).join('')+'</div></div>'}
 /* ---- global search ---- */
 var CMDK={open:false,q:'',sel:0,items:[]};
 function cmdkNorm(t){return String(t==null?'':t).toLowerCase().replace(/[ً-ٟـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim()}
@@ -5975,6 +6028,281 @@ document.addEventListener('click',function(ev){var el=ev.target.closest&&ev.targ
 });
 document.addEventListener('change',function(ev){var t=ev.target;if(!t||t.id!=='up_tpl'||!t.value)return;var tp=(USR.d&&USR.d.templates||{})[t.value];if(!tp)return;var box=document.querySelector('#dlgB .usr-perm');if(!box)return;box.querySelectorAll('input[type=radio]').forEach(function(r){var k=r.name.slice(3),want=(tp.v||{})[k]||'h';r.checked=r.value===want});box.querySelectorAll('[data-upa]').forEach(function(c){c.checked=!!((tp.a||{})[c.getAttribute('data-upa')])})});
 
+/* ---- favorites: each user's own list of screens, kept on this device only (under the signed-in code) ---- */
+var FAV_STAR='<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z"/></svg>';
+function favKey(){var c='local';try{if(APP.me&&APP.me.code)c=String(APP.me.code)}catch(e){}return 'suite_favs_v1_'+c}
+function favRaw(){try{var a=JSON.parse(localStorage.getItem(favKey())||'[]');return Array.isArray(a)?a.map(String):[]}catch(e){return []}}
+function favSave(a){try{localStorage.setItem(favKey(),JSON.stringify(a))}catch(e){}}
+function favItems(){var map={};try{navSecs().forEach(function(sc){sc.items.forEach(function(it){if(!map[it[0]])map[it[0]]=it})})}catch(e){}
+ return favRaw().map(function(v){return map[v]}).filter(Boolean)}
+function favHas(v){return favRaw().indexOf(String(v))>=0}
+function favToggle(v){v=String(v);var a=favRaw(),k=a.indexOf(v);if(k>=0)a.splice(k,1);else a.push(v);favSave(a);try{render()}catch(e){}}
+function favStar(v){var on=favHas(v);return '<span class="fav-st'+(on?' on':'')+'" data-favv="'+esc(v)+'" role="button" title="'+esc(on?L('شيل من المفضلة','Remove from favorites'):L('ضيف للمفضلة','Add to favorites'))+'">'+FAV_STAR+'</span>'}
+function favCardHtml(){var it=favItems();if(!it.length)return '';
+ return '<section class="app-card fav-card"><h3><span class="fav-h">'+FAV_STAR+'</span>'+esc(L('المفضلة','Favorites'))+'<span class="n">'+it.length+'</span><span class="fav-tip">'+esc(L('اسحب لتغيير الترتيب','Drag to reorder'))+'</span></h3><div class="fav-items">'+
+  it.map(function(x){return '<button type="button" class="fav-chip" draggable="true" data-act="nav" data-v="'+esc(x[0])+'" data-favd="'+esc(x[0])+'"><span class="ic">'+x[2]+'</span><span>'+esc(x[1])+'</span>'+favStar(x[0])+'</button>'}).join('')+'</div></section>'}
+function favNavHtml(){var it=favItems();if(!it.length)return '';var cur=STATE.view;try{cur=navCurOf(STATE.view)}catch(e){}
+ return '<section class="nav-group open nav-fav"><div class="nav-fav-h"><span class="fav-h">'+FAV_STAR+'</span>'+esc(L('المفضلة','Favorites'))+'</div><div class="nav-group-items">'+
+  it.map(function(d){return '<button class="nav'+(cur===d[0]?' on':'')+'" data-act="nav" data-v="'+esc(d[0])+'"><span class="ic">'+d[2]+'</span><span>'+esc(d[1])+'</span></button>'}).join('')+'</div></section>'}
+var __navHtmlFav=navHtml;navHtml=function(){var h=__navHtmlFav.apply(this,arguments);try{return favNavHtml()+h}catch(e){return h}};
+var __crumbHtmlFav=crumbHtml;crumbHtml=function(){var h=__crumbHtmlFav.apply(this,arguments);if(!h)return h;try{var f=navFind(STATE.view);if(!f)return h;var v=f.item[0],on=favHas(v);
+ return h.replace(/<\/nav>$/,'<span class="sp"></span><button type="button" class="fav-crumb'+(on?' on':'')+'" data-favv="'+esc(v)+'">'+FAV_STAR+'<span>'+esc(on?L('في المفضلة','In favorites'):L('ضيف للمفضلة','Add to favorites'))+'</span></button></nav>')}catch(e){return h}};
+document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closest&&ev.target.closest('[data-favv]');if(!t)return;ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();favToggle(t.getAttribute('data-favv'))},true);
+var FAV_DRAG=null;
+document.addEventListener('dragstart',function(ev){var c=ev.target&&ev.target.closest&&ev.target.closest('[data-favd]');if(!c)return;FAV_DRAG=c.getAttribute('data-favd');c.classList.add('dragging');try{ev.dataTransfer.effectAllowed='move';ev.dataTransfer.setData('text/plain',FAV_DRAG)}catch(e){}});
+document.addEventListener('dragover',function(ev){if(!FAV_DRAG)return;var c=ev.target&&ev.target.closest&&ev.target.closest('[data-favd]');if(!c)return;ev.preventDefault();document.querySelectorAll('.fav-chip.over').forEach(function(x){x.classList.remove('over')});if(c.getAttribute('data-favd')!==FAV_DRAG)c.classList.add('over')});
+document.addEventListener('drop',function(ev){if(!FAV_DRAG)return;var c=ev.target&&ev.target.closest&&ev.target.closest('[data-favd]');if(!c)return;ev.preventDefault();var to=c.getAttribute('data-favd'),a=favRaw(),f=a.indexOf(FAV_DRAG),t=a.indexOf(to);
+ if(f>=0&&t>=0&&f!==t){a.splice(f,1);a.splice(t,0,FAV_DRAG);favSave(a)}FAV_DRAG=null;try{render()}catch(e){}});
+document.addEventListener('dragend',function(){if(!FAV_DRAG)return;FAV_DRAG=null;document.querySelectorAll('.fav-chip.dragging,.fav-chip.over').forEach(function(x){x.classList.remove('dragging','over')})});
+/* ---- "My day" card next to the greeting + "My tasks": timed tasks with reminders and repeats over a period.
+   Signed in to the HR program: the tasks live on the portal service (AppTasks), so they follow the user to any device,
+   and the super admin can give tasks to other users. Not signed in: they stay on this device. ---- */
+var DAY_WD=[['الأحد','Sun'],['الاثنين','Mon'],['الثلاثاء','Tue'],['الأربعاء','Wed'],['الخميس','Thu'],['الجمعة','Fri'],['السبت','Sat']];
+var DAYS={list:[],users:[],me:'',at:0,busy:false,err:''},DAYF={},TV={f:'today',owner:''};
+function dayMe(){try{if(APP.me&&APP.me.code)return String(APP.me.code)}catch(e){}return 'local'}
+function daySrvOn(){try{return !!(APP.me&&(HRA.token||appTokGet()))}catch(e){return false}}
+function dayKey(){return 'suite_day_v1_'+dayMe()}
+function dayLoad(){try{var a=JSON.parse(localStorage.getItem(dayKey())||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
+function daySave(a){try{localStorage.setItem(dayKey(),JSON.stringify(a))}catch(e){alert(L('تعذّر الحفظ في المتصفح: ','Could not save in the browser: ')+(e&&e.message||e))}}
+function dayStr(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function dayParse(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null}
+function dayDiff(a,b){return Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/864e5)}
+function dayFmt(s){var d=dayParse(s);return d?('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear():''}
+function dayHit(t,d){var r=t.rep||{type:'once'},st=dayParse(t.start);if(!st)return false;var n=dayDiff(st,d);if(n<0)return false;var w=d.getDay();
+ switch(r.type){case 'once':return n===0;case 'daily':return true;case 'workdays':return w<=4;case 'weekly':return (r.days||[]).indexOf(w)>=0;
+  case 'every':var k=Math.max(1,+r.n||1);return n%k===0;
+  case 'monthly':var dom=Math.max(1,Math.min(31,+r.dom||1)),last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();return d.getDate()===Math.min(dom,last)}return false}
+function dayOccurs(t,d){if(!t||t.paused)return false;var st=dayParse(t.start);if(!st||!dayHit(t,d))return false;var e=t.end||{type:'never'};
+ if(e.type==='date'){var ed=dayParse(e.date);if(ed&&dayDiff(ed,d)>0)return false}
+ if(e.type==='count'&&(t.rep||{}).type!=='once'){var lim=Math.max(1,+e.count||1),c=0,x=new Date(st.getTime()),n=dayDiff(st,d);if(n>3700)return false;
+  for(var i=0;i<=n;i++){if(dayHit(t,x))c++;x.setDate(x.getDate()+1)}if(c>lim)return false}
+ return true}
+function dayNext(t,from){var d=new Date((from||new Date()).getTime());d.setHours(0,0,0,0);for(var i=0;i<800;i++){if(dayOccurs(t,d))return dayStr(d);d.setDate(d.getDate()+1)}return ''}
+function dayMin(hm){var m=/^(\d{1,2}):(\d{2})/.exec(hm||'');return m?(+m[1])*60+(+m[2]):null}
+function dayTime(hm){var m=dayMin(hm);if(m==null)return L('أي وقت','Any time');var h=Math.floor(m/60),mi=m%60;if(LANG==='ar'){var h12=h%12||12;return h12+':'+('0'+mi).slice(-2)+(h<12?' ص':' م')}return ('0'+h).slice(-2)+':'+('0'+mi).slice(-2)}
+function dayArN(n,one,two,few,many){return n===1?one:n===2?two:(n>=3&&n<=10?n+' '+few:n+' '+many)}
+function dayMinTxt(n){return LANG==='ar'?dayArN(n,'دقيقة','دقيقتين','دقايق','دقيقة'):n+' min'}
+function dayIn(min){if(min<60)return dayMinTxt(min);var h=Math.floor(min/60),m=min%60;return (LANG==='ar'?dayArN(h,'ساعة','ساعتين','ساعات','ساعة'):h+' h')+(m?L(' و',' ')+dayMinTxt(m):'')}
+function dayScreens(){var out=[];try{navSecs().forEach(function(sc){sc.items.forEach(function(it){out.push({v:it[0],t:it[1],ic:it[2],g:sc.title})})})}catch(e){}return out}
+function dayScreen(v){if(!v)return null;var a=dayScreens();for(var i=0;i<a.length;i++)if(a[i].v===v)return a[i];return null}
+function dayRepText(t){var r=t.rep||{type:'once'},s='';
+ if(r.type==='once')return L('مرة واحدة ','Once on ')+dayFmt(t.start);
+ if(r.type==='daily')s=L('كل يوم','Every day');else if(r.type==='workdays')s=L('أيام الشغل (الأحد للخميس)','Workdays (Sun–Thu)');
+ else if(r.type==='weekly')s=L('كل ','Every ')+(r.days||[]).slice().sort().map(function(i){return L(DAY_WD[i][0],DAY_WD[i][1])}).join(L(' و',', '));
+ else if(r.type==='every')s=L('كل ','Every ')+(+r.n||1)+L(' أيام',' days');else if(r.type==='monthly')s=L('يوم ','Day ')+(+r.dom||1)+L(' من كل شهر',' of every month');
+ var e=t.end||{type:'never'};if(e.type==='date'&&e.date)s+=L(' لحد ',' until ')+dayFmt(e.date);else if(e.type==='count')s+=' · '+(+e.count||1)+L(' مرات',' times');
+ if(t.start&&t.start>dayStr(new Date()))s+=L(' · من ',' · from ')+dayFmt(t.start);return s}
+function dayRemText(r){r=+r;if(!(r>=0))return '';return r===0?L('تنبيه في الميعاد','Remind at the time'):L('تنبيه قبلها بـ ','Remind ')+dayMinTxt(r)+L('',' before')}
+/* all tasks: this device's + the service's (for the signed-in user) */
+function dayAll(){var me=dayMe(),loc=dayLoad().map(function(t){return Object.assign({},t,{src:'loc',owner:me,by:me})});return loc.concat(DAYS.me===me?DAYS.list:[])}
+function dayFind(id){var a=dayAll();for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null}
+function dayMine(){var me=dayMe();return dayAll().filter(function(t){return t.owner===me})}
+function dayCanEdit(t){return t.src==='loc'||t.by===dayMe()||appIsSuper()}
+function dayCanTick(t){return dayCanEdit(t)||t.owner===dayMe()}
+function dayToday(){var d=new Date(),ds=dayStr(d);return dayMine().filter(function(t){return dayOccurs(t,d)}).map(function(t){return {t:t,done:!!(t.done&&t.done[ds]),m:dayMin(t.time)}}).sort(function(a,b){return (a.m==null?9999:a.m)-(b.m==null?9999:b.m)})}
+function dayRecLabel(t){return t.label||String(t.key||'').split(':').slice(1).join(':')}
+/* the service */
+function daySrvApply(j){if(!j||!j.tasks)return;var me=dayMe();DAYS.list=j.tasks.map(function(t){t.src='srv';t.done=t.done||{};return t});DAYS.users=j.users||DAYS.users;DAYS.me=me;DAYS.at=Date.now();DAYS.err='';
+ dayNewCheck();try{if(STATE.view==='tasks'||document.querySelector('.cht'))render();else dayPaint()}catch(e){}}
+function daySrvLoad(force){if(!daySrvOn()||DAYS.busy)return;if(!force&&DAYS.me===dayMe()&&Date.now()-DAYS.at<120000)return;DAYS.busy=true;
+ appApi('taskList',{all:appIsSuper()}).then(function(j){DAYS.busy=false;daySrvApply(j)}).catch(function(e){DAYS.busy=false;DAYS.err=String(e&&e.message||e);DAYS.at=Date.now()})}
+function daySrvCall(action,req){req=req||{};req.all=appIsSuper();return appApi(action,req).then(function(j){daySrvApply(j);return j})}
+setInterval(function(){try{daySrvLoad(false)}catch(e){}},180000);
+try{var __appStartDay=appStart;appStart=function(){var r=__appStartDay.apply(this,arguments);try{DAYS.list=[];DAYS.me='';setTimeout(function(){daySrvLoad(true)},400)}catch(e){}return r}}catch(e){}
+/* a new task from someone else: a message once */
+function dayNewCheck(){var me=dayMe(),k='suite_task_seen_v1_'+me,seen=null;try{seen=JSON.parse(localStorage.getItem(k)||'null')}catch(e){}
+ var mine=DAYS.list.filter(function(t){return t.owner===me&&t.by!==me}),ids=mine.map(function(t){return t.id});
+ if(seen&&Array.isArray(seen))mine.filter(function(t){return seen.indexOf(t.id)<0}).slice(0,3).forEach(function(t){var sc=dayScreen(t.v);
+  dayToastShow('new-'+t.id,'📌',L('مهمة جديدة من ','New task from ')+t.byName,t.title+' · '+(t.start===dayStr(new Date())?L('النهارده','today'):dayFmt(t.start))+(t.time?' '+dayTime(t.time):'')+(t.label?' · '+t.label:''),
+   (t.key||sc?'<button type="button" class="ebtn mini" data-dayact="topen" data-id="'+esc(t.id)+'" data-tid="new-'+esc(t.id)+'">'+esc(L('افتح','Open'))+'</button>':'')+'<button type="button" class="mini" data-dayact="tclose" data-tid="new-'+esc(t.id)+'">'+esc(L('تمام','OK'))+'</button>',false)});
+ try{localStorage.setItem(k,JSON.stringify(ids))}catch(e){}}
+/* the card */
+function dayCardHtml(){try{daySrvLoad(false)}catch(e){}var list=dayToday(),now=new Date(),nm=now.getHours()*60+now.getMinutes(),nextId=null,me=dayMe();
+ list.forEach(function(x){if(!nextId&&!x.done&&x.m!=null&&x.m>=nm)nextId=x.t.id});
+ var left=list.filter(function(x){return !x.done}).length;
+ var h='<section class="day-card"><div class="day-h"><b>'+esc(L('يومي','My day'))+'</b><span class="day-n">'+(list.length?esc(left?left+L(' فاضل من ',' left of ')+list.length:L('خلصت كله 👏','All done 👏')):'')+'</span><button type="button" class="mini ebtn" data-dayact="new">+ '+esc(L('مهمة','Task'))+'</button></div>';
+ if(!list.length)return h+'<div class="day-empty">'+esc(L('مفيش مهام النهارده. ضيف مهمة بوقت وشاشة، وهنبهك في ميعادها.','No tasks today. Add one with a time and a screen, and you\'ll get a reminder.'))+'</div></section>';
+ h+='<div class="day-list">'+list.map(function(x){var t=x.t,sc=dayScreen(t.v),late=!x.done&&x.m!=null&&x.m<nm,nx=t.id===nextId,go=!!(t.key||sc),cls='day-it'+(x.done?' done':'')+(late?' late':'')+(nx?' next':'')+(go?' go':'');
+  return '<div class="'+cls+'"'+(go?' data-dayact="open"':'')+' data-id="'+esc(t.id)+'"><span class="day-ck'+(x.done?' on':'')+'" data-dayact="done" data-id="'+esc(t.id)+'" role="checkbox" aria-checked="'+(x.done?'true':'false')+'" title="'+esc(x.done?L('رجّعها مفتوحة','Mark as not done'):L('تمت','Mark done'))+'"></span>'+
+   '<span class="day-tm">'+esc(dayTime(t.time))+'</span><span class="day-bd"><span class="day-tt" dir="auto">'+esc(t.title)+'</span><span class="day-meta">'+
+   (t.key?'<span class="day-sc">👤 '+esc(dayRecLabel(t))+'</span>':sc?'<span class="day-sc"><span class="ic">'+sc.ic+'</span>'+esc(sc.t)+'</span>':'')+
+   (t.by&&t.by!==me?'<span class="day-by">'+esc(L('من: ','From: ')+(t.byName||t.by))+'</span>':'')+
+   ((t.rep||{}).type&&(t.rep||{}).type!=='once'?'<span title="'+esc(dayRepText(t))+'">🔁</span>':'')+(+t.rem>=0?'<span title="'+esc(dayRemText(t.rem))+'">🔔</span>':'')+
+   (nx?'<span class="day-in">'+esc(L('بعد ','in ')+dayIn(x.m-nm))+'</span>':late?'<span class="day-late">'+esc(L('عدّى ميعادها','Overdue'))+'</span>':'')+'</span></span>'+
+   '<span class="day-ed" data-dayact="edit" data-id="'+esc(t.id)+'" title="'+esc(dayCanEdit(t)?L('تعديل','Edit'):L('التفاصيل','Details'))+'">'+(dayCanEdit(t)?'✎':'ⓘ')+'</span></div>'}).join('')+'</div></section>';
+ return h}
+function dayPaint(){try{var c=document.querySelector('.day-card');if(!c)return;var tmp=document.createElement('div');tmp.innerHTML=dayCardHtml();if(tmp.firstChild)c.parentNode.replaceChild(tmp.firstChild,c)}catch(e){}}
+/* open what a task is linked to: the record first, else the screen */
+function dayOpenTask(t){if(!t)return;if(t.key){var p=String(t.key).split(':'),k=p[0],v=p.slice(1).join(':'),b=document.createElement('button');b.type='button';b.style.display='none';
+  if(k==='emp'){b.setAttribute('data-act','emp-open');b.setAttribute('data-code',v)}else if(k==='cand'){b.setAttribute('data-act','cand-view');b.setAttribute('data-back','cand');b.setAttribute('data-ref',v)}else{b.setAttribute('data-act','req-view');b.setAttribute('data-req',v)}
+  (document.getElementById('main')||document.body).appendChild(b);b.click();b.remove();return}
+ var sc=dayScreen(t.v);if(sc)try{flexViewChange(sc.v)}catch(e){}}
+/* the add / edit form (opts: {title, start, recs:[{key,label}], owner}) */
+function dayFormHtml(t,opts){t=t||{};opts=opts||{};var r=t.rep||{type:'once'},e=t.end||{type:'never'},today=dayStr(new Date()),scr=dayScreens(),grp={},order=[],me=dayMe(),ro=t.id&&!dayCanEdit(t);
+ scr.forEach(function(x){if(!grp[x.g]){grp[x.g]=[];order.push(x.g)}grp[x.g].push(x)});
+ var o=function(v,l,on){return '<option value="'+esc(v)+'"'+(on?' selected':'')+'>'+esc(l)+'</option>'};
+ var recs=t.key?[{key:t.key,label:dayRecLabel(t)}]:(opts.recs||[]);
+ var owner=t.owner||opts.owner||me,users=(DAYS.users||[]).filter(function(u){return u.code!==me});
+ var h='<div class="day-f" data-nodraft="1" data-id="'+esc(t.id||'')+'">'+
+  (ro?'<div class="day-ro">'+esc(L('المهمة دي خصصها لك ','This task was given to you by ')+(t.byName||t.by)+L('. تقدر تعلّم إنها خلصت من كارت «يومي» أو من «مهامي».','. You can mark it done from "My day" or "My tasks".'))+'</div>':'')+
+  (recs.length?'<div class="day-recs"><span>'+esc(recs.length>1?L('لكل سجل من دول ('+recs.length+')','For each of these records ('+recs.length+')'):L('مربوطة بـ','Linked to'))+'</span>'+recs.slice(0,8).map(function(x){return '<b>👤 '+esc(x.label||x.key)+'</b>'}).join('')+(recs.length>8?'<b>+'+(recs.length-8)+'</b>':'')+'</div>':'')+
+  '<label class="day-row"><span>'+esc(L('المهمة','Task'))+'</span><input id="dy_title" dir="auto" value="'+esc(t.title||opts.title||'')+'" placeholder="'+esc(L('مثلًا: مراجعة العقود اللي هتخلص','e.g. Review expiring contracts'))+'"></label>'+
+  (daySrvOn()&&appIsSuper()&&users.length?'<div class="day-2"><label class="day-row"><span>'+esc(L('المسؤول','Assigned to'))+'</span><select id="dy_owner">'+o(me,L('أنا','Me'),owner===me)+users.map(function(u){return o(u.code,u.name+' · '+u.code,owner===u.code)}).join('')+'</select></label>'+
+   '<label class="day-row day-x" data-for="notify"><span>&nbsp;</span><span class="day-chk"><input type="checkbox" id="dy_notify"'+(t.id?'':' checked')+'> '+esc(L('ابعت له إيميل بالمهمة','E-mail him the task'))+'</span></label></div>':'')+
+  '<div class="day-2"><label class="day-row"><span>'+esc(L('الوقت','Time'))+'</span><input id="dy_time" type="time" value="'+esc(t.time||'')+'"></label>'+
+  '<label class="day-row"><span>'+esc(L('التنبيه','Reminder'))+'</span><select id="dy_rem">'+o('-1',L('من غير تنبيه','No reminder'),t.id&&!(+t.rem>=0))+o('0',L('في الميعاد','At the time'),+t.rem===0||!t.id)+o('5',L('قبلها بـ 5 دقايق','5 min before'),+t.rem===5)+o('15',L('قبلها بـ 15 دقيقة','15 min before'),+t.rem===15)+o('30',L('قبلها بـ 30 دقيقة','30 min before'),+t.rem===30)+'</select></label></div>'+
+  (recs.length?'':'<label class="day-row"><span>'+esc(L('الشاشة اللي هتشتغل فيها','Screen to work in'))+'</span><select id="dy_v">'+o('',L('— من غير شاشة —','— No screen —'),!t.v)+order.map(function(g){return '<optgroup label="'+esc(g)+'">'+grp[g].map(function(x){return o(x.v,x.t,t.v===x.v)}).join('')+'</optgroup>'}).join('')+'</select></label>')+
+  '<div class="day-sep">'+esc(L('التكرار','Repeat'))+'</div>'+
+  '<div class="day-2"><label class="day-row"><span>'+esc(L('يتكرر','Repeats'))+'</span><select id="dy_rep">'+o('once',L('مرة واحدة','Once'),r.type==='once')+o('daily',L('كل يوم','Every day'),r.type==='daily')+o('workdays',L('أيام الشغل (الأحد للخميس)','Workdays (Sun–Thu)'),r.type==='workdays')+o('weekly',L('أيام معيّنة في الأسبوع','Certain weekdays'),r.type==='weekly')+o('every',L('كل كام يوم','Every few days'),r.type==='every')+o('monthly',L('شهري في يوم ثابت','Monthly on a day'),r.type==='monthly')+'</select></label>'+
+  '<label class="day-row"><span id="dy_start_l">'+esc(r.type==='once'?L('اليوم','Date'):L('تبدأ من','Starts'))+'</span><input id="dy_start" type="date" value="'+esc(t.start||opts.start||today)+'"></label></div>'+
+  '<div class="day-row day-x" data-for="weekly"><span>'+esc(L('الأيام','Days'))+'</span><div class="day-wd">'+DAY_WD.map(function(w,i){var on=(r.days||[]).indexOf(i)>=0;return '<label class="day-wdl'+(on?' on':'')+'"><input type="checkbox" class="dy_wd" value="'+i+'"'+(on?' checked':'')+'>'+esc(L(w[0],w[1]))+'</label>'}).join('')+'</div></div>'+
+  '<label class="day-row day-x" data-for="every"><span>'+esc(L('كل كام يوم','Every how many days'))+'</span><input id="dy_n" type="number" min="1" max="365" value="'+esc(r.n||2)+'"></label>'+
+  '<label class="day-row day-x" data-for="monthly"><span>'+esc(L('يوم كام في الشهر','Day of the month'))+'</span><input id="dy_dom" type="number" min="1" max="31" value="'+esc(r.dom||new Date().getDate())+'"><small>'+esc(L('لو الشهر أقصر بتيجي آخر يوم فيه','If the month is shorter, it falls on its last day'))+'</small></label>'+
+  '<div class="day-2 day-x" data-for="rep"><label class="day-row"><span>'+esc(L('تنتهي','Ends'))+'</span><select id="dy_end">'+o('never',L('من غير نهاية','Never'),e.type==='never')+o('date',L('في تاريخ','On a date'),e.type==='date')+o('count',L('بعد عدد مرات','After a number of times'),e.type==='count')+'</select></label>'+
+  '<label class="day-row day-x" data-for="end-date"><span>'+esc(L('تاريخ النهاية','End date'))+'</span><input id="dy_edate" type="date" value="'+esc(e.date||'')+'"></label>'+
+  '<label class="day-row day-x" data-for="end-count"><span>'+esc(L('عدد المرات','Times'))+'</span><input id="dy_ecount" type="number" min="1" max="999" value="'+esc(e.count||10)+'"></label></div>'+
+  '<div class="day-err" id="dy_err"></div>'+
+  '<div class="day-act">'+(ro?'':'<button type="button" class="ebtn" data-dayact="save">'+esc(L('حفظ','Save'))+'</button>')+
+  (t.id&&!ro?'<button type="button" class="mini" data-dayact="pause" data-id="'+esc(t.id)+'">'+esc(t.paused?L('شغّلها تاني','Resume'):L('إيقاف مؤقت','Pause'))+'</button><button type="button" class="mini day-del" data-dayact="del" data-id="'+esc(t.id)+'">'+esc(L('حذف','Delete'))+'</button>':'')+
+  (daySrvOn()&&!ro?'<span class="day-where">'+esc(L('بتتحفظ على السيرفر وتظهر لك من أي جهاز','Saved on the server, shows on any device'))+'</span>':'')+'</div></div>';
+ return h}
+function dayFormReset(){var f=document.querySelector('.day-f');if(!f)return;f.querySelectorAll('select').forEach(function(x){var o=x.querySelector('option[selected]')||x.options[0];if(o)x.value=o.value});f.querySelectorAll('input').forEach(function(x){if(x.type==='checkbox')x.checked=x.hasAttribute('checked');else x.value=x.getAttribute('value')||''});
+ if(f.querySelector('.day-ro'))f.querySelectorAll('input,select').forEach(function(x){x.disabled=true})}
+function dayFormSync(){var f=document.querySelector('.day-f');if(!f)return;var rep=(document.getElementById('dy_rep')||{}).value||'once',end=(document.getElementById('dy_end')||{}).value||'never',ow=document.getElementById('dy_owner');
+ f.querySelectorAll('.day-x').forEach(function(x){var k=x.getAttribute('data-for'),show=k==='rep'?rep!=='once':k==='end-date'?(rep!=='once'&&end==='date'):k==='end-count'?(rep!=='once'&&end==='count'):k==='notify'?!!(ow&&ow.value!==dayMe()):k===rep;x.style.display=show?'':'none'});
+ var sl=document.getElementById('dy_start_l');if(sl)sl.textContent=rep==='once'?L('اليوم','Date'):L('تبدأ من','Starts');
+ f.querySelectorAll('.day-wdl').forEach(function(l){var c=l.querySelector('input');l.classList.toggle('on',!!(c&&c.checked))})}
+function dayOpenForm(id,opts){var t=id?dayFind(id):null;DAYF={id:t?t.id:'',src:t?t.src:(daySrvOn()?'srv':'loc'),recs:(opts&&opts.recs)||[],after:(opts&&opts.after)||null};
+ dlgShow(t?(dayCanEdit(t)?L('تعديل مهمة','Edit task'):L('تفاصيل المهمة','Task details')):(DAYF.recs.length>1?L('مهمة لكل سجل محدد','A task for each selected record'):L('مهمة جديدة','New task')),dayFormHtml(t||null,opts||{}));
+ var b=document.querySelector('#dlg .dbx');if(b)b.classList.add('day-dlg');dayFormReset();dayFormSync();setTimeout(function(){dayFormReset();dayFormSync();var i=document.getElementById('dy_title');if(i&&!i.disabled)i.focus()},0)}
+function dayDlgClose(){var d=document.getElementById('dlg');if(d)d.style.display='none';var b=document.querySelector('#dlg .dbx');if(b)b.classList.remove('day-dlg')}
+function dayFormRead(){var g=function(i){var e=document.getElementById(i);return e?String(e.value).trim():''};
+ var title=g('dy_title'),rep=g('dy_rep')||'once',start=g('dy_start')||dayStr(new Date()),end=g('dy_end')||'never';
+ if(!title)throw new Error(L('اكتب اسم المهمة','Enter the task name'));
+ var r={type:rep};if(rep==='weekly'){r.days=[].slice.call(document.querySelectorAll('.dy_wd:checked')).map(function(c){return +c.value});if(!r.days.length)throw new Error(L('اختار يوم واحد على الأقل','Pick at least one day'))}
+ if(rep==='every')r.n=Math.max(1,Math.min(365,parseInt(g('dy_n'),10)||1));if(rep==='monthly')r.dom=Math.max(1,Math.min(31,parseInt(g('dy_dom'),10)||1));
+ var e={type:rep==='once'?'never':end};if(e.type==='date'){e.date=g('dy_edate');if(!e.date)throw new Error(L('حدد تاريخ النهاية','Pick the end date'));if(e.date<start)throw new Error(L('تاريخ النهاية قبل البداية','The end date is before the start'))}
+ if(e.type==='count')e.count=Math.max(1,Math.min(999,parseInt(g('dy_ecount'),10)||1));
+ var t={title:title,time:g('dy_time'),v:g('dy_v'),rem:parseInt(g('dy_rem'),10),rep:r,start:start,end:e,owner:g('dy_owner')||dayMe()};
+ if(isNaN(t.rem)||!t.time)t.rem=-1;
+ if(!dayNext(t,dayParse(start)))throw new Error(L('بالإعدادات دي المهمة مش هتظهر في أي يوم. راجع الأيام أو تاريخ النهاية.','With these settings the task never comes up. Check the days or the end date.'));
+ return t}
+function dayFormSave(){var f=document.querySelector('.day-f'),err=document.getElementById('dy_err');if(!f)return;var t;try{t=dayFormRead()}catch(e){if(err)err.textContent=e.message;return}
+ var nt=document.getElementById('dy_notify'),notify=!!(nt&&nt.checked&&t.owner!==dayMe()),after=DAYF.after;
+ if(DAYF.src==='loc'){var a=dayLoad(),old=DAYF.id?a.filter(function(x){return x.id===DAYF.id})[0]:null;delete t.owner;
+  var n=Object.assign(old||{id:'D'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),created:new Date().toISOString(),done:{}},t);if(!old)a.push(n);daySave(a);dayDlgClose();if(n.rem>=0)dayAskPerm();try{render()}catch(_e){}return}
+ var req={notify:notify};
+ if(DAYF.id){var o=dayFind(DAYF.id)||{};t.id=DAYF.id;t.key=o.key;t.label=o.label;t.paused=o.paused;req.task=t}
+ else if(DAYF.recs.length){req.tasks=DAYF.recs.map(function(x){return Object.assign({},t,{key:x.key,label:x.label,v:''})})}else req.task=t;
+ var btn=f.querySelector('[data-dayact=save]');if(btn){btn.disabled=true;btn.textContent=L('جاري الحفظ…','Saving…')}if(err)err.textContent='';
+ daySrvCall('taskSave',req).then(function(j){dayDlgClose();if(t.rem>=0)dayAskPerm();if(after)try{after(t)}catch(e){}try{render()}catch(e){}
+  if(notify)setTimeout(function(){alert(j.mailed?L('اتبعت إيميل للمسؤول.','The e-mail was sent.'):L('المهمة اتحفظت، بس الإيميل ماتبعتش: المسؤول ملوش إيميل في بيانات الموظفين.','Saved, but no e-mail went out: the person has no e-mail in the employee data.'))},50)})
+ .catch(function(e){if(err)err.textContent=e.message||String(e);if(btn){btn.disabled=false;btn.textContent=L('حفظ','Save')}})}
+/* done / pause / delete for both kinds */
+function dayTick2(id,date,on){var t=dayFind(id);if(!t)return;date=date||dayStr(new Date());if(on===undefined)on=!(t.done&&t.done[date]);
+ if(t.src==='loc'){var a=dayLoad();a.forEach(function(x){if(x.id===id){x.done=x.done||{};if(on)x.done[date]=1;else delete x.done[date]}});daySave(a);dayPaint();if(STATE.view==='tasks')render();return}
+ if(!dayCanTick(t))return;t.done=t.done||{};if(on)t.done[date]={at:new Date().toISOString(),by:dayMe()};else delete t.done[date];dayPaint();if(STATE.view==='tasks'||document.querySelector('.cht'))try{render()}catch(e){}
+ if(t.key&&on)try{chtAdd(t.key,{type:'task-done',text:L('تمت المهمة: ','Task done: ')+t.title})}catch(e){}
+ daySrvCall('taskDone',{id:id,date:date,done:on}).catch(function(e){alert(e.message||e);daySrvLoad(true)})}
+function dayPause(id){var t=dayFind(id);if(!t)return;dayDlgClose();if(t.src==='loc'){var a=dayLoad();a.forEach(function(x){if(x.id===id)x.paused=!x.paused});daySave(a);try{render()}catch(e){}return}
+ daySrvCall('taskPause',{id:id,paused:!t.paused}).catch(function(e){alert(e.message||e)})}
+function dayDel(id){var t=dayFind(id);if(!t)return;if(!confirm(L('تمسح المهمة دي بكل تكراراتها؟','Delete this task and all its repeats?')))return;dayDlgClose();
+ if(t.src==='loc'){daySave(dayLoad().filter(function(x){return x.id!==id}));try{render()}catch(e){}return}
+ daySrvCall('taskDelete',{id:id}).catch(function(e){alert(e.message||e)})}
+/* reminders: checked every 20 seconds while the page is open (also in a background tab) */
+var DAY_FIRED_KEY='suite_day_fired_v1';
+function dayFired(){try{return JSON.parse(localStorage.getItem(DAY_FIRED_KEY)||'{}')||{}}catch(e){return {}}}
+function dayFiredSet(k){var o=dayFired(),ds=dayStr(new Date());Object.keys(o).forEach(function(x){if(x.split('|')[1]<ds)delete o[x]});o[k]=1;try{localStorage.setItem(DAY_FIRED_KEY,JSON.stringify(o))}catch(e){}}
+function dayAskPerm(){try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}}
+function dayBeep(){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var c=new C(),t0=c.currentTime;[0,0.22].forEach(function(dt,i){var o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=i?1046:784;g.gain.setValueAtTime(0.0001,t0+dt);g.gain.exponentialRampToValueAtTime(0.18,t0+dt+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+dt+0.35);o.connect(g);g.connect(c.destination);o.start(t0+dt);o.stop(t0+dt+0.4)});setTimeout(function(){try{c.close()}catch(e){}},1200)}catch(e){}}
+function dayToastShow(tid,icon,title,body,btns,sys){
+ if(sys)try{if('Notification' in window&&Notification.permission==='granted'){var n=new Notification(title,{body:body,tag:tid,requireInteraction:true});n.onclick=function(){try{window.focus();dayOpenTask(dayFind(String(tid).replace(/^(rem|new)-/,'')))}catch(e){}n.close()}}}catch(e){}
+ var box=document.getElementById('dayToasts');if(!box){box=document.createElement('div');box.id='dayToasts';document.body.appendChild(box)}
+ var old=box.querySelector('[data-tid="'+tid+'"]');if(old)old.remove();
+ var el=document.createElement('div');el.className='day-toast';el.setAttribute('data-tid',tid);
+ el.innerHTML='<div class="dt-h"><span>'+icon+'</span><b dir="auto">'+esc(title)+'</b><button type="button" class="dt-x" data-dayact="tclose" data-tid="'+esc(tid)+'">×</button></div><div class="dt-b" dir="auto">'+esc(body)+'</div><div class="dt-a">'+btns+'</div>';box.appendChild(el)}
+function dayNotify(t,early){var sc=dayScreen(t.v),tid='rem-'+t.id,body=dayTime(t.time)+(t.key?' · '+dayRecLabel(t):sc?' · '+sc.t:'')+(early>0?' · '+L('بعد ','in ')+dayMinTxt(early):'')+(t.by&&t.by!==dayMe()?' · '+L('من: ','from: ')+(t.byName||t.by):'');
+ dayBeep();dayToastShow(tid,'🔔',t.title,body,(t.key||sc?'<button type="button" class="ebtn mini" data-dayact="topen" data-id="'+esc(t.id)+'" data-tid="'+tid+'">'+esc(t.key?L('افتح السجل','Open record'):L('افتح الشاشة','Open screen'))+'</button>':'')+'<button type="button" class="mini" data-dayact="snooze" data-id="'+esc(t.id)+'" data-tid="'+tid+'">'+esc(L('أجّل 10 دقايق','Snooze 10 min'))+'</button><button type="button" class="mini" data-dayact="tdone" data-id="'+esc(t.id)+'" data-tid="'+tid+'">'+esc(L('تمت','Done'))+'</button>',true)}
+var DAY_SNOOZE_KEY='suite_day_snooze_v1';
+function daySnoozes(){try{return JSON.parse(localStorage.getItem(DAY_SNOOZE_KEY)||'{}')||{}}catch(e){return {}}}
+function dayTick(){var now=new Date(),ds=dayStr(now),nm=now.getHours()*60+now.getMinutes(),fired=dayFired(),sn=daySnoozes();
+ dayToday().forEach(function(x){var t=x.t;if(x.done)return;var s=sn[t.id];
+  if(s&&s.d===ds){var sm=dayMin(s.at),ks=t.id+'|'+ds+'|s'+s.at;if(sm!=null&&nm>=sm&&nm<sm+60&&!fired[ks]){dayFiredSet(ks);dayNotify(t,0)}return}
+  if(!(+t.rem>=0)||x.m==null)return;var at=x.m-(+t.rem),k=t.id+'|'+ds+'|'+t.time+'|'+t.rem;
+  if(nm>=at&&nm<x.m+60&&!fired[k]){dayFiredSet(k);dayNotify(t,Math.max(0,x.m-nm))}});
+ if(document.querySelector('.day-card'))dayPaint()}
+setInterval(function(){try{dayTick()}catch(e){}},20000);setTimeout(function(){try{dayTick()}catch(e){}},3000);
+function dayToastClose(tid){var e=document.querySelector('#dayToasts [data-tid="'+tid+'"]');if(e)e.remove()}
+document.addEventListener('click',function(ev){var el=ev.target&&ev.target.closest&&ev.target.closest('[data-dayact]');if(!el)return;var act=el.getAttribute('data-dayact'),id=el.getAttribute('data-id'),tid=el.getAttribute('data-tid');ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();
+ if(act==='new')return dayOpenForm('');if(act==='edit')return dayOpenForm(id);if(act==='save')return dayFormSave();
+ if(act==='done')return dayTick2(id);
+ if(act==='done-on')return dayTick2(id,el.getAttribute('data-date'),el.getAttribute('data-on')==='1');
+ if(act==='open')return dayOpenTask(dayFind(id));
+ if(act==='pause')return dayPause(id);if(act==='del')return dayDel(id);
+ if(act==='tclose')return dayToastClose(tid);
+ if(act==='topen'){dayToastClose(tid);return dayOpenTask(dayFind(id))}
+ if(act==='tdone'){dayToastClose(tid);return dayTick2(id,dayStr(new Date()),true)}
+ if(act==='snooze'){dayToastClose(tid);var d=new Date(Date.now()+10*60000),s=daySnoozes();s[id]={d:dayStr(d),at:('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)};try{localStorage.setItem(DAY_SNOOZE_KEY,JSON.stringify(s))}catch(e){}return}
+ if(act==='tf'){TV.f=el.getAttribute('data-f')||'today';return render()}
+ if(act==='sync')return daySrvLoad(true);
+ if(act==='import')return dayImport();
+},true);
+document.addEventListener('change',function(ev){var t=ev.target;if(t&&t.closest&&t.closest('.day-f'))dayFormSync();if(t&&t.id==='tv_owner'){TV.owner=t.value;render()}});
+document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&&ev.target.id==='dy_title'){ev.preventDefault();dayFormSave()}});
+/* ---- the old record tasks ("Log & follow-up", bulk actions) now go through the same tasks ---- */
+function dayAsOld(t){var once=(t.rep||{}).type==='once',nx=dayNext(t),ds=dayStr(new Date());return {id:t.id,key:t.key,label:t.label,title:t.title,owner:t.ownerName||t.owner,due:once?t.start:(nx||t.start),done:once?!!(t.done||{})[t.start]:(!nx||(nx===ds&&!!(t.done||{})[ds])),_srv:1}}
+try{var __tskLoadDay=tskLoad,__tskSaveDay=tskSave;
+ tskLoad=function(){var a=__tskLoadDay.apply(this,arguments);try{return a.concat(DAYS.me===dayMe()?DAYS.list.filter(function(t){return t.key}).map(dayAsOld):[])}catch(e){return a}};
+ tskSave=function(a){return __tskSaveDay.call(this,(a||[]).filter(function(x){return !x._srv}))}}catch(e){}
+function dayOldLocal(){try{return __tskLoadDay()}catch(e){return []}}
+document.addEventListener('click',function(ev){var el=ev.target&&ev.target.closest&&ev.target.closest('[data-act]');if(!el)return;var a=el.getAttribute('data-act');
+ if((a==='tsk-done'||a==='tsk-reopen'||a==='tsk-del')&&/^T/.test(el.getAttribute('data-id')||'')){ev.preventDefault();ev.stopImmediatePropagation();var t=dayFind(el.getAttribute('data-id'));if(!t)return;
+  if(a==='tsk-del')return dayDel(t.id);var once=(t.rep||{}).type==='once';return dayTick2(t.id,once?t.start:dayStr(new Date()),a==='tsk-done')}
+ if(!daySrvOn())return;
+ if(a==='cht-task-add'){var box=el.closest('.cht');if(!box)return;ev.preventDefault();ev.stopImmediatePropagation();var key=box.getAttribute('data-cht-key'),label=box.getAttribute('data-cht-label');
+  var tt=String((box.querySelector('.cht-tt')||{}).value||'').trim(),td=String((box.querySelector('.cht-td')||{}).value||'');
+  dayOpenForm('',{title:tt,start:td,recs:[{key:key,label:label}],after:function(t){try{chtAdd(key,{type:'task-new',text:L('مهمة: ','Task: ')+t.title+' — '+dayFmt(t.start)+(t.time?' '+dayTime(t.time):'')})}catch(e){}}});return}
+ if(a==='bulk-task'){ev.preventDefault();ev.stopImmediatePropagation();try{lvPopClose()}catch(e){}var emps=[];try{emps=bulkSelEmps()}catch(e){}if(!emps.length)return;
+  var recs=emps.map(function(e){return {key:'emp:'+e.code,label:e.code+' — '+nmL(e,'name')}});
+  dayOpenForm('',{recs:recs,after:function(t){recs.forEach(function(x){try{chtAdd(x.key,{type:'task-new',text:L('مهمة: ','Task: ')+t.title+' — '+dayFmt(t.start)})}catch(e){}})}});return}
+},true);
+/* move what is kept on this device (the day tasks and the old record tasks) to the server */
+function dayImport(){if(!daySrvOn())return;var me=dayMe(),loc=dayLoad(),old=dayOldLocal().filter(function(t){return !t.done}),users=DAYS.users||[];
+ var byName=function(n){n=nrm(n);if(!n)return me;var u=users.filter(function(x){return nrm(x.name)===n||String(x.code)===n})[0];return u?u.code:me};
+ var tasks=loc.map(function(t){return {title:t.title,time:t.time,v:t.v,rem:t.rem,rep:t.rep,start:t.start,end:t.end,owner:me}})
+  .concat(old.map(function(t){return {title:t.title,key:t.key,label:t.label,start:t.due||dayStr(new Date()),owner:appIsSuper()?byName(t.owner):me,rem:-1}}));
+ if(!tasks.length)return;if(!confirm(L('هتتنقل ','Move ')+tasks.length+L(' مهمة للسيرفر، وبعدها تتشال من الجهاز ده. نكمل؟',' tasks to the server and remove them from this device. Continue?')))return;
+ daySrvCall('taskSave',{tasks:tasks}).then(function(){daySave([]);try{__tskSaveDay(dayOldLocal().filter(function(t){return t.done}))}catch(e){}try{render()}catch(e){}alert(L('اتنقلت ','Moved ')+tasks.length+L(' مهمة.',' tasks.'))}).catch(function(e){alert(e.message||e)})}
+/* ---- "My tasks" ---- */
+function dayStatus(t){var ds=dayStr(new Date());if(t.paused)return 'paused';var once=(t.rep||{}).type==='once';
+ if(once){if((t.done||{})[t.start])return 'done';if(t.start<ds)return 'late';if(t.start===ds){var m=dayMin(t.time),n=new Date();return m!=null&&m<n.getHours()*60+n.getMinutes()?'late':'today'}return 'up'}
+ var nx=dayNext(t);if(!nx)return 'ended';if(nx===ds)return (t.done||{})[ds]?'donetoday':'today';return 'up'}
+var DAY_ST={done:['خلصت','Done'],late:['متأخرة','Overdue'],today:['النهارده','Today'],donetoday:['خلصت النهارده','Done today'],up:['جاية','Upcoming'],paused:['متوقفة','Paused'],ended:['انتهت','Ended']};
+function vTasksDay(){try{daySrvLoad(false)}catch(e){}var me=dayMe(),all=dayAll(),sup=appIsSuper(),ds=dayStr(new Date());
+ var st={};all.forEach(function(t){st[t.id]=dayStatus(t)});
+ var mine=all.filter(function(t){return t.owner===me}),given=all.filter(function(t){return t.by===me&&t.owner!==me});
+ var cnt={today:mine.filter(function(t){return st[t.id]==='today'||(st[t.id]==='late'&&(t.rep||{}).type!=='once')}).length,late:mine.filter(function(t){return st[t.id]==='late'}).length,given:given.filter(function(t){return /late|today|up/.test(st[t.id])}).length,givenLate:given.filter(function(t){return st[t.id]==='late'}).length};
+ var f=TV.f,list=(f==='given'?given:f==='all'&&sup?all:mine).filter(function(t){var s=st[t.id];
+  if(f==='today')return s==='today'||s==='donetoday'||(s==='late'&&t.start===ds);if(f==='mine')return s!=='done'&&s!=='ended';if(f==='done')return s==='done'||s==='ended';if(f==='given'||f==='all')return true;return true})
+  .filter(function(t){return !TV.owner||(f!=='given'&&f!=='all')||t.owner===TV.owner});
+ var ord={late:0,today:1,donetoday:2,up:3,paused:4,done:5,ended:6};
+ list.sort(function(a,b){return (ord[st[a.id]]-ord[st[b.id]])||String(dayNext(a)||a.start).localeCompare(String(dayNext(b)||b.start))||((dayMin(a.time)||0)-(dayMin(b.time)||0))});
+ var h='<h2>'+L('مهامي','My tasks')+'</h2><p class="sub">'+(daySrvOn()?L('المهام محفوظة على السيرفر وبتظهر لك من أي جهاز. ','Tasks are kept on the server and show on any device. ')+(DAYS.at?L('آخر تحديث ','Updated ')+new Date(DAYS.at).toLocaleTimeString(LANG==='ar'?'ar-EG-u-nu-latn':'en-GB',{hour:'2-digit',minute:'2-digit'}):L('جاري التحميل…','Loading…'))+(DAYS.err?' · <b style="color:#B91C1C">'+esc(DAYS.err)+'</b>':''):L('المهام محفوظة على الجهاز ده بس. سجّل دخول البرنامج عشان تتحفظ على السيرفر.','Tasks are kept on this device only. Sign in to keep them on the server.'))+'</p>';
+ h+='<div class="kpis">'+kpi(L('النهارده','Today'),fmt(cnt.today,0))+kpi(L('متأخرة','Overdue'),fmt(cnt.late,0),null,cnt.late?'crit':'ok')+(given.length||sup?kpi(L('خصصتها ومفتوحة','Given, open'),fmt(cnt.given,0))+kpi(L('خصصتها ومتأخرة','Given, overdue'),fmt(cnt.givenLate,0),null,cnt.givenLate?'warn':'ok'):'')+'</div>';
+ var chips=[['today',L('النهارده','Today')],['mine',L('كل مهامي','All mine')],['done',L('المنتهية','Done')]];if(given.length||sup)chips.splice(2,0,['given',L('اللي خصصتها','Given by me')]);if(sup)chips.push(['all',L('كل المستخدمين','All users')]);
+ h+='<div class="lv-qf day-tvbar">'+chips.map(function(x){return '<button class="lv-chip'+(f===x[0]?' on':'')+'" data-dayact="tf" data-f="'+x[0]+'">'+esc(x[1])+'</button>'}).join('')+
+  ((f==='given'||f==='all')&&DAYS.users.length?'<label class="lv-inl">'+L('المسؤول','Assigned to')+' <select id="tv_owner"><option value="">'+L('الكل','All')+'</option>'+DAYS.users.map(function(u){return opt(u.code,u.name,TV.owner===u.code)}).join('')+'</select></label>':'')+
+  '<span style="flex:1"></span>'+(daySrvOn()?'<button class="mini" data-dayact="sync" title="'+esc(L('تحديث','Refresh'))+'">↻ '+esc(L('تحديث','Refresh'))+'</button>':'')+'<button class="mini ebtn" data-dayact="new">+ '+esc(L('مهمة','Task'))+'</button></div>';
+ var locN=dayLoad().length,oldN=dayOldLocal().filter(function(t){return !t.done}).length;
+ if(daySrvOn()&&(locN||oldN))h+='<div class="day-imp">'+esc(L('فيه ','There are ')+(locN+oldN)+L(' مهمة محفوظة على الجهاز ده بس. انقلها للسيرفر عشان تظهر من أي جهاز','  tasks kept on this device only. Move them to the server so they show on any device')+(sup&&oldN?L('، والمهام اللي على اسم مستخدم هتروح له.','; tasks with a user\'s name go to him.'):'.'))+' <button class="mini ebtn" data-dayact="import">'+esc(L('انقلها للسيرفر','Move to the server'))+'</button></div>';
+ if(!list.length)return h+'<div class="empty">'+L('مفيش مهام هنا.','No tasks here.')+'</div>';
+ h+='<section class="card"><div class="tw"><table class="day-tbl"><thead><tr><th>'+L('المهمة','Task')+'</th><th>'+L('الوقت','Time')+'</th><th>'+L('مربوطة بـ','Linked to')+'</th><th>'+L('المسؤول','Assigned to')+'</th><th>'+L('من','By')+'</th><th>'+L('الميعاد الجاي','Next')+'</th><th>'+L('الحالة','Status')+'</th><th></th></tr></thead><tbody>'+
+  list.map(function(t){var s=st[t.id],once=(t.rep||{}).type==='once',sc=dayScreen(t.v),nx=once?t.start:dayNext(t),tickDate=once?t.start:ds,canT=dayCanTick(t)&&(once||nx===ds),isDone=!!(t.done||{})[tickDate];
+   var link=t.key?'<button type="button" class="linkbtn" data-dayact="open" data-id="'+esc(t.id)+'">👤 '+esc(dayRecLabel(t))+'</button>':sc?'<button type="button" class="linkbtn" data-dayact="open" data-id="'+esc(t.id)+'">'+esc(sc.t)+'</button>':'—';
+   return '<tr class="t-'+s+'"><td><div dir="auto">'+esc(t.title)+'</div><small class="day-rep">'+((t.rep||{}).type!=='once'?'🔁 ':'')+esc(dayRepText(t))+(t.src==='loc'?' · '+L('على الجهاز','on this device'):'')+'</small></td><td>'+esc(dayTime(t.time))+(+t.rem>=0?' 🔔':'')+'</td><td>'+link+'</td><td>'+esc(t.owner===me?L('أنا','Me'):(t.ownerName||t.owner))+'</td><td>'+esc(t.by===me?L('أنا','Me'):(t.byName||t.by||'—'))+'</td><td>'+(nx?esc(nx===ds?L('النهارده','Today'):dayFmt(nx)):'—')+'</td><td>'+recStChip(L(DAY_ST[s][0],DAY_ST[s][1]))+'</td>'+
+    '<td style="white-space:nowrap">'+(canT?'<button class="mini'+(isDone?'':' ebtn')+'" data-dayact="done-on" data-id="'+esc(t.id)+'" data-date="'+tickDate+'" data-on="'+(isDone?'0':'1')+'">'+esc(isDone?L('رجّعها','Undo'):L('تمت','Done'))+'</button> ':'')+'<button class="mini" data-dayact="edit" data-id="'+esc(t.id)+'">'+esc(dayCanEdit(t)?L('تعديل','Edit'):L('التفاصيل','Details'))+'</button>'+(dayCanEdit(t)?' <button class="mini" data-dayact="del" data-id="'+esc(t.id)+'">'+esc(L('حذف','Delete'))+'</button>':'')+'</td></tr>'}).join('')+'</tbody></table></div></section>';
+ return h}
+try{VIEWS.tasks=vTasksDay}catch(e){}
 function $(s){return document.querySelector(s)}
 function busy(msg){var b=$('#busy');if(msg==null){b.style.display='none';return}b.style.display='flex';$('#busyMsg').textContent=msg;return new Promise(function(r){setTimeout(r,40)})}
 async function filesFromHandle(h){var out=[];for await (var e of h.entries()){if(e[1].kind==='file'&&/\.(xlsx|xlsm)$/i.test(e[0])){try{out.push(await e[1].getFile())}catch(x){}}}return out}
