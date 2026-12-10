@@ -2973,7 +2973,7 @@ html[data-theme="dark"] .tcal td.off,html[data-theme="dark"] .tcal th.off{backgr
     for (var d = 1; d <= n; d++) if (new Date(Date.UTC(y, m - 1, d)).getUTCDay() === 6) lastSat = d;
     for (var i = 1; i <= n; i++) {
       var iso = j.month + '-' + ('0' + i).slice(-2), dow = new Date(Date.UTC(y, m - 1, i)).getUTCDay();
-      var off = (j.genOff || []).indexOf(dow) >= 0 && !(j.lastSat && dow === 6 && i === lastSat);
+      var go = j.genOff || {}, off = (Array.isArray(go) ? go.indexOf(dow) >= 0 : !!(go[dow] || go[String(dow)])) && !(j.lastSat && dow === 6 && i === lastSat);
       out.push({ iso: iso, d: i, dow: dow, off: off, hol: (j.holidays || {})[iso] || '' });
     }
     return out;
