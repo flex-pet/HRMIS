@@ -6456,7 +6456,7 @@ function mphCfgHtml(){var c=MPH.cfg,h='<section class="card mph-cfg" data-nodraf
  if(!MPH.cfgOpen)return h+'<p class="sub" style="margin:6px 0 0">'+(c?esc((c.on?L('شغّالة','On'):L('مقفولة','Off'))+' · '+L('المواقع: ','Sites: ')+(c.sites||[]).length+(MPH.eligible!=null?' · '+L('الموظفين المسموح لهم: ','Allowed employees: ')+MPH.eligible:'')):esc(MPH.cfgErr||L('جاري التحميل…','Loading…')))+'</p></section>';
  if(!c)return h+'<p class="sub">'+esc(MPH.cfgErr||L('جاري التحميل…','Loading…'))+'</p></section>';
  var sites=(c.sites||[]);
- h+='<label class="mph-chk"><input type="checkbox" id="mpc_on"'+(c.on?' checked':'')+'> '+esc(L('تشغيل البصمة من الموبايل في البوابة','Turn on mobile clock-in in the portal'))+'</label>';
+ h+='<label class="mph-yn"><span>'+esc(L('البصمة من الموبايل في البوابة','Mobile clock-in in the portal'))+'</span><select id="mpc_on"><option value="1"'+(c.on?' selected':'')+'>'+esc(L('شغّالة','On'))+'</option><option value="0"'+(c.on?'':' selected')+'>'+esc(L('مقفولة','Off'))+'</option></select></label>';
  h+='<h4>'+esc(L('مواقع المصانع','Plant sites'))+'</h4><div class="tw"><table class="mph-sites"><thead><tr><th>'+esc(L('الاسم','Name'))+'</th><th>'+esc(L('خط العرض','Latitude'))+'</th><th>'+esc(L('خط الطول','Longitude'))+'</th><th>'+esc(L('نصف القطر (متر)','Radius (m)'))+'</th><th></th></tr></thead><tbody>'+
   sites.map(function(s,i){return '<tr data-i="'+i+'"><td><input class="mpc_name" value="'+esc(s.name)+'"></td><td><input class="mpc_lat" dir="ltr" value="'+esc(s.lat)+'"></td><td><input class="mpc_lng" dir="ltr" value="'+esc(s.lng)+'"></td><td><input class="mpc_r" type="number" min="20" max="5000" value="'+esc(s.r)+'"></td><td style="white-space:nowrap"><button class="mini" data-mph="here" data-i="'+i+'">'+esc(L('موقعي الحالي','My location'))+'</button> <button class="mini" data-mph="siterm" data-i="'+i+'">✕</button></td></tr>'}).join('')+'</tbody></table></div>'+
   '<button class="mini" data-mph="siteadd">+ '+esc(L('موقع','Site'))+'</button>';
@@ -6464,12 +6464,12 @@ function mphCfgHtml(){var c=MPH.cfg,h='<section class="card mph-cfg" data-nodraf
   '<label>'+esc(L('القيم (مفصولة بفاصلة)','Values (comma separated)'))+' <input id="mpc_values" value="'+esc(mphJoin(c.values))+'" placeholder="White"></label>'+
   '<label>'+esc(L('أكواد تتضاف','Codes to add'))+' <input id="mpc_inc" dir="ltr" value="'+esc(mphJoin(c.include))+'"></label><label>'+esc(L('أكواد تتستثنى','Codes to exclude'))+' <input id="mpc_exc" dir="ltr" value="'+esc(mphJoin(c.exclude))+'"></label></div>'+
   (MPH.eligible!=null?'<p class="sub">'+esc(L('الموظفين المسموح لهم دلوقتي: ','Allowed employees now: ')+MPH.eligible)+'</p>':'');
- h+='<h4>'+esc(L('الحماية','Protection'))+'</h4><label class="mph-chk"><input type="checkbox" id="mpc_dev"'+(c.device?' checked':'')+'> '+esc(L('من موبايل الموظف المسجّل بس (الدخول بالبصمة في البوابة)','Only from the employee\'s registered phone (portal fingerprint sign-in)'))+'</label>'+
-  '<label class="mph-chk"><input type="checkbox" id="mpc_selfie"'+(c.selfie?' checked':'')+'> '+esc(L('سيلفي مع كل بصمة','A selfie with every punch'))+'</label>'+
+ h+='<h4>'+esc(L('الحماية','Protection'))+'</h4>'+'<label class="mph-yn"><span>'+esc(L('الموبايل','Phone'))+'</span><select id="mpc_dev"><option value="1"'+(c.device?' selected':'')+'>'+esc(L('موبايل الموظف المسجّل بس','Registered phone only'))+'</option><option value="0"'+(c.device?'':' selected')+'>'+esc(L('أي موبايل','Any phone'))+'</option></select></label>'+
+  '<label class="mph-yn"><span>'+esc(L('سيلفي مع كل بصمة','A selfie with every punch'))+'</span><select id="mpc_selfie"><option value="1"'+(c.selfie?' selected':'')+'>'+esc(L('مطلوب','Required'))+'</option><option value="0"'+(c.selfie?'':' selected')+'>'+esc(L('مش مطلوب','Not required'))+'</option></select></label>'+
   '<label class="mph-acc">'+esc(L('أقصى دقة مقبولة للموقع (متر)','Largest accepted location accuracy (m)'))+' <input id="mpc_acc" type="number" min="20" max="1000" value="'+esc(c.maxAcc||150)+'"></label>';
  h+='<div class="frm" style="margin-top:12px"><button class="btn" data-mph="cfgsave">'+esc(L('حفظ الإعدادات','Save settings'))+'</button></div></section>';return h}
 function mphCfgRead(){var c=JSON.parse(JSON.stringify(MPH.cfg||{}));var g=function(id){var e=document.getElementById(id);return e?e.value:''};
- c.on=!!(document.getElementById('mpc_on')||{}).checked;c.field=g('mpc_field')||'Category';c.values=g('mpc_values');c.include=g('mpc_inc');c.exclude=g('mpc_exc');c.device=!!(document.getElementById('mpc_dev')||{}).checked;c.selfie=!!(document.getElementById('mpc_selfie')||{}).checked;c.maxAcc=g('mpc_acc');
+ c.on=g('mpc_on')==='1';c.field=g('mpc_field')||'Category';c.values=g('mpc_values');c.include=g('mpc_inc');c.exclude=g('mpc_exc');c.device=g('mpc_dev')==='1';c.selfie=g('mpc_selfie')==='1';c.maxAcc=g('mpc_acc');
  c.sites=[].slice.call(document.querySelectorAll('.mph-sites tbody tr')).map(function(tr,i){var q=function(k){return (tr.querySelector('.'+k)||{}).value||''};return {id:(MPH.cfg.sites[i]||{}).id||'S'+(i+1),name:q('mpc_name'),lat:q('mpc_lat'),lng:q('mpc_lng'),r:q('mpc_r')}});return c}
 function mphExport(){var list=mphFiltered().filter(function(r){return r.status==='OK'||r.status==='Approved'});
  if(!list.length){alert(L('مفيش بصمات معتمدة أو داخل النطاق في الفلتر ده.','No approved or inside punches in this filter.'));return}
@@ -6489,11 +6489,17 @@ document.addEventListener('click',function(ev){var el=ev.target.closest&&ev.targ
  if(a==='siterm'){MPH.cfg=mphCfgRead();MPH.cfg.sites.splice(+el.getAttribute('data-i'),1);return render()}
  if(a==='here'){var i=+el.getAttribute('data-i');if(!navigator.geolocation){alert(L('المتصفح مش بيدعم تحديد الموقع.','This browser cannot get the location.'));return}el.disabled=true;el.textContent=L('جاري…','Locating…');
   navigator.geolocation.getCurrentPosition(function(p){MPH.cfg=mphCfgRead();var s=MPH.cfg.sites[i];if(s){s.lat=Math.round(p.coords.latitude*1e6)/1e6;s.lng=Math.round(p.coords.longitude*1e6)/1e6}render();if(p.coords.accuracy>50)alert(L('دقة الموقع ','The location accuracy is ')+Math.round(p.coords.accuracy)+L(' متر. الأفضل تاخده وإنت برّه في الهوا الطلق أو تكتب الإحداثيات بإيدك.',' m. Better take it outdoors or type the coordinates.'))},function(){el.disabled=false;el.textContent=L('موقعي الحالي','My location');alert(L('مقدرتش أحدد موقعك. اسمح للمتصفح بالموقع أو اكتب الإحداثيات.','Could not get your location. Allow it in the browser or type the coordinates.'))},{enableHighAccuracy:true,timeout:15000,maximumAge:0});return}
- if(a==='cfgsave'){var c=mphCfgRead();appApi('mpunchCfgSave',{cfg:c}).then(function(j){MPH.cfg=j.cfg;MPH.eligible=j.eligible;MPH.msg=L('اتحفظت إعدادات البصمة من الموبايل.','The mobile clock-in settings were saved.');render()}).catch(function(e){alert(String(e&&e.message||e))});return}
+ if(a==='cfgsave'){var c=mphCfgRead();appApi('mpunchCfgSave',{cfg:c}).then(function(j){MPH.cfg=j.cfg;MPH.eligible=j.eligible;var bad=[];if(!!j.cfg.on!==!!c.on)bad.push(L('التشغيل','On/off'));if(!!j.cfg.selfie!==!!c.selfie)bad.push(L('السيلفي','Selfie'));if(!!j.cfg.device!==!!c.device)bad.push(L('الموبايل','Phone'));MPH.msg=bad.length?'':L('اتحفظت إعدادات البصمة من الموبايل.','The mobile clock-in settings were saved.');MPH.err=bad.length?L('السيرفر رجّع قيمة مختلفة عن اللي اخترتها في: ','The server returned a different value for: ')+bad.join('، ')+L('. اتأكد إن Code.gs المنشور هو آخر نسخة (2026-12-10i).','. Make sure the deployed Code.gs is the latest (2026-12-10i).'):'';render()}).catch(function(e){alert(String(e&&e.message||e))});return}
 },true);
 document.addEventListener('change',function(ev){var t=ev.target;if(!t||!t.getAttribute)return;var a=t.getAttribute('data-mph');
  if(a==='sel'){var id=t.getAttribute('data-id');if(t.checked)MPH.sel[id]=1;else delete MPH.sel[id];var n=document.getElementById('mph_n');if(n)n.textContent=Object.keys(MPH.sel).length}
  if(a==='all'){mphFiltered().forEach(function(r){if(t.checked)MPH.sel[r.id]=1;else delete MPH.sel[r.id]});document.querySelectorAll('[data-mph=sel]').forEach(function(c){c.checked=t.checked});var n2=document.getElementById('mph_n');if(n2)n2.textContent=Object.keys(MPH.sel).length}});
+/* mobile clock-in settings: what is typed is kept while the screen redraws, and the three switches save at once */
+document.addEventListener('change',function(ev){var t=ev.target;if(!t||!t.closest||!t.closest('.mph-cfg')||!MPH.cfg)return;
+ try{MPH.cfg=mphCfgRead()}catch(e){}
+ if(/^mpc_(on|dev|selfie)$/.test(t.id)){var isBox=t.type==='checkbox',prev=isBox?!t.checked:(t.value==='1'?'0':'1'),c=mphCfgRead();MPH.cfgSaving=true;
+  appApi('mpunchCfgSave',{cfg:c}).then(function(j){MPH.cfgSaving=false;MPH.cfg=j.cfg;MPH.eligible=j.eligible;MPH.msg=L('اتحفظ.','Saved.');render()})
+  .catch(function(e){MPH.cfgSaving=false;if(isBox)t.checked=prev;else t.value=prev;try{MPH.cfg=mphCfgRead()}catch(_){}alert(String(e&&e.message||e))})}},true);
 try{VIEWS.mpunch=vMpunch}catch(e){}
 function $(s){return document.querySelector(s)}
 function busy(msg){var b=$('#busy');if(msg==null){b.style.display='none';return}b.style.display='flex';$('#busyMsg').textContent=msg;return new Promise(function(r){setTimeout(r,40)})}
@@ -21157,6 +21163,9 @@ html.nav-drawer #side .nav-group-items{background:rgba(6,20,40,.96)!important}
 .mph-cfg{margin-top:14px}.mph-cfg-h{display:flex;align-items:center;justify-content:space-between;gap:10px}.mph-cfg h4{margin:14px 0 6px;font-size:13.5px}
 .mph-chk{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:13px}.mph-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.mph-grid label,.mph-acc{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)}
 .mph-grid input,.mph-grid select,.mph-acc input,.mph-sites input{font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text,inherit);width:100%;box-sizing:border-box}.mph-sites td{padding:4px}
+.mph-yn{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:13px;flex-wrap:wrap}.mph-yn span{min-width:170px;color:var(--muted)}.mph-yn select{font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text,inherit)}
+/* the top bar: the same dark blue as the side menu */
+header.top{background-color:#081a33!important}
 </style>
 <script>
 /* V313: One replaceable operation-feedback slot for saves, edits, imports, exports and related actions; retries clear stale document-template errors. */
