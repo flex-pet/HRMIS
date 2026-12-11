@@ -595,7 +595,7 @@ html[data-theme="dark"] .tcal td.off,html[data-theme="dark"] .tcal th.off{backgr
 .pd-fchip.drag{transform:scale(1.07);box-shadow:0 6px 16px rgba(0,0,0,.18);opacity:.95;z-index:2;position:relative}
 .pd-crumb{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;color:var(--muted,#64748b)}
 .pd-crumb .pc-home{border:0;background:transparent;color:var(--teal,#0F766E);font:inherit;font-weight:700;cursor:pointer;padding:4px 2px}
-.pd-crumb b{color:var(--navy);font-size:14px}.pd-crumb .pd-star{margin-inline-start:auto}
+.pd-crumb{flex-wrap:nowrap;gap:4px;white-space:nowrap;overflow:hidden}.pd-crumb b{color:var(--navy);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;min-width:0}.pd-crumb .pd-star{padding:2px 4px;font-size:18px}.pd-crumb .pd-star.pc-main:last-child{margin-inline-start:auto}
 #tabs .pd-navg[data-g="fav"] .pd-gic.sm{color:#FBBF24;background:rgba(251,191,36,.18)}
 #tabs button.pf-nav{--gc:#FBBF24}
 .pd-items[hidden]{display:none!important}.pd-items{display:flex;flex-direction:column;gap:2px}
@@ -4565,13 +4565,33 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function pfGet() { var o = pfOwner(); if (!o) return []; try { var a = JSON.parse(localStorage.getItem(PF_KEY + o) || '[]'); return Array.isArray(a) ? a.filter(function (t) { return typeof t === 'string' && t !== 'dash'; }) : []; } catch (e) { return []; } }
   function pfSet(a) { var o = pfOwner(); if (!o) return; try { localStorage.setItem(PF_KEY + o, JSON.stringify(a)); } catch (e) {} }
   function pfHas(t) { return pfGet().indexOf(t) >= 0; }
-  function pfList() { return pfGet().filter(pdVisible); }
+  /* an id is either a screen ("salary") or a profile sub-tab ("home:o") */
+  function pfPt(id) { var k = id.indexOf(':'); return k < 0 ? null : { tab: id.slice(0, k), pt: id.slice(k + 1) }; }
+  function pfPtBtn(pt) { return document.querySelector('#pTabs button[data-ptab="' + pt + '"]'); }
+  function pfOk(id) { var x = pfPt(id); if (!x) return pdVisible(id); var b = pfPtBtn(x.pt); return x.tab === 'home' && pdVisible('home') && !!b && !b.classList.contains('hidden'); }
+  function pfList() { return pfGet().filter(pfOk); }
+  var PF_PT_IC = { p: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16a3.4 3.4 0 0 1 6.4 0M14 10h4M14 13h3"/>',
+    o: '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/>',
+    l: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18"/><path d="m9 15 2 2 4-4"/>',
+    f: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    e: '<path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+    x: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+    a: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>' };
+  function pfPtIc(pt) { var p = PF_PT_IC[pt]; if (!p) return null; var sp = document.createElement('span'); sp.className = 'ti'; sp.setAttribute('aria-hidden', 'true');
+    sp.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + p + '</svg>'; return sp; }
+  function pfParts(id) { var x = pfPt(id), b = pdTabBtn(x ? x.tab : id); if (!b) return null; var lb = x ? (pfPtBtn(x.pt) || {}).querySelector : null;
+    return { ic: (x && pfPtIc(x.pt)) || b.querySelector('.ti'), lb: x ? pfPtBtn(x.pt).querySelector('.bi') : b.querySelector('.bi'), g: pfGroup(x ? x.tab : id) }; }
+  function pfGo(id) { var x = pfPt(id); if (!x) { selectTab(id); return; } selectTab(x.tab); try { selectPTab(x.pt); } catch (e) {} pfCrumb(); }
+  document.addEventListener('click', function (ev) { var g = ev.target.closest && ev.target.closest('[data-pdgo]'); if (!g || PF_SUPPRESS) return; var id = g.getAttribute('data-pdgo'); if (id.indexOf(':') < 0) return;
+    ev.preventDefault(); ev.stopPropagation(); pfGo(id); window.scrollTo(0, 0); }, true);
+  var __pfPSel = selectPTab;
+  selectPTab = function () { var r = __pfPSel.apply(this, arguments); try { pfCrumb(); pfNav(); } catch (e) {} return r; };
   function pfGroup(t) { for (var i = 0; i < PD_GROUPS.length; i++) if (PD_GROUPS[i].tabs.indexOf(t) >= 0) return PD_GROUPS[i]; return null; }
   function pfStar(t) { var on = pfHas(t), tt = on ? L('إزالة من المفضلة', 'Remove from favorites') : L('إضافة للمفضلة', 'Add to favorites');
     return '<button type="button" class="pd-star' + (on ? ' on' : '') + '" data-pdfav="' + esc(t) + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + esc(tt) + '" aria-label="' + esc(tt) + '">' + (on ? '★' : '☆') + '</button>'; }
   var __pfItem = pdItem;
   pdItem = function (t) { var h = __pfItem(t); return h ? '<div class="pd-row">' + h + pfStar(t) + '</div>' : h; };
-  function pfChip(t) { var b = pdTabBtn(t); if (!b) return ''; var g = pfGroup(t), ic = b.querySelector('.ti'), lb = b.querySelector('.bi');
+  function pfChip(t) { var q = pfParts(t); if (!q) return ''; var g = q.g, ic = q.ic, lb = q.lb;
     return '<button type="button" class="pd-fchip" data-pdgo="' + esc(t) + '" data-pft="' + esc(t) + '" style="--gc:' + (g ? g.c : '#0B1F3A') + '">' + (ic ? ic.outerHTML : '') + (lb ? lb.outerHTML : esc(t)) + '</button>'; }
   function pfRender() {
     var box = $('pdFav'); if (box) { var a = pfList(); box.classList.toggle('hidden', !a.length);
@@ -4590,17 +4610,21 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var a = pfList(), op = pdNavOpen().indexOf('fav') >= 0;
     hd.classList.toggle('hidden', !a.length); hd.classList.toggle('open', op); hd.setAttribute('aria-expanded', op ? 'true' : 'false');
     wrap.classList.toggle('hidden', !a.length || !op);
-    var cur = (document.querySelector('#tabs button.on[data-tab]') || {}).getAttribute ? document.querySelector('#tabs button.on[data-tab]').getAttribute('data-tab') : '';
-    wrap.innerHTML = a.map(function (t) { var b = pdTabBtn(t); if (!b) return ''; var ic = b.querySelector('.ti'), lb = b.querySelector('.bi');
-      return '<button type="button" class="pf-nav' + (t === cur ? ' pf-cur' : '') + '" data-pdgo="' + esc(t) + '">' + (ic ? ic.outerHTML : '') + (lb ? lb.outerHTML : esc(t)) + '</button>'; }).join('');
+    var cur = pfCur();
+    wrap.innerHTML = a.map(function (t) { var q = pfParts(t); if (!q) return ''; var ic = q.ic, lb = q.lb;
+      return '<button type="button" class="pf-nav' + (cur.indexOf(t) >= 0 ? ' pf-cur' : '') + '" data-pdgo="' + esc(t) + '">' + (ic ? ic.outerHTML : '') + (lb ? lb.outerHTML : esc(t)) + '</button>'; }).join('');
   }
   function pfCrumb() {
     var c = $('pdCrumb'); if (!c) return; var b = document.querySelector('#tabs button.on[data-tab]'), t = b ? b.getAttribute('data-tab') : '';
     if (!t || t === 'dash' || !state.token) { c.classList.add('hidden'); c.innerHTML = ''; return; }
     var lb = b.querySelector('.bi');
     c.classList.remove('hidden');
-    c.innerHTML = '<button type="button" class="pc-home" data-pdgo="dash">' + bi('‹ الرئيسية', '‹ Home') + '</button><span aria-hidden="true">/</span><b>' + (lb ? lb.outerHTML : esc(t)) + '</b>' + pfStar(t);
+    var sub = '';
+    if (t === 'home') { var pb = document.querySelector('#pTabs button.on[data-ptab]'); if (pb && !pb.classList.contains('hidden')) { var pid = 'home:' + pb.getAttribute('data-ptab'), pl = pb.querySelector('.bi');
+      sub = '<span aria-hidden="true">/</span><b>' + (pl ? pl.outerHTML : '') + '</b>' + pfStar(pid).replace('class="pd-star', 'class="pd-star pc-sub'); } }
+    c.innerHTML = '<button type="button" class="pc-home" data-pdgo="dash">' + bi('‹ الرئيسية', '‹ Home') + '</button><span aria-hidden="true">/</span><b>' + (lb ? lb.outerHTML : esc(t)) + '</b>' + pfStar(t).replace('class="pd-star', 'class="pd-star pc-main') + sub;
   }
+  function pfCur() { var b = document.querySelector('#tabs button.on[data-tab]'), t = b ? b.getAttribute('data-tab') : ''; if (t === 'home') { var pb = document.querySelector('#pTabs button.on[data-ptab]'); return [t, pb ? 'home:' + pb.getAttribute('data-ptab') : '']; } return [t]; }
   function pfToggle(t) { var a = pfGet(), k = a.indexOf(t); if (k < 0) a.push(t); else a.splice(k, 1); pfSet(a);
     try { pdRender(); } catch (e) {} pfRender(); }
   var __pfRender = pdRender;
