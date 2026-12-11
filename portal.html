@@ -712,6 +712,9 @@ html[data-theme="dark"] .tcal td.off,html[data-theme="dark"] .tcal th.off{backgr
 html[data-theme="dark"] .day-it.next{background:rgba(37,99,235,.15);border-color:rgba(96,165,250,.35)}
 html[data-theme="dark"] .day-ck{background:transparent}html[data-theme="dark"] .day-ro{background:rgba(124,58,237,.12);border-color:rgba(167,139,250,.35);color:#DDD6FE}
 
+.pd-foldbar{display:flex;justify-content:flex-end;margin:-2px 0 8px}
+.pd-foldall{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;padding:5px 12px 5px 10px;border-radius:999px;cursor:pointer;width:auto}
+.pd-foldall:hover{border-color:var(--teal);color:var(--teal)}.pd-foldall .pd-pm{flex:0 0 18px;width:18px;height:18px;margin:0}.pd-foldall .pd-pm.pfa-open::after{transform:rotate(0)}
 .pd-items[hidden]{display:none!important}.pd-items{display:flex;flex-direction:column;gap:2px}
 .pd-it{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;padding:8px 6px;border-radius:8px;cursor:pointer;text-align:start}
 .pd-it:hover{background:#f1f5f9}.pd-it .ti{display:inline-flex;width:20px;height:20px;color:var(--navy)}.pd-it .ti svg{width:20px;height:20px}.pd-bd{margin-inline-start:auto;background:#dc2626;color:#fff;border-radius:999px;font-size:11px;padding:1px 7px}
@@ -865,7 +868,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 
     <!-- DASHBOARD (home page) -->
     <div id="pdCrumb" class="pd-crumb hidden"></div>
-    <div data-pane="dash" class="hidden"><div class="card pd-hellocard" id="pdHelloBox"></div><div id="pdDay" class="hidden"></div><div id="pdFav" class="hidden"></div><div id="dashPunch"></div><div class="pd-grid" id="pdGrid"></div></div>
+    <div data-pane="dash" class="hidden"><div class="card pd-hellocard" id="pdHelloBox"></div><div id="pdFav" class="hidden"></div><div id="pdFoldBar" class="pd-foldbar hidden"></div><div id="pdDay" class="hidden"></div><div id="dashPunch"></div><div class="pd-grid" id="pdGrid"></div></div>
 
     <!-- HOME (my profile) -->
     <div data-pane="home">
@@ -5172,6 +5175,30 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
   pdRender = function () { var r = __dayRender.apply(this, arguments); try { var pane = document.querySelector('[data-pane="dash"]'); if (pane && !pane.classList.contains('hidden')) dayMount(); } catch (e) {} return r; };
   $('loginBtn').addEventListener('click', function () { DAYS.list = []; DAYS.me = ''; DAYS.at = 0; });
   })();
+  /* one button opens or closes every card from "My day" down (My day, mobile clock-in, the app groups) */
+  function pfaState() {
+    var anyOpen = false; try { anyOpen = localStorage.getItem('flexpet_day_open') === '1' || localStorage.getItem('flexpet_mp_open') === '1'; } catch (e) {}
+    var vis = PD_GROUPS.filter(function (g) { return g.tabs.some(pdVisible); }).map(function (g) { return g.id; }), open = pdOpenList();
+    return anyOpen || vis.some(function (id) { return open.indexOf(id) >= 0; });
+  }
+  function pfaPaint() {
+    var b = $('pdFoldBar'); if (!b) return; if (!state.token) { b.classList.add('hidden'); return; } b.classList.remove('hidden');
+    var op = pfaState();
+    b.innerHTML = '<button type="button" class="pd-foldall" data-pfa="' + (op ? 'close' : 'open') + '"><span class="pd-pm' + (op ? ' pfa-open' : '') + '" aria-hidden="true"></span>' + (op ? bi('قفل الكل', 'Collapse all') : bi('فتح الكل', 'Expand all')) + '</button>';
+  }
+  function pfaSet(op) {
+    try { localStorage.setItem('flexpet_day_open', op ? '1' : '0'); localStorage.setItem('flexpet_mp_open', op ? '1' : '0'); } catch (e) {}
+    var dc = document.querySelector('#pdDay .day-card'); if (dc) { dc.classList.toggle('day-closed', !op); var t = dc.querySelector('[data-daytg]'); if (t) t.setAttribute('aria-expanded', op ? 'true' : 'false'); }
+    if (!op && MP.pending) { MP.pending = null; MP.busy = false; try { mpRender(); } catch (e) {} } else { try { mpFold(); } catch (e) {} }
+    var ids = op ? PD_GROUPS.map(function (g) { return g.id; }) : []; try { localStorage.setItem(PD_OPEN_KEY, JSON.stringify(ids)); } catch (e) {}
+    try { pdRender(); } catch (e) {} pfaPaint();
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target && ev.target.closest && ev.target.closest('[data-pfa]'); if (b) { ev.preventDefault(); pfaSet(b.getAttribute('data-pfa') === 'open'); return; }
+    if (ev.target && ev.target.closest && ev.target.closest('[data-pdtg],[data-daytg],#pdDay .day-h,#mpCard .mph')) setTimeout(pfaPaint, 0);
+  });
+  var __pfaRender = pdRender;
+  pdRender = function () { var r = __pfaRender.apply(this, arguments); try { pfaPaint(); } catch (e) {} return r; };
   function goHome() {
     if (!state.token || $('appView').classList.contains('hidden')) return;
     if (state.viewCode) {
