@@ -5030,8 +5030,24 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
   }
   function pushToken() {
     return pushSdk().then(function () { if (!firebase.apps.length) firebase.initializeApp(PUSH.cfg.cfg); return pushSw(); })
-      .then(function (reg) { var m = firebase.messaging(); try { m.onMessage(function () { /* the open portal shows its own reminder */ }); } catch (e) {} return m.getToken({ vapidKey: PUSH.cfg.vapid, serviceWorkerRegistration: reg }); })
+      .then(function (reg) { var m = firebase.messaging(); try { m.onMessage(function () { /* the open portal shows its own reminder */ }); } catch (e) {}
+        var get = function () { return m.getToken({ vapidKey: PUSH.cfg.vapid, serviceWorkerRegistration: reg }); };
+        /* "push service error": an old subscription (other key) or a busy push service; drop the old one and try once more */
+        return get().catch(function (e1) {
+          if (!/push service|AbortError|InvalidStateError|subscription/i.test(String(e1 && (e1.name + ' ' + e1.message)))) throw e1;
+          return reg.pushManager.getSubscription().then(function (sub) { return sub ? sub.unsubscribe() : null; }).catch(function () {})
+            .then(function () { return new Promise(function (r) { setTimeout(r, 1500); }); }).then(get)
+            .catch(function (e2) { var x = new Error(pushWhy(e2)); x.raw = e2; throw x; });
+        }); })
       .then(function (tok) { if (!tok) throw new Error(L('المتصفح ما ادّاش رمز إشعارات', 'The browser gave no notification token')); return tok; });
+  }
+  function pushWhy(e) {
+    var t = String(e && (e.name + ' ' + e.message) || e);
+    if (/push service/i.test(t)) return L('الموبايل رفض التسجيل في خدمة الإشعارات. جرّب: (١) إعدادات الموبايل ← التطبيقات ← Chrome ← الإشعارات: مسموحة، و«البطارية»: بدون قيود / تشغيل في الخلفية مسموح. (٢) حدّث Chrome و«خدمات Google Play» من المتجر. (٣) اقفل Chrome خالص وافتحه تاني وجرّب. (٤) لو بتستخدم VPN أو موفّر بيانات، اقفله.',
+      'The phone refused to register for push. Try: (1) Phone settings → Apps → Chrome → Notifications allowed, Battery: unrestricted / background allowed. (2) Update Chrome and Google Play services. (3) Close Chrome fully and try again. (4) Turn off any VPN or data saver.') + ' [' + t.slice(0, 80) + ']';
+    if (/applicationServerKey|vapid/i.test(t)) return L('مفتاح FCM_VAPID مش صحيح. انسخ المفتاح العام (Key pair) من Firebase ← Cloud Messaging ← Web Push certificates تاني.', 'FCM_VAPID is not valid: copy the public key pair from Firebase → Cloud Messaging → Web Push certificates again.') + ' [' + t.slice(0, 80) + ']';
+    if (/installations|api-key|API key|PERMISSION_DENIED|403/i.test(t)) return L('إعداد FCM_CONFIG مش مطابق للمشروع، أو Firebase Installations API مقفولة. اتأكد إنك نسخت firebaseConfig من نفس المشروع.', 'FCM_CONFIG does not match the project, or the Firebase Installations API is off.') + ' [' + t.slice(0, 80) + ']';
+    return (e && e.message) || t;
   }
   function pushSave(tok) { return appApi('pushReg', { token: tok, url: location.href.split('#')[0].split('?')[0], lang: LANG === 'en' ? 'en' : 'ar', device: navigator.userAgent.slice(0, 120) }).then(function () { try { localStorage.setItem(pushKey(), tok); } catch (e) {} }); }
   function pushEnable() {
@@ -5040,7 +5056,7 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
       .then(function (p) { if (p !== 'granted') throw new Error(L('الإشعارات مقفولة للبوابة من إعدادات المتصفح', 'Notifications are blocked for the portal in the browser settings')); return pushToken(); })
       .then(pushSave)
       .then(function () { PUSH.refreshed = dayMe(); return appApi('pushTest', {}).catch(function () {}); })
-      .catch(function (e) { PUSH.err = (e && e.message) || String(e); })
+      .catch(function (e) { PUSH.err = e && e.raw ? e.message : pushWhy(e); })
       .then(function () { PUSH.busy = false; pushPaint(); });
   }
   function pushDisable() {
