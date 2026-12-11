@@ -2178,7 +2178,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='2026-12-11l';
+var HRA_CODE_EXPECTED='2026-12-11m';
 document.addEventListener('input',function(ev){var t=ev.target;if(t&&t.id==='ps_acc_q'){PS.q=t.value;var q=PS.q.trim().toLowerCase();document.querySelectorAll('#ps_acc_tb tr').forEach(function(tr){tr.style.display=!q||tr.getAttribute('data-s').indexOf(q)>=0?'':'none'})}});
 document.addEventListener('change',function(ev){var t=ev.target;if(t&&t.id==='ps_acc_f'){PS.accF=t.value;render()}});
 /* ----- Portal settings: backups, audit log, e-mails ----- */

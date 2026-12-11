@@ -697,6 +697,8 @@ html[data-theme="dark"] .tcal td.off,html[data-theme="dark"] .tcal th.off{backgr
 .dtone{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px}
 .dtone .dp-l{font-weight:700;color:var(--ink);font-size:13px}.dtone select{margin-inline-start:auto;width:auto;min-width:150px;font:inherit;font-size:13.5px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card,#fff);color:var(--ink);min-height:36px}
 .dtone .dt-play{min-width:40px;min-height:36px;font-size:13px;color:#7C3AED!important;border-color:#C4B5FD!important}
+@keyframes dayFocus{0%,100%{box-shadow:0 0 0 0 rgba(249,115,22,0)}50%{box-shadow:0 0 0 5px rgba(249,115,22,.45)}}
+#pdDay .day-it.day-focus{background:rgba(249,115,22,.12)!important;border-color:#F97316!important;animation:dayFocus 1s ease-in-out 5}
 .dy-ov{position:fixed;inset:0;z-index:99980;background:rgba(15,23,42,.55);display:flex;align-items:flex-start;justify-content:center;padding:4vh 10px;overflow:auto}
 .dy-ov.hidden{display:none!important}body.dy-lock{overflow:hidden}
 .dy-box{width:min(560px,100%);background:var(--card,#fff);color:var(--ink);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
@@ -5039,7 +5041,7 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
   function dayMount() { var box = $('pdDay'); if (!box) return; var on = !!(state.token && state.pfOwn);
     box.classList.toggle('hidden', !on); if (!on) { box.innerHTML = ''; return; }
     if (DAYS.me && DAYS.me !== dayMe()) { DAYS.list = []; DAYS.me = ''; DAYS.at = 0; }
-    box.innerHTML = dayCardHtml(); try { pushPaint(); pushCfgLoad(); } catch (e) {} }
+    box.innerHTML = dayCardHtml(); try { pushPaint(); pushCfgLoad(); dayFocusMark(); } catch (e) {} }
   /* ---- phone notifications (Firebase Cloud Messaging): the reminders reach the phone even when the portal is closed ---- */
   var PUSH = { code: '', cfg: null, busy: false, err: '', tried: false, refreshed: '' };
   var PUSH_SDK = ['https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js', 'https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js'];
@@ -5184,6 +5186,34 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
   document.addEventListener('click', function (ev) { var t = ev.target; if (!t || !t.closest) return; var h = t.closest('#pdDay .day-h'); if (!h) return;
     if (t.closest('[data-dayact]') || (t.closest('button') && !t.closest('[data-daytg]'))) return; ev.preventDefault(); dayFoldToggle(); });
   document.addEventListener('keydown', function (ev) { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target && ev.target.matches && ev.target.matches('[data-daytg]')) { ev.preventDefault(); dayFoldToggle(); } });
+  /* a tap on the phone reminder opens the portal at #task=ID: go to "My day", open it, scroll to the task and light it up */
+  var DAY_FOCUS = { id: '', until: 0, tm: 0 };
+  try { var _tk = /[#&]task=([^&]+)/.exec(location.hash || ''); if (_tk) { DAY_FOCUS.id = decodeURIComponent(_tk[1]); DAY_FOCUS.until = Date.now() + 60000; history.replaceState(null, '', location.pathname + location.search); } } catch (e) {}
+  function dayFocusTry() {
+    clearTimeout(DAY_FOCUS.tm); if (!DAY_FOCUS.id || Date.now() > DAY_FOCUS.until) { DAY_FOCUS.id = ''; return; }
+    if (!state.token || !daySrvOn()) { DAY_FOCUS.tm = setTimeout(dayFocusTry, 700); return; }
+    var pane = document.querySelector('[data-pane="dash"]'); if (pane && pane.classList.contains('hidden')) { try { selectTab('dash'); } catch (e) {} }
+    if (!dayIsOpen()) { dayFoldToggle(); try { pfaPaint(); } catch (e) {} }
+    var el = document.querySelector('#pdDay .day-it[data-id="' + (window.CSS && CSS.escape ? CSS.escape(DAY_FOCUS.id) : DAY_FOCUS.id) + '"]');
+    if (!el) { DAY_FOCUS.tm = setTimeout(dayFocusTry, 700); return; }
+    DAY_FOCUS.hl = DAY_FOCUS.id; DAY_FOCUS.hlUntil = Date.now() + 6000; DAY_FOCUS.id = '';
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' }); dayFocusMark();
+    setTimeout(function () { DAY_FOCUS.hl = ''; dayFocusMark(); }, 6100);
+  }
+  /* keeps the light on the task even when the card is redrawn */
+  function dayFocusMark() {
+    Array.prototype.forEach.call(document.querySelectorAll('#pdDay .day-it.day-focus'), function (e) { if (!DAY_FOCUS.hl || e.getAttribute('data-id') !== DAY_FOCUS.hl) e.classList.remove('day-focus'); });
+    if (!DAY_FOCUS.hl || Date.now() > DAY_FOCUS.hlUntil) return;
+    var el = document.querySelector('#pdDay .day-it[data-id="' + (window.CSS && CSS.escape ? CSS.escape(DAY_FOCUS.hl) : DAY_FOCUS.hl) + '"]'); if (el) el.classList.add('day-focus');
+  }
+  var __focusPaint = dayPaint;
+  dayPaint = function () { var r = __focusPaint.apply(this, arguments); try { dayFocusMark(); } catch (e) {} return r; };
+  if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', function (ev) {
+    var d = ev.data || {};
+    if (d.type === 'flexpet-open-task' && d.id) { DAY_FOCUS.id = String(d.id); DAY_FOCUS.until = Date.now() + 60000; dayFocusTry(); }
+    if (d.type === 'flexpet-task-done') { try { daySrvLoad(true); } catch (e) {} }
+  });
+  if (DAY_FOCUS.id) setTimeout(dayFocusTry, 400);
   var __dayRender = pdRender;
   pdRender = function () { var r = __dayRender.apply(this, arguments); try { var pane = document.querySelector('[data-pane="dash"]'); if (pane && !pane.classList.contains('hidden')) dayMount(); } catch (e) {} return r; };
   $('loginBtn').addEventListener('click', function () { DAYS.list = []; DAYS.me = ''; DAYS.at = 0; });
@@ -5654,6 +5684,10 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
 @keyframes ldPulse{0%,100%{opacity:.45}50%{opacity:1}}
 @keyframes ldDot{0%,100%{box-shadow:0 0 0 0 rgba(249,115,22,.55);transform:scale(.85)}50%{box-shadow:0 0 0 7px rgba(249,115,22,0);transform:scale(1.1)}}
 @media (prefers-reduced-motion:reduce){.ld-pulse,.ld-pulse::before{animation:none}}
+
+/* dark screen: pale coloured cells (attendance calendar, tables, totals) keep their colour, so their writing turns dark to stay readable */
+html[data-theme="dark"] [style*="FFD8A8" i],html[data-theme="dark"] [style*="FFD6D6" i],html[data-theme="dark"] [style*="E0E0E0" i],html[data-theme="dark"] [style*="D8F3DC" i],html[data-theme="dark"] [style*="CFE8FF" i],html[data-theme="dark"] [style*="FFF2CC" i],html[data-theme="dark"] [style*="EADFF5" i],html[data-theme="dark"] [style*="CCB2E6" i]{color:#111827!important;opacity:1!important}
+html[data-theme="dark"] [style*="FFD8A8" i] *,html[data-theme="dark"] [style*="FFD6D6" i] *,html[data-theme="dark"] [style*="E0E0E0" i] *,html[data-theme="dark"] [style*="D8F3DC" i] *,html[data-theme="dark"] [style*="CFE8FF" i] *,html[data-theme="dark"] [style*="FFF2CC" i] *,html[data-theme="dark"] [style*="EADFF5" i] *,html[data-theme="dark"] [style*="CCB2E6" i] *{color:#1f2937!important;opacity:1!important;text-shadow:none!important}
 </style>
 <script>
 (function () {
