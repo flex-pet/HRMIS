@@ -688,6 +688,11 @@ html[data-theme="dark"] .tcal td.off,html[data-theme="dark"] .tcal th.off{backgr
 .dpush{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)}
 .dpush .dp-l{font-weight:700;color:var(--ink);font-size:13px}.dpush .dp-s{flex:1 1 150px}.dpush .dp-l+button{margin-inline-start:auto}.dpush .dp-i.on+button{margin-inline-start:auto}.dpush .dp-i{font-size:15px}.dpush .dp-i.on{color:#16A34A;font-weight:900}
 .dpush .dp-err{flex:1 1 100%;color:#B91C1C}.dpush .dp-ok{flex:1 1 100%;color:#15803D}
+.dpush .dp-l,.dtone .dp-l{display:inline-flex;align-items:center;gap:6px}.dp-ic{width:20px;height:20px;flex:none;color:var(--navy)}
+.dtone{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px}
+.dtone .dp-l{font-weight:700;color:var(--ink);font-size:13px}.dtone select{margin-inline-start:auto;width:auto;min-width:150px;font:inherit;font-size:13.5px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card,#fff);color:var(--ink);min-height:36px}
+.dtone .dt-play{min-width:40px;min-height:36px;font-size:13px;color:#7C3AED!important;border-color:#C4B5FD!important}
+.dtone+.dpush{margin-top:8px;padding-top:8px;border-top:0}
 .dy-ov{position:fixed;inset:0;z-index:99980;background:rgba(15,23,42,.55);display:flex;align-items:flex-start;justify-content:center;padding:4vh 10px;overflow:auto}
 .dy-ov.hidden{display:none!important}body.dy-lock{overflow:hidden}
 .dy-box{width:min(560px,100%);background:var(--card,#fff);color:var(--ink);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
@@ -5003,7 +5008,7 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
   function dayMount() { var box = $('pdDay'); if (!box) return; var on = !!(state.token && state.pfOwn);
     box.classList.toggle('hidden', !on); if (!on) { box.innerHTML = ''; return; }
     if (DAYS.me && DAYS.me !== dayMe()) { DAYS.list = []; DAYS.me = ''; DAYS.at = 0; }
-    box.innerHTML = dayCardHtml(); try { pushPaint(); pushCfgLoad(); } catch (e) {} }
+    box.innerHTML = dayCardHtml(); try { dayTonePaint(); pushPaint(); pushCfgLoad(); } catch (e) {} }
   /* ---- phone notifications (Firebase Cloud Messaging): the reminders reach the phone even when the portal is closed ---- */
   var PUSH = { code: '', cfg: null, busy: false, err: '', tried: false, refreshed: '' };
   var PUSH_SDK = ['https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js', 'https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js'];
@@ -5073,7 +5078,7 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
     var c = document.querySelector('#pdDay .day-card'); if (!c) return; var old = c.querySelector('.dpush'); if (old) old.remove();
     if (!PUSH.cfg || PUSH.code !== dayMe()) return;
     var el = document.createElement('div'); el.className = 'dpush';
-    var lbl = '<span class="dp-l">' + esc(L('تنبيه الموبايل', 'Phone alerts')) + '</span>', h = '';
+    var lbl = '<span class="dp-l"><svg class="dp-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 7.2a2.6 2.6 0 0 0-2.6 2.6v1.6l-.9 1.4h7l-.9-1.4V9.8A2.6 2.6 0 0 0 12 7.2zM11.1 14a.9.9 0 0 0 1.8 0" fill="#F59E0B" stroke="#D97706" stroke-width=".8" stroke-linejoin="round"/><circle cx="17.6" cy="4.6" r="2.6" fill="#EF4444" stroke="var(--card,#fff)" stroke-width="1.2"/></svg>' + esc(L('تنبيه الموبايل', 'Phone alerts')) + '</span>', h = '';
     if (!pushCan()) {
       if (pushIOS() && !pushStandalone()) h = lbl + '<span class="dp-s">' + esc(L('أضف البوابة للشاشة الرئيسية الأول', 'Add the portal to the Home Screen first')) + '</span>';
       else return;
@@ -5098,6 +5103,41 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
   (function () { var lb = $('logoutBtn'); if (lb) lb.addEventListener('click', function () { var tok = pushTok(); if (tok && state.token) { try { localStorage.removeItem(pushKey()); } catch (e) {} api('pushUnreg', { request: { token: tok } }).catch(function () {}); } }, true); })();
   var __pushPaintDay = dayPaint;
   dayPaint = function () { var r = __pushPaintDay.apply(this, arguments); try { pushPaint(); } catch (e) {} return r; };
+
+  /* reminder tone: chosen per person on this device, played by the open portal (the closed portal uses the phone's own sound) */
+  var DAY_TONES = [
+    { id: 'beep', ar: 'صفارة', en: 'Beep' }, { id: 'bell', ar: 'جرس', en: 'Bell' }, { id: 'alarm', ar: 'منبه كلاسيك', en: 'Classic alarm' },
+    { id: 'soft', ar: 'نغمة هادية', en: 'Soft chime' }, { id: 'triple', ar: 'تلات نغمات قصيرة', en: 'Three short beeps' }, { id: 'none', ar: 'من غير صوت', en: 'Silent' } ];
+  function dayToneKey() { return 'flexpet_tone:' + dayMe(); }
+  function dayTone() { try { var t = localStorage.getItem(dayToneKey()); return DAY_TONES.some(function (x) { return x.id === t; }) ? t : 'beep'; } catch (e) { return 'beep'; } }
+  function dayTonePlay(id) {
+    if (id === 'none') return;
+    try {
+      var C = window.AudioContext || window.webkitAudioContext; if (!C) return; var c = new C(), t0 = c.currentTime + 0.03, end = 0;
+      var note = function (f, at, dur, vol, type, dec) { var o = c.createOscillator(), g = c.createGain(); o.type = type || 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t0 + at); g.gain.exponentialRampToValueAtTime(vol, t0 + at + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t0 + at + (dec || dur));
+        o.connect(g); g.connect(c.destination); o.start(t0 + at); o.stop(t0 + at + (dec || dur) + 0.05); end = Math.max(end, at + (dec || dur) + 0.1); };
+      if (id === 'bell') { [0, 0.9].forEach(function (a) { note(880, a, 0, 0.22, 'sine', 1.6); note(1760, a, 0, 0.08, 'sine', 0.9); note(2640, a, 0, 0.04, 'sine', 0.5); note(1318, a, 0, 0.05, 'triangle', 1.2); }); }
+      else if (id === 'alarm') { for (var k = 0; k < 2; k++) for (var i = 0; i < 8; i++) note(i % 2 ? 1250 : 1500, k * 0.85 + i * 0.07, 0, 0.09, 'square', 0.06); }
+      else if (id === 'soft') { [523, 659, 784, 1046].forEach(function (f, i) { note(f, i * 0.22, 0, 0.14, 'sine', 0.9); }); }
+      else if (id === 'triple') { [0, 0.2, 0.4].forEach(function (a) { note(1175, a, 0, 0.16, 'sine', 0.13); }); }
+      else { note(784, 0, 0, 0.18, 'sine', 0.35); note(1046, 0.22, 0, 0.18, 'sine', 0.35); }
+      setTimeout(function () { try { c.close(); } catch (e) {} }, (end + 0.4) * 1000);
+    } catch (e) {}
+  }
+  dayBeep = function () { dayTonePlay(dayTone()); };
+  function dayTonePaint() {
+    var c = document.querySelector('#pdDay .day-card'); if (!c || !daySrvOn()) return; var old = c.querySelector('.dtone'); if (old) old.remove();
+    var cur = dayTone(), el = document.createElement('div'); el.className = 'dtone';
+    el.innerHTML = '<label class="dp-l" for="dyTone"><svg class="dp-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5.2l10-2v12" fill="none" stroke="#7C3AED" stroke-width="1.9" stroke-linejoin="round"/><circle cx="6.6" cy="17.6" r="2.6" fill="#7C3AED"/><circle cx="16.6" cy="15.3" r="2.6" fill="#A78BFA"/></svg>' + esc(L('نغمة التنبيه', 'Reminder tone')) + '</label>' +
+      '<select id="dyTone" data-nodraft>' + DAY_TONES.map(function (t) { return '<option value="' + t.id + '"' + (t.id === cur ? ' selected' : '') + '>' + esc(L(t.ar, t.en)) + '</option>'; }).join('') + '</select>' +
+      '<button type="button" class="mini dt-play" data-dytone="play" aria-label="' + esc(L('اسمع النغمة', 'Play the tone')) + '" title="' + esc(L('اسمع النغمة', 'Play the tone')) + '">▶</button>';
+    var push = c.querySelector('.dpush'); if (push) c.insertBefore(el, push); else c.appendChild(el);
+  }
+  document.addEventListener('change', function (ev) { if (ev.target && ev.target.id === 'dyTone') { try { localStorage.setItem(dayToneKey(), ev.target.value); } catch (e) {} dayTonePlay(ev.target.value); } });
+  document.addEventListener('click', function (ev) { var b = ev.target && ev.target.closest && ev.target.closest('[data-dytone]'); if (!b) return; ev.preventDefault(); ev.stopPropagation(); var sel = document.getElementById('dyTone'); dayTonePlay(sel ? sel.value : dayTone()); }, true);
+  var __tonePaintDay = dayPaint;
+  dayPaint = function () { var r = __tonePaintDay.apply(this, arguments); try { dayTonePaint(); } catch (e) {} return r; };
   var __dayRender = pdRender;
   pdRender = function () { var r = __dayRender.apply(this, arguments); try { var pane = document.querySelector('[data-pane="dash"]'); if (pane && !pane.classList.contains('hidden')) dayMount(); } catch (e) {} return r; };
   $('loginBtn').addEventListener('click', function () { DAYS.list = []; DAYS.me = ''; DAYS.at = 0; });
