@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-lang="ar">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' data: blob: https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com; worker-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' data: blob: https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://www.gstatic.com https://fcmregistrations.googleapis.com https://firebaseinstallations.googleapis.com https://www.googleapis.com; worker-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>/* signed in already (page refresh): hide the login screen until the session is checked */try{if(sessionStorage.getItem('flexpet_portal_token'))document.documentElement.classList.add('resuming')}catch(e){}</script>
 <title>بوابة HR</title>
@@ -685,6 +685,9 @@ html[data-theme="dark"] .tcal td.off,html[data-theme="dark"] .tcal th.off{backgr
 .day-f .ebtn:not(.mini){font:inherit;font-size:14px;padding:8px 18px;border-radius:9px;border:1px solid;cursor:pointer;width:auto}
 .day-ed{opacity:.55}@media (hover:none){.day-ed{opacity:1}}
 .day-hr{color:#7C3AED}
+.dpush{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)}
+.dpush>span:nth-child(2){flex:1 1 180px}.dpush .dp-i{font-size:15px}.dpush .dp-i.on{color:#16A34A;font-weight:900}
+.dpush .dp-err{flex:1 1 100%;color:#B91C1C}.dpush .dp-ok{flex:1 1 100%;color:#15803D}
 .dy-ov{position:fixed;inset:0;z-index:99980;background:rgba(15,23,42,.55);display:flex;align-items:flex-start;justify-content:center;padding:4vh 10px;overflow:auto}
 .dy-ov.hidden{display:none!important}body.dy-lock{overflow:hidden}
 .dy-box{width:min(560px,100%);background:var(--card,#fff);color:var(--ink);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
@@ -693,6 +696,7 @@ html[data-theme="dark"] .tcal td.off,html[data-theme="dark"] .tcal th.off{backgr
 .dt-x{background:transparent!important;color:var(--muted)!important;width:auto;padding:0 4px}
 .dy-bd{padding:14px 16px 16px}
 .day-row input,.day-row select{width:100%;min-height:38px}
+.day-row input.dmy{color:transparent!important}
 .day-wdl{font-size:12px}
 .day-act{flex-wrap:wrap}
 @media (max-width:520px){.day-2{grid-template-columns:1fr}.day-tm{min-width:54px;font-size:12px}#dayToasts{inset-inline:8px;bottom:10px;width:auto}}
@@ -1465,7 +1469,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function api(action, payload) {
     var url = apiUrl();
     if (!url) return Promise.reject(new Error('لازم تضيف رابط الخدمة من إعدادات الاتصال | Add the service link from Connection settings'));
-    if (!/^(me|org|attendance|performance|photo|requests|experience|assets|surveysMine|greetPending|greetImage|notes|staff|staffLeave|salary|types|team|mgrOptions|mgrMine|mgrInbox|hrInbox|approversList|feedbackMine|feedbackTrack|login|deviceLogin|leaveDays|reqThread|myDocs|myDocGet|calendar|mpunchInfo|taskList)$/.test(action)) { state.loadedAt = {}; state.meAt = 0; }
+    if (!/^(me|org|attendance|performance|photo|requests|experience|assets|surveysMine|greetPending|greetImage|notes|staff|staffLeave|salary|types|team|mgrOptions|mgrMine|mgrInbox|hrInbox|approversList|feedbackMine|feedbackTrack|login|deviceLogin|leaveDays|reqThread|myDocs|myDocGet|calendar|mpunchInfo|taskList|pushCfg)$/.test(action)) { state.loadedAt = {}; state.meAt = 0; }
     var body = Object.assign({ action: action, token: state.token }, payload || {});
     if (state.viewCode && /^(me|org|attendance|performance|photo|requests|experience|assets)$/.test(action)) {
       body.target = state.viewCode;
@@ -4789,7 +4793,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function flexViewChange() {}
   function dlgShow(title, html) {
     var d = document.getElementById('dyDlg');
-    if (!d) { d = document.createElement('div'); d.id = 'dyDlg'; d.className = 'dy-ov hidden'; d.innerHTML = '<div class="dy-box" role="dialog" aria-modal="true"><div class="dy-hd"><b></b><button type="button" class="dy-x" data-dayact="dclose" aria-label="×">×</button></div><div class="dy-bd"></div></div>'; document.body.appendChild(d);
+    if (!d) { d = document.createElement('div'); d.id = 'dyDlg'; d.className = 'dy-ov hidden'; d.innerHTML = '<div class="dy-box" role="dialog" aria-modal="true"><div class="dy-hd"><b></b><button type="button" class="dy-x" data-dyx="1" aria-label="×">×</button></div><div class="dy-bd"></div></div>'; document.body.appendChild(d);
       d.addEventListener('click', function (ev) { if (ev.target === d) dayDlgClose(); }); }
     d.querySelector('.dy-hd b').textContent = title; d.querySelector('.dy-bd').innerHTML = html; d.classList.remove('hidden'); document.body.classList.add('dy-lock');
   }
@@ -4993,13 +4997,90 @@ document.addEventListener('change',function(ev){var t=ev.target;if(t&&t.closest&
 document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&&ev.target.id==='dy_title'){ev.preventDefault();dayFormSave()}});
 
   dayDlgClose = function () { var d = document.getElementById('dyDlg'); if (d) d.classList.add('hidden'); document.body.classList.remove('dy-lock'); };
-  document.addEventListener('click', function (ev) { var el = ev.target && ev.target.closest && ev.target.closest('[data-dayact="dclose"]'); if (el) { ev.preventDefault(); dayDlgClose(); } }, true);
+  document.addEventListener('click', function (ev) { var el = ev.target && ev.target.closest && ev.target.closest('[data-dyx]'); if (el) { ev.preventDefault(); ev.stopPropagation(); dayDlgClose(); } }, true);
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { var d = document.getElementById('dyDlg'); if (d && !d.classList.contains('hidden')) dayDlgClose(); } });
   /* the card sits on the home page, after the name card and before the favorites */
   function dayMount() { var box = $('pdDay'); if (!box) return; var on = !!(state.token && state.pfOwn);
     box.classList.toggle('hidden', !on); if (!on) { box.innerHTML = ''; return; }
     if (DAYS.me && DAYS.me !== dayMe()) { DAYS.list = []; DAYS.me = ''; DAYS.at = 0; }
-    box.innerHTML = dayCardHtml(); }
+    box.innerHTML = dayCardHtml(); try { pushPaint(); pushCfgLoad(); } catch (e) {} }
+  /* ---- phone notifications (Firebase Cloud Messaging): the reminders reach the phone even when the portal is closed ---- */
+  var PUSH = { code: '', cfg: null, busy: false, err: '', tried: false, refreshed: '' };
+  var PUSH_SDK = ['https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js', 'https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js'];
+  function pushKey() { return 'flexpet_push:' + dayMe(); }
+  function pushTok() { try { return localStorage.getItem(pushKey()) || ''; } catch (e) { return ''; } }
+  function pushIOS() { return /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
+  function pushStandalone() { return !!(window.navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)); }
+  function pushCan() { return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && (location.protocol === 'https:' || location.hostname === 'localhost'); }
+  function pushCfgLoad() {
+    if (!daySrvOn()) return; var me = dayMe(); if (PUSH.code === me && (PUSH.cfg || PUSH.tried)) return; if (PUSH.loading) return;
+    PUSH.loading = true; PUSH.code = me; PUSH.tried = false; PUSH.cfg = null;
+    appApi('pushCfg', {}).then(function (j) { PUSH.cfg = j && j.on ? j : null; }, function () { PUSH.cfg = null; }).then(function () { PUSH.loading = false; PUSH.tried = true; pushPaint(); pushRefresh(); });
+  }
+  function pushSdk() {
+    if (window.firebase && firebase.messaging) return Promise.resolve();
+    return PUSH_SDK.reduce(function (p, src) { return p.then(function () { return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = function () { rej(new Error(L('مش قادر أحمّل خدمة الإشعارات', 'Could not load the notification service'))); }; document.head.appendChild(s); }); }); }, Promise.resolve());
+  }
+  function pushSw() {
+    var c = PUSH.cfg.cfg, url = 'firebase-messaging-sw.js?cfg=' + encodeURIComponent(JSON.stringify(c));
+    return navigator.serviceWorker.register(url, { scope: './' }).then(function (reg) {
+      if (reg.active) return reg;
+      return new Promise(function (res) { var w = reg.installing || reg.waiting; if (!w) return res(reg); w.addEventListener('statechange', function () { if (w.state === 'activated') res(reg); }); setTimeout(function () { res(reg); }, 8000); });
+    });
+  }
+  function pushToken() {
+    return pushSdk().then(function () { if (!firebase.apps.length) firebase.initializeApp(PUSH.cfg.cfg); return pushSw(); })
+      .then(function (reg) { var m = firebase.messaging(); try { m.onMessage(function () { /* the open portal shows its own reminder */ }); } catch (e) {} return m.getToken({ vapidKey: PUSH.cfg.vapid, serviceWorkerRegistration: reg }); })
+      .then(function (tok) { if (!tok) throw new Error(L('المتصفح ما ادّاش رمز إشعارات', 'The browser gave no notification token')); return tok; });
+  }
+  function pushSave(tok) { return appApi('pushReg', { token: tok, url: location.href.split('#')[0].split('?')[0], lang: LANG === 'en' ? 'en' : 'ar', device: navigator.userAgent.slice(0, 120) }).then(function () { try { localStorage.setItem(pushKey(), tok); } catch (e) {} }); }
+  function pushEnable() {
+    if (PUSH.busy || !PUSH.cfg) return; PUSH.busy = true; PUSH.err = ''; pushPaint();
+    Promise.resolve(Notification.permission === 'granted' ? 'granted' : Notification.requestPermission())
+      .then(function (p) { if (p !== 'granted') throw new Error(L('الإشعارات مقفولة للبوابة من إعدادات المتصفح', 'Notifications are blocked for the portal in the browser settings')); return pushToken(); })
+      .then(pushSave)
+      .then(function () { PUSH.refreshed = dayMe(); return appApi('pushTest', {}).catch(function () {}); })
+      .catch(function (e) { PUSH.err = (e && e.message) || String(e); })
+      .then(function () { PUSH.busy = false; pushPaint(); });
+  }
+  function pushDisable() {
+    var tok = pushTok(); try { localStorage.removeItem(pushKey()); } catch (e) {} pushPaint();
+    if (tok) appApi('pushUnreg', { token: tok }).catch(function () {});
+  }
+  /* once a session: keep this phone's token fresh on the service (tokens change from time to time) */
+  function pushRefresh() {
+    if (!PUSH.cfg || !pushCan() || PUSH.refreshed === dayMe() || !pushTok() || Notification.permission !== 'granted') return;
+    PUSH.refreshed = dayMe();
+    pushToken().then(function (tok) { return pushSave(tok); }).catch(function () {});
+  }
+  function pushPaint() {
+    var c = document.querySelector('#pdDay .day-card'); if (!c) return; var old = c.querySelector('.dpush'); if (old) old.remove();
+    if (!PUSH.cfg || PUSH.code !== dayMe()) return;
+    var el = document.createElement('div'); el.className = 'dpush'; var h = '';
+    if (!pushCan()) {
+      if (pushIOS() && !pushStandalone()) h = '<span class="dp-i">📱</span><span>' + esc(L('على الآيفون: من Safari دوس مشاركة ← «إضافة للشاشة الرئيسية»، وافتح البوابة من الأيقونة، وبعدين فعّل الإشعارات.', 'On iPhone: in Safari tap Share → "Add to Home Screen", open the portal from that icon, then turn on notifications.')) + '</span>';
+      else return;
+    } else if (Notification.permission === 'denied') {
+      h = '<span class="dp-i">🔕</span><span>' + esc(L('الإشعارات مقفولة للبوابة. افتحها من إعدادات المتصفح (علامة القفل جنب العنوان ← الإشعارات ← سماح).', 'Notifications are blocked. Allow them in the browser settings (the lock next to the address → Notifications → Allow).')) + '</span>';
+    } else if (pushTok() && Notification.permission === 'granted') {
+      h = '<span class="dp-i on">✓</span><span>' + esc(L('التنبيهات هتوصلك على الجهاز ده حتى لو البوابة مقفولة', 'Reminders reach this device even when the portal is closed')) + '</span><button type="button" class="mini" data-dyp="test">' + esc(L('تجربة', 'Test')) + '</button><button type="button" class="mini" data-dyp="off">' + esc(L('إيقاف', 'Turn off')) + '</button>';
+    } else {
+      h = '<span class="dp-i">🔔</span><span>' + esc(L('عشان التنبيه يوصلك والبوابة مقفولة', 'So reminders reach you when the portal is closed')) + '</span><button type="button" class="ebtn mini" data-dyp="on"' + (PUSH.busy ? ' disabled' : '') + '>' + esc(PUSH.busy ? L('لحظة…', 'One moment…') : L('فعّل إشعارات الموبايل', 'Turn on phone notifications')) + '</button>';
+    }
+    if (PUSH.err) h += '<div class="dp-err">' + esc(PUSH.err) + '</div>';
+    if (PUSH.msg) h += '<div class="dp-ok">' + esc(PUSH.msg) + '</div>';
+    el.innerHTML = h; c.appendChild(el);
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target && ev.target.closest && ev.target.closest('[data-dyp]'); if (!b) return; ev.preventDefault(); ev.stopPropagation();
+    var a = b.getAttribute('data-dyp'); PUSH.msg = ''; PUSH.err = '';
+    if (a === 'on') pushEnable(); else if (a === 'off') pushDisable();
+    else if (a === 'test') { b.disabled = true; appApi('pushTest', {}).then(function (j) { PUSH.msg = j && j.sent ? L('اتبعت إشعار تجربة، المفروض يوصلك دلوقتي.', 'A test notification was sent; it should arrive now.') : L('ما اتبعتش: فعّل الإشعارات تاني.', 'Not sent: turn notifications on again.'); }, function (e) { PUSH.err = e.message; }).then(pushPaint); }
+  }, true);
+  /* signing out stops the reminders on this device (the next person on the phone gets his own) */
+  (function () { var lb = $('logoutBtn'); if (lb) lb.addEventListener('click', function () { var tok = pushTok(); if (tok && state.token) { try { localStorage.removeItem(pushKey()); } catch (e) {} api('pushUnreg', { request: { token: tok } }).catch(function () {}); } }, true); })();
+  var __pushPaintDay = dayPaint;
+  dayPaint = function () { var r = __pushPaintDay.apply(this, arguments); try { pushPaint(); } catch (e) {} return r; };
   var __dayRender = pdRender;
   pdRender = function () { var r = __dayRender.apply(this, arguments); try { var pane = document.querySelector('[data-pane="dash"]'); if (pane && !pane.classList.contains('hidden')) dayMount(); } catch (e) {} return r; };
   $('loginBtn').addEventListener('click', function () { DAYS.list = []; DAYS.me = ''; DAYS.at = 0; });
