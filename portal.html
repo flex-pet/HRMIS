@@ -686,7 +686,7 @@ html[data-theme="dark"] .tcal td.off,html[data-theme="dark"] .tcal th.off{backgr
 .day-ed{opacity:.55}@media (hover:none){.day-ed{opacity:1}}
 .day-hr{color:#7C3AED}
 .dpush{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)}
-.dpush>span:nth-child(2){flex:1 1 180px}.dpush .dp-i{font-size:15px}.dpush .dp-i.on{color:#16A34A;font-weight:900}
+.dpush .dp-l{font-weight:700;color:var(--ink);font-size:13px}.dpush .dp-s{flex:1 1 150px}.dpush .dp-l+button{margin-inline-start:auto}.dpush .dp-i.on+button{margin-inline-start:auto}.dpush .dp-i{font-size:15px}.dpush .dp-i.on{color:#16A34A;font-weight:900}
 .dpush .dp-err{flex:1 1 100%;color:#B91C1C}.dpush .dp-ok{flex:1 1 100%;color:#15803D}
 .dy-ov{position:fixed;inset:0;z-index:99980;background:rgba(15,23,42,.55);display:flex;align-items:flex-start;justify-content:center;padding:4vh 10px;overflow:auto}
 .dy-ov.hidden{display:none!important}body.dy-lock{overflow:hidden}
@@ -5072,16 +5072,17 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
   function pushPaint() {
     var c = document.querySelector('#pdDay .day-card'); if (!c) return; var old = c.querySelector('.dpush'); if (old) old.remove();
     if (!PUSH.cfg || PUSH.code !== dayMe()) return;
-    var el = document.createElement('div'); el.className = 'dpush'; var h = '';
+    var el = document.createElement('div'); el.className = 'dpush';
+    var lbl = '<span class="dp-l">' + esc(L('تنبيه الموبايل', 'Phone alerts')) + '</span>', h = '';
     if (!pushCan()) {
-      if (pushIOS() && !pushStandalone()) h = '<span class="dp-i">📱</span><span>' + esc(L('على الآيفون: من Safari دوس مشاركة ← «إضافة للشاشة الرئيسية»، وافتح البوابة من الأيقونة، وبعدين فعّل الإشعارات.', 'On iPhone: in Safari tap Share → "Add to Home Screen", open the portal from that icon, then turn on notifications.')) + '</span>';
+      if (pushIOS() && !pushStandalone()) h = lbl + '<span class="dp-s">' + esc(L('أضف البوابة للشاشة الرئيسية الأول', 'Add the portal to the Home Screen first')) + '</span>';
       else return;
     } else if (Notification.permission === 'denied') {
-      h = '<span class="dp-i">🔕</span><span>' + esc(L('الإشعارات مقفولة للبوابة. افتحها من إعدادات المتصفح (علامة القفل جنب العنوان ← الإشعارات ← سماح).', 'Notifications are blocked. Allow them in the browser settings (the lock next to the address → Notifications → Allow).')) + '</span>';
+      h = lbl + '<span class="dp-s">' + esc(L('مقفول من إعدادات المتصفح', 'Blocked in browser settings')) + '</span>';
     } else if (pushTok() && Notification.permission === 'granted') {
-      h = '<span class="dp-i on">✓</span><span>' + esc(L('التنبيهات هتوصلك على الجهاز ده حتى لو البوابة مقفولة', 'Reminders reach this device even when the portal is closed')) + '</span><button type="button" class="mini" data-dyp="test">' + esc(L('تجربة', 'Test')) + '</button><button type="button" class="mini" data-dyp="off">' + esc(L('إيقاف', 'Turn off')) + '</button>';
+      h = lbl + '<span class="dp-i on" aria-label="on">✓</span><button type="button" class="mini" data-dyp="test">' + esc(L('تجربة', 'Test')) + '</button><button type="button" class="mini" data-dyp="off">' + esc(L('إيقاف', 'Turn off')) + '</button>';
     } else {
-      h = '<span class="dp-i">🔔</span><span>' + esc(L('عشان التنبيه يوصلك والبوابة مقفولة', 'So reminders reach you when the portal is closed')) + '</span><button type="button" class="ebtn mini" data-dyp="on"' + (PUSH.busy ? ' disabled' : '') + '>' + esc(PUSH.busy ? L('لحظة…', 'One moment…') : L('فعّل إشعارات الموبايل', 'Turn on phone notifications')) + '</button>';
+      h = lbl + '<button type="button" class="ebtn mini" data-dyp="on"' + (PUSH.busy ? ' disabled' : '') + '>' + esc(PUSH.busy ? L('لحظة…', 'One moment…') : L('تشغيل', 'Turn on')) + '</button>';
     }
     if (PUSH.err) h += '<div class="dp-err">' + esc(PUSH.err) + '</div>';
     if (PUSH.msg) h += '<div class="dp-ok">' + esc(PUSH.msg) + '</div>';
