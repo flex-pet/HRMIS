@@ -609,6 +609,96 @@ html[data-theme="dark"] .tcal td.off,html[data-theme="dark"] .tcal th.off{backgr
 #pTabs.ptcards .ptc-ic svg{width:19px;height:19px}
 #pTabs.ptcards .pt-star{position:absolute;top:6px;inset-inline-end:4px}
 @media (max-width:520px){#pTabs.ptcards{gap:6px}#pTabs.ptcards button{flex-direction:row;align-items:center;justify-content:flex-start;min-height:56px;padding:8px 26px 8px 8px;gap:8px;font-size:12.5px}html[dir="rtl"] #pTabs.ptcards button,[dir="rtl"] #pTabs.ptcards button{padding:8px 8px 8px 26px}#pTabs.ptcards .ptc-ic{flex:0 0 30px;width:30px;height:30px}#pTabs.ptcards .ptc-ic svg{width:17px;height:17px}#pTabs.ptcards .pt-star{top:50%;transform:translateY(-50%);inset-inline-end:2px;font-size:17px}}
+.day-card{border:1px solid var(--line);border-radius:14px;background:var(--card,#fff);padding:10px 12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.day-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.day-h b{font-size:14px}
+.day-h .day-n{flex:1;font-size:12px;color:var(--muted)}
+.day-empty{font-size:12.5px;color:var(--muted);padding:6px 2px 4px}
+.day-list{display:flex;flex-direction:column;gap:2px;max-height:228px;overflow:auto}
+.day-it{display:flex;align-items:center;gap:9px;padding:6px 6px;border-radius:9px;border:1px solid transparent;position:relative}
+.day-it.go{cursor:pointer}
+.day-it.go:hover{background:rgba(148,163,184,.12)}
+.day-it.next{background:#EFF6FF;border-color:#BFDBFE}
+.day-it.late .day-tm{color:#B91C1C}
+.day-it.done .day-tt{text-decoration:line-through;opacity:.55}
+.day-it.done .day-tm{opacity:.5}
+.day-ck{flex:0 0 18px;width:18px;height:18px;border:2px solid #94A3B8;border-radius:5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;background:#fff}
+.day-ck:hover{border-color:var(--teal,#0f766e)}
+.day-ck.on{background:var(--teal,#0f766e);border-color:var(--teal,#0f766e)}
+.day-ck.on::after{content:'';width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.day-tm{flex:0 0 auto;min-width:62px;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;text-align:center;white-space:nowrap}
+.day-bd{flex:1;min-width:0;display:flex;flex-direction:column}
+.day-tt{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day-meta{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);flex-wrap:wrap}
+.day-sc{display:inline-flex;align-items:center;gap:3px}
+.day-sc .ic{display:inline-flex;width:12px;height:12px}
+.day-sc .ic svg{width:12px;height:12px}
+.day-in{color:#1D4ED8;font-weight:600}
+.day-late{color:#B91C1C;font-weight:600}
+.day-ed{opacity:0;cursor:pointer;padding:2px 6px;border-radius:6px;font-size:13px;color:var(--muted)}
+.day-it:hover .day-ed{opacity:1}
+.day-ed:hover{background:rgba(0,0,0,.06)}
+.day-dlg{width:min(560px,94vw)!important}
+.day-f{display:flex;flex-direction:column;gap:10px}
+.day-row{display:flex;flex-direction:column;gap:4px;font-size:12.5px}
+.day-row>span{font-weight:600;color:var(--muted)}
+.day-row input,.day-row select{font:inherit;font-size:13.5px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--card,#fff);color:inherit}
+.day-row small{color:var(--muted);font-size:11px}
+.day-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.day-sep{font-weight:700;font-size:13px;border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
+.day-wd{display:flex;flex-wrap:wrap;gap:6px}
+.day-wdl{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;cursor:pointer;font-size:12.5px}
+.day-wdl input{display:none}
+.day-wdl.on{background:var(--teal,#0f766e);border-color:var(--teal,#0f766e);color:#fff}
+.day-err{color:#B91C1C;font-size:12.5px;min-height:1em}
+.day-act{display:flex;gap:8px;align-items:center}
+.day-act .day-del{margin-inline-start:auto;color:#B91C1C}
+#dayToasts{position:fixed;bottom:16px;inset-inline-end:16px;z-index:99990;display:flex;flex-direction:column;gap:10px;width:min(360px,92vw)}
+.day-toast{background:var(--card,#fff);color:inherit;border:1px solid #BFDBFE;border-inline-start:4px solid #2563EB;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.22);padding:10px 12px;animation:dtIn .25s ease-out}
+.dt-h{display:flex;align-items:center;gap:8px}
+.dt-h b{flex:1;font-size:14px}
+.dt-x{border:0;background:transparent;font-size:18px;cursor:pointer;color:var(--muted);line-height:1}
+.dt-b{font-size:12.5px;color:var(--muted);margin:4px 0 8px}
+.dt-a{display:flex;gap:6px;flex-wrap:wrap}
+.day-by{color:#7C3AED;font-weight:600}
+.day-ro{background:#F5F3FF;border:1px solid #DDD6FE;color:#5B21B6;border-radius:8px;padding:8px 10px;font-size:12.5px}
+.day-recs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px}
+.day-recs>span{color:var(--muted);font-weight:600}
+.day-recs b{font-weight:500;background:rgba(148,163,184,.12);border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.day-chk{display:inline-flex!important;align-items:center;gap:6px;font-weight:400!important;color:inherit!important;padding-top:8px}
+.day-where{margin-inline-start:auto;font-size:11px;color:var(--muted)}
+.day-act .day-del+.day-where{margin-inline-start:12px}
+.day-alarm{display:inline-flex;flex:0 0 auto;margin:-6px 0 -6px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.15))}
+.day-alarm svg{overflow:visible}
+.day-alarm .dal-ring{opacity:0}
+.day-alarm .dal-z text{opacity:.9}
+.day-alarm.ringing .dal-clock{transform-origin:21px 26px;animation:dalShake 1.1s ease-in-out infinite}
+.day-alarm.ringing .dal-ring{animation:dalRing 1.1s ease-in-out infinite}
+.day-alarm.ringing .dal-z{display:none}
+@keyframes dalShake{0%,55%,100%{transform:rotate(0)}5%{transform:rotate(-10deg)}10%{transform:rotate(10deg)}15%{transform:rotate(-9deg)}20%{transform:rotate(9deg)}25%{transform:rotate(-7deg)}30%{transform:rotate(6deg)}35%{transform:rotate(-4deg)}40%{transform:rotate(2deg)}}
+@keyframes dalRing{0%,45%{opacity:1}60%,100%{opacity:0}}
+@keyframes dtIn{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.day-alarm.ringing .dal-clock,.day-alarm.ringing .dal-ring{animation:none}.day-alarm.ringing .dal-ring{opacity:1}}
+#pdDay{margin:0 0 12px}.day-card{padding:12px 14px}.day-h b{font-size:15px;color:var(--navy)}
+.day-card .mini,.day-toast .mini,.day-f .mini{font:inherit;font-size:12.5px;padding:5px 11px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;width:auto}
+.day-card .ebtn,.day-toast .ebtn,.day-f .ebtn{background:var(--teal,#0f766e)!important;border-color:var(--teal,#0f766e)!important;color:#fff!important;font-weight:700}
+.day-f .ebtn:not(.mini){font:inherit;font-size:14px;padding:8px 18px;border-radius:9px;border:1px solid;cursor:pointer;width:auto}
+.day-ed{opacity:.55}@media (hover:none){.day-ed{opacity:1}}
+.day-hr{color:#7C3AED}
+.dy-ov{position:fixed;inset:0;z-index:99980;background:rgba(15,23,42,.55);display:flex;align-items:flex-start;justify-content:center;padding:4vh 10px;overflow:auto}
+.dy-ov.hidden{display:none!important}body.dy-lock{overflow:hidden}
+.dy-box{width:min(560px,100%);background:var(--card,#fff);color:var(--ink);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+.dy-hd{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#081a33;color:#fff}.dy-hd b{flex:1;font-size:15px}
+.dy-x{border:0!important;background:transparent!important;color:#fff!important;font-size:22px;line-height:1;cursor:pointer;width:auto;padding:0 4px}
+.dt-x{background:transparent!important;color:var(--muted)!important;width:auto;padding:0 4px}
+.dy-bd{padding:14px 16px 16px}
+.day-row input,.day-row select{width:100%;min-height:38px}
+.day-wdl{font-size:12px}
+.day-act{flex-wrap:wrap}
+@media (max-width:520px){.day-2{grid-template-columns:1fr}.day-tm{min-width:54px;font-size:12px}#dayToasts{inset-inline:8px;bottom:10px;width:auto}}
+html[data-theme="dark"] .day-it.next{background:rgba(37,99,235,.15);border-color:rgba(96,165,250,.35)}
+html[data-theme="dark"] .day-ck{background:transparent}html[data-theme="dark"] .day-ro{background:rgba(124,58,237,.12);border-color:rgba(167,139,250,.35);color:#DDD6FE}
+
 .pd-items[hidden]{display:none!important}.pd-items{display:flex;flex-direction:column;gap:2px}
 .pd-it{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;padding:8px 6px;border-radius:8px;cursor:pointer;text-align:start}
 .pd-it:hover{background:#f1f5f9}.pd-it .ti{display:inline-flex;width:20px;height:20px;color:var(--navy)}.pd-it .ti svg{width:20px;height:20px}.pd-bd{margin-inline-start:auto;background:#dc2626;color:#fff;border-radius:999px;font-size:11px;padding:1px 7px}
@@ -754,7 +844,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 
     <!-- DASHBOARD (home page) -->
     <div id="pdCrumb" class="pd-crumb hidden"></div>
-    <div data-pane="dash" class="hidden"><div class="card pd-hellocard" id="pdHelloBox"></div><div id="pdFav" class="hidden"></div><div id="dashPunch"></div><div class="pd-grid" id="pdGrid"></div></div>
+    <div data-pane="dash" class="hidden"><div class="card pd-hellocard" id="pdHelloBox"></div><div id="pdDay" class="hidden"></div><div id="pdFav" class="hidden"></div><div id="dashPunch"></div><div class="pd-grid" id="pdGrid"></div></div>
 
     <!-- HOME (my profile) -->
     <div data-pane="home">
@@ -1375,7 +1465,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function api(action, payload) {
     var url = apiUrl();
     if (!url) return Promise.reject(new Error('لازم تضيف رابط الخدمة من إعدادات الاتصال | Add the service link from Connection settings'));
-    if (!/^(me|org|attendance|performance|photo|requests|experience|assets|surveysMine|greetPending|greetImage|notes|staff|staffLeave|salary|types|team|mgrOptions|mgrMine|mgrInbox|hrInbox|approversList|feedbackMine|feedbackTrack|login|deviceLogin|leaveDays|reqThread|myDocs|myDocGet|calendar|mpunchInfo)$/.test(action)) { state.loadedAt = {}; state.meAt = 0; }
+    if (!/^(me|org|attendance|performance|photo|requests|experience|assets|surveysMine|greetPending|greetImage|notes|staff|staffLeave|salary|types|team|mgrOptions|mgrMine|mgrInbox|hrInbox|approversList|feedbackMine|feedbackTrack|login|deviceLogin|leaveDays|reqThread|myDocs|myDocGet|calendar|mpunchInfo|taskList)$/.test(action)) { state.loadedAt = {}; state.meAt = 0; }
     var body = Object.assign({ action: action, token: state.token }, payload || {});
     if (state.viewCode && /^(me|org|attendance|performance|photo|requests|experience|assets)$/.test(action)) {
       body.target = state.viewCode;
@@ -4688,6 +4778,232 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   var __ptRender = pfRender;
   pfRender = function () { var r = __ptRender.apply(this, arguments); try { ptCards(); } catch (e) {} return r; };
   setTimeout(function () { try { ptCards(); } catch (e) {} }, 0);
+  /* ---- "My day": the same tasks as the HR program's "My day" (AppTasks on the service): timed tasks with reminders and repeats.
+     Each employee sees his own tasks and the ones the HR super admin gave him. ---- */
+  (function () {
+  var STATE = { view: '' };
+  function render() { dayPaint(); }
+  function appIsSuper() { return false; }
+  function chtAdd() {}
+  function appApi(a, r) { return api(a, { request: r || {} }).catch(function (e) { throw new Error(pickBi(e && e.message || String(e))); }); }
+  function flexViewChange() {}
+  function dlgShow(title, html) {
+    var d = document.getElementById('dyDlg');
+    if (!d) { d = document.createElement('div'); d.id = 'dyDlg'; d.className = 'dy-ov hidden'; d.innerHTML = '<div class="dy-box" role="dialog" aria-modal="true"><div class="dy-hd"><b></b><button type="button" class="dy-x" data-dayact="dclose" aria-label="×">×</button></div><div class="dy-bd"></div></div>'; document.body.appendChild(d);
+      d.addEventListener('click', function (ev) { if (ev.target === d) dayDlgClose(); }); }
+    d.querySelector('.dy-hd b').textContent = title; d.querySelector('.dy-bd').innerHTML = html; d.classList.remove('hidden'); document.body.classList.add('dy-lock');
+  }
+
+/* ---- "My day" card next to the greeting + "My tasks": timed tasks with reminders and repeats over a period.
+   Signed in to the HR program: the tasks live on the portal service (AppTasks), so they follow the user to any device,
+   and the super admin can give tasks to other users. Not signed in: they stay on this device. ---- */
+var DAY_WD=[['الأحد','Sun'],['الاثنين','Mon'],['الثلاثاء','Tue'],['الأربعاء','Wed'],['الخميس','Thu'],['الجمعة','Fri'],['السبت','Sat']];
+var DAYS={list:[],users:[],me:'',at:0,busy:false,err:''},DAYF={},TV={f:'today',owner:''};
+function dayMe(){return state.token&&state.pfOwn?String(state.pfOwn):'local'}
+function daySrvOn(){return !!(state.token&&state.pfOwn)}
+function dayKey(){return 'suite_day_v1_'+dayMe()}
+function dayLoad(){return []}
+function daySave(a){try{localStorage.setItem(dayKey(),JSON.stringify(a))}catch(e){alert(L('تعذّر الحفظ في المتصفح: ','Could not save in the browser: ')+(e&&e.message||e))}}
+function dayStr(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function dayParse(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null}
+function dayDiff(a,b){return Math.round((Date.UTC(b.getFullYear(),b.getMonth(),b.getDate())-Date.UTC(a.getFullYear(),a.getMonth(),a.getDate()))/864e5)}
+function dayFmt(s){var d=dayParse(s);return d?('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear():''}
+function dayHit(t,d){var r=t.rep||{type:'once'},st=dayParse(t.start);if(!st)return false;var n=dayDiff(st,d);if(n<0)return false;var w=d.getDay();
+ switch(r.type){case 'once':return n===0;case 'daily':return true;case 'workdays':return w<=4;case 'weekly':return (r.days||[]).indexOf(w)>=0;
+  case 'every':var k=Math.max(1,+r.n||1);return n%k===0;
+  case 'monthly':var dom=Math.max(1,Math.min(31,+r.dom||1)),last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();return d.getDate()===Math.min(dom,last)}return false}
+function dayOccurs(t,d){if(!t||t.paused)return false;var st=dayParse(t.start);if(!st||!dayHit(t,d))return false;var e=t.end||{type:'never'};
+ if(e.type==='date'){var ed=dayParse(e.date);if(ed&&dayDiff(ed,d)>0)return false}
+ if(e.type==='count'&&(t.rep||{}).type!=='once'){var lim=Math.max(1,+e.count||1),c=0,x=new Date(st.getTime()),n=dayDiff(st,d);if(n>3700)return false;
+  for(var i=0;i<=n;i++){if(dayHit(t,x))c++;x.setDate(x.getDate()+1)}if(c>lim)return false}
+ return true}
+function dayNext(t,from){var d=new Date((from||new Date()).getTime());d.setHours(0,0,0,0);for(var i=0;i<800;i++){if(dayOccurs(t,d))return dayStr(d);d.setDate(d.getDate()+1)}return ''}
+function dayMin(hm){var m=/^(\d{1,2}):(\d{2})/.exec(hm||'');return m?(+m[1])*60+(+m[2]):null}
+function dayTime(hm){var m=dayMin(hm);if(m==null)return L('أي وقت','Any time');var h=Math.floor(m/60),mi=m%60;if(LANG==='ar'){var h12=h%12||12;return h12+':'+('0'+mi).slice(-2)+(h<12?' ص':' م')}return ('0'+h).slice(-2)+':'+('0'+mi).slice(-2)}
+function dayArN(n,one,two,few,many){return n===1?one:n===2?two:(n>=3&&n<=10?n+' '+few:n+' '+many)}
+function dayMinTxt(n){return LANG==='ar'?dayArN(n,'دقيقة','دقيقتين','دقايق','دقيقة'):n+' min'}
+function dayIn(min){if(min<60)return dayMinTxt(min);var h=Math.floor(min/60),m=min%60;return (LANG==='ar'?dayArN(h,'ساعة','ساعتين','ساعات','ساعة'):h+' h')+(m?L(' و',' ')+dayMinTxt(m):'')}
+function dayLbl(b){var x=b&&b.querySelector('.bi .'+(LANG==='en'?'e':'a'));return x?x.textContent:''}
+function dayIcOf(b){var x=b&&b.querySelector('.ti');return x?x.innerHTML:''}
+function dayScreens(){var out=[];try{PD_GROUPS.forEach(function(g){g.tabs.forEach(function(t){if(!pdVisible(t))return;var b=pdTabBtn(t),gn=L(g.ar,g.en);out.push({v:'pt_'+t,t:dayLbl(b),ic:dayIcOf(b),g:gn});
+ if(t==='home')Array.prototype.forEach.call(document.querySelectorAll('#pTabs button[data-ptab]'),function(pb){if(pb.classList.contains('hidden'))return;var pt=pb.getAttribute('data-ptab'),p=PF_PT_IC[pt];
+  out.push({v:'pt_home_'+pt,t:dayLbl(b)+' › '+dayLbl(pb),ic:p?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>':dayIcOf(b),g:gn})})})})}catch(e){}return out}
+function dayScreen(v){if(!v)return null;var a=dayScreens();for(var i=0;i<a.length;i++)if(a[i].v===v)return a[i];return null}
+function dayRepText(t){var r=t.rep||{type:'once'},s='';
+ if(r.type==='once')return L('مرة واحدة ','Once on ')+dayFmt(t.start);
+ if(r.type==='daily')s=L('كل يوم','Every day');else if(r.type==='workdays')s=L('أيام الشغل (الأحد للخميس)','Workdays (Sun–Thu)');
+ else if(r.type==='weekly')s=L('كل ','Every ')+(r.days||[]).slice().sort().map(function(i){return L(DAY_WD[i][0],DAY_WD[i][1])}).join(L(' و',', '));
+ else if(r.type==='every')s=L('كل ','Every ')+(+r.n||1)+L(' أيام',' days');else if(r.type==='monthly')s=L('يوم ','Day ')+(+r.dom||1)+L(' من كل شهر',' of every month');
+ var e=t.end||{type:'never'};if(e.type==='date'&&e.date)s+=L(' لحد ',' until ')+dayFmt(e.date);else if(e.type==='count')s+=' · '+(+e.count||1)+L(' مرات',' times');
+ if(t.start&&t.start>dayStr(new Date()))s+=L(' · من ',' · from ')+dayFmt(t.start);return s}
+function dayRemText(r){r=+r;if(!(r>=0))return '';return r===0?L('تنبيه في الميعاد','Remind at the time'):L('تنبيه قبلها بـ ','Remind ')+dayMinTxt(r)+L('',' before')}
+/* all tasks: this device's + the service's (for the signed-in user) */
+function dayAll(){var me=dayMe(),loc=dayLoad().map(function(t){return Object.assign({},t,{src:'loc',owner:me,by:me})});return loc.concat(DAYS.me===me?DAYS.list:[])}
+function dayFind(id){var a=dayAll();for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null}
+function dayMine(){var me=dayMe();return dayAll().filter(function(t){return t.owner===me})}
+function dayCanEdit(t){return t.src==='loc'||t.by===dayMe()||appIsSuper()}
+function dayCanTick(t){return dayCanEdit(t)||t.owner===dayMe()}
+function dayToday(){var d=new Date(),ds=dayStr(d);return dayMine().filter(function(t){return dayOccurs(t,d)}).map(function(t){return {t:t,done:!!(t.done&&t.done[ds]),m:dayMin(t.time)}}).sort(function(a,b){return (a.m==null?9999:a.m)-(b.m==null?9999:b.m)})}
+function dayRecLabel(t){return t.label||String(t.key||'').split(':').slice(1).join(':')}
+/* the service */
+function daySrvApply(j){if(!j||!j.tasks)return;var me=dayMe();DAYS.list=j.tasks.map(function(t){t.src='srv';t.done=t.done||{};return t});DAYS.users=j.users||DAYS.users;DAYS.me=me;DAYS.at=Date.now();DAYS.err='';
+ dayNewCheck();try{if(STATE.view==='tasks'||document.querySelector('.cht'))render();else dayPaint()}catch(e){}}
+function daySrvLoad(force){if(!daySrvOn()||DAYS.busy)return;if(!force&&DAYS.me===dayMe()&&Date.now()-DAYS.at<120000)return;DAYS.busy=true;
+ appApi('taskList',{all:appIsSuper()}).then(function(j){DAYS.busy=false;daySrvApply(j)}).catch(function(e){DAYS.busy=false;DAYS.err=String(e&&e.message||e);DAYS.at=Date.now()})}
+function daySrvCall(action,req){req=req||{};req.all=appIsSuper();return appApi(action,req).then(function(j){daySrvApply(j);return j})}
+setInterval(function(){try{if(!document.hidden)daySrvLoad(false)}catch(e){}},300000);document.addEventListener('visibilitychange',function(){try{if(!document.hidden)daySrvLoad(false)}catch(e){}});
+try{var __appStartDay=appStart;appStart=function(){var r=__appStartDay.apply(this,arguments);try{DAYS.list=[];DAYS.me='';setTimeout(function(){daySrvLoad(true)},400)}catch(e){}return r}}catch(e){}
+/* a new task from someone else: a message once */
+function dayNewCheck(){var me=dayMe(),k='suite_task_seen_v1_'+me,seen=null;try{seen=JSON.parse(localStorage.getItem(k)||'null')}catch(e){}
+ var mine=DAYS.list.filter(function(t){return t.owner===me&&t.by!==me}),ids=mine.map(function(t){return t.id});
+ if(seen&&Array.isArray(seen))mine.filter(function(t){return seen.indexOf(t.id)<0}).slice(0,3).forEach(function(t){var sc=dayScreen(t.v);
+  dayToastShow('new-'+t.id,'📌',L('مهمة جديدة من ','New task from ')+t.byName,t.title+' · '+(t.start===dayStr(new Date())?L('النهارده','today'):dayFmt(t.start))+(t.time?' '+dayTime(t.time):'')+(t.label?' · '+t.label:''),
+   (sc?'<button type="button" class="ebtn mini" data-dayact="topen" data-id="'+esc(t.id)+'" data-tid="new-'+esc(t.id)+'">'+esc(L('افتح','Open'))+'</button>':'')+'<button type="button" class="mini" data-dayact="tclose" data-tid="new-'+esc(t.id)+'">'+esc(L('تمام','OK'))+'</button>',false)});
+ try{localStorage.setItem(k,JSON.stringify(ids))}catch(e){}}
+/* the card */
+function dayCardHtml(){try{daySrvLoad(false)}catch(e){}var list=dayToday(),now=new Date(),nm=now.getHours()*60+now.getMinutes(),nextId=null,me=dayMe();
+ list.forEach(function(x){if(!nextId&&!x.done&&x.m!=null&&x.m>=nm)nextId=x.t.id});
+ var left=list.filter(function(x){return !x.done}).length;
+ var h='<section class="day-card"><div class="day-h"><span class="day-alarm'+(dayRinging()?' ringing':'')+'" aria-hidden="true"><svg viewBox="0 0 48 48" width="34" height="34"><defs><linearGradient id="dyAlBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F87171"/><stop offset="1" stop-color="#DC2626"/></linearGradient><linearGradient id="dyAlBell" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDE68A"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs><g class="dal-ring" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round" fill="none"><path d="M3.5 14.5q-1.5 4 0 8"/><path d="M6.5 13q-1.6 5.5 0 11"/></g><g class="dal-clock"><path d="M9.5 14.5a6 6 0 0 1 9-6.6z" fill="url(#dyAlBell)" stroke="#B45309" stroke-width="1"/><path d="M32.5 14.5a6 6 0 0 0-9-6.6z" fill="url(#dyAlBell)" stroke="#B45309" stroke-width="1"/><path d="M21 8.2h0" stroke="#B45309" stroke-width="2.2" stroke-linecap="round"/><rect x="19.6" y="7" width="2.8" height="3" rx="1" fill="#B45309"/><path d="M13.5 38.5l-3 4M28.5 38.5l3 4" stroke="#7F1D1D" stroke-width="2.4" stroke-linecap="round"/><circle cx="21" cy="26" r="13.5" fill="url(#dyAlBody)" stroke="#991B1B" stroke-width="1.2"/><circle cx="21" cy="26" r="10.3" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1"/><g stroke="#9CA3AF" stroke-width="1.3" stroke-linecap="round"><path d="M21 17v1.6M21 33.4V35M12 26h1.6M28.4 26H30"/></g><path d="M21 26v-6M21 26l4 2.6" stroke="#1F2937" stroke-width="1.8" stroke-linecap="round"/><circle cx="21" cy="26" r="1.4" fill="#DC2626"/></g><g class="dal-z" fill="#6366F1" font-family="Arial,sans-serif" font-weight="700"><text x="34" y="17" font-size="7">z</text><text x="38.5" y="11" font-size="9">z</text><text x="43" y="5.5" font-size="10.5">z</text></g></svg></span><b>'+esc(L('يومي','My day'))+'</b><span class="day-n">'+(list.length?esc(left?left+L(' فاضل من ',' left of ')+list.length:L('خلصت كله 👏','All done 👏')):'')+'</span><button type="button" class="mini ebtn" data-dayact="new">+ '+esc(L('مهمة','Task'))+'</button></div>';
+ if(!list.length)return h+'<div class="day-empty">'+esc(L('مفيش مهام النهارده. ضيف مهمة بوقت وشاشة، وهنبهك في ميعادها.','No tasks today. Add one with a time and a screen, and you\'ll get a reminder.'))+'</div></section>';
+ h+='<div class="day-list">'+list.map(function(x){var t=x.t,sc=dayScreen(t.v),late=!x.done&&x.m!=null&&x.m<nm,nx=t.id===nextId,go=!!sc,hr=!!(t.key||(t.v&&!sc&&!/^pt_/.test(t.v))),cls='day-it'+(x.done?' done':'')+(late?' late':'')+(nx?' next':'')+(go?' go':'');
+  return '<div class="'+cls+'"'+(go?' data-dayact="open"':'')+' data-id="'+esc(t.id)+'"><span class="day-ck'+(x.done?' on':'')+'" data-dayact="done" data-id="'+esc(t.id)+'" role="checkbox" aria-checked="'+(x.done?'true':'false')+'" title="'+esc(x.done?L('رجّعها مفتوحة','Mark as not done'):L('تمت','Mark done'))+'"></span>'+
+   '<span class="day-tm">'+esc(dayTime(t.time))+'</span><span class="day-bd"><span class="day-tt" dir="auto">'+esc(t.title)+'</span><span class="day-meta">'+
+   (hr?'<span class="day-sc day-hr">🖥️ '+esc(L('من برنامج HR','HR program')+(t.key?' · '+dayRecLabel(t):''))+'</span>':sc?'<span class="day-sc"><span class="ic">'+sc.ic+'</span>'+esc(sc.t)+'</span>':'')+
+   (t.by&&t.by!==me?'<span class="day-by">'+esc(L('من: ','From: ')+(t.byName||t.by))+'</span>':'')+
+   ((t.rep||{}).type&&(t.rep||{}).type!=='once'?'<span title="'+esc(dayRepText(t))+'">🔁</span>':'')+(+t.rem>=0?'<span title="'+esc(dayRemText(t.rem))+'">🔔</span>':'')+
+   (nx?'<span class="day-in">'+esc(x.m>nm?L('بعد ','in ')+dayIn(x.m-nm):L('دلوقتي','now'))+'</span>':late?'<span class="day-late">'+esc(L('عدّى ميعادها','Overdue'))+'</span>':'')+'</span></span>'+
+   '<span class="day-ed" data-dayact="edit" data-id="'+esc(t.id)+'" title="'+esc(dayCanEdit(t)?L('تعديل','Edit'):L('التفاصيل','Details'))+'">'+(dayCanEdit(t)?'✎':'ⓘ')+'</span></div>'}).join('')+'</div></section>';
+ return h}
+function dayRinging(){try{return !!document.querySelector('#dayToasts [data-tid^="rem-"]')}catch(e){return false}}
+function dayPaint(){try{var c=document.querySelector('.day-card');if(!c)return;var tmp=document.createElement('div');tmp.innerHTML=dayCardHtml();if(tmp.firstChild)c.parentNode.replaceChild(tmp.firstChild,c)}catch(e){}}
+/* open what a task is linked to: the record first, else the screen */
+function dayOpenTask(t){if(!t)return;var sc=dayScreen(t.v);if(!sc)return;var v=sc.v.slice(3),m=/^home_(\w)$/.exec(v);try{pfGo(m?'home:'+m[1]:v);window.scrollTo(0,0)}catch(e){}}
+/* the add / edit form (opts: {title, start, recs:[{key,label}], owner}) */
+function dayFormHtml(t,opts){t=t||{};opts=opts||{};var r=t.rep||{type:'once'},e=t.end||{type:'never'},today=dayStr(new Date()),scr=dayScreens(),grp={},order=[],me=dayMe(),ro=t.id&&!dayCanEdit(t);
+ scr.forEach(function(x){if(!grp[x.g]){grp[x.g]=[];order.push(x.g)}grp[x.g].push(x)});
+ var o=function(v,l,on){return '<option value="'+esc(v)+'"'+(on?' selected':'')+'>'+esc(l)+'</option>'};
+ var recs=t.key?[{key:t.key,label:dayRecLabel(t)}]:(opts.recs||[]);
+ var owner=t.owner||opts.owner||me,users=(DAYS.users||[]).filter(function(u){return u.code!==me});
+ var h='<div class="day-f" data-nodraft="1" data-id="'+esc(t.id||'')+'">'+
+  (ro?'<div class="day-ro">'+esc(L('المهمة دي خصصها لك ','This task was given to you by ')+(t.byName||t.by)+L('. تقدر تعلّم إنها خلصت من كارت «يومي».','. You can mark it done from "My day".'))+'</div>':'')+
+  (recs.length?'<div class="day-recs"><span>'+esc(recs.length>1?L('لكل سجل من دول ('+recs.length+')','For each of these records ('+recs.length+')'):L('مربوطة بـ','Linked to'))+'</span>'+recs.slice(0,8).map(function(x){return '<b>👤 '+esc(x.label||x.key)+'</b>'}).join('')+(recs.length>8?'<b>+'+(recs.length-8)+'</b>':'')+'</div>':'')+
+  '<label class="day-row"><span>'+esc(L('المهمة','Task'))+'</span><input id="dy_title" dir="auto" value="'+esc(t.title||opts.title||'')+'" placeholder="'+esc(L('مثلًا: أقدّم طلب إجازة','e.g. Send my leave request'))+'"></label>'+
+  (daySrvOn()&&appIsSuper()&&users.length?'<div class="day-2"><label class="day-row"><span>'+esc(L('المسؤول','Assigned to'))+'</span><select id="dy_owner">'+o(me,L('أنا','Me'),owner===me)+users.map(function(u){return o(u.code,u.name+' · '+u.code,owner===u.code)}).join('')+'</select></label>'+
+   '<label class="day-row day-x" data-for="notify"><span>&nbsp;</span><span class="day-chk"><input type="checkbox" id="dy_notify"'+(t.id?'':' checked')+'> '+esc(L('ابعت له إيميل بالمهمة','E-mail him the task'))+'</span></label></div>':'')+
+  '<div class="day-2"><label class="day-row"><span>'+esc(L('الوقت','Time'))+'</span><input id="dy_time" type="time" value="'+esc(t.time||'')+'"></label>'+
+  '<label class="day-row"><span>'+esc(L('التنبيه','Reminder'))+'</span><select id="dy_rem">'+o('-1',L('من غير تنبيه','No reminder'),t.id&&!(+t.rem>=0))+o('0',L('في الميعاد','At the time'),+t.rem===0||!t.id)+o('5',L('قبلها بـ 5 دقايق','5 min before'),+t.rem===5)+o('15',L('قبلها بـ 15 دقيقة','15 min before'),+t.rem===15)+o('30',L('قبلها بـ 30 دقيقة','30 min before'),+t.rem===30)+'</select></label></div>'+
+  (recs.length?'':'<label class="day-row"><span>'+esc(L('الشاشة اللي هتشتغل فيها','Screen to work in'))+'</span><select id="dy_v">'+o('',L('— من غير شاشة —','— No screen —'),!t.v)+order.map(function(g){return '<optgroup label="'+esc(g)+'">'+grp[g].map(function(x){return o(x.v,x.t,t.v===x.v)}).join('')+'</optgroup>'}).join('')+'</select></label>')+
+  '<div class="day-sep">'+esc(L('التكرار','Repeat'))+'</div>'+
+  '<div class="day-2"><label class="day-row"><span>'+esc(L('يتكرر','Repeats'))+'</span><select id="dy_rep">'+o('once',L('مرة واحدة','Once'),r.type==='once')+o('daily',L('كل يوم','Every day'),r.type==='daily')+o('workdays',L('أيام الشغل (الأحد للخميس)','Workdays (Sun–Thu)'),r.type==='workdays')+o('weekly',L('أيام معيّنة في الأسبوع','Certain weekdays'),r.type==='weekly')+o('every',L('كل كام يوم','Every few days'),r.type==='every')+o('monthly',L('شهري في يوم ثابت','Monthly on a day'),r.type==='monthly')+'</select></label>'+
+  '<label class="day-row"><span id="dy_start_l">'+esc(r.type==='once'?L('اليوم','Date'):L('تبدأ من','Starts'))+'</span><input id="dy_start" type="date" value="'+esc(t.start||opts.start||today)+'"></label></div>'+
+  '<div class="day-row day-x" data-for="weekly"><span>'+esc(L('الأيام','Days'))+'</span><div class="day-wd">'+DAY_WD.map(function(w,i){var on=(r.days||[]).indexOf(i)>=0;return '<label class="day-wdl'+(on?' on':'')+'"><input type="checkbox" class="dy_wd" value="'+i+'"'+(on?' checked':'')+'>'+esc(L(w[0],w[1]))+'</label>'}).join('')+'</div></div>'+
+  '<label class="day-row day-x" data-for="every"><span>'+esc(L('كل كام يوم','Every how many days'))+'</span><input id="dy_n" type="number" min="1" max="365" value="'+esc(r.n||2)+'"></label>'+
+  '<label class="day-row day-x" data-for="monthly"><span>'+esc(L('يوم كام في الشهر','Day of the month'))+'</span><input id="dy_dom" type="number" min="1" max="31" value="'+esc(r.dom||new Date().getDate())+'"><small>'+esc(L('لو الشهر أقصر بتيجي آخر يوم فيه','If the month is shorter, it falls on its last day'))+'</small></label>'+
+  '<div class="day-2 day-x" data-for="rep"><label class="day-row"><span>'+esc(L('تنتهي','Ends'))+'</span><select id="dy_end">'+o('never',L('من غير نهاية','Never'),e.type==='never')+o('date',L('في تاريخ','On a date'),e.type==='date')+o('count',L('بعد عدد مرات','After a number of times'),e.type==='count')+'</select></label>'+
+  '<label class="day-row day-x" data-for="end-date"><span>'+esc(L('تاريخ النهاية','End date'))+'</span><input id="dy_edate" type="date" value="'+esc(e.date||'')+'"></label>'+
+  '<label class="day-row day-x" data-for="end-count"><span>'+esc(L('عدد المرات','Times'))+'</span><input id="dy_ecount" type="number" min="1" max="999" value="'+esc(e.count||10)+'"></label></div>'+
+  '<div class="day-err" id="dy_err"></div>'+
+  '<div class="day-act">'+(ro?'':'<button type="button" class="ebtn" data-dayact="save">'+esc(L('حفظ','Save'))+'</button>')+
+  (t.id&&!ro?'<button type="button" class="mini" data-dayact="pause" data-id="'+esc(t.id)+'">'+esc(t.paused?L('شغّلها تاني','Resume'):L('إيقاف مؤقت','Pause'))+'</button><button type="button" class="mini day-del" data-dayact="del" data-id="'+esc(t.id)+'">'+esc(L('حذف','Delete'))+'</button>':'')+
+  (daySrvOn()&&!ro?'<span class="day-where">'+esc(L('بتتحفظ على السيرفر وتظهر لك من أي جهاز','Saved on the server, shows on any device'))+'</span>':'')+'</div></div>';
+ return h}
+function dayFormReset(){var f=document.querySelector('.day-f');if(!f)return;f.querySelectorAll('select').forEach(function(x){var o=x.querySelector('option[selected]')||x.options[0];if(o)x.value=o.value});f.querySelectorAll('input').forEach(function(x){if(x.type==='checkbox')x.checked=x.hasAttribute('checked');else x.value=x.getAttribute('value')||''});
+ if(f.querySelector('.day-ro'))f.querySelectorAll('input,select').forEach(function(x){x.disabled=true})}
+function dayFormSync(){var f=document.querySelector('.day-f');if(!f)return;var rep=(document.getElementById('dy_rep')||{}).value||'once',end=(document.getElementById('dy_end')||{}).value||'never',ow=document.getElementById('dy_owner');
+ f.querySelectorAll('.day-x').forEach(function(x){var k=x.getAttribute('data-for'),show=k==='rep'?rep!=='once':k==='end-date'?(rep!=='once'&&end==='date'):k==='end-count'?(rep!=='once'&&end==='count'):k==='notify'?!!(ow&&ow.value!==dayMe()):k===rep;x.style.display=show?'':'none'});
+ var sl=document.getElementById('dy_start_l');if(sl)sl.textContent=rep==='once'?L('اليوم','Date'):L('تبدأ من','Starts');
+ f.querySelectorAll('.day-wdl').forEach(function(l){var c=l.querySelector('input');l.classList.toggle('on',!!(c&&c.checked))})}
+function dayOpenForm(id,opts){var t=id?dayFind(id):null;DAYF={id:t?t.id:'',src:t?t.src:(daySrvOn()?'srv':'loc'),recs:(opts&&opts.recs)||[],after:(opts&&opts.after)||null};
+ dlgShow(t?(dayCanEdit(t)?L('تعديل مهمة','Edit task'):L('تفاصيل المهمة','Task details')):(DAYF.recs.length>1?L('مهمة لكل سجل محدد','A task for each selected record'):L('مهمة جديدة','New task')),dayFormHtml(t||null,opts||{}));
+ var b=document.querySelector('#dlg .dbx');if(b)b.classList.add('day-dlg');dayFormReset();dayFormSync();setTimeout(function(){dayFormReset();dayFormSync();var i=document.getElementById('dy_title');if(i&&!i.disabled)i.focus()},0)}
+function dayDlgClose(){var d=document.getElementById('dlg');if(d)d.style.display='none';var b=document.querySelector('#dlg .dbx');if(b)b.classList.remove('day-dlg')}
+function dayFormRead(){var g=function(i){var e=document.getElementById(i);return e?String(e.value).trim():''};
+ var title=g('dy_title'),rep=g('dy_rep')||'once',start=g('dy_start')||dayStr(new Date()),end=g('dy_end')||'never';
+ if(!title)throw new Error(L('اكتب اسم المهمة','Enter the task name'));
+ var r={type:rep};if(rep==='weekly'){r.days=[].slice.call(document.querySelectorAll('.dy_wd:checked')).map(function(c){return +c.value});if(!r.days.length)throw new Error(L('اختار يوم واحد على الأقل','Pick at least one day'))}
+ if(rep==='every')r.n=Math.max(1,Math.min(365,parseInt(g('dy_n'),10)||1));if(rep==='monthly')r.dom=Math.max(1,Math.min(31,parseInt(g('dy_dom'),10)||1));
+ var e={type:rep==='once'?'never':end};if(e.type==='date'){e.date=g('dy_edate');if(!e.date)throw new Error(L('حدد تاريخ النهاية','Pick the end date'));if(e.date<start)throw new Error(L('تاريخ النهاية قبل البداية','The end date is before the start'))}
+ if(e.type==='count')e.count=Math.max(1,Math.min(999,parseInt(g('dy_ecount'),10)||1));
+ var t={title:title,time:g('dy_time'),v:g('dy_v'),rem:parseInt(g('dy_rem'),10),rep:r,start:start,end:e,owner:g('dy_owner')||dayMe()};
+ if(isNaN(t.rem)||!t.time)t.rem=-1;
+ if(!dayNext(t,dayParse(start)))throw new Error(L('بالإعدادات دي المهمة مش هتظهر في أي يوم. راجع الأيام أو تاريخ النهاية.','With these settings the task never comes up. Check the days or the end date.'));
+ return t}
+function dayFormSave(){var f=document.querySelector('.day-f'),err=document.getElementById('dy_err');if(!f)return;var t;try{t=dayFormRead()}catch(e){if(err)err.textContent=e.message;return}
+ var nt=document.getElementById('dy_notify'),notify=!!(nt&&nt.checked&&t.owner!==dayMe()),after=DAYF.after;
+ if(DAYF.src==='loc'){var a=dayLoad(),old=DAYF.id?a.filter(function(x){return x.id===DAYF.id})[0]:null;delete t.owner;
+  var n=Object.assign(old||{id:'D'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),created:new Date().toISOString(),done:{}},t);if(!old)a.push(n);daySave(a);dayDlgClose();if(n.rem>=0)dayAskPerm();try{render()}catch(_e){}return}
+ var req={notify:notify};
+ if(DAYF.id){var o=dayFind(DAYF.id)||{};t.id=DAYF.id;t.key=o.key;t.label=o.label;t.paused=o.paused;req.task=t}
+ else if(DAYF.recs.length){req.tasks=DAYF.recs.map(function(x){return Object.assign({},t,{key:x.key,label:x.label,v:''})})}else req.task=t;
+ var btn=f.querySelector('[data-dayact=save]');if(btn){btn.disabled=true;btn.textContent=L('جاري الحفظ…','Saving…')}if(err)err.textContent='';
+ daySrvCall('taskSave',req).then(function(j){dayDlgClose();if(t.rem>=0)dayAskPerm();if(after)try{after(t)}catch(e){}try{render()}catch(e){}
+  if(notify)setTimeout(function(){alert(j.mailed?L('اتبعت إيميل للمسؤول.','The e-mail was sent.'):L('المهمة اتحفظت، بس الإيميل ماتبعتش: المسؤول ملوش إيميل في بيانات الموظفين.','Saved, but no e-mail went out: the person has no e-mail in the employee data.'))},50)})
+ .catch(function(e){if(err)err.textContent=e.message||String(e);if(btn){btn.disabled=false;btn.textContent=L('حفظ','Save')}})}
+/* done / pause / delete for both kinds */
+function dayTick2(id,date,on){var t=dayFind(id);if(!t)return;date=date||dayStr(new Date());if(on===undefined)on=!(t.done&&t.done[date]);
+ if(t.src==='loc'){var a=dayLoad();a.forEach(function(x){if(x.id===id){x.done=x.done||{};if(on)x.done[date]=1;else delete x.done[date]}});daySave(a);dayPaint();if(STATE.view==='tasks')render();return}
+ if(!dayCanTick(t))return;t.done=t.done||{};if(on)t.done[date]={at:new Date().toISOString(),by:dayMe()};else delete t.done[date];dayPaint();if(STATE.view==='tasks'||document.querySelector('.cht'))try{render()}catch(e){}
+ if(t.key&&on)try{chtAdd(t.key,{type:'task-done',text:L('تمت المهمة: ','Task done: ')+t.title})}catch(e){}
+ daySrvCall('taskDone',{id:id,date:date,done:on}).catch(function(e){alert(e.message||e);daySrvLoad(true)})}
+function dayPause(id){var t=dayFind(id);if(!t)return;dayDlgClose();if(t.src==='loc'){var a=dayLoad();a.forEach(function(x){if(x.id===id)x.paused=!x.paused});daySave(a);try{render()}catch(e){}return}
+ daySrvCall('taskPause',{id:id,paused:!t.paused}).catch(function(e){alert(e.message||e)})}
+function dayDel(id){var t=dayFind(id);if(!t)return;if(!confirm(L('تمسح المهمة دي بكل تكراراتها؟','Delete this task and all its repeats?')))return;dayDlgClose();
+ if(t.src==='loc'){daySave(dayLoad().filter(function(x){return x.id!==id}));try{render()}catch(e){}return}
+ daySrvCall('taskDelete',{id:id}).catch(function(e){alert(e.message||e)})}
+/* reminders: checked every 20 seconds while the page is open (also in a background tab) */
+var DAY_FIRED_KEY='suite_day_fired_v1';
+function dayFired(){try{return JSON.parse(localStorage.getItem(DAY_FIRED_KEY)||'{}')||{}}catch(e){return {}}}
+function dayFiredSet(k){var o=dayFired(),ds=dayStr(new Date());Object.keys(o).forEach(function(x){if(x.split('|')[1]<ds)delete o[x]});o[k]=1;try{localStorage.setItem(DAY_FIRED_KEY,JSON.stringify(o))}catch(e){}}
+function dayAskPerm(){try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}}
+function dayBeep(){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;var c=new C(),t0=c.currentTime;[0,0.22].forEach(function(dt,i){var o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=i?1046:784;g.gain.setValueAtTime(0.0001,t0+dt);g.gain.exponentialRampToValueAtTime(0.18,t0+dt+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+dt+0.35);o.connect(g);g.connect(c.destination);o.start(t0+dt);o.stop(t0+dt+0.4)});setTimeout(function(){try{c.close()}catch(e){}},1200)}catch(e){}}
+function dayToastShow(tid,icon,title,body,btns,sys){
+ if(sys)try{if('Notification' in window&&Notification.permission==='granted'){var n=new Notification(title,{body:body,tag:tid,requireInteraction:true});n.onclick=function(){try{window.focus();dayOpenTask(dayFind(String(tid).replace(/^(rem|new)-/,'')))}catch(e){}n.close()}}}catch(e){}
+ var box=document.getElementById('dayToasts');if(!box){box=document.createElement('div');box.id='dayToasts';document.body.appendChild(box)}
+ var old=box.querySelector('[data-tid="'+tid+'"]');if(old)old.remove();
+ var el=document.createElement('div');el.className='day-toast';el.setAttribute('data-tid',tid);
+ el.innerHTML='<div class="dt-h"><span>'+icon+'</span><b dir="auto">'+esc(title)+'</b><button type="button" class="dt-x" data-dayact="tclose" data-tid="'+esc(tid)+'">×</button></div><div class="dt-b" dir="auto">'+esc(body)+'</div><div class="dt-a">'+btns+'</div>';box.appendChild(el)}
+function dayNotify(t,early){var sc=dayScreen(t.v),tid='rem-'+t.id,body=dayTime(t.time)+(sc?' · '+sc.t:t.key?' · '+dayRecLabel(t):'')+(early>0?' · '+L('بعد ','in ')+dayMinTxt(early):'')+(t.by&&t.by!==dayMe()?' · '+L('من: ','from: ')+(t.byName||t.by):'');
+ dayBeep();dayToastShow(tid,'🔔',t.title,body,(sc?'<button type="button" class="ebtn mini" data-dayact="topen" data-id="'+esc(t.id)+'" data-tid="'+tid+'">'+esc(L('افتح الشاشة','Open screen'))+'</button>':'')+'<button type="button" class="mini" data-dayact="snooze" data-id="'+esc(t.id)+'" data-tid="'+tid+'">'+esc(L('أجّل 10 دقايق','Snooze 10 min'))+'</button><button type="button" class="mini" data-dayact="tdone" data-id="'+esc(t.id)+'" data-tid="'+tid+'">'+esc(L('تمت','Done'))+'</button>',true);dayPaint()}
+var DAY_SNOOZE_KEY='suite_day_snooze_v1';
+function daySnoozes(){try{return JSON.parse(localStorage.getItem(DAY_SNOOZE_KEY)||'{}')||{}}catch(e){return {}}}
+function dayTick(){var now=new Date(),ds=dayStr(now),nm=now.getHours()*60+now.getMinutes(),fired=dayFired(),sn=daySnoozes();
+ dayToday().forEach(function(x){var t=x.t;if(x.done)return;var s=sn[t.id];
+  if(s&&s.d===ds){var sm=dayMin(s.at),ks=t.id+'|'+ds+'|s'+s.at;if(sm!=null&&nm>=sm&&nm<sm+60&&!fired[ks]){dayFiredSet(ks);dayNotify(t,0)}return}
+  if(!(+t.rem>=0)||x.m==null)return;var at=x.m-(+t.rem),k=t.id+'|'+ds+'|'+t.time+'|'+t.rem;
+  if(nm>=at&&nm<x.m+60&&!fired[k]){dayFiredSet(k);dayNotify(t,Math.max(0,x.m-nm))}});
+ if(document.querySelector('.day-card'))dayPaint()}
+setInterval(function(){try{dayTick()}catch(e){}},20000);setTimeout(function(){try{dayTick()}catch(e){}},3000);
+function dayToastClose(tid){var e=document.querySelector('#dayToasts [data-tid="'+tid+'"]');if(e)e.remove();dayPaint()}
+document.addEventListener('click',function(ev){var el=ev.target&&ev.target.closest&&ev.target.closest('[data-dayact]');if(!el)return;var act=el.getAttribute('data-dayact'),id=el.getAttribute('data-id'),tid=el.getAttribute('data-tid');ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();
+ if(act==='new')return dayOpenForm('');if(act==='edit')return dayOpenForm(id);if(act==='save')return dayFormSave();
+ if(act==='done')return dayTick2(id);
+ if(act==='done-on')return dayTick2(id,el.getAttribute('data-date'),el.getAttribute('data-on')==='1');
+ if(act==='open')return dayOpenTask(dayFind(id));
+ if(act==='pause')return dayPause(id);if(act==='del')return dayDel(id);
+ if(act==='tclose')return dayToastClose(tid);
+ if(act==='topen'){dayToastClose(tid);return dayOpenTask(dayFind(id))}
+ if(act==='tdone'){dayToastClose(tid);return dayTick2(id,dayStr(new Date()),true)}
+ if(act==='snooze'){dayToastClose(tid);var d=new Date(Date.now()+10*60000),s=daySnoozes();s[id]={d:dayStr(d),at:('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)};try{localStorage.setItem(DAY_SNOOZE_KEY,JSON.stringify(s))}catch(e){}return}
+ if(act==='tf'){TV.f=el.getAttribute('data-f')||'today';return render()}
+ if(act==='sync')return daySrvLoad(true);
+ if(act==='import')return dayImport();
+},true);
+document.addEventListener('change',function(ev){var t=ev.target;if(t&&t.closest&&t.closest('.day-f'))dayFormSync();if(t&&t.id==='tv_owner'){TV.owner=t.value;render()}});
+document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&&ev.target.id==='dy_title'){ev.preventDefault();dayFormSave()}});
+
+  dayDlgClose = function () { var d = document.getElementById('dyDlg'); if (d) d.classList.add('hidden'); document.body.classList.remove('dy-lock'); };
+  document.addEventListener('click', function (ev) { var el = ev.target && ev.target.closest && ev.target.closest('[data-dayact="dclose"]'); if (el) { ev.preventDefault(); dayDlgClose(); } }, true);
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { var d = document.getElementById('dyDlg'); if (d && !d.classList.contains('hidden')) dayDlgClose(); } });
+  /* the card sits on the home page, after the name card and before the favorites */
+  function dayMount() { var box = $('pdDay'); if (!box) return; var on = !!(state.token && state.pfOwn);
+    box.classList.toggle('hidden', !on); if (!on) { box.innerHTML = ''; return; }
+    if (DAYS.me && DAYS.me !== dayMe()) { DAYS.list = []; DAYS.me = ''; DAYS.at = 0; }
+    box.innerHTML = dayCardHtml(); }
+  var __dayRender = pdRender;
+  pdRender = function () { var r = __dayRender.apply(this, arguments); try { var pane = document.querySelector('[data-pane="dash"]'); if (pane && !pane.classList.contains('hidden')) dayMount(); } catch (e) {} return r; };
+  $('loginBtn').addEventListener('click', function () { DAYS.list = []; DAYS.me = ''; DAYS.at = 0; });
+  })();
   function goHome() {
     if (!state.token || $('appView').classList.contains('hidden')) return;
     if (state.viewCode) {
