@@ -6058,7 +6058,8 @@ function favItems(){var map={};try{navSecs().forEach(function(sc){sc.items.forEa
 function favHas(v){return favRaw().indexOf(String(v))>=0}
 function favToggle(v){v=String(v);var a=favRaw(),k=a.indexOf(v);if(k>=0)a.splice(k,1);else a.push(v);favSave(a);try{render()}catch(e){}}
 function favStar(v){var on=favHas(v);return '<span class="fav-st'+(on?' on':'')+'" data-favv="'+esc(v)+'" role="button" title="'+esc(on?L('شيل من المفضلة','Remove from favorites'):L('ضيف للمفضلة','Add to favorites'))+'">'+FAV_STAR+'</span>'}
-function favCardHtml(){var it=favItems();if(!it.length)return '';
+function favCardHtml(){var it=favItems();
+ if(!it.length)return '<section class="app-card fav-card"><h3><span class="fav-h">'+FAV_STAR+'</span>'+esc(L('المفضلة','Favorites'))+'</h3><div class="fav-empty">'+esc(L('دوس ☆ جنب أي شاشة عشان تضيفها هنا','Tap ☆ next to any screen to add it here'))+'</div></section>';
  return '<section class="app-card fav-card"><h3><span class="fav-h">'+FAV_STAR+'</span>'+esc(L('المفضلة','Favorites'))+'<span class="fav-tip">'+esc(L('اسحب لتغيير الترتيب','Drag to reorder'))+'</span></h3><div class="fav-items">'+
   it.map(function(x){return '<button type="button" class="fav-chip" draggable="true" data-act="nav" data-v="'+esc(x[0])+'" data-favd="'+esc(x[0])+'"><span class="ic">'+x[2]+'</span><span>'+esc(x[1])+'</span>'+favStar(x[0])+'</button>'}).join('')+'</div></section>'}
 function favNavHtml(){var it=favItems();if(!it.length)return '';var cur=STATE.view;try{cur=navCurOf(STATE.view)}catch(e){}var open=NAV_OPEN_GROUP==='fav';
@@ -6500,6 +6501,21 @@ document.addEventListener('change',function(ev){var t=ev.target;if(!t||!t.closes
   appApi('mpunchCfgSave',{cfg:c}).then(function(j){MPH.cfgSaving=false;MPH.cfg=j.cfg;MPH.eligible=j.eligible;MPH.msg=L('اتحفظ.','Saved.');render()})
   .catch(function(e){MPH.cfgSaving=false;if(isBox)t.checked=prev;else t.value=prev;try{MPH.cfg=mphCfgRead()}catch(_){}alert(String(e&&e.message||e))})}},true);
 try{VIEWS.mpunch=vMpunch}catch(e){}
+/* ---- "My day" opens and closes with + / − (remembered on this device) ---- */
+var DAY_OPEN_KEY='suite_day_open';
+function dayIsOpen(){try{return localStorage.getItem(DAY_OPEN_KEY)==='1'}catch(e){return false}}
+(function(){var orig=dayCardHtml;dayCardHtml=function(){var h=orig.apply(this,arguments),op=dayIsOpen();
+ return h.replace('<section class="day-card">','<section class="day-card'+(op?'':' day-closed')+'">').replace('<div class="day-h">','<div class="day-h"><span class="day-pm" data-daytg="1" role="button" tabindex="0" aria-expanded="'+(op?'true':'false')+'" aria-label="'+esc(L('افتح أو اقفل «يومي»','Open or close My day'))+'"></span>')}})();
+function dayFoldToggle(){var op=!dayIsOpen();try{localStorage.setItem(DAY_OPEN_KEY,op?'1':'0')}catch(e){}
+ document.querySelectorAll('.day-card').forEach(function(c){c.classList.toggle('day-closed',!op);var t=c.querySelector('[data-daytg]');if(t)t.setAttribute('aria-expanded',op?'true':'false')})}
+document.addEventListener('click',function(ev){var t=ev.target;if(!t||!t.closest)return;var h=t.closest('.day-card .day-h');if(!h)return;
+ if(t.closest('[data-dayact]')||(t.closest('button')&&!t.closest('[data-daytg]')))return;ev.preventDefault();dayFoldToggle()});
+document.addEventListener('keydown',function(ev){if((ev.key==='Enter'||ev.key===' ')&&ev.target&&ev.target.matches&&ev.target.matches('[data-daytg]')){ev.preventDefault();dayFoldToggle()}});
+(function(){try{var st=document.createElement('style');st.textContent='.day-card.day-closed>:not(.day-h){display:none!important}.day-card.day-closed .day-h{margin-bottom:0}.day-card .day-h{cursor:pointer}'+
+ '.day-pm{order:99;position:relative;flex:0 0 24px;width:24px;height:24px;border-radius:7px;border:1px solid var(--line);background:var(--surface2,#f1f5f9);margin-inline-start:6px;cursor:pointer;color:inherit}'+
+ '.day-pm::before,.day-pm::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:2px;margin:-1px 0 0 -5px;background:currentColor;border-radius:2px;transition:transform .15s}.day-pm::after{transform:rotate(90deg)}.day-card:not(.day-closed) .day-pm::after{transform:rotate(0)}'+
+ '.day-pm:hover,.day-pm:focus-visible{border-color:var(--brand2,#0f766e);color:var(--brand2,#0f766e)}.fav-empty{font-size:12.5px;color:var(--muted);padding:2px 2px 4px}';document.head.appendChild(st)}catch(e){}})();
+
 function $(s){return document.querySelector(s)}
 function busy(msg){var b=$('#busy');if(msg==null){b.style.display='none';return}b.style.display='flex';$('#busyMsg').textContent=msg;return new Promise(function(r){setTimeout(r,40)})}
 async function filesFromHandle(h){var out=[];for await (var e of h.entries()){if(e[1].kind==='file'&&/\.(xlsx|xlsm)$/i.test(e[0])){try{out.push(await e[1].getFile())}catch(x){}}}return out}

@@ -688,11 +688,15 @@ html[data-theme="dark"] .tcal td.off,html[data-theme="dark"] .tcal th.off{backgr
 .dpush{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted)}
 .dpush .dp-l{font-weight:700;color:var(--ink);font-size:13px}.dpush .dp-s{flex:1 1 150px}.dpush .dp-l+button{margin-inline-start:auto}.dpush .dp-i.on+button{margin-inline-start:auto}.dpush .dp-i{font-size:15px}.dpush .dp-i.on{color:#16A34A;font-weight:900}
 .dpush .dp-err{flex:1 1 100%;color:#B91C1C}.dpush .dp-ok{flex:1 1 100%;color:#15803D}
-.dpush .dp-l,.dtone .dp-l{display:inline-flex;align-items:center;gap:6px}.dp-ic{width:20px;height:20px;flex:none;color:var(--navy)}
+.dpush .dp-l,.dtone .dp-l{display:inline-flex;align-items:center;gap:6px}.dp-ic{width:20px;height:20px;flex:none;color:var(--navy)}.dpush .dp-ic{width:32px;height:32px}
+.day-card.day-closed>:not(.day-h){display:none!important}.day-card.day-closed .day-h{margin-bottom:0}
+#pdDay .day-h{cursor:pointer}#pdDay .day-h .day-pm{order:99;margin-inline-start:4px}#pdDay .day-card:not(.day-closed) .day-pm::after{transform:rotate(0)}
+.pf-empty{font-size:12.5px;color:var(--muted,#64748b);padding:2px 2px 4px}
+.dpush+.dtone{margin-top:8px;padding-top:8px;border-top:0}
+
 .dtone{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px}
 .dtone .dp-l{font-weight:700;color:var(--ink);font-size:13px}.dtone select{margin-inline-start:auto;width:auto;min-width:150px;font:inherit;font-size:13.5px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card,#fff);color:var(--ink);min-height:36px}
 .dtone .dt-play{min-width:40px;min-height:36px;font-size:13px;color:#7C3AED!important;border-color:#C4B5FD!important}
-.dtone+.dpush{margin-top:8px;padding-top:8px;border-top:0}
 .dy-ov{position:fixed;inset:0;z-index:99980;background:rgba(15,23,42,.55);display:flex;align-items:flex-start;justify-content:center;padding:4vh 10px;overflow:auto}
 .dy-ov.hidden{display:none!important}body.dy-lock{overflow:hidden}
 .dy-box{width:min(560px,100%);background:var(--card,#fff);color:var(--ink);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
@@ -4706,7 +4710,9 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function pfRender() {
     var box = $('pdFav'); if (box) { var a = pfList(); box.classList.toggle('hidden', !a.length);
       box.className = 'card pd-card' + (a.length ? '' : ' hidden');
-      box.innerHTML = a.length ? '<h3 class="pf-h"><span class="pf-ic" aria-hidden="true">★</span>' + bi('المفضلة', 'Favorites') + (a.length > 1 ? '<span class="pf-hint">' + bi('اضغط مطولًا واسحب للترتيب', 'Long-press and drag to reorder') + '</span>' : '') + '</h3><div class="pf-chips">' + a.map(pfChip).join('') + '</div>' : ''; }
+      box.className = 'card pd-card' + (pfOwner() ? '' : ' hidden');
+      box.innerHTML = '<h3 class="pf-h"><span class="pf-ic" aria-hidden="true">★</span>' + bi('المفضلة', 'Favorites') + (a.length > 1 ? '<span class="pf-hint">' + bi('اضغط مطولًا واسحب للترتيب', 'Long-press and drag to reorder') + '</span>' : '') + '</h3>' +
+        (a.length ? '<div class="pf-chips">' + a.map(pfChip).join('') + '</div>' : '<div class="pf-empty">' + bi('دوس ☆ جنب أي شاشة أو تبويب عشان تضيفها هنا', 'Tap ☆ next to any screen or tab to add it here') + '</div>'); }
     pfNav(); pfCrumb();
   }
   function pfNav() {
@@ -5008,7 +5014,7 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
   function dayMount() { var box = $('pdDay'); if (!box) return; var on = !!(state.token && state.pfOwn);
     box.classList.toggle('hidden', !on); if (!on) { box.innerHTML = ''; return; }
     if (DAYS.me && DAYS.me !== dayMe()) { DAYS.list = []; DAYS.me = ''; DAYS.at = 0; }
-    box.innerHTML = dayCardHtml(); try { dayTonePaint(); pushPaint(); pushCfgLoad(); } catch (e) {} }
+    box.innerHTML = dayCardHtml(); try { pushPaint(); pushCfgLoad(); } catch (e) {} }
   /* ---- phone notifications (Firebase Cloud Messaging): the reminders reach the phone even when the portal is closed ---- */
   var PUSH = { code: '', cfg: null, busy: false, err: '', tried: false, refreshed: '' };
   var PUSH_SDK = ['https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js', 'https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js'];
@@ -5127,17 +5133,30 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
   }
   dayBeep = function () { dayTonePlay(dayTone()); };
   function dayTonePaint() {
-    var c = document.querySelector('#pdDay .day-card'); if (!c || !daySrvOn()) return; var old = c.querySelector('.dtone'); if (old) old.remove();
+    var c = document.querySelector('#pdDay .day-card'); if (!c) return; var old = c.querySelector('.dtone'); if (old) old.remove();
+    if (!daySrvOn() || !PUSH.cfg || PUSH.code !== dayMe() || !pushCan() || !pushTok() || Notification.permission !== 'granted') return;
     var cur = dayTone(), el = document.createElement('div'); el.className = 'dtone';
     el.innerHTML = '<label class="dp-l" for="dyTone"><svg class="dp-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.5V5.2l10-2v12" fill="none" stroke="#7C3AED" stroke-width="1.9" stroke-linejoin="round"/><circle cx="6.6" cy="17.6" r="2.6" fill="#7C3AED"/><circle cx="16.6" cy="15.3" r="2.6" fill="#A78BFA"/></svg>' + esc(L('نغمة التنبيه', 'Reminder tone')) + '</label>' +
       '<select id="dyTone" data-nodraft>' + DAY_TONES.map(function (t) { return '<option value="' + t.id + '"' + (t.id === cur ? ' selected' : '') + '>' + esc(L(t.ar, t.en)) + '</option>'; }).join('') + '</select>' +
       '<button type="button" class="mini dt-play" data-dytone="play" aria-label="' + esc(L('اسمع النغمة', 'Play the tone')) + '" title="' + esc(L('اسمع النغمة', 'Play the tone')) + '">▶</button>';
-    var push = c.querySelector('.dpush'); if (push) c.insertBefore(el, push); else c.appendChild(el);
+    c.appendChild(el);
   }
   document.addEventListener('change', function (ev) { if (ev.target && ev.target.id === 'dyTone') { try { localStorage.setItem(dayToneKey(), ev.target.value); } catch (e) {} dayTonePlay(ev.target.value); } });
   document.addEventListener('click', function (ev) { var b = ev.target && ev.target.closest && ev.target.closest('[data-dytone]'); if (!b) return; ev.preventDefault(); ev.stopPropagation(); var sel = document.getElementById('dyTone'); dayTonePlay(sel ? sel.value : dayTone()); }, true);
-  var __tonePaintDay = dayPaint;
-  dayPaint = function () { var r = __tonePaintDay.apply(this, arguments); try { dayTonePaint(); } catch (e) {} return r; };
+  var __tonePush = pushPaint;
+  pushPaint = function () { var r = __tonePush.apply(this, arguments); try { dayTonePaint(); } catch (e) {} return r; };
+  /* "My day" opens and closes with + / − like the other cards (remembered on this device) */
+  var DAY_OPEN_KEY = 'flexpet_day_open';
+  function dayIsOpen() { try { return localStorage.getItem(DAY_OPEN_KEY) === '1'; } catch (e) { return false; } }
+  var __foldCard = dayCardHtml;
+  dayCardHtml = function () { var h = __foldCard.apply(this, arguments), op = dayIsOpen();
+    return h.replace('<section class="day-card">', '<section class="day-card' + (op ? '' : ' day-closed') + '">')
+      .replace('<div class="day-h">', '<div class="day-h"><span class="pd-pm day-pm" data-daytg="1" role="button" tabindex="0" aria-expanded="' + (op ? 'true' : 'false') + '" aria-label="' + esc(L('افتح أو اقفل «يومي»', 'Open or close My day')) + '"></span>'); };
+  function dayFoldToggle() { var op = !dayIsOpen(); try { localStorage.setItem(DAY_OPEN_KEY, op ? '1' : '0'); } catch (e) {}
+    var c = document.querySelector('#pdDay .day-card'); if (c) { c.classList.toggle('day-closed', !op); var t = c.querySelector('[data-daytg]'); if (t) t.setAttribute('aria-expanded', op ? 'true' : 'false'); } }
+  document.addEventListener('click', function (ev) { var t = ev.target; if (!t || !t.closest) return; var h = t.closest('#pdDay .day-h'); if (!h) return;
+    if (t.closest('[data-dayact]') || (t.closest('button') && !t.closest('[data-daytg]'))) return; ev.preventDefault(); dayFoldToggle(); });
+  document.addEventListener('keydown', function (ev) { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target && ev.target.matches && ev.target.matches('[data-daytg]')) { ev.preventDefault(); dayFoldToggle(); } });
   var __dayRender = pdRender;
   pdRender = function () { var r = __dayRender.apply(this, arguments); try { var pane = document.querySelector('[data-pane="dash"]'); if (pane && !pane.classList.contains('hidden')) dayMount(); } catch (e) {} return r; };
   $('loginBtn').addEventListener('click', function () { DAYS.list = []; DAYS.me = ''; DAYS.at = 0; });
