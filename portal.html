@@ -584,6 +584,20 @@ html[data-theme="dark"] .tcal td.off,html[data-theme="dark"] .tcal th.off{backgr
 .pd-pm{position:relative;flex:0 0 22px;width:22px;height:22px;border-radius:7px;border:1px solid var(--line);background:#f1f5f9;color:var(--ink)}
 .pd-pm::before,.pd-pm::after{content:'';position:absolute;left:50%;top:50%;width:10px;height:2px;margin:-1px 0 0 -5px;background:currentColor;border-radius:2px;transition:transform .15s}
 .pd-pm::after{transform:rotate(90deg)}.pd-card.open .pd-pm::after{transform:rotate(0)}.pd-tg:hover .pd-pm{border-color:var(--teal);color:var(--teal)}
+.pd-row{display:flex;align-items:center;gap:2px}.pd-row .pd-it{flex:1;min-width:0}
+.pd-star{flex:0 0 auto;border:0;background:transparent;font-size:19px;line-height:1;color:#CBD5E1;cursor:pointer;padding:6px 8px;border-radius:8px;font-family:inherit}
+.pd-star:hover{background:#f1f5f9;color:#F59E0B}.pd-star.on{color:#F59E0B}
+#pdFav{margin:0 0 12px}#pdFav .pf-h{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:14px;color:var(--navy)}
+#pdFav .pf-h .pf-ic{color:#F59E0B;font-size:17px}#pdFav .pf-hint{margin-inline-start:auto;font-size:11px;color:var(--muted,#64748b);font-weight:400}
+.pf-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pd-fchip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 7px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gc,#0B1F3A) 30%,transparent);background:color-mix(in srgb,var(--gc,#0B1F3A) 8%,var(--card,#fff));color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .12s,box-shadow .12s}
+.pd-fchip .ti{display:inline-flex;width:16px;height:16px;color:var(--gc,#0B1F3A)}.pd-fchip .ti svg{width:16px;height:16px}
+.pd-fchip.drag{transform:scale(1.07);box-shadow:0 6px 16px rgba(0,0,0,.18);opacity:.95;z-index:2;position:relative}
+.pd-crumb{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;color:var(--muted,#64748b)}
+.pd-crumb .pc-home{border:0;background:transparent;color:var(--teal,#0F766E);font:inherit;font-weight:700;cursor:pointer;padding:4px 2px}
+.pd-crumb b{color:var(--navy);font-size:14px}.pd-crumb .pd-star{margin-inline-start:auto}
+#tabs .pd-navg[data-g="fav"] .pd-gic.sm{color:#FBBF24;background:rgba(251,191,36,.18)}
+#tabs button.pf-nav{--gc:#FBBF24}
 .pd-items[hidden]{display:none!important}.pd-items{display:flex;flex-direction:column;gap:2px}
 .pd-it{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;padding:8px 6px;border-radius:8px;cursor:pointer;text-align:start}
 .pd-it:hover{background:#f1f5f9}.pd-it .ti{display:inline-flex;width:20px;height:20px;color:var(--navy)}.pd-it .ti svg{width:20px;height:20px}.pd-bd{margin-inline-start:auto;background:#dc2626;color:#fff;border-radius:999px;font-size:11px;padding:1px 7px}
@@ -728,7 +742,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     <div class="vbanner hidden" id="viewBanner"><div id="viewName"></div><button class="sec" id="viewBack" type="button"><span class="bi"><span class="a">رجوع لقائمة فريقي</span><span class="e">Back to my team</span></span></button></div>
 
     <!-- DASHBOARD (home page) -->
-    <div data-pane="dash" class="hidden"><div class="card pd-hellocard" id="pdHelloBox"></div><div id="dashPunch"></div><div class="pd-grid" id="pdGrid"></div></div>
+    <div id="pdCrumb" class="pd-crumb hidden"></div>
+    <div data-pane="dash" class="hidden"><div class="card pd-hellocard" id="pdHelloBox"></div><div id="pdFav" class="hidden"></div><div id="dashPunch"></div><div class="pd-grid" id="pdGrid"></div></div>
 
     <!-- HOME (my profile) -->
     <div data-pane="home">
@@ -3518,11 +3533,11 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       state.lastMe = j;
       if (j.cfg && !state.viewCode) setCfg(j.cfg);
       state.profile = j.profile; state.leave = j.leave;
-      if (!state.viewCode) { state.manager = j.manager; applyManagerTab(); }
+      if (!state.viewCode) { if (j.profile && j.profile.EmpCode) state.pfOwn = String(j.profile.EmpCode); state.manager = j.manager; applyManagerTab(); }
       state.backendV = j.v || '';
       var vl = $('verLine'); if (vl) vl.innerHTML = esc(L('نسخة الخدمة: ', 'Service version: ')) + '<bdi dir="ltr">' + esc(j.v || L('قديمة (انشر Code.gs الجديد)', 'old (deploy the new Code.gs)')) + '</bdi>';
       var p = j.profile, l = j.leave;
-      if (!state.viewCode) { $('who').textContent = ''; /* name and code no longer shown in the top bar */ state.lastOwnName = pair(p.NameAr, p.NameEn); }
+      if (!state.viewCode) { state.pfOwn = String(p.EmpCode || ''); $('who').textContent = ''; /* name and code no longer shown in the top bar */ state.lastOwnName = pair(p.NameAr, p.NameEn); }
       $('pName').textContent = pair(p.NameAr, p.NameEn);
       $('pNameEn').textContent = '';
       $('pInfo').textContent = [p.EmpCode, pair(p.PositionAr, p.Position)].filter(Boolean).join(' · ');
@@ -4543,6 +4558,85 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function mpFoldToggle() { var c0 = $('mpCard'), op = !(c0 && c0.classList.contains('mp-open')); try { localStorage.setItem(MP_OPEN_KEY, op ? '1' : '0'); } catch (e) {} if (!op && MP.pending) { MP.pending = null; MP.busy = false; mpRender(); } else mpFold(); }
   document.addEventListener('click', function (ev) { var h = ev.target.closest && ev.target.closest('#mpCard .mph'); if (h) { ev.preventDefault(); mpFoldToggle(); } });
   document.addEventListener('keydown', function (ev) { if ((ev.key === 'Enter' || ev.key === ' ') && ev.target && ev.target.matches && ev.target.matches('#mpCard .mph')) { ev.preventDefault(); mpFoldToggle(); } });
+  /* ---- favorites: per signed-in employee, on this device only ---- */
+  var PF_KEY = 'flexpet_pfav:';
+  function pfOwner() { return state.token ? (state.pfOwn || '') : ''; }
+  $('loginBtn').addEventListener('click', function () { state.pfOwn = ''; try { pfRender(); } catch (e) {} });
+  function pfGet() { var o = pfOwner(); if (!o) return []; try { var a = JSON.parse(localStorage.getItem(PF_KEY + o) || '[]'); return Array.isArray(a) ? a.filter(function (t) { return typeof t === 'string' && t !== 'dash'; }) : []; } catch (e) { return []; } }
+  function pfSet(a) { var o = pfOwner(); if (!o) return; try { localStorage.setItem(PF_KEY + o, JSON.stringify(a)); } catch (e) {} }
+  function pfHas(t) { return pfGet().indexOf(t) >= 0; }
+  function pfList() { return pfGet().filter(pdVisible); }
+  function pfGroup(t) { for (var i = 0; i < PD_GROUPS.length; i++) if (PD_GROUPS[i].tabs.indexOf(t) >= 0) return PD_GROUPS[i]; return null; }
+  function pfStar(t) { var on = pfHas(t), tt = on ? L('إزالة من المفضلة', 'Remove from favorites') : L('إضافة للمفضلة', 'Add to favorites');
+    return '<button type="button" class="pd-star' + (on ? ' on' : '') + '" data-pdfav="' + esc(t) + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + esc(tt) + '" aria-label="' + esc(tt) + '">' + (on ? '★' : '☆') + '</button>'; }
+  var __pfItem = pdItem;
+  pdItem = function (t) { var h = __pfItem(t); return h ? '<div class="pd-row">' + h + pfStar(t) + '</div>' : h; };
+  function pfChip(t) { var b = pdTabBtn(t); if (!b) return ''; var g = pfGroup(t), ic = b.querySelector('.ti'), lb = b.querySelector('.bi');
+    return '<button type="button" class="pd-fchip" data-pdgo="' + esc(t) + '" data-pft="' + esc(t) + '" style="--gc:' + (g ? g.c : '#0B1F3A') + '">' + (ic ? ic.outerHTML : '') + (lb ? lb.outerHTML : esc(t)) + '</button>'; }
+  function pfRender() {
+    var box = $('pdFav'); if (box) { var a = pfList(); box.classList.toggle('hidden', !a.length);
+      box.className = 'card pd-card' + (a.length ? '' : ' hidden');
+      box.innerHTML = a.length ? '<h3 class="pf-h"><span class="pf-ic" aria-hidden="true">★</span>' + bi('المفضلة', 'Favorites') + (a.length > 1 ? '<span class="pf-hint">' + bi('اضغط مطولًا واسحب للترتيب', 'Long-press and drag to reorder') + '</span>' : '') + '</h3><div class="pf-chips">' + a.map(pfChip).join('') + '</div>' : ''; }
+    pfNav(); pfCrumb();
+  }
+  function pfNav() {
+    var nav = $('tabs'); if (!nav) return;
+    var hd = nav.querySelector('.pd-navg[data-g="fav"]'), wrap = $('pdNavFav');
+    if (!hd) { var dash = pdTabBtn('dash'); if (!dash) return;
+      hd = document.createElement('div'); hd.className = 'pd-navg'; hd.setAttribute('data-g', 'fav'); hd.setAttribute('data-pdng', 'fav'); hd.setAttribute('role', 'button'); hd.setAttribute('tabindex', '0');
+      hd.innerHTML = '<span class="pd-gic sm" style="--gc:#FBBF24"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg></span><span class="pd-navgt">' + bi('المفضلة', 'Favorites') + '</span><span class="pd-navchev" aria-hidden="true">›</span>';
+      wrap = document.createElement('div'); wrap.id = 'pdNavFav';
+      dash.parentNode.insertBefore(hd, dash.nextSibling); hd.parentNode.insertBefore(wrap, hd.nextSibling); }
+    var a = pfList(), op = pdNavOpen().indexOf('fav') >= 0;
+    hd.classList.toggle('hidden', !a.length); hd.classList.toggle('open', op); hd.setAttribute('aria-expanded', op ? 'true' : 'false');
+    wrap.classList.toggle('hidden', !a.length || !op);
+    var cur = (document.querySelector('#tabs button.on[data-tab]') || {}).getAttribute ? document.querySelector('#tabs button.on[data-tab]').getAttribute('data-tab') : '';
+    wrap.innerHTML = a.map(function (t) { var b = pdTabBtn(t); if (!b) return ''; var ic = b.querySelector('.ti'), lb = b.querySelector('.bi');
+      return '<button type="button" class="pf-nav' + (t === cur ? ' pf-cur' : '') + '" data-pdgo="' + esc(t) + '">' + (ic ? ic.outerHTML : '') + (lb ? lb.outerHTML : esc(t)) + '</button>'; }).join('');
+  }
+  function pfCrumb() {
+    var c = $('pdCrumb'); if (!c) return; var b = document.querySelector('#tabs button.on[data-tab]'), t = b ? b.getAttribute('data-tab') : '';
+    if (!t || t === 'dash' || !state.token) { c.classList.add('hidden'); c.innerHTML = ''; return; }
+    var lb = b.querySelector('.bi');
+    c.classList.remove('hidden');
+    c.innerHTML = '<button type="button" class="pc-home" data-pdgo="dash">' + bi('‹ الرئيسية', '‹ Home') + '</button><span aria-hidden="true">/</span><b>' + (lb ? lb.outerHTML : esc(t)) + '</b>' + pfStar(t);
+  }
+  function pfToggle(t) { var a = pfGet(), k = a.indexOf(t); if (k < 0) a.push(t); else a.splice(k, 1); pfSet(a);
+    try { pdRender(); } catch (e) {} pfRender(); }
+  var __pfRender = pdRender;
+  pdRender = function () { var r = __pfRender.apply(this, arguments); try { pfRender(); } catch (e) {} return r; };
+  var __pfSync = pdMenuSync;
+  pdMenuSync = function () { var r = __pfSync.apply(this, arguments); try { pfNav(); } catch (e) {} return r; };
+  var __pfSel = selectTab;
+  selectTab = function () { var r = __pfSel.apply(this, arguments); try { pfNav(); pfCrumb(); } catch (e) {} return r; };
+  if (window.MutationObserver) { var pfTabs = $('tabs'); if (pfTabs) new MutationObserver(function (ml) { if (ml.some(function (m) { return m.target.getAttribute && m.target.getAttribute('data-tab'); })) { try { pfCrumb(); } catch (e) {} } }).observe(pfTabs, { subtree: true, attributes: true, attributeFilter: ['class'] }); }
+  document.addEventListener('click', function (ev) {
+    if (PF_SUPPRESS) { var ch = ev.target.closest && ev.target.closest('.pd-fchip'); if (ch) { ev.preventDefault(); ev.stopPropagation(); PF_SUPPRESS = false; return; } }
+    var s = ev.target.closest && ev.target.closest('[data-pdfav]'); if (s) { ev.preventDefault(); ev.stopPropagation(); pfToggle(s.getAttribute('data-pdfav')); }
+  }, true);
+  /* reorder: mouse drags at once; on a phone a long press (about 1/3 second) picks the chip up, a quick swipe still scrolls the page */
+  var PF_DRAG = null, PF_SUPPRESS = false;
+  document.addEventListener('contextmenu', function (ev) { if (ev.target.closest && ev.target.closest('.pd-fchip')) ev.preventDefault(); });
+  document.addEventListener('pointerdown', function (ev) {
+    var c = ev.target.closest && ev.target.closest('.pd-fchip'); if (!c || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+    var d = PF_DRAG = { el: c, x: ev.clientX, y: ev.clientY, on: false, touch: ev.pointerType !== 'mouse' };
+    if (d.touch) d.tm = setTimeout(function () { if (PF_DRAG === d) { d.on = true; c.classList.add('drag'); try { if (navigator.vibrate) navigator.vibrate(15); } catch (e) {} } }, 330);
+  });
+  document.addEventListener('pointermove', function (ev) {
+    var d = PF_DRAG; if (!d) return;
+    if (!d.on) { if (Math.abs(ev.clientX - d.x) + Math.abs(ev.clientY - d.y) > 8) { if (d.touch) { clearTimeout(d.tm); PF_DRAG = null; } else { d.on = true; d.el.classList.add('drag'); } } return; }
+    var t = document.elementFromPoint(ev.clientX, ev.clientY); t = t && t.closest && t.closest('.pd-fchip');
+    if (t && t !== d.el && t.parentNode === d.el.parentNode) { var kids = Array.prototype.slice.call(t.parentNode.children), ti = kids.indexOf(t), di = kids.indexOf(d.el);
+      t.parentNode.insertBefore(d.el, ti > di ? t.nextSibling : t); }
+  });
+  document.addEventListener('touchmove', function (ev) { if (PF_DRAG && PF_DRAG.on && ev.cancelable) ev.preventDefault(); }, { passive: false });
+  function pfDrop() { var d = PF_DRAG; PF_DRAG = null; if (!d) return; clearTimeout(d.tm); if (!d.on) return;
+    d.el.classList.remove('drag'); PF_SUPPRESS = true; setTimeout(function () { PF_SUPPRESS = false; }, 80);
+    var order = Array.prototype.map.call(d.el.parentNode.querySelectorAll('.pd-fchip'), function (e) { return e.getAttribute('data-pft'); });
+    var all = pfGet(), rest = all.filter(function (t) { return order.indexOf(t) < 0; }); pfSet(order.concat(rest)); pfNav(); }
+  document.addEventListener('pointerup', pfDrop);
+  document.addEventListener('pointercancel', function () { var d = PF_DRAG; if (d && d.on) { pfDrop(); return; } if (d) clearTimeout(d.tm); PF_DRAG = null; });
+  setTimeout(function () { try { pfRender(); } catch (e) {} }, 0);
   function goHome() {
     if (!state.token || $('appView').classList.contains('hidden')) return;
     if (state.viewCode) {
