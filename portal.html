@@ -4398,8 +4398,34 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function pdWxLoad() {
     if (PD_WX_BUSY || (PD_WX && Date.now() - PD_WX.t < 1800000)) return; PD_WX_BUSY = true;
     fetch('https://api.open-meteo.com/v1/forecast?latitude=29.9668&longitude=32.5498&current=temperature_2m,weather_code,is_day&timezone=Africa%2FCairo').then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (j) { var c = j && j.current; if (!c || c.temperature_2m == null) throw 0; PD_WX = { t: Date.now(), temp: +c.temperature_2m, code: +c.weather_code }; try { localStorage.setItem('flexpet_wx', JSON.stringify(PD_WX)); } catch (e) {} pdRender(); })
+      .then(function (j) { var c = j && j.current; if (!c || c.temperature_2m == null) throw 0; PD_WX = { t: Date.now(), temp: +c.temperature_2m, code: +c.weather_code, day: c.is_day == null ? null : +c.is_day }; try { localStorage.setItem('flexpet_wx', JSON.stringify(PD_WX)); } catch (e) {} pdRender(); })
       .catch(function () {}).then(function () { PD_WX_BUSY = false; });
+  }
+
+  /* greeting icon follows the real Suez weather (Open-Meteo code + day/night); the time-of-day icon is only the fallback when weather is unavailable */
+  function pdWxIcon(wx, h) {
+    var c = +wx.code, day = wx.day == null ? (h >= 6 && h < 18) : !!wx.day;
+    var D = '<defs><radialGradient id="wxSun" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#FFE066"/><stop offset="1" stop-color="#F59E0B"/></radialGradient>' +
+      '<linearGradient id="wxMoon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C4B5FD"/><stop offset="1" stop-color="#6366F1"/></linearGradient>' +
+      '<linearGradient id="wxCl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8FAFC"/><stop offset="1" stop-color="#CBD5E1"/></linearGradient>' +
+      '<linearGradient id="wxDk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#94A3B8"/><stop offset="1" stop-color="#475569"/></linearGradient></defs>';
+    var sunBig = '<g stroke="#F59E0B" stroke-width="3" stroke-linecap="round"><path d="M24 4v5M24 39v5M4 24h5M39 24h5M9.9 9.9l3.5 3.5M34.6 34.6l3.5 3.5M9.9 38.1l3.5-3.5M34.6 13.4l3.5-3.5"/></g><circle cx="24" cy="24" r="10" fill="url(#wxSun)"/>';
+    var moonBig = '<path d="M30 7a17 17 0 1 0 11 27A14 14 0 0 1 30 7z" fill="url(#wxMoon)"/><path d="M38 9l1 2.2 2.2 1-2.2 1L38 15.4l-1-2.2-2.2-1 2.2-1z" fill="#FBBF24"/>';
+    var sunSm = '<g stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round"><path d="M17 3v4M5 15h4M8.5 6.5l2.6 2.6M25.5 6.5l-2.6 2.6"/></g><circle cx="17" cy="15" r="7.5" fill="url(#wxSun)"/>';
+    var moonSm = '<path d="M20 4a11 11 0 1 0 8 17A9 9 0 0 1 20 4z" fill="url(#wxMoon)"/>';
+    var cloud = function (f, y) { y = y || 0; return '<path transform="translate(0 ' + y + ')" d="M14 38h22a8 8 0 0 0 0-16 11 11 0 0 0-21-2 9 9 0 0 0-1 18z" fill="url(#' + f + ')" stroke="#94A3B8" stroke-width="1.5"/>'; };
+    var drops = function (n) { var p = ''; for (var i = 0; i < n; i++) p += '<path d="M' + (16 + i * 8) + ' 41l-2.5 5" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round"/>'; return p; };
+    var b;
+    if (c === 0) b = day ? sunBig : moonBig;
+    else if (c === 1 || c === 2) b = (day ? sunSm : moonSm) + cloud('wxCl', 4);
+    else if (c === 3) b = cloud('wxDk', -6) + cloud('wxCl', 2);
+    else if (c === 45 || c === 48) b = cloud('wxCl', -8) + '<path d="M8 36h32M12 41h28M8 46h26" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>';
+    else if (c >= 51 && c <= 57) b = cloud('wxCl', -6) + drops(2);
+    else if ((c >= 61 && c <= 67) || (c >= 80 && c <= 82)) b = (day && c >= 80 ? sunSm : '') + cloud(c === 65 || c === 82 ? 'wxDk' : 'wxCl', -6) + drops(3);
+    else if ((c >= 71 && c <= 77) || c === 85 || c === 86) b = cloud('wxCl', -6) + '<g fill="#38BDF8"><circle cx="17" cy="42" r="2.3"/><circle cx="25" cy="45" r="2.3"/><circle cx="33" cy="42" r="2.3"/></g>';
+    else if (c >= 95) b = cloud('wxDk', -6) + '<path d="M26 33l-6 8h5l-3 7 8-10h-5l3-5z" fill="#FACC15" stroke="#CA8A04" stroke-width="1"/>';
+    else b = day ? sunBig : moonBig;
+    return '<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">' + D + b + '</svg>';
   }
   function pdHello() {
     var h = new Date().getHours(), slot = h >= 5 && h < 12 ? 0 : h >= 12 && h < 17 ? 1 : h >= 17 && h < 20 ? 2 : 3;
@@ -4408,7 +4434,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var d = new Date(), da = d.toLocaleDateString('ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), de = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     var wx = PD_WX && Date.now() - PD_WX.t < 3 * 3600000 ? PD_WX : null, wd = wx ? (PD_WX_DESC[wx.code] || ['', '']) : null;
     if (!wx) pdWxLoad();
-    return '<div class="pd-hello"><span class="pd-hic">' + PD_SLOT_IC[slot] + '</span><div><h2>' + bi(g[0] + (na ? ' يا ' + na : ''), g[1] + (ne ? ', ' + ne : '')) + '</h2>' +
+    return '<div class="pd-hello"><span class="pd-hic">' + (wx ? pdWxIcon(wx, h) : PD_SLOT_IC[slot]) + '</span><div><h2>' + bi(g[0] + (na ? ' يا ' + na : ''), g[1] + (ne ? ', ' + ne : '')) + '</h2>' +
       '<div class="pd-date">' + bi(da + (wx ? ' · السويس ' + Math.round(wx.temp) + '°' + (wd[0] ? ' · ' + wd[0] : '') : ''), de + (wx ? ' · Suez ' + Math.round(wx.temp) + '°' + (wd[1] ? ' · ' + wd[1] : '') : '')) + '</div></div></div>';
   }
   function pdItem(t) { var b = pdTabBtn(t); if (!b) return ''; var ic = b.querySelector('.ti'), lb = b.querySelector('.bi'), bd = b.querySelector('.tbadge:not(.hidden)');
