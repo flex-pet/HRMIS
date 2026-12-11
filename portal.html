@@ -4549,7 +4549,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   var PD_WX_DESC = { 0: ['صافي', 'Clear'], 1: ['صافي غالباً', 'Mostly clear'], 2: ['غائم جزئياً', 'Partly cloudy'], 3: ['غائم', 'Cloudy'], 45: ['ضباب', 'Fog'], 48: ['ضباب', 'Fog'], 51: ['رذاذ خفيف', 'Light drizzle'], 53: ['رذاذ', 'Drizzle'], 55: ['رذاذ كثيف', 'Heavy drizzle'], 61: ['مطر خفيف', 'Light rain'], 63: ['مطر', 'Rain'], 65: ['مطر غزير', 'Heavy rain'], 80: ['زخات مطر خفيفة', 'Light showers'], 81: ['زخات مطر', 'Showers'], 82: ['زخات مطر غزيرة', 'Heavy showers'], 95: ['عاصفة رعدية', 'Thunderstorm'] };
   var PD_WX_BUSY = false;
   function pdWxLoad() {
-    pdWxRead(); if (PD_WX_BUSY || (PD_WX && Date.now() - PD_WX.t < 1800000)) return; PD_WX_BUSY = true;
+    pdWxRead(); if (PD_WX_BUSY || (PD_WX && Math.floor(PD_WX.t / 9e5) === Math.floor(Date.now() / 9e5))) return; PD_WX_BUSY = true;   /* same quarter-hour = same reading on every device */
     fetch('https://api.open-meteo.com/v1/forecast?latitude=29.9668&longitude=32.5498&current=temperature_2m,weather_code,is_day&timezone=Africa%2FCairo').then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (j) { var c = j && j.current; if (!c || c.temperature_2m == null) throw 0; PD_WX = { t: Date.now(), temp: +c.temperature_2m, code: +c.weather_code, day: c.is_day == null ? null : +c.is_day }; try { localStorage.setItem(PD_WX_KEY, JSON.stringify(PD_WX)); localStorage.removeItem('flexpet_wx'); } catch (e) {} pdRender(); })
       .catch(function () {}).then(function () { PD_WX_BUSY = false; });
@@ -5645,6 +5645,39 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
   window.addEventListener('load', measure);
   if (window.ResizeObserver) new ResizeObserver(measure).observe(hdr);
   measure(); onScroll();
+})();
+</script>
+<style>
+/* any "Loading…" text glows on and off so it is easy to see */
+.ld-pulse{color:#F97316!important;font-weight:700!important;animation:ldPulse 1.2s ease-in-out infinite}
+.ld-pulse::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#F97316;margin-inline-end:8px;vertical-align:middle;animation:ldDot 1.2s ease-in-out infinite}
+@keyframes ldPulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes ldDot{0%,100%{box-shadow:0 0 0 0 rgba(249,115,22,.55);transform:scale(.85)}50%{box-shadow:0 0 0 7px rgba(249,115,22,0);transform:scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.ld-pulse,.ld-pulse::before{animation:none}}
+</style>
+<script>
+(function () {
+  var RX = /(جاري التحميل|جارِ التحميل|بيحمّل|Loading)\s*(\.\.\.|…)?/;
+  var check = function (el) {
+    if (!el || el.nodeType !== 1 || /^(SCRIPT|STYLE|SVG|svg|INPUT|SELECT|TEXTAREA|BUTTON|OPTION)$/.test(el.tagName)) return;
+    var t = el.textContent || '', on = t.length < 70 && el.children.length <= 3 && RX.test(t);
+    if (on) for (var c = 0; c < el.children.length; c++) if (RX.test(el.children[c].textContent || '')) { on = false; break; }   /* only the innermost one glows */
+    if (on) el.classList.add('ld-pulse'); else if (el.classList.contains('ld-pulse')) el.classList.remove('ld-pulse');
+  };
+  var scan = function (root) {
+    if (!root) return; if (root.nodeType === 3) root = root.parentElement; if (!root || root.nodeType !== 1) return;
+    check(root); if (root.closest) { var p = root.closest('.ld-pulse'); if (p && p !== root) check(p); }
+    var list = root.querySelectorAll ? root.querySelectorAll('p,span,div,td,small,em,li') : [];
+    for (var i = 0; i < list.length && i < 400; i++) { var e = list[i]; if (e.children.length <= 3 && (e.textContent || '').length < 70) check(e); }
+  };
+  var pend = [], tm = 0;
+  var flush = function () { tm = 0; var p = pend, seen = []; pend = []; p.forEach(function (n) { if (seen.indexOf(n) >= 0 || seen.length > 60) return; seen.push(n); try { scan(n); } catch (e) {} }); };
+  var go = function () {
+    scan(document.body);
+    new MutationObserver(function (ms) { ms.forEach(function (m) { if (m.type === 'childList') { for (var k = 0; k < m.addedNodes.length; k++) pend.push(m.addedNodes[k]); var t = m.target; if (t && t.nodeType === 1 && (t.classList.contains('ld-pulse') || (t.children.length <= 3 && (t.textContent || '').length < 70))) pend.push(t); } else pend.push(m.target); }); if (!tm) tm = setTimeout(flush, 40); })
+      .observe(document.body, { childList: true, subtree: true, characterData: true });
+  };
+  if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
 })();
 </script>
 </body>

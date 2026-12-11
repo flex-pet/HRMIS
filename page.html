@@ -5351,7 +5351,7 @@ function helloText(slot){return HELLO_FIRST[slot]}
 /* ---- weather next to the date in the home greeting (Suez, free Open-Meteo service, refreshed every 30 minutes, hidden when offline) ---- */
 var WX_LAT=29.9668,WX_LON=32.5498,WX_KEY='suite_wx_v1',WX_TTL=30*60*1000,WX={d:null,busy:false};
 try{WX.d=JSON.parse(localStorage.getItem(WX_KEY)||'null')}catch(e){}
-function wxFresh(){try{var w=JSON.parse(localStorage.getItem(WX_KEY)||'null');if(w&&w.t&&(!WX.d||w.t>WX.d.t))WX.d=w}catch(e){}return WX.d&&(Date.now()-WX.d.t)<WX_TTL}
+function wxFresh(){try{var w=JSON.parse(localStorage.getItem(WX_KEY)||'null');if(w&&w.t&&(!WX.d||w.t>WX.d.t))WX.d=w}catch(e){}return WX.d&&Math.floor(WX.d.t/9e5)===Math.floor(Date.now()/9e5)}
 function wxKind(c){c=+c;if(c<=1)return'clear';if(c===2)return'partly';if(c===3)return'cloud';if(c===45||c===48)return'fog';if(c>=95)return'storm';if((c>=71&&c<=77)||c===85||c===86)return'snow';return'rain'}
 function wxDesc(c){c=+c;var M={0:['صافي','Clear'],1:['صافي غالباً','Mostly clear'],2:['غائم جزئياً','Partly cloudy'],3:['غائم','Cloudy'],45:['ضباب','Fog'],48:['ضباب','Fog'],51:['رذاذ خفيف','Light drizzle'],53:['رذاذ','Drizzle'],55:['رذاذ كثيف','Heavy drizzle'],56:['رذاذ متجمد','Freezing drizzle'],57:['رذاذ متجمد','Freezing drizzle'],61:['مطر خفيف','Light rain'],63:['مطر','Rain'],65:['مطر غزير','Heavy rain'],66:['مطر متجمد','Freezing rain'],67:['مطر متجمد','Freezing rain'],71:['ثلج خفيف','Light snow'],73:['ثلج','Snow'],75:['ثلج كثيف','Heavy snow'],77:['حبيبات ثلج','Snow grains'],80:['زخات مطر خفيفة','Light showers'],81:['زخات مطر','Showers'],82:['زخات مطر غزيرة','Heavy showers'],85:['زخات ثلج','Snow showers'],86:['زخات ثلج','Snow showers'],95:['عاصفة رعدية','Thunderstorm'],96:['عاصفة رعدية وبرد','Thunderstorm with hail'],99:['عاصفة رعدية وبرد','Thunderstorm with hail']};var m=M[c]||['',''];return LANG==='ar'?m[0]:m[1]}
 function wxIcon(kind,day){
@@ -21390,6 +21390,39 @@ header.top{background-color:#081a33!important}
     while((t=it.nextNode()))fixText(t)}
   function start(){walk(document.body);if(window.MutationObserver)new MutationObserver(function(list){list.forEach(function(m){if(m.type==='characterData')fixText(m.target);else m.addedNodes.forEach(walk)})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
   if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
+})();
+</script>
+<style>
+/* any "Loading…" text glows on and off so it is easy to see */
+.ld-pulse{color:#F97316!important;font-weight:700!important;animation:ldPulse 1.2s ease-in-out infinite}
+.ld-pulse::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#F97316;margin-inline-end:8px;vertical-align:middle;animation:ldDot 1.2s ease-in-out infinite}
+@keyframes ldPulse{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes ldDot{0%,100%{box-shadow:0 0 0 0 rgba(249,115,22,.55);transform:scale(.85)}50%{box-shadow:0 0 0 7px rgba(249,115,22,0);transform:scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.ld-pulse,.ld-pulse::before{animation:none}}
+</style>
+<script>
+(function () {
+  var RX = /(جاري التحميل|جارِ التحميل|بيحمّل|Loading)\s*(\.\.\.|…)?/;
+  var check = function (el) {
+    if (!el || el.nodeType !== 1 || /^(SCRIPT|STYLE|SVG|svg|INPUT|SELECT|TEXTAREA|BUTTON|OPTION)$/.test(el.tagName)) return;
+    var t = el.textContent || '', on = t.length < 70 && el.children.length <= 3 && RX.test(t);
+    if (on) for (var c = 0; c < el.children.length; c++) if (RX.test(el.children[c].textContent || '')) { on = false; break; }   /* only the innermost one glows */
+    if (on) el.classList.add('ld-pulse'); else if (el.classList.contains('ld-pulse')) el.classList.remove('ld-pulse');
+  };
+  var scan = function (root) {
+    if (!root) return; if (root.nodeType === 3) root = root.parentElement; if (!root || root.nodeType !== 1) return;
+    check(root); if (root.closest) { var p = root.closest('.ld-pulse'); if (p && p !== root) check(p); }
+    var list = root.querySelectorAll ? root.querySelectorAll('p,span,div,td,small,em,li') : [];
+    for (var i = 0; i < list.length && i < 400; i++) { var e = list[i]; if (e.children.length <= 3 && (e.textContent || '').length < 70) check(e); }
+  };
+  var pend = [], tm = 0;
+  var flush = function () { tm = 0; var p = pend, seen = []; pend = []; p.forEach(function (n) { if (seen.indexOf(n) >= 0 || seen.length > 60) return; seen.push(n); try { scan(n); } catch (e) {} }); };
+  var go = function () {
+    scan(document.body);
+    new MutationObserver(function (ms) { ms.forEach(function (m) { if (m.type === 'childList') { for (var k = 0; k < m.addedNodes.length; k++) pend.push(m.addedNodes[k]); var t = m.target; if (t && t.nodeType === 1 && (t.classList.contains('ld-pulse') || (t.children.length <= 3 && (t.textContent || '').length < 70))) pend.push(t); } else pend.push(m.target); }); if (!tm) tm = setTimeout(flush, 40); })
+      .observe(document.body, { childList: true, subtree: true, characterData: true });
+  };
+  if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
 })();
 </script>
 </body>
