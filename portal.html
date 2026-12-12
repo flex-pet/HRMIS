@@ -5688,18 +5688,6 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
 /* dark screen: pale coloured cells (attendance calendar, tables, totals) keep their colour, so their writing turns dark to stay readable */
 html[data-theme="dark"] [style*="FFD8A8" i],html[data-theme="dark"] [style*="FFD6D6" i],html[data-theme="dark"] [style*="E0E0E0" i],html[data-theme="dark"] [style*="D8F3DC" i],html[data-theme="dark"] [style*="CFE8FF" i],html[data-theme="dark"] [style*="FFF2CC" i],html[data-theme="dark"] [style*="EADFF5" i],html[data-theme="dark"] [style*="CCB2E6" i]{color:#111827!important;opacity:1!important}
 html[data-theme="dark"] [style*="FFD8A8" i] *,html[data-theme="dark"] [style*="FFD6D6" i] *,html[data-theme="dark"] [style*="E0E0E0" i] *,html[data-theme="dark"] [style*="D8F3DC" i] *,html[data-theme="dark"] [style*="CFE8FF" i] *,html[data-theme="dark"] [style*="FFF2CC" i] *,html[data-theme="dark"] [style*="EADFF5" i] *,html[data-theme="dark"] [style*="CCB2E6" i] *{color:#1f2937!important;opacity:1!important;text-shadow:none!important}
-
-/* the Clock-in button breathes (like the loading glow) until it is used */
-@keyframes mpInGlow{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}50%{box-shadow:0 0 0 6px rgba(34,197,94,.28),0 0 14px rgba(34,197,94,.45)}}
-@keyframes mpInFp{0%,100%{opacity:.45;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
-.mpbtns button[data-mp="In"]:not(:disabled){animation:mpInGlow 1.3s ease-in-out infinite}
-.mpbtns button[data-mp="In"]:not(:disabled) .mp-fp{animation:mpInFp 1.3s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.mpbtns button[data-mp="In"],.mpbtns button[data-mp="In"] .mp-fp{animation:none!important}}
-
-/* the sign-in button breathes (like the loading glow) so it is easy to spot */
-@keyframes signGlow{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}50%{box-shadow:0 0 0 6px rgba(34,197,94,.28),0 0 16px rgba(34,197,94,.45)}}
-#loginBtn:not(:disabled){animation:signGlow 1.3s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){#loginBtn:not(:disabled){animation:none!important}}
 </style>
 <script>
 (function () {
