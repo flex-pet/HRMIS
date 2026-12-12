@@ -4149,7 +4149,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       var bin = atob(j.data), arr = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
       var url = URL.createObjectURL(new Blob([arr], { type: j.mime }));
       if (w) w.location.href = url; else { var a = document.createElement('a'); a.href = url; a.download = j.name; document.body.appendChild(a); a.click(); a.remove(); }
-    }).catch(function (e) { if (w) w.close(); if (!handleError(e)) window.alert(pickBi(e.message)); });
+    }).catch(function (e) { if (w) w.close(); if (!handleError(e)) window.alert(uiMessage(e.message, 'err')); });
   });
   function reqActs(r, src) {
     var key = esc(src + '|' + r.ReqID), h = src === 'MgrRequests' ? '' : attHtml(r);
@@ -5206,7 +5206,7 @@ function dayPause(id){var t=dayFind(id);if(!t)return;dayDlgClose();if(t.src==='l
  daySrvCall('taskPause',{id:id,paused:!t.paused}).catch(function(e){alert(uiMessage(e.message||e, 'err'))})}
 function dayDel(id){var t=dayFind(id);if(!t)return;if(!confirm(L('تمسح المهمة دي بكل تكراراتها؟','Delete this task and all its repeats?')))return;dayDlgClose();
  if(t.src==='loc'){daySave(dayLoad().filter(function(x){return x.id!==id}));try{render()}catch(e){}return}
- daySrvCall('taskDelete',{id:id}).catch(function(e){alert(e.message||e)})}
+ daySrvCall('taskDelete',{id:id}).catch(function(e){alert(uiMessage(e.message||e, 'err'))})}
 /* reminders: checked every 20 seconds while the page is open (also in a background tab) */
 var DAY_FIRED_KEY='suite_day_fired_v1';
 function dayFired(){try{return JSON.parse(localStorage.getItem(DAY_FIRED_KEY)||'{}')||{}}catch(e){return {}}}
