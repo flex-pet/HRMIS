@@ -1,1 +1,0 @@
-<!-- V2.1: pulsing Signing in label and indicator; includes V2 login and reliability fixes. -->
