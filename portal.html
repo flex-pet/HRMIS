@@ -891,7 +891,18 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 
     <!-- DASHBOARD (home page) -->
     <div id="pdCrumb" class="pd-crumb hidden"></div>
-    <div data-pane="dash" class="hidden"><div class="card pd-hellocard" id="pdHelloBox"></div><div id="pdFav" class="hidden"></div><div id="pdFoldBar" class="pd-foldbar hidden"></div><div id="pdDay" class="hidden"></div><div id="dashPunch"></div><div class="pd-grid" id="pdGrid"></div></div>
+    <div data-pane="dash" class="hidden"><div class="card pd-hellocard" id="pdHelloBox"></div>
+      <!-- fingerprint sign-in: moved to dashboard home -->
+      <div class="card" id="bioCard">
+        <h2 style="display:flex;align-items:center;gap:8px"><svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' class='fpic' style='color:var(--navy);flex:none'><path d='M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4' /><path d='M14 13.12c0 2.38 0 6.38-1 8.88' /><path d='M17.29 21.02c.12-.6.43-2.3.5-3.02' /><path d='M2 12a10 10 0 0 1 18-6' /><path d='M2 16h.01' /><path d='M21.8 16c.2-2 .131-5.354 0-6' /><path d='M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2' /><path d='M8.65 22c.21-.66.45-1.32.57-2' /><path d='M9 6.8a6 6 0 0 1 9 5.2v2' /></svg><span class="bi"><span class="a">الدخول بالبصمة</span><span class="e">Fingerprint sign-in</span></span></h2>
+        <p class="small bi" id="bioHint"><span class="a">فعّلها على موبايلك عشان تدخل بالبصمة (أو Face ID) بدل الـ PIN. الـ PIN يفضل شغال.</span><span class="e">Turn it on for your phone to sign in with fingerprint (or Face ID) instead of the PIN. The PIN keeps working.</span></p>
+        <div id="bioState" class="small" style="margin:8px 0"></div>
+        <div class="row2">
+          <button id="bioEnable" type="button"><span class="bi"><span class="a">تفعيل على هذا الجهاز</span><span class="e">Turn on for this device</span></span></button>
+          <button id="bioDisable" type="button" class="sec"><span class="bi"><span class="a">إلغاء على هذا الجهاز</span><span class="e">Turn off for this device</span></span></button>
+        </div>
+        <div id="bioMsg"></div>
+      </div><div id="pdFav" class="hidden"></div><div id="pdFoldBar" class="pd-foldbar hidden"></div><div id="pdDay" class="hidden"></div><div id="dashPunch"></div><div class="pd-grid" id="pdGrid"></div></div>
 
     <!-- HOME (my profile) -->
     <div data-pane="home">
@@ -918,17 +929,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       </nav>
       <div class="card" data-ppane="p"><div class="fg" id="fgP"></div></div>
       <div class="card hidden" data-ppane="p" id="profCard"><div id="profBox"></div></div>
-      <!-- fingerprint sign-in: personal data sub-tab only -->
-      <div data-ppane="p" class="card" id="bioCard">
-        <h2 style="display:flex;align-items:center;gap:8px"><svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' class='fpic' style='color:var(--navy);flex:none'><path d='M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4' /><path d='M14 13.12c0 2.38 0 6.38-1 8.88' /><path d='M17.29 21.02c.12-.6.43-2.3.5-3.02' /><path d='M2 12a10 10 0 0 1 18-6' /><path d='M2 16h.01' /><path d='M21.8 16c.2-2 .131-5.354 0-6' /><path d='M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2' /><path d='M8.65 22c.21-.66.45-1.32.57-2' /><path d='M9 6.8a6 6 0 0 1 9 5.2v2' /></svg><span class="bi"><span class="a">الدخول بالبصمة</span><span class="e">Fingerprint sign-in</span></span></h2>
-        <p class="small bi" id="bioHint"><span class="a">فعّلها على موبايلك عشان تدخل بالبصمة (أو Face ID) بدل الـ PIN. الـ PIN يفضل شغال.</span><span class="e">Turn it on for your phone to sign in with fingerprint (or Face ID) instead of the PIN. The PIN keeps working.</span></p>
-        <div id="bioState" class="small" style="margin:8px 0"></div>
-        <div class="row2">
-          <button id="bioEnable" type="button"><span class="bi"><span class="a">تفعيل على هذا الجهاز</span><span class="e">Turn on for this device</span></span></button>
-          <button id="bioDisable" type="button" class="sec"><span class="bi"><span class="a">إلغاء على هذا الجهاز</span><span class="e">Turn off for this device</span></span></button>
-        </div>
-        <div id="bioMsg"></div>
-      </div>
+      
 
       <div class="card hidden" data-ppane="o">
         <div class="fg" id="fgO"></div>
