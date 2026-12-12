@@ -4452,7 +4452,11 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     msg($('mpMsg'), 'جاري التسجيل… | Saving…', 'info');
     return api('webauthnPunchSubmit', { ticket: signedPunch.ticket, signature: signedPunch.signature, request: req }).then(function (j) {
       MP.busy = false;
-      if (j.needReason) { MP.pending = { kind: kind, pos: pos, flagText: j.flagText, dist: j.dist }; mpRender(); msg($('mpMsg'), ''); setTimeout(function () { var t = $('mpReason'); if (t) t.focus(); }, 30); return; }
+      if (j.needReason) {
+        // Keep the already-verified assertion for the reason continuation.
+        MP.pending = { kind: kind, pos: pos, flagText: j.flagText, dist: j.dist, signedPunch: signedPunch };
+        mpRender(); msg($('mpMsg'), ''); setTimeout(function () { var t = $('mpReason'); if (t) t.focus(); }, 30); return;
+      }
       MP.pending = null; MP.selfie = ''; if (j) j.selfie = false; MP.info = j; mpRender();
       var s = j.saved || {}, what = kind === 'In' ? ['الحضور', 'Clock-in'] : ['الانصراف', 'Clock-out'];
       msg($('mpMsg'), s.status === 'Review' ? what[0] + ' اتسجل الساعة ' + s.time + '، وهيتراجع من HR | ' + what[1] + ' saved at ' + s.time + ' and sent to HR for review' : 'تم تسجيل ' + what[0] + ' الساعة ' + s.time + ' | ' + what[1] + ' saved at ' + s.time, s.status === 'Review' ? 'info' : 'ok');
@@ -4490,7 +4494,13 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest && ev.target.closest('[data-mp]'); if (!b) return; var a = b.getAttribute('data-mp');
     if (a === 'cancel') { MP.pending = null; MP.selfie = ''; mpRender(); msg($('mpMsg'), ''); return; }
-    if (a === 'reason') { var r = String(($('mpReason') || {}).value || '').trim(); if (r.length < 3) { msg($('mpMsg'), 'اكتب السبب | Write the reason', 'err'); return; } if (MP.busy) return; var p = MP.pending; mpStart(p.kind, r); return; }
+    if (a === 'reason') {
+      var r = String(($('mpReason') || {}).value || '').trim();
+      if (r.length < 3) { msg($('mpMsg'), 'اكتب السبب | Write the reason', 'err'); return; }
+      if (MP.busy) return;
+      var p = MP.pending; if (!p || !p.signedPunch) { msg($('mpMsg'), L('انتهت صلاحية التحقق. ابدأ تسجيل البصمة من جديد.', 'Fingerprint verification expired. Please start the punch again.'), 'err'); return; }
+      MP.busy = true; mpSend(p.kind, p.pos, r, p.signedPunch); return;
+    }
     if (a !== 'In' && a !== 'Out') return;
     if (false) {   /* the selfie option was removed */
       var f = $('mpSelfie'); if (!f) { f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*'; f.setAttribute('capture', 'user'); f.id = 'mpSelfie'; f.className = 'hidden'; document.body.appendChild(f); }
