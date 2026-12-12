@@ -1,0 +1,12 @@
+name = "flexpet-passkey"
+main = "worker.js"
+compatibility_date = "2026-12-12"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "PASSKEYS"
+database_name = "flexpet-passkeys"
+database_id = "fb327fd6-db21-4a89-89a3-c8fcfca11686"
+
+[vars]
+GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz81xT_dJYLPapZXeD3xfyxBs15ZF10ieIauIPhw8l930rgsi0f-KbJXvPqlXSjltG7Uw/exec"
