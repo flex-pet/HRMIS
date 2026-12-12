@@ -4461,11 +4461,15 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (!bioSupported() && preferred !== 'pin') applyPreferredLoginMethod('pin');
   }
   function renderBio() {
-    var d = devGet(), mine = !!(d && state.profile && String(d.empCode) === String(state.profile.EmpCode) && d.passkey);
+    var d = devGet(), sameUser = !!(d && state.profile && String(d.empCode) === String(state.profile.EmpCode));
+    var mine = !!(sameUser && d.passkey && d.credentialId);
+    var alreadyRegistered = !!(sameUser && d.passkey && d.duplicate);
     var ok = bioSupported();
     $('bioState').innerHTML = !ok ? esc(pickBi(BIO_UNSUPPORTED)) :
-      (mine ? '&#9989; ' + esc(L('مفعّل على هذا الجهاز', 'Enabled on this device')) : esc(L('يمكنك تفعيل Passkey لهذا الجهاز', 'You can enable a passkey on this device')));
-    $('bioEnable').classList.toggle('hidden', !ok || mine);
+      (mine ? '&#9989; ' + esc(L('البصمة مفعّلة على هذا الجهاز', 'Passkey is enabled on this device')) :
+      (alreadyRegistered ? '&#9989; ' + esc(L('البصمة مسجلة بالفعل لهذا الحساب. لا تحتاج إلى تفعيلها مرة أخرى.', 'A passkey is already registered for this account. You do not need to enable it again.')) :
+      esc(L('يمكنك تفعيل Passkey لهذا الجهاز', 'You can enable a passkey on this device'))));
+    $('bioEnable').classList.toggle('hidden', !ok || mine || alreadyRegistered);
     $('bioDisable').classList.toggle('hidden', !mine);
     $('bioEnable').parentNode.classList.toggle('hidden', !ok);
   }
@@ -4489,7 +4493,9 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       } else {
         var bioErr = String((e && e.message) || '');
         if (/already registered with the relying party|credential.*already.*registered/i.test(bioErr)) {
-          bioErr = L('وسيلة البصمة مسجلة بالفعل لهذا الحساب على هذا الجهاز. يمكنك استخدام البصمة الحالية بدل تسجيلها مرة أخرى.', 'A passkey is already registered for this account on this device. Use the existing passkey instead of registering it again.');
+          devSet({ empCode: String(state.profile.EmpCode), passkey: true, duplicate: true, label: deviceLabel() });
+          renderBio();
+          bioErr = L('البصمة مسجلة بالفعل لهذا الحساب. لن تحتاج إلى تسجيلها مرة أخرى.', 'A passkey is already registered for this account. You do not need to register it again.');
         } else if (LANG !== 'en' && bioErr) {
           bioErr = 'تعذر تفعيل البصمة. حاول مرة أخرى أو استخدم رقم PIN. (' + bioErr + ')';
         }
