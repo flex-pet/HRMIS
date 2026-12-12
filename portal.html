@@ -825,6 +825,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       <button data-tab="hr" id="hrTab" class="hidden"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/><path d="M12 22a10 10 0 1 0 0-20"/></svg></span><span class="bi"><span class="a">موافقات HR</span><span class="e">HR approvals</span></span></button>
       <button data-tab="sv" id="svTab"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h.01M9 16h.01M12 12h4M12 16h4"/></svg></span><span class="bi"><span class="a">الاستبيانات والاختبارات</span><span class="e">Surveys &amp; quizzes</span></span><span id="svBadge" class="tbadge hidden"></span></button>
       <button data-tab="fb"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span><span class="bi"><span class="a">شكاوي ومقترحات</span><span class="e">Complaints &amp; suggestions</span></span></button>
+      <button id="connectionSettingsMenu" type="button"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 0 0-1.72.49l-.06.06h-3.4l-.02-.08a1.7 1.7 0 0 0-1.2-1.2l-.08-.02-1.7-2.94.06-.06A1.7 1.7 0 0 0 10.2 14l-.08-.02v-3.4l.08-.02a1.7 1.7 0 0 0 1.2-1.2l.02-.08 2.94-1.7.06.06a1.7 1.7 0 0 0 1.88.34l.06-.06 2.94 1.7-.02.08a1.7 1.7 0 0 0 .49 1.72l.06.06v3.4z"/></svg></span><span class="bi"><span class="a">إعدادات الاتصال</span><span class="e">Connection settings</span></span></button>
     </nav>
 <div id="hdrSpacer"></div>
 <main>
@@ -852,9 +853,6 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <button class="btn-block" id="pinBtn"><span class="bi"><span class="a">حفظ الـ PIN والدخول</span><span class="e">Save PIN and sign in</span></span></button>
       </div>
       <div id="loginMsg"></div>
-      <p class="small" style="margin-top:14px">
-        <button class="linkbtn" style="color:var(--navy)" id="settingsOpen">إعدادات الاتصال | Connection settings</button>
-      </p>
     </div>
   </section>
 
@@ -1653,9 +1651,10 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 
   $('logoutBtn').addEventListener('click', logout);
 
-  $('settingsOpen').addEventListener('click', function () {
+  $('connectionSettingsMenu').addEventListener('click', function () {
     $('apiUrl').value = apiUrl();
     msg($('settingsMsg'), '', '');
+    closeMenu();
     show('settingsView');
   });
   $('settingsBack').addEventListener('click', function () { show(state.token ? 'appView' : 'loginView'); });
