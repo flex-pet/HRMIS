@@ -5366,6 +5366,7 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
     }).catch(function () { logout(); });
   } else {
     show('loginView');
+    renderBioLogin(); // Show the passkey sign-in option on the first page load, not only after logout or language change.
     if (!apiUrl()) msg($('loginMsg'), 'أول مرة؟ اضغط "إعدادات الاتصال" وألصق رابط الخدمة من HR. | First time? Open "Connection settings" and paste the service link from HR.', 'info');
   }
 
