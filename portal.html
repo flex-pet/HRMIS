@@ -832,14 +832,16 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     <div class="card">
       <h2><span class="bi"><span class="a">تسجيل الدخول</span><span class="e">Sign in</span></span></h2>
       <div id="stepLogin">
+        <div id="bioBox" class="hidden">
+          <button class="btn-block" id="bioBtn" type="button" style="margin-top:0;background:var(--navy);display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px"><svg width='30' height='30' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' class='fpic'><path d='M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4' /><path d='M14 13.12c0 2.38 0 6.38-1 8.88' /><path d='M17.29 21.02c.12-.6.43-2.3.5-3.02' /><path d='M2 12a10 10 0 0 1 18-6' /><path d='M2 16h.01' /><path d='M21.8 16c.2-2 .131-5.354 0-6' /><path d='M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2' /><path d='M8.65 22c.21-.66.45-1.32.57-2' /><path d='M9 6.8a6 6 0 0 1 9 5.2v2' /></svg><span class="bi"><span class="a">الدخول بالبصمة</span><span class="e">Sign in with fingerprint</span></span></button>
+          <p class="small center" style="margin:10px 0 0"><span class="bi"><span class="a">أو ادخل برقم الموظف والـ PIN</span><span class="e">or use your employee number and PIN</span></span></p>
+          <hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
+        </div>
         <label for="empCode"><span class="bi"><span class="a">رقم الموظف</span><span class="e">Employee number</span></span></label>
         <input id="empCode" inputmode="numeric" autocomplete="username" placeholder="1001">
         <label for="secret"><span class="bi"><span class="a">PIN أو الكود المؤقت</span><span class="e">PIN or temporary code</span></span></label>
         <input id="secret" type="password" inputmode="numeric" autocomplete="current-password">
         <button class="btn-block" id="loginBtn"><span class="bi"><span class="a">دخول</span><span class="e">Sign in</span></span></button>
-        <div id="bioBox" class="hidden">
-          <button class="btn-block" id="bioBtn" type="button" style="margin-top:0;background:var(--navy);display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px"><svg width='30' height='30' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' class='fpic'><path d='M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4' /><path d='M14 13.12c0 2.38 0 6.38-1 8.88' /><path d='M17.29 21.02c.12-.6.43-2.3.5-3.02' /><path d='M2 12a10 10 0 0 1 18-6' /><path d='M2 16h.01' /><path d='M21.8 16c.2-2 .131-5.354 0-6' /><path d='M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2' /><path d='M8.65 22c.21-.66.45-1.32.57-2' /><path d='M9 6.8a6 6 0 0 1 9 5.2v2' /></svg><span class="bi"><span class="a">الدخول بالبصمة</span><span class="e">Sign in with fingerprint</span></span></button>
-        </div>
       </div>
       <div id="stepPin" class="hidden">
         <p class="small bi"><span class="a">اختار PIN شخصي من 6 إلى 8 أرقام. هتستخدمه في كل مرة تدخل فيها، ومتشاركهوش مع حد.</span><span class="e">Choose a personal PIN of 6 to 8 digits. You will use it every time you sign in. Do not share it.</span></p>
@@ -879,7 +881,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     <!-- DASHBOARD (home page) -->
     <div id="pdCrumb" class="pd-crumb hidden"></div>
     <div data-pane="dash" class="hidden"><div class="card pd-hellocard" id="pdHelloBox"></div>
-      <div class="card" id="bioCard">
+      <div id="pdFav" class="hidden"></div><div id="pdFoldBar" class="pd-foldbar hidden"></div><div id="pdDay" class="hidden"></div><div id="dashPunch"></div><div class="pd-grid" id="pdGrid"></div>
+        <div class="card" id="bioCard">
         <h2 style="display:flex;align-items:center;gap:8px"><svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' class='fpic' style='color:var(--navy);flex:none'><path d='M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4' /><path d='M14 13.12c0 2.38 0 6.38-1 8.88' /><path d='M17.29 21.02c.12-.6.43-2.3.5-3.02' /><path d='M2 12a10 10 0 0 1 18-6' /><path d='M2 16h.01' /><path d='M21.8 16c.2-2 .131-5.354 0-6' /><path d='M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2' /><path d='M8.65 22c.21-.66.45-1.32.57-2' /><path d='M9 6.8a6 6 0 0 1 9 5.2v2' /></svg><span class="bi"><span class="a">الدخول بالبصمة</span><span class="e">Fingerprint sign-in</span></span></h2>
         <p class="small bi" id="bioHint"><span class="a">فعّلها على موبايلك عشان تدخل بالبصمة (أو Face ID) بدل الـ PIN. الـ PIN يفضل شغال.</span><span class="e">Turn it on for your phone to sign in with fingerprint (or Face ID) instead of the PIN. The PIN keeps working.</span></p>
         <div id="bioState" class="small" style="margin:8px 0"></div>
@@ -888,7 +891,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
           <button id="bioDisable" type="button" class="sec"><span class="bi"><span class="a">إلغاء على هذا الجهاز</span><span class="e">Turn off for this device</span></span></button>
         </div>
         <div id="bioMsg"></div>
-      </div><div id="pdFav" class="hidden"></div><div id="pdFoldBar" class="pd-foldbar hidden"></div><div id="pdDay" class="hidden"></div><div id="dashPunch"></div><div class="pd-grid" id="pdGrid"></div></div>
+      </div></div>
 
     <!-- HOME (my profile) -->
     <div data-pane="home">
