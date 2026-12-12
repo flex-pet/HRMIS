@@ -792,9 +792,10 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 #pTabs.ptcards .ptc-ic svg{width:26px!important;height:26px!important;stroke-width:1.6}
 @media (max-width:520px){#pTabs.ptcards .ptc-ic svg{width:23px!important;height:23px!important}}
 /* Passkey verification status */
-@keyframes passkeyPulse{0%,100%{opacity:.25;transform:scale(.75)}50%{opacity:1;transform:scale(1.15)}}
-.passkey-verifying{display:inline-flex;align-items:center;gap:9px;color:var(--navy);font-weight:600}
-.passkey-verifying .pulse-dot{width:8px;height:8px;border-radius:50%;background:#2583d8;display:inline-block;animation:passkeyPulse 1s ease-in-out infinite}
+@keyframes passkeyPulse{0%,100%{opacity:.3;transform:scale(.82)}50%{opacity:1;transform:scale(1.12)}}
+.passkey-verifying{display:inline-flex;align-items:center;gap:9px;color:#1677d2!important;font-weight:700;animation:passkeyPulse 1s ease-in-out infinite}
+.passkey-verifying .pulse-dot{width:8px;height:8px;border-radius:50%;background:#1677d2;display:inline-block;flex:0 0 8px;animation:passkeyPulse 1s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.passkey-verifying,.passkey-verifying .pulse-dot{animation:none;opacity:1}}
 </style>
 </head>
 <body>
