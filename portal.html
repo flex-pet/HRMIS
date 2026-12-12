@@ -3,7 +3,7 @@
 <html lang="ar" dir="rtl" data-lang="ar">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' data: blob: https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://www.gstatic.com https://fcmregistrations.googleapis.com https://firebaseinstallations.googleapis.com https://www.googleapis.com https://flexpet-passkey.amr-elsherbiny-bbc.workers.dev; worker-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' data: blob: https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://www.gstatic.com https://fcmregistrations.googleapis.com https://firebaseinstallations.googleapis.com https://www.googleapis.com; worker-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>/* signed in already (page refresh): hide the login screen until the session is checked */try{if(sessionStorage.getItem('flexpet_portal_token'))document.documentElement.classList.add('resuming')}catch(e){}</script>
 <title>بوابة HR</title>
@@ -795,6 +795,11 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 /* Reuse the portal's standard Loading animation for passkey status. */
 .passkey-verifying{display:inline-block}
 
+</style>
+<style id="disablePasskeyUI">
+/* Passkey is disabled throughout the employee portal. Keep PIN sign-in available. */
+#bioCard,#loginView #bioBox,#loginView #pinToggleBtn{display:none!important}
+#loginView #pinLoginBox{display:block!important}
 </style>
 </head>
 <body>
@@ -1640,7 +1645,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 
   var LOGIN_METHOD_KEY = 'flexpet_preferred_login_method';
   function applyPreferredLoginMethod(method) {
-    method = method === 'pin' ? 'pin' : 'passkey';
+    method = 'pin'; /* Passkey disabled: PIN is the only sign-in method. */
     try { localStorage.setItem(LOGIN_METHOD_KEY, method); } catch (e) {}
     var pinMode = method === 'pin';
     $('pinLoginBox').classList.toggle('hidden', !pinMode);
@@ -4639,17 +4644,13 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   }
   function mpStart(kind) {
     if (MP.busy) return; MP.busy = true; mpRender(); MP.pending = null;
-    msg($('mpMsg'), 'أكد هويتك بالبصمة لتسجيل الحركة… | Verify your identity with your passkey…', 'info');
-    mpVerifyPasskey().then(function () {
-      msg($('mpMsg'), 'تم التحقق. جاري تحديد موقعك… | Verified. Finding your location…', 'info');
-      return mpPos();
-    }).then(function (pos) {
-      if (pos.err === 1) msg($('mpMsg'), 'الموقع مقفول للمتصفح. هتتسجل البصمة وتتراجع من HR. | Location is blocked for the browser. The punch will be reviewed by HR.', 'info');
+    msg($('mpMsg'), 'جاري تحديد الموقع وتسجيل الحركة… | Finding location and recording your punch…', 'info');
+    mpPos().then(function (pos) {
+      if (pos.err === 1) msg($('mpMsg'), 'الموقع مقفول للمتصفح. هتتراجع الحركة من HR. | Location is blocked for the browser. The punch will be reviewed by HR.', 'info');
       return mpSend(kind, pos, '');
     }).catch(function (e) {
       MP.busy = false; mpRender();
-      if (e && (e.name === 'NotAllowedError' || e.name === 'AbortError')) msg($('mpMsg'), BIO_CANCEL, 'info');
-      else msg($('mpMsg'), e && e.message || BIO_UNSUPPORTED, 'err');
+      msg($('mpMsg'), e && e.message || 'تعذر تسجيل الحركة. حاول مرة أخرى. | Could not record the punch. Please try again.', 'err');
     });
   }
   document.addEventListener('click', function (ev) {
