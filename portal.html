@@ -791,6 +791,10 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 .tabs button[data-tab] .ti svg [stroke-width="2"],.tabs button[data-tab] .ti svg{stroke-width:1.7}
 #pTabs.ptcards .ptc-ic svg{width:26px!important;height:26px!important;stroke-width:1.6}
 @media (max-width:520px){#pTabs.ptcards .ptc-ic svg{width:23px!important;height:23px!important}}
+/* Passkey verification status */
+@keyframes passkeyPulse{0%,100%{opacity:.25;transform:scale(.75)}50%{opacity:1;transform:scale(1.15)}}
+.passkey-verifying{display:inline-flex;align-items:center;gap:9px;color:var(--navy);font-weight:600}
+.passkey-verifying .pulse-dot{width:8px;height:8px;border-radius:50%;background:#2583d8;display:inline-block;animation:passkeyPulse 1s ease-in-out infinite}
 </style>
 </head>
 <body>
@@ -4497,9 +4501,9 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (!empCode) { msg($('loginMsg'), 'اكتب رقم الموظف أولاً | Enter your employee number first.', 'err'); $('empCode').focus(); return; }
     applyPreferredLoginMethod('passkey');
     $('bioBtn').disabled = true;
-    msg($('loginMsg'), 'جاري تجهيز البصمة… | Preparing fingerprint verification…', 'info');
+    $('loginMsg').innerHTML = '<div class="msg info"><span class="passkey-verifying"><span>Verifying ...</span><span class="pulse-dot" aria-hidden="true"></span></span></div>';
     passkeyWorker('/auth/options', { empCode: empCode }).then(function (j) {
-      msg($('loginMsg'), 'استخدم البصمة أو وسيلة التحقق على جهازك… | Verify using your device…', 'info');
+      $('loginMsg').innerHTML = '<div class="msg info"><span class="passkey-verifying"><span>Verifying ...</span><span class="pulse-dot" aria-hidden="true"></span></span></div>';
       return navigator.credentials.get({ publicKey: decodeRequestOptions(j.options) });
     }).then(function (assertion) {
       return passkeyWorker('/auth/verify', { empCode: empCode, response: serialiseCredential(assertion) });
