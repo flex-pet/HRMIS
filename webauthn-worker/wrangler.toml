@@ -1,0 +1,14 @@
+name = "flexpet-passkey"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "PASSKEYS"
+database_name = "flexpet-passkeys"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[vars]
+RP_ID = "flex-pet.github.io"
+ALLOWED_ORIGIN = "https://flex-pet.github.io"
+GAS_WEB_APP_URL = "REPLACE_WITH_DEPLOYED_APPS_SCRIPT_WEB_APP_URL"
