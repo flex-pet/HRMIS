@@ -785,6 +785,14 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 .tabs button[data-tab] .ti svg [stroke-width="2"],.tabs button[data-tab] .ti svg{stroke-width:1.7}
 #pTabs.ptcards .ptc-ic svg{width:26px!important;height:26px!important;stroke-width:1.6}
 @media (max-width:520px){#pTabs.ptcards .ptc-ic svg{width:23px!important;height:23px!important}}
+  .bio-collapse{margin-top:12px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:rgba(255,255,255,.45)}
+  .bio-collapse summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px;min-height:50px;cursor:pointer;font-weight:700;color:var(--navy);user-select:none}
+  .bio-collapse summary::-webkit-details-marker{display:none}
+  .bio-summary-icon{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;flex:none}
+  .bio-summary-icon svg{width:26px;height:26px}
+  .bio-chevron{margin-inline-start:auto;font-size:20px;transition:transform .18s}
+  .bio-collapse[open] .bio-chevron{transform:rotate(180deg)}
+  .bio-collapse[open] summary{border-bottom:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -838,7 +846,11 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <input id="secret" type="password" inputmode="numeric" autocomplete="current-password">
         <button class="btn-block" id="loginBtn"><span class="bi"><span class="a">دخول</span><span class="e">Sign in</span></span></button>
         <div id="bioBox" class="hidden">
-          <button class="btn-block" id="bioBtn" type="button" style="margin-top:0;background:var(--navy);display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px"><svg width='30' height='30' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' class='fpic'><path d='M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4' /><path d='M14 13.12c0 2.38 0 6.38-1 8.88' /><path d='M17.29 21.02c.12-.6.43-2.3.5-3.02' /><path d='M2 12a10 10 0 0 1 18-6' /><path d='M2 16h.01' /><path d='M21.8 16c.2-2 .131-5.354 0-6' /><path d='M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2' /><path d='M8.65 22c.21-.66.45-1.32.57-2' /><path d='M9 6.8a6 6 0 0 1 9 5.2v2' /></svg><span class="bi"><span class="a">الدخول بالبصمة</span><span class="e">Sign in with fingerprint</span></span></button>
+          <details class="bio-collapse">
+            <summary><span class="bio-summary-icon"><svg width='30' height='30' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' class='fpic'><path d='M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4' /><path d='M14 13.12c0 2.38 0 6.38-1 8.88' /><path d='M17.29 21.02c.12-.6.43-2.3.5-3.02' /><path d='M2 12a10 10 0 0 1 18-6' /><path d='M2 16h.01' /><path d='M21.8 16c.2-2 .131-5.354 0-6' /><path d='M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2' /><path d='M8.65 22c.21-.66.45-1.32.57-2' /><path d='M9 6.8a6 6 0 0 1 9 5.2v2' /></svg></span><span class="bi"><span class="a">الدخول بالبصمة</span><span class="e">Fingerprint sign-in</span></span><span class="bio-chevron" aria-hidden="true">⌄</span></summary>
+            <button class="btn-block" id="bioBtn" type="button" style="margin-top:10px;background:var(--navy);display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px"><span class="bi"><span class="a">تأكيد بالبصمة</span><span class="e">Continue with fingerprint</span></span></button>
+          </details>
+        </div>
         </div>
       </div>
       <div id="stepPin" class="hidden">
