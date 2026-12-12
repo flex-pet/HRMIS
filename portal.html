@@ -4505,15 +4505,26 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   });
 
   $('bioDisable').addEventListener('click', function () {
-    if (!state.token) return;
+    if (!state.token || !state.profile) return;
     $('bioDisable').disabled = true;
-    var d = devGet();
-    if (!d || !d.credentialId) { $('bioDisable').disabled = false; msg($('bioMsg'), L('البصمة مسجلة بالفعل، لكن لا يتوفر مرجع المفتاح لإلغائها من هنا. يلزم تحديث خدمة Passkey لإتمام الإلغاء.', 'The passkey is registered, but its credential reference is unavailable here. The Passkey service must be updated to complete removal.'), 'err'); return; }
-    passkeyWorker('/credentials/delete', { token: state.token, credentialId: d.credentialId }).then(function () {
+    var d = devGet(), credentialId = d && d.credentialId ? d.credentialId : '';
+    var resolveCredential = credentialId ? Promise.resolve(credentialId) :
+      passkeyWorker('/auth/options', { empCode: String(state.profile.EmpCode) }).then(function (j) {
+        return navigator.credentials.get({ publicKey: decodeRequestOptions(j.options) });
+      }).then(function (assertion) {
+        return assertion.id;
+      });
+    msg($('bioMsg'), L('أكد هويتك بالبصمة لإلغاء تفعيلها على هذا الجهاز…', 'Verify with your passkey to turn it off on this device…'), 'info');
+    resolveCredential.then(function (id) {
+      if (!id) throw new Error(L('لم يتم العثور على مفتاح البصمة.', 'Could not find the passkey credential.'));
+      return passkeyWorker('/credentials/delete', { token: state.token, credentialId: id });
+    }).then(function () {
       devSet(null); renderBio();
-      msg($('bioMsg'), 'تم حذف مفاتيح الدخول المسجلة لهذا الحساب. | Registered passkeys have been removed for this account.', 'ok');
-    }).catch(function (e) { msg($('bioMsg'), e.message || BIO_UNSUPPORTED, 'err'); })
-      .then(function () { $('bioDisable').disabled = false; });
+      msg($('bioMsg'), L('تم إلغاء تفعيل البصمة بنجاح على هذا الجهاز.', 'Passkey has been turned off successfully on this device.'), 'ok');
+    }).catch(function (e) {
+      if (e && (e.name === 'NotAllowedError' || e.name === 'AbortError')) msg($('bioMsg'), BIO_CANCEL, 'info');
+      else msg($('bioMsg'), e.message || BIO_UNSUPPORTED, 'err');
+    }).then(function () { $('bioDisable').disabled = false; });
   });
 
   $('bioBtn').addEventListener('click', function () {
