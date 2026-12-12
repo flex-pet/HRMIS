@@ -1628,16 +1628,28 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     } catch (e) {}
   });
 
+  var LOGIN_METHOD_KEY = 'flexpet_preferred_login_method';
+  function applyPreferredLoginMethod(method) {
+    method = method === 'pin' ? 'pin' : 'passkey';
+    try { localStorage.setItem(LOGIN_METHOD_KEY, method); } catch (e) {}
+    var pinMode = method === 'pin';
+    $('pinLoginBox').classList.toggle('hidden', !pinMode);
+    $('bioBox').classList.toggle('hidden', pinMode || !bioSupported());
+    $('pinToggleBtn').innerHTML = pinMode
+      ? '<span class="bi"><span class="a">العودة للدخول بالبصمة</span><span class="e">Use fingerprint instead</span></span>'
+      : '<span class="bi"><span class="a">الدخول باستخدام PIN</span><span class="e">Use PIN instead</span></span>';
+    if (pinMode) $('secret').focus();
+  }
   $('pinToggleBtn').addEventListener('click', function () {
-    var box = $('pinLoginBox'), opening = box.classList.contains('hidden');
-    box.classList.toggle('hidden', !opening);
-    if (opening) $('secret').focus();
+    var pinMode = !$('pinLoginBox').classList.contains('hidden');
+    applyPreferredLoginMethod(pinMode ? 'passkey' : 'pin');
   });
 
   $('loginBtn').addEventListener('click', function () {
     var empCode = $('empCode').value.trim();
     var secret = $('secret').value.trim();
     if (!empCode || !secret) { msg($('loginMsg'), 'أدخل رقم الموظف والـ PIN أو الكود المؤقت | Enter your employee number and PIN or temporary code', 'err'); return; }
+    applyPreferredLoginMethod('pin');
     $('loginBtn').disabled = true; signingIn();
     /* an admin signing in from a browser that is not approved yet is asked for a one-time pairing code made on an approved device */
     var sendLogin = function (pair) {
@@ -4433,7 +4445,10 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   var BIO_CANCEL = 'تم الإلغاء، أو مفيش بصمة/قفل شاشة متسجل على الجهاز. | Cancelled, or no fingerprint/screen lock is configured on this device.';
   var BIO_UNSUPPORTED = 'الدخول بالبصمة يحتاج HTTPS وجهازًا يدعم Passkeys. استخدم PIN إذا لم يتوفر ذلك. | Passkey sign-in requires HTTPS and a supported device. Use your PIN if unavailable.';
   function renderBioLogin() {
-    $('bioBox').classList.toggle('hidden', !bioSupported());
+    var preferred = 'passkey';
+    try { preferred = localStorage.getItem(LOGIN_METHOD_KEY) || 'passkey'; } catch (e) {}
+    applyPreferredLoginMethod(preferred);
+    if (!bioSupported() && preferred !== 'pin') applyPreferredLoginMethod('pin');
   }
   function renderBio() {
     var d = devGet(), mine = !!(d && state.profile && String(d.empCode) === String(state.profile.EmpCode) && d.passkey);
@@ -4480,6 +4495,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var empCode = String(($('empCode') || {}).value || '').trim();
     if (!bioSupported()) { renderBioLogin(); return; }
     if (!empCode) { msg($('loginMsg'), 'اكتب رقم الموظف أولاً | Enter your employee number first.', 'err'); $('empCode').focus(); return; }
+    applyPreferredLoginMethod('passkey');
     $('bioBtn').disabled = true;
     msg($('loginMsg'), 'جاري تجهيز البصمة… | Preparing fingerprint verification…', 'info');
     passkeyWorker('/auth/options', { empCode: empCode }).then(function (j) {
