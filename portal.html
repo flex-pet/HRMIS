@@ -1,3 +1,4 @@
+<!-- V2.1: pulsing Signing in label and indicator; includes V2 login and reliability fixes. -->
 <!doctype html>
 <html lang="ar" dir="rtl" data-lang="ar">
 <head>
@@ -145,7 +146,12 @@ body.viewing #menuWrap{display:none !important}
 .msg.ok{background:#ecfdf5;color:var(--ok);border:1px solid #a7f3d0}
 .msg.err{background:#fef2f2;color:var(--bad);border:1px solid #fecaca}
 .msg.info{background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe}
-.msg.busy::before{content:"";display:inline-block;width:13px;height:13px;margin-inline-end:8px;vertical-align:-2px;border:2px solid #bfdbfe;border-top-color:#1e40af;border-radius:50%;animation:rspin .8s linear infinite}
+/* Login progress: the Signing in label and its adjacent indicator pulse together. */
+.msg.busy{display:flex;align-items:center;gap:9px;font-weight:700;animation:signTextPulse 1.15s ease-in-out infinite}
+.msg.busy::before{content:"";display:inline-block;flex:0 0 10px;width:10px;height:10px;margin:0;border:0;border-radius:50%;background:#2563eb;vertical-align:middle;animation:signDotPulse 1.15s ease-in-out infinite}
+@keyframes signTextPulse{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes signDotPulse{0%,100%{transform:scale(.75);box-shadow:0 0 0 0 rgba(37,99,235,.42)}50%{transform:scale(1.15);box-shadow:0 0 0 7px rgba(37,99,235,0)}}
+@media(prefers-reduced-motion:reduce){.msg.busy,.msg.busy::before{animation:none}.msg.busy{opacity:1}}
 .req{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px;background:#fff}
 .req .top{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
 .req .meta{font-size:13px;color:var(--muted);margin-top:4px}
@@ -1490,10 +1496,30 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   /* fetch with a time limit (25 s, uploads 90 s) and a clear message when there is no connection */
   var NET_ERR = 'مفيش اتصال، أو الخدمة مش بترد. اتأكد من النت وحاول تاني | No connection, or the service is not responding. Check the internet and try again';
   function fetchT(url, opts, ms) {
-    var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null, timer = null;
-    if (ctl) { opts = Object.assign({}, opts, { signal: ctl.signal }); timer = setTimeout(function () { ctl.abort(); }, ms || 25000); }
-    return fetch(url, opts).then(function (r) { if (timer) clearTimeout(timer); return r; }, function (e) {
+    var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = null, timedOut = false, limit = ms || 25000;
+    opts = Object.assign({}, opts || {});
+    if (ctl) opts.signal = ctl.signal;
+    var request = fetch(url, opts).then(function (r) {
+      // Keep the deadline active until the response body has arrived; headers alone do not mean the API finished.
+      return r.text().then(function (body) {
+        if (timer) clearTimeout(timer);
+        return { ok: r.ok, status: r.status, json: function () {
+          try { return Promise.resolve(JSON.parse(body)); }
+          catch (e) { return Promise.reject(e); }
+        } };
+      });
+    });
+    var deadline = new Promise(function (_, reject) {
+      timer = setTimeout(function () {
+        timedOut = true;
+        if (ctl) { try { ctl.abort(); } catch (e) {} }
+        reject(new Error(NET_ERR));
+      }, limit);
+    });
+    return Promise.race([request, deadline]).catch(function (e) {
       if (timer) clearTimeout(timer);
+      if (timedOut || (e && e.name === 'AbortError')) throw new Error(NET_ERR);
       throw new Error(NET_ERR);
     });
   }
@@ -1514,8 +1540,21 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(body)
     }, /attach|upload|import|backup|export/i.test(action) ? 90000 : 25000).then(function (r) {
-      if (forView !== null && forView !== state.viewCode) return new Promise(function () {}); return r.json().catch(function () { throw new Error('الخدمة رجّعت رد مش مفهوم، حاول تاني | The service sent an unreadable reply, try again'); }); }).then(function (j) {
+      if (forView !== null && forView !== state.viewCode) {
+        var stale = new Error('STALE_VIEW_RESPONSE'); stale.staleView = true; throw stale;
+      }
+      return r.json().catch(function () { throw new Error('الخدمة رجّعت رد مش مفهوم، حاول تاني | The service sent an unreadable reply, try again'); });
+    }).then(function (j) {
       if (!j || !j.ok) throw new Error((j && j.error) || 'حصل خطأ، حاول تاني | Something went wrong, try again');
+      if (forView !== null && forView !== state.viewCode) {
+        var stale = new Error('STALE_VIEW_RESPONSE'); stale.staleView = true; throw stale;
+      }
+      // A cache entry becomes fresh only after a successful response for the same view.
+      var freshTab = ({ org: 'po', performance: 'pf', experience: 'px', assets: 'pa' })[action];
+      if (freshTab) {
+        state.loadedAt = state.loadedAt || {};
+        state.loadedAt[freshTab + '|' + (forView === null ? state.viewCode : forView)] = Date.now();
+      }
       return j;
     });
   }
@@ -1611,7 +1650,9 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 
   $('pinBtn').addEventListener('click', function () {
     var p1 = $('pin1').value.trim(), p2 = $('pin2').value.trim();
-    if (p1 !== p2) { msg($('loginMsg'), 'الـ PIN الاتنين مش متطابقين | The two PINs do not match', 'err'); return; }
+    if (!/^\d{6,8}$/.test(p1)) { msg($('loginMsg'), 'الـ PIN لازم يكون من 6 إلى 8 أرقام | The PIN must contain 6 to 8 digits', 'err'); $('pin1').focus(); return; }
+    if (/^(\d)\1+$/.test(p1) || p1 === '123456' || p1 === '12345678') { msg($('loginMsg'), 'اختار PIN أصعب من كده | Choose a stronger PIN', 'err'); $('pin1').focus(); return; }
+    if (p1 !== p2) { msg($('loginMsg'), 'الـ PIN الاتنين مش متطابقين | The two PINs do not match', 'err'); $('pin2').focus(); return; }
     $('pinBtn').disabled = true;
     fetchT(apiUrl(), {
       method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -1661,7 +1702,6 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     state.loadedAt = state.loadedAt || {};
     var k = key + '|' + state.viewCode, now = Date.now();
     if (state.loadedAt[k] && now - state.loadedAt[k] < 60000) return true;
-    state.loadedAt[k] = now;
     return false;
   }
 
@@ -1715,6 +1755,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   });
 
   function handleError(e) {
+    if (e && (e.staleView || e.message === 'STALE_VIEW_RESPONSE')) return true;
     if (sessionExpired(e)) { logout(); msg($('loginMsg'), 'انتهت الجلسة، سجّل دخول تاني | Session expired, please sign in again', 'info'); return true; }
     return false;
   }
@@ -1747,8 +1788,11 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     document.querySelectorAll('#pTabs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-ptab') === name); });
     document.querySelectorAll('[data-ppane]').forEach(function (p) { p.classList.toggle('hidden', p.getAttribute('data-ppane') !== name); });
     if (!force && (name === 'l' || name === 'o' || name === 'f' || name === 'x' || name === 'a') && fresh('p' + name)) return;
-    if (force && state.loadedAt) state.loadedAt['p' + name + '|' + state.viewCode] = Date.now();
-    if (name === 'l') { loadAttendance(); loadLeaveHist(); }
+    if (name === 'l') {
+      Promise.all([loadAttendance(), loadLeaveHist()]).then(function (ok) {
+        if (ok[0] && ok[1]) { state.loadedAt = state.loadedAt || {}; state.loadedAt['pl|' + state.viewCode] = Date.now(); }
+      });
+    }
     if (name === 'o') loadOrg();
     if (name === 'f') loadPerf();
     if (name === 'x') loadExp();
@@ -2029,7 +2073,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     return iso < today;
   }
   function loadAttendance() {
-    api('attendance').then(function (j) {
+    return api('attendance').then(function (j) {
       var p = state.profile || {};
       $('fgL').innerHTML = fields([['نوع الجدول', 'Schedule type', p.ScheduleType]]);
 
@@ -2054,7 +2098,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 
       $('attBox').innerHTML = j.leaves.length ? tbl([['النوع', 'Type'], ['من', 'From'], ['إلى', 'To'], ['الأيام', 'Days']], j.leaves.map(function (r) { return [subLabel(r.Type), r.From, r.To, r.Days]; }))
                            : '<p class="small">' + biText('مفيش إجازات أو مأموريات مسجّلة. | No leave or missions recorded.') + '</p>';
-    }).catch(function (e) { if (!handleError(e)) $('monBox').innerHTML = errHtml(e); });
+      return true;
+    }).catch(function (e) { if (!handleError(e)) $('monBox').innerHTML = errHtml(e); return false; });
   }
 
   /* span between two ISO dates as {y,m,d}; end defaults to today */
@@ -2588,11 +2633,12 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   }
 
   function loadLeaveHist() {
-    api('requests').then(function (j) {
+    return api('requests').then(function (j) {
       var rows = j.rows.filter(function (r) { return (r.Type === 'Leave' || r.Type === 'Mission') && r.Stage === 'approved'; });
-      if (!rows.length) { $('leaveHist').innerHTML = '<p class="small">' + biText('مفيش إجازات معتمدة لسه. | No approved leave yet.') + '</p>'; return; }
+      if (!rows.length) { $('leaveHist').innerHTML = '<p class="small">' + biText('مفيش إجازات معتمدة لسه. | No approved leave yet.') + '</p>'; return true; }
       $('leaveHist').innerHTML = tbl([['النوع', 'Type'], ['من', 'From'], ['إلى', 'To'], ['الأيام', 'Days']], rows.map(function (r) { return [subLabel(r.SubType), r.From, r.To, r.Days]; }));
-    }).catch(function (e) { if (!handleError(e)) $('leaveHist').innerHTML = errHtml(e); });
+      return true;
+    }).catch(function (e) { if (!handleError(e)) $('leaveHist').innerHTML = errHtml(e); return false; });
   }
   document.querySelectorAll('#pTabs button').forEach(function (b) {
     b.addEventListener('click', function () { selectPTab(b.getAttribute('data-ptab')); });
@@ -4300,7 +4346,9 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   var LS_DEV = 'flexpet_portal_device';
   function devGet() { try { return JSON.parse(localGet(LS_DEV) || 'null'); } catch (e) { return null; } }
   function devSet(o) { localSet(LS_DEV, o ? JSON.stringify(o) : ''); }
-  function bioSupported() { return !!(window.isSecureContext && location.protocol === 'https:' && window.PublicKeyCredential && navigator.credentials && navigator.credentials.create); }
+  // The previous flow generated a client-side challenge and ignored the assertion returned by the authenticator.
+  // Do not expose it as biometric sign-in until the server verifies a server-issued challenge and signature.
+  function bioSupported() { return false; }
   function rnd(n) { var a = new Uint8Array(n); crypto.getRandomValues(a); return a; }
   function toB64u(buf) {
     var b = new Uint8Array(buf), s = '';
@@ -4318,7 +4366,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     return plat + ' · ' + new Date().toISOString().slice(0, 10);
   }
   var BIO_CANCEL = 'تم الإلغاء، أو مفيش بصمة/قفل شاشة متسجل على الموبايل. سجّل بصمتك من إعدادات الموبايل وحاول تاني | Cancelled, or no fingerprint/screen lock is set up on this phone. Set one up in phone settings and try again';
-  var BIO_UNSUPPORTED = 'الدخول بالبصمة محتاج رابط https وموبايل عليه بصمة أو قفل شاشة | Fingerprint sign-in needs an https link and a phone with fingerprint or screen lock';
+  var BIO_UNSUPPORTED = 'الدخول بالبصمة متوقف مؤقتًا لحين استكمال التحقق الآمن من البصمة على الخادم. استخدم PIN حاليًا | Fingerprint sign-in is temporarily disabled until the server can verify the biometric assertion securely. Please use your PIN.';
 
   function renderBioLogin() {
     $('bioBox').classList.toggle('hidden', !(devGet() && bioSupported()));
