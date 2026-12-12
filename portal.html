@@ -4427,12 +4427,14 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   $('bioEnable').addEventListener('click', function () {
     if (!state.profile || !state.token || !bioSupported()) { msg($('bioMsg'), BIO_UNSUPPORTED, 'err'); return; }
     $('bioEnable').disabled = true;
+    var registeredCredentialId = '';
     passkeyWorker('/register/options', { token: state.token }).then(function (j) {
       return navigator.credentials.create({ publicKey: decodeCreationOptions(j.options) });
     }).then(function (cred) {
+      registeredCredentialId = cred.id;
       return passkeyWorker('/register/verify', { token: state.token, response: serialiseCredential(cred) });
     }).then(function () {
-      devSet({ empCode: String(state.profile.EmpCode), passkey: true, label: deviceLabel() });
+      devSet({ empCode: String(state.profile.EmpCode), passkey: true, credentialId: registeredCredentialId, label: deviceLabel() });
       msg($('bioMsg'), 'تم تسجيل البصمة بنجاح على هذا الجهاز. | Passkey registered successfully on this device.', 'ok');
       renderBio();
     }).catch(function (e) {
@@ -4444,11 +4446,9 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   $('bioDisable').addEventListener('click', function () {
     if (!state.token) return;
     $('bioDisable').disabled = true;
-    passkeyWorker('/credentials/list', { token: state.token }).then(function (j) {
-      return Promise.all((j.credentials || []).map(function (c) {
-        return passkeyWorker('/credentials/delete', { token: state.token, credentialId: c.credential_id });
-      }));
-    }).then(function () {
+    var d = devGet();
+    if (!d || !d.credentialId) { $('bioDisable').disabled = false; msg($('bioMsg'), 'بيانات المفتاح غير موجودة على هذا الجهاز | This device credential reference is missing', 'err'); return; }
+    passkeyWorker('/credentials/delete', { token: state.token, credentialId: d.credentialId }).then(function () {
       devSet(null); renderBio();
       msg($('bioMsg'), 'تم حذف مفاتيح الدخول المسجلة لهذا الحساب. | Registered passkeys have been removed for this account.', 'ok');
     }).catch(function (e) { msg($('bioMsg'), e.message || BIO_UNSUPPORTED, 'err'); })
