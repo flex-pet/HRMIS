@@ -59,9 +59,11 @@ async function takeChallenge(db, userId, kind) {
 }
 async function signBridgeTicket(env, empCode, credentialId, purpose = 'session', kind = '') {
   const now = Math.floor(Date.now() / 1000);
+  // Portal sign-in may need more time for Apps Script cold starts; punch tickets stay short-lived.
+  const ttlSeconds = purpose === 'session' ? 300 : 60;
   const ticket = b64u(new TextEncoder().encode(JSON.stringify({
     sub: String(empCode), cid: String(credentialId || ''), purpose, kind,
-    iat: now, exp: now + 60, jti: randomId(),
+    iat: now, exp: now + ttlSeconds, jti: randomId(),
   })));
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.GAS_BRIDGE_SECRET),
     { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
