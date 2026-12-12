@@ -4466,7 +4466,9 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var alreadyRegistered = !!(sameUser && d.passkey && d.duplicate);
     var ok = bioSupported();
     $('bioState').innerHTML = !ok ? esc(pickBi(BIO_UNSUPPORTED)) :
-      esc(L('يمكنك تفعيل Passkey لهذا الجهاز', 'You can enable a passkey on this device'));
+      ((mine || alreadyRegistered)
+        ? '<span style="color:#159447;font-weight:700">' + esc(L('مفعّل', 'Enabled')) + ' <span aria-hidden="true">✓</span></span>'
+        : esc(L('يمكنك تفعيل Passkey لهذا الجهاز', 'You can enable a passkey on this device')));
     $('bioEnable').classList.toggle('hidden', !ok || mine || alreadyRegistered);
     $('bioDisable').classList.toggle('hidden', !mine);
     $('bioEnable').parentNode.classList.toggle('hidden', !ok);
