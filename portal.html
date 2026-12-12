@@ -1483,8 +1483,30 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 
   function apiUrl() { return (localGet(LS_URL) || DEFAULT_URL).trim(); }
 
+  function uiMessage(text, kind) {
+    text = String(text == null ? '' : text);
+    var sep = text.indexOf(' | ');
+    if (sep >= 0) return LANG === 'en' ? text.slice(sep + 3) : text.slice(0, sep);
+    if (LANG === 'en' || /[\u0600-\u06FF]/.test(text) || !/[A-Za-z]/.test(text)) return text;
+    /* English-only runtime/API errors must not leak into the Arabic interface. */
+    if (/already registered with the relying party|credential.*already.*registered/i.test(text))
+      return 'وسيلة البصمة مسجلة بالفعل لهذا الحساب على هذا الجهاز. يمكنك استخدام البصمة الحالية بدل تسجيلها مرة أخرى.';
+    if (/notallowederror|user denied|permission denied|request.*cancel|operation.*cancel/i.test(text))
+      return 'تم إلغاء العملية أو لم يتم منح الإذن المطلوب.';
+    if (/network|failed to fetch|load failed|fetch failed|timeout|timed out/i.test(text))
+      return 'تعذر الاتصال بالخدمة. تحقق من اتصال الإنترنت وحاول مرة أخرى.';
+    if (/unsupported|not supported|not available/i.test(text))
+      return 'هذه الخاصية غير مدعومة على هذا الجهاز أو المتصفح.';
+    if (/invalid.*(pin|password|credential)|incorrect.*(pin|password)|unauthorized|forbidden|401|403/i.test(text))
+      return 'بيانات الدخول غير صحيحة أو ليست لديك صلاحية لتنفيذ هذه العملية.';
+    if (/required|missing|empty/i.test(text))
+      return 'يرجى استكمال البيانات المطلوبة ثم المحاولة مرة أخرى.';
+    return kind === 'err'
+      ? 'حدث خطأ أثناء تنفيذ العملية. يرجى المحاولة مرة أخرى.'
+      : 'تم تنفيذ العملية.';
+  }
   function msg(el, text, kind) {
-    el.innerHTML = text ? '<div class="msg ' + (kind || 'info') + '">' + biText(text) + '</div>' : '';
+    el.innerHTML = text ? '<div class="msg ' + (kind || 'info') + '">' + esc(uiMessage(text, kind)) + '</div>' : '';
   }
   /* wake the Google service up while the login page is open, so signing in does not wait for it to start (at most every 4 minutes) */
   var warmAt = 0;
@@ -2263,7 +2285,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       loadExp();
     }).catch(function (e) {
       if (handleError(e)) return;
-      if ($('xMsg')) { msg($('xMsg'), e.message, 'err'); if ($('xSave')) $('xSave').disabled = false; } else window.alert(pickBi(e.message));
+      if ($('xMsg')) { msg($('xMsg'), e.message, 'err'); if ($('xSave')) $('xSave').disabled = false; } else window.alert(uiMessage(e.message, 'err'));
     });
   }
   $('expBox').addEventListener('click', function (ev) {
@@ -2427,7 +2449,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (!window.confirm(L('تأكيد إن العهدة دي معاك وبحالة سليمة؟', 'Confirm that this item is with you and in good condition?'))) return;
     b.disabled = true;
     api('assetAck', { id: b.getAttribute('data-asack') }).then(function (j) { renderAssets(j.rows || []); msg($('asMsg'), 'تم تأكيد الاستلام | Receipt confirmed', 'ok'); })
-      .catch(function (e) { if (!handleError(e)) { b.disabled = false; window.alert(pickBi(e.message)); } });
+      .catch(function (e) { if (!handleError(e)) { b.disabled = false; window.alert(uiMessage(e.message, 'err')); } });
   });
 
 
@@ -5173,13 +5195,13 @@ function dayFormSave(){var f=document.querySelector('.day-f'),err=document.getEl
  var btn=f.querySelector('[data-dayact=save]');if(btn){btn.disabled=true;btn.textContent=L('جاري الحفظ…','Saving…')}if(err)err.textContent='';
  daySrvCall('taskSave',req).then(function(j){dayDlgClose();if(t.rem>=0)dayAskPerm();if(after)try{after(t)}catch(e){}try{render()}catch(e){}
   if(notify)setTimeout(function(){alert(j.mailed?L('اتبعت إيميل للمسؤول.','The e-mail was sent.'):L('المهمة اتحفظت، بس الإيميل ماتبعتش: المسؤول ملوش إيميل في بيانات الموظفين.','Saved, but no e-mail went out: the person has no e-mail in the employee data.'))},50)})
- .catch(function(e){if(err)err.textContent=e.message||String(e);if(btn){btn.disabled=false;btn.textContent=L('حفظ','Save')}})}
+ .catch(function(e){if(err)err.textContent=uiMessage(e.message||String(e), 'err');if(btn){btn.disabled=false;btn.textContent=L('حفظ','Save')}})}
 /* done / pause / delete for both kinds */
 function dayTick2(id,date,on){var t=dayFind(id);if(!t)return;date=date||dayStr(new Date());if(on===undefined)on=!(t.done&&t.done[date]);
  if(t.src==='loc'){var a=dayLoad();a.forEach(function(x){if(x.id===id){x.done=x.done||{};if(on)x.done[date]=1;else delete x.done[date]}});daySave(a);dayPaint();if(STATE.view==='tasks')render();return}
  if(!dayCanTick(t))return;t.done=t.done||{};if(on)t.done[date]={at:new Date().toISOString(),by:dayMe()};else delete t.done[date];dayPaint();if(STATE.view==='tasks'||document.querySelector('.cht'))try{render()}catch(e){}
  if(t.key&&on)try{chtAdd(t.key,{type:'task-done',text:L('تمت المهمة: ','Task done: ')+t.title})}catch(e){}
- daySrvCall('taskDone',{id:id,date:date,done:on}).catch(function(e){alert(e.message||e);daySrvLoad(true)})}
+ daySrvCall('taskDone',{id:id,date:date,done:on}).catch(function(e){alert(uiMessage(e.message||e, 'err'));daySrvLoad(true)})}
 function dayPause(id){var t=dayFind(id);if(!t)return;dayDlgClose();if(t.src==='loc'){var a=dayLoad();a.forEach(function(x){if(x.id===id)x.paused=!x.paused});daySave(a);try{render()}catch(e){}return}
  daySrvCall('taskPause',{id:id,paused:!t.paused}).catch(function(e){alert(e.message||e)})}
 function dayDel(id){var t=dayFind(id);if(!t)return;if(!confirm(L('تمسح المهمة دي بكل تكراراتها؟','Delete this task and all its repeats?')))return;dayDlgClose();
