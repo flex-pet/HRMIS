@@ -2529,7 +2529,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     }).then(function () {
       PF.form = null; PF.flash = f.reqId ? 'تم حفظ التعديل | Changes saved' : 'اتبعت طلب تعديل بياناتك لـ HR | Your data change request was sent to HR';
       loadProfReq(true);
-    }).catch(function (e) { if (handleError(e)) return; if ($('pfFormMsg')) { msg($('pfFormMsg'), e.message, 'err'); if ($('pfSave')) $('pfSave').disabled = false; } else window.alert(pickBi(e.message)); });
+    }).catch(function (e) { if (handleError(e)) return; if ($('pfFormMsg')) { msg($('pfFormMsg'), e.message, 'err'); if ($('pfSave')) $('pfSave').disabled = false; } else window.alert(uiMessage(e.message, 'err')); });
   }
   function pfFromReq(r) {
     var d = {}; ((r.Prof && r.Prof.Changes) || []).forEach(function (c) { d[c.f] = c.nu; });
@@ -5185,7 +5185,7 @@ function dayFormRead(){var g=function(i){var e=document.getElementById(i);return
  if(isNaN(t.rem)||!t.time)t.rem=-1;
  if(!dayNext(t,dayParse(start)))throw new Error(L('بالإعدادات دي المهمة مش هتظهر في أي يوم. راجع الأيام أو تاريخ النهاية.','With these settings the task never comes up. Check the days or the end date.'));
  return t}
-function dayFormSave(){var f=document.querySelector('.day-f'),err=document.getElementById('dy_err');if(!f)return;var t;try{t=dayFormRead()}catch(e){if(err)err.textContent=e.message;return}
+function dayFormSave(){var f=document.querySelector('.day-f'),err=document.getElementById('dy_err');if(!f)return;var t;try{t=dayFormRead()}catch(e){if(err)err.textContent=uiMessage(e.message, 'err');return}
  var nt=document.getElementById('dy_notify'),notify=!!(nt&&nt.checked&&t.owner!==dayMe()),after=DAYF.after;
  if(DAYF.src==='loc'){var a=dayLoad(),old=DAYF.id?a.filter(function(x){return x.id===DAYF.id})[0]:null;delete t.owner;
   var n=Object.assign(old||{id:'D'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),created:new Date().toISOString(),done:{}},t);if(!old)a.push(n);daySave(a);dayDlgClose();if(n.rem>=0)dayAskPerm();try{render()}catch(_e){}return}
@@ -5203,7 +5203,7 @@ function dayTick2(id,date,on){var t=dayFind(id);if(!t)return;date=date||dayStr(n
  if(t.key&&on)try{chtAdd(t.key,{type:'task-done',text:L('تمت المهمة: ','Task done: ')+t.title})}catch(e){}
  daySrvCall('taskDone',{id:id,date:date,done:on}).catch(function(e){alert(uiMessage(e.message||e, 'err'));daySrvLoad(true)})}
 function dayPause(id){var t=dayFind(id);if(!t)return;dayDlgClose();if(t.src==='loc'){var a=dayLoad();a.forEach(function(x){if(x.id===id)x.paused=!x.paused});daySave(a);try{render()}catch(e){}return}
- daySrvCall('taskPause',{id:id,paused:!t.paused}).catch(function(e){alert(e.message||e)})}
+ daySrvCall('taskPause',{id:id,paused:!t.paused}).catch(function(e){alert(uiMessage(e.message||e, 'err'))})}
 function dayDel(id){var t=dayFind(id);if(!t)return;if(!confirm(L('تمسح المهمة دي بكل تكراراتها؟','Delete this task and all its repeats?')))return;dayDlgClose();
  if(t.src==='loc'){daySave(dayLoad().filter(function(x){return x.id!==id}));try{render()}catch(e){}return}
  daySrvCall('taskDelete',{id:id}).catch(function(e){alert(e.message||e)})}
