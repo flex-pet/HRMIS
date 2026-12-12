@@ -796,6 +796,13 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 .passkey-verifying{display:inline-block}
 
 </style>
+<style id="bioCollapseStyles">
+#bioCard{padding-top:12px}
+.bio-fold-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px;border:0;background:transparent;color:var(--navy);font:inherit;font-weight:700;text-align:start;cursor:pointer}
+.bio-fold-status{margin-inline-start:auto;color:#15803d;font-size:13px;white-space:nowrap}
+#bioFoldIcon{font-size:22px;color:var(--muted);line-height:1}
+#bioPanel{padding-top:12px}
+</style>
 </head>
 <body>
 <header id="topHdr">
@@ -895,7 +902,11 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 <div id="pdFav" class="hidden"></div><div id="pdFoldBar" class="pd-foldbar hidden"></div><div id="pdDay" class="hidden"></div><div id="dashPunch"></div><div class="pd-grid" id="pdGrid"></div>
       <!-- fingerprint sign-in: last item after all dashboard sections -->
       <div class="card" id="bioCard">
-        <h2 style="display:flex;align-items:center;gap:8px"><svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' class='fpic' style='color:var(--navy);flex:none'><path d='M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4' /><path d='M14 13.12c0 2.38 0 6.38-1 8.88' /><path d='M17.29 21.02c.12-.6.43-2.3.5-3.02' /><path d='M2 12a10 10 0 0 1 18-6' /><path d='M2 16h.01' /><path d='M21.8 16c.2-2 .131-5.354 0-6' /><path d='M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2' /><path d='M8.65 22c.21-.66.45-1.32.57-2' /><path d='M9 6.8a6 6 0 0 1 9 5.2v2' /></svg><span class="bi"><span class="a">الدخول بالبصمة</span><span class="e">Fingerprint sign-in</span></span></h2>
+        <button type="button" id="bioFoldToggle" class="bio-fold-toggle" aria-expanded="false" aria-controls="bioPanel">
+          <span style="display:flex;align-items:center;gap:8px;min-width:0"><svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' class='fpic' style='color:var(--navy);flex:none'><path d='M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4' /><path d='M14 13.12c0 2.38 0 6.38-1 8.88' /><path d='M17.29 21.02c.12-.6.43-2.3.5-3.02' /><path d='M2 12a10 10 0 0 1 18-6' /><path d='M2 16h.01' /><path d='M21.8 16c.2-2 .131-5.354 0-6' /><path d='M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2' /><path d='M8.65 22c.21-.66.45-1.32.57-2' /><path d='M9 6.8a6 6 0 0 1 9 5.2v2' /></svg><span class="bi"><span class="a">الدخول بالبصمة</span><span class="e">Fingerprint sign-in</span></span></span>
+          <span id="bioFoldStatus" class="bio-fold-status"></span><span id="bioFoldIcon" aria-hidden="true">＋</span>
+        </button>
+        <div id="bioPanel" class="hidden">
         <p class="small bi" id="bioHint"><span class="a">فعّلها على موبايلك عشان تدخل بالبصمة (أو Face ID) بدل الـ PIN. الـ PIN يفضل شغال.</span><span class="e">Turn it on for your phone to sign in with fingerprint (or Face ID) instead of the PIN. The PIN keeps working.</span></p>
         <div id="bioState" class="small" style="margin:8px 0"></div>
         <div class="row2">
@@ -903,6 +914,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
           <button id="bioDisable" type="button" class="sec"><span class="bi"><span class="a">إلغاء على هذا الجهاز</span><span class="e">Turn off for this device</span></span></button>
         </div>
         <div id="bioMsg"></div>
+        </div>
       </div></div>
 
     <!-- HOME (my profile) -->
@@ -4460,6 +4472,16 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     applyPreferredLoginMethod(preferred);
     if (!bioSupported() && preferred !== 'pin') applyPreferredLoginMethod('pin');
   }
+  (function () {
+    var toggle = $('bioFoldToggle'), panel = $('bioPanel'), icon = $('bioFoldIcon');
+    if (toggle && panel) toggle.addEventListener('click', function () {
+      var opening = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !opening);
+      toggle.setAttribute('aria-expanded', opening ? 'true' : 'false');
+      if (icon) icon.textContent = opening ? '−' : '＋';
+    });
+  })();
+
   function renderBio() {
     var d = devGet(), sameUser = !!(d && state.profile && String(d.empCode) === String(state.profile.EmpCode));
     var mine = !!(sameUser && d.passkey && d.credentialId);
@@ -4469,6 +4491,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       ((mine || alreadyRegistered)
         ? '<span style="color:#159447;font-weight:700">' + esc(L('مفعّل', 'Enabled')) + ' <span aria-hidden="true">✓</span></span>'
         : esc(L('يمكنك تفعيل Passkey لهذا الجهاز', 'You can enable a passkey on this device')));
+    var foldStatus = $('bioFoldStatus');
+    if (foldStatus) foldStatus.innerHTML = (ok && (mine || alreadyRegistered)) ? '<span>' + esc(L('مفعّل', 'Enabled')) + ' ✓</span>' : '';
     $('bioEnable').classList.toggle('hidden', !ok || mine || alreadyRegistered);
     $('bioDisable').classList.toggle('hidden', !(mine || alreadyRegistered));
     $('bioEnable').parentNode.classList.toggle('hidden', !ok);
