@@ -4704,7 +4704,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var d = new Date(), da = d.toLocaleDateString('ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), de = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     var wx = PD_WX && Date.now() - PD_WX.t < 3 * 3600000 ? PD_WX : null, wd = wx ? (PD_WX_DESC[wx.code] || ['', '']) : null;
     if (!wx) pdWxLoad();
-    var weatherLine = wx ? '<div class="pd-weather"><span class="weather-temp">' + Math.round(wx.temp) + '°' + (wd[0] ? ' · ' + wd[0] : '') + '</span><span class="weather-place">' + bi('السويس', 'Suez') + '</span></div>' : '';
+    var weatherLine = wx ? '<div class="pd-weather"><span class="weather-temp">' + Math.round(wx.temp) + '°' + (wd[0] || wd[1] ? ' · ' + bi(wd[0] || wd[1], wd[1] || wd[0]) : '') + '</span><span class="weather-place">' + bi('السويس', 'Suez') + '</span></div>' : '';
     return '<div class="pd-hello"><div class="pd-weather-wrap"><span class="pd-hic">' + (wx ? pdWxIcon(wx, h) : PD_SLOT_IC[slot]) + '</span>' + weatherLine + '</div><div><h2>' + bi(g[0] + (na ? ' يا ' + na : ''), g[1] + (ne ? ', ' + ne : '')) + '</h2>' +
       '<div class="pd-date">' + bi(da, de) + '</div></div></div>';
   }
