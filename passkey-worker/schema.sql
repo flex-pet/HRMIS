@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS credentials (
 CREATE INDEX IF NOT EXISTS idx_credentials_user_id ON credentials(user_id);
 CREATE TABLE IF NOT EXISTS challenges (
  id TEXT PRIMARY KEY NOT NULL, user_id TEXT NOT NULL,
- kind TEXT NOT NULL CHECK(kind IN ('registration','authentication')),
+ kind TEXT NOT NULL CHECK(kind IN ('registration','authentication','punch:In','punch:Out')),
  challenge TEXT NOT NULL, expires_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_challenges_user_kind ON challenges(user_id,kind);
