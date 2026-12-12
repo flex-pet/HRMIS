@@ -4470,7 +4470,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         ? '<span style="color:#159447;font-weight:700">' + esc(L('مفعّل', 'Enabled')) + ' <span aria-hidden="true">✓</span></span>'
         : esc(L('يمكنك تفعيل Passkey لهذا الجهاز', 'You can enable a passkey on this device')));
     $('bioEnable').classList.toggle('hidden', !ok || mine || alreadyRegistered);
-    $('bioDisable').classList.toggle('hidden', !mine);
+    $('bioDisable').classList.toggle('hidden', !(mine || alreadyRegistered));
     $('bioEnable').parentNode.classList.toggle('hidden', !ok);
   }
 
@@ -4508,7 +4508,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (!state.token) return;
     $('bioDisable').disabled = true;
     var d = devGet();
-    if (!d || !d.credentialId) { $('bioDisable').disabled = false; msg($('bioMsg'), 'بيانات المفتاح غير موجودة على هذا الجهاز | This device credential reference is missing', 'err'); return; }
+    if (!d || !d.credentialId) { $('bioDisable').disabled = false; msg($('bioMsg'), L('البصمة مسجلة بالفعل، لكن لا يتوفر مرجع المفتاح لإلغائها من هنا. يلزم تحديث خدمة Passkey لإتمام الإلغاء.', 'The passkey is registered, but its credential reference is unavailable here. The Passkey service must be updated to complete removal.'), 'err'); return; }
     passkeyWorker('/credentials/delete', { token: state.token, credentialId: d.credentialId }).then(function () {
       devSet(null); renderBio();
       msg($('bioMsg'), 'تم حذف مفاتيح الدخول المسجلة لهذا الحساب. | Registered passkeys have been removed for this account.', 'ok');
