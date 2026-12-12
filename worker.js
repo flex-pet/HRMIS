@@ -57,10 +57,11 @@ async function takeChallenge(db, userId, kind) {
   if (!result || !result.challenge) throw new Error('انتهت صلاحية الطلب. حاول مرة أخرى | Challenge expired. Please try again');
   return result.challenge;
 }
-async function signBridgeTicket(env, empCode, credentialId) {
+async function signBridgeTicket(env, empCode, credentialId, purpose = 'session', kind = '') {
   const now = Math.floor(Date.now() / 1000);
   const ticket = b64u(new TextEncoder().encode(JSON.stringify({
-    sub: String(empCode), cid: String(credentialId || ''), iat: now, exp: now + 60, jti: randomId(),
+    sub: String(empCode), cid: String(credentialId || ''), purpose, kind,
+    iat: now, exp: now + 60, jti: randomId(),
   })));
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(env.GAS_BRIDGE_SECRET),
     { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
@@ -68,7 +69,7 @@ async function signBridgeTicket(env, empCode, credentialId) {
   return { ticket, signature: b64u(sig) };
 }
 async function issuePortalSession(env, empCode, credentialId) {
-  const signed = await signBridgeTicket(env, empCode, credentialId);
+  const signed = await signBridgeTicket(env, empCode, credentialId, 'session', '');
   return gas(env, { action: 'webauthnIssueSession', ...signed });
 }
 async function authenticatedEmployee(env, token) {
@@ -153,6 +154,40 @@ async function handle(request, env) {
         .bind(Number(verification.authenticationInfo.newCounter || 0), Date.now(), row.credential_id).run();
       const session = await issuePortalSession(env, userId, row.credential_id);
       return reply({ ...session, credentialId: row.credential_id });
+    }
+    if (url.pathname === '/punch/options') {
+      const emp = await authenticatedEmployee(env, body.token);
+      const kind = body.kind === 'In' ? 'In' : body.kind === 'Out' ? 'Out' : '';
+      if (!kind) throw new Error('نوع الحركة غير صحيح | Invalid punch type');
+      const userId = String(emp.empCode);
+      const rows = await env.PASSKEYS.prepare('SELECT credential_id,transports FROM credentials WHERE user_id=?').bind(userId).all();
+      if (!rows.results?.length) throw new Error('لا توجد بصمة مسجلة. فعّل البصمة أولاً | No passkey registered. Enable passkey first');
+      const options = await generateAuthenticationOptions({
+        rpID: RP_ID, userVerification: 'required',
+        allowCredentials: rows.results.map(x => ({ id: x.credential_id, type: 'public-key', transports: JSON.parse(x.transports || '[]') })),
+      });
+      await saveChallenge(env.PASSKEYS, userId, 'punch:' + kind, options.challenge);
+      return reply({ ok: true, options });
+    }
+    if (url.pathname === '/punch/verify') {
+      const emp = await authenticatedEmployee(env, body.token);
+      const userId = String(emp.empCode);
+      const kind = body.kind === 'In' ? 'In' : body.kind === 'Out' ? 'Out' : '';
+      if (!kind) throw new Error('نوع الحركة غير صحيح | Invalid punch type');
+      const expectedChallenge = await takeChallenge(env.PASSKEYS, userId, 'punch:' + kind);
+      const credId = String(body.response?.id || '');
+      const row = await env.PASSKEYS.prepare('SELECT * FROM credentials WHERE credential_id=? AND user_id=?').bind(credId, userId).first();
+      if (!row) throw new Error('البصمة غير مسجلة لهذا الحساب | Passkey not registered for this account');
+      const verification = await verifyAuthenticationResponse({
+        response: body.response, expectedChallenge, expectedOrigin: ORIGIN,
+        expectedRPID: RP_ID, requireUserVerification: true,
+        credential: { id: row.credential_id, publicKey: unb64u(row.public_key), counter: Number(row.counter || 0), transports: JSON.parse(row.transports || '[]') },
+      });
+      if (!verification.verified) throw new Error('فشل التحقق من البصمة | Passkey verification failed');
+      await env.PASSKEYS.prepare('UPDATE credentials SET counter=?,last_used_at=? WHERE credential_id=?')
+        .bind(Number(verification.authenticationInfo.newCounter || 0), Date.now(), row.credential_id).run();
+      const signed = await signBridgeTicket(env, userId, row.credential_id, 'punch', kind);
+      return reply({ ok: true, kind, ...signed });
     }
     if (url.pathname === '/credentials/list') {
       const emp = await authenticatedEmployee(env, body.token);
