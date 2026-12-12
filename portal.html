@@ -882,16 +882,18 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     <div id="pdCrumb" class="pd-crumb hidden"></div>
     <div data-pane="dash" class="hidden"><div class="card pd-hellocard" id="pdHelloBox"></div>
       <div id="pdFav" class="hidden"></div><div id="pdFoldBar" class="pd-foldbar hidden"></div><div id="pdDay" class="hidden"></div><div id="dashPunch"></div><div class="pd-grid" id="pdGrid"></div>
-        <div class="card" id="bioCard">
-        <h2 style="display:flex;align-items:center;gap:8px"><svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' class='fpic' style='color:var(--navy);flex:none'><path d='M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4' /><path d='M14 13.12c0 2.38 0 6.38-1 8.88' /><path d='M17.29 21.02c.12-.6.43-2.3.5-3.02' /><path d='M2 12a10 10 0 0 1 18-6' /><path d='M2 16h.01' /><path d='M21.8 16c.2-2 .131-5.354 0-6' /><path d='M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2' /><path d='M8.65 22c.21-.66.45-1.32.57-2' /><path d='M9 6.8a6 6 0 0 1 9 5.2v2' /></svg><span class="bi"><span class="a">الدخول بالبصمة</span><span class="e">Fingerprint sign-in</span></span></h2>
-        <p class="small bi" id="bioHint"><span class="a">فعّلها على موبايلك عشان تدخل بالبصمة (أو Face ID) بدل الـ PIN. الـ PIN يفضل شغال.</span><span class="e">Turn it on for your phone to sign in with fingerprint (or Face ID) instead of the PIN. The PIN keeps working.</span></p>
-        <div id="bioState" class="small" style="margin:8px 0"></div>
-        <div class="row2">
-          <button id="bioEnable" type="button"><span class="bi"><span class="a">تفعيل على هذا الجهاز</span><span class="e">Turn on for this device</span></span></button>
-          <button id="bioDisable" type="button" class="sec"><span class="bi"><span class="a">إلغاء على هذا الجهاز</span><span class="e">Turn off for this device</span></span></button>
-        </div>
-        <div id="bioMsg"></div>
-      </div></div>
+        <div class="card pd-card" id="bioCard">
+          <h3><button type="button" class="pd-tg" data-biotg aria-expanded="false" aria-controls="bioContent"><svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' class='fpic' style='color:var(--navy);flex:none'><path d='M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4' /><path d='M14 13.12c0 2.38 0 6.38-1 8.88' /><path d='M17.29 21.02c.12-.6.43-2.3.5-3.02' /><path d='M2 12a10 10 0 0 1 18-6' /><path d='M2 16h.01' /><path d='M21.8 16c.2-2 .131-5.354 0-6' /><path d='M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2' /><path d='M8.65 22c.21-.66.45-1.32.57-2' /><path d='M9 6.8a6 6 0 0 1 9 5.2v2' /></svg><span class="pd-tt bi"><span class="a">الدخول بالبصمة</span><span class="e">Fingerprint sign-in</span></span><span class="pd-pm" aria-hidden="true"></span></button></h3>
+          <div id="bioContent" hidden>
+            <p class="small bi" id="bioHint"><span class="a">فعّلها على موبايلك عشان تدخل بالبصمة (أو Face ID) بدل الـ PIN. الـ PIN يفضل شغال.</span><span class="e">Turn it on for your phone to sign in with fingerprint (or Face ID) instead of the PIN. The PIN keeps working.</span></p>
+            <div id="bioState" class="small" style="margin:8px 0"></div>
+            <div class="row2">
+              <button id="bioEnable" type="button"><span class="bi"><span class="a">تفعيل على هذا الجهاز</span><span class="e">Turn on for this device</span></span></button>
+              <button id="bioDisable" type="button" class="sec"><span class="bi"><span class="a">إلغاء على هذا الجهاز</span><span class="e">Turn off for this device</span></span></button>
+            </div>
+            <div id="bioMsg"></div>
+          </div>
+        </div></div>
 
     <!-- HOME (my profile) -->
     <div data-pane="home">
@@ -4521,7 +4523,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   var PD_WX_KEY = 'suite_wx_v1', PD_WX = null;
   function pdWxRead() { try { var w = JSON.parse(localStorage.getItem(PD_WX_KEY) || 'null'); if (w && w.t && (!PD_WX || w.t > PD_WX.t)) PD_WX = w; } catch (e) {} }
   pdWxRead();
-  var PD_WX_DESC = { 0: ['صافي', 'Clear'], 1: ['صافي غالباً', 'Mostly clear'], 2: ['غائم جزئياً', 'Partly cloudy'], 3: ['غائم', 'Cloudy'], 45: ['ضباب', 'Fog'], 48: ['ضباب', 'Fog'], 51: ['رذاذ خفيف', 'Light drizzle'], 53: ['رذاذ', 'Drizzle'], 55: ['رذاذ كثيف', 'Heavy drizzle'], 61: ['مطر خفيف', 'Light rain'], 63: ['مطر', 'Rain'], 65: ['مطر غزير', 'Heavy rain'], 80: ['زخات مطر خفيفة', 'Light showers'], 81: ['زخات مطر', 'Showers'], 82: ['زخات مطر غزيرة', 'Heavy showers'], 95: ['عاصفة رعدية', 'Thunderstorm'] };
+  var PD_WX_DESC = { 0: ['صافي', 'Clear'], 1: ['صافي غالباً', 'Mostly clear'], 2: ['غائم جزئياً', 'Partly cloudy'], 3: ['غائم', 'Cloudy'], 45: ['ضباب', 'Fog'], 48: ['ضباب متجمد', 'Depositing rime fog'], 51: ['رذاذ خفيف', 'Light drizzle'], 53: ['رذاذ', 'Drizzle'], 55: ['رذاذ كثيف', 'Dense drizzle'], 56: ['رذاذ متجمد خفيف', 'Light freezing drizzle'], 57: ['رذاذ متجمد كثيف', 'Dense freezing drizzle'], 61: ['مطر خفيف', 'Slight rain'], 63: ['مطر', 'Moderate rain'], 65: ['مطر غزير', 'Heavy rain'], 66: ['مطر متجمد خفيف', 'Light freezing rain'], 67: ['مطر متجمد غزير', 'Heavy freezing rain'], 71: ['ثلج خفيف', 'Slight snow'], 73: ['ثلج', 'Moderate snow'], 75: ['ثلج كثيف', 'Heavy snow'], 77: ['حبيبات ثلج', 'Snow grains'], 80: ['زخات مطر خفيفة', 'Slight rain showers'], 81: ['زخات مطر', 'Moderate rain showers'], 82: ['زخات مطر غزيرة', 'Violent rain showers'], 85: ['زخات ثلج خفيفة', 'Slight snow showers'], 86: ['زخات ثلج كثيفة', 'Heavy snow showers'], 95: ['عاصفة رعدية', 'Thunderstorm'], 96: ['عاصفة رعدية وبَرَد', 'Thunderstorm with slight hail'], 99: ['عاصفة رعدية وبَرَد كثيف', 'Thunderstorm with heavy hail'] };
   var PD_WX_BUSY = false;
   function pdWxLoad() {
     pdWxRead(); if (PD_WX_BUSY || (PD_WX && Math.floor(PD_WX.t / 9e5) === Math.floor(Date.now() / 9e5))) return; PD_WX_BUSY = true;   /* same quarter-hour = same reading on every device */
@@ -4613,6 +4615,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   applyManagerTab = function () { var r = __pdApply.apply(this, arguments); try { pdMenuSync(); pdRender(); } catch (e) {} return r; };
   document.addEventListener('click', function (ev) {
     var g = ev.target.closest && ev.target.closest('[data-pdgo]'); if (g) { selectTab(g.getAttribute('data-pdgo')); window.scrollTo(0, 0); return; }
+    var bioToggle = ev.target.closest && ev.target.closest('[data-biotg]');
+    if (bioToggle) { var bioOpen = bioToggle.getAttribute('aria-expanded') !== 'true', bioBody = $('bioContent'), bioCard = $('bioCard'); if (bioBody) bioBody.hidden = !bioOpen; if (bioCard) bioCard.classList.toggle('open', bioOpen); bioToggle.setAttribute('aria-expanded', bioOpen ? 'true' : 'false'); return; }
     var t = ev.target.closest && ev.target.closest('[data-pdtg]');
     if (t) { var id = t.getAttribute('data-pdtg'), a = pdOpenList(), k = a.indexOf(id), op = k < 0; if (op) a.push(id); else a.splice(k, 1); try { localStorage.setItem(PD_OPEN_KEY, JSON.stringify(a)); } catch (e) {}
       var card = t.closest('.pd-card'); if (card) { card.classList.toggle('open', op); var it = card.querySelector('.pd-items'); if (it) it.hidden = !op; } t.setAttribute('aria-expanded', op ? 'true' : 'false'); return; }
@@ -4621,6 +4625,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   /* the home pane is drawn whenever it shows (menu, logo, back button) */
   (function () { var pane = document.querySelector('[data-pane="dash"]'); if (!pane || !window.MutationObserver) return; new MutationObserver(function () { if (!pane.classList.contains('hidden')) pdRender(); }).observe(pane, { attributes: true, attributeFilter: ['class'] }); })();
   setInterval(function () { try { pdRender(); } catch (e) {} }, 600000);
+  /* Refresh live Suez conditions at each quarter-hour boundary (checked once per minute). */
+  setInterval(function () { try { var dash = document.querySelector('[data-pane="dash"]'); if (dash && !dash.classList.contains('hidden')) pdWxLoad(); } catch (e) {} }, 60000);
   pdMenuBuild();
   /* the profile tab strip: green arrows on both sides */
   function etArrows() {
