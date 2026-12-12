@@ -53,13 +53,12 @@ async function saveChallenge(db, id, userId, kind, challenge) {
     .bind(id, userId, kind, challenge, Math.floor(Date.now() / 1000) + CHALLENGE_TTL).run();
 }
 async function takeChallenge(db, id, kind) {
-  const row = await db.prepare('SELECT id,user_id,challenge,expires_at FROM challenges WHERE id=? AND kind=?')
-    .bind(id, kind).first();
-  if (!row || row.expires_at < Math.floor(Date.now() / 1000)) {
-    if (row) await db.prepare('DELETE FROM challenges WHERE id=?').bind(id).run();
-    throw new Error('Challenge expired. Please try again.');
-  }
-  await db.prepare('DELETE FROM challenges WHERE id=?').bind(id).run();
+  // Atomic consume: concurrent requests cannot both use the same challenge.
+  const now = Math.floor(Date.now() / 1000);
+  const row = await db.prepare(
+    'DELETE FROM challenges WHERE id=? AND kind=? AND expires_at>=? RETURNING id,user_id,challenge,expires_at'
+  ).bind(id, kind, now).first();
+  if (!row) throw new Error('Challenge expired or already used. Please try again.');
   return row;
 }
 async function issueTicket(env, empCode) {
