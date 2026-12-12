@@ -1614,6 +1614,20 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     renderBioLogin();
   }
 
+  /* Remember employee number on this device only; never persist PIN or temporary codes. */
+  var EMP_CODE_KEY = 'flexpet_saved_emp_code';
+  try {
+    var savedEmpCode = localStorage.getItem(EMP_CODE_KEY) || '';
+    if (savedEmpCode) $('empCode').value = savedEmpCode;
+  } catch (e) {}
+  $('empCode').addEventListener('input', function () {
+    try {
+      var value = this.value.trim();
+      if (value) localStorage.setItem(EMP_CODE_KEY, value);
+      else localStorage.removeItem(EMP_CODE_KEY);
+    } catch (e) {}
+  });
+
   $('pinToggleBtn').addEventListener('click', function () {
     var box = $('pinLoginBox'), opening = box.classList.contains('hidden');
     box.classList.toggle('hidden', !opening);
