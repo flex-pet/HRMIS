@@ -90,8 +90,12 @@ input,select,textarea{width:100%;padding:10px;border:1px solid #b8c2d1;border-ra
    its own text is hidden and the date is written over it */
 #mpIn[readonly],#mpOut[readonly]{background:#eef2f7;color:#475569;cursor:not-allowed;border-style:dashed}
 #hGrade,#hCode{background:#eef2f7;color:#475569;cursor:not-allowed;border-style:dashed}
-.dmyw{position:relative;display:block}
-input.dmy{color:transparent;cursor:pointer}
+.dmyw{position:relative;display:block;min-width:0}
+/* Keep the editable text control visually silent: only the positioned dd/mm/yyyy layer is shown. */
+input.dmy{color:transparent !important;-webkit-text-fill-color:transparent !important;text-shadow:none !important;font-size:0 !important;cursor:pointer;min-width:0}
+input.dmy:focus{color:transparent !important;-webkit-text-fill-color:transparent !important}
+.dmyv{z-index:2;max-width:100%;overflow:hidden;text-overflow:clip}
+.dmyi{z-index:3}
 input.dmy::-webkit-datetime-edit{color:transparent}
 input.dmy:focus::-webkit-datetime-edit{color:transparent}
 input.dmy::-webkit-datetime-edit-day-field,input.dmy::-webkit-datetime-edit-month-field,input.dmy::-webkit-datetime-edit-year-field,input.dmy::-webkit-datetime-edit-text{color:transparent;background:transparent}
