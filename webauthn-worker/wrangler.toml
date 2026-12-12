@@ -6,7 +6,7 @@ compatibility_flags = ["nodejs_compat"]
 [[d1_databases]]
 binding = "PASSKEYS"
 database_name = "flexpet-passkeys"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "fb327fd6-db21-4a89-89a3-c8fcfca11686"
 
 [vars]
 RP_ID = "flex-pet.github.io"
