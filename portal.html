@@ -852,6 +852,9 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <button class="btn-block" id="pinBtn"><span class="bi"><span class="a">حفظ الـ PIN والدخول</span><span class="e">Save PIN and sign in</span></span></button>
       </div>
       <div id="loginMsg"></div>
+      <p class="small" style="margin-top:14px">
+        <button class="linkbtn" style="color:var(--navy)" id="settingsOpen">إعدادات الاتصال | Connection settings</button>
+      </p>
     </div>
   </section>
 
@@ -1456,7 +1459,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 
 
 
-  function apiUrl() { var saved = (localGet(LS_URL) || '').trim(); if (saved === 'https://script.google.com/macros/s/AKfycbw47koJWGUOLmqF1aRb7maMA3IRfVQG3bS_vh3fivWn3ImLq2WBl31EcWs-2w_3DRGe7w/exec') saved = ''; return (saved || DEFAULT_URL).trim(); }
+  function apiUrl() { return (localGet(LS_URL) || DEFAULT_URL).trim(); }
   function passkeyWorkerUrl() { return PASSKEY_WORKER_URL; }
   function passkeyCall(path, body) { var base = passkeyWorkerUrl(); if (!base) return Promise.reject(new Error(L('لازم تضيف رابط Cloudflare Worker في إعدادات الاتصال أولاً', 'Add the Cloudflare Worker URL in Connection settings first'))); return fetchT(base + path, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body || {}) }).then(function(r){ return r.json(); }).then(function(j){ if (!j || !j.ok) throw new Error((j && j.error) || L('فشل التحقق بالبصمة','Fingerprint verification failed')); return j; }); }
   function b64uToBytes(v) { var s=String(v||'').replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4)s+='='; var b=atob(s), a=new Uint8Array(b.length); for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i); return a; }
