@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-lang="ar">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' data: blob: https: https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://www.gstatic.com https://fcmregistrations.googleapis.com https://firebaseinstallations.googleapis.com https://www.googleapis.com; worker-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' data: blob: https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://www.gstatic.com https://fcmregistrations.googleapis.com https://firebaseinstallations.googleapis.com https://www.googleapis.com; worker-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>/* signed in already (page refresh): hide the login screen until the session is checked */try{if(sessionStorage.getItem('flexpet_portal_token'))document.documentElement.classList.add('resuming')}catch(e){}</script>
 <title>بوابة HR</title>
@@ -852,6 +852,24 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <button class="btn-block" id="pinBtn"><span class="bi"><span class="a">حفظ الـ PIN والدخول</span><span class="e">Save PIN and sign in</span></span></button>
       </div>
       <div id="loginMsg"></div>
+      <p class="small" style="margin-top:14px">
+        <button class="linkbtn" style="color:var(--navy)" id="settingsOpen">إعدادات الاتصال | Connection settings</button>
+      </p>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="settingsView" class="hidden">
+    <div class="card">
+      <h2><span class="bi"><span class="a">إعدادات الاتصال</span><span class="e">Connection settings</span></span></h2>
+      <p class="small bi"><span class="a">ألصق هنا رابط خدمة البوابة (Web app URL) اللي HR بيعمله من Google Apps Script.</span><span class="e">Paste the portal service link (Web app URL) that HR creates in Google Apps Script.</span></p>
+      <label for="apiUrl"><span class="bi"><span class="a">رابط الخدمة</span><span class="e">Service URL</span></span></label>
+      <input id="apiUrl" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec">
+      <div class="row2">
+        <button id="settingsSave"><span class="bi"><span class="a">حفظ</span><span class="e">Save</span></span></button>
+        <button class="sec" id="settingsBack"><span class="bi"><span class="a">رجوع</span><span class="e">Back</span></span></button>
+      </div>
+      <div id="settingsMsg"></div>
     </div>
   </section>
 
@@ -1275,8 +1293,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 (function () {
   'use strict';
 
-  var DEFAULT_PASSKEY_WORKER = 'https://flexpet-passkey.amr-elsherbiny-bbc.workers.dev';
-  var DEFAULT_URL = 'https://script.google.com/macros/s/AKfycbw47koJWGUOLmqF1aRb7maMA3IRfVQG3bS_vh3fivWn3ImLq2WBl31EcWs-2w_3DRGe7w/exec';   // fixed company service link
+  var LS_URL = 'flexpet_portal_url';
+  var DEFAULT_URL = 'https://script.google.com/macros/s/AKfycbw47koJWGUOLmqF1aRb7maMA3IRfVQG3bS_vh3fivWn3ImLq2WBl31EcWs-2w_3DRGe7w/exec';   // built-in service link; "إعدادات الاتصال" can override it
   var SS_TOKEN = 'flexpet_portal_token';
   var LOGO = 'data:image/png;base64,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';   // coloured logo for the white payslip (the header uses the white-text version)
   var state = { viewCode: '', token: '', setupToken: '', profile: null, leave: null, manager: null, pay: [], monthly: [], absences: [] };
@@ -1437,15 +1455,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 
 
 
-  function apiUrl() { return DEFAULT_URL; }
-  function passkeyWorkerUrl() { return DEFAULT_PASSKEY_WORKER; }
-  function passkeyCall(path, body) { var base = passkeyWorkerUrl(); if (!base) return Promise.reject(new Error(L('خدمة البصمة غير متاحة حالياً', 'Fingerprint service is currently unavailable'))); return fetchT(base + path, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body || {}) }).then(function(r){ return r.json(); }).then(function(j){ if (!j || !j.ok) throw new Error((j && j.error) || L('فشل التحقق بالبصمة','Fingerprint verification failed')); return j; }); }
-  function b64uToBytes(v) { var s=String(v||'').replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4)s+='='; var b=atob(s), a=new Uint8Array(b.length); for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i); return a; }
-  function bytesToB64u(v) { var a=new Uint8Array(v), s=''; for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/g,''); }
-  function publicKeyCreateOptions(o) { o.challenge=b64uToBytes(o.challenge); o.user.id=b64uToBytes(o.user.id); (o.excludeCredentials||[]).forEach(function(x){x.id=b64uToBytes(x.id);}); return o; }
-  function publicKeyGetOptions(o) { o.challenge=b64uToBytes(o.challenge); (o.allowCredentials||[]).forEach(function(x){x.id=b64uToBytes(x.id);}); return o; }
-  function attestationJSON(c) { return {id:c.id,rawId:bytesToB64u(c.rawId),type:c.type,response:{attestationObject:bytesToB64u(c.response.attestationObject),clientDataJSON:bytesToB64u(c.response.clientDataJSON),transports:(c.response.getTransports?c.response.getTransports():[])}}; }
-  function assertionJSON(c) { return {id:c.id,rawId:bytesToB64u(c.rawId),type:c.type,response:{authenticatorData:bytesToB64u(c.response.authenticatorData),clientDataJSON:bytesToB64u(c.response.clientDataJSON),signature:bytesToB64u(c.response.signature),userHandle:c.response.userHandle?bytesToB64u(c.response.userHandle):null}}; }
+  function apiUrl() { return (localGet(LS_URL) || DEFAULT_URL).trim(); }
 
   function msg(el, text, kind) {
     el.innerHTML = text ? '<div class="msg ' + (kind || 'info') + '">' + biText(text) + '</div>' : '';
@@ -1468,7 +1478,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function show(id) {
     document.documentElement.classList.remove('resuming');
     if (id === 'loginView') warmUp();
-    ['loginView', 'appView'].forEach(function (v) { $(v).classList.toggle('hidden', v !== id); });
+    ['loginView', 'settingsView', 'appView'].forEach(function (v) { $(v).classList.toggle('hidden', v !== id); });
   }
   function loginStep(step) {
     $('stepLogin').classList.toggle('hidden', step !== 'login');
@@ -1490,6 +1500,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   /* API: every data call sends the session token, never the PIN */
   function api(action, payload) {
     var url = apiUrl();
+    if (!url) return Promise.reject(new Error('لازم تضيف رابط الخدمة من إعدادات الاتصال | Add the service link from Connection settings'));
     if (!/^(me|org|attendance|performance|photo|requests|experience|assets|surveysMine|greetPending|greetImage|notes|staff|staffLeave|salary|types|team|mgrOptions|mgrMine|mgrInbox|hrInbox|approversList|feedbackMine|feedbackTrack|login|deviceLogin|leaveDays|reqThread|myDocs|myDocGet|calendar|mpunchInfo|taskList|pushCfg)$/.test(action)) { state.loadedAt = {}; state.meAt = 0; }
     var body = Object.assign({ action: action, token: state.token }, payload || {});
     if (state.viewCode && /^(me|org|attendance|performance|photo|requests|experience|assets)$/.test(action)) {
@@ -1514,7 +1525,6 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   /* ----- login / PIN / logout ----- */
 
   function startSession(j) {
-    if (j && j.device && j.device.deviceId && j.device.secret && j.profile && j.profile.EmpCode) devSet({ deviceId:j.device.deviceId, secret:j.device.secret, empCode:String(j.profile.EmpCode), credId:String(j.credentialId || '') });
     state.token = j.token;
     state.profile = j.profile; state.leave = j.leave; state.manager = j.manager; state.preMe = j;
     if (j.cfg) CFG_PENDING = j.cfg;
@@ -1630,7 +1640,19 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 
   $('logoutBtn').addEventListener('click', logout);
 
-
+  $('settingsOpen').addEventListener('click', function () {
+    $('apiUrl').value = apiUrl();
+    msg($('settingsMsg'), '', '');
+    show('settingsView');
+  });
+  $('settingsBack').addEventListener('click', function () { show(state.token ? 'appView' : 'loginView'); });
+  $('settingsSave').addEventListener('click', function () {
+    var v = $('apiUrl').value.trim();
+    // only a Google Apps Script service link is accepted, so nobody can talk an employee into sending the PIN somewhere else
+    if (v && !/^https:\/\/script\.google(usercontent)?\.com\/(a\/[^\/]+\/)?macros\/s\/[\w-]+\/exec\/?$/.test(v)) { msg($('settingsMsg'), 'الرابط لازم يكون رابط خدمة جوجل اللي آخره /exec من HR | The link must be the Google service link ending in /exec from HR', 'err'); return; }
+    localSet(LS_URL, v === DEFAULT_URL ? '' : v);
+    msg($('settingsMsg'), 'تم الحفظ | Saved', 'ok');
+  });
 
   /* ----- tabs ----- */
 
@@ -4278,31 +4300,71 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   var LS_DEV = 'flexpet_portal_device';
   function devGet() { try { return JSON.parse(localGet(LS_DEV) || 'null'); } catch (e) { return null; } }
   function devSet(o) { localSet(LS_DEV, o ? JSON.stringify(o) : ''); }
-  function bioSupported() { return !!(window.isSecureContext && location.protocol === 'https:' && window.PublicKeyCredential && navigator.credentials && navigator.credentials.create && navigator.credentials.get); }
+  function bioSupported() { return !!(window.isSecureContext && location.protocol === 'https:' && window.PublicKeyCredential && navigator.credentials && navigator.credentials.create); }
+  function rnd(n) { var a = new Uint8Array(n); crypto.getRandomValues(a); return a; }
+  function toB64u(buf) {
+    var b = new Uint8Array(buf), s = '';
+    for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function fromB64u(t) {
+    t = String(t).replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '=';
+    var s = atob(t), a = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
+    return a;
+  }
+  function deviceLabel() {
+    var plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || 'Device';
+    return plat + ' · ' + new Date().toISOString().slice(0, 10);
+  }
   var BIO_CANCEL = 'تم الإلغاء، أو مفيش بصمة/قفل شاشة متسجل على الموبايل. سجّل بصمتك من إعدادات الموبايل وحاول تاني | Cancelled, or no fingerprint/screen lock is set up on this phone. Set one up in phone settings and try again';
   var BIO_UNSUPPORTED = 'الدخول بالبصمة محتاج رابط https وموبايل عليه بصمة أو قفل شاشة | Fingerprint sign-in needs an https link and a phone with fingerprint or screen lock';
-  function renderBioLogin() { $('bioBox').classList.toggle('hidden', !bioSupported()); }
-  function renderBio() {
-    var d=devGet(), mine=d && state.profile && String(d.empCode)===String(state.profile.EmpCode), ok=bioSupported();
-    $('bioState').innerHTML = !ok ? esc(pickBi(BIO_UNSUPPORTED)) : (mine ? '&#9989; '+esc(L('مفعّل على هذا الجهاز','Turned on for this device')) : esc(L('غير مفعّل على هذا الجهاز','Not turned on for this device')));
-    $('bioEnable').classList.toggle('hidden', !ok || !!mine); $('bioDisable').classList.toggle('hidden', !mine); $('bioEnable').parentNode.classList.toggle('hidden', !ok);
+
+  function renderBioLogin() {
+    $('bioBox').classList.toggle('hidden', !(devGet() && bioSupported()));
   }
+
+  function renderBio() {
+    var d = devGet(), mine = d && state.profile && String(d.empCode) === String(state.profile.EmpCode);
+    var ok = bioSupported();
+    $('bioState').innerHTML = !ok ? esc(pickBi(BIO_UNSUPPORTED)) : (mine ? '&#9989; ' + esc(L('مفعّل على هذا الجهاز', 'Turned on for this device')) : esc(L('غير مفعّل على هذا الجهاز', 'Not turned on for this device')));
+    $('bioEnable').classList.toggle('hidden', !ok || !!mine);
+    $('bioDisable').classList.toggle('hidden', !mine);
+    $('bioEnable').parentNode.classList.toggle('hidden', !ok);
+  }
+
   $('bioEnable').addEventListener('click', function () {
-    if (!state.token || !state.profile || !bioSupported()) { msg($('bioMsg'), BIO_UNSUPPORTED, 'err'); return; }
-    $('bioEnable').disabled=true;
-    passkeyCall('/register/options',{token:state.token}).then(function(j){
-      return navigator.credentials.create({publicKey:publicKeyCreateOptions(j.options)});
-    }).then(function(cred){ if(!cred) throw new Error(BIO_CANCEL); return passkeyCall('/register/verify',{token:state.token,response:attestationJSON(cred)}); })
-      .then(function(j){ if(!j.device) throw new Error(L('تم تسجيل البصمة لكن لم يتم ربط جهاز الحضور. راجع إعدادات الخدمة.','Passkey was registered but the clock-in device was not issued. Check service settings.')); startSession(j); renderBio(); msg($('bioMsg'),'تم تفعيل البصمة وربط جهاز الحضور بنجاح | Fingerprint enabled and clock-in device linked successfully.','ok'); })
-      .catch(function(e){ if(e && (e.name==='NotAllowedError'||e.name==='AbortError')) msg($('bioMsg'),BIO_CANCEL,'info'); else if(!handleError(e)) msg($('bioMsg'),e.message,'err'); })
-      .then(function(){ $('bioEnable').disabled=false; });
+    var p = state.profile;
+    if (!p || !bioSupported()) { msg($('bioMsg'), BIO_UNSUPPORTED, 'err'); return; }
+    $('bioEnable').disabled = true;
+    var credId;
+    navigator.credentials.create({ publicKey: {
+      challenge: rnd(32), rp: { name: 'Flex PET Employee Portal', id: location.hostname },
+      user: { id: new TextEncoder().encode(String(p.EmpCode)), name: String(p.EmpCode), displayName: pair(p.NameAr, p.NameEn) || String(p.EmpCode) },
+      pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+      authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' },
+      timeout: 60000, attestation: 'none'
+    } }).then(function (cred) {
+      credId = toB64u(cred.rawId);
+      return api('enrollDevice', { label: deviceLabel() });
+    }).then(function (j) {
+      devSet({ deviceId: j.deviceId, secret: j.secret, credId: credId, empCode: String(p.EmpCode) });
+      msg($('bioMsg'), 'تم التفعيل. المرة الجاية تقدر تدخل بالبصمة. | Turned on. Next time you can sign in with your fingerprint.', 'ok');
+      renderBio();
+    }).catch(function (e) {
+      if (e && (e.name === 'NotAllowedError' || e.name === 'AbortError')) msg($('bioMsg'), BIO_CANCEL.split(' | ').map(function (t) { return t + ' (' + e.name + ')'; }).join(' | '), 'info');
+      else if (!handleError(e)) msg($('bioMsg'), ((e && e.name) ? '(' + e.name + ') ' : '') + ((e && e.message) || BIO_UNSUPPORTED), 'err');
+    }).then(function () { $('bioEnable').disabled = false; });
   });
 
   $('bioDisable').addEventListener('click', function () {
     var d = devGet();
     if (!d) { renderBio(); return; }
     $('bioDisable').disabled = true;
-    Promise.all([api('removeDevice', { deviceId: d.deviceId }).catch(function (e) { if (!/غير موجود/.test(e.message)) throw e; }), d.credId ? passkeyCall('/credentials/delete', { token:state.token, credentialId:d.credId }).catch(function(e){ if(!/not found|غير موجود/i.test(e.message)) throw e; }) : Promise.resolve()]).then(function () {
+    api('removeDevice', { deviceId: d.deviceId }).catch(function (e) {
+      if (/غير موجود/.test(e.message)) return;   // already removed by HR: fine
+      throw e;
+    }).then(function () {
       devSet(null); renderBio();
       msg($('bioMsg'), 'تم الإلغاء على هذا الجهاز. | Turned off for this device.', 'ok');
     }).catch(function (e) {
@@ -4311,15 +4373,32 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   });
 
   $('bioBtn').addEventListener('click', function () {
-    var empCode=$('empCode').value.trim(); if(!empCode){msg($('loginMsg'),'أدخل رقم الموظف أولاً | Enter your employee number first','err');return;}
-    if(!bioSupported()){msg($('loginMsg'),BIO_UNSUPPORTED,'err');return;}
-    $('bioBtn').disabled=true; signingIn();
-    passkeyCall('/auth/options',{empCode:empCode}).then(function(j){
-      return navigator.credentials.get({publicKey:publicKeyGetOptions(j.options)});
-    }).then(function(assertion){ if(!assertion) throw new Error(BIO_CANCEL); return passkeyCall('/auth/verify',{empCode:empCode,response:assertionJSON(assertion)}); })
-      .then(function(j){ if(!j.device) throw new Error(L('تم التحقق من البصمة لكن جهاز الحضور لم يُسجّل.','Fingerprint verified but the clock-in device was not registered.')); msg($('loginMsg'),'',''); startSession(j); })
-      .catch(function(e){ if(e && (e.name==='NotAllowedError'||e.name==='AbortError')) msg($('loginMsg'),BIO_CANCEL,'info'); else msg($('loginMsg'),e.message,'err'); })
-      .then(function(){ $('bioBtn').disabled=false; });
+    var d = devGet();
+    if (!d || !bioSupported()) { renderBioLogin(); return; }
+    $('bioBtn').disabled = true;
+    navigator.credentials.get({ publicKey: {
+      challenge: rnd(32), userVerification: 'required', timeout: 60000,
+      allowCredentials: [{ type: 'public-key', id: fromB64u(d.credId), transports: ['internal'] }]
+    } }).then(function () {
+      signingIn();
+      return fetchT(apiUrl(), {
+        method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'deviceLogin', deviceId: d.deviceId, secret: d.secret })
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        if (!j || !j.ok) { var er = new Error((j && j.error) || 'حصل خطأ، حاول تاني | Something went wrong, try again'); er.fromServer = true; throw er; }
+        msg($('loginMsg'), '', '');
+        startSession(j);
+      });
+    }).catch(function (e) {
+      if (e && e.fromServer) {
+        if (/غير مفعّل/.test(e.message)) { devSet(null); renderBioLogin(); }   // HR cut this device: forget it
+        msg($('loginMsg'), e.message, 'err');
+      } else if (e && (e.name === 'NotAllowedError' || e.name === 'AbortError')) {
+        msg($('loginMsg'), BIO_CANCEL.split(' | ').map(function (t) { return t + ' (' + e.name + ')'; }).join(' | '), 'info');
+      } else {
+        msg($('loginMsg'), ((e && e.name) ? '(' + e.name + ') ' : '') + ((e && e.message) || BIO_UNSUPPORTED), 'err');
+      }
+    }).then(function () { $('bioBtn').disabled = false; });
   });
 
   /* ----- language: Arabic (RTL) and English (LTR) as two separate versions, switched from the header ----- */
@@ -5292,6 +5371,7 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
     }).catch(function () { logout(); });
   } else {
     show('loginView');
+    if (!apiUrl()) msg($('loginMsg'), 'أول مرة؟ اضغط "إعدادات الاتصال" وألصق رابط الخدمة من HR. | First time? Open "Connection settings" and paste the service link from HR.', 'info');
   }
 
   /* the eye in PIN boxes: tap to show the digits, tap again to hide them; hidden again after signing in */
