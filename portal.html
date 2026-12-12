@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="ar" dir="rtl" data-lang="ar">
 <head>
-<!-- V11: Weather icon always reflects the current Open-Meteo condition; neutral cloud while current conditions are loading/unavailable, never time-of-day icons. -->
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' data: blob: https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://www.gstatic.com https://fcmregistrations.googleapis.com https://firebaseinstallations.googleapis.com https://www.googleapis.com; worker-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -4590,8 +4589,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var d = new Date(), da = d.toLocaleDateString('ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), de = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     var wx = PD_WX && Date.now() - PD_WX.t < 3 * 3600000 ? PD_WX : null, wd = wx ? (PD_WX_DESC[wx.code] || ['', '']) : null;
     if (!wx) pdWxLoad();
-    var wxIconHtml = wx ? pdWxIcon(wx, h) : '<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="M14 36h21a8 8 0 0 0 0-16 11 11 0 0 0-21-2 9 9 0 0 0 0 18z" fill="#CBD5E1" stroke="#94A3B8" stroke-width="1.5"/></svg>';
-    return '<div class="pd-hello"><span class="pd-hic">' + wxIconHtml + '</span><div><h2>' + bi(g[0] + (na ? ' يا ' + na : ''), g[1] + (ne ? ', ' + ne : '')) + '</h2>' +
+    return '<div class="pd-hello"><span class="pd-hic">' + (wx ? pdWxIcon(wx, h) : PD_SLOT_IC[slot]) + '</span><div><h2>' + bi(g[0] + (na ? ' يا ' + na : ''), g[1] + (ne ? ', ' + ne : '')) + '</h2>' +
       '<div class="pd-date">' + bi(da + (wx ? ' · السويس ' + Math.round(wx.temp) + '°' + (wd[0] ? ' · ' + wd[0] : '') : ''), de + (wx ? ' · Suez ' + Math.round(wx.temp) + '°' + (wd[1] ? ' · ' + wd[1] : '') : '')) + '</div></div></div>';
   }
   function pdItem(t) { var b = pdTabBtn(t); if (!b) return ''; var ic = b.querySelector('.ti'), lb = b.querySelector('.bi'), bd = b.querySelector('.tbadge:not(.hidden)');
