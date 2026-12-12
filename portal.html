@@ -4424,7 +4424,24 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   var LS_DEV = 'flexpet_portal_device';
   var PASSKEY_WORKER_URL = 'https://flexpet-passkey.amr-elsherbiny-bbc.workers.dev';
   function devGet() { try { return JSON.parse(localGet(LS_DEV) || 'null'); } catch (e) { return null; } }
-  function devSet(o) { localSet(LS_DEV, o ? JSON.stringify(o) : ''); }
+  function devSet(o) {
+    var prev = devGet() || {};
+    if (!o) {
+      /* Turning off Passkey must not erase the separate mobile clock-in device registration. */
+      if (prev.deviceId && prev.secret) {
+        localSet(LS_DEV, JSON.stringify({
+          deviceId: prev.deviceId, secret: prev.secret,
+          credId: prev.credId || '', empCode: prev.empCode || ''
+        }));
+      } else localSet(LS_DEV, '');
+      return;
+    }
+    var sameUser = !o.empCode || !prev.empCode || String(o.empCode) === String(prev.empCode);
+    var merged = {};
+    if (sameUser) Object.keys(prev).forEach(function (k) { merged[k] = prev[k]; });
+    Object.keys(o).forEach(function (k) { merged[k] = o[k]; });
+    localSet(LS_DEV, JSON.stringify(merged));
+  }
   function bioSupported() {
     return !!(window.isSecureContext && location.protocol === 'https:' &&
       window.PublicKeyCredential && navigator.credentials &&
@@ -4658,7 +4675,21 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (state.viewCode || !state.token) { c.classList.add('hidden'); return; }
     api('mpunchInfo').then(function (j) { if (j) j.selfie = false; MP.info = j; mpRender(); }).catch(function () { c.classList.add('hidden'); });
   }
-  function mpDev() { var d = devGet(), me = String((state.profile && state.profile.EmpCode) || ''); return d && d.deviceId && d.secret && (!d.empCode || String(d.empCode) === me) ? d : null; }
+  function mpDev() {
+    var d = devGet(), me = String((state.profile && state.profile.EmpCode) || '');
+    /* Recover the registered-phone credentials from the active login session if local storage
+       was previously overwritten by the separate Passkey activation flow. */
+    if ((!d || !d.deviceId || !d.secret) && state.preMe && state.preMe.device &&
+        state.preMe.device.deviceId && state.preMe.device.secret) {
+      d = {
+        deviceId: String(state.preMe.device.deviceId),
+        secret: String(state.preMe.device.secret),
+        empCode: me
+      };
+      devSet(d);
+    }
+    return d && d.deviceId && d.secret && (!d.empCode || String(d.empCode) === me) ? d : null;
+  }
   function mpRender() {
     var c = mpCard(), j = MP.info; if (!c) return;
     if (!j || !j.on || !j.eligible || state.viewCode) { c.classList.add('hidden'); return; }
