@@ -1570,8 +1570,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 
   function startSession(j) {
     if (j && j.device && j.device.deviceId && j.device.secret) {
-      devSet({ empCode: String((j.profile && j.profile.EmpCode) || ''), passkey: true,
-        credentialId: String(j.device.credentialId || ''), deviceId: String(j.device.deviceId), secret: String(j.device.secret), label: deviceLabel() });
+      devSet({ deviceId: String(j.device.deviceId), secret: String(j.device.secret),
+        credId: '', empCode: String((j.profile && j.profile.EmpCode) || '') });
     }
     state.token = j.token;
     state.profile = j.profile; state.leave = j.leave; state.manager = j.manager; state.preMe = j;
