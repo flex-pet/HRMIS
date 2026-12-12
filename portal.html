@@ -578,7 +578,7 @@ html[data-theme="dark"] .tcal td.off,html[data-theme="dark"] .tcal th.off{backgr
 .mpbtns{display:flex;gap:10px;margin-top:8px}.mpbtns button{flex:1;padding:14px 10px;font-size:16px}.mpbtns button.mpout{background:var(--navy,#1F3864)}
 .mpreason textarea{width:100%;box-sizing:border-box;margin-top:8px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px}
 .pd-hellocard{background:transparent;border:0;box-shadow:none;padding:4px 2px 0}
-.pd-hello{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:14px}.pd-weather-wrap{display:flex;flex:0 0 auto;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:92px}.pd-hic{display:inline-flex;flex:0 0 auto;transform:scale(1.2);transform-origin:center;filter:drop-shadow(0 2px 4px rgba(0,0,0,.12))}.pd-weather{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:17px;font-weight:700;line-height:1.25;color:var(--navy);text-align:center;white-space:nowrap}.pd-weather .weather-temp,.pd-weather .weather-place{display:block}.pd-hello h2{margin:0 0 2px;font-size:21px;color:var(--navy)}.pd-date{color:var(--muted);font-size:13px}
+.pd-hello{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:14px}.pd-weather-wrap{display:flex;flex:0 0 auto;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:92px}.pd-hic{display:inline-flex;flex:0 0 auto;transform:scale(1.2);transform-origin:center;filter:drop-shadow(0 2px 4px rgba(0,0,0,.12))}.pd-weather{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:15px;font-weight:700;line-height:1.25;color:var(--navy);text-align:center;white-space:nowrap}.pd-weather .weather-temp,.pd-weather .weather-place{display:block}.pd-hello h2{margin:0 0 2px;font-size:21px;color:var(--navy)}.pd-date{color:var(--muted);font-size:13px}
 #dashPunch .card{margin-top:0}
 .pd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;align-items:start;margin-top:12px}
 .pd-card{background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;padding:12px}
@@ -892,7 +892,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     <!-- DASHBOARD (home page) -->
     <div id="pdCrumb" class="pd-crumb hidden"></div>
     <div data-pane="dash" class="hidden"><div class="card pd-hellocard" id="pdHelloBox"></div>
-      <!-- fingerprint sign-in: moved to dashboard home -->
+<div id="pdFav" class="hidden"></div><div id="pdFoldBar" class="pd-foldbar hidden"></div><div id="pdDay" class="hidden"></div><div id="dashPunch"></div><div class="pd-grid" id="pdGrid"></div>
+      <!-- fingerprint sign-in: last item after all dashboard sections -->
       <div class="card" id="bioCard">
         <h2 style="display:flex;align-items:center;gap:8px"><svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' class='fpic' style='color:var(--navy);flex:none'><path d='M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4' /><path d='M14 13.12c0 2.38 0 6.38-1 8.88' /><path d='M17.29 21.02c.12-.6.43-2.3.5-3.02' /><path d='M2 12a10 10 0 0 1 18-6' /><path d='M2 16h.01' /><path d='M21.8 16c.2-2 .131-5.354 0-6' /><path d='M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2' /><path d='M8.65 22c.21-.66.45-1.32.57-2' /><path d='M9 6.8a6 6 0 0 1 9 5.2v2' /></svg><span class="bi"><span class="a">الدخول بالبصمة</span><span class="e">Fingerprint sign-in</span></span></h2>
         <p class="small bi" id="bioHint"><span class="a">فعّلها على موبايلك عشان تدخل بالبصمة (أو Face ID) بدل الـ PIN. الـ PIN يفضل شغال.</span><span class="e">Turn it on for your phone to sign in with fingerprint (or Face ID) instead of the PIN. The PIN keeps working.</span></p>
@@ -902,7 +903,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
           <button id="bioDisable" type="button" class="sec"><span class="bi"><span class="a">إلغاء على هذا الجهاز</span><span class="e">Turn off for this device</span></span></button>
         </div>
         <div id="bioMsg"></div>
-      </div><div id="pdFav" class="hidden"></div><div id="pdFoldBar" class="pd-foldbar hidden"></div><div id="pdDay" class="hidden"></div><div id="dashPunch"></div><div class="pd-grid" id="pdGrid"></div></div>
+      </div></div>
 
     <!-- HOME (my profile) -->
     <div data-pane="home">
