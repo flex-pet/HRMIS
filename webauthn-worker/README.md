@@ -15,7 +15,7 @@ Server-verified WebAuthn using Cloudflare Workers, D1, and @simplewebauthn/serve
 1. Create D1: `npx wrangler d1 create flexpet-passkeys`.
 2. Apply schema: `npx wrangler d1 execute flexpet-passkeys --remote --file=./schema.sql`.
 3. Put the returned database ID in wrangler.toml.
-4. Add Apps Script Script Property `WEBAUTHN_BRIDGE_SECRET` with a new random secret of at least 32 bytes. Use the same value as Worker secret `GAS_BRIDGE_SECRET`.
+4. Add Apps Script Script Property `PASSKEY_BRIDGE_SECRET` with a new random secret of at least 32 bytes. The value must exactly match the Cloudflare Worker secret `GAS_BRIDGE_SECRET`. Use the same value as Worker secret `GAS_BRIDGE_SECRET`.
 5. Set `GAS_WEB_APP_URL` to the deployed Apps Script /exec URL.
 6. Run `npm install`, then `npx wrangler secret put GAS_BRIDGE_SECRET`, then `npx wrangler deploy`.
 7. Do not enable the portal button until the full registration and authentication flow is tested on the exact GitHub Pages origin.
