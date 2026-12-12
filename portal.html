@@ -4344,108 +4344,133 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
      employee turned this on; the server keeps only its hash. The fingerprint itself never leaves the phone. */
 
   var LS_DEV = 'flexpet_portal_device';
+  var PASSKEY_WORKER_URL = 'https://flexpet-passkey.amr-elsherbiny-bbc.workers.dev';
   function devGet() { try { return JSON.parse(localGet(LS_DEV) || 'null'); } catch (e) { return null; } }
   function devSet(o) { localSet(LS_DEV, o ? JSON.stringify(o) : ''); }
-  // The previous flow generated a client-side challenge and ignored the assertion returned by the authenticator.
-  // Do not expose it as biometric sign-in until the server verifies a server-issued challenge and signature.
-  function bioSupported() { return false; }
-  function rnd(n) { var a = new Uint8Array(n); crypto.getRandomValues(a); return a; }
+  function bioSupported() {
+    return !!(window.isSecureContext && location.protocol === 'https:' &&
+      window.PublicKeyCredential && navigator.credentials &&
+      typeof navigator.credentials.create === 'function' &&
+      typeof navigator.credentials.get === 'function');
+  }
   function toB64u(buf) {
     var b = new Uint8Array(buf), s = '';
     for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
     return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
   function fromB64u(t) {
-    t = String(t).replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '=';
+    t = String(t || '').replace(/-/g, '+').replace(/_/g, '/');
+    while (t.length % 4) t += '=';
     var s = atob(t), a = new Uint8Array(s.length);
     for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
     return a;
+  }
+  function passkeyWorker(path, payload) {
+    return fetchT(PASSKEY_WORKER_URL + path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload || {})
+    }, 30000).then(function (r) {
+      return r.json().then(function (j) {
+        if (!j || !j.ok) { var e = new Error((j && j.error) || 'Passkey service error'); e.fromServer = true; throw e; }
+        return j;
+      });
+    });
   }
   function deviceLabel() {
     var plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || 'Device';
     return plat + ' · ' + new Date().toISOString().slice(0, 10);
   }
-  var BIO_CANCEL = 'تم الإلغاء، أو مفيش بصمة/قفل شاشة متسجل على الموبايل. سجّل بصمتك من إعدادات الموبايل وحاول تاني | Cancelled, or no fingerprint/screen lock is set up on this phone. Set one up in phone settings and try again';
-  var BIO_UNSUPPORTED = 'الدخول بالبصمة متوقف مؤقتًا لحين استكمال التحقق الآمن من البصمة على الخادم. استخدم PIN حاليًا | Fingerprint sign-in is temporarily disabled until the server can verify the biometric assertion securely. Please use your PIN.';
-
-  function renderBioLogin() {
-    $('bioBox').classList.toggle('hidden', !(devGet() && bioSupported()));
+  function serialiseCredential(cred) {
+    var out = {
+      id: cred.id, rawId: toB64u(cred.rawId), type: cred.type,
+      response: {}, clientExtensionResults: cred.getClientExtensionResults ? cred.getClientExtensionResults() : {}
+    };
+    if (cred.response.attestationObject) {
+      out.response.attestationObject = toB64u(cred.response.attestationObject);
+      out.response.clientDataJSON = toB64u(cred.response.clientDataJSON);
+      if (cred.response.getTransports) out.response.transports = cred.response.getTransports();
+    } else {
+      out.response.authenticatorData = toB64u(cred.response.authenticatorData);
+      out.response.clientDataJSON = toB64u(cred.response.clientDataJSON);
+      out.response.signature = toB64u(cred.response.signature);
+      out.response.userHandle = cred.response.userHandle ? toB64u(cred.response.userHandle) : null;
+    }
+    return out;
   }
-
+  function decodeCreationOptions(o) {
+    o.challenge = fromB64u(o.challenge);
+    o.user.id = fromB64u(o.user.id);
+    (o.excludeCredentials || []).forEach(function (x) { x.id = fromB64u(x.id); });
+    return o;
+  }
+  function decodeRequestOptions(o) {
+    o.challenge = fromB64u(o.challenge);
+    (o.allowCredentials || []).forEach(function (x) { x.id = fromB64u(x.id); });
+    return o;
+  }
+  var BIO_CANCEL = 'تم الإلغاء، أو مفيش بصمة/قفل شاشة متسجل على الجهاز. | Cancelled, or no fingerprint/screen lock is configured on this device.';
+  var BIO_UNSUPPORTED = 'الدخول بالبصمة يحتاج HTTPS وجهازًا يدعم Passkeys. استخدم PIN إذا لم يتوفر ذلك. | Passkey sign-in requires HTTPS and a supported device. Use your PIN if unavailable.';
+  function renderBioLogin() {
+    $('bioBox').classList.toggle('hidden', !bioSupported());
+  }
   function renderBio() {
-    var d = devGet(), mine = d && state.profile && String(d.empCode) === String(state.profile.EmpCode);
+    var d = devGet(), mine = !!(d && state.profile && String(d.empCode) === String(state.profile.EmpCode) && d.passkey);
     var ok = bioSupported();
-    $('bioState').innerHTML = !ok ? esc(pickBi(BIO_UNSUPPORTED)) : (mine ? '&#9989; ' + esc(L('مفعّل على هذا الجهاز', 'Turned on for this device')) : esc(L('غير مفعّل على هذا الجهاز', 'Not turned on for this device')));
-    $('bioEnable').classList.toggle('hidden', !ok || !!mine);
+    $('bioState').innerHTML = !ok ? esc(pickBi(BIO_UNSUPPORTED)) :
+      (mine ? '&#9989; ' + esc(L('مفعّل على هذا الجهاز', 'Enabled on this device')) : esc(L('يمكنك تفعيل Passkey لهذا الجهاز', 'You can enable a passkey on this device')));
+    $('bioEnable').classList.toggle('hidden', !ok || mine);
     $('bioDisable').classList.toggle('hidden', !mine);
     $('bioEnable').parentNode.classList.toggle('hidden', !ok);
   }
 
   $('bioEnable').addEventListener('click', function () {
-    var p = state.profile;
-    if (!p || !bioSupported()) { msg($('bioMsg'), BIO_UNSUPPORTED, 'err'); return; }
+    if (!state.profile || !state.token || !bioSupported()) { msg($('bioMsg'), BIO_UNSUPPORTED, 'err'); return; }
     $('bioEnable').disabled = true;
-    var credId;
-    navigator.credentials.create({ publicKey: {
-      challenge: rnd(32), rp: { name: 'Flex PET Employee Portal', id: location.hostname },
-      user: { id: new TextEncoder().encode(String(p.EmpCode)), name: String(p.EmpCode), displayName: pair(p.NameAr, p.NameEn) || String(p.EmpCode) },
-      pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
-      authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' },
-      timeout: 60000, attestation: 'none'
-    } }).then(function (cred) {
-      credId = toB64u(cred.rawId);
-      return api('enrollDevice', { label: deviceLabel() });
-    }).then(function (j) {
-      devSet({ deviceId: j.deviceId, secret: j.secret, credId: credId, empCode: String(p.EmpCode) });
-      msg($('bioMsg'), 'تم التفعيل. المرة الجاية تقدر تدخل بالبصمة. | Turned on. Next time you can sign in with your fingerprint.', 'ok');
+    passkeyWorker('/register/options', { token: state.token }).then(function (j) {
+      return navigator.credentials.create({ publicKey: decodeCreationOptions(j.options) });
+    }).then(function (cred) {
+      return passkeyWorker('/register/verify', { token: state.token, response: serialiseCredential(cred) });
+    }).then(function () {
+      devSet({ empCode: String(state.profile.EmpCode), passkey: true, label: deviceLabel() });
+      msg($('bioMsg'), 'تم تسجيل البصمة بنجاح على هذا الجهاز. | Passkey registered successfully on this device.', 'ok');
       renderBio();
     }).catch(function (e) {
-      if (e && (e.name === 'NotAllowedError' || e.name === 'AbortError')) msg($('bioMsg'), BIO_CANCEL.split(' | ').map(function (t) { return t + ' (' + e.name + ')'; }).join(' | '), 'info');
-      else if (!handleError(e)) msg($('bioMsg'), ((e && e.name) ? '(' + e.name + ') ' : '') + ((e && e.message) || BIO_UNSUPPORTED), 'err');
+      if (e && (e.name === 'NotAllowedError' || e.name === 'AbortError')) msg($('bioMsg'), BIO_CANCEL, 'info');
+      else msg($('bioMsg'), ((e && e.message) || BIO_UNSUPPORTED), 'err');
     }).then(function () { $('bioEnable').disabled = false; });
   });
 
   $('bioDisable').addEventListener('click', function () {
-    var d = devGet();
-    if (!d) { renderBio(); return; }
+    if (!state.token) return;
     $('bioDisable').disabled = true;
-    api('removeDevice', { deviceId: d.deviceId }).catch(function (e) {
-      if (/غير موجود/.test(e.message)) return;   // already removed by HR: fine
-      throw e;
+    passkeyWorker('/credentials/list', { token: state.token }).then(function (j) {
+      return Promise.all((j.credentials || []).map(function (c) {
+        return passkeyWorker('/credentials/delete', { token: state.token, credentialId: c.credential_id });
+      }));
     }).then(function () {
       devSet(null); renderBio();
-      msg($('bioMsg'), 'تم الإلغاء على هذا الجهاز. | Turned off for this device.', 'ok');
-    }).catch(function (e) {
-      if (!handleError(e)) msg($('bioMsg'), e.message, 'err');
-    }).then(function () { $('bioDisable').disabled = false; });
+      msg($('bioMsg'), 'تم حذف مفاتيح الدخول المسجلة لهذا الحساب. | Registered passkeys have been removed for this account.', 'ok');
+    }).catch(function (e) { msg($('bioMsg'), e.message || BIO_UNSUPPORTED, 'err'); })
+      .then(function () { $('bioDisable').disabled = false; });
   });
 
   $('bioBtn').addEventListener('click', function () {
-    var d = devGet();
-    if (!d || !bioSupported()) { renderBioLogin(); return; }
+    var empCode = String(($('empCode') || {}).value || '').trim();
+    if (!bioSupported()) { renderBioLogin(); return; }
+    if (!empCode) { msg($('loginMsg'), 'اكتب رقم الموظف أولاً | Enter your employee number first.', 'err'); $('empCode').focus(); return; }
     $('bioBtn').disabled = true;
-    navigator.credentials.get({ publicKey: {
-      challenge: rnd(32), userVerification: 'required', timeout: 60000,
-      allowCredentials: [{ type: 'public-key', id: fromB64u(d.credId), transports: ['internal'] }]
-    } }).then(function () {
-      signingIn();
-      return fetchT(apiUrl(), {
-        method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'deviceLogin', deviceId: d.deviceId, secret: d.secret })
-      }).then(function (r) { return r.json(); }).then(function (j) {
-        if (!j || !j.ok) { var er = new Error((j && j.error) || 'حصل خطأ، حاول تاني | Something went wrong, try again'); er.fromServer = true; throw er; }
-        msg($('loginMsg'), '', '');
-        startSession(j);
-      });
+    signingIn();
+    passkeyWorker('/auth/options', { empCode: empCode }).then(function (j) {
+      return navigator.credentials.get({ publicKey: decodeRequestOptions(j.options) });
+    }).then(function (assertion) {
+      return passkeyWorker('/auth/verify', { empCode: empCode, response: serialiseCredential(assertion) });
+    }).then(function (session) {
+      msg($('loginMsg'), '', '');
+      startSession(session);
     }).catch(function (e) {
-      if (e && e.fromServer) {
-        if (/غير مفعّل/.test(e.message)) { devSet(null); renderBioLogin(); }   // HR cut this device: forget it
-        msg($('loginMsg'), e.message, 'err');
-      } else if (e && (e.name === 'NotAllowedError' || e.name === 'AbortError')) {
-        msg($('loginMsg'), BIO_CANCEL.split(' | ').map(function (t) { return t + ' (' + e.name + ')'; }).join(' | '), 'info');
-      } else {
-        msg($('loginMsg'), ((e && e.name) ? '(' + e.name + ') ' : '') + ((e && e.message) || BIO_UNSUPPORTED), 'err');
-      }
+      if (e && (e.name === 'NotAllowedError' || e.name === 'AbortError')) msg($('loginMsg'), BIO_CANCEL, 'info');
+      else msg($('loginMsg'), e.message || BIO_UNSUPPORTED, 'err');
     }).then(function () { $('bioBtn').disabled = false; });
   });
 
