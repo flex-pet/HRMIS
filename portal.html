@@ -4560,6 +4560,19 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   }
   /* ----- mobile clock-in: office staff punch in / out from their registered phone inside the plant area ----- */
   var MP = { info: null, busy: false, pending: null, selfie: '' };
+  function mpVerifyPasskey() {
+    var empCode = String((state.profile && state.profile.EmpCode) || '').trim();
+    if (!bioSupported()) return Promise.reject(new Error(BIO_UNSUPPORTED));
+    if (!empCode) return Promise.reject(new Error(L('مش قادر أحدد رقم الموظف. سجّل الدخول من جديد.', 'Could not identify your employee number. Please sign in again.')));
+    return passkeyWorker('/auth/options', { empCode: empCode }).then(function (j) {
+      return navigator.credentials.get({ publicKey: decodeRequestOptions(j.options) });
+    }).then(function (assertion) {
+      return passkeyWorker('/auth/verify', { empCode: empCode, response: serialiseCredential(assertion) });
+    }).then(function (j) {
+      if (!j || !j.token) throw new Error(L('تعذر تأكيد البصمة. حاول تسجيل الدخول مرة أخرى.', 'Passkey verification did not return a valid session. Please sign in again.'));
+      return true;
+    });
+  }
   var MP_FP_IN = '<span class="mp-fp in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg></span>', MP_FP_OUT = '<span class="mp-fp out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg></span>';
   function mpCard() {
     var c = $('mpCard'); if (c) return c;
@@ -4624,10 +4637,17 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   }
   function mpStart(kind) {
     if (MP.busy) return; MP.busy = true; mpRender(); MP.pending = null;
-    msg($('mpMsg'), 'جاري تحديد موقعك… | Finding your location…', 'info');
-    mpPos().then(function (pos) {
+    msg($('mpMsg'), 'أكد هويتك بالبصمة لتسجيل الحركة… | Verify your identity with your passkey…', 'info');
+    mpVerifyPasskey().then(function () {
+      msg($('mpMsg'), 'تم التحقق. جاري تحديد موقعك… | Verified. Finding your location…', 'info');
+      return mpPos();
+    }).then(function (pos) {
       if (pos.err === 1) msg($('mpMsg'), 'الموقع مقفول للمتصفح. هتتسجل البصمة وتتراجع من HR. | Location is blocked for the browser. The punch will be reviewed by HR.', 'info');
       return mpSend(kind, pos, '');
+    }).catch(function (e) {
+      MP.busy = false; mpRender();
+      if (e && (e.name === 'NotAllowedError' || e.name === 'AbortError')) msg($('mpMsg'), BIO_CANCEL, 'info');
+      else msg($('mpMsg'), e && e.message || BIO_UNSUPPORTED, 'err');
     });
   }
   document.addEventListener('click', function (ev) {
