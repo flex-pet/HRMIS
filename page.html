@@ -2063,7 +2063,7 @@ var WX={form:null,edit:null,msg:'',msgType:'',busy:false};
 var WX_NAME='Work Experience',WX_HEAD=['Emp Code','Employer','Position','From','To','Notes'];
 /* ===== HR approvals: live connection to the employee portal service (final decision on portal requests) ===== */
 var HRA={url:'',code:'',token:'',me:null,rows:null,pending:0,filter:'pending',msg:null,busy:false,appr:null,editCode:''};
-var HRA_DEFAULT_URL='https://script.google.com/macros/s/AKfycbw47koJWGUOLmqF1aRb7maMA3IRfVQG3bS_vh3fivWn3ImLq2WBl31EcWs-2w_3DRGe7w/exec';
+var HRA_DEFAULT_URL='https://script.google.com/macros/s/AKfycbz81xT_dJYLPapZXeD3xfyxBs15ZF10ieIauIPhw8l930rgsi0f-KbJXvPqlXSjltG7Uw/exec';
    /* the portal service of Flex PET (the same Apps Script as the employee portal) */
 try{HRA.url=localStorage.getItem('suite_hra_url')||HRA_DEFAULT_URL;HRA.code=localStorage.getItem('suite_hra_code')||''}catch(_hraLs){}
 var HRA_TYPES={Leave:['إجازة','Leave'],Permission:['إذن','Permission'],Mission:['مأمورية','Mission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف','Hiring request'],Overtime:['تكليف بعمل إضافي','Overtime assignment'],Action:['إجراء إداري','HR action'],Experience:['خبرة سابقة','Previous experience'],Profile:['تعديل بيانات شخصية','Personal data change'],Roster:['جدول العمل الشهري','Monthly work schedule']};
