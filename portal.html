@@ -585,6 +585,10 @@ html[data-theme="dark"] .tcal td.off,html[data-theme="dark"] .tcal th.off{backgr
 .mph{display:flex;align-items:center;gap:8px}.mpsub{margin:-4px 0 8px;color:var(--muted,#64748b)}
 .mpchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}.mpchip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:#ecfdf5;color:#065f46;font-size:12.5px}
 .mpchip.rev{background:#fef3c7;color:#92400e}.mpchip.rej{background:#fee2e2;color:#991b1b}
+.mpchip .mp-time-in{color:#15803d!important;font-weight:800}
+.mpchip .mp-time-out{color:#ea580c!important;font-weight:800}
+html[data-theme="dark"] .mpchip .mp-time-in{color:#4ade80!important}
+html[data-theme="dark"] .mpchip .mp-time-out{color:#fb923c!important}
 .mpbtns{display:flex;gap:10px;margin-top:8px}.mpbtns button{flex:1;padding:14px 10px;font-size:16px}.mpbtns button.mpout{background:var(--navy,#1F3864)}
 .mpreason textarea{width:100%;box-sizing:border-box;margin-top:8px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px}
 .pd-hellocard{background:transparent;border:0;box-shadow:none;padding:4px 2px 0}
@@ -804,23 +808,6 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 @media (max-width:520px){#pTabs.ptcards .ptc-ic svg{width:23px!important;height:23px!important}}
 </style>
 
-<style id="mobile-punch-distinct-colors">
-/* Mobile attendance actions: distinct, filled colors in both themes */
-#mpCard .mpbtns button[data-mp="In"], .pd-navpunch .pd-in {
-  background:#15803D !important; color:#fff !important; border:1px solid #15803D !important;
-  box-shadow:0 2px 5px rgba(21,128,61,.20);
-}
-#mpCard .mpbtns button[data-mp="Out"], .pd-navpunch .pd-out {
-  background:#EA580C !important; color:#fff !important; border:1px solid #EA580C !important;
-  box-shadow:0 2px 5px rgba(234,88,12,.20);
-}
-#mpCard .mpbtns button[data-mp="In"]:hover:not(:disabled), .pd-navpunch .pd-in:hover:not(:disabled) { background:#166534 !important; }
-#mpCard .mpbtns button[data-mp="Out"]:hover:not(:disabled), .pd-navpunch .pd-out:hover:not(:disabled) { background:#C2410C !important; }
-#mpCard .mpbtns button[data-mp="In"]:disabled, #mpCard .mpbtns button[data-mp="Out"]:disabled,
-.pd-navpunch .pd-in:disabled, .pd-navpunch .pd-out:disabled { opacity:.55; cursor:not-allowed; }
-html[data-theme="dark"] #mpCard .mpbtns button[data-mp="In"], html[data-theme="dark"] .pd-navpunch .pd-in { background:#166534 !important; color:#fff !important; border-color:#22C55E !important; }
-html[data-theme="dark"] #mpCard .mpbtns button[data-mp="Out"], html[data-theme="dark"] .pd-navpunch .pd-out { background:#9A3412 !important; color:#fff !important; border-color:#FB923C !important; }
-</style>
 </head>
 <body>
 <header id="topHdr">
@@ -4456,7 +4443,7 @@ html[data-theme="dark"] #mpCard .mpbtns button[data-mp="Out"], html[data-theme="
     if (!j || !j.on || !j.eligible || state.viewCode) { c.classList.add('hidden'); return; }
     c.classList.remove('hidden');
     var noDev = j.device && !mpDev(), st = { OK: ['✓', 'ok'], Approved: ['✓', 'ok'], Review: ['⏳', 'rev'], Rejected: ['✕', 'rej'] };
-    var chips = (j.today || []).map(function (p) { var s = st[p.status] || ['', '']; return '<span class="mpchip ' + s[1] + '">' + bi(p.kind === 'In' ? 'حضور' : 'انصراف', p.kind === 'In' ? 'In' : 'Out') + ' <b dir="ltr">' + esc(String(p.time || '').slice(0, 5)) + '</b> ' + s[0] + '</span>'; }).join('');
+    var chips = (j.today || []).map(function (p) { var s = st[p.status] || ['', ''], punchKind = p.kind === 'In' ? 'in' : 'out'; return '<span class="mpchip ' + s[1] + '">' + bi(p.kind === 'In' ? 'حضور' : 'انصراف', p.kind === 'In' ? 'In' : 'Out') + ' <b class="mp-time-' + punchKind + '" dir="ltr">' + esc(String(p.time || '').slice(0, 5)) + '</b> ' + s[0] + '</span>'; }).join('');
     var h = '<h2 class="mph"><span class="pd-gic mph-gic" style="--gc:#EA580C" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 9.2V4.5a3 3 0 0 0-3-3H8a3 3 0 0 0-3 3v1.3M5 8v11.5a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-1.7M19 15.4v-1.6"/><path d="M9.6 1.5v.5a1.2 1.2 0 0 0 1.2 1.2h2.4a1.2 1.2 0 0 0 1.2-1.2v-.5"/><path d="M13.6 15.6L12 17.4l-3.1-3.6a4.7 4.7 0 1 1 7.1-.4"/><circle cx="12" cy="10.6" r="1.9"/></svg></span>' + bi('البصمة من الموبايل', 'Mobile clock-in') + '</h2>';
     if ((j.sites || []).length) h += '<div class="small mpsub">' + bi('من جوه ' + j.sites.map(function (s) { return s.name; }).join(' / ') + ' (' + j.sites[0].r + ' متر)', 'Inside ' + j.sites.map(function (s) { return s.name; }).join(' / ') + ' (' + j.sites[0].r + ' m)') + '</div>';
     h += '<div class="mpchips">' + (chips || '<span class="small">' + bi('لسه ما بصمتش النهارده', 'No punch yet today') + '</span>') + '</div>';
