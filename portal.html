@@ -803,6 +803,24 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 #pTabs.ptcards .ptc-ic svg{width:26px!important;height:26px!important;stroke-width:1.6}
 @media (max-width:520px){#pTabs.ptcards .ptc-ic svg{width:23px!important;height:23px!important}}
 </style>
+
+<style id="mobile-punch-distinct-colors">
+/* Mobile attendance actions: distinct, filled colors in both themes */
+#mpCard .mpbtns button[data-mp="In"], .pd-navpunch .pd-in {
+  background:#15803D !important; color:#fff !important; border:1px solid #15803D !important;
+  box-shadow:0 2px 5px rgba(21,128,61,.20);
+}
+#mpCard .mpbtns button[data-mp="Out"], .pd-navpunch .pd-out {
+  background:#EA580C !important; color:#fff !important; border:1px solid #EA580C !important;
+  box-shadow:0 2px 5px rgba(234,88,12,.20);
+}
+#mpCard .mpbtns button[data-mp="In"]:hover:not(:disabled), .pd-navpunch .pd-in:hover:not(:disabled) { background:#166534 !important; }
+#mpCard .mpbtns button[data-mp="Out"]:hover:not(:disabled), .pd-navpunch .pd-out:hover:not(:disabled) { background:#C2410C !important; }
+#mpCard .mpbtns button[data-mp="In"]:disabled, #mpCard .mpbtns button[data-mp="Out"]:disabled,
+.pd-navpunch .pd-in:disabled, .pd-navpunch .pd-out:disabled { opacity:.55; cursor:not-allowed; }
+html[data-theme="dark"] #mpCard .mpbtns button[data-mp="In"], html[data-theme="dark"] .pd-navpunch .pd-in { background:#166534 !important; color:#fff !important; border-color:#22C55E !important; }
+html[data-theme="dark"] #mpCard .mpbtns button[data-mp="Out"], html[data-theme="dark"] .pd-navpunch .pd-out { background:#9A3412 !important; color:#fff !important; border-color:#FB923C !important; }
+</style>
 </head>
 <body>
 <header id="topHdr">
