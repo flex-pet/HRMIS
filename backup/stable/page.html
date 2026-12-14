@@ -1620,7 +1620,9 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Escape')flexNavClo
 var SYNC={cfg:null,state:{},busy:false,timer:null,deb:null,applying:false,last:'',err:'',info:''};
 var SYNC_LS_FIXED=['suite_capa_register_v1','suite_hr_alerts_v1','suite_hr_alerts_audit_v1','suite_hr_alert_reminder_settings_v1','suite_hr_alert_monthly_targets_v1','suite_hr_alert_corrective_actions_v1','suite_hr_employee_document_expiry_v1','suite_unified_action_tasks_v1','suite_requests_v1'];
 var SYNC_LS_PREFIX='suite_payclose_v1_';
-var SYNC_MODEL={'model.exitclearance':'exitClearance','model.empaudit':'empAudit'};
+var SYNC_MODEL={'model.exitclearance':'exitClearance','model.empaudit':'empAudit','model.probationdecisions':'probationDecisions'};
+/* probation decisions that arrive from another PC are applied to the employees here (outcome, and Active when it was a success) */
+function probDecisionsApply(){try{var st=STATE.model&&STATE.model.probationDecisions;if(!st||typeof st!=='object')return;Object.keys(st).forEach(function(c){var d=st[c],e=typeof wfEmp==='function'?wfEmp(String(c)):null;if(!e||!d||!d.outcome)return;e.probationOutcome=d.outcome;e.probationDecisionDate=d.decisionDate;e.probationDecisionNotes=d.notes||'';if(d.outcome==='Successful'&&/^probation$/i.test(String(e.st||''))){e.st='Active';e.active=true}});try{empRecalc()}catch(_r){}}catch(_e){}}
 (function(){try{var os=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){os.call(this,k,v);if(this===window.localStorage&&!SYNC.applying&&SYNC.cfg&&(SYNC_LS_FIXED.indexOf(k)>=0||String(k).indexOf(SYNC_LS_PREFIX)===0))syncDirty()}}catch(e){}})();
 window.addEventListener('focus',function(){if(SYNC.cfg)syncOnce(false)});
 /* ==========================================================================================
@@ -6915,7 +6917,7 @@ function syncSafe(v){if(v===null||v===undefined)return v;var s;try{s=JSON.string
 function syncNames(serverNames){var n={};SYNC_LS_FIXED.forEach(function(k){n['ls.'+k]=1});for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf(SYNC_LS_PREFIX)===0)n['ls.'+k]=1}
   Object.keys(SYNC_MODEL).forEach(function(k){n[k]=1});(serverNames||[]).forEach(function(k){if(syncNameAllowed(k))n[k]=1});return Object.keys(n)}
 function syncGet(name){if(name.indexOf('ls.')===0){var t=localStorage.getItem(name.slice(3));if(t==null)return undefined;try{return JSON.parse(t)}catch(e){return undefined}}var f=SYNC_MODEL[name];return STATE.model&&f?STATE.model[f]:undefined}
-function syncSet(name,v){if(!syncNameAllowed(name))return;SYNC.applying=true;try{if(name.indexOf('ls.')===0)localStorage.setItem(name.slice(3),JSON.stringify(v));else if(STATE.model&&SYNC_MODEL[name]){STATE.model[SYNC_MODEL[name]]=v;save()}}catch(e){}SYNC.applying=false}
+function syncSet(name,v){if(!syncNameAllowed(name))return;SYNC.applying=true;try{if(name.indexOf('ls.')===0)localStorage.setItem(name.slice(3),JSON.stringify(v));else if(STATE.model&&SYNC_MODEL[name]){STATE.model[SYNC_MODEL[name]]=v;if(name==='model.probationdecisions')probDecisionsApply();save()}}catch(e){}SYNC.applying=false}
 /* merge of one register: base = what both sides had at the last sync */
 function syncMerge(base,local,remote){
   if(local===undefined)return remote;if(remote===undefined||remote===null)return local;
