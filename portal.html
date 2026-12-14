@@ -593,6 +593,7 @@ html[data-theme="dark"] .mpchip .mp-time-out{color:#fb923c!important}
 .mpreason textarea{width:100%;box-sizing:border-box;margin-top:8px;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px}
 .pd-hellocard{background:transparent;border:0;box-shadow:none;padding:4px 2px 0}
 .pd-hello{display:flex;align-items:center;gap:12px}.pd-hic{display:inline-flex;flex:0 0 auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,.12))}.pd-hello h2{margin:0 0 2px;font-size:21px;color:var(--navy)}.pd-date{color:var(--muted);font-size:13px}
+.pd-hello{gap:28px}.pd-hello .hh-main{min-width:0}.pd-hello .hh-wxbox{display:flex;flex-direction:column;align-items:center;gap:1px;flex:0 0 auto;text-align:center;line-height:1.25}.pd-hello .hh-wxbox b{font-size:18px;font-weight:700;color:inherit}.pd-hello .hh-wxbox small{color:var(--muted);font-size:12px}.pd-hello .hh-wxbox .hh-tl{display:flex;align-items:baseline;gap:6px;white-space:nowrap}.pd-hello .hh-wxbox em{font-style:normal;font-size:13px;color:var(--muted)}
 #dashPunch .card{margin-top:0}
 .pd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;align-items:start;margin-top:12px}
 #bioCard{margin-top:12px}
@@ -4603,8 +4604,10 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var d = new Date(), da = d.toLocaleDateString('ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), de = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     var wx = PD_WX && Date.now() - PD_WX.t < 3 * 3600000 ? PD_WX : null, wd = wx ? (PD_WX_DESC[wx.code] || ['', '']) : null;
     if (!wx) pdWxLoad();
-    return '<div class="pd-hello"><span class="pd-hic">' + (wx ? pdWxIcon(wx, h) : PD_SLOT_IC[slot]) + '</span><div><h2>' + bi(g[0] + (na ? ' يا ' + na : ''), g[1] + (ne ? ', ' + ne : '')) + '</h2>' +
-      '<div class="pd-date">' + bi(da + (wx ? ' · السويس ' + Math.round(wx.temp) + '°' + (wd[0] ? ' · ' + wd[0] : '') : ''), de + (wx ? ' · Suez ' + Math.round(wx.temp) + '°' + (wd[1] ? ' · ' + wd[1] : '') : '')) + '</div></div></div>';
+    var city = bi('السويس', 'Suez');
+    return '<div class="pd-hello">' + (wx ? '' : '<span class="pd-hic">' + PD_SLOT_IC[slot] + '</span>') + '<div class="hh-main"><h2>' + bi(g[0] + (na ? ' يا ' + na : ''), g[1] + (ne ? ', ' + ne : '')) + '</h2>' +
+      '<div class="pd-date">' + bi(da, de) + '</div></div>' +
+      (wx ? '<div class="hh-wxbox"><span class="pd-hic">' + pdWxIcon(wx, h) + '</span><span class="hh-tl"><b>' + Math.round(wx.temp) + '°</b>' + (wd[0] ? '<em>' + bi(wd[0], wd[1]) + '</em>' : '') + '</span><small>' + city + '</small></div>' : '') + '</div>';
   }
   function pdItem(t) { var b = pdTabBtn(t); if (!b) return ''; var ic = b.querySelector('.ti'), lb = b.querySelector('.bi'), bd = b.querySelector('.tbadge:not(.hidden)');
     return '<button type="button" class="pd-it" data-pdgo="' + t + '">' + (ic ? ic.outerHTML : '') + (lb ? lb.outerHTML : esc(t)) + (bd ? '<span class="pd-bd">' + esc(bd.textContent) + '</span>' : '') + '</button>'; }
