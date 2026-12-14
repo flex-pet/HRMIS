@@ -1352,6 +1352,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   }
   function biText(t) { return esc(pickBi(t)); }
   /* a value that exists in both languages: the active one, or the other when it is missing */
+  /* the plant name: Corporate shows as الإدارات المركزية in Arabic, CP-01 / CP-02 stay as they are */
+  function plantLbl(v) { var t = String(v == null ? '' : v).trim(), u = t.toUpperCase(); return (u === 'CORPORATE' || u === 'CENTRAL') ? L('الإدارات المركزية', 'Corporate') : t; }
   function pair(ar, en) {
     ar = String(ar == null ? '' : ar).trim(); en = String(en == null ? '' : en).trim();
     return LANG === 'en' ? (en || ar) : (ar || en);
@@ -3716,6 +3718,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       $('pInfo').textContent = [p.EmpCode, pair(p.PositionAr, p.Position)].filter(Boolean).join(' · ');
       $('pInit').textContent = ((pair(p.NameAr, p.NameEn) || '؟').trim().charAt(0) || '؟').toUpperCase();
       var chips = '';
+      if (p.PlantID) chips += '<span class="chip">' + esc(plantLbl(p.PlantID)) + '</span>';
       if (p.Dept || p.DeptAr) chips += '<span class="chip">' + esc(pair(p.DeptAr, p.Dept)) + '</span>';
       if (p.Classification) chips += '<span class="chip cls">' + esc(dict(CLASSIF, p.Classification)) + '</span>';
       chips += '<span class="chip ' + (p.Status === 'Probation' ? 'warn' : 'ok') + '">' + esc(dict(STATUS, p.Status)) + '</span>';
@@ -3738,7 +3741,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       ]);
       $('fgL').innerHTML = fields([['نوع الجدول', 'Schedule type', p.ScheduleType]]);
       $('fgO').innerHTML = fields([
-        ['المصنع', 'Plant', p.PlantID], ['الإدارة', 'Department', pair(p.DeptAr, p.Dept)], ['القسم', 'Section', pair(p.SectionAr, p.Section)], ['الوحدة', 'Unit', pair(p.UnitAr, p.Unit)],
+        ['المصنع', 'Plant', plantLbl(p.PlantID)], ['الإدارة', 'Department', pair(p.DeptAr, p.Dept)], ['القسم', 'Section', pair(p.SectionAr, p.Section)], ['الوحدة', 'Unit', pair(p.UnitAr, p.Unit)],
         ['الوظيفة', 'Position', pair(p.PositionAr, p.Position)], ['الدرجة', 'Job grade', p.JobGrade], ['كود الوظيفة', 'Job code', p.JobCode], ['يتبع', 'Reports to', pair(p.ManagerAr, p.Manager)]
       ]);
       $('lvEnt').textContent = l.entitlement;
