@@ -227,6 +227,9 @@ th{color:var(--muted);font-weight:600;font-size:13px}
 .chip{font-size:12px;padding:3px 10px;border-radius:999px;font-weight:700;background:#e0e7ff;color:#3730a3}
 .chip.cls{background:#ccfbf1;color:#115e59}
 .chip.plant{background:#fef3c7;color:#92400e}
+#loginVer,#verLine{position:fixed;left:50%;transform:translateX(-50%);bottom:6px;margin:0!important;padding:2px 10px;white-space:nowrap;z-index:5;pointer-events:none;font-size:11px;color:var(--muted);background:var(--bg);opacity:.9;border-radius:8px}
+@media print{#loginVer,#verLine{display:none}}
+body{padding-bottom:26px}
 .chip.ok{background:#dcfce7;color:var(--ok)}
 .chip.warn{background:#fff7ed;color:var(--warn)}
 .etabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px}
@@ -976,7 +979,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       </div>
       <div id="loginMsg"></div>
     </div>
-    <p class="small center" id="loginVer" style="opacity:.7;margin-top:18px"></p>
+    <p class="small center" id="loginVer"></p>
   </section>
 
   <!-- SETTINGS -->
@@ -1409,7 +1412,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <p class="small bi" style="margin-top:10px"><span class="a">بيظهر الشهر لما HR يرفعه. أنت بس اللي بتشوف مرتبك.</span><span class="e">A month appears once HR uploads it. Only you can see your salary.</span></p>
       </div>
     </div>
-    <p class="small center" id="verLine" style="opacity:.6;margin-top:16px"></p>
+    <p class="small center" id="verLine"></p>
   </section>
 </main>
 
