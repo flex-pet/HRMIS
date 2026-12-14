@@ -1507,6 +1507,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     return v;
   }
   function signingIn() { $('loginMsg').innerHTML = '<div class="msg info busy">' + biText('جاري تسجيل دخولك… | Signing you in…') + '</div>'; }
+  function mpBusyMsg(ar, en) { var m = $('mpMsg'); if (m) m.innerHTML = '<div class="msg info busy">' + biText(ar + ' | ' + en) + '</div>'; }
   function identifying() { $('loginMsg').innerHTML = '<div class="msg info busy">' + biText('جاري التعرف عليك… | Identifying…') + '</div>'; }
   function show(id) {
     document.documentElement.classList.remove('resuming');
@@ -4480,7 +4481,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (pos && pos.lat != null) { req.lat = pos.lat; req.lng = pos.lng; req.acc = pos.acc; }
     if (reason) req.reason = reason; if (MP.selfie) req.selfie = MP.selfie;
     if (!signedPunch || !signedPunch.ticket || !signedPunch.signature) return Promise.reject(new Error(L('تعذر التحقق الأمني من البصمة. حاول مرة أخرى.', 'Secure fingerprint verification is missing. Please try again.')));
-    msg($('mpMsg'), 'جاري التسجيل… | Saving…', 'info');
+    if (kind === 'In') mpBusyMsg('جاري حفظ تسجيل الحضور…', 'Saving your Clock In…'); else mpBusyMsg('جاري حفظ تسجيل الانصراف…', 'Saving your Clock Out…');
     return api('webauthnPunchSubmit', { ticket: signedPunch.ticket, signature: signedPunch.signature, request: req }).then(function (j) {
       MP.busy = false;
       if (j.needReason) {
@@ -4490,7 +4491,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       }
       MP.pending = null; MP.selfie = ''; if (j) j.selfie = false; MP.info = j; mpRender();
       var s = j.saved || {}, what = kind === 'In' ? ['الحضور', 'Clock-in'] : ['الانصراف', 'Clock-out'];
-      msg($('mpMsg'), s.status === 'Review' ? what[0] + ' اتسجل الساعة ' + s.time + '، وهيتراجع من HR | ' + what[1] + ' saved at ' + s.time + ' and sent to HR for review' : 'تم تسجيل ' + what[0] + ' الساعة ' + s.time + ' | ' + what[1] + ' saved at ' + s.time, s.status === 'Review' ? 'info' : 'ok');
+      msg($('mpMsg'), s.status === 'Review' ? what[0] + ' اتسجل الساعة ' + s.time + '، وهيتراجع من HR | ' + what[1] + ' saved at ' + s.time + ' and sent to HR for review' : 'تم الحفظ | Saved', s.status === 'Review' ? 'info' : 'ok');
     }).catch(function (e) {
       MP.busy = false; mpRender(); var t = String(e && e.message || e).replace(/^(NODEV|SELFIE)\|/, '');
       msg($('mpMsg'), t, 'err');
@@ -4504,11 +4505,12 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       $('mpMsg').innerHTML = '<div class="msg err">' + bi('تسجيل الحضور من الموبايل محتاج تفعيل الدخول بالبصمة على موبايلك الأول. افتح كارت «الدخول بالبصمة» (Fingerprint sign-in) في الرئيسية وفعّله على هذا الجهاز.', 'Mobile clock-in needs fingerprint sign-in turned on for this phone first. Open the "Fingerprint sign-in" card on Home and turn it on for this device.') + '</div><div class="mpbtns"><button type="button" data-mp="openbio">' + bi('افتح الدخول بالبصمة', 'Open Fingerprint sign-in') + '</button></div>';
       return;
     }
-    msg($('mpMsg'), 'أكد هويتك بالبصمة لتسجيل ' + (kind === 'In' ? 'الحضور' : 'الانصراف') + '… | Verify your fingerprint to record ' + (kind === 'In' ? 'clock-in' : 'clock-out') + '…', 'info');
+    mpBusyMsg('جاري التعرف عليك…', 'Identifying…');
     passkeyCall('/punch/options', { token: state.token, kind: kind }).then(function (j) {
       return navigator.credentials.get({ publicKey: publicKeyGetOptions(j.options) });
     }).then(function (assertion) {
       if (!assertion) throw new Error(BIO_CANCEL);
+      if (kind === 'In') mpBusyMsg('جاري حفظ تسجيل الحضور…', 'Saving your Clock In…'); else mpBusyMsg('جاري حفظ تسجيل الانصراف…', 'Saving your Clock Out…');
       return passkeyCall('/punch/verify', { token: state.token, kind: kind, response: assertionJSON(assertion) });
     }).then(function (signedPunch) {
       msg($('mpMsg'), 'تم التحقق من البصمة على الخادم. جاري تحديد الموقع… | Server verified your fingerprint. Finding your location…', 'info');
