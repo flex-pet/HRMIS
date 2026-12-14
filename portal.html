@@ -226,6 +226,7 @@ th{color:var(--muted);font-weight:600;font-size:13px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .chip{font-size:12px;padding:3px 10px;border-radius:999px;font-weight:700;background:#e0e7ff;color:#3730a3}
 .chip.cls{background:#ccfbf1;color:#115e59}
+.chip.plant{background:#fef3c7;color:#92400e}
 .chip.ok{background:#dcfce7;color:var(--ok)}
 .chip.warn{background:#fff7ed;color:var(--warn)}
 .etabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px}
@@ -455,6 +456,7 @@ html[data-theme="dark"] .photo{background:#1d232d;color:#9db8e6}
 html[data-theme="dark"] .pname{color:#9db8e6}
 html[data-theme="dark"] .chip{background:#101a39;color:#9e9ae1}
 html[data-theme="dark"] .chip.cls{background:#173f37;color:#c5f4f1}
+html[data-theme="dark"] .chip.plant{background:#3a2a0f;color:#fcd34d}
 html[data-theme="dark"] .chip.ok{background:#153821}
 html[data-theme="dark"] .chip.warn{background:#33230f}
 html[data-theme="dark"] .etabs button{background:#26282c}
@@ -3718,7 +3720,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       $('pInfo').textContent = [p.EmpCode, pair(p.PositionAr, p.Position)].filter(Boolean).join(' · ');
       $('pInit').textContent = ((pair(p.NameAr, p.NameEn) || '؟').trim().charAt(0) || '؟').toUpperCase();
       var chips = '';
-      if (p.PlantID) chips += '<span class="chip">' + esc(plantLbl(p.PlantID)) + '</span>';
+      if (p.PlantID) chips += '<span class="chip plant">' + esc(plantLbl(p.PlantID)) + '</span>';
       if (p.Dept || p.DeptAr) chips += '<span class="chip">' + esc(pair(p.DeptAr, p.Dept)) + '</span>';
       if (p.Classification) chips += '<span class="chip cls">' + esc(dict(CLASSIF, p.Classification)) + '</span>';
       chips += '<span class="chip ' + (p.Status === 'Probation' ? 'warn' : 'ok') + '">' + esc(dict(STATUS, p.Status)) + '</span>';
