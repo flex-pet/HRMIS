@@ -2183,7 +2183,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='2026-12-14b';
+var HRA_CODE_EXPECTED='2026-12-14c';
 document.addEventListener('input',function(ev){var t=ev.target;if(t&&t.id==='ps_acc_q'){PS.q=t.value;var q=PS.q.trim().toLowerCase();document.querySelectorAll('#ps_acc_tb tr').forEach(function(tr){tr.style.display=!q||tr.getAttribute('data-s').indexOf(q)>=0?'':'none'})}});
 document.addEventListener('change',function(ev){var t=ev.target;if(t&&t.id==='ps_acc_f'){PS.accF=t.value;render()}});
 /* ----- Portal settings: backups, audit log, e-mails ----- */
@@ -6221,7 +6221,7 @@ function dayFormHtml(t,opts){t=t||{};opts=opts||{};var r=t.rep||{type:'once'},e=
   '<div class="day-err" id="dy_err"></div>'+
   '<div class="day-act">'+(ro?'':'<button type="button" class="ebtn" data-dayact="save">'+esc(L('حفظ','Save'))+'</button>')+
   (t.id&&!ro?'<button type="button" class="mini" data-dayact="pause" data-id="'+esc(t.id)+'">'+esc(t.paused?L('شغّلها تاني','Resume'):L('إيقاف مؤقت','Pause'))+'</button><button type="button" class="mini day-del" data-dayact="del" data-id="'+esc(t.id)+'">'+esc(L('حذف','Delete'))+'</button>':'')+
-  (daySrvOn()&&!ro?'<span class="day-where">'+esc(L('بتتحفظ على السيرفر وتظهر لك من أي جهاز','Saved on the server, shows on any device'))+'</span>':'')+'</div></div>';
+  (daySrvOn()&&!ro?'<span class="day-where">'+esc(L('بتتحفظ على السيرفر وتظهر لك من أي جهاز','Saved on the server, shows on any device')+' · '+L('المهام اللي بتعملها لنفسك بتظهر لك إنت بس، مديرك وHR مش بيشوفوها (غير اللي اتكلّفت بيها منهم)','Tasks you make for yourself are visible only to you; your manager and HR do not see them (only tasks assigned to you by them)'))+'</span>':'')+'</div></div>';
  return h}
 function dayFormReset(){var f=document.querySelector('.day-f');if(!f)return;f.querySelectorAll('select').forEach(function(x){var o=x.querySelector('option[selected]')||x.options[0];if(o)x.value=o.value});f.querySelectorAll('input').forEach(function(x){if(x.type==='checkbox')x.checked=x.hasAttribute('checked');else x.value=x.getAttribute('value')||''});
  if(f.querySelector('.day-ro'))f.querySelectorAll('input,select').forEach(function(x){x.disabled=true})}
@@ -14133,8 +14133,19 @@ function tmxNewPunches(recs){var have={};TMX.wb.raw.forEach(function(r){have[TME
     out.push({code:k,id:r.id==null?'':TMEngine.keyCode(r.id),name:r.name==null?'':String(r.name).trim(),t:t,dir:tmxImportDir(r.io,r.dev),dev:r.dev==null?'':String(r.dev).trim(),label:batch})});
   return {recs:out,dups:dups,bad:bad,batch:batch}}
 function tmxStatusLine(st){return Object.keys(st).map(function(k){return k+' '+(st[k]||0)}).join(' | ')}
+/* an in-page OK / Cancel box: the browser's own confirm() can be switched off for a site ("prevent this page from creating more dialogs"), and then it answers Cancel without showing anything */
+function tmxAsk(msg){return new Promise(function(res){
+ var ov=document.createElement('div');ov.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:16px';
+ var bx=document.createElement('div');bx.style.cssText='background:#fff;color:#0f172a;max-width:560px;width:100%;border-radius:14px;padding:18px 18px 14px;box-shadow:0 20px 50px rgba(0,0,0,.35);max-height:85vh;overflow:auto';
+ var p=document.createElement('div');p.style.cssText='white-space:pre-wrap;font-size:14px;line-height:1.6;margin-bottom:14px';p.textContent=String(msg||'');
+ var row=document.createElement('div');row.style.cssText='display:flex;gap:10px;justify-content:flex-end';
+ var no=document.createElement('button');no.type='button';no.className='mini';no.textContent=L('إلغاء','Cancel');
+ var ok=document.createElement('button');ok.type='button';ok.className='mini ebtn';ok.textContent=L('تمام، اكتب','OK, write');
+ function done(v){try{document.body.removeChild(ov)}catch(e){}res(v)}
+ no.onclick=function(){done(false)};ok.onclick=function(){done(true)};
+ row.appendChild(no);row.appendChild(ok);bx.appendChild(p);bx.appendChild(row);ov.appendChild(bx);document.body.appendChild(ov);setTimeout(function(){try{ok.focus()}catch(e){}},0)})}
 async function tmxWriteFile(recsIn,opts){
-  TMX.err='';var prev=TMX.built?Object.assign({},TMX.built.status):null,prevRows=TMX.built?TMX.built.rows.length:0;
+  TMX.err='';TMX.msg='';var prev=TMX.built?Object.assign({},TMX.built.status):null,prevRows=TMX.built?TMX.built.rows.length:0;
   if(!TMX.wb||!TMX.built){TMX.err=L('اختر ملف Time Management الأول.','Choose the Time Management file first.');render();return}
   var imp=recsIn?tmxNewPunches(recsIn):{recs:[],dups:0,bad:0,batch:''};
   var savedRaw=TMX.wb.raw;
@@ -14149,7 +14160,7 @@ async function tmxWriteFile(recsIn,opts){
       L('Daily Attendance هيتبنى من جديد: '+B.rows.length.toLocaleString('en-US')+' صف (كان '+prevRows.toLocaleString('en-US')+').','Daily Attendance will be rebuilt: '+B.rows.length.toLocaleString('en-US')+' rows (was '+prevRows.toLocaleString('en-US')+').')+'\n'+
       L('الحالات: ','Statuses: ')+tmxStatusLine(B.status)+'\n\n'+
       L('هيتكتب في ملف Time Management: ورقة Raw Log وDaily Attendance وAbsences وExceptions، بعد نسخة احتياطية جنبه. الملف يجب يكون مقفول في إكسيل. تكمّل؟','This writes Time Management: Raw Log, Daily Attendance, Absences and Exceptions, after a backup copy beside it. The file must be closed in Excel. Continue?');
-    if(!(opts&&opts.silent)&&!confirm(msg)){TMX.wb.raw=savedRaw;tmxBuild();render();return}
+    if(!(opts&&opts.silent)&&!(await tmxAsk(msg))){TMX.wb.raw=savedRaw;tmxBuild();TMX.msg=L('اتلغى: ماتكتبش حاجة في الملف.','Cancelled: nothing was written to the file.');TMX.msgType='warn';render();return}
     TMX.busy=L('جاري الكتابة في الملف ...','Writing to the file ...');render();await new Promise(function(r){setTimeout(r,30)});
     var dir=await tmxGetDir(false),fh;
     try{fh=await tmxFileHandleIn(dir)}catch(e){throw new Error(L('الملف '+TMX.wb.file+' غير موجود في الفولدر الذي اخترته: اختر فولدره.','The file '+TMX.wb.file+' is not in the folder you chose: choose its folder.'))}
