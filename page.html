@@ -2309,7 +2309,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex HRMIS 2026-12-15 A';
+var HRA_CODE_EXPECTED='Flex-HRMIS-2026-12-15a';
 document.addEventListener('input',function(ev){var t=ev.target;if(t&&t.id==='ps_acc_q'){PS.q=t.value;var q=PS.q.trim().toLowerCase();document.querySelectorAll('#ps_acc_tb tr').forEach(function(tr){tr.style.display=!q||tr.getAttribute('data-s').indexOf(q)>=0?'':'none'})}});
 document.addEventListener('change',function(ev){var t=ev.target;if(t&&t.id==='ps_acc_f'){PS.accF=t.value;render()}});
 /* ----- Portal settings: backups, audit log, e-mails ----- */
@@ -6083,7 +6083,7 @@ function appUrl(){var u=HRA.url;if(!u){try{u=localStorage.getItem('suite_hra_url
 async function appApi(action,req,tok){HRA.url=appUrl();var res=await fetch(HRA.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:action,token:tok===undefined?(HRA.token||appTokGet()):tok,request:req||{}})});var j;try{j=await res.json()}catch(e){throw new Error(L('مفيش اتصال بخدمة البوابة.','The portal service cannot be reached.'))}if(!j||!j.ok){var m=String((j&&j.error)||L('حدث خطأ','Something went wrong'));if(/انتهت الجلسة|Session expired|متوقف|disabled/i.test(m)&&action!=='appLogin'&&action!=='appSetPassword'){appSignedOut(m)}throw new Error(m.split(' | ')[LANG==='ar'?0:1]||m)}try{srvVerShow(j.v)}catch(e){}return j}
 /* the deployed Code.gs version, always visible in a corner so it can be compared with the one just delivered */
 function srvVerShow(v){HRA.srvV=v||HRA.srvV||'';var e=document.getElementById('srvVer');if(!e){e=document.createElement('div');e.id='srvVer';e.setAttribute('dir','ltr');document.body.appendChild(e)}
- var ok=String(HRA.srvV||'')>=HRA_CODE_EXPECTED;e.className=ok?'':'old';e.textContent=L('نسخة الخدمة: ','Service: ')+(HRA.srvV||L('قديمة','old'))+(ok?'':'  ⚠ '+L('المتوقع ','expected ')+HRA_CODE_EXPECTED)}
+ var ok=String(HRA.srvV||'')>=HRA_CODE_EXPECTED;e.className=ok?'':'old';e.textContent=L('نسخة الخدمة: ','Service version: ')+(HRA.srvV||L('قديمة','old'))+(ok?'':'  ⚠ '+L('المتوقع ','expected ')+HRA_CODE_EXPECTED)}
 function appMsg(m){return String(m||'').split(' | ')[LANG==='ar'?0:1]||String(m||'')}
 /* ---- the sign-in screen ---- */
 var APP_GATE={step:'login',setup:'',name:'',msg:'',err:false};
