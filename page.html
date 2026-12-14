@@ -5417,7 +5417,7 @@ function homeHello(noFetch){var h=new Date().getHours(),slot=h>=5&&h<12?0:h>=12&
  var line=LANG==='ar'?g.ar:g.en;line=line.replace('{يا}',nm?' يا '+nm:'').replace('{,}',nm?', '+nm:'');return '<div class="home-hello"><div class="hh-main"><h2'+(g.q?' class="hh-q"':'')+'>'+esc(line)+'</h2><span>'+esc(d)+'</span></div>'+(wxOld?'<div class="hh-wxbox" title="'+esc(wxDesc(WX.d.code)||'')+'"><span class="hh-ic">'+ic+'</span><span class="hh-tl"><b>'+Math.round(WX.d.temp)+'°</b>'+(wxDesc(WX.d.code)?'<em>'+esc(wxDesc(WX.d.code))+'</em>':'')+'<small>'+(wxDesc(WX.d.code)?(LANG==='ar'?'، ':', '):'')+(LANG==='ar'?'السويس':'Suez')+'</small></span></div>':'')+'</div>'}
 function appsHtml(){
   var secs=navSecs(),g=STATE.appsGroup||'';
-  return '<div class="apps-wrap">'+'<div class="home-top">'+homeHello()+dayCardHtml()+'</div>'+favCardHtml()+'<div class="apps-hd"><h2>'+esc(L('التطبيقات','Apps'))+'</h2></div><div class="apps-grid">'+
+  return '<div class="apps-wrap">'+'<div class="home-top">'+homeHello()+dayCardHtml()+'</div>'+favCardHtml()+'<div class="apps-hd"><h2>'+esc(L('التطبيقات','Apps'))+'</h2>'+foldAllBtn()+'</div><div class="apps-grid">'+
     secs.map(function(sc){var op=appsOpenHas(sc.id)||g===sc.id;return '<section class="app-card'+(g===sc.id?' hl':'')+(op?' open':'')+'" id="app-'+esc(sc.id)+'"><h3><button type="button" class="app-tg" data-apptg="'+esc(sc.id)+'" aria-expanded="'+(op?'true':'false')+'">'+appGrpIcon(sc.id)+'<span class="app-tt">'+esc(sc.title)+'</span><span class="app-pm" aria-hidden="true"></span></button></h3><div class="app-items"'+(op?'':' hidden')+'>'+
       sc.items.map(function(it){return '<button type="button" data-act="nav" data-v="'+esc(it[0])+'"><span class="ic">'+it[2]+'</span><span>'+esc(it[1])+'</span>'+favStar(it[0])+'</button>'}).join('')+'</div></section>'}).join('')+'</div></div>'}
 /* ---- global search ---- */
@@ -6367,6 +6367,18 @@ function appsOpenHas(id){return appsOpenList().indexOf(String(id))>=0}
 document.addEventListener('click',function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest('[data-apptg]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();
  var id=b.getAttribute('data-apptg'),card=b.closest('.app-card'),a=appsOpenList(),k=a.indexOf(id),open=k<0;if(open)a.push(id);else a.splice(k,1);try{localStorage.setItem(appsOpenKey(),JSON.stringify(a))}catch(e){}
  if(card){card.classList.toggle('open',open);var it=card.querySelector('.app-items');if(it)it.hidden=!open}b.setAttribute('aria-expanded',open?'true':'false');try{appsMasonry()}catch(e){}},true);
+/* ---- one button opens / closes My day and every app list on the home page ---- */
+function foldAnyOpen(){var o=dayIsOpen();document.querySelectorAll('.app-card').forEach(function(c){if(c.classList.contains('open'))o=true});return o}
+function foldAllBtn(){var op=foldAnyOpen();return '<button type="button" class="fold-all" data-foldall="'+(op?'close':'open')+'"><span class="fa-pm'+(op?' fa-o':'')+'" aria-hidden="true"></span>'+esc(op?L('قفل الكل','Collapse all'):L('فتح الكل','Expand all'))+'</button>'}
+function foldAllSet(op){try{localStorage.setItem(DAY_OPEN_KEY,op?'1':'0')}catch(e){}
+ document.querySelectorAll('.day-card').forEach(function(c){c.classList.toggle('day-closed',!op);var t=c.querySelector('[data-daytg]');if(t)t.setAttribute('aria-expanded',op?'true':'false')});
+ var ids=[];document.querySelectorAll('.app-card').forEach(function(c){var id=(c.id||'').replace(/^app-/,'');if(op)ids.push(id);c.classList.toggle('open',op);var it=c.querySelector('.app-items');if(it)it.hidden=!op;var b=c.querySelector('[data-apptg]');if(b)b.setAttribute('aria-expanded',op?'true':'false')});
+ try{localStorage.setItem(appsOpenKey(),JSON.stringify(ids))}catch(e){}
+ try{appsMasonry()}catch(e){}foldAllPaint()}
+function foldAllPaint(){var b=document.querySelector('.fold-all');if(!b)return;var t=document.createElement('div');t.innerHTML=foldAllBtn();b.replaceWith(t.firstChild)}
+document.addEventListener('click',function(ev){var b=ev.target&&ev.target.closest&&ev.target.closest('[data-foldall]');if(b){ev.preventDefault();foldAllSet(b.getAttribute('data-foldall')==='open');return}
+ if(ev.target&&ev.target.closest&&ev.target.closest('[data-apptg],[data-daytg],.day-card .day-h'))setTimeout(foldAllPaint,0)});
+(function(){try{var st=document.createElement('style');st.textContent='.fold-all{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface2,#f1f5f9);color:inherit;font-size:13px;font-weight:600;cursor:pointer}.fold-all:hover{border-color:var(--brand2,#0f766e);color:var(--brand2,#0f766e)}.fa-pm{position:relative;width:14px;height:14px;display:inline-block}.fa-pm::before,.fa-pm::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:2px;margin:-1px 0 0 -5px;background:currentColor;border-radius:2px}.fa-pm::after{transform:rotate(90deg)}.fa-pm.fa-o::after{transform:rotate(0)}';document.head.appendChild(st)}catch(e){}})();
 /* ---- a coloured icon for each home list title ---- */
 var APP_GRP_IC={
  workspace:['#2563EB','<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>'],
