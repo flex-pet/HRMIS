@@ -94,6 +94,7 @@ V202: Prevent global auto-date sorting from overriding Employees source-row orde
   --tm:#5AA0E6;--tmBg:#1B2D45;--wf:#4BC2AE;--wfBg:#15332E;--pms:#B39CE6;--pmsBg:#2A2340;--pay:#E3B25E;--payBg:#3A2F17;
   --crit:#F28B82;--critBg:#3B1F1D;--warn:#F0C168;--warnBg:#3A3017;--info:#9CC4F0;--infoBg:#1B2C42;--ok:#7DD3A0;--okBg:#173325;
   --shadow:0 1px 2px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.3);--overlay:rgba(0,0,0,.6);color-scheme:dark;
+  --card:var(--surface);--text:var(--fg);--surface3:var(--soft);
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
@@ -483,6 +484,8 @@ html.app-gated .app,html.app-gated #hrBanner,html.app-gated .qtoast{visibility:h
 .fav-st svg{fill:none;stroke:#94a3b8;stroke-width:1.8;stroke-linejoin:round}
 .app-items button:hover .fav-st,.fav-chip:hover .fav-st,.fav-st:focus{opacity:1}.fav-st:hover{background:rgba(245,158,11,.12)}.fav-st:hover svg{stroke:#F59E0B}
 .fav-st.on{opacity:1}.fav-st.on svg,.fav-h svg,.fav-crumb.on svg{fill:#FBBF24;stroke:#F59E0B}
+/* dark mode: the empty star needs more contrast, and the quick-filter chips follow the dark surface */
+[data-theme="dark"] .fav-st svg{stroke:#CBD5E1;stroke-width:2.1}[data-theme="dark"] .fav-st:hover{background:rgba(251,191,36,.18)}[data-theme="dark"] .fav-st:hover svg{stroke:#FBBF24}[data-theme="dark"] .fav-st.on svg,[data-theme="dark"] .fav-h svg,[data-theme="dark"] .fav-crumb.on svg{fill:#FBBF24;stroke:#FDE68A}[data-theme="dark"] .app-items button .fav-st:not(.on){opacity:.55}[data-theme="dark"] .lv-chip.on{background:var(--brand2);color:var(--on-brand);border-color:var(--brand2)}
 .fav-card{margin-bottom:14px}.fav-card h3 .fav-tip{margin-inline-start:auto;font-size:11px;font-weight:400;color:var(--muted)}
 .fav-h{display:inline-flex}.fav-h svg{width:16px;height:16px}
 .fav-items{display:flex;flex-wrap:wrap;gap:8px}
