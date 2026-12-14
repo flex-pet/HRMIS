@@ -5101,7 +5101,7 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
   }
   function pushToken() {
     return pushSdk().then(function () { if (!firebase.apps.length) firebase.initializeApp(PUSH.cfg.cfg); return pushSw(); })
-      .then(function (reg) { var m = firebase.messaging(); try { m.onMessage(function () { /* the open portal shows its own reminder */ }); } catch (e) {}
+      .then(function (reg) { var m = firebase.messaging(); try { m.onMessage(function (p) { /* the open portal shows its own reminders; only the Test message is shown as a notification so it can be seen while the portal is open */ var d = (p && p.data) || {}; if (d.tag === 'push-test') { try { reg.showNotification(d.title || 'Flex PET', { body: d.body || '', tag: 'push-test', dir: d.lang === 'en' ? 'ltr' : 'rtl', lang: d.lang || 'ar' }); } catch (e) {} } }); } catch (e) {}
         var get = function () { return m.getToken({ vapidKey: PUSH.cfg.vapid, serviceWorkerRegistration: reg }); };
         /* "push service error": an old subscription (other key) or a busy push service; drop the old one and try once more */
         return get().catch(function (e1) {
