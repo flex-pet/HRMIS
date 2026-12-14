@@ -4608,7 +4608,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var city = bi('السويس', 'Suez');
     return '<div class="pd-hello">' + (wx ? '' : '<span class="pd-hic">' + PD_SLOT_IC[slot] + '</span>') + '<div class="hh-main"><h2>' + bi(g[0] + (na ? ' يا ' + na : ''), g[1] + (ne ? ', ' + ne : '')) + '</h2>' +
       '<div class="pd-date">' + bi(da, de) + '</div></div>' +
-      (wx ? '<div class="hh-wxbox"><span class="pd-hic">' + pdWxIcon(wx, h) + '</span><span class="hh-tl"><b>' + Math.round(wx.temp) + '°</b>' + (wd[0] ? '<em>' + bi(wd[0], wd[1]) + '</em>' : '') + '</span><small>' + city + '</small></div>' : '') + '</div>';
+      (wx ? '<div class="hh-wxbox"><span class="pd-hic">' + pdWxIcon(wx, h) + '</span><span class="hh-tl"><b>' + Math.round(wx.temp) + '°</b>' + (wd[0] ? '<em>' + bi(wd[0], wd[1]) + '</em>' : '') + '<small>' + (wd[0] ? bi('، ', ', ') : '') + city + '</small></span></div>' : '') + '</div>';
   }
   function pdItem(t) { var b = pdTabBtn(t); if (!b) return ''; var ic = b.querySelector('.ti'), lb = b.querySelector('.bi'), bd = b.querySelector('.tbadge:not(.hidden)');
     return '<button type="button" class="pd-it" data-pdgo="' + t + '">' + (ic ? ic.outerHTML : '') + (lb ? lb.outerHTML : esc(t)) + (bd ? '<span class="pd-bd">' + esc(bd.textContent) + '</span>' : '') + '</button>'; }
