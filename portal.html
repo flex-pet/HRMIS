@@ -4769,6 +4769,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   }
   function pfNav() {
     var nav = $('tabs'); if (!nav) return;
+    /* no Favorites group in the side menu (the Favorites card on the home page stays) */
+    var _h = nav.querySelector('.pd-navg[data-g="fav"]'), _w = $('pdNavFav'); if (_h) _h.remove(); if (_w) _w.remove(); return;
     var hd = nav.querySelector('.pd-navg[data-g="fav"]'), wrap = $('pdNavFav');
     if (!hd) { var dash = pdTabBtn('dash'); if (!dash) return;
       hd = document.createElement('div'); hd.className = 'pd-navg'; hd.setAttribute('data-g', 'fav'); hd.setAttribute('data-pdng', 'fav'); hd.setAttribute('role', 'button'); hd.setAttribute('tabindex', '0');
@@ -5245,8 +5247,10 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
   $('loginBtn').addEventListener('click', function () { DAYS.list = []; DAYS.me = ''; DAYS.at = 0; });
   })();
   /* one button opens or closes every card from "My day" down (My day, mobile clock-in, the app groups) */
+  function bioIsOpen() { var t = document.querySelector('[data-biotg]'); return !!(t && t.getAttribute('aria-expanded') === 'true'); }
+  function bioSet(op) { var t = document.querySelector('[data-biotg]'), body = $('bioContent'), card = $('bioCard'); if (body) body.hidden = !op; if (card) card.classList.toggle('open', op); if (t) t.setAttribute('aria-expanded', op ? 'true' : 'false'); }
   function pfaState() {
-    var anyOpen = false; try { anyOpen = localStorage.getItem('flexpet_day_open') === '1' || localStorage.getItem('flexpet_mp_open') === '1'; } catch (e) {}
+    var anyOpen = bioIsOpen(); try { anyOpen = anyOpen || localStorage.getItem('flexpet_day_open') === '1' || localStorage.getItem('flexpet_mp_open') === '1'; } catch (e) {}
     var vis = PD_GROUPS.filter(function (g) { return g.tabs.some(pdVisible); }).map(function (g) { return g.id; }), open = pdOpenList();
     return anyOpen || vis.some(function (id) { return open.indexOf(id) >= 0; });
   }
@@ -5259,18 +5263,19 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
     try { localStorage.setItem('flexpet_day_open', op ? '1' : '0'); localStorage.setItem('flexpet_mp_open', op ? '1' : '0'); } catch (e) {}
     var dc = document.querySelector('#pdDay .day-card'); if (dc) { dc.classList.toggle('day-closed', !op); var t = dc.querySelector('[data-daytg]'); if (t) t.setAttribute('aria-expanded', op ? 'true' : 'false'); }
     if (!op && MP.pending) { MP.pending = null; MP.busy = false; try { mpRender(); } catch (e) {} } else { try { mpFold(); } catch (e) {} }
+    try { bioSet(op); } catch (e) {}
     var ids = op ? PD_GROUPS.map(function (g) { return g.id; }) : []; try { localStorage.setItem(PD_OPEN_KEY, JSON.stringify(ids)); } catch (e) {}
     try { pdRender(); } catch (e) {} pfaPaint();
   }
   document.addEventListener('click', function (ev) {
     var b = ev.target && ev.target.closest && ev.target.closest('[data-pfa]'); if (b) { ev.preventDefault(); pfaSet(b.getAttribute('data-pfa') === 'open'); return; }
-    if (ev.target && ev.target.closest && ev.target.closest('[data-pdtg],[data-daytg],#pdDay .day-h,#mpCard .mph')) setTimeout(pfaPaint, 0);
+    if (ev.target && ev.target.closest && ev.target.closest('[data-pdtg],[data-daytg],[data-biotg],#pdDay .day-h,#mpCard .mph')) setTimeout(pfaPaint, 0);
   });
   var __pfaRender = pdRender;
   pdRender = function () { var r = __pfaRender.apply(this, arguments); try { pfaPaint(); } catch (e) {} return r; };
   /* side menu extras: an icon by "Menu", one button to open / close every group, and "My day" (opens it on the home page) */
   var PNX_DAY_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.4 1.8M4.6 5.6 7.4 3.4M19.4 5.6l-2.8-2.2M7.2 20.2 6 21.6M16.8 20.2l1.2 1.4"/></svg>';
-  function pnxIds() { var ids = PD_GROUPS.filter(function (g) { return g.tabs.some(pdVisible); }).map(function (g) { return g.id; }); if (pfOwner()) ids.unshift('fav'); return ids; }
+  function pnxIds() { var ids = PD_GROUPS.filter(function (g) { return g.tabs.some(pdVisible); }).map(function (g) { return g.id; }); return ids; }
   function pnxBuild() {
     var nav = $('tabs'); if (!nav || !nav.getAttribute('data-pd')) return;
     var head = nav.querySelector('.navhead');
