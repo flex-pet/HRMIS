@@ -493,8 +493,8 @@ html.app-gated .app,html.app-gated #hrBanner,html.app-gated .qtoast{visibility:h
 .fav-chip:hover{border-color:var(--brand2,#0f766e)}.fav-chip .ic{display:inline-flex;width:18px;height:18px}.fav-chip .ic svg{width:18px;height:18px}
 .fav-chip.dragging{opacity:.45}.fav-chip.over{outline:2px dashed var(--brand2,#0f766e);outline-offset:2px}
 .nav-fav-h{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;opacity:.85;padding:8px 10px 4px}
-.fav-crumb{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:transparent;color:var(--muted,#64748b);font:inherit;font-size:12px;padding:3px 9px;border-radius:8px;cursor:pointer}
-.fav-crumb svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}.fav-crumb:hover{color:#B45309;border-color:#F59E0B}.fav-crumb.on{color:#B45309;border-color:#FCD34D;background:#FFFBEB}
+.fav-crumb{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin-inline-start:6px;border:0;background:transparent;color:var(--muted,#64748b);padding:3px;border-radius:7px;cursor:pointer}.fav-crumb svg{width:18px;height:18px}
+.fav-crumb svg{fill:none;stroke:#94a3b8;stroke-width:1.9;stroke-linejoin:round}.fav-crumb:hover{background:rgba(245,158,11,.14)}.fav-crumb:hover svg{stroke:#F59E0B}.fav-crumb.on svg{fill:#FBBF24;stroke:#F59E0B}[data-theme="dark"] .fav-crumb svg{stroke:#CBD5E1}[data-theme="dark"] .fav-crumb:hover svg{stroke:#FBBF24}[data-theme="dark"] .fav-crumb.on svg{fill:#FBBF24;stroke:#FDE68A}
 .home-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:4px 0 16px}.home-top .home-hello{margin:0;flex:1 1 300px}
 .day-card{flex:0 1 440px;min-width:300px;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:10px 12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .day-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}.day-h b{font-size:14px}.day-h .day-n{flex:1;font-size:12px;color:var(--muted)}
@@ -6105,7 +6105,11 @@ function favNavHtml(){var it=favItems();if(!it.length)return '';var cur=STATE.vi
   '<div class="nav-group-items"'+(open?'':' hidden')+'>'+it.map(function(d){return '<button class="nav'+(cur===d[0]?' on':'')+'" data-act="nav" data-v="'+esc(d[0])+'"><span class="ic">'+d[2]+'</span><span>'+esc(d[1])+'</span></button>'}).join('')+'</div></section>'}
 var __navHtmlFav=navHtml;navHtml=function(){var h=__navHtmlFav.apply(this,arguments);try{return favNavHtml()+h}catch(e){return h}};
 var __crumbHtmlFav=crumbHtml;crumbHtml=function(){var h=__crumbHtmlFav.apply(this,arguments);if(!h)return h;try{var f=navFind(STATE.view);if(!f)return h;var v=f.item[0],on=favHas(v);
- return h.replace(/<\/nav>$/,'<span class="sp"></span><button type="button" class="fav-crumb'+(on?' on':'')+'" data-favv="'+esc(v)+'">'+FAV_STAR+'<span>'+esc(on?L('في المفضلة','In favorites'):L('ضيف للمفضلة','Add to favorites'))+'</span></button></nav>')}catch(e){return h}};
+ var tt=on?L('شيل من المفضلة','Remove from favorites'):L('ضيف للمفضلة','Add to favorites'),btn='<button type="button" class="fav-crumb'+(on?' on':'')+'" data-favv="'+esc(v)+'" title="'+esc(tt)+'" aria-label="'+esc(tt)+'" aria-pressed="'+(on?'true':'false')+'">'+FAV_STAR+'</button>',
+  t1='<b>'+esc(f.item[1])+'</b>',t2='>'+esc(f.item[1])+'</a>';
+ if(h.indexOf(t1)>=0)return h.replace(t1,t1+btn);
+ if(h.indexOf(t2)>=0)return h.replace(t2,t2+btn);
+ return h.replace(/<\/nav>$/,btn+'</nav>')}catch(e){return h}};
 document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closest&&ev.target.closest('[data-favv]');if(!t)return;ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();favToggle(t.getAttribute('data-favv'))},true);
 var FAV_DRAG=null;
 document.addEventListener('dragstart',function(ev){var c=ev.target&&ev.target.closest&&ev.target.closest('[data-favd]');if(!c)return;FAV_DRAG=c.getAttribute('data-favd');c.classList.add('dragging');try{ev.dataTransfer.effectAllowed='move';ev.dataTransfer.setData('text/plain',FAV_DRAG)}catch(e){}});
