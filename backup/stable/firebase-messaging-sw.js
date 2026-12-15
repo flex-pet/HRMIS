@@ -9,8 +9,15 @@ try { cfg = JSON.parse(new URL(self.location.href).searchParams.get('cfg') || '{
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
 
+function portalHome(u) {
+  /* the notification must open the portal itself, never the folder (which shows the GitHub README) */
+  u = String(u || self.registration.scope).split('#')[0];
+  var base = u.split('?')[0];
+  if (/\/$/.test(base) || !/\.html?$/i.test(base)) u = base.replace(/\/?$/, '/') + 'portal.html' + (u.indexOf('?') >= 0 ? u.slice(u.indexOf('?')) : '');
+  return u;
+}
 function taskUrl(d) {
-  var u = (d && d.url) || self.registration.scope;
+  var u = portalHome(d && d.url);
   u = u.split('#')[0];
   return d && d.id ? u + '#task=' + encodeURIComponent(d.id) : u;
 }
@@ -54,7 +61,7 @@ if (cfg && cfg.apiKey && cfg.messagingSenderId) {
     return self.registration.showNotification(d.title || 'Flex PET', {
       body: d.body || '', tag: d.tag || undefined, renotify: !!d.tag, requireInteraction: true, actions: acts,
       dir: d.lang === 'en' ? 'ltr' : 'rtl', lang: d.lang || 'ar',
-      data: { url: d.url || self.registration.scope, id: d.id || '', day: d.day || '', ak: d.ak || '', api: d.api || '', tag: d.tag || '', lang: d.lang || 'ar', title: d.title || '' }
+      data: { url: portalHome(d.url), id: d.id || '', day: d.day || '', ak: d.ak || '', api: d.api || '', tag: d.tag || '', lang: d.lang || 'ar', title: d.title || '' }
     });
   });
 }
