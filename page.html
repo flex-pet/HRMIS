@@ -21628,5 +21628,40 @@ header.top{background-color:#081a33!important}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
+<script>
+/* clickable number cards: the number opens the screen or filter behind it */
+(function(){
+  var css=document.createElement('style');
+  css.textContent='.kpi.kgo{cursor:pointer;transition:transform .12s,box-shadow .12s}.kpi.kgo:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(30,70,140,.18)}.kpi.kgo:active{transform:none}.kgo-flash{outline:3px solid #3B82D6;outline-offset:2px;transition:outline-color .6s}';
+  document.head.appendChild(css);
+  var GLOBAL=[[/سجلات الموظفين|الموظفون النشطون|Employee records|Workforce employees|Active employees/i,'emps'],[/الشواغر|الوظائف المعتمدة|Vacanc|Approved positions/i,'mpplan'],[/صافي|الرواتب|Net pay|Payroll net/i,'payengine'],[/قائمة التحقق|فحوصات|Checklist|Payroll checks/i,'payreview'],[/استثناء|Exception/i,'payexc'],[/تنبيه|Alert/i,'alerts']];
+  var HRR_MAP=[[/إجمالي|Total/i,''],[/معتمد|Approved/i,'approved'],[/منتظر|Pending/i,'pending'],[/مرفوض|Rejected/i,'rejected']];
+  function labelOf(k){var l=k.querySelector('.l');return l?l.textContent.trim():''}
+  function nextTarget(k){var row=k.closest('.kpis')||k.parentNode,n=row.nextElementSibling;
+    while(n&&!/(^|\s)(card|tw|grid|tbl)(\s|$)/.test(n.className||'')&&n.tagName!=='TABLE'&&n.tagName!=='SECTION'){n=n.nextElementSibling}
+    return n}
+  function dest(k){var l=labelOf(k),v=(typeof STATE!=='undefined'&&STATE.view)||'';
+    if(v==='hrrep'){for(var i=0;i<HRR_MAP.length;i++)if(HRR_MAP[i][0].test(l))return {t:'hrr',s:HRR_MAP[i][1]}}
+    if(v==='hrappr')return {t:'hra'};
+    if(v==='exec'||v==='dash'){for(var j=0;j<GLOBAL.length;j++)if(GLOBAL[j][0].test(l)&&typeof VIEWS!=='undefined'&&VIEWS[GLOBAL[j][1]]&&GLOBAL[j][1]!==v)return {t:'nav',v:GLOBAL[j][1]}}
+    if(nextTarget(k))return {t:'scroll'};
+    return null}
+  function flash(el){if(!el)return;try{el.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){el.scrollIntoView()}el.classList.add('kgo-flash');setTimeout(function(){el.classList.remove('kgo-flash')},1400)}
+  function decorate(){var ks=document.querySelectorAll('#main .kpi:not([data-kgo])');
+    for(var i=0;i<ks.length;i++){var k=ks[i];k.setAttribute('data-kgo','1');
+      if(k.closest('button,a,[data-act]')&&!k.closest('.kpis'))continue;
+      if(dest(k)){k.classList.add('kgo');k.setAttribute('title',(typeof L==='function'?L('اضغط لفتح التفاصيل','Click to open the details'):''));k.setAttribute('role','button');k.setAttribute('tabindex','0')}}}
+  function go(k){var d=dest(k);if(!d)return;
+    if(d.t==='hrr'){HRR.status=d.s;render();setTimeout(function(){flash(document.querySelector('#main .card:not(.kgo)'))},60);return}
+    if(d.t==='hra'){HRA.filter='pending';render();return}
+    if(d.t==='nav'){flexViewChange(d.v);return}
+    flash(nextTarget(k))}
+  document.addEventListener('click',function(ev){var k=ev.target.closest&&ev.target.closest('.kpi.kgo');if(k)go(k)});
+  document.addEventListener('keydown',function(ev){if((ev.key==='Enter'||ev.key===' ')&&ev.target.classList&&ev.target.classList.contains('kgo')){ev.preventDefault();go(ev.target)}});
+  var t=null,mo=new MutationObserver(function(){clearTimeout(t);t=setTimeout(decorate,80)});
+  function start(){var m=document.getElementById('main');if(m){mo.observe(m,{childList:true,subtree:true});decorate()}else setTimeout(start,400)}
+  start();
+})();
+</script>
 </body>
 </html>

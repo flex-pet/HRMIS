@@ -1531,6 +1531,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   }
   /* plain text in the active language */
   function L(ar, en) { return LANG === 'en' ? (en || ar) : (ar || en); }
+  window.__pt = { selectTab: function (n, f) { return selectTab(n, f); }, L: L };
   /* "ar | en" text (also what the server sends in errors): the active side only */
   function pickBi(t) {
     t = String(t == null ? '' : t);
@@ -6054,6 +6055,25 @@ html[data-theme="dark"] [style*="FFD8A8" i] *,html[data-theme="dark"] [style*="F
       .observe(document.body, { childList: true, subtree: true, characterData: true });
   };
   if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
+})();
+</script>
+<script>
+/* clickable number cards: the number opens the tab or the details behind it */
+(function(){
+  var css=document.createElement('style');
+  css.textContent='.stat.sgo{cursor:pointer;transition:transform .12s,box-shadow .12s}.stat.sgo:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(30,70,140,.18)}.sgo-flash{outline:3px solid #3B82D6;outline-offset:2px}';
+  document.head.appendChild(css);
+  var TAB={lvEnt:'mine',lvTaken:'mine',lvPend:'mine',lvBal:'new',lvCas:'new',cpBal:'mine',cpUsed:'mine',cpPend:'mine',cpAvail:'new'};
+  function idOf(s){var b=s.querySelector('b');return b&&b.id||''}
+  function nextTarget(s){var box=s.closest('.stats')||s.parentNode,n=box.nextElementSibling;while(n&&n.tagName!=='TABLE'&&!/tbl|tw|card/.test(n.className||'')&&!n.querySelector('table'))n=n.nextElementSibling;return n}
+  function flash(el){if(!el)return;try{el.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){el.scrollIntoView()}el.classList.add('sgo-flash');setTimeout(function(){el.classList.remove('sgo-flash')},1400)}
+  function decorate(){if(!window.__pt)return;document.querySelectorAll('.stat:not([data-sgo])').forEach(function(s){s.setAttribute('data-sgo','1');
+    if(TAB[idOf(s)]||(s.closest('.mpbox')&&nextTarget(s))){s.classList.add('sgo');s.setAttribute('role','button');s.setAttribute('tabindex','0');s.setAttribute('title',window.__pt.L('اضغط لفتح التفاصيل','Click to open the details'))}})}
+  function go(s){var t=TAB[idOf(s)];if(t){try{window.__pt.selectTab(t)}catch(e){}return}flash(nextTarget(s))}
+  document.addEventListener('click',function(ev){var s=ev.target.closest&&ev.target.closest('.stat.sgo');if(s)go(s)});
+  document.addEventListener('keydown',function(ev){if((ev.key==='Enter'||ev.key===' ')&&ev.target.classList&&ev.target.classList.contains('sgo')){ev.preventDefault();go(ev.target)}});
+  var tm=null,mo=new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(decorate,80)});
+  mo.observe(document.body,{childList:true,subtree:true});setTimeout(decorate,300);
 })();
 </script>
 </body>
