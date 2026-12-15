@@ -282,6 +282,9 @@ th{color:var(--muted);font-weight:600;font-size:13px}
 .chip{font-size:12px;padding:3px 10px;border-radius:999px;font-weight:700;background:#e0e7ff;color:#3730a3}
 .chip.cls{background:#ccfbf1;color:#115e59}
 .chip.plant{background:#fef3c7;color:#92400e}
+.rolebadge{position:absolute;top:10px;right:12px;z-index:2;font-size:12px;font-weight:800;letter-spacing:.2px;padding:4px 12px;border-radius:999px;color:#fff;background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 2px 8px rgba(124,58,237,.35)}
+.rolebadge[data-r="admin"]{background:linear-gradient(135deg,#0ea5e9,#2563eb);box-shadow:0 2px 8px rgba(37,99,235,.35)}
+.rolebadge[data-r="appr"]{background:linear-gradient(135deg,#10b981,#0d9488);box-shadow:0 2px 8px rgba(13,148,136,.35)}
 .day-priv{margin-top:8px;font-size:11.5px;color:#92400e;background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:5px 9px}html[data-theme="dark"] .day-priv{background:#33270f;border-color:#6b4f12;color:#fcd34d}
 #verLine{position:static;display:block;text-align:center;margin:18px auto 10px!important;padding:2px 10px;font-size:11px;color:var(--muted);opacity:.9}
 #loginVer{position:fixed;left:50%;transform:translateX(-50%);bottom:8px;margin:0!important;padding:3px 12px;white-space:nowrap;z-index:5;pointer-events:none;font-size:11px;color:#1f2937;background:rgba(255,255,255,.88);border-radius:999px}
@@ -1081,7 +1084,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 
     <!-- HOME (my profile) -->
     <div data-pane="home">
-      <div class="card pcard">
+      <div class="card pcard" style="position:relative">
+        <span id="pRole" class="rolebadge hidden"></span>
         <div class="phwrap"><div class="photo" id="pPhoto"><span id="pInit">؟</span></div>
           <div class="phact" id="phAct"><button type="button" class="phb" id="phChange"></button><button type="button" class="phb del" id="phDel" title=""></button>
             <span id="phConfirm" class="hidden"><button type="button" class="phb ok" id="phSave"></button><button type="button" class="phb" id="phCancel"></button></span><div class="small" id="phMsg"></div></div>
@@ -3997,7 +4001,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       var mg = !state.viewCode && state.manager;
       setRoleTags();
       var roleTxt = mg && (mg.isSuper ? ['سوبر أدمن', 'Super admin'] : mg.isAdmin ? ['أدمن', 'Admin'] : mg.isApprover ? ['موافق HR', 'HR approver'] : null);
-      if (roleTxt) chips += '<span class="chip plant">' + esc(pair(roleTxt[0], roleTxt[1])) + '</span>';
+      var rb = $('pRole'); if (rb) { rb.textContent = roleTxt ? pair(roleTxt[0], roleTxt[1]) : ''; rb.classList.toggle('hidden', !roleTxt); rb.setAttribute('data-r', mg && mg.isSuper ? 'super' : mg && mg.isAdmin ? 'admin' : 'appr'); }
       if (p.Dept || p.DeptAr) chips += '<span class="chip">' + esc(pair(p.DeptAr, p.Dept)) + '</span>';
       if (p.Classification) chips += '<span class="chip cls">' + esc(dict(CLASSIF, p.Classification)) + '</span>';
       chips += '<span class="chip ' + (p.Status === 'Probation' ? 'warn' : 'ok') + '">' + esc(dict(STATUS, p.Status)) + '</span>';
