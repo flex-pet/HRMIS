@@ -4249,22 +4249,34 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
            (r.Note ? '<div class="meta">' + esc(L('ملاحظة HR', 'HR note')) + ': ' + esc(r.Note) + '</div>' : '') +
            stepsHtml(r) + thBtn('Requests', r.ReqID) + reqActs(r, 'Requests') + '</div>';
   }
+  function rosMineCard(s) {
+    var st = { Pending: ['تحت المراجعة عند HR', 'Under HR review', 'Pending'], Approved: ['اتعتمد', 'Approved', 'Approved'], Rejected: ['اترفض', 'Rejected', 'Rejected'], Withdrawn: ['اتسحب', 'Withdrawn', 'Withdrawn'] }[s.Status] || [s.Status, s.Status, ''];
+    return '<div class="req"><div class="top"><b>' + esc((s.Kind === 'Plan' ? L('جدول عمل', 'Work schedule') : L('تعديل جدول عمل', 'Schedule change')) + ' · ' + s.Period + ' · ' + s.Codes.length + ' ' + L('موظف', 'employees')) + '</b><span class="badge b-' + st[2] + '">' + bi(st[0], st[1]) + '</span></div>' +
+      '<div class="meta">' + esc(dmy(String(s.SubmittedAt).slice(0, 10))) + '</div>' + (s.Note ? '<div class="meta">' + esc(s.Note) + '</div>' : '') + (s.HRNote ? '<div class="meta">' + esc(L('ملاحظة HR: ', 'HR note: ') + s.HRNote) + '</div>' : '') +
+      (s.Status === 'Pending' ? '<div class="req-acts"><button type="button" class="sec" data-rosmw="' + esc(s.RosterID) + '">' + bi('سحب', 'Withdraw') + '</button></div>' : '') + '</div>';
+  }
   function loadRequests() {
     $('reqList').innerHTML = loadingHtml();
     var isMgr = !!(state.manager && state.manager.isManager);
-    Promise.all([api('requests'), isMgr ? api('mgrMine').catch(function () { return { rows: [] }; }) : Promise.resolve({ rows: [] })]).then(function (res) {
-      var all = res[0].rows.map(function (r) { return { src: 'Requests', r: r }; }).concat(res[1].rows.map(function (r) { return { src: 'MgrRequests', r: r }; }));
+    Promise.all([api('requests'), isMgr ? api('mgrMine').catch(function () { return { rows: [] }; }) : Promise.resolve({ rows: [] }), isMgr ? api('rosterSent').catch(function () { return { rows: [] }; }) : Promise.resolve({ rows: [] })]).then(function (res) {
+      var all = res[0].rows.map(function (r) { return { src: 'Requests', r: r }; }).concat(res[1].rows.map(function (r) { return { src: 'MgrRequests', r: r }; })).concat((res[2].rows || []).map(function (r) { return { src: 'Rosters', r: r }; }));
       all.sort(function (a, b) { return a.r.SubmittedAt < b.r.SubmittedAt ? 1 : -1; });
       state.myReqs = {};
       all.forEach(function (x) { state.myReqs[x.src + '|' + x.r.ReqID] = x; });
       if (!all.length) { $('reqList').innerHTML = '<p class="small">' + biText('مفيش طلبات لسه. | No requests yet.') + '</p>'; return; }
-      $('reqList').innerHTML = all.map(function (x) { return x.src === 'Requests' ? reqCardHtml(x.r) : mgrCard(x.r, false, reqActs(x.r, 'MgrRequests')); }).join('');
+      $('reqList').innerHTML = all.map(function (x) { return x.src === 'Requests' ? reqCardHtml(x.r) : x.src === 'Rosters' ? rosMineCard(x.r) : mgrCard(x.r, false, reqActs(x.r, 'MgrRequests')); }).join('');
     }).catch(function (e) {
       if (!handleError(e)) $('reqList').innerHTML = errHtml(e);
     });
   }
   $('reqList').addEventListener('click', function (ev) {
     var b = ev.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-rosmw')) {
+      if (!window.confirm(L('سحب الطلب؟', 'Withdraw the request?'))) return;
+      b.disabled = true;
+      api('rosterWithdraw', { request: { id: b.getAttribute('data-rosmw') } }).then(function () { loadRequests(); msg($('reqMsg'), 'تم سحب الطلب | Request withdrawn', 'ok'); }).catch(function (e) { if (!handleError(e)) { msg($('reqMsg'), e.message, 'err'); loadRequests(); } });
+      return;
+    }
     var key = b.getAttribute('data-redit') || b.getAttribute('data-rwd') || b.getAttribute('data-rask') || b.getAttribute('data-rasksend');
     if (!key) return;
     var x = (state.myReqs || {})[key]; if (!x) return;
