@@ -1415,6 +1415,13 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <div id="hrMsg" style="margin-top:8px"></div>
         <div id="hrList"><p class="small">جاري التحميل... | Loading...</p></div>
       </div>
+      <div class="card hidden" id="fbAdmCard">
+        <h2><span class="bi line"><span class="a">الشكاوي والمقترحات</span><span class="e">Complaints &amp; suggestions</span></span></h2>
+        <p class="small bi"><span class="a">اقرأ وردّ وغيّر الحالة. الموظف بيوصله إشعار بالرد (إلا المجهولة، بتتابع برقم المتابعة). للأدمن بس.</span><span class="e">Read, reply and set the status. The employee is notified of the reply (anonymous ones are followed by tracking number). Admin only.</span></p>
+        <select id="fbAdmFilter"><option value="open">الجديد والمفتوح | New and open</option><option value="closed">تم الرد / مغلق | Replied / closed</option><option value="all">الكل | All</option></select>
+        <div id="fbAdmMsg" style="margin-top:8px"></div>
+        <div id="fbAdmList"></div>
+      </div>
       <div class="card hidden" id="apprCard">
         <h2><span class="bi line"><span class="a">الصلاحيات</span><span class="e">Permissions</span></span></h2>
         <p class="small bi"><span class="a">اختار مين يوافق على طلبات HR، وعلى أنهي أنواع وإدارات. للأدمن بس.</span><span class="e">Choose who may give HR's decision, for which request types and departments. Admin only.</span></p>
@@ -3347,9 +3354,45 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var adm = state.manager && state.manager.isAdmin;
     $('apprCard').classList.toggle('hidden', !adm);
     $('impCard').classList.toggle('hidden', !adm);
-    if (adm) loadAppr();
+    $('fbAdmCard').classList.toggle('hidden', !adm);
+    if (adm) { loadAppr(); loadFbAdm(); }
   }
   $('hrFilter').addEventListener('change', renderHr);
+
+  /* ----- HR: reply to complaints and suggestions ----- */
+  function fbAdmCard(r) {
+    var st = FB_STATUS[r.Status] || [r.Status, r.Status], id = esc(r.FbID);
+    var cur = (r.Status === 'Read' || r.Status === 'InProgress') ? 'InReview' : (r.Status || 'New');
+    var opts = ['New', 'InReview', 'Replied', 'Closed'].map(function (k) { return '<option value="' + k + '"' + (cur === k ? ' selected' : '') + '>' + esc(pair(FB_STATUS[k][0], FB_STATUS[k][1])) + '</option>'; }).join('');
+    return '<div class="req"><div class="top"><b>' + esc((r.Kind === 'Suggestion' ? L('اقتراح', 'Suggestion') : L('شكوى', 'Complaint')) + ' · ' + r.Subject) + '</b><span class="fbst">' + esc(pair(st[0], st[1])) + '</span></div>' +
+      '<div class="meta">' + esc(dmy(String(r.SubmittedAt).slice(0, 10)) + ' · ' + (r.Anonymous ? L('مجهول', 'Anonymous') : (r.EmpName || '') + ' (' + (r.EmpCode || '') + ')' + (r.Dept ? ' · ' + r.Dept : '')) + ' · ' + L('رقم المتابعة', 'Tracking no.') + ': ' + r.FbID) + '</div>' +
+      '<div class="meta">' + esc(r.Details) + '</div>' +
+      '<select data-fbf="st" data-fb="' + id + '" style="margin-top:6px">' + opts + '</select>' +
+      '<textarea data-fbf="rp" data-fb="' + id + '" rows="2" maxlength="1500" placeholder="' + esc(L('اكتب الرد للموظف', 'Write the reply')) + '" style="margin-top:6px">' + esc(r.Reply || '') + '</textarea>' +
+      '<div class="req-acts"><button type="button" data-fbsave="' + id + '">' + bi('حفظ الرد', 'Save reply') + '</button></div></div>';
+  }
+  function renderFbAdm() {
+    var d = state.fbAdm || { rows: [] }, f = $('fbAdmFilter').value || 'open';
+    var rows = d.rows.filter(function (r) { var closed = r.Status === 'Closed' || r.Status === 'Replied'; return f === 'all' || (f === 'open' ? !closed : closed); });
+    $('fbAdmList').innerHTML = rows.length ? rows.map(fbAdmCard).join('') : '<p class="small">' + biText('مفيش حاجة هنا. | Nothing here.') + '</p>';
+  }
+  function loadFbAdm() {
+    $('fbAdmList').innerHTML = loadingHtml();
+    api('feedbackInbox').then(function (j) { state.fbAdm = j; renderFbAdm(); })
+      .catch(function (e) { if (!handleError(e)) $('fbAdmList').innerHTML = errHtml(e); });
+  }
+  $('fbAdmFilter').addEventListener('change', renderFbAdm);
+  $('fbAdmList').addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('button[data-fbsave]'); if (!b) return;
+    var id = b.getAttribute('data-fbsave'), box = b.closest('.req');
+    var st = box.querySelector('[data-fbf="st"]').value, rp = box.querySelector('[data-fbf="rp"]').value.trim();
+    if (st === 'Replied' && !rp) { msg($('fbAdmMsg'), 'اكتب الرد الأول | Write the reply first', 'err'); return; }
+    b.disabled = true; msg($('fbAdmMsg'), '', '');
+    api('feedbackReply', { request: { id: id, status: st, reply: rp } }).then(function (j) {
+      (state.fbAdm.rows || []).forEach(function (r) { if (r.FbID === id) { r.Status = j.row.Status; r.Reply = j.row.Reply; } });
+      renderFbAdm(); msg($('fbAdmMsg'), 'تم حفظ الرد | Reply saved', 'ok');
+    }).catch(function (e) { b.disabled = false; if (!handleError(e)) msg($('fbAdmMsg'), e.message, 'err'); });
+  });
 
   /* ----- my documents ----- */
   function fmtSize(n) { n = +n || 0; return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
