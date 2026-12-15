@@ -6512,7 +6512,7 @@ function dayFormHtml(t,opts){t=t||{};opts=opts||{};var r=t.rep||{type:'once'},e=
   '<div class="day-err" id="dy_err"></div>'+
   '<div class="day-act">'+(ro?'':'<button type="button" class="ebtn" data-dayact="save">'+esc(L('حفظ','Save'))+'</button>')+
   (t.id&&!ro?'<button type="button" class="mini" data-dayact="pause" data-id="'+esc(t.id)+'">'+esc(t.paused?L('شغّلها تاني','Resume'):L('إيقاف مؤقت','Pause'))+'</button><button type="button" class="mini day-del" data-dayact="del" data-id="'+esc(t.id)+'">'+esc(L('حذف','Delete'))+'</button>':'')+
-  (daySrvOn()&&!ro?'<span class="day-where">'+esc(L('بتتحفظ على السيرفر وتظهر لك من أي جهاز','Saved on the server, shows on any device')+' · '+L('المهام اللي بتعملها لنفسك بتظهر لك إنت بس، مديرك وHR مش بيشوفوها (غير اللي اتكلّفت بيها منهم)','Tasks you make for yourself are visible only to you; your manager and HR do not see them (only tasks assigned to you by them)'))+'</span>':'')+'</div></div>';
+  '</div></div>';
  return h}
 function dayFormReset(){var f=document.querySelector('.day-f');if(!f)return;f.querySelectorAll('select').forEach(function(x){var o=x.querySelector('option[selected]')||x.options[0];if(o)x.value=o.value});f.querySelectorAll('input').forEach(function(x){if(x.type==='checkbox')x.checked=x.hasAttribute('checked');else x.value=x.getAttribute('value')||''});
  if(f.querySelector('.day-ro'))f.querySelectorAll('input,select').forEach(function(x){x.disabled=true})}
