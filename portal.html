@@ -1427,20 +1427,6 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <div id="hrMsg" style="margin-top:8px"></div>
         <div id="hrList"><p class="small">جاري التحميل... | Loading...</p></div>
       </div>
-      <div class="card hidden" id="svAdmCard">
-        <h2><span class="bi line"><span class="a">نتائج الاستبيانات والاختبارات</span><span class="e">Survey &amp; quiz results</span></span></h2>
-        <p class="small bi"><span class="a">اختار استبيان أو اختبار تشوف نتايجه. للأدمن بس. الإنشاء والتعديل من برنامج HR.</span><span class="e">Pick a survey or quiz to see its results. Admin only. Creating and editing stay in the HR program.</span></p>
-        <div id="svAdmMsg" style="margin-top:8px"></div>
-        <div id="svAdmList"></div>
-        <div id="svAdmRes"></div>
-      </div>
-      <div class="card hidden" id="fbAdmCard">
-        <h2><span class="bi line"><span class="a">الشكاوي والمقترحات</span><span class="e">Complaints &amp; suggestions</span></span></h2>
-        <p class="small bi"><span class="a">اقرأ وردّ وغيّر الحالة. الموظف بيوصله إشعار بالرد (إلا المجهولة، بتتابع برقم المتابعة). للأدمن بس.</span><span class="e">Read, reply and set the status. The employee is notified of the reply (anonymous ones are followed by tracking number). Admin only.</span></p>
-        <select id="fbAdmFilter"><option value="open">الجديد والمفتوح | New and open</option><option value="closed">تم الرد / مغلق | Replied / closed</option><option value="all">الكل | All</option></select>
-        <div id="fbAdmMsg" style="margin-top:8px"></div>
-        <div id="fbAdmList"></div>
-      </div>
       <div class="card hidden" id="apprCard">
         <h2><span class="bi line"><span class="a">الصلاحيات</span><span class="e">Permissions</span></span></h2>
         <p class="small bi"><span class="a">اختار مين يوافق على طلبات HR، وعلى أنهي أنواع وإدارات. للأدمن بس.</span><span class="e">Choose who may give HR's decision, for which request types and departments. Admin only.</span></p>
@@ -3375,19 +3361,15 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     $('apprCard').classList.toggle('hidden', !adm);
     $('impCard').classList.toggle('hidden', !adm);
     var cfb = state.manager && (state.manager.isAdmin || state.manager.canFb), csv = state.manager && (state.manager.isAdmin || state.manager.canSv);
-    $('fbAdmCard').classList.toggle('hidden', !cfb);
-    $('svAdmCard').classList.toggle('hidden', !csv);
     $('fbTabCard').classList.toggle('hidden', !cfb);
     $('svTabCard').classList.toggle('hidden', !csv);
     if (adm) loadAppr();
-    if (cfb) loadFbAdm();
-    if (csv) loadSvAdm();
   }
   $('hrFilter').addEventListener('change', renderHr);
 
   /* ----- HR: survey, poll and quiz results ----- */
   var SV_STATE = { active: ['شغال', 'Running'], scheduled: ['لسه ما بدأش', 'Scheduled'], ended: ['انتهى', 'Ended'], off: ['موقوف', 'Off'] };
-  var SV_T = [{ list: 'svAdmList', res: 'svAdmRes', msg: 'svAdmMsg' }, { list: 'svTabList', res: 'svTabRes', msg: 'svTabMsg' }];
+  var SV_T = [{ list: 'svTabList', res: 'svTabRes', msg: 'svTabMsg' }];
   function loadSvAdm() {
     SV_T.forEach(function (t) { $(t.list).innerHTML = loadingHtml(); $(t.res).innerHTML = ''; });
     api('svList').then(function (j) {
@@ -3451,7 +3433,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       '<textarea data-fbf="rp" data-fb="' + id + '" rows="2" maxlength="1500" placeholder="' + esc(L('اكتب الرد للموظف', 'Write the reply')) + '" style="margin-top:6px">' + esc(r.Reply || '') + '</textarea>' +
       '<div class="req-acts"><button type="button" data-fbsave="' + id + '">' + bi('حفظ الرد', 'Save reply') + '</button></div></div>';
   }
-  var FB_T = [{ list: 'fbAdmList', filter: 'fbAdmFilter', msg: 'fbAdmMsg' }, { list: 'fbTabList', filter: 'fbTabFilter', msg: 'fbTabMsg' }];
+  var FB_T = [{ list: 'fbTabList', filter: 'fbTabFilter', msg: 'fbTabMsg' }];
   function renderFbAdm() {
     var d = state.fbAdm || { rows: [] };
     FB_T.forEach(function (t) {
