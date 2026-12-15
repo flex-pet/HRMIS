@@ -282,6 +282,10 @@ th{color:var(--muted);font-weight:600;font-size:13px}
 .chip{font-size:12px;padding:3px 10px;border-radius:999px;font-weight:700;background:#e0e7ff;color:#3730a3}
 .chip.cls{background:#ccfbf1;color:#115e59}
 .chip.plant{background:#fef3c7;color:#92400e}
+.rolebadge{position:absolute;top:10px;right:12px;z-index:2;font-size:12px;font-weight:800;letter-spacing:.2px;padding:4px 12px;border-radius:999px;color:#fff;background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 2px 8px rgba(124,58,237,.35)}
+.rolebadge[data-r="admin"]{background:linear-gradient(135deg,#0ea5e9,#2563eb);box-shadow:0 2px 8px rgba(37,99,235,.35)}
+.rolebadge[data-r="mgr"]{background:linear-gradient(135deg,#f97316,#ea580c);box-shadow:0 2px 8px rgba(234,88,12,.35)}
+.rolebadge[data-r="appr"]{background:linear-gradient(135deg,#10b981,#0d9488);box-shadow:0 2px 8px rgba(13,148,136,.35)}
 .day-priv{margin-top:8px;font-size:11.5px;color:#92400e;background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:5px 9px}html[data-theme="dark"] .day-priv{background:#33270f;border-color:#6b4f12;color:#fcd34d}
 #verLine{position:static;display:block;text-align:center;margin:18px auto 10px!important;padding:2px 10px;font-size:11px;color:var(--muted);opacity:.9}
 #loginVer{position:fixed;left:50%;transform:translateX(-50%);bottom:8px;margin:0!important;padding:3px 12px;white-space:nowrap;z-index:5;pointer-events:none;font-size:11px;color:#1f2937;background:rgba(255,255,255,.88);border-radius:999px}
@@ -317,7 +321,9 @@ body.viewing #tabs,body.viewing #bioCard{display:none !important}
 .note{padding:10px 12px;border-bottom:1px solid #eef1f6;cursor:pointer;font-size:14px}
 .note.unread{background:#eff6ff;font-weight:600}
 .note .nt{font-size:11px;color:var(--muted);margin-top:3px;font-weight:400}
-.fbst{font-size:12px;padding:2px 8px;border-radius:999px;background:#e5e7eb}
+.fbst{font-size:12px;padding:2px 8px;border-radius:999px;background:#e5e7eb;font-weight:700}
+.fbst[data-s="New"]{background:#dbeafe;color:#1e40af}.fbst[data-s="InReview"]{background:#fef3c7;color:#92400e}.fbst[data-s="Replied"]{background:#dcfce7;color:#166534}.fbst[data-s="Closed"]{background:#e5e7eb;color:#374151}
+.fbst[data-s="active"]{background:#dcfce7;color:#166534}.fbst[data-s="scheduled"]{background:#dbeafe;color:#1e40af}.fbst[data-s="ended"]{background:#e5e7eb;color:#374151}.fbst[data-s="off"]{background:#fee2e2;color:#991b1b}
 .srow{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px;background:#fff;cursor:pointer}
 .srow .meta{font-size:13px;color:var(--muted);margin-top:2px}
 .center{text-align:center}
@@ -529,6 +535,7 @@ html[data-theme="dark"] #notePanel .nh{background:#1c1c1c}
 html[data-theme="dark"] .note{border-bottom:1px solid #39414e}
 html[data-theme="dark"] .note.unread{background:#0f1e32}
 html[data-theme="dark"] .fbst{background:#26282c}
+html[data-theme="dark"] .fbst[data-s="New"],html[data-theme="dark"] .fbst[data-s="scheduled"]{background:#1e3a5f;color:#bfdbfe}html[data-theme="dark"] .fbst[data-s="InReview"]{background:#4a3a10;color:#fde68a}html[data-theme="dark"] .fbst[data-s="Replied"],html[data-theme="dark"] .fbst[data-s="active"]{background:#14391f;color:#bbf7d0}html[data-theme="dark"] .fbst[data-s="Closed"],html[data-theme="dark"] .fbst[data-s="ended"]{background:#2f3237;color:#d1d5db}html[data-theme="dark"] .fbst[data-s="off"]{background:#4a1d1d;color:#fecaca}
 html[data-theme="dark"] .srow{background:#1c1c1c}
 html[data-theme="dark"] .org .node{background:#181f26}
 html[data-theme="dark"] .org .node.me{background:#133123;border-color:#428c6f}
@@ -1078,7 +1085,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 
     <!-- HOME (my profile) -->
     <div data-pane="home">
-      <div class="card pcard">
+      <div class="card pcard" style="position:relative">
+        <span id="pRole" class="rolebadge hidden"></span>
         <div class="phwrap"><div class="photo" id="pPhoto"><span id="pInit">؟</span></div>
           <div class="phact" id="phAct"><button type="button" class="phb" id="phChange"></button><button type="button" class="phb del" id="phDel" title=""></button>
             <span id="phConfirm" class="hidden"><button type="button" class="phb ok" id="phSave"></button><button type="button" class="phb" id="phCancel"></button></span><div class="small" id="phMsg"></div></div>
@@ -1285,6 +1293,12 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <div id="svMsg"></div>
         <div id="svList"><p class="small">جاري التحميل... | Loading...</p></div>
       </div>
+      <div class="card hidden" id="svTabCard">
+        <h2><span class="bi line"><span class="a">نتائج الاستبيانات والاختبارات</span><span class="e">Survey &amp; quiz results</span></span> <span class="chip plant roleTag"></span></h2>
+        <div id="svTabMsg" style="margin-top:8px"></div>
+        <div id="svTabList"></div>
+        <div id="svTabRes"></div>
+      </div>
     </div>
 
     <!-- COMPLAINTS & SUGGESTIONS (everyone) -->
@@ -1306,6 +1320,12 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       <div class="card">
         <h2><span class="bi line"><span class="a">مراسلاتي</span><span class="e">My messages</span></span></h2>
         <div id="fList"><p class="small">جاري التحميل... | Loading...</p></div>
+      </div>
+      <div class="card hidden" id="fbTabCard">
+        <h2><span class="bi line"><span class="a">كل الشكاوي والمقترحات</span><span class="e">All complaints &amp; suggestions</span></span> <span class="chip plant roleTag"></span></h2>
+        <select id="fbTabFilter"><option value="open">الجديد والمفتوح | New and open</option><option value="closed">تم الرد / مغلق | Replied / closed</option><option value="all">الكل | All</option></select>
+        <div id="fbTabMsg" style="margin-top:8px"></div>
+        <div id="fbTabList"></div>
       </div>
     </div>
 
@@ -1415,20 +1435,6 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <div id="hrMsg" style="margin-top:8px"></div>
         <div id="hrList"><p class="small">جاري التحميل... | Loading...</p></div>
       </div>
-      <div class="card hidden" id="svAdmCard">
-        <h2><span class="bi line"><span class="a">نتائج الاستبيانات والاختبارات</span><span class="e">Survey &amp; quiz results</span></span></h2>
-        <p class="small bi"><span class="a">اختار استبيان أو اختبار تشوف نتايجه. للأدمن بس. الإنشاء والتعديل من برنامج HR.</span><span class="e">Pick a survey or quiz to see its results. Admin only. Creating and editing stay in the HR program.</span></p>
-        <div id="svAdmMsg" style="margin-top:8px"></div>
-        <div id="svAdmList"></div>
-        <div id="svAdmRes"></div>
-      </div>
-      <div class="card hidden" id="fbAdmCard">
-        <h2><span class="bi line"><span class="a">الشكاوي والمقترحات</span><span class="e">Complaints &amp; suggestions</span></span></h2>
-        <p class="small bi"><span class="a">اقرأ وردّ وغيّر الحالة. الموظف بيوصله إشعار بالرد (إلا المجهولة، بتتابع برقم المتابعة). للأدمن بس.</span><span class="e">Read, reply and set the status. The employee is notified of the reply (anonymous ones are followed by tracking number). Admin only.</span></p>
-        <select id="fbAdmFilter"><option value="open">الجديد والمفتوح | New and open</option><option value="closed">تم الرد / مغلق | Replied / closed</option><option value="all">الكل | All</option></select>
-        <div id="fbAdmMsg" style="margin-top:8px"></div>
-        <div id="fbAdmList"></div>
-      </div>
       <div class="card hidden" id="apprCard">
         <h2><span class="bi line"><span class="a">الصلاحيات</span><span class="e">Permissions</span></span></h2>
         <p class="small bi"><span class="a">اختار مين يوافق على طلبات HR، وعلى أنهي أنواع وإدارات. للأدمن بس.</span><span class="e">Choose who may give HR's decision, for which request types and departments. Admin only.</span></p>
@@ -1519,6 +1525,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   }
   /* plain text in the active language */
   function L(ar, en) { return LANG === 'en' ? (en || ar) : (ar || en); }
+  window.__pt = { selectTab: function (n, f) { return selectTab(n, f); }, L: L };
   /* "ar | en" text (also what the server sends in errors): the active side only */
   function pickBi(t) {
     t = String(t == null ? '' : t);
@@ -1888,7 +1895,12 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   $('navOverlay').addEventListener('click', closeMenu);
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeMenu(); });
 
+  function setRoleTags() {
+    var mg = state.manager, t = mg && (mg.isSuper ? ['سوبر أدمن', 'Super admin'] : mg.isAdmin ? ['أدمن', 'Admin'] : (mg.canFb || mg.canSv || mg.isApprover) ? ['موافق HR', 'HR approver'] : null);
+    document.querySelectorAll('.roleTag').forEach(function (e) { e.textContent = t ? pair(t[0], t[1]) : ''; e.classList.toggle('hidden', !t); });
+  }
   function selectTab(name, force) {
+    setRoleTags();
     closeMenu();
     if (name !== 'new' && state.editing) endEdit();
     if (name !== 'mgr' && state.mEditing) endMgrEdit();
@@ -1904,8 +1916,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (name === 'staff') loadStaff();
     if (name === 'mgr') loadMgr();
     if (name === 'hr') loadHr();
-    if (name === 'fb') loadFb();
-    if (name === 'sv') loadSurveys();
+    if (name === 'fb') { loadFb(); if (state.manager && (state.manager.isAdmin || state.manager.canFb)) { $('fbTabCard').classList.remove('hidden'); loadFbAdm(); } }
+    if (name === 'sv') { loadSurveys(); if (state.manager && (state.manager.isAdmin || state.manager.canSv)) { $('svTabCard').classList.remove('hidden'); loadSvAdm(); } }
     if (name === 'ros') loadRoster();
     if (state.token && (force || Date.now() - (state.notesAt || 0) > 45000)) loadNotes();
     if (name === 'new') loadTypes();
@@ -2955,7 +2967,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var isMgr = ref.charAt(0) === 'M', tab = '';
     if (kind === 'new-for-manager') tab = isMgr ? 'mgr' : 'team';
     else if (/^(manager-|hr-)/.test(kind)) tab = isMgr ? 'mgr' : 'mine';
-    else if (kind === 'fb-reply') tab = 'fb';
+    else if (kind === 'fb-reply' || kind === 'fb-new') tab = 'fb';
     else if (kind === 'survey') tab = 'sv';
     else if (kind === 'asset' && !state.viewCode) { $('notePanel').classList.add('hidden'); api('notesRead', { ids: [id] }).then(loadNotes).catch(function () {}); selectTab('home'); selectPTab('a', true); return; }
     api('notesRead', { ids: [id] }).then(loadNotes).catch(function () {});
@@ -2970,7 +2982,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function saveAnonId(id) { try { var a = anonIds(); a.unshift(id); localStorage.setItem('flexpet_anon_ids', JSON.stringify(a.slice(0, 30))); } catch (e) {} }
   function fbCard(r) {
     var st = FB_STATUS[r.Status] || [r.Status, r.Status];
-    return '<div class="req"><div class="top"><b>' + esc((r.Kind === 'Suggestion' ? L('اقتراح', 'Suggestion') : L('شكوى', 'Complaint')) + ' · ' + r.Subject) + '</b><span class="fbst">' + esc(pair(st[0], st[1])) + '</span></div>' +
+    return '<div class="req"><div class="top"><b>' + esc((r.Kind === 'Suggestion' ? L('اقتراح', 'Suggestion') : L('شكوى', 'Complaint')) + ' · ' + r.Subject) + '</b><span class="fbst" data-s="' + esc(r.Status) + '">' + esc(pair(st[0], st[1])) + '</span></div>' +
       '<div class="meta">' + esc(L('رقم المتابعة', 'Tracking no.') + ': ' + r.FbID + (r.Anonymous ? ' · ' + L('مجهول', 'anonymous') : '')) + '</div>' +
       '<div class="meta">' + esc(r.Details) + '</div>' +
       (r.Reply ? '<div class="meta" style="color:var(--ok)"><b>' + esc(L('رد HR', 'HR reply')) + ':</b> ' + esc(r.Reply) + '</div>' : '') + '</div>';
@@ -3311,7 +3323,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 
   /* ----- HR approvals (final decision) and the admin's permissions ----- */
 
-  var APPR_TYPE_LBL = { Leave: ['إجازة', 'Leave'], Permission: ['إذن', 'Permission'], Mission: ['مأمورية', 'Mission'], Letter: ['خطاب HR', 'HR letter'], MissingPunch: ['بصمة مفقودة', 'Missing punch'], Hiring: ['طلب توظيف', 'Hiring request'], Overtime: ['تكليف بعمل إضافي', 'Overtime assignment'], Action: ['إجراء إداري', 'HR action'], Experience: ['خبرة سابقة', 'Previous experience'], Profile: ['تعديل بيانات شخصية', 'Personal data change'] };
+  var APPR_TYPE_LBL = { Leave: ['إجازة', 'Leave'], Permission: ['إذن', 'Permission'], Mission: ['مأمورية', 'Mission'], Letter: ['خطاب HR', 'HR letter'], MissingPunch: ['بصمة مفقودة', 'Missing punch'], Hiring: ['طلب توظيف', 'Hiring request'], Overtime: ['تكليف بعمل إضافي', 'Overtime assignment'], Action: ['إجراء إداري', 'HR action'], Experience: ['خبرة سابقة', 'Previous experience'], Profile: ['تعديل بيانات شخصية', 'Personal data change'], Roster: ['جدول عمل', 'Work schedule'], FeedbackReply: ['الرد على الشكاوي والمقترحات', 'Reply to complaints & suggestions'], SurveyResults: ['نتائج الاستبيانات والاختبارات', 'Survey & quiz results'] };
   function apprTypeName(t) { var m = APPR_TYPE_LBL[t]; return m ? pair(m[0], m[1]) : t; }
 
   function hrCard(r) {
@@ -3361,25 +3373,28 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var adm = state.manager && state.manager.isAdmin;
     $('apprCard').classList.toggle('hidden', !adm);
     $('impCard').classList.toggle('hidden', !adm);
-    $('fbAdmCard').classList.toggle('hidden', !adm);
-    $('svAdmCard').classList.toggle('hidden', !adm);
-    if (adm) { loadAppr(); loadFbAdm(); loadSvAdm(); }
+    var cfb = state.manager && (state.manager.isAdmin || state.manager.canFb), csv = state.manager && (state.manager.isAdmin || state.manager.canSv);
+    $('fbTabCard').classList.toggle('hidden', !cfb);
+    $('svTabCard').classList.toggle('hidden', !csv);
+    if (adm) loadAppr();
   }
   $('hrFilter').addEventListener('change', renderHr);
 
   /* ----- HR: survey, poll and quiz results ----- */
   var SV_STATE = { active: ['شغال', 'Running'], scheduled: ['لسه ما بدأش', 'Scheduled'], ended: ['انتهى', 'Ended'], off: ['موقوف', 'Off'] };
+  var SV_T = [{ list: 'svTabList', res: 'svTabRes', msg: 'svTabMsg' }];
   function loadSvAdm() {
-    $('svAdmList').innerHTML = loadingHtml(); $('svAdmRes').innerHTML = '';
+    SV_T.forEach(function (t) { $(t.list).innerHTML = loadingHtml(); $(t.res).innerHTML = ''; });
     api('svList').then(function (j) {
       state.svAdm = j;
-      $('svAdmList').innerHTML = j.rows.length ? j.rows.map(function (s) {
+      var html = j.rows.length ? j.rows.map(function (s) {
         var k = SV_KIND[s.Kind] || [s.Kind, s.Kind], st = SV_STATE[s.State] || [s.State, s.State];
-        return '<div class="req"><div class="top"><b>' + esc(pickBi(s.Title)) + '</b><span class="fbst">' + esc(pair(st[0], st[1])) + '</span></div>' +
+        return '<div class="req"><div class="top"><b>' + esc(pickBi(s.Title)) + '</b><span class="fbst" data-s="' + esc(s.State) + '">' + esc(pair(st[0], st[1])) + '</span></div>' +
           '<div class="meta">' + esc(pair(k[0], k[1]) + ' · ' + L('جاوبوا', 'Answered') + ' ' + s.Answers + ' / ' + s.Targeted + (s.Anonymous ? ' · ' + L('مجهول', 'anonymous') : '')) + '</div>' +
           '<div class="req-acts"><button type="button" class="sec" data-svres="' + esc(s.SurveyID) + '">' + bi('النتائج', 'Results') + '</button></div></div>';
       }).join('') : '<p class="small">' + biText('مفيش استبيانات لسه. | No surveys yet.') + '</p>';
-    }).catch(function (e) { if (!handleError(e)) $('svAdmList').innerHTML = errHtml(e); });
+      SV_T.forEach(function (t) { $(t.list).innerHTML = html; });
+    }).catch(function (e) { if (!handleError(e)) SV_T.forEach(function (t) { $(t.list).innerHTML = errHtml(e); }); });
   }
   function svAdmResHtml(R) {
     var S = R.survey, quiz = S.Kind === 'Quiz', n = R.rows.length;
@@ -3409,12 +3424,14 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (S.Anonymous) h += '<div class="small">' + biText('الاستبيان مجهول: مفيش أسماء. | Anonymous survey: no names.') + '</div>';
     return h;
   }
-  $('svAdmList').addEventListener('click', function (ev) {
-    var b = ev.target.closest && ev.target.closest('button[data-svres]'); if (!b) return;
-    b.disabled = true; msg($('svAdmMsg'), '', '');
-    api('svResults', { request: { id: b.getAttribute('data-svres') } }).then(function (j) {
-      b.disabled = false; $('svAdmRes').innerHTML = svAdmResHtml(j); $('svAdmRes').scrollIntoView({ block: 'start', behavior: 'smooth' });
-    }).catch(function (e) { b.disabled = false; if (!handleError(e)) msg($('svAdmMsg'), e.message, 'err'); });
+  SV_T.forEach(function (t) {
+    $(t.list).addEventListener('click', function (ev) {
+      var b = ev.target.closest && ev.target.closest('button[data-svres]'); if (!b) return;
+      b.disabled = true; msg($(t.msg), '', '');
+      api('svResults', { request: { id: b.getAttribute('data-svres') } }).then(function (j) {
+        b.disabled = false; $(t.res).innerHTML = svAdmResHtml(j); $(t.res).scrollIntoView({ block: 'start', behavior: 'smooth' });
+      }).catch(function (e) { b.disabled = false; if (!handleError(e)) msg($(t.msg), e.message, 'err'); });
+    });
   });
 
   /* ----- HR: reply to complaints and suggestions ----- */
@@ -3422,34 +3439,40 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var st = FB_STATUS[r.Status] || [r.Status, r.Status], id = esc(r.FbID);
     var cur = (r.Status === 'Read' || r.Status === 'InProgress') ? 'InReview' : (r.Status || 'New');
     var opts = ['New', 'InReview', 'Replied', 'Closed'].map(function (k) { return '<option value="' + k + '"' + (cur === k ? ' selected' : '') + '>' + esc(pair(FB_STATUS[k][0], FB_STATUS[k][1])) + '</option>'; }).join('');
-    return '<div class="req"><div class="top"><b>' + esc((r.Kind === 'Suggestion' ? L('اقتراح', 'Suggestion') : L('شكوى', 'Complaint')) + ' · ' + r.Subject) + '</b><span class="fbst">' + esc(pair(st[0], st[1])) + '</span></div>' +
+    return '<div class="req"><div class="top"><b>' + esc((r.Kind === 'Suggestion' ? L('اقتراح', 'Suggestion') : L('شكوى', 'Complaint')) + ' · ' + r.Subject) + '</b><span class="fbst" data-s="' + esc(r.Status) + '">' + esc(pair(st[0], st[1])) + '</span></div>' +
       '<div class="meta">' + esc(dmy(String(r.SubmittedAt).slice(0, 10)) + ' · ' + (r.Anonymous ? L('مجهول', 'Anonymous') : (r.EmpName || '') + ' (' + (r.EmpCode || '') + ')' + (r.Dept ? ' · ' + r.Dept : '')) + ' · ' + L('رقم المتابعة', 'Tracking no.') + ': ' + r.FbID) + '</div>' +
       '<div class="meta">' + esc(r.Details) + '</div>' +
       '<select data-fbf="st" data-fb="' + id + '" style="margin-top:6px">' + opts + '</select>' +
       '<textarea data-fbf="rp" data-fb="' + id + '" rows="2" maxlength="1500" placeholder="' + esc(L('اكتب الرد للموظف', 'Write the reply')) + '" style="margin-top:6px">' + esc(r.Reply || '') + '</textarea>' +
       '<div class="req-acts"><button type="button" data-fbsave="' + id + '">' + bi('حفظ الرد', 'Save reply') + '</button></div></div>';
   }
+  var FB_T = [{ list: 'fbTabList', filter: 'fbTabFilter', msg: 'fbTabMsg' }];
   function renderFbAdm() {
-    var d = state.fbAdm || { rows: [] }, f = $('fbAdmFilter').value || 'open';
-    var rows = d.rows.filter(function (r) { var closed = r.Status === 'Closed' || r.Status === 'Replied'; return f === 'all' || (f === 'open' ? !closed : closed); });
-    $('fbAdmList').innerHTML = rows.length ? rows.map(fbAdmCard).join('') : '<p class="small">' + biText('مفيش حاجة هنا. | Nothing here.') + '</p>';
+    var d = state.fbAdm || { rows: [] };
+    FB_T.forEach(function (t) {
+      var f = $(t.filter).value || 'open';
+      var rows = d.rows.filter(function (r) { var closed = r.Status === 'Closed' || r.Status === 'Replied'; return f === 'all' || (f === 'open' ? !closed : closed); });
+      $(t.list).innerHTML = rows.length ? rows.map(fbAdmCard).join('') : '<p class="small">' + biText('مفيش حاجة هنا. | Nothing here.') + '</p>';
+    });
   }
   function loadFbAdm() {
-    $('fbAdmList').innerHTML = loadingHtml();
+    FB_T.forEach(function (t) { $(t.list).innerHTML = loadingHtml(); });
     api('feedbackInbox').then(function (j) { state.fbAdm = j; renderFbAdm(); })
-      .catch(function (e) { if (!handleError(e)) $('fbAdmList').innerHTML = errHtml(e); });
+      .catch(function (e) { if (!handleError(e)) FB_T.forEach(function (t) { $(t.list).innerHTML = errHtml(e); }); });
   }
-  $('fbAdmFilter').addEventListener('change', renderFbAdm);
-  $('fbAdmList').addEventListener('click', function (ev) {
-    var b = ev.target.closest && ev.target.closest('button[data-fbsave]'); if (!b) return;
-    var id = b.getAttribute('data-fbsave'), box = b.closest('.req');
-    var st = box.querySelector('[data-fbf="st"]').value, rp = box.querySelector('[data-fbf="rp"]').value.trim();
-    if (st === 'Replied' && !rp) { msg($('fbAdmMsg'), 'اكتب الرد الأول | Write the reply first', 'err'); return; }
-    b.disabled = true; msg($('fbAdmMsg'), '', '');
-    api('feedbackReply', { request: { id: id, status: st, reply: rp } }).then(function (j) {
-      (state.fbAdm.rows || []).forEach(function (r) { if (r.FbID === id) { r.Status = j.row.Status; r.Reply = j.row.Reply; } });
-      renderFbAdm(); msg($('fbAdmMsg'), 'تم حفظ الرد | Reply saved', 'ok');
-    }).catch(function (e) { b.disabled = false; if (!handleError(e)) msg($('fbAdmMsg'), e.message, 'err'); });
+  FB_T.forEach(function (t) { $(t.filter).addEventListener('change', renderFbAdm); });
+  FB_T.forEach(function (t) {
+    $(t.list).addEventListener('click', function (ev) {
+      var b = ev.target.closest && ev.target.closest('button[data-fbsave]'); if (!b) return;
+      var id = b.getAttribute('data-fbsave'), box = b.closest('.req');
+      var st = box.querySelector('[data-fbf="st"]').value, rp = box.querySelector('[data-fbf="rp"]').value.trim();
+      if (st === 'Replied' && !rp) { msg($(t.msg), 'اكتب الرد الأول | Write the reply first', 'err'); return; }
+      b.disabled = true; msg($(t.msg), '', '');
+      api('feedbackReply', { request: { id: id, status: st, reply: rp } }).then(function (j) {
+        (state.fbAdm.rows || []).forEach(function (r) { if (r.FbID === id) { r.Status = j.row.Status; r.Reply = j.row.Reply; } });
+        renderFbAdm(); msg($(t.msg), 'تم حفظ الرد | Reply saved', 'ok');
+      }).catch(function (e) { b.disabled = false; if (!handleError(e)) msg($(t.msg), e.message, 'err'); });
+    });
   });
 
   /* ----- my documents ----- */
@@ -3877,7 +3900,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       var r = rows.filter(function (x) { return x.EmpCode === ed.getAttribute('data-aedit'); })[0]; if (!r) return;
       var p = (state.appr.people || []).filter(function (x) { return x.EmpCode === r.EmpCode; })[0] || { EmpCode: r.EmpCode, NameAr: r.NameAr, NameEn: r.NameEn, Dept: r.Dept };
       $('apprEmp').value = personLabel(p); $('apprEmp').disabled = true;
-      $('apprTypes').querySelectorAll('input').forEach(function (x) { x.checked = r.Types[0] === 'All' || r.Types.indexOf(x.value) >= 0; });
+      $('apprTypes').querySelectorAll('input').forEach(function (x) { x.checked = (r.Types[0] === 'All' && x.value !== 'FeedbackReply' && x.value !== 'SurveyResults') || r.Types.indexOf(x.value) >= 0; });
       $('apprDepts').querySelectorAll('input').forEach(function (x) { x.checked = r.Depts[0] === 'All' ? x.value === '*' : r.Depts.indexOf(x.value) >= 0; });
       $('apprScope').querySelectorAll('input').forEach(function (x) { x.checked = x.value === ((r.Scope && r.Scope.length === 1 && r.Scope[0] !== 'All') ? r.Scope[0] : 'All'); });
       $('apprFormTitle').textContent = L('تعديل صلاحية', 'Edit permission');
@@ -3976,6 +3999,10 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       $('pInit').textContent = ((pair(p.NameAr, p.NameEn) || '؟').trim().charAt(0) || '؟').toUpperCase();
       var chips = '';
       if (p.PlantID) chips += '<span class="chip plant">' + esc(plantLbl(p.PlantID)) + '</span>';
+      var mg = !state.viewCode && state.manager;
+      setRoleTags();
+      var roleTxt = mg && (mg.isSuper ? ['سوبر أدمن', 'Super admin'] : mg.isAdmin ? ['أدمن', 'Admin'] : mg.isApprover ? ['موافق HR', 'HR approver'] : mg.isManager ? ['مدير إدارة', 'Manager'] : null);
+      var rb = $('pRole'); if (rb) { rb.textContent = roleTxt ? pair(roleTxt[0], roleTxt[1]) : ''; rb.classList.toggle('hidden', !roleTxt); rb.setAttribute('data-r', mg && mg.isSuper ? 'super' : mg && mg.isAdmin ? 'admin' : mg && mg.isApprover ? 'appr' : 'mgr'); }
       if (p.Dept || p.DeptAr) chips += '<span class="chip">' + esc(pair(p.DeptAr, p.Dept)) + '</span>';
       if (p.Classification) chips += '<span class="chip cls">' + esc(dict(CLASSIF, p.Classification)) + '</span>';
       chips += '<span class="chip ' + (p.Status === 'Probation' ? 'warn' : 'ok') + '">' + esc(dict(STATUS, p.Status)) + '</span>';
@@ -6027,6 +6054,25 @@ html[data-theme="dark"] [style*="FFD8A8" i] *,html[data-theme="dark"] [style*="F
       .observe(document.body, { childList: true, subtree: true, characterData: true });
   };
   if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
+})();
+</script>
+<script>
+/* clickable number cards: the number opens the tab or the details behind it */
+(function(){
+  var css=document.createElement('style');
+  css.textContent='.stat.sgo{cursor:pointer;transition:transform .12s,box-shadow .12s}.stat.sgo:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(30,70,140,.18)}.sgo-flash{outline:3px solid #3B82D6;outline-offset:2px}';
+  document.head.appendChild(css);
+  var TAB={lvEnt:'mine',lvTaken:'mine',lvPend:'mine',lvBal:'new',lvCas:'new',cpBal:'mine',cpUsed:'mine',cpPend:'mine',cpAvail:'new'};
+  function idOf(s){var b=s.querySelector('b');return b&&b.id||''}
+  function nextTarget(s){var box=s.closest('.stats')||s.parentNode,n=box.nextElementSibling;while(n&&n.tagName!=='TABLE'&&!/tbl|tw|card/.test(n.className||'')&&!n.querySelector('table'))n=n.nextElementSibling;return n}
+  function flash(el){if(!el)return;try{el.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){el.scrollIntoView()}el.classList.add('sgo-flash');setTimeout(function(){el.classList.remove('sgo-flash')},1400)}
+  function decorate(){if(!window.__pt)return;document.querySelectorAll('.stat:not([data-sgo])').forEach(function(s){s.setAttribute('data-sgo','1');
+    if(TAB[idOf(s)]||(s.closest('.mpbox')&&nextTarget(s))){s.classList.add('sgo');s.setAttribute('role','button');s.setAttribute('tabindex','0');s.setAttribute('title',window.__pt.L('اضغط لفتح التفاصيل','Click to open the details'))}})}
+  function go(s){var t=TAB[idOf(s)];if(t){try{window.__pt.selectTab(t)}catch(e){}return}flash(nextTarget(s))}
+  document.addEventListener('click',function(ev){var s=ev.target.closest&&ev.target.closest('.stat.sgo');if(s)go(s)});
+  document.addEventListener('keydown',function(ev){if((ev.key==='Enter'||ev.key===' ')&&ev.target.classList&&ev.target.classList.contains('sgo')){ev.preventDefault();go(ev.target)}});
+  var tm=null,mo=new MutationObserver(function(){clearTimeout(tm);tm=setTimeout(decorate,80)});
+  mo.observe(document.body,{childList:true,subtree:true});setTimeout(decorate,300);
 })();
 </script>
 </body>
