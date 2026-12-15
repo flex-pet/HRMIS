@@ -2493,7 +2493,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_151226d';
+var HRA_CODE_EXPECTED='Flex-HRMIS_151226e';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z])$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -4532,7 +4532,7 @@ document.addEventListener('click',function(ev){
   else if(a.indexOf('rsh-')===0){rshAct(a,el)}
   else if(a.indexOf('eng-')===0){engAct(a,el)}
   else if(a.indexOf('hra-')===0){hraAct(a,el)}
-  else if(a.indexOf('hrr-')===0){hrrAct(a)}
+  else if(a.indexOf('hrr-')===0){hrrAct(a,el)}
   else if(a.indexOf('ps-')===0){psAct(a,el)}
   else if(a.indexOf('psw-')===0){psAct3(a,el)}
   else if(a==='empdq-export'){exportEmployeeDQ()}
@@ -18752,11 +18752,22 @@ function vHrReports(){
   var shown=0;
   hrrReports().forEach(function(rep){var rows=hrrFiltered(rep);if(!rows.length&&HRR.type==='all')return;shown++;
     var cols=rep.cols(),id='hrr_'+rep.k,act=rows.length?exportBtn({id:id,cols:cols.map(function(c){return [c[0],c[1]]}),all:rows.map(function(r){return cols.map(function(c){return c[2](r)})})},'FlexPET_'+rep.en.replace(/[^A-Za-z]+/g,'_')+'_'+rg.from+'_'+rg.to):'';
-    var body=rows.length?'<div class="tw"><table><thead><tr>'+cols.map(function(c){return '<th>'+esc(LANG==='ar'?c[1]:c[0])+'</th>'}).join('')+'</tr></thead><tbody>'+rows.slice(0,HRR_MAX).map(function(r){return '<tr>'+cols.map(function(c){var v=c[2](r);return '<td style="white-space:normal;max-width:260px">'+esc(v==null?'':String(v))+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'+(rows.length>HRR_MAX?'<p style="margin:8px 0 0;color:var(--muted);font-size:12px">'+L('معروض أول ','Showing the first ')+HRR_MAX+L(' صف، والتصدير فيه الكل.',' rows; the export has them all.')+'</p>':''):'<div class="empty">'+L('مفيش بيانات في الفلتر الحالي.','No data in the current filter.')+'</div>';
+    var fbx=!!rep.fb,fbOpts=[['New',L('جديد','New')],['InReview',L('قيد المراجعة','In review')],['Replied',L('تم الرد','Replied')],['Closed',L('مغلق','Closed')]];
+    var body=rows.length?'<div class="tw"><table><thead><tr>'+cols.map(function(c){return '<th>'+esc(LANG==='ar'?c[1]:c[0])+'</th>'}).join('')+(fbx?'<th>'+L('الرد','Reply')+'</th>':'')+'</tr></thead><tbody>'+rows.slice(0,HRR_MAX).map(function(r){return '<tr>'+cols.map(function(c){var v=c[2](r);return '<td style="white-space:normal;max-width:260px">'+esc(v==null?'':String(v))+'</td>'}).join('')+(fbx?'<td style="min-width:230px"><select data-fbf="st" data-fb="'+esc(r.FbID)+'">'+fbOpts.map(function(o){var cur=(r.Status==='Read'||r.Status==='InProgress'||r.Status==='In progress')?'InReview':(r.Status||'New');return '<option value="'+o[0]+'"'+(cur===o[0]?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select><textarea data-fbf="rp" data-fb="'+esc(r.FbID)+'" rows="2" maxlength="1500" style="width:100%;margin-top:4px" placeholder="'+esc(L('اكتب الرد للموظف','Write the reply'))+'">'+esc(r.Reply||'')+'</textarea><button class="mini ebtn" data-act="hrr-fb" data-fb="'+esc(r.FbID)+'" style="margin-top:4px">'+L('حفظ الرد','Save reply')+'</button></td>':'')+'</tr>'}).join('')+'</tbody></table></div>'+(rows.length>HRR_MAX?'<p style="margin:8px 0 0;color:var(--muted);font-size:12px">'+L('معروض أول ','Showing the first ')+HRR_MAX+L(' صف، والتصدير فيه الكل.',' rows; the export has them all.')+'</p>':''):'<div class="empty">'+L('مفيش بيانات في الفلتر الحالي.','No data in the current filter.')+'</div>';
     h+=card(L(rep.ar,rep.en)+' ('+rows.length+')',body,'',act)});
   if(!shown)h+=card(L('التقارير','Reports'),'<div class="empty">'+L('مفيش طلبات في الفترة والفلتر دول.','No requests in this period and filter.')+'</div>');
   return h}
-function hrrAct(a){if(a==='hrr-load')hrrLoad();else if(a==='hrr-xall')hrrExportAll()}
+function hrrAct(a,el){if(a==='hrr-load')hrrLoad();else if(a==='hrr-xall')hrrExportAll();else if(a==='hrr-fb')hrrFbSave(el)}
+async function hrrFbSave(el){
+  var id=el&&el.getAttribute('data-fb');if(!id)return;
+  var q=function(k){return document.querySelector('[data-fbf="'+k+'"][data-fb="'+id+'"]')},st=q('st'),rp=q('rp');
+  var status=st?st.value:'InReview',reply=rp?rp.value.trim():'';
+  if(status==='Replied'&&!reply){HRR.msg={t:L('اكتب الرد الأول.','Write the reply first.'),k:'crit'};render();return}
+  try{var j=await hraCall('feedbackReply',{request:{id:id,status:status,reply:reply}});
+    var D=HRR.data||{};(D.feedback||[]).forEach(function(r){if(r.FbID===id){r.Status=j.row.Status;r.Reply=j.row.Reply}});
+    HRR.msg={t:L('تم حفظ الرد'+(j.row.Anonymous?' (مجهول، بدون إشعار)':' وإبلاغ الموظف'),'Reply saved'+(j.row.Anonymous?' (anonymous, no notice)':' and the employee was notified')),k:'ok'}}
+  catch(e){HRR.msg={t:String(e&&e.message||e),k:'crit'}}
+  render()}
 function vHrAppr(){
   var h='<h2>'+L('موافقات HR','HR approvals')+'</h2><p class="sub">'+L('القرار النهائي على طلبات بوابة الموظف مباشرة، بدون ملفات. يصل الموظف إشعار القرار فورًا.','The final decision on employee portal requests, live and without files. The employee gets the decision notice right away.')+'</p>';
   if(HRA.msg)h+='<div class="banner '+(HRA.msg.k==='crit'?'crit':HRA.msg.k==='ok'?'ok':'info')+'">'+esc(HRA.msg.t)+'</div>';
