@@ -1,4 +1,59 @@
 <!doctype html>
+<!--
+CODE MAP - Flex HRMIS employee portal (portal.html)
+
+HOW TO FIND THINGS: search (Ctrl+F) for the section name below; each one starts with a banner comment of that name.
+
+SECTIONS (file order):
+  - dark mode (generated from the light colours above; html[data-theme="da…
+  - bilingual helpers: Arabic first, English after it
+  - login / PIN / logout
+  - tabs
+  - home
+  - organization chart: this department only
+  - attendance: monthly calendar, absences drop-down, recorded leave
+  - surveys, polls and quizzes
+  - greetings: shown full screen once, the first time the portal opens aft…
+  - custody & assets (profile sub-tab; a manager sees a team member's too)
+  - personal data change request (personal data sub-tab; own profile only)
+  - monthly work schedules (managers)
+  - my photo: add / change / delete straight from the card (no request)
+  - notifications (bell)
+  - complaints and suggestions
+  - manager message to the team
+  - manager requests: hiring requisition and overtime assignment
+  - HR approvals (final decision) and the admin's permissions
+  - my documents
+  - month calendar
+  - request thread: history of the request + notes between the employee, t…
+  - bell: what is waiting for me, and opening the request a notice is abou…
+  - manager: view a direct report's pages (read-only, no salary)
+  - new request
+  - my requests
+  - team (manager)
+  - delegation: someone approves on your behalf for some request types and…
+  - payslip: same layout as the HR app, one month at a time
+  - favorites: per signed-in employee, on this device only
+  - start
+
+PATCH LAYERS: these functions are wrapped later in the file (new name = old function saved in a __variable, then redefined).
+The LAST definition wins when the app runs, so read the wrapper first and the original after it:
+  - loadMe  <-  __mpLoadMe
+  - mpRender  <-  __pdMpRender, __mpFoldRender
+  - applyManagerTab  <-  __pdApply
+  - selectPTab  <-  __pfPSel
+  - pdItem  <-  __pfItem
+  - pdRender  <-  __pfRender, __dayRender, __pfaRender
+  - pdMenuSync  <-  __pfSync, __pnxSync
+  - selectTab  <-  __pfSel
+  - pfRender  <-  __ptRender
+  - appStart  <-  __appStartDay
+  - dayPaint  <-  __pushPaintDay, __focusPaint
+  - pushPaint  <-  __tonePush
+  - dayCardHtml  <-  __foldCard
+
+RULES: keep HRA_CODE_EXPECTED here equal to CODE_VERSION in Code.gs. Never put secrets in this file.
+-->
 <html lang="ar" dir="rtl" data-lang="ar">
 <head>
 <meta charset="utf-8">
@@ -2034,9 +2089,6 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     });
     return v;
   }
-  function attLegend(kinds, extra) {
-    return '<div class="legend">' + ATT_KIND.filter(function (k) { return !kinds || kinds[k[0]]; }).map(function (k) { return '<span><i style="background:' + ATT_FILL[k[0]] + '">&nbsp;</i>' + bi(k[1], k[2]) + '</span>'; }).join('') + (extra || '') + '</div>';
-  }
   var CODE_NAME = {
     P: ['حاضر', 'Present'], L: ['متأخر', 'Late'], E: ['انصراف مبكر', 'Left early'], LE: ['تأخير وانصراف مبكر', 'Late + early'],
     '?': ['بصمة ناقصة', 'Incomplete punch'], A: ['غياب', 'Absent'], R: ['راحة', 'Rest day'], H: ['إجازة رسمية', 'Holiday'],
@@ -2059,7 +2111,6 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function periodOf(day) { var y = +day.slice(0, 4), mo = +day.slice(5, 7), d = +day.slice(8, 10); if (!y || !mo) return ''; if (d >= 26) { mo++; if (mo > 12) { mo = 1; y++; } } return y + '-' + ('0' + mo).slice(-2); }
   function periodFrom(m) { var y = +m.slice(0, 4), mo = +m.slice(5, 7) - 1; if (mo < 1) { mo = 12; y--; } return y + '-' + ('0' + mo).slice(-2) + '-26'; }
   function periodTo(m) { return m + '-25'; }
-  function monthEnd(m) { var d = new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7), 0)); return d.toISOString().slice(0, 10); }
   function renderDaily() {
     var f = state.attF || {}, from = f.from || '', to = f.to || '';
     var rows = state.daily.filter(function (r) { return (!from || r.Day >= from) && (!to || r.Day <= to); }).slice().sort(function (a, b) { return a.Day < b.Day ? -1 : 1; });
@@ -2159,11 +2210,6 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     applyHl();
   }
 
-  function renderAbsence(i) {
-    var r = state.absences[i];
-    $('absOut').innerHTML = r ? '<div class="grid"><div class="stat"><b>' + esc(r.Days) + '</b><span>' + bi('أيام الغياب في ' + r.Month, 'Absence days in ' + r.Month) + '</span></div>' +
-      '<div class="stat"><b>' + esc(state.totalAbsent || 0) + '</b><span>' + bi('إجمالي أيام الغياب المسجّلة', 'Total recorded absence days') + '</span></div></div>' : '';
-  }
 
   /* the probation end date is shown only while the probation is still running */
   function probationOver(v) {
@@ -4966,7 +5012,6 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function appIsSuper() { return false; }
   function chtAdd() {}
   function appApi(a, r) { return api(a, { request: r || {} }).catch(function (e) { throw new Error(pickBi(e && e.message || String(e))); }); }
-  function flexViewChange() {}
   function dlgShow(title, html) {
     var d = document.getElementById('dyDlg');
     if (!d) { d = document.createElement('div'); d.id = 'dyDlg'; d.className = 'dy-ov hidden'; d.innerHTML = '<div class="dy-box" role="dialog" aria-modal="true"><div class="dy-hd"><b></b><button type="button" class="dy-x" data-dyx="1" aria-label="×">×</button></div><div class="dy-bd"></div></div>'; document.body.appendChild(d);
