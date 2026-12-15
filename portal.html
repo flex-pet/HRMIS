@@ -282,6 +282,7 @@ th{color:var(--muted);font-weight:600;font-size:13px}
 .chip{font-size:12px;padding:3px 10px;border-radius:999px;font-weight:700;background:#e0e7ff;color:#3730a3}
 .chip.cls{background:#ccfbf1;color:#115e59}
 .chip.plant{background:#fef3c7;color:#92400e}
+.rolebadge.roleTag{display:inline-block;vertical-align:middle;margin-inline-start:8px}
 .rolebox{position:absolute;top:8px;right:10px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
 .rolebadge{font-size:10px;font-weight:800;letter-spacing:.1px;padding:1px 8px;line-height:1.4;border-radius:999px;color:#fff;background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 2px 8px rgba(124,58,237,.35)}
 .rolebadge[data-r="admin"]{background:linear-gradient(135deg,#0ea5e9,#2563eb);box-shadow:0 2px 8px rgba(37,99,235,.35)}
@@ -1295,7 +1296,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <div id="svList"><p class="small">جاري التحميل... | Loading...</p></div>
       </div>
       <div class="card hidden" id="svTabCard">
-        <h2><span class="bi line"><span class="a">نتائج الاستبيانات والاختبارات</span><span class="e">Survey &amp; quiz results</span></span> <span class="chip plant roleTag"></span></h2>
+        <h2><span class="bi line"><span class="a">نتائج الاستبيانات والاختبارات</span><span class="e">Survey &amp; quiz results</span></span> <span class="rolebadge roleTag"></span></h2>
         <div id="svTabMsg" style="margin-top:8px"></div>
         <div id="svTabList"></div>
         <div id="svTabRes"></div>
@@ -1323,7 +1324,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <div id="fList"><p class="small">جاري التحميل... | Loading...</p></div>
       </div>
       <div class="card hidden" id="fbTabCard">
-        <h2><span class="bi line"><span class="a">كل الشكاوي والمقترحات</span><span class="e">All complaints &amp; suggestions</span></span> <span class="chip plant roleTag"></span></h2>
+        <h2><span class="bi line"><span class="a">كل الشكاوي والمقترحات</span><span class="e">All complaints &amp; suggestions</span></span> <span class="rolebadge roleTag"></span></h2>
         <select id="fbTabFilter"><option value="open">الجديد والمفتوح | New and open</option><option value="closed">تم الرد / مغلق | Replied / closed</option><option value="all">الكل | All</option></select>
         <div id="fbTabMsg" style="margin-top:8px"></div>
         <div id="fbTabList"></div>
@@ -1437,7 +1438,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <div id="hrList"><p class="small">جاري التحميل... | Loading...</p></div>
       </div>
       <div class="card hidden" id="apprCard">
-        <h2><span class="bi line"><span class="a">الصلاحيات</span><span class="e">Permissions</span></span></h2>
+        <h2><span class="bi line"><span class="a">الصلاحيات</span><span class="e">Permissions</span></span> <span class="rolebadge roleTag"></span></h2>
         <p class="small bi"><span class="a">اختار مين يوافق على طلبات HR، وعلى أنهي أنواع وإدارات. للأدمن بس.</span><span class="e">Choose who may give HR's decision, for which request types and departments. Admin only.</span></p>
         <div id="apprMsg"></div>
         <div id="apprList"></div>
@@ -1456,7 +1457,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <button class="sec" id="apprClear"><span class="bi"><span class="a">مسح</span><span class="e">Clear</span></span></button></div>
       </div>
       <div class="card hidden" id="impCard">
-        <h2><span class="bi line"><span class="a">الدخول كـ موظف</span><span class="e">Enter as an employee</span></span></h2>
+        <h2><span class="bi line"><span class="a">الدخول كـ موظف</span><span class="e">Enter as an employee</span></span> <span class="rolebadge roleTag"></span></h2>
         <p class="small bi"><span class="a">افتح حساب أي موظف في تبويب جديد من غير الـ PIN بتاعه، عشان تشوف اللي بيشوفه أو تعمل طلب نيابة عنه. للأدمن بس. الجلسة ساعة واحدة، ومينفعش تغيّر الـ PIN أو الأجهزة، وكل اللي تعمله بيتسجل باسمك.</span><span class="e">Open any employee's account in a new tab without their PIN, to see what they see or act for them. Admin only. One hour session, no PIN or device changes, and everything you do is logged under your name.</span></p>
         <label for="impEmp"><span class="bi"><span class="a">الموظف (اكتب الكود أو الاسم)</span><span class="e">Employee (type the code or name)</span></span></label>
         <input id="impEmp" list="apprPeople" autocomplete="off"/>
@@ -1898,7 +1899,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 
   function setRoleTags() {
     var mg = state.manager, t = mg && (mg.isSuper ? ['سوبر أدمن', 'Super admin'] : mg.isAdmin ? ['أدمن', 'Admin'] : (mg.canFb || mg.canSv || mg.isApprover) ? ['موافق HR', 'HR approver'] : null);
-    document.querySelectorAll('.roleTag').forEach(function (e) { e.textContent = t ? pair(t[0], t[1]) : ''; e.classList.toggle('hidden', !t); });
+    document.querySelectorAll('.roleTag').forEach(function (e) { e.textContent = t ? pair(t[0], t[1]) : ''; e.classList.toggle('hidden', !t); e.setAttribute('data-r', mg && mg.isSuper ? 'super' : mg && mg.isAdmin ? 'admin' : 'appr'); });
   }
   function selectTab(name, force) {
     setRoleTags();
