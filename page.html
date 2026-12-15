@@ -1,4 +1,201 @@
 <!doctype html>
+<!--
+CODE MAP - Flex HRMIS page (page.html)
+
+HOW TO FIND THINGS: search (Ctrl+F) for the section name below; each one starts with a banner comment of that name.
+
+SECTIONS (file order):
+  - 1) ترتيب التشغيل | Start-up order (keep this order)
+  - helpers
+  - state
+  - Attendance model
+  - Performance model (PMS)
+  - Payroll Calculation Engine (based on Flex PET Local Payroll workbook)
+  - payroll data in the payroll file (shared by every device)
+  - Payroll close checklist: locally saved per payroll period
+  - Appraisal form (printable, one employee) read from the performance fil…
+  - Exit interview (inside Record employee separation) and its statistics
+  - Exit clearance workflow
+  - Employee profile photos (local IndexedDB, keyed by employee code)
+  - Organization
+  - Reports & MIS: every report of the three files, grouped by file
+  - Requests: leave and mission requests that employees send from the mobi…
+  - Excel Data Entry Center: patch original OOXML safely without SheetJS w…
+  - V225: Performance Center (PMX) - no-KPI employee alerts (built on V224…
+  - screens
+  - events
+  - Daily Attendance: the status cards filter the rows below them
+  - E-file
+  - the deck (PptxGenJS)
+  - Portal settings: backups, audit log, e-mails
+  - Portal settings: approval workflow and delegations
+  - surveys
+  - custody & assets
+  - Contract Expiry
+  - Probation Ending
+  - New Hires
+  - Leavers
+  - Headcount
+  - Service Length
+  - Age & Retirement
+  - Qualifications
+  - Workforce Ratios
+  - Data Quality
+  - Social Insurance
+  - Manpower Plan vs Actual
+  - Open Requisitions
+  - Candidate Pipeline
+  - Recruitment Funnel
+  - Offers
+  - Upcoming Joiners
+  - Missing Hiring Papers
+  - Excel semantics
+  - Employees Log (data from row 3)
+  - Candidates Log (data from row 4)
+  - Recruitment Tracker counts (rows 3+), from the candidates
+  - Manpower Plan (positions from row 10)
+  - Orientation: name, department and position of the code in C4
+  - values
+  - tokenizer
+  - parser (precedence as Excel)
+  - the workbook
+  - coercions and comparisons
+  - dates and TEXT
+  - evaluation
+  - formula maps
+  - MANPOWER PLAN tab: the 'Manpower Plan' sheet of the Workforce file, as…
+  - COMPENSATORY LEAVE: port of BuildCompensatory_Core. Pure function, sam…
+  - View candidate: one candidate's full record (its stages, decisions and…
+  - Candidate Evaluation Form (mirrors the Candidate Evaluation sheet)
+  - paperclip next to the application code of every candidate that has a C…
+  - Separate export destinations: PPT, Audit and Backup are siblings of th…
+  - PowerPoint files: saved in the separate top-level PPT folder, outside …
+  - automatic name translation (Arabic <-> English)
+  - Save writes straight to Excel (no waiting list) and no backup copy aft…
+  - the page: Settings Lists (departments, sections, units, positions)
+  - the guard: runs before the page's own click handlers
+  - 2) الأساسيات والأدوات المشتركة | Core helpers and shared tools
+  - drawing the charts (SVG)
+  - Employees (directory)
+  - global search (top bar)
+  - a folder
+  - a file
+  - Phase 1: apps home, breadcrumbs, global search (Ctrl+K), recycle bin
+  - the home greeting: one fixed greeting for each of the 4 parts of the d…
+  - global search
+  - Phase 2: unified list views (Employee Directory + every list screen) a…
+  - employee profile: smart buttons + edit mode guard
+  - Kanban
+  - bulk actions on the selected employees
+  - Portal settings: HR app roles
+  - the sign-in screen
+  - what this account may do
+  - the account button in the top bar: name, change password, sign out
+  - users & permissions (super admin)
+  - the old record tasks ("Log & follow-up", bulk actions) now go through …
+  - "My tasks"
+  - one button opens / closes My day and every app list on the home page
+  - a coloured icon for each home list title
+  - "My day" opens and closes with + / − (remembered on this device)
+  - 3) الواجهة والتنقل والجداول | Interface, navigation and tables
+  - SUITE PAGES: dashboard, employees, profile, organization, leave, train…
+  - the changes waiting to upload: what, when, from which page, and the ce…
+  - signing in and opening the Drive folder
+  - Workforce split: the employees workbook and the recruitment workbook a…
+  - the folder, the file, the sync
+  - the operations
+  - 5) القفل والحسابات | Page lock and accounts
+  - Settings & Sources: the files + about + saved data
+  - dialogs
+  - three levels per tab: locked (no password), viewer (view password), ed…
+  - the Settings & Sources section: passwords per tab
+  - contract renewal and contract print (probation clause removed)
+  - bulk contract renewal: the employees ticked in the Contracts table
+  - Add employee to the local workforce model
+  - Cross-system employee-code reconciliation (read-only)
+  - Employee master data quality checks (read-only)
+  - Employee master-data editor (local browser changes)
+  - Contract end from the contract duration, and the service period calcul…
+  - Employee profile
+  - the page: the evaluation and requisitions view
+  - 7) القوى العاملة والهياكل التنظيمية | Workforce, manpower plan and org…
+  - Workforce model
+  - Workforce
+  - Attendance
+  - Performance & Training
+  - employee-data reports, batch 2
+  - recruitment reports (candidates log + requisitions)
+  - attendance reports (Time Management file)
+  - 8) الحضور والإجازات ورصيد الإجازات | Attendance, leave and leave balan…
+  - Shifts report: how many work General, Rotating ...
+  - Leave Management
+  - Leave request / attendance reconciliation
+  - reconciliation of the engine with the Daily Attendance sheet of the wo…
+  - Raw Log health
+  - the device file (xlsx / csv)
+  - the page
+  - exports
+  - Correct one attendance day (manual IN / OUT, shift override, notes)
+  - importing the device file and writing the Time Management file from th…
+  - Penalties and Payroll Summary: computed from the page's own data
+  - penalty decisions by HR: edit, add and remove the days of an employee-…
+  - Penalties (detail) and Payroll Summary sheets
+  - the page: the leave balance tab and the write of the Leave Balance she…
+  - the page: the compensatory leave tab and the write of the Compensatory…
+  - attendance file: use the file the user chose (picked file), else the f…
+  - Daily biometric file import from Attendance tab
+  - 9) المرتبات | Payroll
+  - Payroll (status only: no amounts)
+  - Payroll view (status only, no amounts)
+  - Payroll exception trends across locally saved payroll periods
+  - Payroll period pre-close review: cycle runs from 26th through 25th
+  - 10) الأداء والتدريب | Performance and training
+  - Performance view
+  - Training & Development
+  - state helpers
+  - writing into the workbook (XML level: macros, protection and formattin…
+  - control actions (the buttons of the Control Panel)
+  - sync card and its action
+  - the appraisal form (same parts as the Appraisal Form sheet)
+  - 11) التوظيف والمرشحين | Recruitment and candidates
+  - editing a candidate's details (name, application date, source) in the …
+  - CVs: attach a batch of CV files to their candidates, and open a candid…
+  - Previous / Next candidate: moves through the list the page was opened …
+  - 12) بوابة الموظفين والموافقات والتفاعل | Employee portal, approvals an…
+  - greetings
+  - actions
+  - reading the workbooks (nothing leaves this computer)
+  - Data quality list
+  - views
+  - V136: shared plant-aware dashboard layer
+  - Export current employee master + local audit trail
+  - Employee Portal data pack: one workbook for the Google Sheet + a ZIP o…
+  - refresh the two Workforce files (Employees and Recruitment) from the e…
+  - shell
+  - V30: local HR alerts & due-date register
+  - V41: Delay analytics by owner, department, category and duration
+  - employee documents are saved outside the Templates folder
+  - 14) الشاشات العامة | General screens
+  - V29: consolidated HR executive dashboard
+  - Employee lifecycle / service separation
+  - Global employee change log
+  - Local employee change review queue
+  - V320-V323 patches
+
+PATCH LAYERS: these functions are wrapped later in the file (new name = old function saved in a __variable, then redefined).
+The LAST definition wins when the app runs, so read the wrapper first and the original after it:
+  - hfDomApply  <-  __hfDomApply0
+  - render  <-  __render0, __renderOrig
+  - empSendNow  <-  __empSendOrig
+  - cloudEnqueue  <-  __cloudEnqueueOrig
+  - navHtml  <-  __navHtmlFav
+  - crumbHtml  <-  __crumbHtmlFav
+  - appStart  <-  __appStartDay
+  - appApi  <-  __appApiSup
+  - appGateShow  <-  __agsSup
+
+RULES: keep HRA_CODE_EXPECTED here equal to CODE_VERSION in Code.gs. Never put secrets in this file.
+-->
 <html lang="ar" dir="rtl">
 <!-- V307: Fix Arabic HR Letter value direction by applying OOXML paragraph bidi plus run-level RTL and ar-EG language to Arabic placeholder paragraphs before filling. -->
 <!-- V306: HR Letter export recognizes the original single-bracket placeholders at runtime, prefers the canonical template file, and blocks silent blank-template exports. -->
@@ -2310,7 +2507,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_151226a';
+var HRA_CODE_EXPECTED='Flex-HRMIS_151226b';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z])$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -3054,7 +3251,6 @@ var WFD_SPEC={
   'Settings':{first:2,cols:['DU']}
 };
 function wfdCol(l){var n=0;for(var i=0;i<l.length;i++)n=n*26+l.charCodeAt(i)-64;return n-1}
-function wfdLet(i){var s='';i++;while(i>0){var m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s}
 /* ---- Excel semantics ---- */
 function wfdErr(v){return v!=null&&typeof v==='object'&&v.err!=null}
 function wfdBlank(v){return v==null||v===''}
@@ -3873,7 +4069,6 @@ var REC_SCORE_LIST=['N/A','1','2','3','4','5'];
    the HR and technical interviews take a decision (Accepted is kept as "Pass", the workbook's own word) */
 var REC_CV_RATINGS=['N/A','Weak','Acceptable','Good','Very Good','Excellent'];
 function recRatingNum(v){var i=REC_CV_RATINGS.indexOf(String(v||'').trim());return i<=0?(String(v).trim()==='N/A'?'N/A':''):String(i)}
-function recNumRating(v){if(v===''||v==null)return '';if(String(v).trim().toUpperCase()==='N/A')return 'N/A';var n=Number(v);if(!isFinite(n)||n<=0)return String(v);var i=Math.max(1,Math.min(5,Math.round(n)));return REC_CV_RATINGS[i]}
 /* the CV screening is one decision (kept in the first CV column, J): Shortlisted / Rejected; older numeric ratings show nothing */
 function recCvDecWord(v){var t=String(v==null?'':v).trim();return /^shortlisted$/i.test(t)?'Shortlisted':/^rejected$/i.test(t)?'Rejected':''}
 function recIvWord(v){var t=String(v==null?'':v).trim();return /^pass$/i.test(t)?'Accepted':t}
@@ -5160,7 +5355,6 @@ function sysAuditExport(){var data=window.__flexPetLastAudit||{at:new Date().toI
 function suiteLoadBar(kind,hint){var btn='<button class="mini ebtn" data-act="'+kind+'-autoload">'+L('تحميل من فولدر System Files','Load from the System Files folder')+'</button>';return '<div class="pbline"><div>'+btn+(hint?' <span class="tmx-t">'+esc(hint)+'</span>':'')+'</div></div>'}
 /* V313: session dates, times and responsible trainers can be edited on the page; overrides are kept in this browser (localStorage suite_ori_v1) */
 function oriOverrides(){try{return JSON.parse(localStorage.getItem('suite_ori_v1')||'{}')||{}}catch(_e){return {}}}
-function oriEff(t){var o=(oriOverrides()||{})[t.key]||{};return Object.assign({},t,{date:o.date!=null?o.date:t.date,time:o.time!=null?o.time:t.time,owner:o.owner!=null?o.owner:t.owner})}
 function oriSet(key,f,v){var ov=oriOverrides();ov[key]=ov[key]||{};ov[key][f]=v;try{localStorage.setItem('suite_ori_v1',JSON.stringify(ov))}catch(_s){}}
 function oriLayout(){try{return JSON.parse(localStorage.getItem('suite_ori_layout')||'{}')||{}}catch(_e){return {}}}
 function oriSaveLayout(l){try{localStorage.setItem('suite_ori_layout',JSON.stringify(l))}catch(_e){}}
@@ -5180,8 +5374,6 @@ var ORI_TECH_DEFAULT=['Production','QC','Mechanical & Utility','Instrumentation'
 var ORI_ADM_DEPTS_DEFAULT='HR, Human Resources, Admin, Administration, Finance, Accounts, Purchasing, Procurement, IT, Sales, Legal, Personnel';
 function oriEmp(){try{return JSON.parse(localStorage.getItem('suite_ori_emp')||'{}')||{}}catch(_e){return {}}}
 function oriEmpSave(o){try{localStorage.setItem('suite_ori_emp',JSON.stringify(o||{}))}catch(_e){}}
-function oriAdmDepts(){var v=null;try{v=localStorage.getItem('suite_ori_admdepts')}catch(_e){}return v==null?ORI_ADM_DEPTS_DEFAULT:v}
-function oriType(){return oriEmp().type==='admin'?'admin':'tech'}
 function oriListFor(){oriTimeMigrate();var all=oriList(),sel=oriEmp().sel||{};return oriAutoTimes(all.filter(function(x){return sel[x.key]!==false}))}
 /* automatic times: every selected department gets a session (45 min by default) with a gap (15 min) before the next one,
    a lunch break once the clock passes the lunch time, and the rest moves to the next working day (Friday skipped) after the day end.
@@ -5222,14 +5414,10 @@ function oriSummary(ar){var L0=oriListFor(),sm=L0.summary||{};if(!sm.first)retur
   return ar?('البرنامج من '+oriFmt(sm.first.t)+' يوم '+sm.first.d+' حتى '+oriFmt(sm.last.t)+' يوم '+sm.last.d+' ('+(sm.days===1?'يوم واحد':sm.days===2?'يومين':sm.days+' أيام')+')، كل جلسة '+S.dur+' دقيقة وبينها '+S.gap+' دقيقة'+(+S.lunch?'، واستراحة غداء '+S.lunch+' دقيقة بعد '+oriFmt(oriHm(S.lunchAt)||720):'')+'.')
     :('The program runs from '+oriFmt(sm.first.t)+' on '+sm.first.d+' to '+oriFmt(sm.last.t)+' on '+sm.last.d+' ('+(sm.days===1?'one day':sm.days+' days')+'), '+S.dur+'-minute sessions with '+S.gap+' minutes between them'+(+S.lunch?', and a '+S.lunch+'-minute lunch break after '+oriFmt(oriHm(S.lunchAt)||720):'')+'.')}
 /* the trainer line of the feedback form: the selected departments / topics (the plant tour is not a trainer) */
-function oriTrainers(){var out=[];oriListFor().forEach(function(x){if(x.key==='Tour')return;var n=x.custom?(x.en||x.ar||''):x.key;if(n&&out.indexOf(n)<0)out.push(n)});return out.join(', ')}
 function oriIso(v){if(v==null||v==='')return '';if(v instanceof Date&&!isNaN(v))return v.getFullYear()+'-'+('0'+(v.getMonth()+1)).slice(-2)+'-'+('0'+v.getDate()).slice(-2);
   if(typeof v==='number'&&isFinite(v)){var ms=v>35000?Date.UTC(1899,11,30)+Math.round(v)*86400000:Math.round(v)*86400000;var d=new Date(ms);return d.getUTCFullYear()+'-'+('0'+(d.getUTCMonth()+1)).slice(-2)+'-'+('0'+d.getUTCDate()).slice(-2)}
   var t=String(v).trim(),m=/^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(t);if(m)return m[1]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[3]).slice(-2);
   m=/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/.exec(t);if(m)return m[3]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2);return ''}
-function oriIsAdminDept(e){var d=String((e&&(e.dept||''))||'').toLowerCase().trim();if(!d)return false;
-  var words=d.split(/[^a-z0-9&\u0600-\u06ff]+/);
-  return oriAdmDepts().split(',').map(function(x){return x.trim().toLowerCase()}).filter(Boolean).some(function(x){return /\s/.test(x)?d.indexOf(x)>=0:(d===x||words.indexOf(x)>=0)})}
 /* the Arabic of the employee's name, position and department / section: the workbook first, then its Arabic tables, then the app's built-in bilingual list (same order as the portal push) */
 function oriArOf(e){var w=null;try{w=wfd()}catch(_w){}
   var nz=function(v){return v==null?'':String(v).replace(/\s+/g,' ').trim().toLowerCase()};
@@ -5359,8 +5547,6 @@ function idNumCheck(v,expat){v=String(v==null?'':v).replace(/\s+/g,'').toUpperCa
    A backup copy is saved first; the file must be closed in Excel.
    ====================================================================================== */
 function trnNorm(s){return String(s==null?'':s).replace(/\s+/g,' ').trim().toLowerCase()}
-function trnPlan(zip,sst,ents){
-  return ents}
 function poolFilter(v){var q=String(v||'').trim().toLowerCase();var trs=document.querySelectorAll('#poolTbl tbody tr'),shown=0;trs.forEach(function(tr){var ok=!q||tr.textContent.toLowerCase().indexOf(q)>=0;tr.style.display=ok?'':'none';if(ok)shown++});var c=document.getElementById('poolCount');if(c)c.textContent=shown+' / '+trs.length}
 function poolView(){
   var h='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>'+L('كل المرشحين','All candidates')+'</h2><button class="mini" data-act="pool-back">'+L('رجوع للتوظيف','Back to Recruitment')+'</button></div>';
@@ -5376,15 +5562,6 @@ function poolView(){
   return h}
 function ceEsc(v){return esc(v==null?'':String(v))}
 function ceFormVal(id){var n=document.getElementById(id);return n&&n.value!=null?String(n.value).trim():''}
-function ceInput(id,label,value,type,extra){return '<label class="fld"><span>'+L(label,label)+'</span><input id="'+id+'" type="'+(type||'text')+'" value="'+ceEsc(value)+'" '+(extra||'')+'></label>'}
-function ceTextarea(id,label,value){return '<label class="fld" style="grid-column:1/-1"><span>'+L(label,label)+'</span><textarea id="'+id+'" rows="3" style="width:100%;resize:vertical">'+ceEsc(value)+'</textarea></label>'}
-function ceSelect(id,label,opts,value){return '<label class="fld"><span>'+L(label,label)+'</span><select id="'+id+'"><option value=""></option>'+opts.map(function(o){return '<option value="'+ceEsc(o)+'"'+(String(value||'')===o?' selected':'')+'>'+ceEsc(o)+'</option>'}).join('')+'</select></label>'}
-function ceScoreTable(prefix,title,criteria,saved){
- saved=saved||{};
- var h='<section class="ce-panel ce-rating-panel"><h3 class="ce-band">'+L(title,title)+'</h3><div class="ce-table-wrap"><table class="ce-rating-table"><thead><tr><th>'+L('Criterion','Criterion')+'</th><th>'+L('Rating','Rating')+'</th></tr></thead><tbody>';
- criteria.forEach(function(c){h+='<tr><td>'+L(c[1],c[1])+'</td><td><select id="ce_'+prefix+'_'+c[0]+'" aria-label="'+ceEsc(c[1])+'"><option value=""></option>'+CAND_EVAL_SCORE_OPTS.map(function(o){return '<option value="'+o+'"'+(String(saved[c[0]]||'')===o?' selected':'')+'>'+o+'</option>'}).join('')+'</select></td></tr>'});
- return h+'</tbody></table></div></section>';
-}
 function refWithClip(ref){var k=String(ref||'').toUpperCase();return esc(ref)+(CVSET[k]?'<span title="'+esc(L('فيه سيرة ذاتية: ','Has a CV: ')+CVSET[k])+'">'+CV_CLIP+'</span>':'')}
 /* ---------- a status panel on the screen for the CV tools (the browser can hide alert boxes, this stays until it is closed) ---------- */
 /* Google Drive: saves are quiet, so a 'saved' toast is not shown (a problem is still shown) */
@@ -5489,19 +5666,7 @@ function helloText(slot){return HELLO_FIRST[slot]}
 var WX_LAT=29.9668,WX_LON=32.5498,WX_KEY='suite_wx_v1',WX_TTL=30*60*1000,WX={d:null,busy:false};
 try{WX.d=JSON.parse(localStorage.getItem(WX_KEY)||'null')}catch(e){}
 function wxFresh(){try{var w=JSON.parse(localStorage.getItem(WX_KEY)||'null');if(w&&w.t&&(!WX.d||w.t>WX.d.t))WX.d=w}catch(e){}return WX.d&&Math.floor(WX.d.t/9e5)===Math.floor(Date.now()/9e5)}
-function wxKind(c){c=+c;if(c<=1)return'clear';if(c===2)return'partly';if(c===3)return'cloud';if(c===45||c===48)return'fog';if(c>=95)return'storm';if((c>=71&&c<=77)||c===85||c===86)return'snow';return'rain'}
 function wxDesc(c){c=+c;var M={0:['صافي','Clear'],1:['صافي غالباً','Mostly clear'],2:['غائم جزئياً','Partly cloudy'],3:['غائم','Cloudy'],45:['ضباب','Fog'],48:['ضباب','Fog'],51:['رذاذ خفيف','Light drizzle'],53:['رذاذ','Drizzle'],55:['رذاذ كثيف','Heavy drizzle'],56:['رذاذ متجمد','Freezing drizzle'],57:['رذاذ متجمد','Freezing drizzle'],61:['مطر خفيف','Light rain'],63:['مطر','Rain'],65:['مطر غزير','Heavy rain'],66:['مطر متجمد','Freezing rain'],67:['مطر متجمد','Freezing rain'],71:['ثلج خفيف','Light snow'],73:['ثلج','Snow'],75:['ثلج كثيف','Heavy snow'],77:['حبيبات ثلج','Snow grains'],80:['زخات مطر خفيفة','Light showers'],81:['زخات مطر','Showers'],82:['زخات مطر غزيرة','Heavy showers'],85:['زخات ثلج','Snow showers'],86:['زخات ثلج','Snow showers'],95:['عاصفة رعدية','Thunderstorm'],96:['عاصفة رعدية وبرد','Thunderstorm with hail'],99:['عاصفة رعدية وبرد','Thunderstorm with hail']};var m=M[c]||['',''];return LANG==='ar'?m[0]:m[1]}
-function wxIcon(kind,day){
- var cl='<path d="M15 38h20a8 8 0 0 0 0-16 11 11 0 0 0-21-2 9 9 0 0 0 1 18z" fill="url(#hhCl)"/>',
-  def='<defs><linearGradient id="hhCl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1F5F9"/><stop offset="1" stop-color="#94A3B8"/></linearGradient></defs>',
-  sv=function(x){return '<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">'+def+x+'</svg>'};
- if(kind==='partly')return sv((day?'<g stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round"><path d="M17 4v4M6 9l3 3M28 9l-3 3M3 20h4"/></g><circle cx="17" cy="19" r="8" fill="#FBBF24"/>':'<path d="M20 5a11 11 0 1 0 9 17A9 9 0 0 1 20 5z" fill="#818CF8"/>')+'<g transform="translate(4 4)">'+cl+'</g>');
- if(kind==='cloud')return sv('<g transform="translate(0 -8) scale(.85)" opacity=".75">'+cl+'</g><g transform="translate(3 4)">'+cl+'</g>');
- if(kind==='fog')return sv('<g transform="translate(0 -6)">'+cl+'</g><path d="M8 38h32M12 43h24" stroke="#94A3B8" stroke-width="3" stroke-linecap="round"/>');
- if(kind==='rain')return sv('<g transform="translate(0 -8)">'+cl+'</g><g stroke="#3B82F6" stroke-width="3" stroke-linecap="round"><path d="M16 35l-2 5M24 35l-2 5M32 35l-2 5"/></g>');
- if(kind==='snow')return sv('<g transform="translate(0 -8)">'+cl+'</g><g fill="#60A5FA"><circle cx="15" cy="38" r="2"/><circle cx="24" cy="42" r="2"/><circle cx="33" cy="38" r="2"/></g>');
- if(kind==='storm')return sv('<g transform="translate(0 -8)">'+cl+'</g><path d="M25 31l-6 9h5l-3 7 8-10h-5l3-6z" fill="#FACC15"/>');
- return ''}
 /* same weather picture as the employee portal */
   function wxIconFull(wx, h) {
     var c = +wx.code, day = wx.day == null ? (h >= 6 && h < 18) : !!wx.day;
@@ -5528,7 +5693,6 @@ function wxIcon(kind,day){
     return '<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">' + D + b + '</svg>';
   }
 
-function wxLine(){if(!WX.d)return '';var t=Math.round(WX.d.temp),ds=wxDesc(WX.d.code);return ' · '+(LANG==='ar'?'السويس':'Suez')+' '+t+'°'+(ds?' · '+ds:'')}
 function wxFetch(force){if(WX.busy||(!force&&wxFresh()))return;if(typeof fetch!=='function')return;WX.busy=true;
  fetch('https://api.open-meteo.com/v1/forecast?latitude='+WX_LAT+'&longitude='+WX_LON+'&current=temperature_2m,weather_code,is_day&timezone=Africa%2FCairo').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var c=j&&j.current;if(!c||c.temperature_2m==null)throw 0;
   WX.d={t:Date.now(),temp:+c.temperature_2m,code:+c.weather_code,day:c.is_day?1:0};try{localStorage.setItem(WX_KEY,JSON.stringify(WX.d))}catch(e){}wxPaint()}).catch(function(){}).then(function(){WX.busy=false})}
@@ -5920,7 +6084,6 @@ function vTasks(){var all=tskLoad(),q=nrm(TSKV.q),cnt={open:0,late:0,today:0,don
  h+='<section class="card"><div class="tw"><table><thead><tr><th>'+L('الاستحقاق','Due')+'</th><th>'+L('المهمة','Task')+'</th><th>'+L('السجل','Record')+'</th><th>'+L('المسؤول','Owner')+'</th><th>'+L('الحالة','Status')+'</th><th></th></tr></thead><tbody>'+list.map(function(t){var s=tskState(t);return '<tr class="t-'+s+'"><td>'+(t.due?esc(tskDue(t.due)):'—')+'</td><td>'+esc(t.title)+'</td><td>'+chtRecLink(t.key,t.label)+'</td><td>'+esc(t.owner||'—')+'</td><td>'+recStChip(s==='done'?L('منتهية','Done'):s==='late'?L('متأخرة','Overdue'):s==='today'?L('النهارده','Today'):L('مفتوحة','Open'))+'</td><td style="white-space:nowrap">'+(t.done?'<button class="mini" data-act="tsk-reopen" data-id="'+esc(t.id)+'">'+L('فتح تاني','Reopen')+'</button>':'<button class="mini ebtn" data-act="tsk-done" data-id="'+esc(t.id)+'">'+L('تم','Done')+'</button>')+' <button class="mini" data-act="tsk-del" data-id="'+esc(t.id)+'">'+L('حذف','Delete')+'</button></td></tr>'}).join('')+'</tbody></table></div></section>';
  return h}
 document.addEventListener('change',function(ev){var t=ev.target;if(t&&t.id==='tsk_owner'){TSKV.owner=t.value;render()}});
-function tskOverdueCount(){return tskLoad().filter(function(t){return tskState(t)==='late'}).length}
 /* ---- bulk actions on the selected employees ---- */
 function bulkSelEmps(){return Object.keys(EMP_SEL).map(function(c){return wfEmp(c)}).filter(Boolean)}
 function bulkMenuHtml(){return '<div class="lv-pop-h">'+L('إجراءات على ','Actions on ')+empSelCount()+L(' موظف محدد',' selected employees')+'</div><button class="lv-pop-b" data-act="bulk-ce">'+L('تمديد العقود…','Extend contracts…')+'</button><button class="lv-pop-b" data-act="bulk-rt">'+L('تغيير المدير المباشر…','Change "Reports to"…')+'</button><button class="lv-pop-b" data-act="bulk-task">'+L('إضافة مهمة لكل واحد…','Add a task to each…')+'</button><button class="lv-pop-b" data-act="bulk-note">'+L('إضافة ملاحظة لكل واحد…','Add a note to each…')+'</button><button class="lv-pop-b" data-act="empx-xl">'+L('تصدير المحدد Excel','Export selected to Excel')+'</button>'}
@@ -6721,12 +6884,6 @@ document.addEventListener('keydown',function(ev){if((ev.key==='Enter'||ev.key===
 
 function $(s){return document.querySelector(s)}
 function busy(msg){var b=$('#busy');if(msg==null){b.style.display='none';return}b.style.display='flex';$('#busyMsg').textContent=msg;return new Promise(function(r){setTimeout(r,40)})}
-async function filesFromHandle(h){var out=[];for await (var e of h.entries()){if(e[1].kind==='file'&&/\.(xlsx|xlsm)$/i.test(e[0])){try{out.push(await e[1].getFile())}catch(x){}}}return out}
-async function useFolder(h){
-  if(h.queryPermission){var p=await h.queryPermission({mode:'read'});if(p!=='granted')p=await h.requestPermission({mode:'read'});if(p!=='granted')return}
-  await busy(L('\u062c\u0627\u0631\u064a \u0642\u0631\u0627\u0621\u0629 \u0627\u0644\u0641\u0648\u0644\u062f \u2026','Reading the folder \u2026'));
-  var files=await filesFromHandle(h);await busy(null);STATE.handle=h;await loadFiles(files);
-}
 async function pickFolder(){try{await hrChooseFolder()}catch(e){if(e&&e.name!=='AbortError')alert(L('حدث خطأ: ','Error: ')+String(e))}}
 /* ---------- one file per system: every card has its own "Choose file" (and "Refresh" when the browser remembers the file) ---------- */
 function pickBtns(k){
@@ -6775,18 +6932,10 @@ function noData(sys){return '<div class="banner info">'+L('\u0644\u0645 \u064a\u
 function ebtn(k,label,pre){var a='';Object.keys(pre||{}).forEach(function(p){a+=' data-'+p+'="'+esc(pre[p])+'"'});return '<button class="mini ebtn" data-act="e-open" data-k="'+k+'"'+a+'>'+esc(label)+'</button>'}
 function fld(label,input,cls){return '<label class="fld '+(cls||'')+'"><span>'+esc(label)+'</span>'+input+'</label>'}
 function opt(v,t,sel){return '<option value="'+esc(v)+'"'+(sel?' selected':'')+'>'+esc(t==null?v:t)+'</option>'}
-function infoBox(id){return '<div class="fld" style="flex:1 1 260px"><span>'+L('بيانات الموظف','Employee details')+'</span><b id="'+id+'" class="einfo">\u2014</b></div>'}
 function dlgShow(title,html){var box=document.querySelector('#dlg .dbx');if(box)box.classList.remove('de-context','entry-form-dialog');document.getElementById('dlgT').textContent=title;document.getElementById('dlgB').innerHTML=html;try{mpPlantFieldsFirst(document.getElementById('dlgB'))}catch(_plantOrderErr){}document.getElementById('dlg').style.display='flex'}
 /* Compatibility wrapper for the Employees directory; the global header-filter enhancer adds the in-header controls. */
 function hfTable(html,tid,n){return String(html||'').replace('<table id="','<table data-hft="'+tid+'" id="')}
-function hfKey(tid,i){return tid+'|'+i}
 function hfIsActionHeader(s){return /^(action|actions|إجراء|الإجراء|الاجراء|التحكم|options|open|عرض|فتح|تفاصيل|renew selected|تجديد المحدد)$/i.test(String(s||'').replace(/\s+/g,' ').trim())}
-function hfDateHeaderScore(s){s=String(s||'').toLowerCase().replace(/\s+/g,' ').trim();if(!s)return 0;
-  if(/last\s*(updated|modified)|updated\s*at|modified\s*at|آخر\s*تحديث|تاريخ\s*التحديث|تاريخ\s*آخر\s*تعديل|تاريخ\s*التعديل/.test(s))return 120;
-  if(/created\s*at|creation\s*date|submitted\s*at|submission\s*date|تاريخ\s*الإنشاء|تاريخ\s*التسجيل|تاريخ\s*التقديم|تاريخ\s*الطلب|تاريخ\s*الإضافة/.test(s))return 110;
-  if(/date|تاريخ|التاريخ|اليوم|موعد|status\s*date/.test(s))return 100;
-  if(/joining|hire|probation|contract|expiry|expiration|due|completed|effective|last working|start|end|response|offer|hiring|انضمام|تعيين|التجربة|العقد|الانتهاء|استحقاق|الإكمال|العمل|الرد|العرض/.test(s))return 70;
-  return 0}
 function hfParseDateCell(s){s=String(s==null?'':s).replace(/\s+/g,' ').trim();if(!s||s==='—'||s==='-')return null;
   var m=s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
   if(m){var y=+m[1],mo=+m[2],d=+m[3];if(y>=1900&&mo>=1&&mo<=12&&d>=1&&d<=31)return Date.UTC(y,mo-1,d,+(m[4]||0),+(m[5]||0),+(m[6]||0));}
@@ -6880,7 +7029,6 @@ function flexGrpBar(){var main=document.getElementById('main');if(!main)return;m
 function flexNavPlace(){var side=document.getElementById('side'),top=document.querySelector('header.top'),app=document.querySelector('.app');if(!side||!top||!app)return;document.documentElement.classList.add('nav-drawer');if(FLEX_NAV_TOP){if(side.parentNode!==document.body)document.body.appendChild(side);if(!document.getElementById('navScrim')){var sc=document.createElement('div');sc.id='navScrim';sc.addEventListener('click',navDrawerClose);document.body.appendChild(sc)}}else if(side.parentNode!==app){var mn=document.getElementById('main');app.insertBefore(side,mn&&mn.parentNode===app?mn:null)}}
 function flexNavPaint(){var b=document.getElementById('bNav');if(!b)return;var t=FLEX_NAV_TOP?L('القائمة عمودية (رجوع)','Switch to the vertical menu'):L('القائمة أفقية (تجربة)','Switch to the horizontal menu');b.title=t;b.setAttribute('aria-label',t);b.innerHTML=FLEX_NAV_TOP?FLEX_NAV_ICON_SIDE:FLEX_NAV_ICON_TOP}
 function flexNavButton(){var b=document.getElementById('bNav');if(b)b.remove()}
-function flexNavToggle(){FLEX_NAV_TOP=true;try{localStorage.setItem('suite_nav_layout_v2','top')}catch(e){}document.documentElement.classList.add('nav-top');flexNavPlace();NAV_OPEN_GROUP='';render()}
 function flexNavClose(){if(!FLEX_NAV_TOP||!NAV_OPEN_GROUP)return;NAV_OPEN_GROUP='';document.querySelectorAll('#side .nav-group').forEach(function(g){g.classList.remove('open');var bx=g.querySelector('.nav-group-items');if(bx)bx.hidden=true;var tg=g.querySelector('.nav-group-toggle');if(tg)tg.setAttribute('aria-expanded','false')})}
 /* Trim oversized cached row collections left by earlier unlimited imports. */
 function flexCapModelRows(value,depth,seen){
@@ -6911,7 +7059,6 @@ function render(){try{if(STATE.view!==SUITE_LAST_VIEW){SUITE_LAST_VIEW=STATE.vie
 if(STATE.view==='emp'&&!STATE.emp.edit&&STATE.emp.code){empPhotoLoadFor(STATE.emp.code)}if(STATE.view==='exec'){var execFooterNotes=document.querySelectorAll('#main .note');execFooterNotes.forEach(function(n){n.remove()})}}
 function flexViewButtons(){var b=document.getElementById('bViewBack'),f=document.getElementById('bViewForward');if(b)b.disabled=FLEX_VIEW_HISTORY.length===0;if(f)f.disabled=FLEX_VIEW_FUTURE.length===0;}
 function flexViewChange(next){if(!next||next===STATE.view)return;if(!FLEX_VIEW_REPLAY){FLEX_VIEW_HISTORY.push(STATE.view);if(FLEX_VIEW_HISTORY.length>100)FLEX_VIEW_HISTORY.shift();FLEX_VIEW_FUTURE=[];}STATE.view=next;render();window.scrollTo(0,0);flexViewButtons();}
-function flexRenderSoon(){clearTimeout(FLEX_RS_T);FLEX_RS_T=setTimeout(function(){FLEX_RS_T=0;render()},90)}
 
 /* ====================================================================================================
    4) الملفات وGoogle Drive والمزامنة وكتابة Excel | Files, Google Drive, sync and Excel writing
@@ -7043,23 +7190,12 @@ async function pinStatus(){var out=[],sd=await suiteDir(),th=await pinTemplatesH
   out.push({k:'files',name:sd?sd.name:'',h:sd,state:!sd?'none':((await hrPerm(sd,'read'))==='granted'?'ok':'noperm')});
   out.push({k:'templates',name:th?th.name:'',h:th,state:!th?'none':((await hrPerm(th,'read'))==='granted'?'ok':'noperm')});
   out.push({k:'cvs',name:cv&&cv.dir?cv.dir.name:'',h:cv&&cv.dir,state:!cv||!cv.dir?'none':(cv.granted?'ok':'noperm')});return out}
-function pinLabel(k){return k==='files'?L('System Files','System Files'):k==='templates'?L('Templates','Templates'):L('CVs','CVs')}
 async function pinReconnectAll(){var st=await pinStatus();
   for(var i=0;i<st.length;i++){var x=st[i];if(x.state!=='noperm'||!x.h)continue;try{await suiteAllow(x.h,true)}catch(e){}}
   var sd=await suiteDir();if(sd&&(await hrPerm(sd,'read'))==='granted'&&!(STATE.model&&STATE.model.wf)){try{await hrLoadFromFolder(sd)}catch(e){}}
   var th=await pinTemplatesHandle();if(th&&(await hrPerm(th,'read'))==='granted'){DOC.root=th;try{DOC.canWrite=(await th.queryPermission({mode:'readwrite'}))==='granted'}catch(e){}try{await docScan()}catch(e){}}
   try{await cvRefreshSet()}catch(e){}try{cvBootBanner('')}catch(e){}
   PIN.st=await pinStatus();PIN.sig=PIN.st.map(function(x){return x.k+x.state}).join();var b=document.getElementById('pinBoot');if(b)b.remove();render()}
-async function pinBanner(){return;   /* the old folder-permission banner: not used with Google Drive */
-var st=await pinStatus(),need=st.filter(function(x){return x.state==='noperm'&&x.k!=='files'}),b=document.getElementById('pinBoot');
-  if(!need.length){if(b)b.remove();return}
-  if(!b){b=document.createElement('div');b.id='pinBoot';b.style.cssText='position:fixed;bottom:64px;left:50%;transform:translateX(-50%);z-index:99994;max-width:780px;width:92vw;background:#FFF8E1;color:#4E342E;border:1px solid #F9A825;border-radius:12px;padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.22);font-size:13px;line-height:1.7;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap';document.body.appendChild(b)}
-  b.innerHTML='<span>'+esc(L('الفولدرات دي محفوظة لكن المتصفح محتاج إذن مرة واحدة: ','These folders are saved, but the browser needs permission once: '))+'<b>'+need.map(function(x){return esc(pinLabel(x.k)+' ('+x.name+')')}).join(' \u00b7 ')+'</b></span><span><button class="mini ebtn" data-act="pin-allow">'+esc(L('السماح بالوصول','Allow access'))+'</button> <button class="mini" data-act="pin-dismiss">'+esc(L('لاحقًا','Later'))+'</button></span>'}
-function pinCardHtml(){var st=PIN.st;if(!st)return '';
-  var rows=st.map(function(x){var chip=x.state==='ok'?'<span class="rec-st" style="display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;color:#006100;background:#C6EFCE">'+esc(L('متصل','Connected'))+'</span>':x.state==='noperm'?'<span class="rec-st" style="display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;color:#9C6500;background:#FFEB9C">'+esc(L('محتاج إذن','Needs permission'))+'</span>':'<span class="rec-st" style="display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;color:#595959;background:#D9D9D9">'+esc(L('غير محدد','Not chosen'))+'</span>';
-    var act=x.state==='noperm'?'<button class="mini ebtn" data-act="pin-allow">'+esc(L('السماح بالوصول','Allow access'))+'</button>':'<button class="mini" data-act="'+(x.k==='files'?'hr-choose-folder':x.k==='templates'?'doc-root':'cv-pick-folder')+'">'+esc(x.state==='none'?L('اختيار الفولدر','Choose the folder'):L('تغيير الفولدر','Change the folder'))+'</button>';
-    return '<tr><td>'+esc(pinLabel(x.k))+'</td><td>'+esc(x.name||'\u2014')+'</td><td>'+chip+'</td><td>'+act+'</td></tr>'}).join('');
-  return '<section class="card" data-no-global-filter="1"><h3>'+esc(L('الفولدرات المثبّتة','Pinned folders'))+'</h3><div class="tw"><table><thead><tr><th>'+esc(L('الفولدر','Folder'))+'</th><th>'+esc(L('الاسم','Name'))+'</th><th>'+esc(L('الحالة','State'))+'</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="note">'+esc(L('الفولدر بيتحفظ مرة واحدة. لو Templates أو CVs جوه فولدر System Files بيتعرّفوا لوحدهم من غير اختيار. بعد إعادة فتح المتصفح، زرار "السماح بالوصول" بيفتحهم تاني بنقرة واحدة من غير اختيار فولدر.','A folder is chosen once. If Templates or CVs sit inside the System Files folder they are found automatically. After the browser is reopened, one click on "Allow access" opens them again without choosing a folder.'))+'</div></section>'}
 async function pinRefresh(){if(PIN.busy)return;PIN.busy=true;try{var st=await pinStatus(),sig=st.map(function(x){return x.k+x.state+x.name}).join();PIN.at=Date.now();PIN.st=st;if(sig!==PIN.sig){PIN.sig=sig;render()}}catch(e){}PIN.busy=false}
 function syncLoadCfg(){try{SYNC.cfg=JSON.parse(localStorage.getItem('suite_sync_cfg')||'null')}catch(e){SYNC.cfg=null}try{SYNC.state=JSON.parse(localStorage.getItem('suite_sync_state')||'{}')}catch(e){SYNC.state={}}}
 function syncSaveState(){SYNC.applying=true;try{localStorage.setItem('suite_sync_state',JSON.stringify(SYNC.state))}catch(e){}SYNC.applying=false}
@@ -7159,7 +7295,6 @@ function efPrint(files){var imgs=files.filter(efIsImg);if(!imgs.length){alert(L(
   w.document.open();w.document.write(efPrintHtml(urls));w.document.close();
   var im=[].slice.call(w.document.images),left=im.length;function go(){try{w.focus();w.print()}catch(e){}}
   im.forEach(function(i){if(i.complete)left--;else i.onload=i.onerror=function(){if(--left===0)go()}});if(left<=0)go()}
-function cloudWanted(){try{return localStorage.getItem('suite_cloud')==='1'}catch(e){return false}}
 function cloudSetWanted(on){try{if(on)localStorage.setItem('suite_cloud','1');else localStorage.removeItem('suite_cloud')}catch(e){}}
 /* removed: old cloudTokenRestore */
 function cloudTokenSave(){try{if(HRA.token){sessionStorage.setItem('suite_hra_tok',HRA.token);if(HRA.me)sessionStorage.setItem('suite_hra_me',JSON.stringify(HRA.me))}else{sessionStorage.removeItem('suite_hra_tok');sessionStorage.removeItem('suite_hra_me')}}catch(e){}}
@@ -7736,8 +7871,6 @@ function stSan(d){return typeof mpsSan==='function'?mpsSan(d):String(d).replace(
 async function stOpen(zip,wbx){
   var path=await mpeSheetPath(zip,'Settings'),xml=await zip.file(path).async('string'),sst=await mpeSst(zip);
   return {zip:zip,path:path,xml:xml,sst:sst,wbx:wbx,names:stNames(wbx),log:[]}}
-function stAppend(c,col,from,text,minRow){
-  var last=stLastRow(c.xml,c.sst,col,from),row=Math.max(last+1,minRow||from);c.xml=stSetText(c.xml,col,row,text);return row}
 function stArabicPair(c,cols,en,ar){
   /* an existing English entry only gets its Arabic name; a new one is added at the end of the table */
   var last=stLastRow(c.xml,c.sst,cols[0],2),row=0;
@@ -8315,20 +8448,6 @@ function restoreSuiteBackupFile(file){
   reader.onerror=function(){alert(L('تعذّر قراءة ملف النسخة الاحتياطية.','Could not read the backup file.'))};
   reader.readAsText(file);
 }
-async function loadEmbeddedSeed(){
-  var node=document.getElementById('embeddedData');
-  if(!node||!window.DecompressionStream)return false;
-  try{
-    var b64=node.textContent.trim(),bin=atob(b64),bytes=new Uint8Array(bin.length);
-    for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
-    var stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-    var raw=await new Response(stream).text(),R=flexCapModelRows(JSON.parse(raw));
-    var M={v:2,at:Date.now(),files:{},wf:null,att:null,pay:null,pms:null};
-    var jobs=[['wf','Workforce Management System(1).xlsm',buildWF,'wf'],['tm','Time Management System(1).xlsm',buildAtt,'att'],['pay','Flex PET Local Payroll.xlsx',buildPay,'pay'],['pms','Performance Management System(1).xlsm',buildPMS,'pms']];
-    jobs.forEach(function(j){M[j[3]]=j[2](R[j[0]]||{});M.files[j[0]]={name:j[1],mod:'Embedded snapshot • 18 Oct 2026',ok:true}});
-    M.dq=buildDQ(M);STATE.model=flexCapModelRows(M);STATE.view='dash';save();return true;
-  }catch(e){console.error('Embedded HR data could not be loaded',e);return false}
-}
 
 /* ====================================================================================================
    5) القفل والحسابات | Page lock and accounts
@@ -8425,7 +8544,6 @@ function accLoad(){
   return c}
 function accTabLabel(key){var b=document.querySelector('#side .nav[data-v="'+key+'"]');return b?b.textContent.trim():key}
 /* the menu items that can get a password, by group */
-function accTabs(){var out=[];document.querySelectorAll('#side .nav-group').forEach(function(g){var t=g.querySelector('.nav-group-toggle'),gt=t?t.textContent.trim():'';g.querySelectorAll('.nav[data-v]').forEach(function(b){var k=b.getAttribute('data-v');if(k==='files')return;out.push({key:k,group:gt,label:b.textContent.trim()})})});return out}
 /* ---------- dialogs ---------- */
 function lockShowModal(title,fields,buttons,note){
   var old=document.getElementById('lockModal');if(old)old.remove();
@@ -8491,15 +8609,6 @@ function accGroupSet(gid,mode){
       lockClose();render()});
 }
 function accGroupClear(gid,mode){var c=accLoad();if(mode==='edit'&&c.gtabs)delete c.gtabs[gid];if(mode==='view'&&c.gviews)delete c.gviews[gid];accSave(c);render()}
-function accGroupSection(){
-  var c=accLoad(),h='<section class="card" style="margin-top:14px"><h3 class="dh" style="margin-top:0">'+L('كلمات سر المجموعات (تنطبق على كل تبويبات المجموعة)','Module passwords (apply to every tab in the module)')+'</h3>';
-  h+='<p class="tmx-t">'+L('كلمة سر المجموعة بتنطبق على كل تبويب فيها، إلا التبويب اللي ليه كلمة سر خاصة بيه.','A module password applies to every tab in the module, except tabs that have their own password.')+'</p>';
-  h+='<div class="tw"><table><thead><tr><th>'+L('المجموعة','Group')+'</th><th>'+L('عدد التبويبات','Tabs')+'</th><th>'+L('تعديل','Edit')+'</th><th>'+L('عرض','View')+'</th></tr></thead><tbody>';
-  accGroups().forEach(function(g){var he=!!(c.gtabs&&c.gtabs[g.gid]),hv=!!(c.gviews&&c.gviews[g.gid]);
-    var btn=function(m,has){return '<button class="mini" data-act="acc-gset" data-v="'+esc(g.gid)+'" data-m="'+m+'">'+(has?L('تغيير','Change'):L('تعيين','Set'))+'</button>'+(has?' <button class="mini" data-act="acc-gclear" data-v="'+esc(g.gid)+'" data-m="'+m+'">'+L('مسح','Clear')+'</button>':'')};
-    h+='<tr><td>'+esc(g.label)+'</td><td>'+g.count+'</td><td>'+btn('edit',he)+'</td><td>'+btn('view',hv)+'</td></tr>'});
-  return h+'</tbody></table></div></section>';
-}
 /* ---------- three levels per tab: locked (no password), viewer (view password), editor (edit password) ---------- */
 function lockTabBlocked(key){
   if(!lockEnabled()||LOCK.admin)return false;
@@ -8533,31 +8642,7 @@ function accSetView(key){
     lockClose();render()});
 }
 function accClearView(key){var c=accLoad();if(c.views)delete c.views[key];accSave(c);render()}
-function accViewSection(){
-  var c=accLoad(),h='<section class="card" style="margin-top:14px"><h3 class="dh" style="margin-top:0">'+L('كلمات سر العرض (تقفل التبويب)','View passwords (lock the tab)')+'</h3>';
-  h+='<p class="tmx-t">'+L('التبويب اللي ليه كلمة سر عرض بيتقفل، ولازم الكلمة عشان يتفتح. كلمة سر العرض بتفتح للاستعراض فقط، وكلمة سر التعديل بتفتح كل حاجة.','A tab with a view password is locked until the password is entered. The view password opens it for viewing only; the edit password allows changes.')+'</p>';
-  h+='<div class="tw"><table><thead><tr><th>'+L('التبويب','Tab')+'</th><th>'+L('الحالة','Status')+'</th><th>'+L('إجراء','Action')+'</th></tr></thead><tbody>';
-  accTabs().forEach(function(t){var has=!!(c.views&&c.views[t.key]);
-    h+='<tr><td>'+esc(t.label)+'</td><td>'+(has?'<span style="color:#2E7D32;font-weight:700">'+L('مقفول بكلمة سر','Locked by password')+'</span>':'<span style="color:#888">'+L('مفتوح للكل','Open to everyone')+'</span>')+'</td><td><button class="mini" data-act="acc-view-set" data-v="'+esc(t.key)+'">'+(has?L('تغيير','Change'):L('تعيين','Set'))+'</button>'+(has?' <button class="mini" data-act="acc-view-clear" data-v="'+esc(t.key)+'">'+L('مسح','Clear')+'</button>':'')+'</td></tr>'});
-  return h+'</tbody></table></div></section>';
-}
 /* ---------- the Settings & Sources section: passwords per tab ---------- */
-function accSection(){return accSection0()+accViewSection()+accGroupSection()}
-function accSection0(){
-  var c=accLoad(),h='<section class="card" id="accSec" style="margin-top:14px"><h3 class="dh" style="margin-top:0">'+L('الصلاحيات وكلمات السر','Access and passwords')+'</h3>';
-  h+='<input type="file" id="accFile" accept=".json" style="display:none">';
-  var _on=c.enabled!==false;
-  h+='<p style="margin:6px 0 10px;font-weight:700;color:'+(_on?'#2E7D32':'#B26A00')+'">'+(_on?L('حالة القفل: مفعّل','Lock status: ON'):L('حالة القفل: متوقف (التعديل مفتوح للكل، وكلمات السر محفوظة)','Lock status: OFF (editing is open to everyone, the passwords are kept)'))+'</p>';
-  if(!LOCK.admin){
-    h+='<p class="tmx-t">'+L('الكل يقدر يتصفح. التعديل بيحتاج كلمة سر التبويب أو كلمة سر المدير. إدارة كلمات السر للمدير لكن.','Anyone can browse. Editing needs the tab password or the Admin password. Managing passwords is for the Admin only.')+'</p>';
-    h+='<div class="frm"><button class="mini ebtn" data-act="acc-admin">'+(c.admin?L('دخول المدير','Admin sign-in'):L('تعيين كلمة سر المدير','Set the Admin password'))+'</button>'+(c.admin?'':' <button class="mini" data-act="acc-import">'+L('استيراد ملف الصلاحيات','Import the access file')+'</button>')+'</div></section>';
-    return h}
-  h+='<p class="tmx-t">'+L('الذي يفتح تبويب بكلمة سره يقدر يعمل فيه أي عنصر. التبويب الذي مفيهوش أي كلمة سر يفضل مفتوح للكل.','Whoever opens a tab with its password can do anything in it. A tab with no password of its own can be edited by the Admin only.')+'</p>';
-  h+='<div class="frm"><button class="mini ebtn" data-act="acc-toggle">'+(_on?L('إيقاف القفل (من غير مسح كلمات السر)','Switch the lock OFF (passwords are kept)'):L('تشغيل القفل','Switch the lock ON'))+'</button> <button class="mini ebtn" data-act="acc-admin-pwd">'+L('تغيير كلمة سر المدير','Change the Admin password')+'</button> <button class="mini" data-act="acc-export">'+L('تصدير ملف الصلاحيات','Export the access file')+'</button> <button class="mini" data-act="acc-import">'+L('استيراد ملف الصلاحيات','Import the access file')+'</button></div>';
-  h+='<div class="tw" style="margin-top:10px"><table><thead><tr><th>'+L('المجموعة','Group')+'</th><th>'+L('التبويب','Tab')+'</th><th>'+L('الحالة','Status')+'</th><th>'+L('إجراء','Action')+'</th></tr></thead><tbody>';
-  accTabs().forEach(function(t){var has=!!c.tabs[t.key];
-    h+='<tr><td>'+esc(t.group)+'</td><td>'+esc(t.label)+'</td><td>'+(has?'<span style="color:#2E7D32;font-weight:700">'+L('كلمة سر مخصصة','Own password')+'</span>':'<span style="color:#888">'+L('المدير لكن','Admin only')+'</span>')+'</td><td><button class="mini" data-act="acc-set" data-v="'+esc(t.key)+'">'+(has?L('تغيير','Change'):L('تعيين','Set'))+'</button>'+(has?' <button class="mini" data-act="acc-clear" data-v="'+esc(t.key)+'">'+L('مسح','Clear')+'</button>':'')+'</td></tr>'});
-  h+='</tbody></table></div></section>';return h}
 function accSetTab(key){
   accNewPwdDialog(L('كلمة سر التبويب: ','Tab password: ')+accTabLabel(key),L('الذي يعرف الكلمة هذه يقدر يعدّل في التبويب هذا لكن.','Whoever knows this password can edit this tab only.'),async function(h){
     var c=accLoad();c.tabs[key]=h;if(!accSave(c)){lockMsg(L('المتصفح غير بيحفظ البيانات.','The browser cannot store data.'));return}
@@ -9564,7 +9649,6 @@ function deSingleWf(){var M=STATE.model;return !!(M&&M.files&&M.files.wf&&!wfIsS
 function deProfile(){var p=DE_PROFILES[DE.profile]||DE_PROFILES.wf_emp;
   /* one combined workforce file: the employees / recruitment forms read and write it (key 'wf'), not the old separate files */
   if((p.sys==='wfe'||p.sys==='wfr')&&deSingleWf())return Object.assign({},p,{sys:'wf'});return p}
-function deEscVal(v){return esc(v==null?'':String(v))}
 function deMonthCol(v){var m={Jan:'C',Feb:'D',Mar:'E',Apr:'F',May:'G',Jun:'H',Jul:'I',Aug:'J',Sept:'K',Oct:'L',Nov:'M',Dec:'N'};return m[v]||null}
 function deColIndex(ref){var s=String(ref||'').replace(/[0-9]/g,'').toUpperCase(),n=0;for(var i=0;i<s.length;i++)n=n*26+s.charCodeAt(i)-64;return n}
 function deColLetters(n){var s='';while(n>0){var r=(n-1)%26;s=String.fromCharCode(65+r)+s;n=Math.floor((n-1)/26)}return s}
@@ -9778,12 +9862,6 @@ function deValidateWfLists(values){
    var dynFields={tm_leave:[['type','type','Leave Type']],pms_competency:[['compId','compId','Competency ID']],pms_kpi_library:[['posCode','posCode','Position Code']],pms_kpi_tracking:[['kpiId','kpiId','KPI ID']],pms_actual:[['kpiId','kpiId','KPI ID']],pms_training_calendar:[['programId','programId','Program ID'],['program','program','Program Name']],pms_training_record:[['sessionId','sessionId','Session ID'],['needId','needId','Need ID'],['programId','programId','Program ID'],['program','program','Program Name']],pms_training_need:[['sessionId','sessionId','Session ID'],['programId','programId','Program ID'],['programName','programName','Program Name']]};
    (dynFields[profile]||[]).forEach(function(x){if(values[x[0]]){var opts=deProfileReferenceOptions(profile,x[1])||[];if(!opts.length)throw new Error(L('قائمة المصدر غير متاحة للحقل: ','Source list is unavailable for: ')+x[2]);if(!opts.some(function(y){return String(y).toLowerCase()===String(values[x[0]]).toLowerCase()}))throw new Error(L('القيمة غير موجودة في بيانات المصدر الحالية: ','Value is not in the current source data: ')+x[2]+' — '+values[x[0]])}});
  }finally{DE.values=saved}
-}
-function deNextCandidateRef(sheet){
- if(!sheet||!sheet.doc)throw new Error(L('تعذر قراءة سجل المرشحين لتوليد رقم فريد. أعد تحميل ملف Workforce.','Cannot read the candidate register to generate a unique number. Reload the Workforce workbook.'));
- var values=[],ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main',rows=Array.from(sheet.doc.getElementsByTagNameNS(ns,'row'));
- rows.forEach(function(r){var rn=Number(r.getAttribute('r'))||0;if(rn<4)return;var v=String(deCellText(sheet,rn,'F').value||'').trim();if(v)values.push(v)});
- return autoNextIdentifier(values,'App-0001');
 }
 async function deWfBookFromOpen(o,sys,opts){
  var wb={sys:sys,name:o.fi&&o.fi.name||'Workforce workbook',handle:o.fh||null,fi:o.fi||null,dir:o.dir||null,zip:o.zip,originalBlob:new Blob([o.bytes]),currentBlob:new Blob([o.bytes]),dirty:false,backupMade:false,sheets:null,sharedStrings:null,sig:o.file&&o.file.lastModified?(sys+'|'+(o.fi&&o.fi.name||'')+'|'+o.file.size+'|'+o.file.lastModified):''};
@@ -10826,7 +10904,6 @@ function deWfEditSave(p){
 function deWfScreenValue(id,fallback){var ed=window.__deEdits||{};if(Object.prototype.hasOwnProperty.call(ed,id)&&ed[id]!==undefined)return String(ed[id]==null?'':ed[id]).trim();var sn=window.__deSnap;if(sn&&Object.prototype.hasOwnProperty.call(sn,id))return String(sn[id]==null?'':sn[id]).trim();var el=document.getElementById('de_f_'+id);return el?String(el.value==null?'':el.value).trim():String(fallback==null?'':fallback).trim()}
 /* ---------- Edit employee record (existing employee): its own small form, saved straight to the Workforce file ----------
    No cascading redraw: the department, section, position and the other fields are read from the form as they are when Save is pressed. */
-function recOptList(id){try{var l=deWfOptions(id);return (l||[]).map(String)}catch(e){return []}}
 /* after a save: read the file back, find the employee's row and compare the saved values, so the screen says exactly where the change went */
 async function empVerifySaved(r,entry){
   var out={ok:false,row:null,file:'',folder:'',bad:[]};
@@ -11029,10 +11106,6 @@ function recVacBoxInner(){
   if(!info.ok&&info.reason==='notinplan')h+='<div class="banner warn" style="grid-column:1/-1">'+L('الوظيفة غير موجودة في خطة القوى العاملة لهذا المصنع والإدارة.','This position is not in the Manpower Plan for this plant and department.')+recVacWhy(info,r)+' <button type="button" class="mini" data-act="hr-refresh-wf">'+L('اقرا ملف القوى العاملة تاني','Read the Workforce file again')+'</button></div>';
   return h}catch(err){return ''}}
 /* who is counted as "current" in this plan row, and how the split gives each box */
-function recVacWho(r,info){if(!info||!info.ok)return '';var w=wfd(),kd=orgNorm(r.dept),kp=orgNorm(r.pos),ks=orgNorm(r.sec),ku=orgNorm(r.unit),me=String(window.__recCode||''),list=[];
-  (w&&w.emps||[]).forEach(function(e){if(!e.active||(r.plantId&&mpEmployeePlant(e)!==r.plantId))return;if(orgNorm(e.dept)!==kd||orgNorm(e.pos)!==kp)return;if(ks&&orgNorm(e.sec)!==ks)return;if(ku&&orgNorm(e.unit)!==ku)return;list.push(e.code+' · '+e.name+' ('+(e.cls||'—')+')'+(String(e.code)===me?L(' ← الموظف ده نفسه',' ← this employee'):''))});
-  var t=info.split?L('الخانتين محسوبين من التوزيع المخطط: Local = المخطط Local ('+info.plannedLoc+') ناقص الحاليين Local، وExpat = المخطط Expat ('+info.plannedExp+') ناقص الحاليين Expat، ومش أكتر من إجمالي الشواغر ('+info.totalVac+'). التوزيع ده بيتعدل من صفحة خطة القوى العاملة.','Both boxes come from the planned split: Local = planned Local ('+info.plannedLoc+') minus current Local, Expat = planned Expat ('+info.plannedExp+') minus current Expat, never above the total vacancies ('+info.totalVac+'). The split is changed on the Manpower Plan page.'):'';
-  return '<div style="grid-column:1/-1;margin:2px 2px 0;font-size:12px;opacity:.85">'+(t?esc(t)+'<br>':'')+L('الحاليين في الصف ده: ','Current in this row: ')+(list.length?esc(list.join('، ')):L('مفيش','none'))+'</div>'}
 function recVacBoxWrap(){return '<div id="recVacBox" class="frm" style="margin-top:8px;min-height:28px"><span style="font-size:12px;color:var(--muted)">'+L('يتم تحديث الشواغر عند تغيير الوظيفة أو الإدارة، ويتم التحقق منها عند الحفظ.','Vacancies refresh after changing the position or department and are validated when saving.')+'</span></div>'}
 function recVacRefresh(){var b=document.getElementById('recVacBox');if(b)b.innerHTML=recVacBoxInner()}
 function recEditOpen(code){
@@ -11150,7 +11223,6 @@ function ntRuleArEn(w){
     o+=m;
     if(!isV(c)&&n&&!isV(n)&&n!=='ة'&&i<w.length-1)o+='a'}
   return pre+o}
-function ntUnit(map,k,rule,txt){var hit=map[k];return hit?{v:hit,known:true}:{v:rule(txt),known:false}}
 function ntEnToAr(name){
   if(!NT.built)ntEnsure();
   var toks=ntMergeEn(ntSplit(name)),out=[],approx=0,total=0;
@@ -11221,7 +11293,6 @@ function ntPreSave(enId,arId){
   if(r.gen){var g=r.gen==='ar'?arEl:enEl;g.dataset.ntAuto='1';ntHint(g,L('ترجمة تلقائية - راجعها.','Automatic translation - please check it.'),r.approx>0)}
   return r}
 /* the dialog was drawn again (for example after another department was chosen): keep the notices */
-function ntRefreshHints(){}
 async function entAutoSend(){
   var before=(ENT.list||[]).length;
   try{await entSaveFileDirect()}
@@ -11665,23 +11736,6 @@ async function apfLoad(){
     APF.data={summary:rows('Appraisal Summary'),kpi:rows('KPI Tracking'),comp:rows('Competency Assessment'),settings:rows('Settings')};
   }catch(e){APF.msg=String(e&&e.message||e)}
   APF.loading=false;render()}
-function apfCol(rows,name,maxHead){var n=(maxHead||6);for(var i=0;i<Math.min(n,rows.length);i++){var r=rows[i]||[];for(var j=0;j<r.length;j++){if(String(r[j]).trim().toLowerCase()===name)return {hdr:i,col:j}}}return null}
-function apfText(v){return v==null?'':String(v).trim()}
-function apfNum(v){var n=Number(v);return v===''||v==null||!isFinite(n)?null:n}
-function apfPct(v){var n=apfNum(v);return n==null?'':(Math.round(n*1000)/10)+'%'}
-function apfCalc(D,code,group){
-  var k=D.kpi.slice(1).filter(function(r){return apfText(r[0])===code});
-  var sumOf=function(c){return k.reduce(function(a,r){var n=apfNum(r[APF_COL(c)]);return a+(n==null?0:n)},0)};
-  var ratio=function(a,b){var d=sumOf(b);return d?sumOf(a)/d:null};
-  var q={q1:ratio('AD','AH'),q2:ratio('AE','AI'),q3:ratio('AF','AJ'),q4:ratio('AG','AK'),annual:ratio('AL','AM')};
-  var cr=D.comp.slice(1).filter(function(r){return apfText(r[0])===code}).map(function(r){return apfNum(r[9])}).filter(function(n){return n!=null});
-  var comp=cr.length?cr.reduce(function(a,b){return a+b},0)/cr.length:null;
-  var set=D.settings||[],kpiPct=null;
-  for(var i=10;i<=12;i++){var r=set[i]||[];if(apfText(r[1])===group){kpiPct=apfNum(r[2]);break}}
-  var final=(q.annual!=null&&comp!=null&&kpiPct!=null)?q.annual*kpiPct+comp*(1-kpiPct):null;
-  var rating='',outcome='';
-  if(final!=null){for(var j=33;j<=38;j++){var b=set[j]||[];var lo=apfNum(b[1]);if(lo!=null&&final>=lo){rating=apfText(b[2]);outcome=apfText(b[4])}}}
-  return {q:q,comp:comp,kpiPct:kpiPct,final:final,rating:rating,outcome:outcome}}
 function wfEmp(code){var w=mdl().wf;if(!w||!w.emps)return null;var target=String(code==null?'':code).trim().replace(/\.0+$/,'');if(!target)return null;for(var i=0;i<w.emps.length;i++){var c=String(w.emps[i].code==null?'':w.emps[i].code).trim().replace(/\.0+$/,'');if(c===target)return w.emps[i]}return null}
 function mpPlantFieldsFirst(root){try{root=root||document;var groups=root.querySelectorAll('.filters,.frm,.fg,.formgrid,.form-grid,.filterbar,.filter-row');groups.forEach(function(group){var children=Array.prototype.slice.call(group.children||[]),plantNodes=children.filter(function(node){if(!node||!node.querySelector)return false;var field=node.matches&&node.matches('label,.fld')?node:node.querySelector('label,.fld');if(!field)return false;var txt=String(field.textContent||'').toLowerCase(),ctrl=field.querySelector('select,input,textarea'),id=ctrl?String(ctrl.id||'')+' '+String(ctrl.name||'')+' '+String(ctrl.getAttribute('data-field')||''):'';return /\b(plant id|home plant|plant)\b/i.test(txt)||txt.indexOf('المصنع')>=0||/plant/i.test(id)});plantNodes.forEach(function(node){if(group.firstElementChild!==node)group.insertBefore(node,group.firstElementChild)});});/* Hard guarantee for Manpower Plan even if a future layout wrapper changes. */var mpf=document.getElementById('mpfL');if(mpf&&(!root.contains||root.contains(mpf))){var mpLabel=mpf.closest?mpf.closest('.fld'):mpf.parentElement,mpGroup=mpLabel&&mpLabel.parentElement;if(mpLabel&&mpGroup&&mpGroup.firstElementChild!==mpLabel)mpGroup.insertBefore(mpLabel,mpGroup.firstElementChild);}}catch(e){console.warn('Plant ID field ordering skipped',e)}}
 function axisSvg(ch,big){var W=big?440:520,H=big?310:270,g=ch.groups,bars=g.filter(function(x){return x.type==='bar'}),lines=g.filter(function(x){return x.type==='line'||x.type==='area'}),base=g[0].series[0],n=base.cats.length||base.vals.length;
@@ -11888,57 +11942,10 @@ async function wfReloadIfChanged(){
   WF_AUTO.busy=false;
   if(changed){EMP_VAC_N=-1;try{recVacRefresh()}catch(_r){}try{render()}catch(_x){}try{cvToast(L('اتحدّث ملف القوى العاملة','Workforce file refreshed'),'<p>'+L('الملف اتغيّر على الجهاز فاتقرا تاني (الشواغر والقوائم اتحدّثت).','The file changed on disk and was read again (vacancies and lists updated).')+'</p>')}catch(_t){}}
   return changed}
-function orgRank(e){var i=ORG_GRADE_RANK.indexOf(String(e.grade||'').trim().toUpperCase());return i<0?99:i}
 function orgInitials(name){var parts=String(name||'').trim().split(/\s+/).filter(Boolean);return ((parts[0]||'')[0]||'')+((parts[1]||'')[0]||'')}
-function orgBox(e){
-  var code=String(e.code||''),ph=EMP_PHOTO_CACHE[code]||'',nm=nmL(e,'name')||e.name||'',pos=(typeof LANG!=='undefined'&&LANG==='ar'&&e.posAr)?e.posAr:(e.pos||'');
-  var img=ph?'<img class="orgc-ph" src="'+ph+'" alt="">':'<div class="orgc-ph orgc-ini">'+esc(orgInitials(e.name)||'?')+'</div>';
-  return '<div class="orgc-box">'+img+'<div class="orgc-txt"><div class="orgc-name">'+esc(nm)+'</div><div class="orgc-pos">'+esc(pos)+'</div><div class="orgc-code">'+esc(code)+(e.grade?' · '+esc(e.grade):'')+'</div>'
-    +'<label class="orgc-up">'+(ph?L('تغيير الصورة','Change photo'):L('إضافة صورة','Add photo'))+'<input type="file" accept="image/*" class="orgPhotoIn" data-code="'+esc(code)+'" style="display:none"></label></div></div>'}
-function orgChartHtml(w,dept){
-  var act=(w.emps||[]).filter(function(e){return e.active&&e.dept===dept});
-  act.sort(function(a,b){return orgRank(a)-orgRank(b)||String(a.name||'').localeCompare(String(b.name||''))});
-  var top=act.filter(function(e){return ORG_TOP_GRADES.indexOf(String(e.grade||'').toUpperCase())>=0});
-  var rest=act.filter(function(e){return top.indexOf(e)<0});
-  var secs={};rest.forEach(function(e){var k=e.sec||'';(secs[k]=secs[k]||[]).push(e)});
-  var keys=Object.keys(secs).sort(function(a,b){if(a==='')return -1;if(b==='')return 1;return a.localeCompare(b)});
-  var h='<style>.orgc-top{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:14px}.orgc-cols{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}.orgc-col{flex:1 1 240px;max-width:320px;border:1px dashed var(--soft);border-radius:12px;padding:8px}.orgc-sec{font-weight:700;margin-bottom:6px;color:var(--ink,#1F3864)}.orgc-box{display:flex;gap:10px;align-items:center;border:1px solid var(--soft);border-radius:10px;padding:8px;background:var(--card,#fff);margin:6px 0}.orgc-ph{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:0 0 52px;background:#dfe7f2;display:flex;align-items:center;justify-content:center;font-weight:700;color:#1F3864}.orgc-name{font-weight:700}.orgc-pos{font-size:.92em;color:var(--muted)}.orgc-code{font-size:.82em;color:var(--muted)}.orgc-up{display:inline-block;margin-top:4px;font-size:.82em;color:#1F3864;cursor:pointer;text-decoration:underline}</style>';
-  h+='<div class="orgc-top">'+top.map(orgBox).join('')+'</div>';
-  h+='<div class="orgc-cols">'+keys.map(function(k){return '<div class="orgc-col"><div class="orgc-sec">'+esc(k||L('(بدون قسم)','(no section)'))+' · '+secs[k].length+'</div>'+secs[k].map(orgBox).join('')+'</div>'}).join('')+'</div>';
-  if(!act.length)h+='<p class="sub">'+L('لا يوجد موظفون نشطون في هذه الإدارة.','No active employees in this department.')+'</p>';
-  return h}
-function orgPhotoPrefetch(w,dept){
-  var missing=(w.emps||[]).filter(function(e){return e.active&&e.dept===dept&&!(String(e.code||'') in EMP_PHOTO_CACHE)}).map(function(e){return String(e.code)});
-  if(!missing.length)return;
-  Promise.all(missing.map(function(c){return Promise.resolve(empPhotoLoadFor(c)).catch(function(){})})).then(function(){if(STATE.view==='org')render()})}
 function orgPhotoUpload(code,file){
   empPhotoToDataUrl(file).then(function(data){return empPhotoPut(code,data).then(function(){EMP_PHOTO_CACHE[code]=data;render()})})
     .catch(function(err){alert(L('تعذّر حفظ الصورة: ','Could not save the photo: ')+(err&&err.message||err))})}
-function vOrg(){var w=wfd();var h='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>'+L('الهيكل التنظيمي','Organization')+'</h2><button class="mini ebtn" data-act="org-export">'+L('بناء الـ Org Chart (PowerPoint)','Build the Org Chart (PowerPoint)')+'</button></div>';
-  if(!w||!w.emps)return h+'<p class="sub"></p>'+noData('wf');
-  try{mpLiveCompute(w)}catch(_eOrg){}
-  h+='<p class="sub">'+L('خطة القوى العاملة (المعتمد والحالي والشواغر) مع الموظفين الفعليين لكل إدارة.','The manpower plan (approved, current, vacancies) with the real employees of every department.')+'</p>';
-  var act=w.emps.filter(function(e){return e.active}),by={};
-  act.forEach(function(e){var d=by[e.dept||'?']||(by[e.dept||'?']={n:0,loc:0,exp:0,secs:{}});d.n++;if(e.cls==='Local')d.loc++;else if(e.cls==='Expat')d.exp++;if(e.sec)d.secs[e.sec]=1});
-  var openBy={};w.openReqs.forEach(function(r){inc(openBy,r.dept,1)});
-  var names=uniq(Object.keys(w.byDept).concat(Object.keys(by)));
-  var tot={a:0,c:0,v:0,n:0,l:0,x:0,o:0};
-  var rows=names.map(function(d){var p=w.byDept[d]||{a:0,c:0,v:0},b=by[d]||{n:0,loc:0,exp:0,secs:{}};tot.a+=p.a;tot.c+=p.c;tot.v+=p.v;tot.n+=b.n;tot.l+=b.loc;tot.x+=b.exp;tot.o+=openBy[d]||0;
-    return [d,p.a,p.c,p.v,p.a?pct(p.c/p.a):'\u2014',b.n,b.loc,b.exp,Object.keys(b.secs).length,openBy[d]||0]});
-  rows.push([L('الإجمالي','Total'),tot.a,tot.c,tot.v,tot.a?pct(tot.c/tot.a):'\u2014',tot.n,tot.l,tot.x,'',tot.o]);
-  var t=table([['Department','الإدارة'],['Approved','المعتمد'],['Plan current','الحالي (الخطة)'],['Vacancies','الشواغر'],['Completion','الاكتمال'],['Employees (file)','الموظفون (الملف)'],['Local','محلي'],['Expat','وافد'],['Sections','الأقسام'],['Open requisitions','طلبات مفتوحة']],rows,{num:[1,2,3,5,6,7,8,9],cap:80});
-  h+='<div class="kpis">'+kpi(L('الإدارات','Departments'),fmt(names.length,0))+kpi(L('المعتمد','Approved'),fmt(tot.a,0))+kpi(L('الحالي','Current'),fmt(tot.c,0))+kpi(L('الشواغر','Vacancies'),fmt(tot.v,0),null,tot.v?'warn':'ok')+'</div>';
-  h+='<div class="row">'+card(L('حسب الإدارة','By department'),t.html,'full',exportBtn(t,'organization-by-department'))+'</div>';
-  var f=STATE.orgDept||'';
-  h+='<div class="filters"><label>'+L('تفاصيل إدارة','Department detail')+'<select id="f_od"><option value="">'+L('اختر إدارة','Choose a department')+'</option>'+names.map(function(d){return opt(d,d,d===f)}).join('')+'</select></label></div>';
-  if(f){var inD=act.filter(function(e){return e.dept===f}),secs={},pos={};inD.forEach(function(e){inc(secs,e.sec||L('(بدون قسم)','(no section)'));inc(pos,e.pos||'?')});
-    var ts=table([['Section','القسم'],['Employees','الموظفون']],sortObj(secs).map(function(x){return [x[0],x[1]]}),{num:[1]}),tp=table([['Position','الوظيفة'],['Employees','الموظفون']],sortObj(pos).map(function(x){return [x[0],x[1]]}),{num:[1],cap:60});
-    h+='<div class="row">'+card(L('الأقسام','Sections')+' \u2014 '+f,ts.html)+card(L('الوظائف','Positions'),tp.html)+'</div>';
-    orgPhotoPrefetch(w,f);
-    h+='<h3 style="margin-top:16px">'+L('مخطط الهيكل: ','Org chart: ')+esc(f)+'</h3>'+orgChartHtml(w,f);
-  }
-  return h;
-}
 /* MIS report: the current direct manager of every current employee (same rule as the employee page). */
 function repManagerOf(e,all){
   var rt=String(e&&e.rt||'').trim();if(!rt)return {pos:'',name:''};
@@ -12027,7 +12034,6 @@ function repList(){
   {g:'pms',id:'pms-prt',ar:'طباعة نموذج التقييم',en:'Print Appraisal Form',excel:XL('Performance','PMS Appraisal','Print Appraisal Form')},
   {g:'pms',id:'pms-pdf',ar:'تصدير النماذج إلى PDF',en:'Export Forms to PDF',excel:XL('Performance','PMS Appraisal','Export Forms to PDF')}
   ]}
-function repCount(){var R=repList();return R.length}
 function repScopeMod(need,mod){var p=REPORT_PLANT;if(!mod||p==='ALL')return mod;
   try{if(need==='wf')return mpBuildPlantView(mod,p)||mod;
     if(need==='pms')return dashPmsForPlant(mod,p)||mod;
@@ -12481,7 +12487,6 @@ function mpLiveCompute(w){
   });
   mpeAggregate(w);
 }
-function mpLiveRefresh(){mpLiveCompute(wfd())}
 function turnKpis(emps,today){
   var out={mtr:null,atr:null,ytd:null,arr:null,yrr:null,nht:null};
   if(!emps||today==null)return out;
@@ -12516,8 +12521,6 @@ function turnKpis(emps,today){
 /* ---------- live charts of the workforce dashboard: the series values are computed from the employees, the manpower rows, the candidates and the exits (same rules as the Chart Data sheet) ---------- */
 function chIsCur(e){return /^(active|probation|notice)$/i.test(wfLiveSt(e))}
 function chIsCurIns(e){return !!String(e.name||'').trim()&&chIsCur(e)}
-function chExitInWin(e,a,b){var s=(e.se!=null&&!isNaN(+e.se))?+e.se:null;return s!=null&&s>=a&&s<=b}
-function chLabelWith(base,pct,rate){return base+(pct!=null?' ('+pct+')':'')+(rate!=null?'':'')}
 function chTurnDept(w,c){
   var ser=c&&c.groups&&c.groups[0]&&c.groups[0].series;if(!ser||ser.length<25)return;
   var list=w&&w.deptList;if(!list||!list.length)return;
@@ -13082,8 +13085,6 @@ async function mpsApply(bytes,op){
   zip.file(path,xml,{createFolders:false});
   wbxml=wbxml.replace(/<calcPr\b([^>]*?)\/>/,function(m,a){return /fullCalcOnLoad/.test(a)?m:'<calcPr'+a+' fullCalcOnLoad="1"/>'});zip.file('xl/workbook.xml',wbxml,{createFolders:false});
   var out=await zip.generateAsync({type:'uint8array',compression:'DEFLATE',compressionOptions:{level:6}});res.bytes=out;res.row=row;res.nu=nu;return res}
-function mpStatus(r){var s=String(r.status||'').trim();if(r.vac>0)return {t:s||(r.cur>0?L('جزئي','Partial'):L('مفتوح','Open')),c:r.cur>0?'warn':'crit'};return {t:s||L('مكتمل','Filled'),c:'ok'}}
-function mpPill(c,t){return '<span class="pill st-'+c+'">'+esc(t)+'</span>'}
 function mpPlanMixKey(r){return [String(r&&r.plantId||'CP-01'),orgNorm(r&&r.dept),orgNorm(r&&r.sec),orgNorm(r&&r.unit),orgNorm(r&&r.pos)].join('|')}
 function mpPlanMixAll(){try{return JSON.parse(localStorage.getItem(MP_PLAN_MIX_KEY)||'{}')||{}}catch(e){return {}}}
 /* planned Local / Expat of a position: what was saved when the position was edited; otherwise every vacancy counts as Local:
@@ -13198,7 +13199,6 @@ function orgPersonHtml(p,n){
   var img=ph?'<img class="orgp-ph" src="'+ph+'" alt="">':'<span class="orgp-ph orgp-ini">'+esc(orgInitials(p.name)||'?')+'</span>';
   var lbl=(n===''?'':n+'. ')+esc(p.name)+(p.notice?' <span style="display:inline-block;background:#F97316;color:#fff;border-radius:999px;padding:0 7px;font-size:10px;font-weight:700;line-height:1.6;vertical-align:middle" title="'+esc(L('مستقيل في فترة الإخطار','Resigned, serving notice'))+'">Notice</span>':'');
   return '<div class="orgp"><div class="orgp-photo-wrap">'+img+orgPhotoOverlay(code,!!ph)+'</div><span class="orgp-n">'+lbl+'</span></div>'}
-function orgVpHtml(vp,cls){if(!vp)return '';return '<div class="'+cls+'" style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap">'+orgPersonHtml({name:vp.name,code:vp.code||''},'')+'<span>'+esc(vp.title||'')+'</span></div>'}
 function orgPrefetchDept(emps,dept){
   if(ORG_PHOTO_PREFETCH_BUSY)return;
   var missing=(emps||[]).filter(function(e){return e.active&&e.code&&!(String(e.code) in EMP_PHOTO_CACHE)}).map(function(e){return String(e.code)});
@@ -13225,7 +13225,6 @@ function orgDeptCard(d){
   var selected=ORGV.scope===d.scope&&ORGV.dept===d.name;
   return '<button class="orgcard'+(selected?' on':'')+'" style="border-top:5px solid #'+d.fill+'" data-act="org-dept" data-scope="'+esc(d.scope)+'" data-d="'+esc(d.name)+'"><b>'+esc(d.name)+'</b><span>'+(d.head?esc(d.head.name):'—')+'</span><small>'+n+' '+L('موظف','employees')+' · '+L('معتمد','approved')+' '+(d.tot.s||0)+'</small>'+(v?'<em class="vac">'+L('شواغر','vacant')+' '+v+'</em>':'')+'</button>';
 }
-function orgScopeButton(scope,label){return '<button class="mini ebtn org-scope-btn'+((ORGV.plant||'ALL')===scope?' on':'')+'" data-act="org-scope" data-scope="'+scope+'">'+label+'</button>'}
 function vOrgChart(){
   try{if(wfd()&&wfd().mp&&wfd().emps)mpLiveCompute(wfd())}catch(_eOc){}
   var w=wfd(),plant=ORGV.plant||'ALL',exportLabel=plant==='ALL'?L('تصدير الهيكل الموحد','Export Consolidated Org Chart'):L('تصدير '+mpPlantLabel(plant),'Export '+mpPlantLabel(plant));
@@ -13365,7 +13364,6 @@ function mpSaveConfig(c){c=c||mpConfig();c.updatedAt=new Date().toISOString();if
   try{localStorage.setItem(MP_KEY,JSON.stringify(c));MP_FAST_CONFIG_CACHE=null;MP_POSITION_PLANT_LOOKUP_CONFIG=null;MP_POSITION_PLANT_LOOKUP=null;mpInvalidateEmployeeIndex();return true}catch(e){alert(L('تعذر حفظ إعدادات المصانع في هذا المتصفح.','Could not save plant settings in this browser.'));return false}}
 function mpEmployeeCodeIndex(){var emps=STATE.model&&STATE.model.wf&&STATE.model.wf.emps||[];if(MP_EMPLOYEE_LOOKUP_SOURCE!==emps||!MP_EMPLOYEE_LOOKUP_INDEX){var exact=Object.create(null),normalized=Object.create(null);emps.forEach(function(e,i){if(!e)return;var code=String(e.code),nk=mpeNorm(e.code);if(!Object.prototype.hasOwnProperty.call(exact,code))exact[code]={e:e,i:i};if(!Object.prototype.hasOwnProperty.call(normalized,nk))normalized[nk]={e:e,i:i}});MP_EMPLOYEE_LOOKUP_SOURCE=emps;MP_EMPLOYEE_LOOKUP_INDEX={exact:exact,normalized:normalized};}return MP_EMPLOYEE_LOOKUP_INDEX;}
 function mpEmployeeRecordForCode(code){var raw=String(code==null?'':code),idx=mpEmployeeCodeIndex(),a=idx.exact[raw],b=idx.normalized[mpeNorm(raw)];if(!a)return b?b.e:null;if(!b)return a.e;return a.i<=b.i?a.e:b.e;}
-function mpPlantCount(pl){var w=STATE.model&&STATE.model.wf;return (w&&w.emps||[]).filter(function(e){return e.active&&mpEmployeePlant(e)===pl}).length}
 function mpEmployeePlant(e){if(e&&e.dept&&mpIsCentralDept(e.dept))return 'CORPORATE';var c=mpFastConfig(),code=String(e&&e.code||''),p=(c.employeePlants&&c.employeePlants[code])||(e&&e.plantId)||'CP-01';return /^(central|corporate)$/i.test(String(p))?'CP-01':p}
 /* the value written in the Plant ID column of the files: CORPORATE for the central departments, otherwise the site */
 function mpPlantFileValue(p,dept){return mpIsCentralDept(dept)?'CORPORATE':(String(p||'').toUpperCase()==='CP-02'?'CP-02':'CP-01')}
@@ -13426,7 +13424,6 @@ function mpPlantForCode(code){var raw=String(code==null?'':code),hit=null;try{hi
 function mpDepartmentNames(){var w=STATE.model&&STATE.model.wf,seen={},a=[];function put(x){x=S(x);if(x&&!seen[norm(x)]){seen[norm(x)]=1;a.push(x)}}
   if(w){(w.emps||[]).forEach(function(e){put(e.dept)});(w.mp||[]).forEach(function(r){put(r.dept)})}
   var c=mpConfig();Object.keys(c.departments||{}).forEach(function(k){put(k)});return a.sort(function(x,y){return x.localeCompare(y)})}
-function mpScopeLabel(v){return v==='Company'?L('إدارة مركزية','Corporate'):v==='CP-02'?'CP-02':'CP-01'}
 function mpScopeOptions(dept,val){return [['Company',L('إدارة مركزية','Corporate')],['CP-01','CP-01'],['CP-02','CP-02']].map(function(x){return '<option value="'+x[0]+'"'+(String(val||'CP-01')===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')}
 function mpNextAllocationId(c){var max=0;(c.allocations||[]).forEach(function(a){var m=/^PA-(\d+)$/.exec(String(a.allocationId||''));if(m)max=Math.max(max,+m[1])});return 'PA-'+String(max+1).padStart(5,'0')}
 function mpAllocationSourceKey(r,idx){return [String(r&&r.row||''),norm(r&&r.dept),norm(r&&r.sec),norm(r&&r.unit),norm(r&&r.pos),norm(r&&r.code),String(idx||0)].join('|')}
@@ -13593,80 +13590,6 @@ function buildAtt(R){
   o.ok=o.months.length>0;
   return o;
 }
-function attBioLiveDashboardCard(){
-  var x=STATE.model&&STATE.model.attDailyImport;if(!x)return '';if(x.cleared)return '<div class="card full" style="border-inline-start:4px solid var(--att, #198754);margin:12px 0"><div class="ct">'+L('تم تفريغ سجلات البصمة','Attendance logs cleared')+'</div><div class="note">'+L('ورقة Raw Log أصبحت فارغة من السجلات، ومؤشرات الاستيراد صُفّرت. يمكنك الآن تحميل ملفات البصمة الجديدة.','Raw Log has been cleared and the import metrics have been reset. You can now upload new biometric files.')+'</div></div>';
-  var status=x.savedDirect?L('تم الحفظ في ملف Excel المرتبط','Saved to linked Excel workbook'):L('تم تجهيز نسخة Excel للتنزيل/الاستبدال','Updated Excel copy generated');
-  var kv=[
-    [L('البصمات المضافة','Punches added'),fmt(x.added||0,0)],
-    [L('التكرارات المستبعدة','Duplicates skipped'),fmt(x.duplicates||0,0)],
-    [L('السجلات غير الصالحة','Invalid rows'),fmt(x.invalid||0,0)],
-    [L('أكواد تحتاج مراجعة','Unknown employee codes'),fmt(x.unknownCodes||0,0)],
-    [L('أيام العمل المحتسبة','Workdays evaluated'),fmt(x.liveMetrics&&x.liveMetrics.days||0,0)],
-    [L('موظفون في سجلات البصمة','Employees with punches'),fmt(x.liveMetrics&&x.liveMetrics.employees||0,0)]
-  ];
-  return '<div class="card full" style="border-inline-start:4px solid var(--att, #198754);margin:12px 0"><div class="ct">'+L('آخر استيراد بصمة — تحديث فوري','Latest biometric import — live update')+'</div><div class="sub">'+esc(x.fileName||'')+' · '+esc(x.fromDate||'')+(x.toDate&&x.toDate!==x.fromDate?' – '+esc(x.toDate):'')+' · '+esc(status)+'</div><div class="kpis">'+kv.map(function(k){return kpi(k[0],k[1])}).join('')+'</div><div class="note">'+L('تم تحديث ملخص الاستيراد في لوحة النظام فورًا. يتم تحديث مؤشرات الغياب والحضور التفصيلية فقط إذا كانت أوراق الحضور المحسوبة متاحة في ملف المصدر أو أعيد بناؤها بقواعد النظام. لا يتم تشغيل ماكرو Excel داخل المتصفح.','The import summary updates immediately in this dashboard. Detailed absence/attendance KPIs update only when the calculated attendance sheets are available or rebuilt by the application logic. Excel macros cannot run inside the browser.')+'</div></div>';
-}
-function vAttWorkbookSnapshot(skipImportControls){
-  var a=STATE.model&&STATE.model.att;var h=skipImportControls?'':'<h2>'+L('\u0627\u0644\u062d\u0636\u0648\u0631 \u0648\u0627\u0644\u0625\u062c\u0627\u0632\u0627\u062a','Attendance and leaves')+'</h2>';
-  if(!skipImportControls){  h+='<div class="filters" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button class="btn" data-act="att-bio-import">'+L('تحميل ملف البصمة اليومي','Upload Daily Biometric File')+'</button><button class="mini" data-act="att-bio-reconcile-export" title="'+L('تصدير مقارنة Raw Log وDaily Attendance لفترة 26 سبتمبر إلى 21 أكتوبر 2026','Export Raw Log vs Daily Attendance reconciliation for 26 Sep–21 Oct 2026')+'">'+L('تصدير مطابقة الحضور','Export Attendance Reconciliation')+'</button><button class="mini" data-act="att-bio-rebuild-test-export" title="'+L('إنشاء نسخة اختبار من Daily Attendance دون تعديل المصدر','Create a test rebuild of Daily Attendance without changing the source')+'">'+L('إعادة بناء تجريبية وتصدير','Test Rebuild & Export')+'</button><button class="mini" data-act="att-bio-clear-logs" title="'+L('يمسح كل الصفوف من Raw Log فقط مع نسخة احتياطية','Clear Raw Log rows only after creating a backup')+'">'+L('مسح كل سجلات البصمة','Clear All Attendance Logs')+'</button>'+deContextButton('tm_leave',L('+ إجازة / مأمورية','+ Leave / mission'))+'<span class="note" style="margin:0">'+attBioLastSummary()+'</span></div>'+attBioLiveMetricsHtml();}
-  if(!skipImportControls)h+=attBioLiveDashboardCard();
-  if(!a||!a.ok)return h+'<p class="sub"></p>'+noData('tm');
-  if(STATE.month==null||a.by[STATE.month]==null){STATE.month=a.months[a.months.length-1];for(var q=a.months.length-1;q>=0;q--){if(!a.by[a.months[q]].partial){STATE.month=a.months[q];break}}}
-  var mi=STATE.month,M=a.by[mi],pi=a.months.indexOf(mi),P=pi>0?a.by[a.months[pi-1]]:null,win=mWin(mi);
-  h+='<p class="sub">'+L('\u0634\u0647\u0631 \u0627\u0644\u0645\u0631\u062a\u0628\u0627\u062a ','Payroll month ')+esc(mLabel(mi))+' ('+fd(win[0])+' \u2192 '+fd(win[1])+')'+(a.home.covers?' \u00b7 '+L('\u0627\u0644\u0628\u0635\u0645\u0627\u062a \u062a\u063a\u0637\u064a: ','Punches cover: ')+'<bdi>'+esc(a.home.covers)+'</bdi>':'')+'</p>'+(M.partial?'<div class="banner info">'+L('\u0627\u0644\u0634\u0647\u0631 \u0644\u0645 \u064a\u0643\u062a\u0645\u0644: \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u062d\u062a\u0649 ','The month is not complete: data up to ')+fd(a.lastDay)+L('. \u0644\u0627 \u062a\u0642\u0627\u0631\u0646\u0647 \u0628\u0627\u0644\u0634\u0647\u0631 \u0627\u0644\u0633\u0627\u0628\u0642.','. Do not compare it with the previous month.')+'</div>':'');
-  h+='<div class="filters"><label>'+L('\u0627\u0644\u0634\u0647\u0631','Month')+' <select data-act="month">'+a.months.slice().reverse().map(function(x){return '<option value="'+x+'"'+(x===mi?' selected':'')+'>'+mLabel(x)+(a.by[x].partial?' *':'')+'</option>'}).join('')+'</select></label>'+ebtn('leave',L('+ إجازة / مأمورية','+ Leave / mission'),{})+'</div>';
-  if(a.leavesCount===0&&M.abs>0)h+='<div class="banner crit"><b>'+L('\u0627\u0644\u0625\u062c\u0627\u0632\u0627\u062a \u0648\u0627\u0644\u0645\u0623\u0645\u0648\u0631\u064a\u0627\u062a \u063a\u064a\u0631 \u0645\u0633\u062c\u0651\u0644\u0629:','Leaves and missions are not recorded:')+'</b> '+L('\u0623\u064a\u0627\u0645 \u0627\u0644\u063a\u064a\u0627\u0628 \u0627\u0644\u0638\u0627\u0647\u0631\u0629 \u062a\u0634\u0645\u0644 \u0623\u064a\u0627\u0645\u064b\u0627 \u0642\u062f \u064a\u0643\u0648\u0646 \u0641\u064a\u0647\u0627 \u0625\u062c\u0627\u0632\u0629.','The absent days shown may include days that were leave.')+'</div>';
-  function dl(cur,prev,badUp){if(!P||M.partial||P.partial)return null;var d=cur-prev;return (d>0?'+':'')+fmt(d,0)+' '+L('\u0645\u0642\u0627\u0628\u0644 \u0627\u0644\u0634\u0647\u0631 \u0627\u0644\u0633\u0627\u0628\u0642','vs previous month')}
-  h+='<div class="kpis">'+kpi(L('\u0623\u064a\u0627\u0645 \u0627\u0644\u063a\u064a\u0627\u0628','Absent days'),fmt(M.abs,0),dl(M.abs,P&&P.abs),M.abs?'warn':'ok')+kpi(L('\u0627\u0644\u0645\u0648\u0638\u0641\u0648\u0646','Employees'),fmt(M.emp,0))+kpi(L('\u063a\u064a\u0627\u0628 \u0644\u0643\u0644 \u0645\u0648\u0638\u0641','Absent days per employee'),M.emp?fmt(M.abs/M.emp,2):'\u2014')+
-    kpi(L('\u0625\u062c\u0645\u0627\u0644\u064a \u0623\u064a\u0627\u0645 \u0627\u0644\u0625\u062c\u0627\u0632\u0627\u062a \u0648\u0627\u0644\u0645\u0623\u0645\u0648\u0631\u064a\u0627\u062a','Total leave & mission days (all records)'),fmt((a.leaveList||[]).reduce(function(total,r){var f=Number(r[4]),t=Number(r[5]);return total+(isFinite(f)&&isFinite(t)&&t>=f?Math.floor(t)-Math.floor(f)+1:0)},0),0))+kpi(L('\u0628\u0635\u0645\u0627\u062a \u0646\u0627\u0642\u0635\u0629','Missing punches'),fmt(M.miss,0),dl(M.miss,P&&P.miss),M.miss>50?'crit':M.miss?'warn':'ok')+kpi(L('\u0645\u0634\u0627\u0643\u0644 \u0628\u0635\u0645\u0629 \u0623\u062e\u0631\u0649','Other punch issues'),fmt(M.other,0),null,M.other?'warn':'ok')+kpi(L('\u0623\u064a\u0627\u0645 \u063a\u064a\u0627\u0628 \u064a\u0644\u0632\u0645 \u0641\u062d\u0635\u0647\u0627','Absent days to check'),fmt(M.check,0))+'</div>';
-  var mx=Math.max.apply(null,a.months.map(function(x){return a.by[x].abs}).concat([1]));
-  var tr='<div class="trend">'+a.months.map(function(x){var v=a.by[x].abs;return '<div class="c'+(x===mi?' sel':'')+'"><b>'+fmt(v,0)+'</b><i style="height:'+Math.max(2,v/mx*100)+'%"></i><span>'+mLabel(x)+'</span></div>'}).join('')+'</div>';
-  var deps=Object.keys(M.dept).map(function(d){return [d,M.dept[d]]}).filter(function(x){return x[1].emp||x[1].abs||x[1].miss||x[1].other||x[1].leave}).sort(function(x,y){return y[1].abs-x[1].abs});
-  var byd=bars(deps.slice(0,12).map(function(x){return [x[0],x[1].abs]}),{color:'var(--tm)'});
-  h+='<div class="row">'+card(L('\u0623\u064a\u0627\u0645 \u0627\u0644\u063a\u064a\u0627\u0628 \u0644\u0643\u0644 \u0634\u0647\u0631','Absent days per month'),tr)+card(L('\u0623\u064a\u0627\u0645 \u0627\u0644\u063a\u064a\u0627\u0628 \u062d\u0633\u0628 \u0627\u0644\u0625\u062f\u0627\u0631\u0629 (\u0623\u0639\u0644\u0649 12)','Absent days by department (top 12)'),byd)+'</div>';
-  var dt=table([['Department','\u0627\u0644\u0625\u062f\u0627\u0631\u0629'],['Employees','\u0627\u0644\u0645\u0648\u0638\u0641\u0648\u0646'],['Absent days','\u0623\u064a\u0627\u0645 \u0627\u0644\u063a\u064a\u0627\u0628'],['Per employee','\u0644\u0643\u0644 \u0645\u0648\u0638\u0641'],['Leave / mission','\u0625\u062c\u0627\u0632\u0629 / \u0645\u0623\u0645\u0648\u0631\u064a\u0629'],['Missing punches','\u0628\u0635\u0645\u0627\u062a \u0646\u0627\u0642\u0635\u0629'],['Other issues','\u0645\u0634\u0627\u0643\u0644 \u0623\u062e\u0631\u0649']],deps.map(function(x){var v=x[1];return [x[0],v.emp,v.abs,v.emp?Math.round(v.abs/v.emp*100)/100:0,v.leave,v.miss,v.other]}).concat([[L('\u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a','Total'),M.emp,M.abs,M.emp?Math.round(M.abs/M.emp*100)/100:0,M.leaveDays,M.miss,M.other]]),{num:[1,2,3,4,5,6]});
-  h+='<div class="row">'+card(L('\u062d\u0633\u0628 \u0627\u0644\u0625\u062f\u0627\u0631\u0629 \u2014 ','By department \u2014 ')+mLabel(mi),dt.html,'full',exportBtn(dt,'attendance-'+mLabel(mi)))+'</div>';
-  var tp=table([['Code','\u0627\u0644\u0643\u0648\u062f'],['Name','\u0627\u0644\u0627\u0633\u0645'],['Department','\u0627\u0644\u0625\u062f\u0627\u0631\u0629'],['Absent days','\u0623\u064a\u0627\u0645 \u0627\u0644\u063a\u064a\u0627\u0628']],M.top.map(function(x){return [x.code,x.name,x.dept,x.days]}),{num:[3],act:function(r){return deContextButton('tm_leave',L('إجازة / مأمورية','Leave / mission'),{code:r[0]})}});
-  var ec=table([['Category','\u0627\u0644\u0646\u0648\u0639'],['Count','\u0627\u0644\u0639\u062f\u062f']],sortObj(M.exc),{num:[1]});
-  var lt=Object.keys(M.leaveType).length?bars(sortObj(M.leaveType),{color:'var(--wf)'}):'<div class="empty">'+L('\u0644\u0627 \u062a\u0648\u062c\u062f \u0625\u062c\u0627\u0632\u0627\u062a \u0645\u0633\u062c\u0651\u0644\u0629 \u0641\u064a \u0647\u0630\u0627 \u0627\u0644\u0634\u0647\u0631','No leaves recorded for this month')+'</div>';
-  h+='<div class="row">'+card(L('\u0623\u0643\u062b\u0631 10 \u0645\u0648\u0638\u0641\u064a\u0646 \u063a\u064a\u0627\u0628\u064b\u0627','Top 10 employees by absent days'),tp.html,'',exportBtn(tp,'top-absent-'+mLabel(mi)))+card(L('\u0645\u0634\u0627\u0643\u0644 \u0627\u0644\u0628\u0635\u0645\u0629 \u062d\u0633\u0628 \u0627\u0644\u0646\u0648\u0639','Punch issues by category'),ec.html)+card(L('\u0627\u0644\u0625\u062c\u0627\u0632\u0627\u062a \u062d\u0633\u0628 \u0627\u0644\u0646\u0648\u0639 (\u0623\u064a\u0627\u0645)','Leaves by type (days)'),lt)+'</div>';
-  return h;
-}
-function attBioLiveSourcePreviewHtml(x){
-  if(!x)return '';
-  var sample=Array.isArray(x.preview)?x.preview:[];
-  var meta='<div class="sub">'+L('مصدر المؤشرات الحالية: الملف الذي اخترته للاستيراد','Current KPI source: the file selected for import')+': <bdi>'+esc(x.fileName||'-')+'</bdi> · '+L('ورقة المصدر','Source sheet')+': <bdi>'+esc(x.sourceSheet||'-')+'</bdi></div>';
-  var kv=[
-    [L('بصمات مقروءة من الملف','Punches read from file'),fmt(x.sourcePunchCount!=null?x.sourcePunchCount:x.read||0,0)],
-    [L('أيام مغطاة','Days covered'),fmt(x.sourceDays||0,0)],
-    [L('موظفون في الملف','Employees in file'),fmt(x.sourceEmployees||0,0)],
-    [L('صفوف أضيفت إلى Raw Log','Rows added to Raw Log'),fmt(x.added||0,0)],
-    [L('إجمالي سجلات Raw Log بعد الاستيراد','Raw Log records after import'),fmt(x.rawLogRecordCount||0,0)],
-    [L('التكرارات المستبعدة','Duplicates skipped'),fmt(x.duplicates||0,0)]
-  ];
-  var cards='<div class="kpis">'+kv.map(function(z){return kpi(z[0],z[1])}).join('')+'</div>';
-  var t=table([
-    ['Date','التاريخ'],['Time','الوقت'],['Employee code','كود الموظف'],['Employee name','اسم الموظف'],['Direction','نوع البصمة'],['Device','الجهاز']
-  ],sample.map(function(r){return [r.date||'',r.time||'',r.code||'',r.name||'',r.direction||'',r.device||'']}),{cap:12});
-  var cumulative=x.cumulativeMetrics||null;
-  var cm='';
-  if(cumulative){cm='<div class="note">'+L('المؤشرات المحسوبة من كامل Raw Log للفترة نفسها (بعد إضافة الملف)، وليست من الملف الجديد وحده: ','Metrics from the complete Raw Log for the same period after appending this file, not just the new file: ')+
-    L('تأخير ','Late ')+fmt(cumulative.late||0,0)+' · '+L('انصراف مبكر ','Early ')+fmt(cumulative.early||0,0)+' · '+L('غياب تقديري ','Estimated absences ')+fmt(cumulative.absent||0,0)+' · '+L('بصمات دخول ناقصة ','Missing IN ')+fmt(cumulative.missingIn||0,0)+' · '+L('بصمات خروج ناقصة ','Missing OUT ')+fmt(cumulative.missingOut||0,0)+'</div>'}
-  return '<section class="card full" style="margin:12px 0;border-inline-start:4px solid var(--tm,#0d9488)"><h3>'+L('بيانات الملف المستورد فعليًا','Actual imported file data')+'</h3>'+meta+cards+'<div class="note">'+L('الجدول التالي عينة فعلية من السجلات التي قرأها المستورد مباشرة من الملف المحدد. التقرير المحفوظ داخل Excel لا يُعاد حسابه بواسطة ماكرو في المتصفح.','The table below is a sample of records parsed directly from the selected file. The saved Excel report is not recalculated by running workbook macros in the browser.')+'</div>'+t.html+cm+'</section>';
-}
-function vAtt(){
-  var x=STATE.model&&STATE.model.attDailyImport;
-  if(!x)return vAttWorkbookSnapshot(false);
-  var h='<h2>'+L('الحضور والإجازات','Attendance and leaves')+'</h2>';
-  h+='<div class="filters" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button class="btn" data-act="att-bio-import">'+L('تحميل ملف البصمة اليومي','Upload Daily Biometric File')+'</button><button class="mini" data-act="att-bio-clear-logs" title="'+L('يمسح كل الصفوف من Raw Log فقط مع نسخة احتياطية','Clear Raw Log rows only after creating a backup')+'">'+L('مسح كل سجلات البصمة','Clear All Attendance Logs')+'</button>'+deContextButton('tm_leave',L('+ إجازة / مأمورية','+ Leave / mission'))+'<span class="note" style="margin:0">'+attBioLastSummary()+'</span></div>';
-  if(x.cleared){
-    h+='<div class="banner info">'+L('تم تصفير سجل البصمات داخل التطبيق. لم يتم عرض تقرير الحضور القديم حتى لا يبدو وكأنه ناتج عن بيانات جديدة. حمّل ملف بصمة جديدًا، أو أعد تحميل ملف Time Management بعد استخدام النسخة المفرغة.','Attendance logs are cleared in the app. The old report is hidden so it cannot be mistaken for results from new data. Import a new biometric file, or reload the Time Management workbook after replacing it with the cleared copy.')+'</div>';
-    return h;
-  }
-  h+=attBioLiveMetricsHtml();
-  h+='<details class="card full" style="margin:14px 0"><summary style="cursor:pointer;font-weight:700;padding:8px">'+L('عرض تقرير Excel المحفوظ (لقطة قديمة قد لا تتغير بعد الاستيراد)','Show saved Excel report (cached snapshot; may not change after import)')+'</summary><div class="note">'+L('القسم التالي مبني على أوراق Absences وExceptions المحفوظة في ملف Excel، وليس إعادة حساب مستقلة من ملف البصمة الذي استوردته للتو. افتحه للمقارنة فقط.','The section below is based on the saved Absences and Exceptions sheets in the workbook, not a fresh calculation from the biometric file just imported. Open it for comparison only.')+'</div>'+vAttWorkbookSnapshot(true)+'</details>';
-  return h;
-}
 function leaveTypes(){var a=mdl().att;return a&&a.leaveTypes&&a.leaveTypes.length?a.leaveTypes:LEAVE_TYPES}
 /* ---------- Shifts report: how many work General, Rotating ... ---------- */
 function shiftGroup(t){var k=nrm(t);if(k==='general')return 'g';if(k==='rotating')return 'r';if(k==='general flexible')return 'f';if(k==='exempt')return 'x';return 'v'}
@@ -13704,25 +13627,6 @@ function tmDashPeriod(d){if(!d||!d.tpl||!d.sheets||!d.sheets[0])return;var T=(ty
     its.unshift({t:'line',row:2,text:'Period:  '+dm(T.dash.from)+'  to  '+dm(T.dash.to),single:true})}
   d.sheets[0].items=its}
 /* ---------- Leave Management ---------- */
-function leaveFiltered(){var a=mdl().att;if(!a||!a.leaveList)return [];var f=STATE.lv,q=nrm(f.q);
-  return a.leaveList.filter(function(x){if(f.type&&x[3]!==f.type)return false;if(f.dept&&x[2]!==f.dept)return false;if(q&&nrm([x[0],x[1],x[2]].join(' ')).indexOf(q)<0)return false;return true}).sort(function(x,y){return y[4]-x[4]})}
-function leaveTbl(){var list=leaveFiltered();
-  var t=table([['Code','الكود'],['Name','الاسم'],['Department','الإدارة'],['Type','النوع'],['From','من'],['To','إلى'],['Days','الأيام']],list.map(function(x){return [x[0],x[1],x[2],x[3],fd(x[4]),fd(x[5]),x[5]-x[4]+1]}),{num:[6],cap:400});
-  return '<div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0 8px"><span class="sub" style="margin:0">'+list.length+' '+L('سجل','records')+'</span>'+exportBtn(t,'leave-transactions')+'</div>'+t.html}
-function leaveRefresh(){var o=document.getElementById('lvTbl');if(o)o.innerHTML=leaveTbl()}
-function vLeave(){var a=mdl().att;var h='<h2>'+L('الإجازات والمأموريات','Leave Management')+'</h2><div class="filters">'+deContextButton('tm_leave',L('+ تسجيل إجازة / مأمورية','+ Record leave / mission'))+'<button class="mini ebtn" data-act="tmx-leave-open">'+L('إدارة الإجازات (تعديل / إلغاء)','Manage leaves (edit / cancel)')+'</button>'+'</div>';
-  if(!a||!a.ok||!a.leaveList)return h+'<p class="sub"></p>'+(a&&a.ok?'<div class="banner info">'+L('اختر ملف الحضور من الإعدادات مرة تانية.','Choose the Attendance file again in Settings.')+'</div>':noData('tm'));
-  var f=STATE.lv,list=a.leaveList,mi=a.months[a.months.length-1];for(var q=a.months.length-1;q>=0;q--){if(!a.by[a.months[q]].partial){mi=a.months[q];break}}var AM=a.by[mi];
-  var today=list.filter(function(x){return x[4]<=TODAY&&x[5]>=TODAY}).length,days=0,byT={};list.forEach(function(x){var d=x[5]-x[4]+1;days+=d;inc(byT,x[3],d)});
-  h+='<p class="sub">'+L('الإجازات والمأموريات المسجّلة في شيت Leaves بملف الحضور','Leaves and missions recorded in the Leaves sheet of the Attendance file')+'</p>';
-  h+='<div class="kpis">'+kpi(L('سجلات','Records'),fmt(list.length,0))+kpi(L('إجمالي الأيام','Total days'),fmt(days,0))+kpi(L('أيام الشهر','Days in')+' '+mLabel(mi),fmt(AM.leaveDays,0))+kpi(L('في إجازة اليوم','On leave today'),fmt(today,0))+'</div>';
-  if(!list.length)h+='<div class="banner warn">'+L('لا توجد إجازات مسجّلة في شيت Leaves، فأيام الغياب في التقارير تُحسب بدونها. سجّلها من الزرار.','No leaves are recorded in the Leaves sheet, so the absent days in the reports are counted without them. Record them with the button.')+'</div>';
-  h+='<div class="row">'+card(L('حسب النوع','By type'),bars(sortObj(byT),{color:'var(--tm)'}))+card(L('أيام الشهر حسب النوع','Month days by type')+' '+mLabel(mi),bars(sortObj(AM.leaveType),{color:'var(--tm)'}))+'</div>';
-  var types=uniq(list.map(function(x){return x[3]})),depts=uniq(list.map(function(x){return x[2]}));
-  h+='<div class="filters"><label>'+L('بحث','Search')+'<input id="f_lq" value="'+esc(f.q)+'" autocomplete="off"></label><label>'+L('النوع','Type')+'<select id="f_lt"><option value="">'+L('الكل','All')+'</option>'+types.map(function(d){return opt(d,d,d===f.type)}).join('')+'</select></label>'+
-    '<label>'+L('الإدارة','Department')+'<select id="f_ld"><option value="">'+L('الكل','All')+'</option>'+depts.map(function(d){return opt(d,d,d===f.dept)}).join('')+'</select></label>'+'</div>';
-  return h+'<div id="lvTbl">'+leaveTbl()+'</div>';
-}
 /* ---------- Leave request / attendance reconciliation ---------- */
 function leaveReconData(){
   var A=mdl().att||{},attendance=(A.leaveList||[]),approved=REQ.list.filter(function(r){return r.status==='approved'}),used={},rows=[];
@@ -13978,7 +13882,6 @@ function tmxBoardCharts(D){
   var mcats=D.months.map(function(m){var p=TMEngine.serialToYMD(m.month);return TMX_MON[p.m-1]+'-'+String(p.y).slice(2)});
   var ch4=tmxCh('Last 6 Payroll Months',mcats,[{type:'bar',series:[{name:'Late',color:'#C55A11',vals:D.months.map(function(m){return m.late})}]},{type:'line',series:[{name:'OT hrs',color:'#7030A0',vals:D.months.map(function(m){return m.ot})}]}],true);
   return [ch1,ch2,ch3,ch4]}
-function tmxStatusPill(s){return '<span class="pill '+(TMX_STATUS_C[s]||'')+'">'+esc(s)+'</span>'}
 function tmxCountTable(obj,label){var rows=Object.keys(obj).map(function(k){return [k,obj[k]]}).sort(function(a,b){return b[1]-a[1]});return table([label,L('العدد','Rows')],rows,{num:[1]}).html}
 /* Attendance (TM engine): card with the last day that has a fingerprint punch, the loaded file, and how old the data is. */
 function tmxLastPunchCard(){
@@ -15052,13 +14955,8 @@ function vTmMonthly(){
   if(!R){return h+'<div class="banner warn">'+L('حمّل ملف Time Management الأول (الإعدادات والمصادر) عشان التقرير يتحسب.','Load the Time Management file first (Settings & Sources) so the report can be calculated.')+'</div>'}
   h+='<div class="frm" style="margin:6px 0">'+payMonthSelect('tmxMM','dash',TMX.dash.from,TMX.dash.to)+'</div>';   h+='<div style="overflow:auto;max-height:70vh;border:1px solid #D9D9D9;border-radius:8px">'+mrTableHtml(R,false)+'</div>';
   return h}
-function mrExportOld(){
-  var R=mrBuild();if(!R)return;
-  var html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body>'+mrTableHtml(R,true)+'</body></html>';
-  var blob=new Blob(['\ufeff'+html],{type:'application/vnd.ms-excel'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Monthly Attendance Sheet '+R.period.replace(/[^0-9]+/g,'-').replace(/-$/,'')+'.xls';document.body.appendChild(a);a.click();setTimeout(function(){try{URL.revokeObjectURL(a.href)}catch(e){}a.remove()},800)}
 function lrBucket(dayT,cat){if(dayT==='Annual Leave')return 0;if(dayT==='Casual Leave')return 1;if(dayT==='Sick Leave')return 2;var c=String(cat||'').toLowerCase();if(c==='unpaid leave')return 4;if(c==='mission')return 5;return 3}
 function lrDmy(s){var d=new Date((s-25569)*86400000);return ('0'+d.getUTCDate()).slice(-2)+'/'+('0'+(d.getUTCMonth()+1)).slice(-2)+'/'+d.getUTCFullYear()}
-function lrUnix(s){return Math.floor(Number(s))}
 function lrBuild(T){
   if(!T||!T.wb||!T.abs||!T.dash)return null;
   var from=Math.floor(T.dash.from),to=Math.floor(T.dash.to),today=Math.floor(TODAY)+25569;
@@ -15159,10 +15057,6 @@ function vTmLeaves(){
   h+='<p class="tmx-t">'+L('نفس شكل شيت Leaves Report في Excel، ومحسوب من الإجازات والمأموريات في فترة الدفع الحالية.','The same layout as the Leaves Report sheet in Excel, calculated from the leaves and missions of the current payroll period.')+'</p>';
   if(!R)return h+'<div class="banner warn">'+L('حمّل ملف Time Management الأول (الإعدادات والمصادر) عشان التقرير يتحسب.','Load the Time Management file first (Settings & Sources) so the report can be calculated.')+'</div>';
   return h+'<div class="frm" style="margin:6px 0">'+payMonthSelect('tmxLM','dash',TMX.dash.from,TMX.dash.to)+'</div><section class="card" style="margin-bottom:12px">'+lrChartSvg(R)+'</section><div style="overflow:auto;max-height:70vh;border:1px solid #D9D9D9;border-radius:8px;padding:8px;background:#fff">'+lrHtml(R)+'</div>'}
-function lrExportOld(){
-  var R=lrBuild(TMX);if(!R)return;
-  var html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body>'+lrChartSvg(R)+lrHtml(R)+'</body></html>';
-  var blob=new Blob(['\ufeff'+html],{type:'application/vnd.ms-excel'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Leaves Report '+R.period.replace(/[^0-9]+/g,'-').replace(/-$/,'')+'.xls';document.body.appendChild(a);a.click();setTimeout(function(){try{URL.revokeObjectURL(a.href)}catch(e){}a.remove()},800)}
 /* the Export buttons of the two screens use the new engine */
 async function mrExport(){try{var r=WR.monthly({});if(r.empty){alert(r.empty);return}await wrDownload(r)}catch(e){console.error(e);alert(String(e&&e.message||e))}}
 async function lrExport(){try{var r=WR.leaves({});if(r.empty){alert(r.empty);return}await wrDownload(r)}catch(e){console.error(e);alert(String(e&&e.message||e))}}
@@ -15228,8 +15122,6 @@ async function twrPlan(zip,recs,batch,nowSerial,absRows,excRows,pay){
   return {daily:d.last-1,abs:absRows.abs.length,exc:excRows.length,rawLast:rawLast||null}}
 /* ---------- Penalties (detail) and Payroll Summary sheets ---------- */
 function twrEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
-function twrFormulaCell(col,row,style,formula,cached){var s=style?' s="'+style+'"':'';var v=(cached==null||isNaN(cached))?'':'<v>'+twrNum(cached)+'</v>';return '<c r="'+col+row+'"'+s+'><f>'+twrEsc(formula)+'</f>'+v+'</c>'}
-function twrTextRowXml(n,cells){return '<row r="'+n+'">'+cells+'</row>'}
 /* the header and title rows: copy them from the existing sheet, so the look stays the same */
 function twrHeadRows(xml,maxRow){var out='',m,re=new RegExp('<row r="(\d+)"[^>]*>[\\s\\S]*?</row>|<row r="(\d+)"[^>]*/>','g');
   while((m=re.exec(xml))){var n=+(m[1]||m[2]);if(n<=maxRow)out+=m[0]}return out}
@@ -15278,7 +15170,6 @@ async function twrSstEnd(zip){if(!TWR_CTX)return;var c=TWR_CTX;TWR_CTX=null;if(!
   if(x.indexOf('</sst>')<0)x=x.replace(/<sst\b[^>]*\/>/,function(m){return m.replace(/\/>$/,'>')+'</sst>'});
   x=x.replace('</sst>',add+'</sst>');zip.file('xl/sharedStrings.xml',x,{createFolders:false})}
 function tmwNowSerial(){var d=new Date();return TMEngine.ymdToSerial(d.getFullYear(),d.getMonth()+1,d.getDate())+(d.getHours()*3600+d.getMinutes()*60+d.getSeconds())/86400}
-function tmwColN(c){var n=0;for(var i=0;i<c.length;i++)n=n*26+c.charCodeAt(i)-64;return n}
 function tmwEsc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function tmwNumOrStr(v){var s=v==null?'':String(v).trim();if(s==='')return '';return /^-?\d+$/.test(s)?Number(s):s}
 function tmwCellXml(ref,s,v){var sa=s?' s="'+s+'"':'';
@@ -15837,40 +15728,6 @@ function attBioComputeLiveMetrics(records,fromDate,toDate){
   if(rosterKnown){days.forEach(function(iso){empRows.forEach(function(e){var code=String(e.code!=null?e.code:e[0]||'').trim();if(!code||!schedule(code)||isOff(iso,code)||onLeave(code,iso))return;if(!byDay[iso+'|'+code])absent++;})})}
   return {late:late,early:early,absent:absent,missingIn:missingIn,missingOut:missingOut,days:days.length,employees:Object.keys(codes).length,rosterKnown:rosterKnown,method:'estimated',note:'Metrics filtered to the imported date range. Directions normalize source values such as 1- IN / 2- OUT. General shift 08:30–17:30; A 07:00–15:00; B 15:00–23:00; C 23:00–07:00. Absence uses loaded roster, schedule days off where available, and leave records; verify official workbook rules.'};
 }
-function attBioLiveMetricsHtml(){
-  var x=STATE.model&&STATE.model.attDailyImport,m=x&&x.liveMetrics;if(!m)return '';
-  var monthly=x.monthlyMetrics||{},months=Object.keys(monthly).sort();
-  if(!months.length&&x.fromDate&&x.toDate){var md=new Date(x.fromDate+'T00:00:00Z'),me=new Date(x.toDate+'T00:00:00Z'),guard=0;while(md<=me&&guard++<24){var mk=md.getUTCFullYear()+'-'+String(md.getUTCMonth()+1).padStart(2,'0');if(months.indexOf(mk)<0)months.push(mk);md.setUTCMonth(md.getUTCMonth()+1);md.setUTCDate(1)}}
-  var selected=STATE.model&&STATE.model.attDailyMonthFilter||'all';
-  var use=selected&&monthly[selected]?monthly[selected]:m;
-  var statusTone=function(v,kind){if(v==='—'||v==null)return '';v=Number(v)||0;if(kind==='absent'||kind==='late'||kind==='early'||kind==='missing')return v===0?'ok':v<10?'warn':'crit';return '';};
-  var k=[
-    [L('الغياب (تقديري)','Estimated absences'),(use.rosterKnown&&Number(use.absent||0)>0)?fmt(use.absent,0):'—','absent'],
-    [L('التأخير','Late arrivals'),fmt(use.late||0,0),'late'],
-    [L('الانصراف المبكر','Early departures'),fmt(use.early||0,0),'early'],
-    [L('بصمات دخول ناقصة','Missing IN punches'),fmt(use.missingIn||0,0),'missing'],
-    [L('بصمات خروج ناقصة','Missing OUT punches'),fmt(use.missingOut||0,0),'missing']
-  ];
-  var monthOptions=months.map(function(v){return '<option value="'+esc(v)+'"'+(v===selected?' selected':'')+'>'+esc(v)+'</option>'}).join('');
-  var filter=(months.length||x.fromDate||x.toDate)?'<label class="fld" style="min-width:220px;display:flex;flex-direction:column;gap:6px;font-weight:600">'+L('اختيار الشهر','Select month')+' <select id="attBioMonthFilter"><option value="all">'+L('كل الفترة','All period')+'</option>'+monthOptions+'</select></label>':'';
-  if(selected==='all')use=m;
-  var header='<div class="att-unified-head"><div><h3>'+L('ملخص الحضور والبصمات','Attendance & Biometric Summary')+'</h3><div class="sub">'+esc(x.fileName||'-')+' · '+esc(x.fromDate||'')+(x.toDate&&x.toDate!==x.fromDate?' – '+esc(x.toDate):'')+' · '+L('حسابات داخل التطبيق','In-app calculations')+'</div></div>'+filter+'</div>';
-  var tiles=k.map(function(z){var n=z[1]==='—'?null:Number(String(z[1]).replace(/,/g,''));var tone=n===null?'':statusTone(n,z[2]);return kpi(z[0],z[1],null,tone)}).join('');
-  return '<section class="card full att-unified" style="margin:12px 0"><div class="att-unified-top">'+header+'<div class="kpis">'+tiles+'</div><div class="att-unified-divider"></div><div class="ct">'+L('آخر استيراد بصمة','Latest biometric import')+'</div><div class="kpis">'+[
-    [L('البصمات المضافة','Punches added'),fmt(x.added||0,0)],
-    [L('التكرارات المستبعدة','Duplicates skipped'),fmt(x.duplicates||0,0)],
-    [L('السجلات غير الصالحة','Invalid rows'),fmt(x.invalid||0,0)],
-    [L('أكواد موظفين غير معروفة','Unknown employee codes'),fmt(x.unknownCodes||0,0)],
-    [L('أيام العمل المحتسبة','Workdays evaluated'),fmt(use.days||0,0)],
-    [L('الموظفون ذوو البصمات','Employees with punches'),fmt(use.employees||0,0)]
-  ].map(function(z,i){var tone=(i===1||i===2||i===3)?(Number(String(z[1]).replace(/,/g,''))>0?'crit':'ok'):'';return kpi(z[0],z[1],null,tone)}).join('')+'</div><div class="note">'+L('الألوان: أخضر = لا توجد حالات، برتقالي = حالات محدودة، أحمر = يحتاج مراجعة. مؤشر الغياب تقديري ويعتمد على توافر دليل الموظفين والورديات والإجازات.','Colors: green = no issues, amber = limited cases, red = review required. Absence is an estimate and depends on loaded employee, shift, and leave data.')+'</div></div></section>';
-}
-function attBioLastSummary(){
-  var x=STATE.model&&STATE.model.attDailyImport;
-  if(!x)return L('لم يتم تحميل ملف بصمة يومي بعد.','No daily biometric file has been uploaded yet.');if(x.cleared)return L('تم مسح السجلات؛ جاهز لاستيراد بصمات جديدة.','Logs cleared; ready to import new punches.');
-  var dt=x.at?new Date(x.at).toLocaleString(LANG==='ar'?'en-GB':'en-GB'):'-';
-  return L('آخر تحميل: ','Last upload: ')+esc(dt)+' · '+L('أُضيف ','added ')+fmt(x.added||0,0)+' · '+L('مكرر تم تجاهله ','duplicates skipped ')+fmt(x.duplicates||0,0)+(x.fromDate&&x.toDate?' · '+esc(x.fromDate)+(x.fromDate!==x.toDate?' – '+esc(x.toDate):''):'');
-}
 function attBioNormHead(v){return String(v==null?'':v).toLowerCase().trim().replace(/[\s\u00a0\r\n_\-./()]+/g,'').replace(/[^a-z0-9\u0600-\u06ff]/g,'')}
 function attBioFindCol(headers,aliases){
   var normed=headers.map(attBioNormHead),als=aliases.map(attBioNormHead);
@@ -16098,7 +15955,6 @@ async function attBioExportRebuildTest0(){
     function serial(v){if(v instanceof Date)return v.getTime()/86400000+25569;if(typeof v==='number')return v;var d=new Date(v);return isFinite(d.getTime())?d.getTime()/86400000+25569:NaN}
     function dateSerial(v){var s=serial(v);return isFinite(s)?Math.floor(s+1e-8):NaN}
     function isoFromSerial(s){var d=new Date(Date.UTC(1899,11,30)+s*86400000);return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0')}
-    function asSerial(v){return serial(v)}
     function settingCell(ref){var m=/^([A-Z]+)(\d+)$/.exec(ref),col=0;for(var i=0;i<m[1].length;i++)col=col*26+m[1].charCodeAt(i)-64;return (settings[+m[2]-1]||[])[col-1]}
     var windowMin=Number(settingCell('C18'))||120,dupMin=Number(settingCell('C19'))||30,maxSession=(Number(settingCell('C20'))||18)*60,payDay=Number(settingCell('C21'))||26,otMin=Number(settingCell('C27'))||30,otRound=Number(settingCell('C28'))||30,noOT=txt(settingCell('AB30')).toUpperCase().replace(/\s/g,'').split(',');
     var shifts=[];for(var sr=5;sr<13;sr++){var z=settings[sr]||[],sc=txt(z[5]).toUpperCase(),st=serial(z[8]),en=serial(z[9]);if(sc&&z[8]!=null&&z[9]!=null){var sm=Math.round((st-Math.floor(st))*1440),em=Math.round((en-Math.floor(en))*1440);shifts.push({code:sc,start:sm,end:em,len:(em-sm+1440)%1440||1440})}}
@@ -17045,7 +16901,6 @@ async function pmxLoad(file){if(PMX.busy)return;try{suiteStep('performance file:
   try{var parsed=await flexWithRows(function(){return pmxRead(file)});if(!parsed||!parsed.sum||!parsed.kpis)throw new Error(L('لم يتم تكوين بيانات ملف الأداء بصورة صحيحة.','The Performance workbook did not produce a valid data model.'));PMX.d=parsed;PMX.file={name:file.name,lm:file.lastModified};PMX.dirty={};PMX.formCode='';pmxRecalc();PMX.sel=''}catch(e){PMX.d=null;PMX.out=null;PMX.file=null;PMX.err=String(e&&e.message||e);console.error('Performance workbook load failed:',e)}finally{PMX.busy='';render()}}
 /* ---------- state helpers ---------- */
 function pmxQClosed(q){var x=PMX.d&&PMX.d.settings.quarters[q];return !!x&&x.status==='Closed'}
-function pmxApproved(code){var o=PMX.out&&PMX.out.emps[code];return !!o&&o.approval==='Approved'}
 function pmxDirtyCount(){return Object.keys(PMX.dirty).length}
 function pmxMark(sheet,ref,t,v){PMX.dirty[sheet+'|'+ref]={sheet:sheet,ref:ref,t:t,v:v}}
 function pmxNum(v){if(v===''||v==null)return '';var n=Number(String(v).replace(/,/g,'.'));return isFinite(n)?n:NaN}
@@ -17604,14 +17459,8 @@ async function rcLoad(){
   await cvRefreshSet();RC.loading=false;STATE.view='reqCands';render()}
 function rcResPill(v){var t=String(v==null?'':v).trim();if(!t)return '<span style="color:#888">\u2014</span>';return recStChip(t)}
 /* the last result of a candidate: the most advanced stage that has a result (HR -> Technical -> Final -> Offer) */
-function rcLastResult(x){
-  var order=[['offer','Offer'],['finRes','Final'],['tech','Technical'],['hr','HR']],i;
-  for(i=0;i<order.length;i++){var v=x[order[i][0]];if(v!=null&&String(v).trim()!==''){return {v:String(v).trim(),stage:order[i][1]}}}
-  return null}
-function rcLastPill(x){var r=rcLastResult(x);if(!r)return '<span style="color:#888">\u2014</span>';return '<span title="'+esc(r.stage)+'">'+rcResPill(r.v)+'</span>'}
 function rcCvRating(v){var t=recCvDecWord(v);return t?rcResPill(t):''}
 function rcIvPill(v){return rcResPill(recIvWord(v))}
-function rcScore(v){if(v===''||v==null)return '';var n=Number(v);return isFinite(n)?n.toFixed(2):String(v)}
 function reqCandsView(){
   if(!STATE.model||!STATE.model.wf)return noData('wf');
   var h='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>'+L('مرشحو الطلب '+RC.req,'Candidates of '+RC.req)+'</h2><button class="mini" data-act="rec-back">'+L('رجوع للتوظيف','Back to recruitment')+'</button></div>';
@@ -17784,8 +17633,6 @@ function candEvalFormHtml(r){
  function section(n,text){set(n,td(ceEsc(text),9,'ce-section'))}
  function noteHead(n,text){set(n,td(ceEsc(text),9,'ce-note-head'))}
  function info(n,label,value){set(n,td(ceEsc(label),3,'ce-small-label')+td(ceEsc(value),6,'ce-basic-value'))}
- function ratingHeader(n,title){var z=td(ceEsc(title),3,'ce-rating-head');REC_CV_RATINGS.forEach(function(x){z+=td(ceEsc(x),1,'ce-rating-head')});set(n,z)}
- function ratingLine(n,label){var z=td(ceEsc(label),3,'ce-criterion');for(var i=0;i<6;i++)z+=td('☐',1,'ce-check');set(n,z)}
  function blanks(n){set(n,td('&nbsp;',9))}
  function decisions(n,label,choices){var z=td(ceEsc(label),3,'ce-small-label')+td('<div class="ce-option-line">'+choices.map(function(x){return '<span>☐ '+ceEsc(x)+'</span>'}).join('')+'</div>',6,'ce-options');set(n,z)}
  function notes(n,label){set(n,td(ceEsc(label),1,'ce-note-label')+td('&nbsp;',8,'ce-write'))}
@@ -18118,10 +17965,6 @@ async function cvBaseInfo(){
   if(old&&(await hrPerm(old,'read'))!=='granted')return {dir:old,granted:false,hasCvs:String(old.name||'').toLowerCase()===CV_SUB.toLowerCase(),direct:String(old.name||'').toLowerCase()===CV_SUB.toLowerCase()};
   if(first)return {dir:first,granted:true,hasCvs:false,direct:false};
   return {dir:main.length?main[0]:null,granted:false,hasCvs:false,direct:false}}
-async function cvBootRestore(){
-  cvBootBanner('');
-  try{var inf=await cvBaseInfo();if(inf.dir&&inf.granted&&inf.hasCvs){await cvRefreshSet();return true}return false}
-  catch(e){console.warn('CV startup restore failed',e);return false}}
 function cvBootBanner(html){
   var b=document.getElementById('cvBoot');if(!html){if(b)b.remove();return}
   if(!b){b=document.createElement('div');b.id='cvBoot';b.style.cssText='position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:99995;max-width:780px;width:92vw;background:#EAF2FB;color:#17365D;border:1px solid #7FA6D6;border-radius:12px;padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.20);font-size:13px;line-height:1.6;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap';document.body.appendChild(b)}
@@ -19116,12 +18959,6 @@ function dashPrepareCp02LeaderChart(w){
   return changed;
 }
 function dashWfForPlant(plant){var src=STATE.model&&STATE.model.wf;if(!src)return null;plant=plant||'ALL';var w;if(plant!=='ALL'){/* mpBuildPlantView already calculates the scoped position allocation. */w=mpBuildPlantView(src,plant)}else{/* Copy only fields changed by live calculations; avoid cloning raw workbook data. */w=Object.assign({},src);w.emps=(src.emps||[]).slice();w.mp=(src.mp||[]).map(function(r){return Object.assign({},r)});w.reqs=(src.reqs||[]).slice();w.openReqs=(src.openReqs||[]).slice();w.candidateRows=(src.candidateRows||[]).slice();try{mpLiveCompute(w)}catch(e){}}if(!w)return null;if(w.dash){w.dash=dashClone(w.dash);if(mpPlantSel(plant)==='CP-02')dashPrepareCp02LeaderChart(w);try{dashLiveTiles(w);chartLiveApply(w)}catch(e){}}return w}
-function dashWfSupplementHtml(w){if(!w)return '';var by={},active=(w.emps||[]).filter(chIsCur);active.forEach(function(e){var k=e.dept||'?';by[k]=by[k]||{emp:0,local:0,expat:0};by[k].emp++;if(e.cls==='Local')by[k].local++;if(e.cls==='Expat')by[k].expat++});
-  var rows=Object.keys(w.byDept||{}).sort().map(function(k){var d=w.byDept[k]||{},e=by[k]||{};return [k,Number(d.a)||0,Number(d.c)||0,Number(d.v)||0,(Number(d.a)||0)?pct((Number(d.c)||0)/(Number(d.a)||0)):'—',e.local||0,e.expat||0]});
-  var t=table([['Department','الإدارة'],['Approved','المعتمد'],['Current','الحالي'],['Vacancies','الشواغر'],['Completion','الاكتمال'],['Local','محلي'],['Expat','وافد']],rows,{num:[1,2,3,5,6],cap:100});
-  var rqs=(w.reqs||[]).filter(function(x){return norm(x.status)==='open'}).slice().sort(function(a,b){return (b.days||0)-(a.days||0)}).slice(0,20);
-  var rt=table([['Req No.','رقم الطلب'],['Department','الإدارة'],['Position','الوظيفة'],['Required HC','العدد المطلوب'],['Days Open','أيام مفتوح']],rqs.map(function(x){return [x.no,x.dept,x.pos,x.hc,x.days==null?'':x.days]}),{num:[3,4],cap:20});
-  return '<div class="row"><section class="card" style="flex:1 1 540px"><h3>'+L('القوى العاملة حسب الإدارة','Workforce by Department')+'</h3>'+t.html+'</section><section class="card" style="flex:1 1 460px"><h3>'+L('طلبات التوظيف المفتوحة','Open Requisitions')+'</h3>'+rt.html+'</section></div>'}
 function dashPayrollData(plant){var source=payEngineLoad(),all=[],settings=source.settings||PAY_ENGINE_DEFAULT_SETTINGS;try{var selected=(source.employees||[]).filter(function(e){return String(e.include||'Yes').toLowerCase()!=='no'&&String(e.code||'').trim()!==''&&(plant==='ALL'||mpPlantIsCode(e.code,plant))});all=selected.map(function(e){return payEngineCalculateOne(e,settings)})}catch(e){all=[]}var rows=all,sum={employees:rows.length,gross:0,net:0,paid:0,empSI:0,erSI:0,tax:0,ot:0,bank:0,cash:0,checks:0,ctc:0};var by={};rows.forEach(function(r){['gross','net','totalPaid','empSI','erSI','tax','otTotal','bank','cash','ctc'].forEach(function(k){var z=({totalPaid:'paid',otTotal:'ot'})[k]||k;sum[z]+=Number(r[k])||0});if(!r.ok)sum.checks++;var d=r.department||'?';var b=by[d]||(by[d]={employees:0,gross:0,net:0,paid:0,ot:0,tax:0,erSI:0});b.employees++;b.gross+=Number(r.gross)||0;b.net+=Number(r.net)||0;b.paid+=Number(r.totalPaid)||0;b.ot+=Number(r.otTotal)||0;b.tax+=Number(r.tax)||0;b.erSI+=Number(r.erSI)||0});return {source:source,rows:rows,sum:sum,byDept:by}}
 function dashPayrollHtml(d,plant){var h='<h3 class="dh">'+L('لوحة الرواتب حسب المصنع','Payroll Dashboard by Plant')+' · '+esc(plant==='ALL'?L('كل المصانع (مجمّع)','All plants (combined)'):plant)+'</h3>';if(!d||!d.rows.length)return h+'<div class="banner info">'+L('لا توجد سجلات رواتب لهذا المصنع في محرك الرواتب المحمّل. تأكد من استيراد Payroll ومطابقة أكواد الموظفين مع Workforce.','No payroll records are available for this plant in the loaded payroll engine. Import Payroll and check employee-code matching with Workforce.')+'</div><button class="mini" data-act="nav" data-v="payengine">'+L('فتح محرك الرواتب','Open Payroll Engine')+'</button>';
   var s=d.sum,mon=d.source.settings&&d.source.settings.month||'',h2='<div class="kpis">'+kpi(L('الموظفون المدرجون','Included employees'),fmt(s.employees,0))+kpi(L('إجمالي الإجمالي','Gross payroll'),payEngineMoney(s.gross))+kpi(L('صافي المستحق','Net payable'),payEngineMoney(s.paid))+kpi(L('ضريبة الدخل','Income tax'),payEngineMoney(s.tax))+kpi(L('تأمينات الشركة','Employer social insurance'),payEngineMoney(s.erSI))+kpi(L('تأمينات الموظفين','Employee social insurance'),payEngineMoney(s.empSI))+kpi(L('ساعات الإضافي','Overtime hours'),fmt(s.ot,1))+kpi(L('حالات تحتاج مراجعة','Calculation checks'),fmt(s.checks,0),null,s.checks?'warn':'ok')+'</div>';
@@ -19696,7 +19533,6 @@ function unifiedActionSourceRecords(){var out=[];function add(x){if(x&&x.key&&!o
   return out;
 }
 function unifiedActionTaskSyncSources(){var rows=unifiedActionDeduplicate(unifiedActionTaskLoad()),sources=unifiedActionSourceRecords(),added=0,linked=0; sources.forEach(function(src){var t=rows.filter(function(q){return unifiedActionHasLink(q,src.key)})[0];var link={key:src.key,type:src.type,id:src.id,label:src.label};if(t){t.links=unifiedActionLinks(t);if(!t.links.some(function(q){return unifiedActionNormalizeRef(q.key)===unifiedActionNormalizeRef(src.key)})){t.links.push(link);linked++}if(!t.sourceKey)t.sourceKey=src.key;}else{rows.push({id:uid(),sourceKey:src.key,links:[link],referenceCodes:[],title:L('متابعة: ','Follow-up: ')+src.title,details:src.details||'',owner:src.owner||'',dueDate:src.dueDate||'',priority:src.priority||'medium',status:src.status||'open',action:src.action||'',notes:src.notes||'',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()});added++}});rows=unifiedActionDeduplicate(rows);if(unifiedActionTaskSave(rows)){STATE.view='unifiedActions';render();alert(L('اكتمل الربط دون تكرار سجلات المصدر. مهام جديدة: ','Linking completed without duplicating source records. New tasks: ')+added+L('، مراجع أُضيفت إلى مهام موجودة: ','; links added to existing tasks: ')+linked+L('.',' .'))}}
-function unifiedActionSourceStatus(src){if(!src)return '';return src.status==='done'?L('المصدر مكتمل','Source complete'):src.status==='cancelled'?L('المصدر لا ينطبق/ملغى','Source N/A/cancelled'):src.status==='in_progress'?L('المصدر قيد التنفيذ','Source in progress'):L('المصدر مفتوح','Source open')}
 function unifiedActionTaskAdd(){var val=function(id){var e=document.getElementById(id);return e?String(e.value||'').trim():''};var title=val('ua_title'),sourceKey=val('ua_source_key'),owner=val('ua_new_owner'),due=val('ua_new_due'),priority=val('ua_new_priority')||'medium',action=val('ua_new_action'),notes=val('ua_new_notes'),refs=unifiedActionParseRefs(val('ua_new_refs'));if(!title){alert(L('عنوان المهمة مطلوب.','Task title is required.'));return}if(due&&!/^\d{4}-\d{2}-\d{2}$/.test(due)){alert(L('تاريخ الاستحقاق غير صالح.','Invalid due date.'));return}
  var rows=unifiedActionDeduplicate(unifiedActionTaskLoad()),sources=unifiedActionSourceRecords(),src=sources.filter(function(x){return x.key===sourceKey})[0],existing=sourceKey?rows.filter(function(t){return unifiedActionHasLink(t,sourceKey)})[0]:null,sourceLink=src?{key:src.key,type:src.type,id:src.id,label:src.label}:null;
  var candidateRefs=refs.filter(function(r){return !sourceKey||unifiedActionNormalizeRef(r)!==unifiedActionNormalizeRef(sourceKey)}),conflict=null;
@@ -20282,12 +20118,6 @@ function dashChartCoverage(w,dash,cur){
     var isLive=cur==='wf'?(chTitleIsLiveWF(raw)||!!dashDeptHit(w,raw)||dashIsDepartmentFillVacChart(it.chart)):cur==='tm'?chTitleIsLiveTM(raw):false;
     if(isLive)live++;else staticTitles.push(disp||raw)})});
   return {total:total,live:live,staticTitles:staticTitles}}
-function dashCoverageBanner(w,mod,cur){
-  return ''; /* banner removed from the dashboards */
-  if(cur==='tm')return ''; /* the on-screen Time Management board (tmxBoard) is always computed live from loaded punch data; it does not use these extracted charts */
-  var cov=dashChartCoverage(w,mod&&mod.dash,cur);if(!cov||!cov.total)return '';
-  if(!cov.staticTitles.length)return '<div class="banner ok" style="margin-top:10px">'+L('كل الرسوم البيانية في هذه اللوحة ('+cov.total+') تتحدث تلقائيًا من البيانات المحمّلة.','All '+cov.total+' charts on this dashboard update automatically from the loaded data.')+'</div>';
-  return '<div class="banner info" style="margin-top:10px">'+L(cov.live+' من '+cov.total+' رسم بياني في هذه اللوحة يتحدث تلقائيًا من البيانات المحمّلة؛ والباقي لقطة من آخر حفظ في Excel ولا يتغيّر إلا بتحديث الملف وإعادة تحميله: '+cov.staticTitles.join('، ')+'.',cov.live+' of '+cov.total+' charts on this dashboard update automatically from the loaded data; the rest are a snapshot from the last Excel save and only change when the workbook is updated and reloaded: '+cov.staticTitles.join(', ')+'.')+'</div>'}
 /* the KPI tiles of the workforce dashboard (Manpower Plan Summary and the recruitment tiles) take the live values */
 function dashKpiKey(value){return norm(String(value==null?'':value).replace(/[().,:]/g,' ').replace(/\s+/g,' '))}
 function dashLiveTiles(w){
@@ -20633,35 +20463,6 @@ function vDQ(){
   });
   return h;
 }
-function vAppraisalForm(){
-  var h='<h2>'+L('نموذج التقييم السنوي','Annual Appraisal Form')+'</h2>';
-  h+='<div class="filters"><label class="fld">'+L('كود الموظف','Employee code')+'<input id="apf_code" value="'+esc(APF.code)+'"></label> <button class="mini" data-act="apf-load">'+L('عرض النموذج','Show form')+'</button>'+(APF.data?' <button class="mini ebtn" data-act="apf-print">'+L('طباعة','Print')+'</button>':'')+'</div>';
-  if(APF.loading)h+='<p class="sub">'+L('جاري القراءة من ملف الأداء ...','Reading the performance file ...')+'</p>';
-  if(APF.data)h+=' <button class="mini" data-act="apf-calc">'+L('حساب الدرجات','Calculate scores')+'</button>';
-  if(APF.msg)h+='<div class="banner crit">'+esc(APF.msg)+'</div>';
-  if(!APF.data)return h+'<p class="sub">'+L('اكتب كود الموظف واضغط عرض النموذج. النموذج بيتقرا من ملف الأداء المحمّل.','Type the employee code and press Show form. The form is read from the loaded performance file.')+'</p>';
-  var code=APF.code.trim(),D=APF.data;
-  if(!code)return h;
-  var sm=apfCol(D.summary,'emp code',6),sumRow=null;
-  if(sm)for(var i=sm.hdr+1;i<D.summary.length;i++){if(apfText(D.summary[i][sm.col])===code){sumRow=D.summary[i];break}}
-  var cols=function(name){var c=apfCol(D.summary,name,6);return c?c.col:-1};
-  var g=function(k){return sumRow&&cols(k)>=0?apfText(sumRow[cols(k)]):''};
-  if(!sumRow)return h+'<div class="banner warn">'+L('الموظف ده مش موجود في Appraisal Summary.','This employee is not in the Appraisal Summary.')+'</div>';
-  var grp=g('group'),cv=APF.calc?apfCalc(D,code,grp):null;
-  var kpis=D.kpi.slice(1).filter(function(r){return apfText(r[0])===code&&/^y(es)?$/i.test(apfText(r[10]))});
-  var comps=D.comp.slice(1).filter(function(r){return apfText(r[0])===code});
-  var t='<div class="ps-sheet" id="appraisal-sheet"><style>.ps-sheet table{width:100%;border-collapse:collapse}.ps-sheet td,.ps-sheet th{border:1px solid #bbb;padding:4px 6px;font-size:12px}.ps-sheet th{background:#1F3864;color:#fff}.ps-sheet h4{margin:12px 0 4px;color:#1F3864}@media print{.ps-sheet{border:none}}</style>';
-  t+='<div class="ps-head ps-branded-head"><img class="ps-brand-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABLAAAAGQCAMAAACJa2lsAAADAFBMVEX9/f3KCAMGdrsIe8IBbLP36OfLFA/U6PPaVVbSNzXOKykrh8O01unvt7ZXo9B3tNj21tXdaGjXSUdLmstoqtTniYmYx+Lsp6ajzOUVgcPgaGjplZPD3e07V4iFutvzycg6ksnidnUng73bYF28CQfxwL7ecXCRwd0cgL734N4ifbvPIR20FBdEVobWQD5VSG+RJzdzOFSrGyYtY5slaKbqoZ5mRmmGvuDe8PflgX6FMkzhW1mLK0OmIy/hYV0hf8CWHCryvsD53+BHUn1xPGFQZ5ONUWW+4vHVP0DVh4lRh7hBjsZxQl10hafbXmDegX7jAQDpnqEfZpwAbsUnXaJbQV9Zk79OsON8Lkh2UHF/dZFxlLN8veCOMj2NRFaQboWbiqSIn7yErc2rQVC8aXStcoenh5W3usWjyN7LHyDdkI7kMirgQT/of4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD83VJOAAABAHRSTlP//v//////////////////////////////////////////////////////////////////////////////////////////////////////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" alt="FLEX PET (EGYPT) S.A.E."><div class="ps-head-copy"><div class="ps-co">'+L('نموذج التقييم السنوي للأداء','Annual Performance Appraisal')+'</div><div>'+esc(g('name'))+' · '+esc(code)+' · '+esc(g('department'))+'</div></div></div>';
-  t+='<h4>'+L('الجزء الأول: المؤشرات (KPIs)','Part 1: KPIs')+'</h4><table><tr><th>KRA</th><th>KPI</th><th>Target</th><th>Weight</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Annual</th></tr>';
-  t+=kpis.map(function(r){return '<tr><td>'+esc(apfText(r[6]))+'</td><td>'+esc(apfText(r[7]))+'</td><td>'+esc(apfText(r[13]))+'</td><td>'+esc(apfPct(r[11]))+'</td><td>'+esc(apfText(r[22]))+'</td><td>'+esc(apfText(r[23]))+'</td><td>'+esc(apfText(r[24]))+'</td><td>'+esc(apfText(r[25]))+'</td><td>'+esc(apfText(r[26]))+'</td></tr>'}).join('')||'<tr><td colspan="9">'+L('لا توجد مؤشرات مختارة','No KPIs selected')+'</td></tr>';
-  t+='</table>'+(cv?'<p><b>'+L('درجة المؤشرات السنوية','Annual KPI score')+':</b> '+(cv.q.annual==null?'-':(Math.round(cv.q.annual*1000)/10)+'%')+' · <b>'+L('نسبة المؤشرات','KPI %')+':</b> '+(cv.kpiPct==null?'-':(cv.kpiPct*100)+'%')+'</p>':'');
-  t+='<h4>'+L('الجزء الثاني: الجدارات','Part 2: Competencies')+'</h4><table><tr><th>#</th><th>'+L('الجدارة','Competency')+'</th><th>'+L('التقييم (1-5)','Rating (1-5)')+'</th><th>'+L('الوصف','Label')+'</th><th>'+L('الدرجة','Score')+'</th></tr>';
-  t+=comps.map(function(r){return '<tr><td>'+esc(apfText(r[4]))+'</td><td>'+esc(apfText(r[5]))+'</td><td>'+esc(apfText(r[7]))+'</td><td>'+esc(apfText(r[8]))+'</td><td>'+esc(apfText(r[9]))+'</td></tr>'}).join('')||'<tr><td colspan="5">'+L('لا توجد تقييمات','No ratings')+'</td></tr>';
-  t+='</table>'+(cv?'<p><b>'+L('درجة الجدارات','Competency score')+':</b> '+(cv.comp==null?'-':(Math.round(cv.comp*100)/100))+'</p>':'');
-  t+='<h4>'+L('الجزء الثالث: النتيجة النهائية','Part 3: Overall result')+'</h4><table><tr><td>'+L('الدرجة النهائية','Final score')+'</td><td>'+esc(cv?(cv.final==null?'-':(Math.round(cv.final*100)/100)):g('final score'))+'</td><td>'+L('التقدير','Rating')+'</td><td>'+esc(cv?(cv.rating||'-'):g('rating'))+'</td><td>'+L('الإجراء','Outcome')+'</td><td>'+esc(cv?(cv.outcome||'-'):g('outcome'))+'</td></tr></table>';
-  t+='<h4>'+L('الجزء الرابع: الاحتياجات التدريبية','Part 4: Development and training needs')+'</h4><table><tr><td>'+L('احتياجات من المؤشرات','KPI training needs')+'</td><td>'+esc(g('# kpi training needs'))+'</td><td>'+L('فجوات الجدارات','Competency gaps')+'</td><td>'+esc(g('# competency gaps'))+'</td></tr></table>';
-  t+='<div class="ps-sign">'+L('توقيع الموظف: ____________________','Employee signature: ____________________')+'</div></div>';
-  return h+t}
 /* ---------- V29: consolidated HR executive dashboard ---------- */
 function vExec(){
  var M=mdl(),plant=dashPlantNow(),wf=dashWfForPlant(plant),pms=dashPmsForPlant(M.pms,plant),pd=dashPayrollData(plant),today=new Date().toISOString().slice(0,10);
@@ -20877,13 +20678,6 @@ function vUnifiedActions(){var all=unifiedActionRows(),open=all.filter(function(
  h+='<section class="card" style="margin-top:12px"><h3>'+L('قواعد الربط وحوكمة البيانات','Linking rules and data governance')+'</h3><ul><li>'+L('تُستخدم مفاتيح ثابتة مثل capa:ID وpayexc:ID وhrca:ID لربط المهمة بسجل المصدر.','Stable keys such as capa:ID, payexc:ID and hrca:ID link a task to its source record.')+'</li><li>'+L('إعادة المزامنة لا تنشئ مهمة ثانية للمفتاح المرتبط بالفعل، بل تضيف الربط إلى المهمة الموجودة.','Re-sync does not create a second task for an already-linked key; it attaches the link to the existing task.')+'</li><li>'+L('المراجع الإضافية فريدة بين المهام؛ عند محاولة تكرارها يمنع النظام الحفظ لتجنب ازدواجية المتابعة.','Additional references are unique across tasks; duplicate references are rejected to avoid duplicate follow-up records.')+'</li><li>'+L('بيانات المهمة محلية في هذا المتصفح، وإغلاق المهمة الموحدة لا يغيّر حالة سجل المصدر الأصلي.','Task data is local to this browser, and closing a unified task does not change the original source status.')+'</li></ul></section>';
  return h;
 }
-function vDataEntryCenter(){var p=deProfile(),wb=DE.workbooks[p.sys],fh=STATE.fh&&STATE.fh[p.sys],needsRefs=deProfileNeedsWfLists(p.id)||deProfileNeedsExternalReferenceWorkbook(p.id)||deProfileNeedsWfWorkbook(p.id),refsReady=deCenterReferenceReady(p.id),refsBusy=DE._centerLoadingFor===p.id,msg=DE.msg?'<div class="banner '+(DE.msgType==='crit'?'crit':DE.msgType==='warn'?'warn':'info')+'">'+esc(DE.msg)+'</div>':'';var opt=Object.keys(DE_PROFILES).map(function(k){var x=DE_PROFILES[k];return '<option value="'+k+'"'+(DE.profile===k?' selected':'')+'>'+esc(L(x.labelAr,x.labelEn)+' — '+x.sheet)+'</option>'}).join('');var v='<h2>'+L('مركز إدخال البيانات إلى ملفات Excel','Excel Data Entry Center')+'</h2><p class="sub">'+L('استخدم نموذجًا واحدًا لتسجيل أو تعديل البيانات في ورقة العمل الصحيحة. تُحمى خلايا المعادلات، وتبقى أوراق الرسوم والماكرو دون إعادة إنشاء المصنف بالكامل.','Use one form to add or update data in the correct worksheet. Formula cells are protected, and workbook parts such as charts and macros are preserved by editing the worksheet XML only.')+'</p>'+msg+(needsRefs&&!refsReady?'<div class="banner '+(DE._centerLoadError?'crit':'info')+'">'+(DE._centerLoadError?esc(DE._centerLoadError):L('القوائم المرجعية لم تُحمّل بالكامل من ملفات المصدر بعد. '+(refsBusy?'جاري التحميل...':'سيبدأ التحميل الآن.'),'Reference lists have not been fully loaded from the source workbooks. '+(refsBusy?'Loading...':'Loading will start now.')) )+'</div>':'');
- v+='<section class="card full"><h3>'+L('1. اختر نوع الإدخال والملف','1. Choose entry type and workbook')+'</h3><div class="frm"><label class="fld wide"><span>'+L('نوع الإدخال / ملف Excel','Entry type / Excel workbook')+'</span><select id="de_profile"'+(DE._centerLoadingFor?' disabled':'')+'>'+opt+'</select></label><div class="fld wide"><span>'+L('الملف المحمّل حاليًا لهذا النظام','Workbook loaded for this system')+'</span><div class="einfo">'+(wb?'<b>'+esc(wb.name)+'</b>'+(wb.dirty?' · '+L('توجد تغييرات في الجلسة لم تُكتب بعد في الملف الأصلي','Session changes are not yet written to the original file'):' · '+L('تم تحميل الملف','Workbook loaded')):L('لم يتم اختيار ملف لهذا النظام بعد.','No workbook selected for this system yet.'))+'</div></div></div><div class="filters" style="margin-top:10px"><button class="btn" data-act="de-pick-workbook">'+L('اختيار ملف Excel','Choose Excel workbook')+'</button><button class="mini" data-act="de-use-linked"'+(!fh?' disabled':'')+'>'+L('استخدم الملف المرتبط في الإعدادات','Use workbook linked in Settings')+'</button><button class="mini" data-act="de-find">'+L('البحث عن سجل موجود','Find existing record')+'</button><button class="mini" data-act="de-refresh-refs"'+(DE._centerLoadingFor?' disabled':'')+'>'+L('تحديث القوائم المرجعية','Refresh reference lists')+'</button><button class="mini" data-act="de-clear">'+L('مسح النموذج','Clear form')+'</button></div><div class="note">'+L('ملف النظام المطلوب: ','Expected system file: ')+esc(sysName(p.sys))+' · '+L('الورقة المستهدفة: ','Target sheet: ')+ '<b>'+esc(p.sheet)+'</b>'+ (p.headerRow?' · '+L('صف العناوين: ','Header row: ')+p.headerRow:'')+'</div></section>';
- v+='<section class="card full" style="margin-top:14px"><h3>'+L('2. أدخل البيانات','2. Enter data')+'</h3>'+deFieldsHTML(p.fields.filter(function(f){return !f.advanced}))+deVacBoxWrap();var advanced=p.fields.filter(function(f){return f.advanced});if(advanced.length)v+='<details class="det" open style="margin-top:12px"><summary><span class="t">'+L('المؤهل الدراسي','Education')+'</span></summary><div class="bd">'+deFieldsHTML(advanced)+'</div></details>';
- v+='<label style="display:flex;gap:8px;align-items:center;margin-top:14px;color:var(--muted);font-size:12px"><input type="checkbox" id="de_clear_empty"'+(DE.clearEmpty?' checked':'')+'> '+L('السماح بمسح الخلايا عند ترك الحقل فارغًا (استخدم بحذر؛ لا يمسح مفاتيح السجل)','Allow clearing cells when left blank (use carefully; record keys are never cleared)')+'</label><div class="filters" style="margin-top:14px"><button class="btn" data-act="de-save"'+(needsRefs&&!refsReady?' disabled':'')+'>'+L('حفظ','Save')+'</button></div><div class="note">'+L('لأمان ملفات XLSM، لا يعيد البرنامج كتابة المصنف بالكامل. إنه يحدّث خلايا الورقة المطلوبة فقط ويحافظ على الماكرو والرسوم. إذا لم يسمح المتصفح بالكتابة المباشرة، سيُنزل نسخة محدثة. أغلق الملف قبل الحفظ المباشر.','To protect XLSM files, the app does not rewrite the whole workbook. It updates only the target worksheet cells while preserving macros and charts. If the browser does not permit direct write, it downloads an updated copy. Close the file before direct saving.')+'</div></section>';
- v+='<section class="card full" style="margin-top:14px"><h3>'+L('طريقة العمل الآمنة','Safe workflow')+'</h3><ol style="margin:0;padding-inline-start:22px;line-height:1.9"><li>'+L('اختر نوع الإدخال ثم اختَر ملف النظام الأصلي؛ ابدأ بنسخة احتياطية من الملف.','Choose an entry type and select the original system workbook; start with a backup copy.')+'</li><li>'+L('استخدم «البحث عن سجل موجود» لتعديل سجل، أو أدخل مفتاحًا جديدًا لإضافة صف جديد.','Use “Find existing record” to update a record, or enter a new key to add a row.')+'</li><li>'+L('الخانات الفارغة لا تستبدل بيانات موجودة إلا عند تفعيل خيار المسح. خلايا المعادلات لا تُكتب فوقها.','Blank fields do not overwrite existing data unless clearing is enabled. Formula cells are never overwritten.')+'</li><li>'+L('راجع الملف الناتج بعد الحفظ، خصوصًا أي بيانات ستؤثر على الرواتب أو المعادلات.','Review the output after saving, especially data affecting payroll or formulas.')+'</li></ol></section>';
- if(needsRefs&&!refsReady&&!refsBusy&&!DE._centerLoadError)deWarmDataEntryCenter(p.id,false,true);
- return v}
 function vSystemAudit(){
   var model=STATE.model||{}, files=model.files||{}, keys=[], localBytes=0, photoDb='غير مفحوص';
   try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&(/^(suite_|flexpet_|hr_|pay|hrAlert|capa|unifiedAction|employee)/i.test(k))){keys.push(k);var v=localStorage.getItem(k)||'';localBytes+=v.length*2}}}catch(e){}
