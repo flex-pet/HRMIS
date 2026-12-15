@@ -200,6 +200,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .tabs button.on{border-color:transparent;text-shadow:none}
 .tabs button.on{background:var(--navy)}
 #navOverlay{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:65}
+#tabs,#navOverlay{display:none!important}
 body.viewing #menuWrap{display:none !important}
 .msg{padding:10px 12px;border-radius:8px;margin:10px 0;font-size:14px}
 .msg.ok{background:#ecfdf5;color:var(--ok);border:1px solid #a7f3d0}
@@ -988,7 +989,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       <div class="who hidden" id="who"></div>
     </div>
   </div>
-  <div class="hdr-btns"><button class="sec" id="themeBtn" type="button" title="فاتح / داكن | Light / dark">&#127763;</button><button class="sec" id="langBtn" type="button">English</button><div class="hidden bell" id="bellWrap"><button class="sec" id="bellBtn" type="button" aria-label="Notifications">&#128276;<span id="bellCount" class="hidden"></span></button></div><div class="hidden" id="logoutWrap"><button class="sec" id="logoutBtn"><span class="bi"><span class="a">خروج</span><span class="e">Sign out</span></span></button></div><div class="hidden" id="menuWrap"><button class="sec" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><svg width="22" height="18" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 2h18M2 6.7h18M2 11.3h18M2 16h18"/></svg></button></div></div>
+  <div class="hdr-btns"><button class="sec" id="themeBtn" type="button" title="فاتح / داكن | Light / dark">&#127763;</button><button class="sec" id="langBtn" type="button">English</button><div class="hidden bell" id="bellWrap"><button class="sec" id="bellBtn" type="button" aria-label="Notifications">&#128276;<span id="bellCount" class="hidden"></span></button></div><div class="hidden" id="logoutWrap"><button class="sec" id="logoutBtn"><span class="bi"><span class="a">خروج</span><span class="e">Sign out</span></span></button></div><div class="hidden" id="menuWrap"><button class="sec" id="menuBtn" type="button" aria-label="Home" title="الرئيسية | Home"><svg width="22" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button></div></div>
 </header>
 
 <div id="notePanel" class="hidden">
@@ -1893,7 +1894,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 
   function openMenu() { $('tabs').classList.add('open'); $('navOverlay').classList.remove('hidden'); $('menuBtn').setAttribute('aria-expanded', 'true'); $('notePanel').classList.add('hidden'); }
   function closeMenu() { $('tabs').classList.remove('open'); $('navOverlay').classList.add('hidden'); $('menuBtn').setAttribute('aria-expanded', 'false'); }
-  $('menuBtn').addEventListener('click', function () { if ($('tabs').classList.contains('open')) closeMenu(); else openMenu(); });
+  $('menuBtn').addEventListener('click', function () { closeMenu(); $('notePanel').classList.add('hidden'); if (state.token) selectTab('dash'); });
   $('navOverlay').addEventListener('click', closeMenu);
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeMenu(); });
 
