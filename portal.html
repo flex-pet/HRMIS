@@ -6083,5 +6083,21 @@ html[data-theme="dark"] [style*="FFD8A8" i] *,html[data-theme="dark"] [style*="F
   mo.observe(document.body,{childList:true,subtree:true});setTimeout(decorate,300);
 })();
 </script>
+<style>.hh-clock{display:flex;flex-direction:column;align-items:center;gap:2px;flex:0 0 auto;line-height:1.2;color:inherit}.hh-clock svg{display:block}.hh-clock .hc-face{fill:#fff;stroke:#94a3b8;stroke-width:2}.hh-clock .hc-tk{stroke:#94a3b8;stroke-width:1.6;stroke-linecap:round}.hh-clock .hc-h,.hh-clock .hc-m{stroke:#1e293b;stroke-linecap:round}.hh-clock .hc-h{stroke-width:3}.hh-clock .hc-m{stroke-width:2.2}.hh-clock .hc-dot{fill:#ef4444}.hh-clock .hc-t{font-weight:800;font-size:14px;white-space:nowrap;direction:ltr;unicode-bidi:isolate}html[data-theme="dark"] .hh-clock .hc-face{fill:#1e293b;stroke:#64748b}html[data-theme="dark"] .hh-clock .hc-h,html[data-theme="dark"] .hh-clock .hc-m{stroke:#e2e8f0}</style>
+<script>
+/* live clock (Cairo time) next to the weather in the greeting */
+(function(){
+  var TZ='Africa/Cairo';
+  function parts(){try{var f=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),o={};f.forEach(function(p){o[p.type]=p.value});return {h:+o.hour%24,m:+o.minute}}catch(e){var d=new Date();return {h:d.getHours(),m:d.getMinutes()}}}
+  function txt(p){var rtl=getComputedStyle(document.body).direction==='rtl',h12=p.h%12||12,mm=('0'+p.m).slice(-2),pm=p.h>=12;return h12+':'+mm+' '+(rtl?(pm?'م':'ص'):(pm?'PM':'AM'))}
+  function svg(){var t='';for(var i=0;i<12;i++){var a=i*30*Math.PI/180,r1=i%3===0?14:16.5,x1=24+Math.sin(a)*r1,y1=24-Math.cos(a)*r1,x2=24+Math.sin(a)*19,y2=24-Math.cos(a)*19;t+='<line class="hc-tk" x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'"/>'}
+    return '<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><circle class="hc-face" cx="24" cy="24" r="21"/>'+t+'<line class="hc-h" x1="24" y1="24" x2="24" y2="12"/><line class="hc-m" x1="24" y1="24" x2="24" y2="8"/><circle class="hc-dot" cx="24" cy="24" r="2"/></svg>'}
+  function tick(){var p=parts(),ha=(p.h%12)*30+p.m*0.5,ma=p.m*6;document.querySelectorAll('.hh-clock').forEach(function(c){var h=c.querySelector('.hc-h'),m=c.querySelector('.hc-m'),t=c.querySelector('.hc-t');if(h)h.setAttribute('transform','rotate('+ha+' 24 24)');if(m)m.setAttribute('transform','rotate('+ma+' 24 24)');if(t)t.textContent=txt(p)})}
+  function ensure(){var hs=document.querySelectorAll('.pd-hello,.home-hello'),add=false;hs.forEach(function(h){if(h.querySelector('.hh-clock'))return;var c=document.createElement('div');c.className='hh-clock';c.innerHTML=svg()+'<span class="hc-t"></span>';h.appendChild(c);add=true});if(add)tick()}
+  var t=null,mo=new MutationObserver(function(){clearTimeout(t);t=setTimeout(ensure,60)});
+  function start(){mo.observe(document.body,{childList:true,subtree:true});ensure();setInterval(tick,15000)}
+  if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
+})();
+</script>
 </body>
 </html>
