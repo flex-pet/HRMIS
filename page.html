@@ -446,8 +446,9 @@ select{background:var(--surface);border:1px solid var(--line);border-radius:8px;
 .emp-photo-placeholder{width:88px;height:88px;border-radius:50%;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .emp-photo-actions{display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap}
 .emp-photo-actions .mini{font-size:11px;padding:4px 7px;margin:0;white-space:nowrap}
-.de-context .dh [data-act="e-close"]{display:none!important}
-.de-context .de-form-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.de-context .dh [data-act="e-close"]{min-width:34px;height:32px;padding:0 10px;font-size:20px;line-height:1;font-weight:700;background:#B91C1C;color:#fff;border:0;border-radius:8px;cursor:pointer}.de-context .dh [data-act="e-close"]:hover{background:#991B1B}
+.de-context .dh{position:sticky;top:-18px;z-index:21;background:var(--surface);padding:8px 0;margin-top:-8px}
+.de-context .de-form-actions{display:flex;gap:10px;justify-content:flex-end;margin:16px -4px -4px;position:sticky;bottom:-18px;z-index:20;padding:10px 14px;background:var(--card,var(--surface,#fff));border:1px solid var(--line,#d0d7e2);border-radius:10px;box-shadow:0 -6px 18px rgba(0,0,0,.08)}
 .de-context .de-form-actions .btn{min-width:110px}
 @media(max-width:700px){.expiry-dashboard-table{width:1505px;min-width:1505px}.expiry-dashboard-table th,.expiry-dashboard-table td{padding:6px 7px}.emp-photo-area{flex-basis:100px;min-width:100px}}
 
@@ -469,7 +470,7 @@ select{background:var(--surface);border:1px solid var(--line);border-radius:8px;
 
 
 /* V73: standardize primary form actions across modules */
-.entry-form-dialog .dh button,.de-context .dh button{display:none!important}
+.entry-form-dialog .dh button{display:none!important}
 
 #dlg .frm .btn[data-act="e-add"],
 #main .fb .btn[data-act="emp-create"],
