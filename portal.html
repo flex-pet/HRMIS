@@ -299,7 +299,7 @@ th{color:var(--muted);font-weight:600;font-size:13px}
 @keyframes pdpulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}100%{box-shadow:0 0 0 16px rgba(255,255,255,0)}}
 @keyframes pdring{0%,60%,100%{transform:rotate(0)}65%{transform:rotate(-14deg)}75%{transform:rotate(12deg)}85%{transform:rotate(-8deg)}}
 @media (prefers-reduced-motion:reduce){.pd-sp::after,.pd-spi,.pd-spi svg{animation:none!important}}
-#hdrSpacer{height:146px}
+#hdrSpacer{height:96px}
 #psBar{position:fixed;left:0;right:0;top:96px;z-index:45;padding:6px 12px;background:rgba(255,255,255,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(15,23,42,.06)}
 .psw{position:relative;max-width:900px;margin:0 auto}
 #psIn{width:100%;height:38px;border-radius:999px!important;border:1px solid rgba(15,23,42,.12)!important;background:rgba(255,255,255,.7)!important;padding:0 40px!important;font-size:14.5px!important;margin:0!important;outline:none}
@@ -1029,7 +1029,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       <div class="who hidden" id="who"></div>
     </div>
   </div>
-  <div class="hdr-btns"><button class="sec" id="themeBtn" type="button" title="فاتح / داكن | Light / dark">&#127763;</button><button class="sec" id="langBtn" type="button">English</button><div class="hidden bell" id="bellWrap"><button class="sec" id="bellBtn" type="button" aria-label="Notifications">&#128276;<span id="bellCount" class="hidden"></span></button></div><div class="hidden" id="logoutWrap"><button class="sec" id="logoutBtn"><span class="bi"><span class="a">خروج</span><span class="e">Sign out</span></span></button></div><div class="hidden" id="menuWrap"><button class="sec" id="menuBtn" type="button" aria-label="Home" title="الرئيسية | Home"><svg width="22" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button></div></div>
+  <div class="hdr-btns"><button class="sec hidden" id="psBtn" type="button" title="بحث | Search" aria-label="Search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-2px"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button class="sec" id="themeBtn" type="button" title="فاتح / داكن | Light / dark">&#127763;</button><button class="sec" id="langBtn" type="button">English</button><div class="hidden bell" id="bellWrap"><button class="sec" id="bellBtn" type="button" aria-label="Notifications">&#128276;<span id="bellCount" class="hidden"></span></button></div><div class="hidden" id="logoutWrap"><button class="sec" id="logoutBtn"><span class="bi"><span class="a">خروج</span><span class="e">Sign out</span></span></button></div><div class="hidden" id="menuWrap"><button class="sec" id="menuBtn" type="button" aria-label="Home" title="الرئيسية | Home"><svg width="22" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button></div></div>
 </header>
 
 <div id="notePanel" class="hidden">
@@ -6025,7 +6025,7 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
   (function () {
     var bar = document.getElementById('psBar'), inp = document.getElementById('psIn'), res = document.getElementById('psRes'), clr = document.getElementById('psX');
     if (!bar || !inp || !res) return;
-    var items = [], sel = 0; clr = clr || { classList: { toggle: function () {}, add: function () {} }, addEventListener: function () {} };
+    var items = [], sel = 0, opened = false, btn = document.getElementById('psBtn'); clr = clr || { classList: { toggle: function () {}, add: function () {} }, addEventListener: function () {} };
     function nrm(t) { return String(t == null ? '' : t).toLowerCase().replace(/[ً-ٟـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim(); }
     function txt(el, c) { var n = el && el.querySelector(c); return n ? n.textContent.trim() : ''; }
     var KIND = { scr: ['شاشة', 'Screen'], req: ['طلب', 'Request'], tm: ['طلب فريق', 'Team request'], emp: ['موظف', 'Employee'], ph: ['رقم', 'Number'], lk: ['رابط', 'Link'] };
@@ -6074,23 +6074,25 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
       var on = res.querySelector('.psk.on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest' });
     }
     function closeRes() { res.classList.add('hidden'); }
+    function setOpen(v) { opened = v; place(); if (v) { try { inp.focus(); } catch (e) {} refresh(); } else closeRes(); }
     function refresh() { items = search(inp.value); sel = 0; render(); clr.classList.toggle('hidden', !inp.value); }
-    function pick(i) { var x = items[i]; if (!x) return; closeRes(); inp.value = ''; clr.classList.add('hidden'); inp.blur(); x.go(); }
+    function pick(i) { var x = items[i]; if (!x) return; inp.value = ''; clr.classList.add('hidden'); inp.blur(); setOpen(false); x.go(); }
     function ph() { inp.placeholder = L('ابحث في البوابة: شاشة، طلب، رقم، رابط…', 'Search the portal: a screen, request, number or link…'); }
     inp.addEventListener('focus', refresh);
+    if (btn) btn.addEventListener('click', function (ev) { ev.stopPropagation(); setOpen(!opened); });
     inp.addEventListener('input', refresh);
     clr.addEventListener('click', function () { inp.value = ''; refresh(); inp.focus(); });
     res.addEventListener('mousedown', function (ev) { var b = ev.target.closest('[data-psi]'); if (b) { ev.preventDefault(); pick(+b.getAttribute('data-psi')); } });
     inp.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Escape') { closeRes(); inp.blur(); }
+      if (ev.key === 'Escape') { inp.blur(); setOpen(false); }
       else if (ev.key === 'ArrowDown') { ev.preventDefault(); sel = Math.min(items.length - 1, sel + 1); render(); }
       else if (ev.key === 'ArrowUp') { ev.preventDefault(); sel = Math.max(0, sel - 1); render(); }
       else if (ev.key === 'Enter') { ev.preventDefault(); pick(sel); }
     });
-    document.addEventListener('mousedown', function (ev) { if (!bar.contains(ev.target)) closeRes(); });
+    document.addEventListener('mousedown', function (ev) { if (!bar.contains(ev.target) && !(btn && btn.contains(ev.target))) { closeRes(); if (opened) setOpen(false); } });
     function place() {
       var h = document.getElementById('topHdr'); if (h) bar.style.top = h.offsetHeight + 'px';
-      var on = !!(state && state.token); bar.classList.toggle('hidden', !on); ph();
+      var on = !!(state && state.token); if (!on) opened = false; bar.classList.toggle('hidden', !(on && opened)); if (btn) btn.classList.toggle('hidden', !on); ph();
     }
     window.addEventListener('scroll', place, { passive: true }); window.addEventListener('resize', place);
     setInterval(place, 500); setTimeout(place, 0);
