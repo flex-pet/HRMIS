@@ -283,6 +283,9 @@ th{color:var(--muted);font-weight:600;font-size:13px}
 .chip{font-size:12px;padding:3px 10px;border-radius:999px;font-weight:700;background:#e0e7ff;color:#3730a3}
 .chip.cls{background:#ccfbf1;color:#115e59}
 .chip.plant{background:#fef3c7;color:#92400e}
+.chip.pos{background:#fce7f3;color:#9d174d}
+html[data-theme="dark"] .chip.pos{background:#4a1d38;color:#f9a8d4}
+#pInfo:empty{display:none}
 .rolebadge.roleTag{display:inline-block;vertical-align:middle;margin-inline-start:8px}
 .rolebox{position:absolute;top:8px;inset-inline-end:10px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
 .rolebadge{font-size:10px;font-weight:800;letter-spacing:.1px;padding:1px 8px;line-height:1.4;border-radius:999px;color:#fff;background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 2px 8px rgba(124,58,237,.35)}
@@ -3998,9 +4001,10 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       if (!state.viewCode) { state.pfOwn = String(p.EmpCode || ''); $('who').textContent = ''; /* name and code no longer shown in the top bar */ state.lastOwnName = pair(p.NameAr, p.NameEn); }
       $('pName').textContent = pair(p.NameAr, p.NameEn);
       $('pNameEn').textContent = '';
-      $('pInfo').textContent = [p.EmpCode, pair(p.PositionAr, p.Position)].filter(Boolean).join(' · ');
+      $('pInfo').textContent = '';
       $('pInit').textContent = ((pair(p.NameAr, p.NameEn) || '؟').trim().charAt(0) || '؟').toUpperCase();
-      var chips = '';
+      var chips = '', posTxt = pair(p.PositionAr, p.Position);
+      if (posTxt) chips += '<span class="chip pos">' + esc(posTxt) + '</span>';
       if (p.PlantID) chips += '<span class="chip plant">' + esc(plantLbl(p.PlantID)) + '</span>';
       var mg = !state.viewCode && state.manager;
       setRoleTags();
