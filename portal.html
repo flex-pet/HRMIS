@@ -289,10 +289,10 @@ th{color:var(--muted);font-weight:600;font-size:13px}
 .lkl{display:flex;flex-direction:column;gap:8px}.lk{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card,#fff);color:var(--ink);text-decoration:none}
 .lk:hover{border-color:var(--lkc,#2563EB);box-shadow:0 2px 10px rgba(30,64,120,.12)}.lkt{font-weight:700;color:var(--navy)}.lkd{font-size:12.5px;color:var(--muted)}.lkh2{font-size:12px;color:var(--lkc,#2563EB);font-weight:700;word-break:break-all}
 .pd-special{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.pd-sp{position:relative;overflow:hidden;border:0;border-radius:16px;padding:12px 10px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;box-shadow:0 5px 12px rgba(15,23,42,.14);transition:transform .2s,box-shadow .2s}
+.pd-sp{position:relative;overflow:hidden;border:1px solid rgba(15,23,42,.06);border-radius:16px;padding:12px 10px;color:#334155;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;box-shadow:0 3px 10px rgba(15,23,42,.07);transition:transform .2s,box-shadow .2s}
 .pd-sp:hover,.pd-sp:active{transform:translateY(-4px) scale(1.02);box-shadow:0 14px 28px rgba(15,23,42,.3)}
-.pd-sp::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:pdsh 3.6s ease-in-out infinite}
-.pd-spi{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;position:relative}
+.pd-sp::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:pdsh 3.6s ease-in-out infinite}
+.pd-spi{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center;position:relative}
 .pd-spi svg{width:22px;height:22px}
 .pd-spt{font-weight:800;font-size:14px}
 @keyframes pdsh{0%{left:-60%}55%,100%{left:130%}}
@@ -4944,8 +4944,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     { id: 'req', ar: 'الطلبات', en: 'Requests', c: '#16A34A', ic: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="M9 12h6M12 9v6"/>', tabs: ['new', 'mine'] },
     { id: 'time', ar: 'الوقت والجداول', en: 'Time & schedules', c: '#F59E0B', ic: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>', tabs: ['cal', 'ros'] },
     { id: 'mgr', ar: 'الإدارة والموافقات', en: 'Management & approvals', c: '#7C3AED', ic: '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/>', tabs: ['team', 'staff', 'mgr', 'hr'] },
-    { id: 'links', ar: 'روابط هامة', en: 'Useful links', c: '#0D9488', ic: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>', tabs: ['links'], sp: 1, g2: 'linear-gradient(135deg,#3F8F8A,#5B8FB5)' },
-    { id: 'phones', ar: 'أرقام هامة', en: 'Important numbers', c: '#DC2626', ic: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>', tabs: ['phones'], sp: 1, g2: 'linear-gradient(135deg,#B9605C,#C98A5E)' },
+    { id: 'links', ar: 'روابط هامة', en: 'Useful links', c: '#0D9488', ic: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>', tabs: ['links'], sp: 1, g2: 'linear-gradient(135deg,#E3F2F1,#E4EEF8)', fg: '#2F6F6B' },
+    { id: 'phones', ar: 'أرقام هامة', en: 'Important numbers', c: '#DC2626', ic: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>', tabs: ['phones'], sp: 1, g2: 'linear-gradient(135deg,#FBE9E7,#FCEFE2)', fg: '#A3524D' },
     { id: 'talk', ar: 'التواصل', en: 'Feedback & surveys', c: '#DB2777', ic: '<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>', tabs: ['sv', 'fb'] }
   ];
   function pdGic(g, small) { return '<span class="pd-gic' + (small ? ' sm' : '') + '" style="--gc:' + g.c + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + g.ic + '</svg></span>'; }
@@ -5023,7 +5023,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     });
     var gb = $('pdGrid'); if (gb) gb.innerHTML = grid;
     var sp = $('pdSpecial'); if (sp) sp.innerHTML = PD_GROUPS.filter(function (g) { return g.sp && g.tabs.some(pdVisible); }).map(function (g) {
-      return '<button type="button" class="pd-sp pd-sp-' + g.id + '" data-pdgo="' + g.tabs[0] + '" style="background:' + g.g2 + '"><span class="pd-spi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + g.ic + '</svg></span><span class="pd-spt">' + bi(g.ar, g.en) + '</span></button>'; }).join('');
+      return '<button type="button" class="pd-sp pd-sp-' + g.id + '" data-pdgo="' + g.tabs[0] + '" style="background:' + g.g2 + ';color:' + g.fg + '"><span class="pd-spi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + g.ic + '</svg></span><span class="pd-spt">' + bi(g.ar, g.en) + '</span></button>'; }).join('');
     if (!MP.info) mpLoad();
     try { if (typeof pdPlaceCard === 'function') pdPlaceCard(); } catch (e) {}
   }
