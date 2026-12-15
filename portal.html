@@ -4008,7 +4008,6 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         if (mg.isSuper) roles.push(['super', 'سوبر أدمن', 'Super admin']);
         else if (mg.isAdmin) roles.push(['admin', 'أدمن', 'Admin']);
         else if (mg.isApprover) roles.push(['appr', 'موافق HR', 'HR approver']);
-        if (mg.isManager) roles.push(['mgr', 'مدير إدارة', 'Manager']);
       }
       var rb = $('pRole'); if (rb) { rb.innerHTML = roles.map(function (r) { return '<span class="rolebadge" data-r="' + r[0] + '">' + esc(pair(r[1], r[2])) + '</span>'; }).join(''); rb.classList.toggle('hidden', !roles.length); }
       if (p.Dept || p.DeptAr) chips += '<span class="chip">' + esc(pair(p.DeptAr, p.Dept)) + '</span>';
