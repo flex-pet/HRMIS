@@ -283,7 +283,8 @@ th{color:var(--muted);font-weight:600;font-size:13px}
 .chip{font-size:12px;padding:3px 10px;border-radius:999px;font-weight:700;background:#e0e7ff;color:#3730a3}
 .chip.cls{background:#ccfbf1;color:#115e59}
 .chip.plant{background:#fef3c7;color:#92400e}
-.chip.pos{background:#fce7f3;color:#9d174d}
+.chip.pos{background:#fce7f3;color:#9d174d;font-size:15px;padding:5px 14px}
+.chipbr{flex:0 0 100%;height:0;padding:0;margin:0}
 html[data-theme="dark"] .chip.pos{background:#4a1d38;color:#f9a8d4}
 #pInfo:empty{display:none}
 .rolebadge.roleTag{display:inline-block;vertical-align:middle;margin-inline-start:8px}
@@ -4004,7 +4005,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       $('pInfo').textContent = '';
       $('pInit').textContent = ((pair(p.NameAr, p.NameEn) || '؟').trim().charAt(0) || '؟').toUpperCase();
       var chips = '', posTxt = pair(p.PositionAr, p.Position);
-      if (posTxt) chips += '<span class="chip pos">' + esc(posTxt) + '</span>';
+      if (posTxt) chips += '<span class="chip pos">' + esc(posTxt) + '</span><span class="chipbr" aria-hidden="true"></span>';
       if (p.PlantID) chips += '<span class="chip plant">' + esc(plantLbl(p.PlantID)) + '</span>';
       var mg = !state.viewCode && state.manager;
       setRoleTags();
