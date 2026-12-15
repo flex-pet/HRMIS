@@ -317,7 +317,9 @@ body.viewing #tabs,body.viewing #bioCard{display:none !important}
 .note{padding:10px 12px;border-bottom:1px solid #eef1f6;cursor:pointer;font-size:14px}
 .note.unread{background:#eff6ff;font-weight:600}
 .note .nt{font-size:11px;color:var(--muted);margin-top:3px;font-weight:400}
-.fbst{font-size:12px;padding:2px 8px;border-radius:999px;background:#e5e7eb}
+.fbst{font-size:12px;padding:2px 8px;border-radius:999px;background:#e5e7eb;font-weight:700}
+.fbst[data-s="New"]{background:#dbeafe;color:#1e40af}.fbst[data-s="InReview"]{background:#fef3c7;color:#92400e}.fbst[data-s="Replied"]{background:#dcfce7;color:#166534}.fbst[data-s="Closed"]{background:#e5e7eb;color:#374151}
+.fbst[data-s="active"]{background:#dcfce7;color:#166534}.fbst[data-s="scheduled"]{background:#dbeafe;color:#1e40af}.fbst[data-s="ended"]{background:#e5e7eb;color:#374151}.fbst[data-s="off"]{background:#fee2e2;color:#991b1b}
 .srow{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px;background:#fff;cursor:pointer}
 .srow .meta{font-size:13px;color:var(--muted);margin-top:2px}
 .center{text-align:center}
@@ -529,6 +531,7 @@ html[data-theme="dark"] #notePanel .nh{background:#1c1c1c}
 html[data-theme="dark"] .note{border-bottom:1px solid #39414e}
 html[data-theme="dark"] .note.unread{background:#0f1e32}
 html[data-theme="dark"] .fbst{background:#26282c}
+html[data-theme="dark"] .fbst[data-s="New"],html[data-theme="dark"] .fbst[data-s="scheduled"]{background:#1e3a5f;color:#bfdbfe}html[data-theme="dark"] .fbst[data-s="InReview"]{background:#4a3a10;color:#fde68a}html[data-theme="dark"] .fbst[data-s="Replied"],html[data-theme="dark"] .fbst[data-s="active"]{background:#14391f;color:#bbf7d0}html[data-theme="dark"] .fbst[data-s="Closed"],html[data-theme="dark"] .fbst[data-s="ended"]{background:#2f3237;color:#d1d5db}html[data-theme="dark"] .fbst[data-s="off"]{background:#4a1d1d;color:#fecaca}
 html[data-theme="dark"] .srow{background:#1c1c1c}
 html[data-theme="dark"] .org .node{background:#181f26}
 html[data-theme="dark"] .org .node.me{background:#133123;border-color:#428c6f}
@@ -2969,7 +2972,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function saveAnonId(id) { try { var a = anonIds(); a.unshift(id); localStorage.setItem('flexpet_anon_ids', JSON.stringify(a.slice(0, 30))); } catch (e) {} }
   function fbCard(r) {
     var st = FB_STATUS[r.Status] || [r.Status, r.Status];
-    return '<div class="req"><div class="top"><b>' + esc((r.Kind === 'Suggestion' ? L('اقتراح', 'Suggestion') : L('شكوى', 'Complaint')) + ' · ' + r.Subject) + '</b><span class="fbst">' + esc(pair(st[0], st[1])) + '</span></div>' +
+    return '<div class="req"><div class="top"><b>' + esc((r.Kind === 'Suggestion' ? L('اقتراح', 'Suggestion') : L('شكوى', 'Complaint')) + ' · ' + r.Subject) + '</b><span class="fbst" data-s="' + esc(r.Status) + '">' + esc(pair(st[0], st[1])) + '</span></div>' +
       '<div class="meta">' + esc(L('رقم المتابعة', 'Tracking no.') + ': ' + r.FbID + (r.Anonymous ? ' · ' + L('مجهول', 'anonymous') : '')) + '</div>' +
       '<div class="meta">' + esc(r.Details) + '</div>' +
       (r.Reply ? '<div class="meta" style="color:var(--ok)"><b>' + esc(L('رد HR', 'HR reply')) + ':</b> ' + esc(r.Reply) + '</div>' : '') + '</div>';
@@ -3376,7 +3379,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       state.svAdm = j;
       var html = j.rows.length ? j.rows.map(function (s) {
         var k = SV_KIND[s.Kind] || [s.Kind, s.Kind], st = SV_STATE[s.State] || [s.State, s.State];
-        return '<div class="req"><div class="top"><b>' + esc(pickBi(s.Title)) + '</b><span class="fbst">' + esc(pair(st[0], st[1])) + '</span></div>' +
+        return '<div class="req"><div class="top"><b>' + esc(pickBi(s.Title)) + '</b><span class="fbst" data-s="' + esc(s.State) + '">' + esc(pair(st[0], st[1])) + '</span></div>' +
           '<div class="meta">' + esc(pair(k[0], k[1]) + ' · ' + L('جاوبوا', 'Answered') + ' ' + s.Answers + ' / ' + s.Targeted + (s.Anonymous ? ' · ' + L('مجهول', 'anonymous') : '')) + '</div>' +
           '<div class="req-acts"><button type="button" class="sec" data-svres="' + esc(s.SurveyID) + '">' + bi('النتائج', 'Results') + '</button></div></div>';
       }).join('') : '<p class="small">' + biText('مفيش استبيانات لسه. | No surveys yet.') + '</p>';
@@ -3426,7 +3429,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var st = FB_STATUS[r.Status] || [r.Status, r.Status], id = esc(r.FbID);
     var cur = (r.Status === 'Read' || r.Status === 'InProgress') ? 'InReview' : (r.Status || 'New');
     var opts = ['New', 'InReview', 'Replied', 'Closed'].map(function (k) { return '<option value="' + k + '"' + (cur === k ? ' selected' : '') + '>' + esc(pair(FB_STATUS[k][0], FB_STATUS[k][1])) + '</option>'; }).join('');
-    return '<div class="req"><div class="top"><b>' + esc((r.Kind === 'Suggestion' ? L('اقتراح', 'Suggestion') : L('شكوى', 'Complaint')) + ' · ' + r.Subject) + '</b><span class="fbst">' + esc(pair(st[0], st[1])) + '</span></div>' +
+    return '<div class="req"><div class="top"><b>' + esc((r.Kind === 'Suggestion' ? L('اقتراح', 'Suggestion') : L('شكوى', 'Complaint')) + ' · ' + r.Subject) + '</b><span class="fbst" data-s="' + esc(r.Status) + '">' + esc(pair(st[0], st[1])) + '</span></div>' +
       '<div class="meta">' + esc(dmy(String(r.SubmittedAt).slice(0, 10)) + ' · ' + (r.Anonymous ? L('مجهول', 'Anonymous') : (r.EmpName || '') + ' (' + (r.EmpCode || '') + ')' + (r.Dept ? ' · ' + r.Dept : '')) + ' · ' + L('رقم المتابعة', 'Tracking no.') + ': ' + r.FbID) + '</div>' +
       '<div class="meta">' + esc(r.Details) + '</div>' +
       '<select data-fbf="st" data-fb="' + id + '" style="margin-top:6px">' + opts + '</select>' +
