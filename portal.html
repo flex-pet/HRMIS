@@ -6040,8 +6040,8 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
     function upd() {
       busy = false;
       var card = document.querySelector('.pcard'), hdr = document.getElementById('topHdr'), pane = card && card.closest('[data-pane]');
-      var on = !!(card && hdr && pane && pane.getAttribute('data-pane') === 'home' && !pane.classList.contains('hidden') && state && state.token);
-      if (on) { var hh = hdr.offsetHeight; on = card.getBoundingClientRect().bottom < hh + 4; mini.style.top = hh + 'px'; }
+      var on = !!(card && hdr && state && state.token && ((document.getElementById('pName') || {}).textContent || '').replace(/[\s\u2014-]/g, ''));
+      if (on) { var hh = hdr.offsetHeight, inView = pane && !pane.classList.contains('hidden'); on = inView ? card.getBoundingClientRect().bottom < hh + 4 : (window.scrollY || document.documentElement.scrollTop) > 70; mini.style.top = hh + 'px'; }
       mini.classList.toggle('hidden', !on); if (!on) return;
       var img = document.querySelector('#pPhoto img'), ini = document.getElementById('pInit');
       ph.innerHTML = img ? '<img alt="" src="' + String(img.src).replace(/"/g, '&quot;') + '">' : esc((ini && ini.textContent) || '');
