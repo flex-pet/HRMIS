@@ -1570,13 +1570,12 @@ document.addEventListener('change',function(ev){
   document.addEventListener('change',refresh,true);
   document.addEventListener('input',refresh,true);
 })();
-/* progress messages about reading a file show "Updating …" (Arabic: "جاري التحديث …") instead. Only text that is a progress line (reading … ending with dots) is changed. */
+/* progress messages about reading / loading / preparing data from a file or source all show one line: "Loading data …" (Arabic: "جاري تحميل البيانات …"). Only text that is a progress line (ends with dots) is changed; saving, adding, updating and error messages are untouched. */
 (function(){
-  var EN=/Reading\b[^<\n]{0,120}?(?:\.\.\.|…)/g, AR=/جاري[^<\n]{0,60}?قراءة[^<\n]{0,120}?(?:\.\.\.|…)/g;
+  var EN=/(?:Reading|Loading|Fetching|Preparing reference lists)\b[^<\n]{0,120}?(?:\.\.\.|…)/g, AR=/جاري[^<\n]{0,60}?(?:قراءة|تحميل|التحميل|جلب|تجهيز القوائم)[^<\n]{0,120}?(?:\.\.\.|…)/g;
   function fixText(t){
-    if(!t||t.indexOf('eading')<0&&t.indexOf('قراءة')<0)return t;
-    var out=t.replace(AR,'جاري التحديث …').replace(EN,'Updating …');
-    return out;
+    if(!t||!/eading|oading|etching|reparing|قراءة|تحميل|التحميل|جلب|تجهيز/.test(t))return t;
+    return t.replace(AR,'جاري تحميل البيانات …').replace(EN,'Loading data …');
   }
   function walk(root){
     if(!root)return;
