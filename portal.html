@@ -1289,7 +1289,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <div id="svList"><p class="small">جاري التحميل... | Loading...</p></div>
       </div>
       <div class="card hidden" id="svTabCard">
-        <h2><span class="bi line"><span class="a">نتائج الاستبيانات والاختبارات (أدمن)</span><span class="e">Survey &amp; quiz results (admin)</span></span></h2>
+        <h2><span class="bi line"><span class="a">نتائج الاستبيانات والاختبارات</span><span class="e">Survey &amp; quiz results</span></span> <span class="chip plant roleTag"></span></h2>
         <div id="svTabMsg" style="margin-top:8px"></div>
         <div id="svTabList"></div>
         <div id="svTabRes"></div>
@@ -1317,7 +1317,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <div id="fList"><p class="small">جاري التحميل... | Loading...</p></div>
       </div>
       <div class="card hidden" id="fbTabCard">
-        <h2><span class="bi line"><span class="a">كل الشكاوي والمقترحات (أدمن)</span><span class="e">All complaints &amp; suggestions (admin)</span></span></h2>
+        <h2><span class="bi line"><span class="a">كل الشكاوي والمقترحات</span><span class="e">All complaints &amp; suggestions</span></span> <span class="chip plant roleTag"></span></h2>
         <select id="fbTabFilter"><option value="open">الجديد والمفتوح | New and open</option><option value="closed">تم الرد / مغلق | Replied / closed</option><option value="all">الكل | All</option></select>
         <div id="fbTabMsg" style="margin-top:8px"></div>
         <div id="fbTabList"></div>
@@ -1890,7 +1890,12 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   $('navOverlay').addEventListener('click', closeMenu);
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeMenu(); });
 
+  function setRoleTags() {
+    var mg = state.manager, t = mg && (mg.isSuper ? ['سوبر أدمن', 'Super admin'] : mg.isAdmin ? ['أدمن', 'Admin'] : (mg.canFb || mg.canSv || mg.isApprover) ? ['موافق HR', 'HR approver'] : null);
+    document.querySelectorAll('.roleTag').forEach(function (e) { e.textContent = t ? pair(t[0], t[1]) : ''; e.classList.toggle('hidden', !t); });
+  }
   function selectTab(name, force) {
+    setRoleTags();
     closeMenu();
     if (name !== 'new' && state.editing) endEdit();
     if (name !== 'mgr' && state.mEditing) endMgrEdit();
@@ -3989,7 +3994,9 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       $('pInit').textContent = ((pair(p.NameAr, p.NameEn) || '؟').trim().charAt(0) || '؟').toUpperCase();
       var chips = '';
       if (p.PlantID) chips += '<span class="chip plant">' + esc(plantLbl(p.PlantID)) + '</span>';
-      var mg = !state.viewCode && state.manager, roleTxt = mg && (mg.isSuper ? ['سوبر أدمن', 'Super admin'] : mg.isAdmin ? ['أدمن', 'Admin'] : mg.isApprover ? ['موافق HR', 'HR approver'] : null);
+      var mg = !state.viewCode && state.manager;
+      setRoleTags();
+      var roleTxt = mg && (mg.isSuper ? ['سوبر أدمن', 'Super admin'] : mg.isAdmin ? ['أدمن', 'Admin'] : mg.isApprover ? ['موافق HR', 'HR approver'] : null);
       if (roleTxt) chips += '<span class="chip plant">' + esc(pair(roleTxt[0], roleTxt[1])) + '</span>';
       if (p.Dept || p.DeptAr) chips += '<span class="chip">' + esc(pair(p.DeptAr, p.Dept)) + '</span>';
       if (p.Classification) chips += '<span class="chip cls">' + esc(dict(CLASSIF, p.Classification)) + '</span>';
