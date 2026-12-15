@@ -1415,6 +1415,13 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <div id="hrMsg" style="margin-top:8px"></div>
         <div id="hrList"><p class="small">جاري التحميل... | Loading...</p></div>
       </div>
+      <div class="card hidden" id="svAdmCard">
+        <h2><span class="bi line"><span class="a">نتائج الاستبيانات والاختبارات</span><span class="e">Survey &amp; quiz results</span></span></h2>
+        <p class="small bi"><span class="a">اختار استبيان أو اختبار تشوف نتايجه. للأدمن بس. الإنشاء والتعديل من برنامج HR.</span><span class="e">Pick a survey or quiz to see its results. Admin only. Creating and editing stay in the HR program.</span></p>
+        <div id="svAdmMsg" style="margin-top:8px"></div>
+        <div id="svAdmList"></div>
+        <div id="svAdmRes"></div>
+      </div>
       <div class="card hidden" id="fbAdmCard">
         <h2><span class="bi line"><span class="a">الشكاوي والمقترحات</span><span class="e">Complaints &amp; suggestions</span></span></h2>
         <p class="small bi"><span class="a">اقرأ وردّ وغيّر الحالة. الموظف بيوصله إشعار بالرد (إلا المجهولة، بتتابع برقم المتابعة). للأدمن بس.</span><span class="e">Read, reply and set the status. The employee is notified of the reply (anonymous ones are followed by tracking number). Admin only.</span></p>
@@ -3355,9 +3362,60 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     $('apprCard').classList.toggle('hidden', !adm);
     $('impCard').classList.toggle('hidden', !adm);
     $('fbAdmCard').classList.toggle('hidden', !adm);
-    if (adm) { loadAppr(); loadFbAdm(); }
+    $('svAdmCard').classList.toggle('hidden', !adm);
+    if (adm) { loadAppr(); loadFbAdm(); loadSvAdm(); }
   }
   $('hrFilter').addEventListener('change', renderHr);
+
+  /* ----- HR: survey, poll and quiz results ----- */
+  var SV_STATE = { active: ['شغال', 'Running'], scheduled: ['لسه ما بدأش', 'Scheduled'], ended: ['انتهى', 'Ended'], off: ['موقوف', 'Off'] };
+  function loadSvAdm() {
+    $('svAdmList').innerHTML = loadingHtml(); $('svAdmRes').innerHTML = '';
+    api('svList').then(function (j) {
+      state.svAdm = j;
+      $('svAdmList').innerHTML = j.rows.length ? j.rows.map(function (s) {
+        var k = SV_KIND[s.Kind] || [s.Kind, s.Kind], st = SV_STATE[s.State] || [s.State, s.State];
+        return '<div class="req"><div class="top"><b>' + esc(pickBi(s.Title)) + '</b><span class="fbst">' + esc(pair(st[0], st[1])) + '</span></div>' +
+          '<div class="meta">' + esc(pair(k[0], k[1]) + ' · ' + L('جاوبوا', 'Answered') + ' ' + s.Answers + ' / ' + s.Targeted + (s.Anonymous ? ' · ' + L('مجهول', 'anonymous') : '')) + '</div>' +
+          '<div class="req-acts"><button type="button" class="sec" data-svres="' + esc(s.SurveyID) + '">' + bi('النتائج', 'Results') + '</button></div></div>';
+      }).join('') : '<p class="small">' + biText('مفيش استبيانات لسه. | No surveys yet.') + '</p>';
+    }).catch(function (e) { if (!handleError(e)) $('svAdmList').innerHTML = errHtml(e); });
+  }
+  function svAdmResHtml(R) {
+    var S = R.survey, quiz = S.Kind === 'Quiz', n = R.rows.length;
+    var h = '<h3 class="xh">' + esc(L('النتائج: ', 'Results: ') + pickBi(S.Title)) + '</h3><div class="meta">' + esc(L('اتبعت لـ ', 'Sent to ') + S.Targeted + ' · ' + L('جاوبوا ', 'Answered ') + n + (S.Targeted ? ' (' + Math.round(n / S.Targeted * 100) + '%)' : '')) + '</div>';
+    if (quiz) {
+      var sc = R.rows.filter(function (r) { return r.Total; }), avg = sc.length ? Math.round(sc.reduce(function (a, r) { return a + r.Score / r.Total * 100; }, 0) / sc.length) : 0;
+      var pass = sc.filter(function (r) { return r.Score / r.Total * 100 >= (S.PassMark || 0); }).length;
+      h += '<div class="meta">' + esc(L('متوسط الدرجة ', 'Average score ') + avg + '% · ' + L('نجحوا ', 'Passed ') + pass + ' / ' + sc.length + ' (' + L('النجاح من ', 'pass mark ') + S.PassMark + '%)') + '</div>';
+    }
+    h += R.results.map(function (q, i) {
+      var b = '<div class="svq"><div class="svq-t">' + (i + 1) + '. ' + esc(pickBi(q.text)) + ' <span class="small">(' + q.n + ' ' + esc(L('إجابة', 'answers')) + (q.type === 'rating' ? ' · ' + esc(L('المتوسط ', 'avg ')) + q.avg + ' / 5' : '') + ')</span></div>';
+      if (q.counts) {
+        var labels = q.type === 'rating' ? ['1', '2', '3', '4', '5'] : q.options.map(pickBi), tot = q.type === 'multi' ? q.n : q.counts.reduce(function (a, c) { return a + c; }, 0);
+        var cor = Array.isArray(q.correct) ? q.correct : q.correct != null ? [q.correct] : [];
+        b += labels.map(function (lb, k) {
+          var pc = tot ? Math.round(q.counts[k] / tot * 100) : 0;
+          return '<div style="display:flex;gap:8px;align-items:center;font-size:13px;margin:3px 0"><span style="flex:0 0 38%">' + (cor.indexOf(k) >= 0 ? '✅ ' : '') + esc(lb) + '</span><span style="flex:1;height:10px;background:#e5e7eb;border-radius:6px;overflow:hidden"><i style="display:block;height:100%;width:' + pc + '%;background:var(--brand2,#0f766e)"></i></span><span style="flex:0 0 64px;text-align:end">' + q.counts[k] + ' · ' + pc + '%</span></div>';
+        }).join('');
+      }
+      if (q.texts) b += q.texts.length ? '<ul style="margin:4px 0;padding-inline-start:18px;font-size:13px">' + q.texts.slice(0, 100).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '<div class="small">—</div>';
+      return b + '</div>';
+    }).join('');
+    if (!S.Anonymous && n) h += '<h3 class="xh">' + esc(L('اللي جاوبوا', 'Respondents')) + '</h3>' + R.rows.map(function (r) {
+      return '<div class="meta">' + esc(r.EmpCode + ' · ' + pair(r.Name, r.NameEn) + (r.Dept ? ' · ' + r.Dept : '') + (quiz && r.Total ? ' · ' + r.Score + ' / ' + r.Total : '')) + '</div>';
+    }).join('');
+    if (R.missing && R.missing.length) h += '<h3 class="xh">' + esc(L('لسه ما جاوبوش', 'Not answered yet')) + ' (' + R.missing.length + ')</h3><div class="meta">' + esc(R.missing.slice(0, 300).map(function (m) { return m.EmpCode + ' · ' + pair(m.Name, m.NameEn); }).join('، ')) + '</div>';
+    if (S.Anonymous) h += '<div class="small">' + biText('الاستبيان مجهول: مفيش أسماء. | Anonymous survey: no names.') + '</div>';
+    return h;
+  }
+  $('svAdmList').addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('button[data-svres]'); if (!b) return;
+    b.disabled = true; msg($('svAdmMsg'), '', '');
+    api('svResults', { request: { id: b.getAttribute('data-svres') } }).then(function (j) {
+      b.disabled = false; $('svAdmRes').innerHTML = svAdmResHtml(j); $('svAdmRes').scrollIntoView({ block: 'start', behavior: 'smooth' });
+    }).catch(function (e) { b.disabled = false; if (!handleError(e)) msg($('svAdmMsg'), e.message, 'err'); });
+  });
 
   /* ----- HR: reply to complaints and suggestions ----- */
   function fbAdmCard(r) {
