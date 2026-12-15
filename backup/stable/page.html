@@ -2381,7 +2381,7 @@ var HRA={url:'',code:'',token:'',me:null,rows:null,pending:0,filter:'pending',ms
 var HRA_DEFAULT_URL='https://script.google.com/macros/s/AKfycbz81xT_dJYLPapZXeD3xfyxBs15ZF10ieIauIPhw8l930rgsi0f-KbJXvPqlXSjltG7Uw/exec';
    /* the portal service of Flex PET (the same Apps Script as the employee portal) */
 try{var _su=localStorage.getItem('suite_hra_url')||'';/* nothing saved, or the old retired service link: use the built-in link and save it in the settings */if(!_su||_su.indexOf('AKfycbw47koJWGUOLmqF1aRb7maMA3IRfVQG3bS_vh3fivWn3ImLq2WBl31EcWs-2w_3DRGe7w')>=0){_su=HRA_DEFAULT_URL;localStorage.setItem('suite_hra_url',_su)}HRA.url=_su;HRA.code=localStorage.getItem('suite_hra_code')||''}catch(_hraLs){HRA.url=HRA_DEFAULT_URL}
-var HRA_TYPES={Leave:['إجازة','Leave'],Permission:['إذن','Permission'],Mission:['مأمورية','Mission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف','Hiring request'],Overtime:['تكليف بعمل إضافي','Overtime assignment'],Action:['إجراء إداري','HR action'],Experience:['خبرة سابقة','Previous experience'],Profile:['تعديل بيانات شخصية','Personal data change'],Roster:['جدول العمل الشهري','Monthly work schedule']};
+var HRA_TYPES={FeedbackReply:['الرد على الشكاوي والمقترحات','Reply to complaints & suggestions'],SurveyResults:['نتائج الاستبيانات والاختبارات','Survey & quiz results'],Leave:['إجازة','Leave'],Permission:['إذن','Permission'],Mission:['مأمورية','Mission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف','Hiring request'],Overtime:['تكليف بعمل إضافي','Overtime assignment'],Action:['إجراء إداري','HR action'],Experience:['خبرة سابقة','Previous experience'],Profile:['تعديل بيانات شخصية','Personal data change'],Roster:['جدول العمل الشهري','Monthly work schedule']};
 /* HR APPROVALS has its own sign-in (code + PIN of the person deciding): its calls pass that session's token as the 3rd argument */
 var HRAP={token:'',me:null,rows:null,pending:0,last:0};
 /* ======================================================================================
@@ -2493,7 +2493,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_151226f';
+var HRA_CODE_EXPECTED='Flex-HRMIS_151226i';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z])$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -6316,7 +6316,7 @@ try{if(typeof XLSX!=='undefined'&&XLSX.writeFile){var __xw=XLSX.writeFile;XLSX.w
 /* ---- the account button in the top bar: name, change password, sign out ---- */
 function appAcctBtn(){var tg=document.querySelector('header .tbs .tgx');if(!tg)return;var b=document.getElementById('bAcct');if(!b){b=document.createElement('button');b.type='button';b.className='tb';b.id='bAcct';b.setAttribute('data-act','app-acct');b.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';var ex=document.getElementById('bExit');tg.insertBefore(b,ex||null)}b.title=APP.me?(APP.me.name+' · '+(APP.me.super?L('سوبر أدمن','Super admin'):L('أدمن','Admin'))):''}
 document.addEventListener('click',function(ev){var el=ev.target.closest&&ev.target.closest('[data-act^="app-"]');if(!el)return;var a=el.getAttribute('data-act');
- if(a==='app-acct'){if(!APP.me)return;lvPopOpen(el,'<div class="lv-pop-h">'+esc(usrNm(APP.me.code,APP.me.name))+' <small style="font-weight:400;color:var(--muted)">('+esc(APP.me.code)+' · '+(APP.me.super?L('سوبر أدمن','Super admin'):L('أدمن','Admin'))+')</small></div><button class="lv-pop-b" data-act="app-pw">'+L('تغيير الباسورد','Change password')+'</button><button class="lv-pop-b" data-act="app-out-all">'+L('خروج من كل الأجهزة','Sign out of all devices')+'</button><button class="lv-pop-b" data-act="app-out">'+L('خروج','Sign out')+'</button>')}
+ if(a==='app-acct'){if(!APP.me)return;lvPopOpen(el,'<div class="lv-pop-h">'+esc(usrNm(APP.me.code,APP.me.name))+' <small style="font-weight:400;color:var(--muted)">('+esc(APP.me.code)+')</small> <span class="chip role">'+(APP.me.super?L('سوبر أدمن','Super admin'):L('أدمن','Admin'))+'</span></div><button class="lv-pop-b" data-act="app-pw">'+L('تغيير الباسورد','Change password')+'</button><button class="lv-pop-b" data-act="app-out-all">'+L('خروج من كل الأجهزة','Sign out of all devices')+'</button><button class="lv-pop-b" data-act="app-out">'+L('خروج','Sign out')+'</button>')}
  else if(a==='app-pw'){lvPopClose();dlgShow(L('تغيير الباسورد','Change password'),'<div class="frm"><label class="fld"><span>'+L('الباسورد الحالي','Current password')+'</span><input id="ap_old" type="password"></label><label class="fld"><span>'+L('الباسورد الجديد','New password')+'</span><input id="ap_new" type="password"></label><label class="fld"><span>'+L('اكتبه تاني','Type it again')+'</span><input id="ap_new2" type="password"></label></div><p class="note">'+L('8 حروف على الأقل، فيها حروف وأرقام، ومن غير الكود بتاعك. الأجهزة التانية هتخرج.','At least 8 characters with letters and digits, without your code. Other devices are signed out.')+'</p><div class="frm" style="margin-top:12px"><button class="btn" data-act="app-pw-go">'+L('حفظ','Save')+'</button> <button class="btn alt" data-act="e-close">'+L('إلغاء','Cancel')+'</button></div>')}
  else if(a==='app-pw-go'){var g=function(id){return String((document.getElementById(id)||{}).value||'')};if(g('ap_new')!==g('ap_new2')){alert(L('الباسوردين مش زي بعض.','The two passwords do not match.'));return}
   appApi('appChangePassword',{old:g('ap_old'),password:g('ap_new')}).then(function(){try{entClose()}catch(e){}alert(L('اتغير الباسورد.','The password was changed.'))}).catch(function(e){alert(e.message)})}
@@ -18013,7 +18013,7 @@ async function hraLogin(){
   try{var j=await hraCall('login',{empCode:c,secret:p},'');
     if(j.needsPin)throw new Error(L('لم تضع PIN بعد. افتح بوابة الموظف أولًا وأنشئ الـ PIN.','You have not set a PIN yet. Open the employee portal first and create it.'));
     if(!(j.manager&&j.manager.isApprover)){try{hraCall('logout',{},j.token).catch(function(){})}catch(_l){}throw new Error(L('ليس لديك صلاحية الموافقة. اطلبها من الأدمن.','You do not have approval permission. Ask the admin.'))}
-    HRAP.token=j.token;HRAP.me={code:c,name:(j.profile&&(j.profile.NameAr||j.profile.NameEn))||c,isAdmin:!!j.manager.isAdmin};HRAP.last=Date.now();
+    HRAP.token=j.token;HRAP.me={code:c,name:(j.profile&&(j.profile.NameAr||j.profile.NameEn))||c,isAdmin:!!j.manager.isAdmin,isSuper:!!j.manager.isSuper};HRAP.last=Date.now();
     await hrapRefresh();hraSay('')
   }catch(e){hraSay(e.message,'crit')}
   HRA.busy=false;render()}
@@ -18698,7 +18698,7 @@ function hrrFiltered(rep){var D=HRR.data||{},q=String(HRR.emp||'').trim().toLowe
   if(rep.fb)return (D.feedback||[]).filter(function(r){if(HRR.dept&&(r.Anonymous||r.Dept!==HRR.dept))return false;if(q&&(r.Anonymous||(String(r.EmpCode)+' '+(r.EmpName||'')).toLowerCase().indexOf(q)<0))return false;
     if(HRR.status){var s=r.Status||'New';if(HRR.status==='pending'&&!/^(New|Read|InProgress|In progress)$/.test(s))return false;if(HRR.status!=='pending'&&HRR.status!=='approved'&&HRR.status!=='all')return false;if(HRR.status==='approved'&&!/^(Closed|Replied)$/.test(s))return false}return true});
   return (D.rows||[]).filter(function(r){return r.Type===rep.k&&(!HRR.dept||r.Dept===HRR.dept)&&hrrStatusOk(r.Stage)&&(!q||(String(r.EmpCode)+' '+(r.EmpName||'')+' '+(r.EmpNameEn||'')).toLowerCase().indexOf(q)>=0)})}
-function hrrReports(){var D=HRR.data||{};return HRR_REPORTS.filter(function(rep){if(rep.fb&&!D.admin)return false;if(!rep.fb&&(D.types||[]).indexOf(rep.k)<0)return false;return HRR.type==='all'||HRR.type===rep.k})}
+function hrrReports(){var D=HRR.data||{};return HRR_REPORTS.filter(function(rep){if(rep.fb&&!(D.admin||D.fbRight))return false;if(!rep.fb&&(D.types||[]).indexOf(rep.k)<0)return false;return HRR.type==='all'||HRR.type===rep.k})}
 function hrrAoa(rep,rows){var cols=rep.cols();return [cols.map(function(c){return LANG==='ar'?c[1]:c[0]})].concat(rows.map(function(r){return cols.map(function(c){return c[2](r)})}))}
 async function hrrLoad(){var rg=hrrRange();
   if(!/^\d{4}-\d{2}-\d{2}$/.test(rg.from)||!/^\d{4}-\d{2}-\d{2}$/.test(rg.to)){HRR.msg={t:L('اختر تاريخ البداية والنهاية.','Choose the start and end dates.'),k:'crit'};render();return}
@@ -18736,7 +18736,7 @@ function vHrReports(){
   if(HRR.period==='custom')f+='<label>'+L('من','From')+' <input type="date" id="hrr_from" value="'+esc(HRR.from)+'"></label><label>'+L('إلى','To')+' <input type="date" id="hrr_to" value="'+esc(HRR.to)+'"></label>';
   f+='<button class="btn" data-act="hrr-load"'+(HRR.busy?' disabled':'')+'>'+(D?L('تحديث','Refresh'):L('عرض التقارير','Show reports'))+'</button></div>';
   if(D){var depts=[];(D.rows||[]).concat(D.feedback||[]).forEach(function(r){if(r.Dept&&depts.indexOf(r.Dept)<0)depts.push(r.Dept)});depts.sort();
-    var tps=HRR_REPORTS.filter(function(rep){return rep.fb?D.admin:(D.types||[]).indexOf(rep.k)>=0});
+    var tps=HRR_REPORTS.filter(function(rep){return rep.fb?(D.admin||D.fbRight):(D.types||[]).indexOf(rep.k)>=0});
     f+='<div class="filters hrr-f"><label>'+L('التقرير','Report')+' <select id="hrr_type">'+opt('all',L('كل التقارير','All reports'),HRR.type)+tps.map(function(rep){return opt(rep.k,L(rep.ar,rep.en),HRR.type)}).join('')+'</select></label>'+
       '<label>'+L('الإدارة','Department')+' <select id="hrr_dept">'+opt('',L('كل الإدارات','All departments'),HRR.dept)+depts.map(function(d){return opt(d,d,HRR.dept)}).join('')+'</select></label>'+
       '<label>'+L('الحالة','Status')+' <select id="hrr_status">'+opt('',L('كل الحالات','All statuses'),HRR.status)+opt('pending',L('منتظر (المدير أو HR)','Pending (manager or HR)'),HRR.status)+opt('manager',L('عند المدير','With manager'),HRR.status)+opt('hr',L('عند HR','With HR'),HRR.status)+opt('approved',L('معتمد','Approved'),HRR.status)+opt('rejected',L('مرفوض','Rejected'),HRR.status)+opt('withdrawn',L('مسحوب','Withdrawn'),HRR.status)+'</select></label>'+
@@ -18752,12 +18752,21 @@ function vHrReports(){
   var shown=0;
   hrrReports().forEach(function(rep){var rows=hrrFiltered(rep);if(!rows.length&&HRR.type==='all')return;shown++;
     var cols=rep.cols(),id='hrr_'+rep.k,act=rows.length?exportBtn({id:id,cols:cols.map(function(c){return [c[0],c[1]]}),all:rows.map(function(r){return cols.map(function(c){return c[2](r)})})},'FlexPET_'+rep.en.replace(/[^A-Za-z]+/g,'_')+'_'+rg.from+'_'+rg.to):'';
-    var fbx=!!rep.fb,fbOpts=[['New',L('جديد','New')],['InReview',L('قيد المراجعة','In review')],['Replied',L('تم الرد','Replied')],['Closed',L('مغلق','Closed')]];
-    var body=rows.length?'<div class="tw"><table><thead><tr>'+cols.map(function(c){return '<th>'+esc(LANG==='ar'?c[1]:c[0])+'</th>'}).join('')+(fbx?'<th>'+L('الرد','Reply')+'</th>':'')+'</tr></thead><tbody>'+rows.slice(0,HRR_MAX).map(function(r){return '<tr>'+cols.map(function(c){var v=c[2](r);return '<td style="white-space:normal;max-width:260px">'+esc(v==null?'':String(v))+'</td>'}).join('')+(fbx?'<td style="min-width:230px"><select data-fbf="st" data-fb="'+esc(r.FbID)+'">'+fbOpts.map(function(o){var cur=(r.Status==='Read'||r.Status==='InProgress'||r.Status==='In progress')?'InReview':(r.Status||'New');return '<option value="'+o[0]+'"'+(cur===o[0]?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select><textarea data-fbf="rp" data-fb="'+esc(r.FbID)+'" rows="2" maxlength="1500" style="width:100%;margin-top:4px" placeholder="'+esc(L('اكتب الرد للموظف','Write the reply'))+'">'+esc(r.Reply||'')+'</textarea><button class="mini ebtn" data-act="hrr-fb" data-fb="'+esc(r.FbID)+'" style="margin-top:4px">'+L('حفظ الرد','Save reply')+'</button></td>':'')+'</tr>'}).join('')+'</tbody></table></div>'+(rows.length>HRR_MAX?'<p style="margin:8px 0 0;color:var(--muted);font-size:12px">'+L('معروض أول ','Showing the first ')+HRR_MAX+L(' صف، والتصدير فيه الكل.',' rows; the export has them all.')+'</p>':''):'<div class="empty">'+L('مفيش بيانات في الفلتر الحالي.','No data in the current filter.')+'</div>';
+    var hrd=!rep.fb&&rows.some(function(r){return r.Stage==='hr'&&r.Source}),fbx=!!rep.fb,fbOpts=[['New',L('جديد','New')],['InReview',L('قيد المراجعة','In review')],['Replied',L('تم الرد','Replied')],['Closed',L('مغلق','Closed')]];
+    var body=rows.length?'<div class="tw"><table><thead><tr>'+cols.map(function(c){return '<th>'+esc(LANG==='ar'?c[1]:c[0])+'</th>'}).join('')+(fbx?'<th>'+L('الرد','Reply')+'</th>':(hrd?'<th>'+L('القرار','Decision')+'</th>':''))+'</tr></thead><tbody>'+rows.slice(0,HRR_MAX).map(function(r){return '<tr>'+cols.map(function(c){var v=c[2](r);return '<td style="white-space:normal;max-width:260px">'+esc(v==null?'':String(v))+'</td>'}).join('')+(fbx?'<td style="min-width:230px"><select data-fbf="st" data-fb="'+esc(r.FbID)+'" data-s="'+esc((r.Status==='Read'||r.Status==='InProgress'||r.Status==='In progress')?'InReview':(r.Status||'New'))+'">'+fbOpts.map(function(o){var cur=(r.Status==='Read'||r.Status==='InProgress'||r.Status==='In progress')?'InReview':(r.Status||'New');return '<option value="'+o[0]+'"'+(cur===o[0]?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select><textarea data-fbf="rp" data-fb="'+esc(r.FbID)+'" rows="2" maxlength="1500" style="width:100%;margin-top:4px" placeholder="'+esc(L('اكتب الرد للموظف','Write the reply'))+'">'+esc(r.Reply||'')+'</textarea><button class="mini ebtn" data-act="hrr-fb" data-fb="'+esc(r.FbID)+'" style="margin-top:4px">'+L('حفظ الرد','Save reply')+'</button></td>':'')+(!fbx&&hrd?'<td style="min-width:200px">'+(r.Stage==='hr'&&r.Source?'<input data-hra-note="'+esc(r.Source+'|'+r.ReqID)+'" placeholder="'+esc(L('ملاحظة (إجبارية عند الرفض)','Note (required to reject)'))+'" maxlength="300" style="width:100%;margin-bottom:4px"><button class="mini ebtn" data-act="hrr-ok" data-src="'+esc(r.Source)+'" data-id="'+esc(r.ReqID)+'">'+L('موافقة','Approve')+'</button> <button class="mini" data-act="hrr-no" data-src="'+esc(r.Source)+'" data-id="'+esc(r.ReqID)+'">'+L('رفض','Reject')+'</button>':'')+'</td>':'')+'</tr>'}).join('')+'</tbody></table></div>'+(rows.length>HRR_MAX?'<p style="margin:8px 0 0;color:var(--muted);font-size:12px">'+L('معروض أول ','Showing the first ')+HRR_MAX+L(' صف، والتصدير فيه الكل.',' rows; the export has them all.')+'</p>':''):'<div class="empty">'+L('مفيش بيانات في الفلتر الحالي.','No data in the current filter.')+'</div>';
     h+=card(L(rep.ar,rep.en)+' ('+rows.length+')',body,'',act)});
   if(!shown)h+=card(L('التقارير','Reports'),'<div class="empty">'+L('مفيش طلبات في الفترة والفلتر دول.','No requests in this period and filter.')+'</div>');
   return h}
-function hrrAct(a,el){if(a==='hrr-load')hrrLoad();else if(a==='hrr-xall')hrrExportAll();else if(a==='hrr-fb')hrrFbSave(el)}
+function hrrAct(a,el){if(a==='hrr-load')hrrLoad();else if(a==='hrr-xall')hrrExportAll();else if(a==='hrr-fb')hrrFbSave(el);else if(a==='hrr-ok'||a==='hrr-no')hrrDecide(el.getAttribute('data-src'),el.getAttribute('data-id'),a==='hrr-ok'?'Approved':'Rejected')}
+async function hrrDecide(src,id,decision){
+  var box=Array.prototype.filter.call(document.querySelectorAll('[data-hra-note]'),function(t){return t.getAttribute('data-hra-note')===src+'|'+id})[0],note=box?box.value.trim():'';
+  if(decision==='Rejected'&&note.length<3){HRR.msg={t:L('اكتب سبب الرفض في خانة الملاحظة.','Write the rejection reason in the note box.'),k:'crit'};render();return}
+  try{await hraCall('hrDecide',{source:src,reqId:id,decision:decision,note:note});
+    (HRR.data&&HRR.data.rows||[]).forEach(function(r){if(r.Source===src&&r.ReqID===id){r.Stage=decision==='Approved'?'approved':'rejected_hr';r.Note=note}});
+    HRR.msg={t:decision==='Approved'?L('تمت الموافقة وتم إشعار الموظف.','Approved, the employee was notified.'):L('تم الرفض وتم إشعار الموظف.','Rejected, the employee was notified.'),k:'info'};
+    try{if(HRAP.token)hrapRefresh().catch(function(){})}catch(_r){}}
+  catch(e){HRR.msg={t:String(e&&e.message||e),k:'crit'}}
+  render()}
 async function hrrFbSave(el){
   var id=el&&el.getAttribute('data-fb');if(!id)return;
   var q=function(k){return document.querySelector('[data-fbf="'+k+'"][data-fb="'+id+'"]')},st=q('st'),rp=q('rp');
@@ -18775,7 +18784,7 @@ function vHrAppr(){
     h+=card(L('الدخول','Sign in'),'<p style="margin:0 0 10px;color:var(--muted)">'+L('ادخل بنفس كود الموظف والـ PIN في البوابة. تحتاج اتصالًا بالإنترنت لهذه الشاشة فقط.','Use your own employee code and portal PIN. This page needs an internet connection; the rest of the app stays offline.')+'</p><div class="frm"><label class="fld">'+L('كود الموظف','Employee code')+'<input id="hra_code" value="" autocomplete="off"></label><label class="fld">PIN<input id="hra_pin" type="password" autocomplete="new-password"></label><button class="btn" data-act="hra-login"'+(HRA.busy?' disabled':'')+'>'+L('دخول','Sign in')+'</button></div>','full');
     return h}
   var rows=(HRAP.rows||[]).filter(function(r){return HRA.filter==='all'||(HRA.filter==='pending'?r.Stage==='hr':r.Stage!=='hr')});
-  h+='<div class="filters"><span>'+'<b>'+esc(L('مسجّل الدخول: ','Signed in: ')+(HRAP.me&&HRAP.me.name||'')+' · '+(HRAP.me&&HRAP.me.code||'')+(HRAP.me&&HRAP.me.isAdmin?L(' (أدمن)',' (admin)'):L(' (موافق)',' (approver)')))+'</b></span><label>'+L('عرض','Show')+'<select id="hra_filter"><option value="pending"'+(HRA.filter==='pending'?' selected':'')+'>'+L('بانتظار قراري','Waiting for my decision')+'</option><option value="done"'+(HRA.filter==='done'?' selected':'')+'>'+L('تم البت فيها (آخر 60 يوم)','Decided (last 60 days)')+'</option><option value="all"'+(HRA.filter==='all'?' selected':'')+'>'+L('الكل','All')+'</option></select></label><button class="mini" data-act="hra-refresh">'+L('تحديث','Refresh')+'</button><button class="mini" data-act="hra-mpx">'+L('تصدير البصمات المعتمدة','Export approved punches')+'</button><button class="mini" data-act="hra-out">'+L('خروج','Sign out')+'</button></div>';
+  h+='<div class="filters"><span>'+'<b>'+esc(L('مسجّل الدخول: ','Signed in: ')+(HRAP.me&&HRAP.me.name||'')+' · '+(HRAP.me&&HRAP.me.code||''))+'</b> <span class="chip role">'+esc(HRAP.me&&HRAP.me.isSuper?L('سوبر أدمن','Super admin'):HRAP.me&&HRAP.me.isAdmin?L('أدمن','Admin'):L('موافق HR','HR approver'))+'</span></span><label>'+L('عرض','Show')+'<select id="hra_filter"><option value="pending"'+(HRA.filter==='pending'?' selected':'')+'>'+L('بانتظار قراري','Waiting for my decision')+'</option><option value="done"'+(HRA.filter==='done'?' selected':'')+'>'+L('تم البت فيها (آخر 60 يوم)','Decided (last 60 days)')+'</option><option value="all"'+(HRA.filter==='all'?' selected':'')+'>'+L('الكل','All')+'</option></select></label><button class="mini" data-act="hra-refresh">'+L('تحديث','Refresh')+'</button><button class="mini" data-act="hra-mpx">'+L('تصدير البصمات المعتمدة','Export approved punches')+'</button><button class="mini" data-act="hra-out">'+L('خروج','Sign out')+'</button></div>';
   h+='<div class="kpis">'+kpi(L('بانتظار قرارك','Waiting for you'),fmt(HRAP.pending,0),null,HRAP.pending?'warn':'ok')+'</div>';
   var body=rows.map(function(r){var st=r.Stage,chip='<span class="chip '+(st==='approved'?'ok':(st==='rejected_hr'||st==='rejected_manager')?'crit':st==='withdrawn'?'':'tm')+'">'+esc(st==='approved'?L('معتمد','Approved'):st==='rejected_hr'?L('مرفوض','Rejected'):st==='withdrawn'?L('مسحوب','Withdrawn'):L('بانتظار HR','Awaiting HR'))+'</span>'+(st==='hr'&&r.WithdrawStatus==='Pending'?'<div style="margin-top:4px;color:#8D6E00;font-size:11px;white-space:normal">'+esc(L('الموظف طلب سحبه، منتظر موافقة المدير','Employee asked to withdraw it; waiting for the manager'))+'</div>':'');
     var act=st==='hr'?'<input data-hra-note="'+esc(r.Source+'|'+r.ReqID)+'" placeholder="'+esc(L('ملاحظة (إجبارية عند الرفض)','Note (required to reject)'))+'" maxlength="300" style="min-width:150px"> <button class="mini ebtn" data-act="hra-ok" data-src="'+esc(r.Source)+'" data-id="'+esc(r.ReqID)+'">'+L('موافقة','Approve')+'</button> <button class="mini" data-act="hra-no" data-src="'+esc(r.Source)+'" data-id="'+esc(r.ReqID)+'">'+L('رفض','Reject')+'</button>':esc((r.Note||'')+(r.DecidedBy?' · '+r.DecidedBy:''));
@@ -18788,7 +18797,7 @@ function vHrAppr(){
 function hraApprCard(){var h='';
   if(HRA.me&&HRA.me.isAdmin&&HRA.appr){var A=HRA.appr,ed=A.rows.filter(function(r){return r.EmpCode===HRA.editCode})[0];
     var list=A.rows.length?'<div class="tw"><table><thead><tr><th>'+L('الموظف','Employee')+'</th><th>'+L('الأنواع','Types')+'</th><th>'+L('الإدارات','Departments')+'</th><th>Local / Expat</th><th></th></tr></thead><tbody>'+A.rows.map(function(r){return '<tr><td>'+esc((LANG==='ar'?r.NameAr||r.NameEn:r.NameEn||r.NameAr)+' · '+r.EmpCode)+'</td><td style="white-space:normal">'+esc(r.Types[0]==='All'?L('كل الأنواع','All types'):r.Types.map(hraType).join('، '))+'</td><td style="white-space:normal">'+esc(r.Depts[0]==='All'?L('كل الإدارات','All departments'):r.Depts.join('، '))+'</td><td>'+esc((r.Scope&&r.Scope[0]!=='All')?r.Scope[0]+L(' فقط',' only'):L('الكل','All'))+'</td><td><button class="mini" data-act="hra-aedit" data-code="'+esc(r.EmpCode)+'">'+L('تعديل','Edit')+'</button> <button class="mini" data-act="hra-arm" data-code="'+esc(r.EmpCode)+'">'+L('سحب','Remove')+'</button></td></tr>'}).join('')+'</tbody></table></div>':'<div class="empty">'+L('لا موافقين غيرك حتى الآن.','No approvers besides you yet.')+'</div>';
-    var tp=A.allTypes.map(function(t){return '<label style="display:inline-flex;gap:4px;margin-inline-end:12px"><input type="checkbox" value="'+t+'"'+(ed&&(ed.Types[0]==='All'||ed.Types.indexOf(t)>=0)?' checked':'')+'> '+esc(hraType(t))+'</label>'}).join('');
+    var tp=A.allTypes.map(function(t){return '<label style="display:inline-flex;gap:4px;margin-inline-end:12px"><input type="checkbox" value="'+t+'"'+(ed&&((ed.Types[0]==='All'&&t!=='FeedbackReply'&&t!=='SurveyResults')||ed.Types.indexOf(t)>=0)?' checked':'')+'> '+esc(hraType(t))+'</label>'}).join('');
     var allD=!ed||ed.Depts[0]==='All';
     var dp='<label style="display:inline-flex;gap:4px;margin-inline-end:12px"><input type="checkbox" value="*"'+(allD?' checked':'')+'> '+L('كل الإدارات','All departments')+'</label>'+A.depts.map(function(d){return '<label style="display:inline-flex;gap:4px;margin-inline-end:12px"><input type="checkbox" value="'+esc(d)+'"'+(ed&&ed.Depts.indexOf(d)>=0?' checked':'')+'> '+esc(d)+'</label>'}).join('');
     var pe=ed?(A.people.filter(function(p){return p.EmpCode===ed.EmpCode})[0]||{EmpCode:ed.EmpCode,NameAr:ed.NameAr,NameEn:ed.NameEn,Dept:ed.Dept}):null;
@@ -21619,5 +21628,43 @@ header.top{background-color:#081a33!important}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
+<script>
+/* clickable number cards: the number opens the screen or filter behind it */
+(function(){
+  var css=document.createElement('style');
+  css.textContent='.kpi.kgo{cursor:pointer;transition:transform .12s,box-shadow .12s}.kpi.kgo:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(30,70,140,.18)}.kpi.kgo:active{transform:none}.kgo-flash{outline:3px solid #3B82D6;outline-offset:2px;transition:outline-color .6s}';
+  document.head.appendChild(css);
+  var GLOBAL=[[/سجلات الموظفين|الموظفون النشطون|Employee records|Workforce employees|Active employees/i,'emps'],[/الشواغر|الوظائف المعتمدة|Vacanc|Approved positions/i,'mpplan'],[/صافي|الرواتب|Net pay|Payroll net/i,'payengine'],[/قائمة التحقق|فحوصات|Checklist|Payroll checks/i,'payreview'],[/استثناء|Exception/i,'payexc'],[/تنبيه|Alert/i,'alerts']];
+  var HRR_MAP=[[/إجمالي|Total/i,''],[/معتمد|Approved/i,'approved'],[/منتظر|Pending/i,'pending'],[/مرفوض|Rejected/i,'rejected']];
+  function labelOf(k){var l=k.querySelector('.l');return l?l.textContent.trim():''}
+  function nextTarget(k){var row=k.closest('.kpis')||k.parentNode,n=row.nextElementSibling;
+    while(n&&!/(^|\s)(card|tw|grid|tbl)(\s|$)/.test(n.className||'')&&n.tagName!=='TABLE'&&n.tagName!=='SECTION'){n=n.nextElementSibling}
+    return n}
+  function dest(k){var l=labelOf(k),v=(typeof STATE!=='undefined'&&STATE.view)||'';
+    if(v==='hrrep'){for(var i=0;i<HRR_MAP.length;i++)if(HRR_MAP[i][0].test(l))return {t:'hrr',s:HRR_MAP[i][1]}}
+    if(v==='hrappr')return {t:'hra'};
+    if(v==='exec'||v==='dash'){for(var j=0;j<GLOBAL.length;j++)if(GLOBAL[j][0].test(l)&&typeof VIEWS!=='undefined'&&VIEWS[GLOBAL[j][1]]&&GLOBAL[j][1]!==v)return {t:'nav',v:GLOBAL[j][1]}}
+    if(nextTarget(k))return {t:'scroll'};
+    return null}
+  function flash(el){if(!el)return;try{el.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){el.scrollIntoView()}el.classList.add('kgo-flash');setTimeout(function(){el.classList.remove('kgo-flash')},1400)}
+  function decorate(){var ks=document.querySelectorAll('#main .kpi:not([data-kgo])');
+    for(var i=0;i<ks.length;i++){var k=ks[i];k.setAttribute('data-kgo','1');
+      if(k.closest('button,a,[data-act]')&&!k.closest('.kpis'))continue;
+      if(dest(k)){k.classList.add('kgo');k.setAttribute('title',(typeof L==='function'?L('اضغط لفتح التفاصيل','Click to open the details'):''));k.setAttribute('role','button');k.setAttribute('tabindex','0')}}}
+  function go(k){var d=dest(k);if(!d)return;
+    if(d.t==='hrr'){HRR.status=d.s;render();setTimeout(function(){flash(document.querySelector('#main .card:not(.kgo)'))},60);return}
+    if(d.t==='hra'){HRA.filter='pending';render();return}
+    if(d.t==='nav'){flexViewChange(d.v);return}
+    flash(nextTarget(k))}
+  document.addEventListener('click',function(ev){var k=ev.target.closest&&ev.target.closest('.kpi.kgo');if(k)go(k)});
+  document.addEventListener('keydown',function(ev){if((ev.key==='Enter'||ev.key===' ')&&ev.target.classList&&ev.target.classList.contains('kgo')){ev.preventDefault();go(ev.target)}});
+  var t=null,mo=new MutationObserver(function(){clearTimeout(t);t=setTimeout(decorate,80)});
+  function start(){var m=document.getElementById('main');if(m){mo.observe(m,{childList:true,subtree:true});decorate()}else setTimeout(start,400)}
+  start();
+})();
+</script>
+<style>select[data-fbf="st"]{font-weight:700;border-radius:8px}select[data-fbf="st"][data-s="New"]{background:#dbeafe;color:#1e40af}select[data-fbf="st"][data-s="InReview"]{background:#fef3c7;color:#92400e}select[data-fbf="st"][data-s="Replied"]{background:#dcfce7;color:#166534}select[data-fbf="st"][data-s="Closed"]{background:#e5e7eb;color:#374151}</style>
+<script>document.addEventListener('change',function(e){var t=e.target;if(t&&t.getAttribute&&t.getAttribute('data-fbf')==='st')t.setAttribute('data-s',t.value)});</script>
+<style>.chip.role{background:#fef3c7;color:#92400e}html[data-theme="dark"] .chip.role{background:#3a2a0f;color:#fcd34d}</style>
 </body>
 </html>
