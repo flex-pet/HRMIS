@@ -282,7 +282,8 @@ th{color:var(--muted);font-weight:600;font-size:13px}
 .chip{font-size:12px;padding:3px 10px;border-radius:999px;font-weight:700;background:#e0e7ff;color:#3730a3}
 .chip.cls{background:#ccfbf1;color:#115e59}
 .chip.plant{background:#fef3c7;color:#92400e}
-.rolebadge{position:absolute;top:10px;right:12px;z-index:2;font-size:12px;font-weight:800;letter-spacing:.2px;padding:4px 12px;border-radius:999px;color:#fff;background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 2px 8px rgba(124,58,237,.35)}
+.rolebox{position:absolute;top:10px;right:12px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.rolebadge{font-size:11px;font-weight:800;letter-spacing:.2px;padding:2px 10px;line-height:1.5;border-radius:999px;color:#fff;background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 2px 8px rgba(124,58,237,.35)}
 .rolebadge[data-r="admin"]{background:linear-gradient(135deg,#0ea5e9,#2563eb);box-shadow:0 2px 8px rgba(37,99,235,.35)}
 .rolebadge[data-r="mgr"]{background:linear-gradient(135deg,#f97316,#ea580c);box-shadow:0 2px 8px rgba(234,88,12,.35)}
 .rolebadge[data-r="appr"]{background:linear-gradient(135deg,#10b981,#0d9488);box-shadow:0 2px 8px rgba(13,148,136,.35)}
@@ -1086,7 +1087,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     <!-- HOME (my profile) -->
     <div data-pane="home">
       <div class="card pcard" style="position:relative">
-        <span id="pRole" class="rolebadge hidden"></span>
+        <div id="pRole" class="rolebox hidden"></div>
         <div class="phwrap"><div class="photo" id="pPhoto"><span id="pInit">؟</span></div>
           <div class="phact" id="phAct"><button type="button" class="phb" id="phChange"></button><button type="button" class="phb del" id="phDel" title=""></button>
             <span id="phConfirm" class="hidden"><button type="button" class="phb ok" id="phSave"></button><button type="button" class="phb" id="phCancel"></button></span><div class="small" id="phMsg"></div></div>
@@ -4001,8 +4002,14 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       if (p.PlantID) chips += '<span class="chip plant">' + esc(plantLbl(p.PlantID)) + '</span>';
       var mg = !state.viewCode && state.manager;
       setRoleTags();
-      var roleTxt = mg && (mg.isSuper ? ['سوبر أدمن', 'Super admin'] : mg.isAdmin ? ['أدمن', 'Admin'] : mg.isApprover ? ['موافق HR', 'HR approver'] : mg.isManager ? ['مدير إدارة', 'Manager'] : null);
-      var rb = $('pRole'); if (rb) { rb.textContent = roleTxt ? pair(roleTxt[0], roleTxt[1]) : ''; rb.classList.toggle('hidden', !roleTxt); rb.setAttribute('data-r', mg && mg.isSuper ? 'super' : mg && mg.isAdmin ? 'admin' : mg && mg.isApprover ? 'appr' : 'mgr'); }
+      var roles = [];
+      if (mg) {
+        if (mg.isSuper) roles.push(['super', 'سوبر أدمن', 'Super admin']);
+        else if (mg.isAdmin) roles.push(['admin', 'أدمن', 'Admin']);
+        else if (mg.isApprover) roles.push(['appr', 'موافق HR', 'HR approver']);
+        if (mg.isManager) roles.push(['mgr', 'مدير إدارة', 'Manager']);
+      }
+      var rb = $('pRole'); if (rb) { rb.innerHTML = roles.map(function (r) { return '<span class="rolebadge" data-r="' + r[0] + '">' + esc(pair(r[1], r[2])) + '</span>'; }).join(''); rb.classList.toggle('hidden', !roles.length); }
       if (p.Dept || p.DeptAr) chips += '<span class="chip">' + esc(pair(p.DeptAr, p.Dept)) + '</span>';
       if (p.Classification) chips += '<span class="chip cls">' + esc(dict(CLASSIF, p.Classification)) + '</span>';
       chips += '<span class="chip ' + (p.Status === 'Probation' ? 'warn' : 'ok') + '">' + esc(dict(STATUS, p.Status)) + '</span>';
