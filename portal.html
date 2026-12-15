@@ -3989,6 +3989,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       $('pInit').textContent = ((pair(p.NameAr, p.NameEn) || '؟').trim().charAt(0) || '؟').toUpperCase();
       var chips = '';
       if (p.PlantID) chips += '<span class="chip plant">' + esc(plantLbl(p.PlantID)) + '</span>';
+      var mg = !state.viewCode && state.manager, roleTxt = mg && (mg.isSuper ? ['سوبر أدمن', 'Super admin'] : mg.isAdmin ? ['أدمن', 'Admin'] : mg.isApprover ? ['موافق HR', 'HR approver'] : null);
+      if (roleTxt) chips += '<span class="chip plant">' + esc(pair(roleTxt[0], roleTxt[1])) + '</span>';
       if (p.Dept || p.DeptAr) chips += '<span class="chip">' + esc(pair(p.DeptAr, p.Dept)) + '</span>';
       if (p.Classification) chips += '<span class="chip cls">' + esc(dict(CLASSIF, p.Classification)) + '</span>';
       chips += '<span class="chip ' + (p.Status === 'Probation' ? 'warn' : 'ok') + '">' + esc(dict(STATUS, p.Status)) + '</span>';
