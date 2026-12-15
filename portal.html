@@ -1658,10 +1658,11 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function warmUp() {
     var u = apiUrl(); if (!u || Date.now() - warmAt < 240000) return;
     warmAt = Date.now();
-    try { fetch(u, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: '{"action":"ping"}' }).then(function (r) { return r.json(); }).then(function (j) { if (j && j.v) { state.loginV = j.v; paintLoginVer(); } }).catch(function () {}); } catch (e) {}
+    try { fetch(u, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: '{"action":"ping"}' }).then(function (r) { return r.json(); }).then(function (j) { if (j && j.v) { state.loginV = j.v; state.parts = j.parts || []; paintLoginVer(); } }).catch(function () {}); } catch (e) {}
   }
   /* the deployed Code.gs version at the bottom of the sign-in page (asked from the server before signing in) */
-  function paintLoginVer() { var e = $('loginVer'); if (e) e.innerHTML = '<span class="bi"><span class="a">نسخة الخدمة: </span><span class="e">Service version: </span></span><bdi dir="ltr">' + esc(state.loginV || '…') + '</bdi>'; }
+  function partsWarn() { var p = state.parts || []; return p.length ? ' ⚠ ' + esc(L('ملفات ناقصة في السيرفر: ', 'Server files missing: ')) + '<bdi dir="ltr">' + esc(p.join(', ')) + '</bdi>' : ''; }
+  function paintLoginVer() { var e = $('loginVer'); if (e) e.innerHTML = '<span class="bi"><span class="a">نسخة الخدمة: </span><span class="e">Service version: </span></span><bdi dir="ltr">' + esc(state.loginV || '…') + '</bdi>' + partsWarn(); }
   paintLoginVer();
   document.addEventListener('visibilitychange', function () { if (!document.hidden && !$('loginView').classList.contains('hidden')) warmUp(); });
   /* a random id for this browser: wrong PINs lock this browser for a while, not the colleague's whole account */
@@ -3863,7 +3864,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       state.profile = j.profile; state.leave = j.leave;
       if (!state.viewCode) { if (j.profile && j.profile.EmpCode) state.pfOwn = String(j.profile.EmpCode); state.manager = j.manager; applyManagerTab(); }
       state.backendV = j.v || '';
-      var vl = $('verLine'); if (vl) vl.innerHTML = esc(L('نسخة الخدمة: ', 'Service version: ')) + '<bdi dir="ltr">' + esc(j.v || L('قديمة (انشر Code.gs الجديد)', 'old (deploy the new Code.gs)')) + '</bdi>';
+      var vl = $('verLine'); if (vl) vl.innerHTML = esc(L('نسخة الخدمة: ', 'Service version: ')) + '<bdi dir="ltr">' + esc(j.v || L('قديمة (انشر Code.gs الجديد)', 'old (deploy the new Code.gs)')) + '</bdi>' + partsWarn();
       var p = j.profile, l = j.leave;
       if (!state.viewCode) { state.pfOwn = String(p.EmpCode || ''); $('who').textContent = ''; /* name and code no longer shown in the top bar */ state.lastOwnName = pair(p.NameAr, p.NameEn); }
       $('pName').textContent = pair(p.NameAr, p.NameEn);
@@ -4572,7 +4573,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     try { if (GR.cur) { $('greetBody').textContent = (LANG === 'en' && GR.cur.BodyEn) ? GR.cur.BodyEn : GR.cur.Body; $('greetTitle').textContent = pickBi(GR.cur.Title) || (GR.cur.Kind === 'Birthday' ? L('عيد ميلاد سعيد', 'Happy birthday') : ''); } } catch (e) {}
     renderBioLogin();
     if (state.profile) renderBio();
-    var vl = $('verLine'); if (vl && state.profile) vl.innerHTML = esc(L('نسخة الخدمة: ', 'Service version: ')) + '<bdi dir="ltr">' + esc(state.backendV || L('قديمة (انشر Code.gs الجديد)', 'old (deploy the new Code.gs)')) + '</bdi>';
+    var vl = $('verLine'); if (vl && state.profile) vl.innerHTML = esc(L('نسخة الخدمة: ', 'Service version: ')) + '<bdi dir="ltr">' + esc(state.backendV || L('قديمة (انشر Code.gs الجديد)', 'old (deploy the new Code.gs)')) + '</bdi>' + partsWarn();
     ['loginMsg', 'settingsMsg', 'submitMsg', 'teamMsg', 'bioMsg'].forEach(function (id) { $(id).innerHTML = ''; });
     if (state.token && !$('appView').classList.contains('hidden')) {
       if (state.lastMe) { try { paintMe(state.lastMe, true); } catch (e) {} }
