@@ -5754,32 +5754,9 @@ function homeHello(noFetch){var h=new Date().getHours(),slot=h>=5&&h<12?0:h>=12&
   /* night */ '<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><defs><linearGradient id="hhMoon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A5B4FC"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs><path d="M30 6a17 17 0 1 0 12 26A14 14 0 0 1 30 6z" fill="url(#hhMoon)"/><path d="M37 9l1.2 2.6 2.8.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4z" fill="#FCD34D"/><circle cx="43" cy="20" r="1.5" fill="#FCD34D"/></svg>'],icA=ic;ic=ic[slot];
  if(!noFetch)wxFetch(false);var wxOld=WX.d&&(Date.now()-WX.d.t)<3*3600*1000;if(wxOld){try{var wi=wxIconFull({code:WX.d.code,day:WX.d.day},new Date().getHours());if(wi)ic=wi}catch(e){}}
  var line=LANG==='ar'?g.ar:g.en;line=line.replace('{يا}',nm?' يا '+nm:'').replace('{,}',nm?', '+nm:'');return '<div class="home-hello"><div class="hh-main"><h2'+(g.q?' class="hh-q"':'')+'>'+esc(line)+'</h2><span>'+esc(d)+'</span></div>'+(wxOld?'<div class="hh-wxbox" title="'+esc(wxDesc(WX.d.code)||'')+'"><span class="hh-ic">'+ic+'</span><span class="hh-tl"><b>'+Math.round(WX.d.temp)+'°</b>'+(wxDesc(WX.d.code)?'<em>'+esc(wxDesc(WX.d.code))+'</em>':'')+'<small>'+(LANG==='ar'?'السويس':'Suez')+'</small></span></div>':'')+'</div>'}
-/* ---- home: floating bar made of the same pieces as the greeting card, the weather, the clock and My Day ---- */
-function homeBarHtml(){
-  var hello=homeHello(true),left=0,nextT='',nextM=null,alarm='';
-  try{var list=dayToday(),now=new Date(),nm=now.getHours()*60+now.getMinutes();left=list.filter(function(x){return !x.done}).length;
-    var nx=list.filter(function(x){return !x.done&&x.m!=null&&x.m>=nm})[0]||list.filter(function(x){return !x.done})[0];if(nx){nextT=String(nx.t.title||'');nextM=nx.t.time||''}
-    var dc=dayCardHtml(),m=/<span class="day-alarm[\s\S]*?<\/svg><\/span>/.exec(dc);alarm=m?m[0]:''}catch(e){}
-  var dy='<button type="button" class="hb2-day" data-act="nav" data-v="tasks" title="'+esc(L('يومي','My Day'))+'">'+(alarm||'')+'<span class="hb2-dt"><b>'+esc(L('يومي','My Day'))+'</b><small>'+(left?esc(L(left+' مهمة متبقية','' +left+(left===1?' task left':' tasks left'))):esc(L('مفيش مهام متبقية','Nothing left today')))+(nextT?' · '+esc(nextM?nextM+' ':'')+esc(nextT.length>26?nextT.slice(0,26)+'…':nextT):'')+'</small></span></button>';
-  return '<div class="home-bar2" id="homeBar2"><div class="hb2-glow"></div>'+hello+'<div class="hb2-clock" id="hb2Clock" aria-hidden="true"></div>'+dy+'</div>'}
-(function(){
-  var st=document.createElement('style');st.textContent=
-  '.home-bar2{position:sticky;top:var(--crumbTop,6px);z-index:45;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:8px 18px;margin:0 0 16px;border-radius:18px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 82%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 8px 26px rgba(0,40,90,.13);overflow:hidden;transition:box-shadow .25s}'+
-  '.home-bar2>*{position:relative;z-index:1}.hb2-glow{position:absolute!important;inset:0;z-index:0!important;background:linear-gradient(110deg,transparent 30%,rgba(56,142,255,.16) 48%,rgba(16,185,129,.12) 56%,transparent 72%);background-size:260% 100%;animation:hb2Sweep 8s ease-in-out infinite;pointer-events:none}@keyframes hb2Sweep{0%{background-position:130% 0}60%,100%{background-position:-130% 0}}'+
-  '.home-bar2.scrolled{box-shadow:0 12px 34px rgba(0,30,70,.26)}'+
-  '.home-bar2 .home-hello{margin:0;flex:1 1 320px;gap:20px;min-width:0}.home-bar2 .home-hello h2{font-size:17px;margin:0}.home-bar2 .home-hello .hh-main>span{font-size:12px}.home-bar2 .hh-ic svg{width:34px;height:34px}'+
-  '.hb2-clock{font:800 22px/1 inherit;letter-spacing:1px;color:var(--fg);font-variant-numeric:tabular-nums;padding:0 6px}'+
-  '.hb2-day{display:flex;align-items:center;gap:10px;padding:6px 14px 6px 8px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;cursor:pointer;text-align:start;transition:transform .15s,box-shadow .2s}.hb2-day:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,40,90,.16)}'+
-  '.hb2-day .day-alarm{display:inline-flex;flex:none}.hb2-dt{display:flex;flex-direction:column;line-height:1.3;min-width:0}.hb2-dt b{font-size:13.5px}.hb2-dt small{color:var(--muted);font-size:12px;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'+
-  'html[data-theme="dark"] .home-bar2{box-shadow:0 10px 30px rgba(0,0,0,.5);border-color:rgba(255,255,255,.1)}'+
-  '@media(max-width:700px){.hb2-clock{display:none}.hb2-day{flex:1 1 100%}.home-bar2{gap:8px;padding:8px 12px}}';
-  document.head.appendChild(st);
-  function tick(){var c=document.getElementById('hb2Clock');if(c){var d=new Date();c.textContent=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}var b=document.getElementById('homeBar2');if(b)b.classList.toggle('scrolled',window.scrollY>40)}
-  setInterval(tick,5000);window.addEventListener('scroll',tick,{passive:true});setTimeout(tick,200);document.addEventListener('click',function(){setTimeout(tick,80)});
-})();
 function appsHtml(){
   var secs=navSecs(),g=STATE.appsGroup||'';
-  return '<div class="apps-wrap">'+homeBarHtml()+'<div class="home-top">'+homeHello()+dayCardHtml()+'</div>'+favCardHtml()+'<div class="apps-hd"><h2>'+esc(L('التطبيقات','Apps'))+'</h2>'+foldAllBtn()+'</div><div class="apps-grid">'+
+  return '<div class="apps-wrap">'+'<div class="home-top">'+homeHello()+dayCardHtml()+'</div>'+favCardHtml()+'<div class="apps-hd"><h2>'+esc(L('التطبيقات','Apps'))+'</h2>'+foldAllBtn()+'</div><div class="apps-grid">'+
     secs.map(function(sc){var op=appsOpenHas(sc.id)||g===sc.id;return '<section class="app-card'+(g===sc.id?' hl':'')+(op?' open':'')+'" id="app-'+esc(sc.id)+'"><h3><button type="button" class="app-tg" data-apptg="'+esc(sc.id)+'" aria-expanded="'+(op?'true':'false')+'">'+appGrpIcon(sc.id)+'<span class="app-tt">'+esc(sc.title)+'</span><span class="app-pm" aria-hidden="true"></span></button></h3><div class="app-items"'+(op?'':' hidden')+'>'+
       sc.items.map(function(it){return '<button type="button" data-act="nav" data-v="'+esc(it[0])+'"><span class="ic">'+it[2]+'</span><span>'+esc(it[1])+'</span>'+favStar(it[0])+'</button>'}).join('')+'</div></section>'}).join('')+'</div></div>'}
 /* ---- global search ---- */
