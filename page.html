@@ -15290,16 +15290,25 @@ async function tmwApply(bytes,fresh,label,nowSer){
   var wbx=await zip.file('xl/workbook.xml').async('string');wbx=wbx.replace(/<calcPr\b([^>]*?)\/>/,function(m,a){return /fullCalcOnLoad/.test(a)?m:'<calcPr'+a+' fullCalcOnLoad="1"/>'});zip.file('xl/workbook.xml',wbx,{createFolders:false});
   var out=await zip.generateAsync({type:'uint8array',compression:'DEFLATE',compressionOptions:{level:6}});
   return {bytes:out,built:B,abs:A,extRaw:extRaw,added:addSet.length,addedCodes:addSet.map(function(v){return String(v[0])}),rawAdded:fresh.length}}
+/* fixed progress toast for the fingerprint import: stays on screen (it survives render()) until the work ends */
+var TMI_TOAST=null,TMI_TOAST_T=0;
+function tmiToast(txt,kind){
+  try{clearTimeout(TMI_TOAST_T);
+    if(!kind&&!txt){if(TMI_TOAST){TMI_TOAST.remove();TMI_TOAST=null}return}
+    if(!document.getElementById('tmiToastCss')){var st=document.createElement('style');st.id='tmiToastCss';st.textContent='#tmiToast{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99999;max-width:min(92vw,560px);padding:12px 18px;border-radius:12px;font-weight:700;font-size:14px;color:#fff;box-shadow:0 8px 28px rgba(0,0,0,.35);display:flex;gap:10px;align-items:center;cursor:default}#tmiToast.busy{background:#1f4e79}#tmiToast.ok{background:#1e7e45}#tmiToast.err{background:#b3261e;cursor:pointer}#tmiToast .sp{width:16px;height:16px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:tmiSpin .8s linear infinite;flex:none}@keyframes tmiSpin{to{transform:rotate(360deg)}}';document.head.appendChild(st)}
+    if(!TMI_TOAST||!document.body.contains(TMI_TOAST)){TMI_TOAST=document.createElement('div');TMI_TOAST.id='tmiToast';TMI_TOAST.onclick=function(){tmiToast('')};document.body.appendChild(TMI_TOAST)}
+    TMI_TOAST.className=kind||'busy';TMI_TOAST.innerHTML=(kind==='ok'?'✔':kind==='err'?'⚠':'<span class="sp"></span>')+'<span></span>';TMI_TOAST.lastChild.textContent=txt;
+    if(kind==='ok')TMI_TOAST_T=setTimeout(function(){tmiToast('')},9000)}catch(e){}}
 async function tmxImportRun(file){
   TMI.msg='';TMX.err='';
   try{
     if(!TMX.wb)throw new Error(L('اختر ملف Time Management الأول.','Choose the Time Management file first.'));
-    TMX.busy=L('جاري قراءة ملف البصمة ...','Reading the fingerprint file ...');render();await new Promise(function(r){setTimeout(r,30)});
+    TMX.busy=L('جاري قراءة ملف البصمة ...','Reading the fingerprint file ...');tmiToast(L('جاري رفع وقراءة ملف البصمات ... برجاء الانتظار','Uploading the fingerprint file ... please wait'));render();await new Promise(function(r){setTimeout(r,30)});
     var dv=await tmxLoadDevice(file),F=tmwFresh(dv.recs);TMX.busy='';
-    if(!F.fresh.length){TMI.msg=L('لا يوجد بصمات جديدة في الملف (موجود قبل هكذا: '+F.dups.toLocaleString('en-US')+').','No new punches in the file (already there: '+F.dups.toLocaleString('en-US')+').');TMI.msgType='warn';render();return}
+    if(!F.fresh.length){tmiToast(L('لا يوجد بصمات جديدة في الملف','No new punches in the file'),'ok');TMI.msg=L('لا يوجد بصمات جديدة في الملف (موجود قبل هكذا: '+F.dups.toLocaleString('en-US')+').','No new punches in the file (already there: '+F.dups.toLocaleString('en-US')+').');TMI.msgType='warn';render();return}
     var ask=L('هيتضاف '+F.fresh.length.toLocaleString('en-US')+' بصمة جديدة (موجود قبل هكذا: '+F.dups.toLocaleString('en-US')+'، صفوف غير صالحة: '+F.bad+').\nالفترة: '+tmxD(F.minT)+' إلى '+tmxD(F.maxT)+'.\n\nبعدها هيتبني Daily Attendance وAbsences من الملف نفسه (الأوراق هذه هتتكتب من جديد).\nنسخة احتياطية ستُحفظ قبل الكتابة. الملف يجب أن يكون مقفول في إكسيل.\n\nتكمّل؟',
       'New punches to add: '+F.fresh.length+' (already there: '+F.dups+', invalid rows: '+F.bad+').\nPeriod: '+tmxD(F.minT)+' to '+tmxD(F.maxT)+'.\n\nDaily Attendance and Absences will be rebuilt from the file.\nA backup is saved first. The file must be closed in Excel.\n\nContinue?');
-    if(!confirm(ask)){TMI.msg='';render();return}
+    tmiToast('');if(!confirm(ask)){TMI.msg='';render();return}tmiToast(L('جاري إضافة البصمات وبناء الحضور ...','Importing punches and building attendance ...'));
     var dir=await tmxGetDir(false),fh;
     try{fh=await tmxFileHandleIn(dir)}catch(e){throw new Error(L('الملف '+TMX.wb.file+' غير موجود في الفولدر الذي اخترته: اختر فولدره.','The file '+TMX.wb.file+' is not in the folder you chose: choose its folder.'))}
     var f=await fh.getFile();
@@ -15313,9 +15322,9 @@ async function tmxImportRun(file){
     var nf=await fh.getFile();TMX.wb.mod=nf.lastModified;
     TMX.wb.raw=res.extRaw;res.addedCodes.forEach(function(k){TMX.wb.setup[k]='Unassigned'});
     tmxBuild();TMX.fromSnap=null;TMX.busy='';TMX.snapPromise=tmxSaveSnapshot();
-    TMI.msgType='ok';TMI.msg=L('اتضافت '+res.rawAdded.toLocaleString('en-US')+' بصمة (دفعة '+label+'). Daily Attendance: '+TMX.built.rows.length.toLocaleString('en-US')+' صف، Absences: '+(TMX.abs?TMX.abs.rows.length.toLocaleString('en-US'):'—')+' صف. '+(bak?'نسخة احتياطية: '+bak:'')+'. ملاحظة: الـ Exceptions في إكسيل لا يزال بالقيم القديمة، وبتتحدّث لو شغّلت BuildDailyAttendance في إكسيل (بيبني نفس البيانات).',
+    tmiToast(L('تم الاستيراد والبناء: '+res.rawAdded.toLocaleString('en-US')+' بصمة','Imported and built: '+res.rawAdded.toLocaleString('en-US')+' punches'),'ok');TMI.msgType='ok';TMI.msg=L('اتضافت '+res.rawAdded.toLocaleString('en-US')+' بصمة (دفعة '+label+'). Daily Attendance: '+TMX.built.rows.length.toLocaleString('en-US')+' صف، Absences: '+(TMX.abs?TMX.abs.rows.length.toLocaleString('en-US'):'—')+' صف. '+(bak?'نسخة احتياطية: '+bak:'')+'. ملاحظة: الـ Exceptions في إكسيل لا يزال بالقيم القديمة، وبتتحدّث لو شغّلت BuildDailyAttendance في إكسيل (بيبني نفس البيانات).',
       'Added '+res.rawAdded+' punches (batch '+label+'). Daily Attendance: '+TMX.built.rows.length+' rows, Absences: '+(TMX.abs?TMX.abs.rows.length:0)+' rows. '+(bak?'Backup: '+bak:'')+'. Note: the Exceptions sheet in Excel keeps its old values until BuildDailyAttendance runs in Excel (it builds the same data).');
-  }catch(e){TMX.busy='';var nm=e&&e.name||'';TMI.msgType='crit';TMI.msg=String(e&&e.message||e)+((nm==='NoModificationAllowedError'||nm==='InvalidStateError'||nm==='NotReadableError'||nm==='NotAllowedError')?' \u00b7 '+L('اقفل الملف في إكسيل وحاول تاني.','Close the file in Excel and try again.'):'')}
+  }catch(e){TMX.busy='';var nm=e&&e.name||'';tmiToast(L('فشل الاستيراد: ','Import failed: ')+String(e&&e.message||e).slice(0,160),'err');TMI.msgType='crit';TMI.msg=String(e&&e.message||e)+((nm==='NoModificationAllowedError'||nm==='InvalidStateError'||nm==='NotReadableError'||nm==='NotAllowedError')?' \u00b7 '+L('اقفل الملف في إكسيل وحاول تاني.','Close the file in Excel and try again.'):'')}
   render()}
 function lbAddMonths(s,n){var d=TMEngine.serialToYMD(s),t=d.m-1+n,y=d.y+Math.floor(t/12),m=((t%12)+12)%12+1;var last=TMEngine.ymdToSerial(y,m+1,0);var day=Math.min(d.d,TMEngine.serialToYMD(last).d);return TMEngine.ymdToSerial(y,m,day)}
 function lbAddYears(s,n){return lbAddMonths(s,n*12)}
