@@ -2510,7 +2510,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_161226a';
+var HRA_CODE_EXPECTED='Flex-HRMIS_161226b';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z])$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -3922,6 +3922,10 @@ function toNum(v){if(v==null||v==='')return null;var n=Number(v);return isFinite
 function safe(v){return v==null?'':String(v).trim()}
 function ymdSer(y,m,d){while(m<1){m+=12;y--}while(m>12){m-=12;y++}return E.ymdToSerial(y,m,d)}
 function dayTxt(d){return d===0?'warning only':String(d)+' day'}
+/* Labour Law 14/2025 - Penalty Regulation (items 1-10, attendance). Columns: 1st time, 2nd, 3rd, 4th (the last one also applies to later repeats) */
+var REG_T={L1a:[0,0.25,0.5,1],L1b:[0.5,1,2,3],L2a:[0.5,1,2,3],L2b:[1,2,3,4],NP:[0,1,2,3],E6:[0,1,2,3],E7:[2,3,4,5],ABS:[1,2,3,5]};
+function regAt(t,n){return t[Math.min(Math.max(n,1),t.length)-1]}
+function rdTxt(d){if(d===0)return 'warning | إنذار';if(d===0.25)return '1/4 day | ربع يوم';if(d===0.5)return '1/2 day | نصف يوم';if(d===1)return '1 day | يوم';if(d===2)return '2 days | يومان';return d+' days | '+d+' أيام'}
 function tableRows(t){return (t||[]).filter(function(r){return r&&r.length>=2})}
 /* the Excel helpers, same results: occurrence n -> days; the last numeric row when n is beyond the table */
 function occDed(T,n){var last=0,i;for(i=0;i<T.length;i++){var a=toNum(T[i][0]),b=toNum(T[i][1]);if(a!=null&&b!=null){last=b;if(a===n)return b}}return last}
@@ -3944,7 +3948,7 @@ function build(inp){
   var perm={};(inp.leaves||[]).forEach(function(a){var k=E.keyCode(a[0]),f=toNum(a[4]),t=toNum(a[5]);if(k&&permT[safe(a[3])]&&f!=null&&t!=null){for(var d=Math.floor(f);d<=Math.floor(t);d++)perm[k+'|'+d]=1}});
   var aType={},aCat={};(inp.absRows||[]).forEach(function(a){var lk=E.keyCode(a.code)+'|'+a.wd;aType[lk]=safe(a.dayType);aCat[lk]=safe(a.cat)});
   var prevD={};Object.keys(inp.prev||{}).forEach(function(k){prevD[k]=inp.prev[k]});
-  var dIdx={},dLate=[],dEarly=[],dDbl=[],nD=0,dMin=1e30,dMax=0,otD={},otH={};
+  var dIdx={},dLate=[],dEarly=[],dDbl=[],dMiss=[],nD=0,dMin=1e30,dMax=0,otD={},otH={};var REG=!!S.reg2025,DIS=inp.disrupt||{};
   (inp.daily||[]).forEach(function(o){
     if(o.wd==null)return;var wd=Math.floor(o.wd);if(wd<dMin)dMin=wd;if(wd>dMax)dMax=wd;
     var k=E.keyCode(o.code),lk=k+'|'+wd,pm=o.pay!=null?Math.floor(o.pay):E.payrollLabel(wd,payDay),pmk=k+'|'+pm;
@@ -3957,13 +3961,13 @@ function build(inp){
           hMin=E.bround(hMin/hRnd,0)*hRnd;if(hMin>0)otH[pmk]=(otH[pmk]||0)+hMin}}
     }else if(o.otPol!=null&&!missing){if(!isAdmin(k))otD[pmk]=(otD[pmk]||0)+o.otPol}
     if(dIdx[lk]!=null){dDbl[dIdx[lk]]=true}
-    else{nD++;dIdx[lk]=nD;dLate[nD]=-1;dEarly[nD]=-1;
+    else{nD++;dIdx[lk]=nD;dLate[nD]=-1;dEarly[nD]=-1;dMiss[nD]=missing;
       if(!missing){if(o.late!=null)dLate[nD]=o.late;if(o.early!=null)dEarly[nD]=o.early}
       dDbl[nD]=(o.multi==='Yes')}
   });
   if(dMax===0)throw new Error('No dated rows in Daily Attendance.');
   var psIdx={},psMeta=[],psAcc=[],pnRows=[],psN=0;
-  function psGet(k,pm,nm,dep,sec,typ){var key=k+'|'+pm;if(psIdx[key]!=null)return psIdx[key];psN++;psIdx[key]=psN;psMeta[psN]={pm:pm,code:k,name:nm,dept:dep,sec:sec,typ:typ};psAcc[psN]={a:[0,0,0,0,0,0,0,0,0,0,0]};return psN}
+  function psGet(k,pm,nm,dep,sec,typ){var key=k+'|'+pm;if(psIdx[key]!=null)return psIdx[key];psN++;psIdx[key]=psN;psMeta[psN]={pm:pm,code:k,name:nm,dept:dep,sec:sec,typ:typ};psAcc[psN]={a:[0,0,0,0,0,0,0,0,0,0,0,0]};return psN}
   function addInc(d,pm,code,nm,dep,sec,typ,inc,mins,occ,rule,pen,unp,stt){pnRows.push({d:d,pm:pm,code:code,name:nm,dept:dep,sec:sec,typ:typ,inc:inc,mins:mins,occ:occ,rule:rule,pen:pen,unp:unp,stt:stt})}
   var pmMin=E.payrollLabel(dMin,payDay),pmMax=E.payrollLabel(dMax,payDay);
   var setupKeys=Object.keys(inp.setup||{});
@@ -3974,14 +3978,14 @@ function build(inp){
       var y=E.serialToYMD(pmMin).y,m=E.serialToYMD(pmMin).m,pmEnd=pmMax;
       while(true){var mm=ymdSer(y,m,1);if(mm>pmEnd)break;
         var ws,wE;if(payDay>1){ws=ymdSer(y,m-1,payDay);wE=ymdSer(y,m,payDay-1)}else{ws=ymdSer(y,m,1);wE=ymdSer(y,m+1,0)}
-        var graceUsed=0,lateOcc=0,absOcc=0,earlyOcc=0,spell=false;
+        var graceUsed=0,lateOcc=0,absOcc=0,earlyOcc=0,npOcc=0,lateOccR={},spell=false;
         for(var dd=ws;dd<=wE;dd++){
           if(dd>=dMin&&dd<=dMax){
             var lk=k+'|'+dd,ty=aType[lk]||'';
             if(ty==='Absent'){
               var x=psGet(k,mm,nm,dep,sec,typ);psAcc[x].a[1]++;
-              if(eachDay||!spell){absOcc++;var pen=occDed(tAbs,absOcc);if(pen>capOne)pen=capOne;
-                addInc(dd,mm,k,nm,dep,sec,typ,'Absent',null,absOcc,'Absence #'+absOcc+': '+dayTxt(pen),pen,1,pen===0?'Warning':'Proposed');
+              if(eachDay||!spell){absOcc++;var pen=REG?regAt(REG_T.ABS,absOcc):occDed(tAbs,absOcc);if(pen>capOne)pen=capOne;
+                addInc(dd,mm,k,nm,dep,sec,typ,REG?'Absent | غياب':'Absent',null,absOcc,REG?'Item 10 absence #'+absOcc+': '+rdTxt(pen):'Absence #'+absOcc+': '+dayTxt(pen),pen,1,pen===0?'Warning':'Proposed');
                 psAcc[x].a[8]+=pen;if(pen===0)psAcc[x].a[9]++}
               else{addInc(dd,mm,k,nm,dep,sec,typ,'Absent',null,absOcc,'Same absence as the day before (unpaid day only)',0,1,'Same absence')}
               spell=true;
@@ -3991,7 +3995,29 @@ function build(inp){
               spell=false;var xi=dIdx[lk],x3=psGet(k,mm,nm,dep,sec,typ);psAcc[x3].a[0]++;
               if(!dDbl[xi]){
                 var excused=!!perm[lk],L=dLate[xi],ee=dEarly[xi];
-                if(L>0){
+                if(REG){
+                  var dL=!!DIS[k+'|'+dd+'|L'],dE=!!DIS[k+'|'+dd+'|E'];
+                  if(L>0){
+                    if(excused){addInc(dd,mm,k,nm,dep,sec,typ,'Late | تأخير',L,null,'Excused by a permission record | معفى بإذن',0,0,'Excused')}
+                    else if(L>60){absOcc++;var pa2=regAt(REG_T.ABS,absOcc);if(pa2>capOne)pa2=capOne;
+                      addInc(dd,mm,k,nm,dep,sec,typ,'Absent (late over 60 min) | غياب (تأخير أكثر من 60 دقيقة)',L,absOcc,'Item 3: late over 60 min = absence, item 10 #'+absOcc+': '+rdTxt(pa2),pa2,1,pa2===0?'Warning':'Proposed');
+                      psAcc[x3].a[1]++;psAcc[x3].a[8]+=pa2;if(pa2===0)psAcc[x3].a[9]++}
+                    else if(L<=grace&&(graceUses<=0||graceUsed<graceUses)){graceUsed++;psAcc[x3].a[3]++}
+                    else{var itm=L<=30?1:2;lateOccR[itm]=(lateOccR[itm]||0)+1;var oc=lateOccR[itm],tb=itm===1?(dL?REG_T.L1b:REG_T.L1a):(dL?REG_T.L2b:REG_T.L2a),pl=regAt(tb,oc);if(pl>capOne)pl=capOne;
+                      addInc(dd,mm,k,nm,dep,sec,typ,'Late | تأخير',L,oc,'Item '+itm+(dL?'b (work disrupted | عُطّل العمل)':'a (no disruption | بدون تعطيل)')+' - '+(itm===1?'late up to 30 min | تأخير حتى 30 دقيقة':'late 30-60 min | تأخير 30-60 دقيقة')+', occurrence #'+oc+': '+rdTxt(pl),pl,0,pl===0?'Warning':'Proposed');
+                      psAcc[x3].a[4]++;psAcc[x3].a[5]+=pl;if(pl===0)psAcc[x3].a[9]++}
+                  }
+                  if(ee>tol){
+                    if(excused){addInc(dd,mm,k,nm,dep,sec,typ,'Early leave | انصراف مبكر',ee,null,'Excused by a permission record | معفى بإذن',0,0,'Excused')}
+                    else{earlyOcc++;var tbE=dE?REG_T.E7:REG_T.E6,pe2=regAt(tbE,earlyOcc);if(pe2>capOne)pe2=capOne;
+                      addInc(dd,mm,k,nm,dep,sec,typ,'Early leave | انصراف مبكر',ee,earlyOcc,'Item '+(dE?'7 (work disrupted | عُطّل العمل)':'6 (no disruption | بدون تعطيل)')+' early leave #'+earlyOcc+': '+rdTxt(pe2),pe2,0,pe2===0?'Warning':'Proposed');
+                      psAcc[x3].a[6]++;psAcc[x3].a[7]+=pe2;if(pe2===0)psAcc[x3].a[9]++}
+                  }
+                  if(dMiss[xi]&&!excused){npOcc++;var pn=regAt(REG_T.NP,npOcc);if(pn>capOne)pn=capOne;
+                    addInc(dd,mm,k,nm,dep,sec,typ,'No punch | عدم إثبات حضور/انصراف',null,npOcc,'Item 4 missing IN/OUT punch #'+npOcc+': '+rdTxt(pn),pn,0,pn===0?'Warning':'Proposed');
+                    psAcc[x3].a[11]=(psAcc[x3].a[11]||0)+pn;if(pn===0)psAcc[x3].a[9]++}
+                }else{
+                if(L>0&&true){
                   if(lateAbs>0&&L>lateAbs){
                     if(excused){addInc(dd,mm,k,nm,dep,sec,typ,'Late',L,null,'Excused by a permission record',0,0,'Excused')}
                     else{absOcc++;var pa=occDed(tAbs,absOcc);if(pa>capOne)pa=capOne;
@@ -4017,6 +4043,7 @@ function build(inp){
                     addInc(dd,mm,k,nm,dep,sec,typ,'Early leave',ee,earlyOcc,'Early leave #'+earlyOcc+': '+dayTxt(pe),pe,0,pe===0?'Warning':'Proposed');
                     psAcc[x3].a[6]++;psAcc[x3].a[7]+=pe;if(pe===0)psAcc[x3].a[9]++}
                 }
+                }
               }
             }else{spell=false}
           }
@@ -4032,11 +4059,11 @@ function build(inp){
   for(var x=1;x<=psN;x++){var kk=psMeta[x].code,pk=kk+'|'+psMeta[x].pm;if(otD[pk]!=null)psAcc[x].a[10]=otD[pk]}
   var summary=[],nEmpPen=0,nCapped=0;
   for(x=1;x<=psN;x++){
-    var A=psAcc[x].a,mt=psMeta[x],f=A[5]+A[7]+A[8],cap=f>capM?capM:f;if(f>capM)nCapped++;if(f>0)nEmpPen++;
+    var A=psAcc[x].a,mt=psMeta[x],f=A[5]+A[7]+A[8]+(A[11]||0),cap=f>capM?capM:f;if(f>capM)nCapped++;if(f>0)nEmpPen++;
     var lk2=mt.code+'|'+mt.pm,pdv=prevD[lk2]||[null,null];
     var normal=E.bround(A[10]/60,1),hol=otH[lk2]!=null?E.bround(otH[lk2]/60,1):0;
     summary.push({pm:mt.pm,code:mt.code,name:mt.name,dept:mt.dept,sec:mt.sec,typ:mt.typ,
-      attended:A[0],absent:A[1],unpaidLeave:A[2],graceUses:A[3],lateInc:A[4],latePen:A[5],earlyInc:A[6],earlyPen:A[7],absPen:A[8],warnings:A[9],
+      attended:A[0],absent:A[1],unpaidLeave:A[2],graceUses:A[3],lateInc:A[4],latePen:A[5],earlyInc:A[6],earlyPen:A[7],absPen:A[8],punchPen:A[11]||0,warnings:A[9],
       propBefore:f,propAfter:cap,hrDecision:pdv[0],notes:pdv[1],otNormal:normal,otHoliday:hol});
   }
   var detail=pnRows.map(function(r){return r});
@@ -4632,6 +4659,8 @@ document.addEventListener('click',function(ev){
   else if(a==='tmx-pen-compute'){TMX.err='';TMX.msg='';try{tmxPenCompute()}catch(e){TMX.pen=null;TMX.err=String(e&&e.message||e)}render()}
   else if(a==='tmx-pen-write'){if(!TMX.wb){TMX.err=L('اختر ملف Time Management الأول.','Choose the Time Management file first.');render()}else tmxWriteFile(null,{pen:true})}
   else if(a==='tmx-pen-apply'){TMX.penMonth=tmxVal('penM');render()}
+  else if(a==='tmx-pen-reg'){try{localStorage.setItem('suite_pen_reg',el.checked?'1':'0')}catch(e){}TMX.err='';try{tmxPenCompute()}catch(e){TMX.pen=null;TMX.err=String(e&&e.message||e)}render()}
+  else if(a==='tmx-pen-dis'){var dk=el.getAttribute('data-k'),dm=tmxPenDisMap();if(dm[dk])delete dm[dk];else dm[dk]=1;tmxPenDisSave();TMX.err='';try{tmxPenCompute()}catch(e){TMX.pen=null;TMX.err=String(e&&e.message||e)}render()}
   else if(a==='tmx-pen-save'){tmxPenSave()}
   else if(a==='setup-save'){setupSave()}
   else if(a==='setup-undo'){setupUndo()}
@@ -14301,15 +14330,18 @@ async function tmxWriteFile(recsIn,opts){
   TMX.busy='';render()}
 function tmxNowSerial(){var d=new Date();return TMEngine.ymdToSerial(d.getFullYear(),d.getMonth()+1,d.getDate())+(d.getHours()*3600+d.getMinutes()*60+d.getSeconds())/86400}
 /* ---------- Penalties and Payroll Summary: computed from the page's own data ---------- */
+function tmxPenReg(){try{return localStorage.getItem('suite_pen_reg')!=='0'}catch(e){return true}}
+function tmxPenDisMap(){if(TMX.penDis)return TMX.penDis;var m={};try{m=JSON.parse(localStorage.getItem('suite_pen_dis')||'{}')||{}}catch(e){}TMX.penDis=m;return m}
+function tmxPenDisSave(){try{localStorage.setItem('suite_pen_dis',JSON.stringify(TMX.penDis||{}))}catch(e){}}
 function tmxPenCompute(){
   var W=TMX.wb,X=W.extra||{},S=W.settings;
   if(!TMX.built||!TMX.abs)throw new Error(L('احسب Daily Attendance الأول (اختر ملف Time Management).','Build Daily Attendance first (choose the Time Management file).'));
-  if(X.grace==null||!X.tLG||!X.tLS||!X.tAbs||!X.tEL)throw new Error(L('إعدادات الجزاءات ناقصة في ورقة Settings (السماح، والجداول tblLate... وtblAbsence وtblEarlyLeave).','Penalty settings are missing in the Settings sheet (grace, and the tables tblLate..., tblAbsence, tblEarlyLeave).'));
+  if(X.grace==null||(!tmxPenReg()&&(!X.tLG||!X.tLS||!X.tAbs||!X.tEL)))throw new Error(L('إعدادات الجزاءات ناقصة في ورقة Settings (السماح، والجداول tblLate... وtblAbsence وtblEarlyLeave).','Penalty settings are missing in the Settings sheet (grace, and the tables tblLate..., tblAbsence, tblEarlyLeave).'));
   var permTypes=(W.leaveTable||[]).filter(function(r){return String(r[2]||'')==='Permission'}).map(function(r){return String(r[0])});
   var holidays=Object.keys(W.holidays||{}).map(Number);
   var noOT=String(S.noOT||'');
   var res=TMPenalties.build({daily:TMX.built.rows,absRows:TMX.abs.rows,leaves:W.leaves,permTypes:permTypes,setup:W.setup,employees:W.employees,holidays:holidays,prev:W.payPrev||{},
-    settings:{payDay:S.payStart,grace:X.grace,graceUses:X.graceUses,lateAbs:X.lateAbs,tol:X.tol,capM:X.capM,capOne:X.capOne,absSpell:X.absSpell,compCat:X.compCat,compDepts:X.compDepts,compPos:X.compPos,otPos:X.otPos,otRound:S.otRound,otRateN:X.rateN,otRateH:X.rateH,noOTGrades:noOT.split(','),tLG:X.tLG,tLS:X.tLS,tAbs:X.tAbs,tEL:X.tEL}});
+    disrupt:tmxPenDisMap(),settings:{reg2025:tmxPenReg(),payDay:S.payStart,grace:X.grace,graceUses:X.graceUses,lateAbs:X.lateAbs,tol:X.tol,capM:X.capM,capOne:X.capOne,absSpell:X.absSpell,compCat:X.compCat,compDepts:X.compDepts,compPos:X.compPos,otPos:X.otPos,otRound:S.otRound,otRateN:X.rateN,otRateH:X.rateH,noOTGrades:noOT.split(','),tLG:X.tLG,tLS:X.tLS,tAbs:X.tAbs,tEL:X.tEL}});
   var d0=TMX.built.rawMin,d1=TMX.built.rawMax;
   tmxPenApplyEdits(res);
   /* the sheet order of the macro: detail by payroll month, employee, date; summary by payroll month, department, employee */
@@ -14319,7 +14351,8 @@ function tmxPenCompute(){
   return res}
 function tmxPenTab(){
   var h='';
-  h+='<p class="sub">'+L('الجزاءات مقترحة فقط: التحقيق المكتوب يجب يسبقها (قانون 14/2025 مادة 141). الجدول يُحسب من نفس قواعد ماكرو BuildPenalties، ومن الحضور والإجازات الذي في الصفحة.','Penalties are proposals only: a written investigation must come first (Labor Law 14/2025 art. 141). Worked out with the rules of the BuildPenalties macro, from the attendance and leaves in the page.')+'</p>';
+  h+='<p class="sub">'+L('الجزاءات مقترحة فقط: التحقيق المكتوب يجب يسبقها (قانون 14/2025 مادة 141). الجدول يُحسب من نفس قواعد ماكرو BuildPenalties، ومن الحضور والإجازات الذي في الصفحة.','Penalties are proposals only: a written investigation must come first (Labor Law 14/2025 art. 141). Worked out from the attendance and leaves in the page, by the Penalty Regulation of Labor Law 14/2025 (items 1-10) or by the old Excel rules.')+'</p>';
+  h+='<label class="fld" style="flex-direction:row;gap:8px;align-items:center;margin:0 0 8px"><input type="checkbox" data-act="tmx-pen-reg"'+(tmxPenReg()?' checked':'')+'><span>'+L('استخدام لائحة الجزاءات (قانون العمل 14 لسنة 2025): بنود الحضور 1-10','Use the Penalty Regulation (Labor Law 14/2025): attendance items 1-10')+'</span></label>';
   h+='<div class="pbline"><div><button class="mini ebtn" data-act="tmx-pen-compute">'+L('حساب الجزاءات','Compute penalties')+'</button> <button class="mini ebtn" data-act="tmx-pen-write"'+(TMX.wb?'':' disabled')+'>'+L('حفظ','Save')+'</button></div></div>';
   if(TMX.msg&&TMX.tab==='pen')h+='<div class="banner '+(TMX.msgType==='ok'?'ok':'crit')+'">'+esc(TMX.msg)+'</div>';
   if(TMX.err&&TMX.tab==='pen')h+='<div class="banner crit">'+esc(TMX.err)+'</div>';
@@ -14339,10 +14372,10 @@ function tmxPenTab(){
     '<label class="fld wide"><span>'+L('السبب','Reason')+'</span><input id="penNote" value="'+esc(F.note)+'"></label></div>'+
     '<div class="frm" style="margin-top:10px"><button class="mini ebtn" data-act="tmx-pen-save">'+L('حفظ القرار','Save the decision')+'</button> <button class="mini" data-act="tmx-pen-cancel">'+L('إلغاء','Cancel')+'</button></div>'+
     '<p class="tmx-t">'+L('القرار يُكتب في عمود HR Decision في Payroll Summary، والاقتراح بالقاعدة بيفضل ظاهر جنبه. 0 = حذف الجزاء لهذا الشهر. الحذف والتعديل تُنشأ على الموظف في الشهر كله، غير على مخالفة بعينها.','It is written to the HR Decision column of Payroll Summary; the rule proposal stays next to it. 0 = remove the penalty for that month. Edits and removals apply to the employee for the whole month, not to a single violation.')+'</p></section>';
-  var t=table([['Payroll Month','الشهر'],['Emp Code','الكود'],['Name','الاسم'],['Department','الإدارة'],['Days attended','أيام الحضور'],['Absent','غياب'],['Late penalty','جزاء التأخير'],['Early-leave penalty','جزاء الانصراف'],['Absence penalty','جزاء الغياب'],['Proposed (after cap)','المقترح بعد الحد'],['HR decision','قرار HR']],rows.slice(0,300).map(function(s){var p=TMEngine.serialToYMD(s.pm);return [TMX_MON[p.m-1]+'-'+String(p.y).slice(2),s.code,s.name,s.dept,s.attended,s.absent,s.latePen,s.earlyPen,s.absPen,s.propAfter,s.hrDecision==null?'':s.hrDecision+(s.manual?' *':'')]}),{num:[4,5,6,7,8,9,10],cap:300,act:function(r){var s=rows.filter(function(x){return String(x.code)===String(r[1])&&TMX_MON[TMEngine.serialToYMD(x.pm).m-1]+'-'+String(TMEngine.serialToYMD(x.pm).y).slice(2)===r[0]})[0];if(!s)return '';var k=tmxPenKey(s.code,s.pm);return '<button class="mini" data-act="tmx-pen-edit" data-k="'+esc(k)+'">'+L('تعديل','Edit')+'</button> <button class="mini" data-act="tmx-pen-del" data-k="'+esc(k)+'">'+L('حذف','Remove')+'</button>'+(TMX.penEdits&&TMX.penEdits[k]?' <button class="mini" data-act="tmx-pen-clear" data-k="'+esc(k)+'">'+L('إلغاء القرار','Undo decision')+'</button>':'')}});
+  var t=table([['Payroll Month','الشهر'],['Emp Code','الكود'],['Name','الاسم'],['Department','الإدارة'],['Days attended','أيام الحضور'],['Absent','غياب'],['Late penalty','جزاء التأخير'],['Early-leave penalty','جزاء الانصراف'],['Absence penalty','جزاء الغياب'],['No-punch penalty','جزاء عدم البصمة'],['Proposed (after cap)','المقترح بعد الحد'],['HR decision','قرار HR']],rows.slice(0,300).map(function(s){var p=TMEngine.serialToYMD(s.pm);return [TMX_MON[p.m-1]+'-'+String(p.y).slice(2),s.code,s.name,s.dept,s.attended,s.absent,s.latePen,s.earlyPen,s.absPen,s.punchPen||0,s.propAfter,s.hrDecision==null?'':s.hrDecision+(s.manual?' *':'')]}),{num:[4,5,6,7,8,9,10,11],cap:300,act:function(r){var s=rows.filter(function(x){return String(x.code)===String(r[1])&&TMX_MON[TMEngine.serialToYMD(x.pm).m-1]+'-'+String(TMEngine.serialToYMD(x.pm).y).slice(2)===r[0]})[0];if(!s)return '';var k=tmxPenKey(s.code,s.pm);return '<button class="mini" data-act="tmx-pen-edit" data-k="'+esc(k)+'">'+L('تعديل','Edit')+'</button> <button class="mini" data-act="tmx-pen-del" data-k="'+esc(k)+'">'+L('حذف','Remove')+'</button>'+(TMX.penEdits&&TMX.penEdits[k]?' <button class="mini" data-act="tmx-pen-clear" data-k="'+esc(k)+'">'+L('إلغاء القرار','Undo decision')+'</button>':'')}});
   h+='<section class="card">'+t.html+(rows.length>300?'<p class="note">'+L('يظهر أول 300 من '+rows.length+'.','Showing the first 300 of '+rows.length+'.')+'</p>':'')+'</section>';
   var det=P.detail.filter(function(r){return !sel||String(r.pm)===String(sel)});
-  h+='<h3 class="dh">'+L('تفاصيل المخالفات','Violation details')+' ('+det.length+')</h3><section class="card">'+table([L('التاريخ','Date'),L('الكود','Emp Code'),L('الاسم','Name'),L('الحادثة','Incident'),L('دقائق','Minutes'),L('التكرار','Occurrence'),L('القاعدة','Rule Applied'),L('الجزاء (يوم)','Penalty (days)'),L('الحالة','Status')],det.slice(0,300).map(function(r){return [tmxD(r.d),r.code,r.name,r.inc,r.mins==null?'':r.mins,r.occ==null?'':r.occ,r.rule,r.pen,r.stt]}),{num:[4,5,7],cap:300}).html+'</section>';
+  h+='<h3 class="dh">'+L('تفاصيل المخالفات','Violation details')+' ('+det.length+')</h3><section class="card">'+table([L('التاريخ','Date'),L('الكود','Emp Code'),L('الاسم','Name'),L('الحادثة','Incident'),L('دقائق','Minutes'),L('التكرار','Occurrence'),L('القاعدة','Rule Applied'),L('الجزاء (يوم)','Penalty (days)'),L('الحالة','Status')],det.slice(0,300).map(function(r){return [tmxD(r.d),r.code,r.name,r.inc,r.mins==null?'':r.mins,r.occ==null?'':r.occ,r.rule,r.pen,r.stt]}),{num:[4,5,7],cap:300,act:function(r){if(!tmxPenReg())return '';var kind=/^Late \|/.test(r[3])?'L':/^Early leave/.test(r[3])?'E':'';if(!kind||r[8]==='Excused')return '';var raw=det.filter(function(x){return String(x.code)===String(r[1])&&tmxD(x.d)===r[0]&&x.inc===r[3]})[0];if(!raw)return '';var key=raw.code+'|'+raw.d+'|'+kind,on=!!tmxPenDisMap()[key];return '<button class="mini'+(on?' ebtn':'')+'" data-act="tmx-pen-dis" data-k="'+esc(key)+'">'+(on?L('عُطّل العمل ✔','Work disrupted ✔'):L('بدون تعطيل','No disruption'))+'</button>'}}).html+'</section>';
   return h}
 /* ---------- penalty decisions by HR: edit, add and remove the days of an employee-month ---------- */
 /* The rule proposal stays in the sheet; an HR decision (column S of Payroll Summary) replaces it, with the reason in column Y. */
@@ -18490,7 +18523,7 @@ function hraAct(a,el){
   else if(a==='hra-aclear'){HRA.editCode='';render()}}
 function hraSteps(r){var st=r.Steps||[];if(st.length<2)return '';var lb={manager:['المدير','Manager'],depthead:['مدير الإدارة','Dept head'],hr:['HR','HR'],hrmanager:['مدير HR','HR manager'],plant:['مدير المصنع','Plant manager']},ic={done:'\u2713 ',current:'\u23F3 ',rejected:'\u2717 ',next:'',skipped:''};
   return '<div style="color:var(--muted);font-size:11px;white-space:normal;margin-top:2px">'+st.map(function(x){var m=lb[x.lv]||[x.lv,x.lv];return esc(ic[x.state]+L(m[0],m[1])+(x.nameAr?' ('+(LANG==='ar'?x.nameAr:x.nameEn||x.nameAr)+')':'')+(x.forAr?L(' بالنيابة',' on behalf'):''))}).join(' ← ')+'</div>'}
-function hraAcWhat(d){var t=HRA_AC_TYPE[d.ActionType],s=HRA_AC_SUB[d.ActionSub],u=HRA_AC_UNIT[d.ActionSub],v=d.ActionValue;return (t?L(t[0],t[1]):d.ActionType)+(s&&d.ActionSub!=='Warning'&&d.ActionSub!=='Referral'?' · '+L(s[0],s[1]):'')+(v!==''&&v!=null&&u?' · '+(v==0.25?L('ربع','1/4'):v==0.5?L('نص','1/2'):v)+' '+L(u[0],u[1]):'')}
+function hraAcWhat(d){var t=HRA_AC_TYPE[d.ActionType],s=HRA_AC_SUB[d.ActionSub],u=HRA_AC_UNIT[d.ActionSub],v=d.ActionValue;return (t?L(t[0],t[1]):d.ActionType)+(s&&d.ActionSub!=='Warning'&&d.ActionSub!=='Referral'?' · '+L(s[0],s[1]):'')+(v!==''&&v!=null&&u?' · '+(v==0.25?L('ربع','1/4'):v==0.5?L('نص','1/2'):v)+' '+L(u[0],u[1]):'')+(d.ViolationNo?' · '+L('مخالفة رقم ','Violation no. ')+d.ViolationNo+(d.Occurrence?' · '+L('المرة ','occurrence ')+d.Occurrence:''):'')}
 function hraAcFiles(r,d){if(r.Attachments&&r.Attachments.length)return r.Attachments;var a=d&&d.Attachments;if(Array.isArray(a))return a;try{a=JSON.parse(a||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
 function hraAcDetails(r,d){var att=hraAcFiles(r,d);
   return '<b>'+esc(hraAcWhat(d))+'</b><div style="font-size:12px">'+esc(L('الموظف: ','Employee: ')+(d.TargetName||'')+' · '+(d.TargetCode||''))+'</div><div style="color:var(--muted);font-size:11px">'+esc(L('الواقعة ','Incident ')+fdt(d.IncidentDate).slice(0,10)+(d.ActionType==='Penalty'?' · '+(d.InvestigationMode==='oral'?L('تحقيق شفهي','oral investigation'):L('تحقيق كتابي','written investigation'))+' '+fdt(d.InvestigationDate).slice(0,10):'')+(Number(d.SuspensionDays)?' · '+L('وقف احتياطي ','suspension ')+d.SuspensionDays+L(' يوم',' days'):''))+'</div><div style="color:var(--muted);font-size:11px;white-space:normal">'+esc(d.Details||'')+'</div>'+
