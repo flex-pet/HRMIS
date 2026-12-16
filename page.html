@@ -6486,8 +6486,14 @@ function favToggle(v){v=String(v);var a=favRaw(),k=a.indexOf(v);if(k>=0)a.splice
 function favStar(v){var on=favHas(v);return '<span class="fav-st'+(on?' on':'')+'" data-favv="'+esc(v)+'" role="button" title="'+esc(on?L('شيل من المفضلة','Remove from favorites'):L('ضيف للمفضلة','Add to favorites'))+'">'+FAV_STAR+'</span>'}
 function favCardHtml(){var it=favItems();
  if(!it.length)return '<section class="app-card fav-card"><h3><span class="fav-h">'+FAV_STAR+'</span>'+esc(L('المفضلة','Favorites'))+'</h3><div class="fav-empty">'+esc(L('دوس ☆ جنب أي شاشة عشان تضيفها هنا','Tap ☆ next to any screen to add it here'))+'</div></section>';
- return '<section class="app-card fav-card"><h3><span class="fav-h">'+FAV_STAR+'</span>'+esc(L('المفضلة','Favorites'))+'<span class="fav-tip">'+esc(L('اسحب لتغيير الترتيب','Drag to reorder'))+'</span></h3><div class="fav-items">'+
-  it.map(function(x){return '<button type="button" class="fav-chip" draggable="true" data-act="nav" data-v="'+esc(x[0])+'" data-favd="'+esc(x[0])+'"><span class="ic">'+x[2]+'</span><span>'+esc(x[1])+'</span>'+favStar(x[0])+'</button>'}).join('')+'</div></section>'}
+ return '<section class="app-card fav-card"><h3><span class="fav-h">'+FAV_STAR+'</span>'+esc(L('المفضلة','Favorites'))+'<span class="fav-tip">'+esc(L('اسحب لتغيير الترتيب','Drag to reorder'))+'</span></h3><div class="fav-sc"><button type="button" class="fav-arr l" data-favarr="-1" aria-label="left"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="fav-items">'+
+  it.map(function(x){return '<button type="button" class="fav-chip" draggable="true" data-act="nav" data-v="'+esc(x[0])+'" data-favd="'+esc(x[0])+'"><span class="ic">'+x[2]+'</span><span>'+esc(x[1])+'</span>'+favStar(x[0])+'</button>'}).join('')+'</div><button type="button" class="fav-arr r" data-favarr="1" aria-label="right"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></section>'}
+/* favorites row: arrows scroll left/right; shown only while there is more to see */
+function favArrows(){document.querySelectorAll('.fav-sc').forEach(function(w){var it=w.querySelector('.fav-items');if(!it)return;var max=it.scrollWidth-it.clientWidth,x=it.scrollLeft;var rtl=getComputedStyle(it).direction==='rtl';var left=rtl?(max+x):x,right=rtl?(-x):(max-x);w.classList.toggle('can-l',left>2&&max>2);w.classList.toggle('can-r',right>2&&max>2)})}
+document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-favarr]');if(!b)return;ev.preventDefault();ev.stopPropagation();var it=b.parentNode.querySelector('.fav-items');if(it)it.scrollBy({left:(+b.getAttribute('data-favarr'))*Math.max(120,it.clientWidth*0.7),behavior:'smooth'})},true);
+document.addEventListener('scroll',function(ev){if(ev.target&&ev.target.classList&&ev.target.classList.contains('fav-items'))favArrows()},true);
+window.addEventListener('resize',function(){setTimeout(favArrows,50)});
+try{new MutationObserver(function(){setTimeout(favArrows,30)}).observe(document.body,{childList:true,subtree:true})}catch(_fa){}
 function favNavHtml(){var it=favItems();if(!it.length)return '';var cur=STATE.view;try{cur=navCurOf(STATE.view)}catch(e){}var open=NAV_OPEN_GROUP==='fav';
  return '<section class="nav-group nav-fav'+(open?' open':'')+(it.some(function(d){return cur===d[0]})?' grp-active':'')+'" data-nav-group="fav"><button type="button" class="nav-group-toggle" data-act="nav-group-toggle" data-g="fav" aria-expanded="'+(open?'true':'false')+'"><span class="app-gic" style="--gc:#F59E0B"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9z" fill="#FBBF24" stroke="#F59E0B" stroke-width="1.5" stroke-linejoin="round"/></svg></span><span class="ngt-t">'+esc(L('المفضلة','Favorites'))+'</span><span class="nav-chevron" aria-hidden="true">›</span></button>'+
   '<div class="nav-group-items"'+(open?'':' hidden')+'>'+it.map(function(d){return '<button class="nav'+(cur===d[0]?' on':'')+'" data-act="nav" data-v="'+esc(d[0])+'"><span class="ic">'+d[2]+'</span><span>'+esc(d[1])+'</span></button>'}).join('')+'</div></section>'}
@@ -21467,6 +21473,15 @@ html.nav-drawer #side .nav-group-items{background:rgba(6,20,40,.96)!important}
 .fav-chip{font-size:11px;gap:4px;padding-block:2px;padding-inline:6px 20px;border-radius:6px;line-height:1.4}
 .fav-chip .ic,.fav-chip .ic svg{width:12px;height:12px}
 .fav-chip .fav-st{inset-inline-end:3px;padding:1px}.fav-chip .fav-st svg{width:11px;height:11px}
+/* favorites: one swipeable row with side arrows (same buttons) */
+.fav-sc{position:relative}
+.fav-sc .fav-items{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none;padding:3px 2px;overscroll-behavior-inline:contain}
+.fav-sc .fav-items::-webkit-scrollbar{display:none}
+.fav-sc .fav-chip{flex:0 0 auto;white-space:nowrap}
+.fav-arr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink,#1F3864);display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18);padding:0}
+.fav-arr.l{left:-6px}.fav-arr.r{right:-6px}.fav-arr:hover{border-color:var(--brand2,#0f766e);color:var(--brand2,#0f766e)}
+.fav-sc.can-l .fav-arr.l,.fav-sc.can-r .fav-arr.r{display:inline-flex}
+[data-theme="dark"] .fav-arr{color:#F5E6C8}
 /* phones: form fields never wider than the screen */
 #main .banner{overflow-wrap:anywhere}
 @media (max-width:700px){#main input:not([type=checkbox]):not([type=radio]),#main select,#main textarea{max-width:100%!important;min-width:0!important;box-sizing:border-box}#main .tw,#main .table-wrap{max-width:100%;overflow-x:auto!important}}
