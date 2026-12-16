@@ -5686,9 +5686,9 @@ function navSecs(){if(!NAV_SECS_LAST){try{navHtml()}catch(e){}}return NAV_SECS_L
 function navCurOf(v){if(v==='emp'||v==='empdq'||v==='life'||v==='separate'||v==='efile'||v==='docs')return 'emps';if(v==='att')return 'tmx';if(v==='candview')return (typeof CANDV!=='undefined'&&CANDV.back)||'cand';if(v==='reqCands')return 'rec';if(v==='empnew'||v==='probationSuccess'||v==='req'||v==='audit')return 'emps';if(v==='shift')return 'tmx';if(v==='appraisal')return 'pms';if(v==='recEval')return 'rec';return v}
 function navFind(v){var c=navCurOf(v),out=null;navSecs().forEach(function(sc){sc.items.forEach(function(it){if(!out&&it[0]===c)out={sec:sc,item:it}})});return out}
 /* keeps the floating breadcrumb right under the top bar (whatever its height) */
-(function(){var t=0;function fit(){t=0;try{var h=document.querySelector('header.top'),v=0;if(h){var cs=getComputedStyle(h);if(cs.position==='fixed'||cs.position==='sticky'){var r=h.getBoundingClientRect();v=Math.max(0,Math.round(r.bottom))}}document.documentElement.style.setProperty('--crumbTop',(v?v+6:6)+'px')}catch(e){}}
-function q(){if(!t)t=requestAnimationFrame(fit)}
-window.addEventListener('scroll',q,{passive:true});window.addEventListener('resize',q);document.addEventListener('click',function(){setTimeout(q,60)});setTimeout(fit,300);setInterval(fit,2500)})();
+(function(){var tm=0,last=-1;function fit(){tm=0;try{var h=document.querySelector('header.top'),v=0;if(h){var cs=getComputedStyle(h);if(cs.position==='fixed'||cs.position==='sticky'){v=Math.max(0,Math.round(h.getBoundingClientRect().bottom))}}var n=(v?v+6:6);if(Math.abs(n-last)>3){last=n;document.documentElement.style.setProperty('--crumbTop',n+'px')}}catch(e){}}
+function q(){clearTimeout(tm);tm=setTimeout(fit,300)}   /* only after scrolling stops, so the bar never moves while the page is moving */
+window.addEventListener('scroll',q,{passive:true});window.addEventListener('resize',q);setTimeout(fit,300);setTimeout(fit,1500)})();
 function crumbHtml(){
   var v=STATE.view;if(v==='home')return '';
   var f=navFind(v);if(!f)return '';
