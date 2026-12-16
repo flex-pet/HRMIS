@@ -381,6 +381,11 @@ td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
 .det .bd{padding:0 16px 14px}
 .det .hint{color:var(--muted);font-size:12px;margin:0 0 8px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+/* unified spacing: card title row (title + action button) always keeps the same gap before what follows */
+.card>div:has(>h3),.card>div:has(>h2){margin-bottom:14px}
+.card>div:has(>h3)>h3,.card>div:has(>h2)>h2{margin:0}
+.card .kpis{margin-bottom:14px}.card .formgrid{margin-bottom:14px}.card .filters{margin-bottom:14px}
+.card>p.sub{margin:0 0 14px}
 .fl{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 14px;cursor:pointer;font-size:13px}
 .fl.on{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
 select{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
