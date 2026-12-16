@@ -1514,6 +1514,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
               <select id="acType"><option value="Penalty">جزاء | Penalty</option><option value="Reward">مكافأة | Reward</option><option value="Warning">تنبيه | Warning</option><option value="Investigation">إحالة للتحقيق | Referral to investigation</option></select></div>
             <div><label for="acInc"><span class="bi"><span class="a">تاريخ الواقعة</span><span class="e">Incident date</span></span></label><input type="date" id="acInc"></div>
           </div>
+          <div id="acVioBox" class="hidden"><label for="acVio"><span class="bi"><span class="a">المخالفة (لائحة الجزاءات – قانون العمل 14 لسنة 2025)</span><span class="e">Violation (penalty regulation – Labour Law 14/2025)</span></span></label><select id="acVio"></select><p class="small" id="acVioHint"></p></div>
           <div id="acSubBox"><label for="acSub" id="acSubLbl"></label><select id="acSub"></select></div>
           <div id="acValBox" class="hidden"><label for="acVal" id="acValLbl"></label><select id="acVal"></select><input type="number" id="acMoney" min="1" step="1" class="hidden"></div>
           <div id="acInvBox" class="row2">
@@ -3168,16 +3169,59 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   /* HR actions: penalties per Egyptian Labour Law 14/2025 (Art. 139), rewards, warnings, referral to investigation */
   var AC_UNIT = { days: ['يوم', 'day(s)'], months: ['شهر', 'month(s)'], percent: ['% من العلاوة', '% of the increment'], EGP: ['جنيه', 'EGP'] };
   var AC_TYPE = { Penalty: ['جزاء', 'Penalty'], Reward: ['مكافأة', 'Reward'], Warning: ['تنبيه', 'Warning'], Investigation: ['إحالة للتحقيق', 'Referral to investigation'] };
+  var AC_OCC = 0, AC_OCC_SEQ = 0;
+  function acViol() { var id = $('acVio') && $('acVio').value; if (!id) return null; var l = acOpts().violations || []; for (var i = 0; i < l.length; i++) if (l[i][0] === id) return l[i]; return null; }
+  function acMaxCode() { var v = acViol(); return v ? v[4][Math.min(Math.max(AC_OCC, 1), 4) - 1] : null; }
+  var AC_VRANK = { W: 0, H: 6, D: 7, X: 8 };
+  function acRank(c) { return typeof c === 'number' ? c : AC_VRANK[c]; }
+  function acCodeOf(key, val) { return key === 'WrittenWarning' ? 'W' : key === 'Deduction' ? Number(val) : key === 'WithholdIncrement' && Number(val) === 50 ? 'H' : key === 'Demotion' ? 'D' : key === 'DismissalRequest' ? 'X' : null; }
+  function acPenTxt(c) { return c === 'W' ? L('إنذار كتابي', 'Written warning') : c === 'H' ? L('الحرمان من نصف العلاوة', 'Deprive half of the increment') : c === 'D' ? L('الخفض إلى الوظيفة الأدنى مباشرة', 'Demotion to the next lower job') : c === 'X' ? L('الإحالة للمحكمة العمالية للفصل', 'Referral to the labour court for dismissal') : acValText(c, 'days') + ' ' + L('خصم', 'deduction'); }
+  /* only the penalties the regulation allows for this violation and occurrence (up to the maximum) */
+  function acAllowedVals(it) {
+    var mx = acMaxCode(); if (mx == null) return it.values || [];
+    var vals = it.key === 'WithholdIncrement' ? [50] : (it.values || []);
+    if (!vals.length) { var c0 = acCodeOf(it.key, 0); return c0 != null && acRank(c0) <= acRank(mx) ? [] : null; }
+    return vals.filter(function (v) { var c = acCodeOf(it.key, v); return c != null && acRank(c) <= acRank(mx); });
+  }
+  function acVioFill() {
+    var o = acOpts(), l = o.violations || [], g = o.violGroups || {}, h = '<option value="">' + esc(L('— جزاء حر (بدون مخالفة محددة) —', '— Free penalty (no listed violation) —')) + '</option>';
+    for (var gi = 1; gi <= 5; gi++) {
+      var items = l.filter(function (x) { return x[1] === gi; }); if (!items.length) continue;
+      h += '<optgroup label="' + esc(g[gi] ? pair(g[gi].ar, g[gi].en) : String(gi)) + '">' + items.map(function (x) { var nm = /^\d+/.exec(x[0])[0] + (/[a-z]$/.test(x[0]) ? ' (' + x[0].slice(-1) + ')' : ''); return '<option value="' + esc(x[0]) + '">' + esc(nm + ' – ' + pair(x[2], x[3])) + '</option>'; }).join('') + '</optgroup>';
+    }
+    var cur = $('acVio').value; $('acVio').innerHTML = h; if (cur) $('acVio').value = cur;
+  }
+  function acOccFetch() {
+    var v = acViol(), seq = ++AC_OCC_SEQ;
+    if (!v || $('acType').value !== 'Penalty') { AC_OCC = 0; acVioHintRender(); return; }
+    if (!$('acEmp').value || !$('acInc').value) { AC_OCC = 1; acVioHintRender(); acRender(); return; }
+    api('actionOccur', { target: $('acEmp').value, violation: v[0], incidentDate: $('acInc').value, skipReq: state.mEditing ? state.mEditing.reqId : '' }).then(function (j) {
+      if (seq !== AC_OCC_SEQ) return; AC_OCC = j.occurrence || 1; acVioHintRender(); acRender(null, null, true);
+    }).catch(function () { if (seq !== AC_OCC_SEQ) return; AC_OCC = 1; acVioHintRender(); acRender(null, null, true); });
+  }
+  function acVioHintRender() {
+    var v = acViol(), el = $('acVioHint'); if (!v || !AC_OCC) { el.textContent = ''; return; }
+    var ord = [L('الأولى', '1st'), L('الثانية', '2nd'), L('الثالثة', '3rd'), L('الرابعة فأكثر', '4th or more')];
+    el.textContent = pickBi('المرة ' + L('رقم', 'no.') + ' ' + AC_OCC + ' (' + ord[AC_OCC - 1] + ') في نفس الشهر · الحد الأقصى للجزاء: ' + acPenTxt(v[4][AC_OCC - 1]) + ' | Occurrence no. ' + AC_OCC + ' in the same month · maximum penalty: ' + acPenTxt(v[4][AC_OCC - 1]));
+  }
   function acOpts() { return (state.mgrOpt && state.mgrOpt.actions) || { penalties: [], rewards: [], monthMax: 5 }; }
   function acItem() { var t = $('acType').value, list = t === 'Penalty' ? acOpts().penalties : t === 'Reward' ? acOpts().rewards : []; return list.filter(function (x) { return x.key === $('acSub').value; })[0] || null; }
   function acValText(v, unit) { var u = AC_UNIT[unit]; var n = v === 0.25 ? L('ربع', '1/4') : v === 0.5 ? L('نص', '1/2') : String(v); return n + (u ? ' ' + pair(u[0], u[1]) : ''); }
-  function acRender(keepSub, keepVal) {
+  function acRender(keepSub, keepVal, suggest) {
     var t = $('acType').value, list = t === 'Penalty' ? acOpts().penalties : t === 'Reward' ? acOpts().rewards : [];
+    $('acVioBox').classList.toggle('hidden', t !== 'Penalty' || !(acOpts().violations || []).length);
+    if (t === 'Penalty' && !$('acVio').options.length && (acOpts().violations || []).length) acVioFill();
+    if (t !== 'Penalty') $('acVio').value = '';
+    if (t === 'Penalty' && acViol()) list = list.filter(function (x) { var a = acAllowedVals(x); return a !== null && (a.length || !(x.values && x.values.length)); });
     $('acSubBox').classList.toggle('hidden', !list.length);
     $('acSubLbl').innerHTML = t === 'Penalty' ? bi('الجزاء (المادة 139)', 'Penalty (Art. 139)') : bi('نوع المكافأة', 'Reward type');
     var cur = keepSub || $('acSub').value;
     $('acSub').innerHTML = list.map(function (x) { return '<option value="' + esc(x.key) + '">' + esc(pair(x.ar, x.en)) + '</option>'; }).join('');
     if (cur && list.some(function (x) { return x.key === cur; })) $('acSub').value = cur;
+    if (suggest && t === 'Penalty' && acViol()) {
+      var mx = acMaxCode(), sk = mx === 'W' ? 'WrittenWarning' : mx === 'H' ? 'WithholdIncrement' : mx === 'D' ? 'Demotion' : mx === 'X' ? 'DismissalRequest' : 'Deduction';
+      if (list.some(function (x) { return x.key === sk; })) { $('acSub').value = sk; keepVal = typeof mx === 'number' ? mx : sk === 'WithholdIncrement' ? 50 : keepVal; }
+    }
     acRenderVal(keepVal);
   }
   function acRenderVal(keepVal) {
@@ -3187,8 +3231,9 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     $('acVal').classList.toggle('hidden', !!money); $('acMoney').classList.toggle('hidden', !money);
     if (hasVals) {
       var cur = keepVal != null ? String(keepVal) : $('acVal').value;
-      $('acVal').innerHTML = it.values.map(function (v) { return '<option value="' + v + '">' + esc(acValText(v, it.unit)) + '</option>'; }).join('');
-      if (cur && it.values.map(String).indexOf(cur) >= 0) $('acVal').value = cur;
+      var allowed = acViol() ? acAllowedVals(it) : it.values;
+      $('acVal').innerHTML = (allowed && allowed.length ? allowed : it.values).map(function (v) { return '<option value="' + v + '">' + esc(acValText(v, it.unit)) + '</option>'; }).join('');
+      if (cur && $('acVal').querySelector('option[value="' + cur + '"]')) $('acVal').value = cur;
     }
     if (money && keepVal != null) $('acMoney').value = keepVal;
     $('acValLbl').innerHTML = money ? bi('المبلغ (جنيه)', 'Amount (EGP)') : it && it.unit === 'days' ? bi('عدد الأيام', 'Days') : it && it.unit === 'months' ? bi('المدة (شهور)', 'Duration (months)') : bi('النسبة', 'Percentage');
@@ -3205,7 +3250,10 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     else if (t === 'Investigation') h = 'التحقيق يبدأ خلال 7 أيام من اكتشاف المخالفة (المادة 141). الوقف الاحتياطي لحد 60 يوم بأجر كامل (المادة 145). | The investigation starts within 7 days of discovering the violation (Art. 141). Precautionary suspension up to 60 days with full pay (Art. 145).';
     $('acHint').textContent = h ? pickBi(h) : ''; $('acHint').classList.toggle('hidden', !h);
   }
-  $('acType').addEventListener('change', function () { acRender(); });
+  $('acType').addEventListener('change', function () { acRender(); acOccFetch(); });
+  $('acVio').addEventListener('change', function () { acOccFetch(); acRender(null, null, true); });
+  $('acEmp').addEventListener('change', acOccFetch);
+  $('acInc').addEventListener('change', acOccFetch);
   $('acSub').addEventListener('change', function () { acRenderVal(); });
   $('acVal').addEventListener('change', function () { acRenderVal(); });
   function uploadAction(reqId) {
@@ -3286,6 +3334,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var what = it ? pair(it.ar, it.en) + (r.ActionValue !== '' && r.ActionValue != null ? ' · ' + (it.key === 'Money' ? r.ActionValue + ' ' + L('جنيه', 'EGP') : acValText(Number(r.ActionValue), it.unit)) : '') : '';
     var h = '<div class="meta">' + esc(L('الموظف', 'Employee') + ': ' + (r.TargetName || '') + ' · ' + (r.TargetCode || '')) + '</div>';
     if (what) h += '<div class="meta">' + esc(what) + '</div>';
+    if (r.ViolationNo) { var vl = (o.violations || []).filter(function (x) { return x[0] === r.ViolationNo; })[0]; if (vl) h += '<div class="meta">' + esc(L('المخالفة', 'Violation') + ' ' + r.ViolationNo + ': ' + pair(vl[2], vl[3]) + (r.Occurrence ? ' · ' + L('المرة', 'occurrence') + ' ' + r.Occurrence : '')) + '</div>'; }
     h += '<div class="meta">' + esc(L('تاريخ الواقعة', 'Incident date') + ': ' + dmy(r.IncidentDate)) + '</div>';
     if (r.ActionType === 'Penalty') h += '<div class="meta">' + esc((r.InvestigationMode === 'oral' ? L('تحقيق شفهي', 'Oral investigation') : L('تحقيق كتابي', 'Written investigation')) + ' · ' + L('انتهى', 'ended') + ' ' + dmy(r.InvestigationDate)) + '</div>';
     if (r.ActionType === 'Investigation' && Number(r.SuspensionDays)) h += '<div class="meta">' + esc(L('وقف احتياطي بأجر كامل', 'Precautionary suspension with full pay') + ': ' + r.SuspensionDays + ' ' + L('يوم', 'days')) + '</div>';
@@ -3358,6 +3407,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         if (idx >= 0 && r.Reason) $('hReason').value = r.Reason;
       } else if (r.Kind === 'Action') {
         $('acEmp').value = r.TargetCode || ''; $('acType').value = r.ActionType || 'Penalty'; $('acInc').value = r.IncidentDate || '';
+        acRender(); if (r.ViolationNo) { acVioFill(); $('acVio').value = r.ViolationNo; AC_OCC = Number(r.Occurrence) || 1; acVioHintRender(); }
         acRender(r.ActionSub, r.ActionValue);
         if (r.ActionType === 'Penalty') { $('acInvMode').value = r.InvestigationMode || 'written'; $('acInvDate').value = r.InvestigationDate || ''; }
         if (r.ActionType === 'Investigation') $('acSusp').value = r.SuspensionDays || 0;
@@ -3404,6 +3454,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         if (ai && ai.key === 'Money' && !(q.actionValue > 0)) { msg($('mMsg'), 'اكتب مبلغ المكافأة | Enter the reward amount', 'err'); return; }
       }
       if (q.actionType === 'Penalty') {
+        if ($('acVio').value) q.violation = $('acVio').value;
         q.investigationMode = $('acInvMode').value; q.investigationDate = $('acInvDate').value;
         if (!q.investigationDate) { msg($('mMsg'), 'اختار تاريخ انتهاء التحقيق | Choose the investigation end date', 'err'); return; }
         if (q.investigationDate < q.incidentDate) { msg($('mMsg'), 'تاريخ التحقيق قبل تاريخ الواقعة | The investigation date is before the incident date', 'err'); return; }
@@ -3432,7 +3483,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       var gl = j.step && j.step !== 'manager' ? WF_LBL[j.step] : null; msg($('mMsg'), j.goesTo === 'hr' ? 'تم إرسال الطلب إلى HR | Sent to HR' : (gl ? 'تم إرسال الطلب لـ ' + gl[0] + ' | Sent to the ' + gl[1] : 'تم إرسال الطلب لمديرك المباشر | Sent to your direct manager'), 'ok');
       $('mDetails').value = ''; $('hPosNew').value = '';
       $('oEmps').querySelectorAll('input').forEach(function (x) { x.checked = false; });
-      if (k === 'Action') { $('acEmp').value = ''; $('acInc').value = ''; $('acInvDate').value = ''; $('acSusp').value = 0; $('acMoney').value = ''; }
+      if (k === 'Action') { $('acVio').value = ''; AC_OCC = 0; acVioHintRender(); $('acEmp').value = ''; $('acInc').value = ''; $('acInvDate').value = ''; $('acSusp').value = 0; $('acMoney').value = ''; }
       loadMgrLists();
     }).catch(function (e) { if (e && e.shown) return; if (!handleError(e)) msg($('mMsg'), e.message, 'err'); })
       .then(function () { $('mSubmit').disabled = false; });
