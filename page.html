@@ -10605,6 +10605,7 @@ async function empwSeedPhoneNumbers(){
   return {count:seeded,backup:backup};
 }
 function empwHeaderCols(xml,sst){var map={};for(var i=0;i<60;i++){var col=twrCol(i),t=mpeCellText(xml,sst,col,2);if(t!=null&&String(t).trim()!=='')map[String(t).replace(/\s+/g,' ').trim()]=col}return map}
+function empwEnsureRow(xml,n){if(new RegExp('<row r="'+n+'"[\\s>/]').test(xml))return xml;var re=/<row r="(\d+)"/g,m,at=-1;while((m=re.exec(xml))){if(+m[1]>n){at=m.index;break}}var tag='<row r="'+n+'"></row>';if(at>=0)return xml.slice(0,at)+tag+xml.slice(at);var e=xml.lastIndexOf('</sheetData>');return e>=0?xml.slice(0,e)+tag+xml.slice(e):xml}
 function empwSetCell(xml,col,row,val){
   var m=new RegExp('<c r="'+col+row+'"([^>]*?)(?:/>|>)').exec(xml),type=m&&/ t="(s|inlineStr|str)"/.test(m[1]);
   if(type||!/^\d+$/.test(String(val)))return tmxStrCell(xml,col,row,String(val));
@@ -10658,6 +10659,16 @@ async function empWriteFile(entries){
   plan.forEach(function(p){xml=['PhoneNumber','MaritalStatus','Address','University','Qualification','Specialization','GraduationYear'].indexOf(p.field)>=0?tmxStrCell(xml,p.col,p.row,String(p.val)):empwSetCell(xml,p.col,p.row,p.val)});
   var bak='';if(HR_BACKUP){bak=fi.name.replace(/(\.[^.]+)$/,'.bak-'+tmxStamp2()+'$1');var bh=await bakHandle(dir,bak),bw=await bh.createWritable();await bw.write(bytes);await bw.close()}
   zip.file(path,xml,{createFolders:false});
+  /* the Arabic name is read from the Settings dictionary (ET English -> EU Arabic) first, so a changed Arabic name must be written there too, or the old one comes back */
+  var arPlan=plan.filter(function(p){return p.field==='NameAr'});
+  if(arPlan.length){
+    var spath=await mpeSheetPath(zip,'Settings'),sx=await zip.file(spath).async('string');
+    arPlan.forEach(function(p){
+      var nmP=plan.filter(function(q){return q.code===p.code&&q.field==='Name'})[0],enName=String(nmP?nmP.val:(mpeCellText(xml,sst,hc['Name']||'B',p.row)||'')).trim();if(!enName)return;
+      var lastRow=1,rr=/<row r="(\d+)"/g,mm;while((mm=rr.exec(sx)))lastRow=Math.max(lastRow,+mm[1]);
+      var hit=0,lastET=1;for(var r=2;r<=lastRow;r++){var k=mpeCellText(sx,sst,'ET',r);if(k!=null&&String(k).trim()!==''){lastET=r;if(!hit&&mpeNorm(k)===mpeNorm(enName))hit=r}}
+      var rw=hit||lastET+1;sx=empwEnsureRow(sx,rw);if(!hit)sx=tmxStrCell(sx,'ET',rw,enName);sx=tmxStrCell(sx,'EU',rw,String(p.val))});
+    zip.file(spath,sx,{createFolders:false})}
   var wbx=await zip.file('xl/workbook.xml').async('string');wbx=wbx.replace(/<calcPr\b([^>]*?)\/>/,function(mm,a){return /fullCalcOnLoad/.test(a)?mm:'<calcPr'+a+' fullCalcOnLoad="1"/>'});zip.file('xl/workbook.xml',wbx,{createFolders:false});
   await empwAuditAppend(zip,plan);
   var out=await zip.generateAsync({type:'uint8array',compression:'DEFLATE',compressionOptions:{level:6}});
