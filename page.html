@@ -590,6 +590,9 @@ select{background:var(--surface);border:1px solid var(--line);border-radius:8px;
 
 .crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12.5px;margin:-4px 0 12px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .crumbs a{color:var(--muted,#64748b);text-decoration:none}.crumbs a:hover{color:var(--brand2,#0f766e);text-decoration:underline}.crumbs b{font-weight:700}.crumbs .cs{opacity:.5}.crumbs .sp{flex:1}
+/* floating breadcrumb: stays under the top bar on every page while scrolling */
+.crumbs{position:sticky;top:var(--crumbTop,0px);z-index:40;background:color-mix(in srgb,var(--surface) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,23,43,.12)}
+html[data-theme="dark"] .crumbs{box-shadow:0 4px 14px rgba(0,0,0,.4)}
 .crumb-find{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--muted,#64748b);border-radius:8px;padding:4px 10px;font:inherit;font-size:12.5px;cursor:pointer}
 .crumb-find kbd{font-size:10.5px;border:1px solid var(--line);border-radius:4px;padding:0 4px;opacity:.8}
 .apps-wrap{max-width:1180px;margin:0 auto 22px}.apps-hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.apps-hd h2{margin:0;flex:1}
@@ -5682,6 +5685,10 @@ var NAV_SECS_LAST=null;
 function navSecs(){if(!NAV_SECS_LAST){try{navHtml()}catch(e){}}return NAV_SECS_LAST||[]}
 function navCurOf(v){if(v==='emp'||v==='empdq'||v==='life'||v==='separate'||v==='efile'||v==='docs')return 'emps';if(v==='att')return 'tmx';if(v==='candview')return (typeof CANDV!=='undefined'&&CANDV.back)||'cand';if(v==='reqCands')return 'rec';if(v==='empnew'||v==='probationSuccess'||v==='req'||v==='audit')return 'emps';if(v==='shift')return 'tmx';if(v==='appraisal')return 'pms';if(v==='recEval')return 'rec';return v}
 function navFind(v){var c=navCurOf(v),out=null;navSecs().forEach(function(sc){sc.items.forEach(function(it){if(!out&&it[0]===c)out={sec:sc,item:it}})});return out}
+/* keeps the floating breadcrumb right under the top bar (whatever its height) */
+(function(){var t=0;function fit(){t=0;try{var h=document.querySelector('header.top'),v=0;if(h){var cs=getComputedStyle(h);if(cs.position==='fixed'||cs.position==='sticky'){var r=h.getBoundingClientRect();v=Math.max(0,Math.round(r.bottom))}}document.documentElement.style.setProperty('--crumbTop',(v?v+6:6)+'px')}catch(e){}}
+function q(){if(!t)t=requestAnimationFrame(fit)}
+window.addEventListener('scroll',q,{passive:true});window.addEventListener('resize',q);document.addEventListener('click',function(){setTimeout(q,60)});setTimeout(fit,300);setInterval(fit,2500)})();
 function crumbHtml(){
   var v=STATE.view;if(v==='home')return '';
   var f=navFind(v);if(!f)return '';
