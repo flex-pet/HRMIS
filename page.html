@@ -4582,6 +4582,7 @@ document.addEventListener('click',function(ev){
   else if(a==='exec-export'){exportExecDashboard()}
   else if(a==='dqf'){STATE.dq[el.getAttribute('data-g')]=el.getAttribute('data-v');render()}
   else if(a==='xl'){exportTable(el.getAttribute('data-id'))}
+  else if(a==='al-emp-report'){try{var _r=alertsEmployeeReport();tmiToast(L('تم تنزيل التقرير: ','Report downloaded: ')+_r.emps+L(' موظف · ',' employees · ')+_r.cases+L(' حالة · ',' cases · ')+_r.nocode+L(' بدون كود',' without a code'),'ok')}catch(_e){alert(L('تعذّر إنشاء التقرير: ','Could not build the report: ')+String(_e&&_e.message||_e))}}
   else if(a==='xl-all'){exportAllReports()}
   else if(a==='export-root-pick'){chooseExportRoot()}
   else if(a==='suite-backup'){makeSuiteBackup()}
@@ -20810,6 +20811,35 @@ function vRep(){var h='<div style="display:flex;align-items:center;justify-conte
   h+='<details class="det" open style="margin-top:14px"><summary><span class="t">'+L('أدوات تقارير الحضور','Attendance report tools')+'</span><span class="cnt">'+WR_MENU.filter(function(it){return it[0]==='ATTENDANCE'}).length+'</span></summary><div class="bd">'+vWfReports('ATTENDANCE')+'</div></details>';
   return h;
 }
+/* Detailed report of the employees who have problems: one row per (employee + problem), a per-employee summary, and the cases that carry no employee code */
+function alertsEmployeeReport(){
+  var ar=LANG==='ar',tx=function(c){return typeof c==='string'?c:c[ar?1:0]},cl=function(v){return String(v==null?'':v).trim().replace(/\.0+$/,'')};
+  var sevNm={crit:L('عاجل','Critical'),warn:L('تحذير','Warning'),info:L('معلومة','Info'),hr:L('تنبيه HR','HR alert')},sevRank={crit:0,hr:1,warn:2,info:3};
+  var all=[],nocode=[];
+  function emp(code){var e=null;try{e=wfEmp(code)}catch(_e){}return e||{}}
+  ((STATE.model&&STATE.model.dq)||[]).forEach(function(it){
+    var cols=(it.cols||[]).map(tx),ci=-1,ni=-1,di=-1;
+    cols.forEach(function(c,i){var t=String(c).toLowerCase();if(ci<0&&/(^|\W)(emp(loyee)?\s*(code|no|id)|code|كود|الكود|رقم الموظف)(\W|$)/i.test(t))ci=i;if(ni<0&&/(^|\W)(name|الاسم|اسم)(\W|$)/i.test(t))ni=i;if(di<0&&/(dept|department|الإدارة|القسم)/i.test(t))di=i});
+    var ttl=it.title?it.title[ar?0:1]:'';
+    (it.rows||[]).forEach(function(r){r=r||[];var det=cols.map(function(c,i){return (i===ci||i===ni||i===di||r[i]===''||r[i]==null)?'':c+': '+r[i]}).filter(Boolean).join(' | ');
+      var code=ci>=0?cl(r[ci]):'';
+      if(code){var e=emp(code);all.push({code:code,name:(ni>=0&&r[ni])||e.name||'',dept:(di>=0&&r[di])||e.dept||'',src:L('فحص نظام: ','System check: ')+sysName(it.sys),issue:ttl,sev:it.sev,det:det,due:''})}
+      else nocode.push([sevNm[it.sev],sysName(it.sys),ttl,r.join(' | ')])});
+    if(!(it.rows||[]).length&&it.count)nocode.push([sevNm[it.sev],sysName(it.sys),ttl,String(it.count)])});
+  var hr=[];try{hr=hrAlertLoad().filter(function(x){return x.status!=='done'})}catch(_h){}
+  hr.forEach(function(x){var code=cl(x.employeeCode||x.code||'');if(!code){var m=/(?:^|\D)(\d{3,7})(?:\D|$)/.exec(String(x.employee||x.employeeName||''));if(m)code=m[1]}
+    if(code){var e=emp(code);all.push({code:code,name:x.employeeName||e.name||'',dept:e.dept||'',src:L('تنبيه HR','HR alert'),issue:String(x.title||''),sev:'hr',det:[x.type?L('النوع: ','Type: ')+x.type:'',x.owner?L('المسؤول: ','Owner: ')+x.owner:'',x.notes||''].filter(Boolean).join(' | '),due:x.dueDate||''})}
+    else nocode.push([sevNm.hr,'HR',String(x.title||''),[x.employee||x.employeeName||'',x.dueDate||''].filter(Boolean).join(' | ')])});
+  all.sort(function(a,b){var na=+a.code,nb=+b.code;if(!isNaN(na)&&!isNaN(nb)&&na!==nb)return na-nb;if(a.code!==b.code)return a.code<b.code?-1:1;return sevRank[a.sev]-sevRank[b.sev]});
+  var by={};all.forEach(function(r){var o=by[r.code]=by[r.code]||{code:r.code,name:r.name,dept:r.dept,n:0,crit:0,issues:{}};o.n++;if(r.sev==='crit')o.crit++;if(!o.name)o.name=r.name;if(!o.dept)o.dept=r.dept;o.issues[r.issue]=1});
+  var sum=Object.keys(by).map(function(k){return by[k]}).sort(function(a,b){return b.crit-a.crit||b.n-a.n});
+  var wb=XLSX.utils.book_new();
+  var s1=[[L('كود الموظف','Employee code'),L('الاسم','Name'),L('الإدارة','Department'),L('المصدر','Source'),L('المشكلة','Problem'),L('الشدة','Level'),L('التفاصيل','Details'),L('الموعد','Due date')]].concat(all.map(function(r){return [r.code,r.name,r.dept,r.src,r.issue,sevNm[r.sev],r.det,r.due]}));
+  var s2=[[L('كود الموظف','Employee code'),L('الاسم','Name'),L('الإدارة','Department'),L('عدد المشاكل','Problems'),L('منها عاجل','Critical'),L('المشاكل','Problem list')]].concat(sum.map(function(o){return [o.code,o.name,o.dept,o.n,o.crit,Object.keys(o.issues).join(' ; ')]}));
+  var s3=[[L('الشدة','Level'),L('النظام','System'),L('المشكلة','Problem'),L('التفاصيل','Details')]].concat(nocode);
+  [[s1,L('كل الحالات','All cases')],[s2,L('ملخص بالموظف','By employee')],[s3,L('بدون كود','No code')]].forEach(function(p){var ws=XLSX.utils.aoa_to_sheet(p[0]);ws['!cols']=p[0][0].map(function(_,i){return {wch:i>=3?36:18}});XLSX.utils.book_append_sheet(wb,ws,String(p[1]).slice(0,31))});
+  XLSX.writeFile(wb,'Alerts-by-employee.xlsx');
+  return {cases:all.length,emps:sum.length,nocode:nocode.length}}
 function vAlertsAll(tab){
   /* one page: a summary (a row per kind of alert with its count; clicking a row downloads the cases) + the two registers below */
   var arr=[];try{arr=hrAlertLoad()}catch(e){}
@@ -20830,7 +20860,7 @@ function vAlertsAll(tab){
     var cols=[L('الشدة','Level'),L('النظام','System'),L('التنبيه','Alert'),L('تفاصيل','Details')],data=[];
     items.forEach(function(it){var ttl=it.title?it.title[LANG==='ar'?0:1]:'';if(it.rows&&it.rows.length)it.rows.forEach(function(r){data.push([sevNm[sv],sysName(it.sys),ttl,(r||[]).join(' | ')])});else data.push([sevNm[sv],sysName(it.sys),ttl,it.count==null?'':String(it.count)])});
     addRow('dq',L('تنبيهات الأنظمة: ','System alerts: ')+sevNm[sv]+' ('+items.length+' '+L('فحص','checks')+')',cols,data,'system-alerts-'+sv,sv)});
-  var th='<section class="card"><h3 style="margin:0 0 4px">'+L('ملخص التنبيهات','Alerts summary')+'</h3><p class="sub" style="margin:0 0 8px">'+L('اضغط على أي صف لتنزيل تقرير Excel بالحالات.','Click any row to download an Excel report of its cases.')+'</p><div class="tw"><table><thead><tr><th>'+L('المجموعة','Group')+'</th><th>'+L('البند','Item')+'</th><th class="n">'+L('العدد','Count')+'</th><th></th></tr></thead><tbody>';
+  var th='<section class="card"><h3 style="margin:0 0 4px">'+L('ملخص التنبيهات','Alerts summary')+'</h3><p class="sub" style="margin:0 0 8px">'+L('اضغط على أي صف لتنزيل تقرير Excel بالحالات.','Click any row to download an Excel report of its cases.')+' <button class="mini ebtn" data-act="al-emp-report">'+L('تقرير تفصيلي بالموظفين','Detailed report by employee')+'</button></p><div class="tw"><table><thead><tr><th>'+L('المجموعة','Group')+'</th><th>'+L('البند','Item')+'</th><th class="n">'+L('العدد','Count')+'</th><th></th></tr></thead><tbody>';
   rows.forEach(function(r){var on=r.count>0;th+='<tr'+(on?' data-act="xl" data-id="'+r.id+'" style="cursor:pointer" title="'+esc(L('تنزيل التقرير','Download the report'))+'"':' style="opacity:.55"')+'><td>'+(r.grp==='hr'?L('المواعيد وتنبيهات HR','Due dates & HR alerts'):L('تنبيهات الأنظمة','System alerts'))+'</td><td>'+(r.sev?'<span class="sev '+r.sev+'">'+esc(r.label)+'</span>':esc(r.label))+'</td><td class="n"><b>'+fmt(r.count,0)+'</b></td><td>'+(on?'⬇ Excel':'')+'</td></tr>'});
   th+='</tbody></table></div></section>';
   var h='<h2>'+L('التنبيهات والمواعيد','Alerts & Due Dates')+'</h2>'+th;
