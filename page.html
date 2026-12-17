@@ -15840,7 +15840,7 @@ function tssRawCell(ctx,col,row){var t=mpeCellText(ctx.xml,ctx.sst,col,row);retu
 /* Bridge the Time Management workbook selected in Settings & Sources to the attendance engine.
    The general source loader stores its file handle in STATE.fh.tm (or in the selected folder),
    while the attendance engine historically kept a separate TMX.wb session. */
-async function tssEnsureAttendanceWorkbook(allowPermissionPrompt){
+async function tssEnsureAttendanceWorkbook(allowPermissionPrompt,light){
   var sourceName=STATE.model&&STATE.model.files&&STATE.model.files.tm&&STATE.model.files.tm.name||'';
   var matchesSource=function(x){return !!x&&(!sourceName||x.name===sourceName)};
   var h=STATE.fh&&STATE.fh.tm;
@@ -15859,6 +15859,9 @@ async function tssEnsureAttendanceWorkbook(allowPermissionPrompt){
     if(permission!=='granted')throw new Error(L('يحتاج المتصفح إلى إذن قراءة ملف Time Management. اضغط «تحديث» للسماح بالوصول أو اختر الملف مرة أخرى.','The browser needs permission to read the Time Management workbook. Click Reload to grant access or choose the file again.'));
   }
   var file=await h.getFile();
+  /* reading the Settings sheet needs only that sheet: do not parse the whole attendance workbook (raw log, daily rows...) and rebuild the engine when it is not needed */
+  if(light&&(!TMX.wb||(TMX.wb.file===h.name&&TMX.wb.mod===file.lastModified))){TSS.fh=h;TSS.file=file;return true}
+  TSS.fh=h;TSS.file=null;
   var workbook=await tmxLoadWorkbook(file);
   TMX.handle=h;TMX.saved=h;
   try{await tmxSaveHandle(h)}catch(e){}
@@ -15871,13 +15874,14 @@ async function tssEnsureAttendanceWorkbook(allowPermissionPrompt){
 async function tssLoad(allowPermissionPrompt){
   if(TSS.loading)return;TSS.loading=true;TSS.err='';
   try{
-    await tssEnsureAttendanceWorkbook(!!allowPermissionPrompt);
+    await tssEnsureAttendanceWorkbook(!!allowPermissionPrompt,true);
     /* Reading the settings must not force a write-enabled directory picker. The saved
        file handle from Settings & Sources is enough for read access; write permission
        is requested later only when the user presses Save. */
-    var tfh=TMX.handle||TMX.saved||null;
-    if(!tfh||tfh.name!==TMX.wb.file)throw new Error(L('لم أتمكن من ربط ملف Time Management الأصلي. اضغط «اختيار / ربط ملف Time Management» ثم اختر الملف.','Could not connect to the original Time Management workbook. Click “Choose / connect Time Management file” and select it.'));
-    var tf=await tfh.getFile(),zip=await JSZip.loadAsync(new Uint8Array(await tf.arrayBuffer())),path=await mpeSheetPath(zip,'Settings'),ctx={xml:await zip.file(path).async('string'),sst:await mpeSst(zip)},d={kv:[],tables:[]};
+    var tfh=TSS.fh||null;
+    if(!tfh)throw new Error(L('لم أتمكن من ربط ملف Time Management الأصلي. اضغط «اختيار / ربط ملف Time Management» ثم اختر الملف.','Could not connect to the original Time Management workbook. Click “Choose / connect Time Management file” and select it.'));
+    var tf=TSS.file||await tfh.getFile();TSS.file=null;
+    var zip=await JSZip.loadAsync(new Uint8Array(await tf.arrayBuffer())),path=await mpeSheetPath(zip,'Settings'),ctx={xml:await zip.file(path).async('string'),sst:await mpeSst(zip)},d={kv:[],tables:[]};
     tssKV().forEach(function(g){d.kv.push({id:g.id,t:g.t,items:g.rows.map(function(r){return {c:g.val,r:r,label:tssRawCell(ctx,g.lab,r),note:g.note?tssRawCell(ctx,g.note,r):'',v:tssRawCell(ctx,g.val,r)}}).filter(function(x){return x.label})})});
     tssTables().forEach(function(tb){var rows=[];for(var r=tb.r1;r<=tb.r2;r++){var vals={},any=false;tb.cols.forEach(function(c){var v=tssRawCell(ctx,c,r);vals[c]=v;if(v!=='')any=true});
         var calc={};if(tb.calc)Object.keys(tb.calc).forEach(function(c){calc[c]=tssRawCell(ctx,c,r)});rows.push({r:r,vals:vals,any:any,calc:calc})}
@@ -15921,7 +15925,8 @@ async function tssSave(){
   if(ch.err){TSS.msg=ch.err;TSS.msgType='crit';render();return}
   if(!ch.out.length){TSS.msg=L('ما فيش تغيير.','No change.');TSS.msgType='info';render();return}
   TSS.busy=true;TSS.msg=CLOUD.dir?'':L('جاري الحفظ في Excel ...','Saving to Excel ...');TSS.msgType='info';render();
-  try{var r=await tssWrite(ch.out);
+  try{if(!TMX.wb||!TMX.wb.file){TSS.msg=L('جاري تجهيز ملف الحضور للحفظ ...','Preparing the attendance file for saving ...');render();await tssEnsureAttendanceWorkbook(true,false)}
+    var r=await tssWrite(ch.out);
     TSS.msg=L('تم حفظ '+r.count+' تعديل في Settings، وبيتعاد حساب الحضور.','Saved '+r.count+' change(s) in Settings; the attendance is being recalculated.');TSS.msgType='ok';if(CLOUD.dir)TSS.msg='';TSS.data=null;
     try{await tmxReopen()}catch(e){TSS.msg+=' '+L('(اضغط «تحديث من الملف» في صفحة الحضور لو الأرقام ما اتغيرتش)','(press Reload on the attendance page if the numbers did not change)')}}
   catch(e){TSS.msg=String(e&&e.message||e);TSS.msgType='crit'}
