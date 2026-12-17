@@ -346,7 +346,9 @@ html[data-theme="dark"] #pcMini{background:rgba(15,23,42,.85);border-bottom-colo
 html[data-theme="dark"] .lk{background:#1b2230;border-color:#2b3b55;color:#e5e7eb}html[data-theme="dark"] .lkt{color:#dbeafe}
 html[data-theme="dark"] .chip.pos{background:#4a1d38;color:#f9a8d4}
 #pInfo:empty{display:none}
-.rolebadge.roleTag{display:inline-block;vertical-align:middle;margin-inline-start:8px}
+.rolebadge.roleTag{display:inline-block;vertical-align:middle;margin-inline-start:auto;flex:0 0 auto}
+.rolebadge.roleTag.hidden{display:none}
+h2:has(>.rolebadge.roleTag){display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .rolebox{position:absolute;top:8px;inset-inline-end:10px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
 .rolebadge{font-size:10px;font-weight:800;letter-spacing:.1px;padding:1px 8px;line-height:1.4;border-radius:999px;color:#fff;background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 2px 8px rgba(124,58,237,.35)}
 .rolebadge[data-r="admin"]{background:linear-gradient(135deg,#0ea5e9,#2563eb);box-shadow:0 2px 8px rgba(37,99,235,.35)}
