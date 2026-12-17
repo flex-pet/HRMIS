@@ -3197,7 +3197,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   }
   function acVioFill() {
     var o = acOpts(), l = o.violations || [], g = o.violGroups || {}, h = '<option value="">' + esc(L('— جزاء حر (بدون مخالفة محددة) —', '— Free penalty (no listed violation) —')) + '</option>';
-    for (var gi = 1; gi <= 5; gi++) {
+    for (var gi = 2; gi <= 5; gi++) {  /* group 1 (working hours: lateness, attendance, early leave, absence) is applied by the attendance engine, not picked by managers */
       var items = l.filter(function (x) { return x[1] === gi; }); if (!items.length) continue;
       h += '<optgroup label="' + esc(g[gi] ? pair(g[gi].ar, g[gi].en) : String(gi)) + '">' + items.map(function (x) { var nm = /^\d+/.exec(x[0])[0] + (/[a-z]$/.test(x[0]) ? ' (' + x[0].slice(-1) + ')' : ''); return '<option value="' + esc(x[0]) + '">' + esc(nm + ' – ' + pair(x[2], x[3])) + '</option>'; }).join('') + '</optgroup>';
     }
