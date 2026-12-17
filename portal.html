@@ -4861,7 +4861,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       prow('خصم من السلفة', 'Deduction from the advance', r.ProfitDeduction, true) + ptotal('صافي السلفة', 'NET ADVANCE', r.NetAdvance) + '</table></div>';
     h += '<div><h4>' + bi('الإجمالي', 'TOTAL') + '</h4><table class="ps-tbl">' +
       prow('الصافي المستحق الصرف', 'Salary payable', r.SalaryPayable) + prow('صافي السلفة', 'Net advance', r.NetAdvance) + ptotal('إجمالي المصروف', 'TOTAL PAID', r.TotalPaid) + '</table></div></div>';
-    if (r.LoanInst > 0 || r.LoanLeft > 0) h += '<div><h4>' + bi('السلف', 'LOAN') + '</h4><table class="ps-tbl">' + prow('قسط السلفة هذا الشهر (للعلم)', 'Loan instalment of the month (for information)', r.LoanInst) + prow('المتبقي من السلفة بعد هذا الشهر', 'Loan balance after this month', r.LoanLeft) + '</table></div>';
+    if (r.LoanInst > 0 || r.LoanLeft > 0) h += '<div><h4>' + bi('السلف', 'LOAN') + '</h4><table class="ps-tbl">' + prow('قسط السلفة هذا الشهر (مخصوم ضمن الاستقطاعات)', 'Loan instalment of the month (included in the deductions)', r.LoanInst) + prow('المتبقي من السلفة بعد هذا الشهر', 'Loan balance after this month', r.LoanLeft) + '</table></div>';
     h += '<table class="ps-tbl" style="margin-top:8px">' + prow('للعلم (صاحب العمل): الأجر التأميني', 'For information (employer): insured wage', r.InsuredWage) +
          prow('للعلم (صاحب العمل): تأمين صاحب العمل', 'For information (employer): employer insurance', r.EmployerSI) + '</table>';
     return h + '</div>';
