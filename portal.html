@@ -1918,10 +1918,17 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     }
     if (restore) {
       var y = parseInt(ssGet('flexpet_scroll'), 10) || 0;
-      if (y > 0) { setTimeout(function () { window.scrollTo(0, y); }, 700); setTimeout(function () { window.scrollTo(0, y); }, 1800); }
+      if (y > 0) {
+        /* the screen may fill in late: keep returning to the saved place until the user touches the page, or 10 s */
+        var R = window.__pfRest = { on: true }, t0 = Date.now(), evs = ['pointerdown', 'keydown', 'wheel', 'touchstart'], iv = 0;
+        var stop = function () { if (!R.on) return; R.on = false; clearInterval(iv); evs.forEach(function (e) { document.removeEventListener(e, stop, true); }); };
+        evs.forEach(function (e) { document.addEventListener(e, stop, true); });
+        iv = setInterval(function () { if (Date.now() - t0 > 10000) { stop(); return; } if (Math.abs((window.pageYOffset || 0) - y) > 3) window.scrollTo(0, y); }, 250);
+      }
     }
   }
-  window.addEventListener('pagehide', function () { if (state.token && !state.viewCode) ssSet('flexpet_scroll', String(Math.round(window.scrollY || 0))); });
+  window.addEventListener('scroll', function () { if (state.token && !state.viewCode && !(window.__pfRest && window.__pfRest.on)) { clearTimeout(window.__pfSv); window.__pfSv = setTimeout(function () { ssSet('flexpet_scroll', String(Math.round(window.scrollY || 0))); }, 150); } }, { passive: true });
+  window.addEventListener('pagehide', function () { if (state.token && !state.viewCode && !(window.__pfRest && window.__pfRest.on)) ssSet('flexpet_scroll', String(Math.round(window.scrollY || 0))); });
 
   function logout() {
     var old = state.token;
@@ -2045,7 +2052,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   }
   function selectTab(name, force) {
     /* opening a different screen starts at its top; re-selecting the same one (refresh) keeps the place */
-    if (state._tabNow !== undefined && state._tabNow !== name) { try { window.scrollTo(0, 0); } catch (e) {} }
+    if (state._tabNow !== undefined && state._tabNow !== name && !(window.__pfRest && window.__pfRest.on)) { try { window.scrollTo(0, 0); } catch (e) {} }
     state._tabNow = name;
     setRoleTags();
     closeMenu();
@@ -5260,7 +5267,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   document.addEventListener('click', function (ev) { var g = ev.target.closest && ev.target.closest('[data-pdgo]'); if (!g || PF_SUPPRESS) return; var id = g.getAttribute('data-pdgo'); if (id.indexOf(':') < 0) return;
     ev.preventDefault(); ev.stopPropagation(); pfGo(id); window.scrollTo(0, 0); }, true);
   var __pfPSel = selectPTab;
-  selectPTab = function (n) { if (state._ptNow !== undefined && state._ptNow !== n) { try { window.scrollTo(0, 0); } catch (e) {} } state._ptNow = n; var r = __pfPSel.apply(this, arguments); try { pfCrumb(); pfNav(); } catch (e) {} return r; };
+  selectPTab = function (n) { if (state._ptNow !== undefined && state._ptNow !== n && !(window.__pfRest && window.__pfRest.on)) { try { window.scrollTo(0, 0); } catch (e) {} } state._ptNow = n; var r = __pfPSel.apply(this, arguments); try { pfCrumb(); pfNav(); } catch (e) {} return r; };
   function pfGroup(t) { for (var i = 0; i < PD_GROUPS.length; i++) if (PD_GROUPS[i].tabs.indexOf(t) >= 0) return PD_GROUPS[i]; return null; }
   function pfStar(t) { var on = pfHas(t), tt = on ? L('إزالة من المفضلة', 'Remove from favorites') : L('إضافة للمفضلة', 'Add to favorites');
     return '<button type="button" class="pd-star' + (on ? ' on' : '') + '" data-pdfav="' + esc(t) + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + esc(tt) + '" aria-label="' + esc(tt) + '">' + (on ? '★' : '☆') + '</button>'; }
