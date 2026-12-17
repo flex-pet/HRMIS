@@ -5068,10 +5068,13 @@ document.addEventListener('change',function(ev){var el=ev.target;if(!el)return;i
   }
 
   var baseRender=render;
+  var lastRenderedView=null;
   render=function(){
-    var before=STATE.view,oldPos=null;
+    /* STATE.view is usually already set to the new screen before render() runs, so compare with the screen drawn last time */
+    var before=lastRenderedView,oldPos=null;
     try{oldPos=snapshot()}catch(_){ }
     var result=baseRender.apply(this,arguments);
+    lastRenderedView=STATE.view;
     writeRoute(STATE.view);
     /* opening a different screen always starts at its top; a refresh of the same screen keeps the place */
     if(navTopOn&&!restoring&&before!==STATE.view){try{window.scrollTo(0,0);document.querySelectorAll('#main .tw').forEach(function(e){e.scrollTop=0})}catch(_){ }}
