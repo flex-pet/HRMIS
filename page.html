@@ -16463,7 +16463,7 @@ function vOhs(){
      +'<label>'+L('موافق إضافي قبل HR (اختياري، كود)','Extra approver before HR (optional, code)')+'<input type="text" id="oh_extra" value="'+esc(c.extra||'')+'"'+dis+'></label>'
      +'<label>'+L('نسخة إشعار للعلم بس (أكواد)','Copy notification only (codes)')+'<textarea id="oh_cc" rows="2"'+dis+'>'+esc(ohList(c.cc))+'</textarea></label></div>'
      +'<div style="margin-top:12px"><b>'+L('مجموعات المخالفات المسموحة لعضو الفريق','Violation groups a team member may use')+'</b>'+gcheck('oh_g',[5],['5'])+'</div>'
-     +'<div style="margin-top:12px"><b>'+L('مجموعات المخالفات المسموحة لمدير السلامة (فاضي = نفس الأعضاء)','Violation groups the OHS manager may use (none = same as members)')+'</b>'+gcheck('oh_gm',c.groupsMgr)+'</div>'+saveBtn;
+     +'<div style="margin-top:12px"><b>'+L('مجموعات المخالفات المسموحة لمدير السلامة','Violation groups the OHS manager may use')+'</b>'+gcheck('oh_gm',[5],['5'])+'</div>'+saveBtn;
     h+=card(L('الصلاحيات ومسار الاعتماد','Authority and approval path'),f);
     var tr=(D.team||[]).map(function(t){return '<tr><td>'+esc(t.code)+'</td><td>'+esc(t.name)+'</td><td>'+(t.role==='manager'?L('مدير السلامة','OHS manager'):L('عضو','Member'))+'</td></tr>'}).join('');
     h+=card(L('الفريق الحالي (بعد آخر حفظ)','Current team (as last saved)')+' ('+(D.team||[]).length+')',(D.team||[]).length?'<div class="tablewrap"><table><thead><tr><th>'+L('الكود','Code')+'</th><th>'+L('الاسم','Name')+'</th><th>'+L('الدور','Role')+'</th></tr></thead><tbody>'+tr+'</tbody></table></div>':'<div class="empty">'+L('مفيش حد دلوقتي.','Nobody right now.')+'</div>');
