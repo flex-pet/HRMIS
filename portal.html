@@ -5083,11 +5083,36 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   pdWxRead();
   var PD_WX_DESC = { 0: ['صافي', 'Clear'], 1: ['صافي غالباً', 'Mostly clear'], 2: ['غائم جزئياً', 'Partly cloudy'], 3: ['غائم', 'Cloudy'], 45: ['ضباب', 'Fog'], 48: ['ضباب متجمد', 'Depositing rime fog'], 51: ['رذاذ خفيف', 'Light drizzle'], 53: ['رذاذ', 'Drizzle'], 55: ['رذاذ كثيف', 'Dense drizzle'], 56: ['رذاذ متجمد خفيف', 'Light freezing drizzle'], 57: ['رذاذ متجمد كثيف', 'Dense freezing drizzle'], 61: ['مطر خفيف', 'Slight rain'], 63: ['مطر', 'Moderate rain'], 65: ['مطر غزير', 'Heavy rain'], 66: ['مطر متجمد خفيف', 'Light freezing rain'], 67: ['مطر متجمد غزير', 'Heavy freezing rain'], 71: ['ثلج خفيف', 'Slight snow'], 73: ['ثلج', 'Moderate snow'], 75: ['ثلج كثيف', 'Heavy snow'], 77: ['حبيبات ثلج', 'Snow grains'], 80: ['زخات مطر خفيفة', 'Slight rain showers'], 81: ['زخات مطر', 'Moderate rain showers'], 82: ['زخات مطر غزيرة', 'Violent rain showers'], 85: ['زخات ثلج خفيفة', 'Slight snow showers'], 86: ['زخات ثلج كثيفة', 'Heavy snow showers'], 95: ['عاصفة رعدية', 'Thunderstorm'], 96: ['عاصفة رعدية وبَرَد', 'Thunderstorm with slight hail'], 99: ['عاصفة رعدية وبَرَد كثيف', 'Thunderstorm with heavy hail'] };
   var PD_WX_BUSY = false;
+  /* the place follows where the user is (browser location, shared with the HR program under 'suite_wxloc_v1'); Suez when the location is not allowed */
+  var PD_LOC_KEY = 'suite_wxloc_v1', PD_LOC = null;
+  function pdLocRead() { try { var l = JSON.parse(localStorage.getItem(PD_LOC_KEY) || 'null'); if (l && isFinite(l.lat) && isFinite(l.lon)) { if (!PD_LOC || (l.t || 0) >= (PD_LOC.t || 0)) PD_LOC = l; } else if (!l) PD_LOC = null; } catch (e) {} }
+  pdLocRead();
+  function pdCoords() { return PD_LOC ? { lat: PD_LOC.lat, lon: PD_LOC.lon } : { lat: 29.9668, lon: 32.5498 }; }
+  function pdMoved(a, b) { return Math.abs(a.lat - b.lat) > 0.05 || Math.abs(a.lon - b.lon) > 0.05; }
+  function pdPlace() { if (PD_LOC) { var a = PD_LOC.ar || PD_LOC.en, e = PD_LOC.en || PD_LOC.ar; return a ? [a, e] : ['موقعك الحالي', 'Your location']; } return ['السويس', 'Suez']; }
+  function pdLocate(done) {
+    var fin = function () { try { done(); } catch (e) {} };
+    if (!navigator.geolocation) { fin(); return; }
+    var clear = function () { PD_LOC = null; try { localStorage.removeItem(PD_LOC_KEY); } catch (e) {} };
+    var go = function () {
+      navigator.geolocation.getCurrentPosition(function (p) {
+        var lat = Math.round(p.coords.latitude * 100) / 100, lon = Math.round(p.coords.longitude * 100) / 100, old = PD_LOC;
+        if (old && !pdMoved(old, { lat: lat, lon: lon }) && (old.ar || old.en)) { fin(); return; }
+        var q = function (lg) { return fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=' + lat + '&longitude=' + lon + '&localityLanguage=' + lg).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { return j ? String(j.city || j.locality || j.principalSubdivision || '') : ''; }).catch(function () { return ''; }); };
+        Promise.all([q('ar'), q('en')]).then(function (n) { PD_LOC = { lat: lat, lon: lon, t: Date.now(), ar: n[0], en: n[1] }; try { localStorage.setItem(PD_LOC_KEY, JSON.stringify(PD_LOC)); } catch (e) {} fin(); });
+      }, function (err) { if (err && err.code === 1) clear(); fin(); }, { timeout: 8000, maximumAge: 600000, enableHighAccuracy: false });
+    };
+    if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({ name: 'geolocation' }).then(function (st) { if (st.state === 'denied') { clear(); fin(); } else go(); }, go); else go();
+  }
   function pdWxLoad() {
-    pdWxRead(); if (PD_WX_BUSY || (PD_WX && Math.floor(PD_WX.t / 9e5) === Math.floor(Date.now() / 9e5))) return; PD_WX_BUSY = true;   /* same quarter-hour = same reading on every device */
-    fetch('https://api.open-meteo.com/v1/forecast?latitude=29.9668&longitude=32.5498&current=temperature_2m,weather_code,is_day&timezone=Africa%2FCairo').then(function (r) { if (!r.ok) throw 0; return r.json(); })
-      .then(function (j) { var c = j && j.current; if (!c || c.temperature_2m == null) throw 0; PD_WX = { t: Date.now(), temp: +c.temperature_2m, code: +c.weather_code, day: c.is_day == null ? null : +c.is_day }; try { localStorage.setItem(PD_WX_KEY, JSON.stringify(PD_WX)); localStorage.removeItem('flexpet_wx'); } catch (e) {} pdRender(); })
-      .catch(function () {}).then(function () { PD_WX_BUSY = false; });
+    pdWxRead(); pdLocRead();
+    if (PD_WX_BUSY || (PD_WX && Math.floor(PD_WX.t / 9e5) === Math.floor(Date.now() / 9e5) && !pdMoved({ lat: PD_WX.lat == null ? 29.9668 : PD_WX.lat, lon: PD_WX.lon == null ? 32.5498 : PD_WX.lon }, pdCoords()))) return; PD_WX_BUSY = true;   /* same quarter-hour = same reading on every device */
+    pdLocate(function () {
+      var c = pdCoords();
+      fetch('https://api.open-meteo.com/v1/forecast?latitude=' + c.lat + '&longitude=' + c.lon + '&current=temperature_2m,weather_code,is_day&timezone=auto').then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function (j) { var k = j && j.current; if (!k || k.temperature_2m == null) throw 0; PD_WX = { t: Date.now(), temp: +k.temperature_2m, code: +k.weather_code, day: k.is_day == null ? null : +k.is_day, lat: c.lat, lon: c.lon }; try { localStorage.setItem(PD_WX_KEY, JSON.stringify(PD_WX)); localStorage.removeItem('flexpet_wx'); } catch (e) {} pdRender(); })
+        .catch(function () {}).then(function () { PD_WX_BUSY = false; });
+    });
   }
 
   /* greeting icon follows the real Suez weather (Open-Meteo code + day/night); the time-of-day icon is only the fallback when weather is unavailable */
@@ -5122,7 +5147,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var d = new Date(), da = d.toLocaleDateString('ar-EG-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }), de = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     var wx = PD_WX && Date.now() - PD_WX.t < 3 * 3600000 ? PD_WX : null, wd = wx ? (PD_WX_DESC[wx.code] || ['', '']) : null;
     if (!wx) pdWxLoad();
-    var city = bi('السويس', 'Suez');
+    var pl = pdPlace(), city = bi(pl[0], pl[1]);
     return '<div class="pd-hello">' + (wx ? '' : '<span class="pd-hic">' + PD_SLOT_IC[slot] + '</span>') + '<div class="hh-main"><h2>' + bi(g[0] + (na ? ' يا ' + na : ''), g[1] + (ne ? ', ' + ne : '')) + '</h2>' +
       '<div class="pd-date">' + bi(da, de) + '</div></div>' +
       (wx ? '<div class="hh-wxbox"><span class="pd-hic">' + pdWxIcon(wx, h) + '</span><span class="hh-tl"><b>' + Math.round(wx.temp) + '°</b>' + (wd[0] ? '<em>' + bi(wd[0], wd[1]) + '</em>' : '') + '<small>' + city + '</small></span></div>' : '') + '</div>';

@@ -252,7 +252,7 @@ RULES: keep HRA_CODE_EXPECTED here equal to CODE_VERSION in Code.gs. Never put s
 V202: Prevent global auto-date sorting from overriding Employees source-row order. -->
 <!-- V181: CP-specific workforce charts now respect locally saved Position Allocation plant assignments. -->
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' data: blob: https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com; worker-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' data: blob: https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://api.bigdatacloud.net; worker-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <script>try{if(localStorage.getItem('suite_debug')!=='1'){console.log=function(){};console.info=function(){};console.debug=function(){}}}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flex PET | HR Management Suite V329 · master_entry_v3</title>
@@ -5769,7 +5769,26 @@ function helloText(slot){return HELLO_FIRST[slot]}
 /* ---- weather next to the date in the home greeting (Suez, free Open-Meteo service, refreshed every 30 minutes, hidden when offline) ---- */
 var WX_LAT=29.9668,WX_LON=32.5498,WX_KEY='suite_wx_v1',WX_TTL=30*60*1000,WX={d:null,busy:false};
 try{WX.d=JSON.parse(localStorage.getItem(WX_KEY)||'null')}catch(e){}
-function wxFresh(){try{var w=JSON.parse(localStorage.getItem(WX_KEY)||'null');if(w&&w.t&&(!WX.d||w.t>WX.d.t))WX.d=w}catch(e){}return WX.d&&Math.floor(WX.d.t/9e5)===Math.floor(Date.now()/9e5)}
+/* the place of the weather follows where the user is (browser location, shared with the portal under 'suite_wxloc_v1'); Suez when the location is not allowed */
+var WX_LOC_KEY='suite_wxloc_v1',WX_LOC=null;
+function wxLocRead(){try{var l=JSON.parse(localStorage.getItem(WX_LOC_KEY)||'null');if(l&&isFinite(l.lat)&&isFinite(l.lon)){if(!WX_LOC||(l.t||0)>=(WX_LOC.t||0))WX_LOC=l}else if(!l)WX_LOC=null}catch(e){}}
+wxLocRead();
+function wxCoords(){return WX_LOC?{lat:WX_LOC.lat,lon:WX_LOC.lon}:{lat:WX_LAT,lon:WX_LON}}
+function wxMoved(a,b){return Math.abs(a.lat-b.lat)>0.05||Math.abs(a.lon-b.lon)>0.05}
+function wxPlace(){if(WX_LOC){var n=LANG==='ar'?(WX_LOC.ar||WX_LOC.en):(WX_LOC.en||WX_LOC.ar);return n||(LANG==='ar'?'موقعك الحالي':'Your location')}return LANG==='ar'?'السويس':'Suez'}
+function wxFresh(){try{var w=JSON.parse(localStorage.getItem(WX_KEY)||'null');if(w&&w.t&&(!WX.d||w.t>WX.d.t))WX.d=w}catch(e){}wxLocRead();return !!(WX.d&&Math.floor(WX.d.t/9e5)===Math.floor(Date.now()/9e5)&&!wxMoved({lat:WX.d.lat==null?WX_LAT:WX.d.lat,lon:WX.d.lon==null?WX_LON:WX.d.lon},wxCoords()))}
+/* asks the browser where the user is (rounded to ~1 km), names the place, and calls done() - never throws, never blocks */
+function wxLocate(done){
+  var fin=function(){try{done()}catch(e){}};
+  if(!navigator.geolocation){fin();return}
+  var go=function(){navigator.geolocation.getCurrentPosition(function(p){
+    var lat=Math.round(p.coords.latitude*100)/100,lon=Math.round(p.coords.longitude*100)/100,old=WX_LOC;
+    if(old&&!wxMoved(old,{lat:lat,lon:lon})&&(old.ar||old.en)){fin();return}
+    var q=function(lg){return fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+lat+'&longitude='+lon+'&localityLanguage='+lg).then(function(r){return r.ok?r.json():null}).then(function(j){return j?String(j.city||j.locality||j.principalSubdivision||''):''}).catch(function(){return ''})};
+    Promise.all([q('ar'),q('en')]).then(function(n){WX_LOC={lat:lat,lon:lon,t:Date.now(),ar:n[0],en:n[1]};try{localStorage.setItem(WX_LOC_KEY,JSON.stringify(WX_LOC))}catch(e){}fin()});
+  },function(err){if(err&&err.code===1){WX_LOC=null;try{localStorage.removeItem(WX_LOC_KEY)}catch(e){}}fin()},{timeout:8000,maximumAge:600000,enableHighAccuracy:false})};
+  if(navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:'geolocation'}).then(function(st){if(st.state==='denied'){WX_LOC=null;try{localStorage.removeItem(WX_LOC_KEY)}catch(e){}fin()}else go()},go)}else go()
+}
 function wxDesc(c){c=+c;var M={0:['صافي','Clear'],1:['صافي غالباً','Mostly clear'],2:['غائم جزئياً','Partly cloudy'],3:['غائم','Cloudy'],45:['ضباب','Fog'],48:['ضباب','Fog'],51:['رذاذ خفيف','Light drizzle'],53:['رذاذ','Drizzle'],55:['رذاذ كثيف','Heavy drizzle'],56:['رذاذ متجمد','Freezing drizzle'],57:['رذاذ متجمد','Freezing drizzle'],61:['مطر خفيف','Light rain'],63:['مطر','Rain'],65:['مطر غزير','Heavy rain'],66:['مطر متجمد','Freezing rain'],67:['مطر متجمد','Freezing rain'],71:['ثلج خفيف','Light snow'],73:['ثلج','Snow'],75:['ثلج كثيف','Heavy snow'],77:['حبيبات ثلج','Snow grains'],80:['زخات مطر خفيفة','Light showers'],81:['زخات مطر','Showers'],82:['زخات مطر غزيرة','Heavy showers'],85:['زخات ثلج','Snow showers'],86:['زخات ثلج','Snow showers'],95:['عاصفة رعدية','Thunderstorm'],96:['عاصفة رعدية وبرد','Thunderstorm with hail'],99:['عاصفة رعدية وبرد','Thunderstorm with hail']};var m=M[c]||['',''];return LANG==='ar'?m[0]:m[1]}
 /* same weather picture as the employee portal */
   function wxIconFull(wx, h) {
@@ -5798,8 +5817,9 @@ function wxDesc(c){c=+c;var M={0:['صافي','Clear'],1:['صافي غالباً'
   }
 
 function wxFetch(force){if(WX.busy||(!force&&wxFresh()))return;if(typeof fetch!=='function')return;WX.busy=true;
- fetch('https://api.open-meteo.com/v1/forecast?latitude='+WX_LAT+'&longitude='+WX_LON+'&current=temperature_2m,weather_code,is_day&timezone=Africa%2FCairo').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var c=j&&j.current;if(!c||c.temperature_2m==null)throw 0;
-  WX.d={t:Date.now(),temp:+c.temperature_2m,code:+c.weather_code,day:c.is_day?1:0};try{localStorage.setItem(WX_KEY,JSON.stringify(WX.d))}catch(e){}wxPaint()}).catch(function(){}).then(function(){WX.busy=false})}
+ wxLocate(function(){var c=wxCoords();
+  fetch('https://api.open-meteo.com/v1/forecast?latitude='+c.lat+'&longitude='+c.lon+'&current=temperature_2m,weather_code,is_day&timezone=auto').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var k=j&&j.current;if(!k||k.temperature_2m==null)throw 0;
+   WX.d={t:Date.now(),temp:+k.temperature_2m,code:+k.weather_code,day:k.is_day?1:0,lat:c.lat,lon:c.lon};try{localStorage.setItem(WX_KEY,JSON.stringify(WX.d))}catch(e){}wxPaint()}).catch(function(){}).then(function(){WX.busy=false})})}
 function wxPaint(){try{var h=document.querySelector('.home-hello');if(!h)return;var tmp=document.createElement('div');tmp.innerHTML=homeHello(true);var n=tmp.firstChild;if(n)h.parentNode.replaceChild(n,h)}catch(e){}}
 setInterval(function(){try{if(document.querySelector('.home-hello'))wxFetch(false)}catch(e){}},5*60*1000);
 function homeHello(noFetch){var h=new Date().getHours(),slot=h>=5&&h<12?0:h>=12&&h<17?1:h>=17&&h<20?2:3;
@@ -5812,7 +5832,7 @@ function homeHello(noFetch){var h=new Date().getHours(),slot=h>=5&&h<12?0:h>=12&
   /* sunset */ '<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><defs><linearGradient id="hhSet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FB7185"/><stop offset="1" stop-color="#C2410C"/></linearGradient></defs><path d="M10 34a14 14 0 0 1 28 0z" fill="url(#hhSet)"/><g stroke="#F97316" stroke-width="3" stroke-linecap="round"><path d="M24 10v4M12 18l2.5 2.5M36 18l-2.5 2.5"/></g><path d="M4 38h40" stroke="#7C3AED" stroke-width="3" stroke-linecap="round"/><path d="M12 43h24" stroke="#A855F7" stroke-width="3" stroke-linecap="round"/></svg>',
   /* night */ '<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><defs><linearGradient id="hhMoon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A5B4FC"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs><path d="M30 6a17 17 0 1 0 12 26A14 14 0 0 1 30 6z" fill="url(#hhMoon)"/><path d="M37 9l1.2 2.6 2.8.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4z" fill="#FCD34D"/><circle cx="43" cy="20" r="1.5" fill="#FCD34D"/></svg>'],icA=ic;ic=ic[slot];
  if(!noFetch)wxFetch(false);var wxOld=WX.d&&(Date.now()-WX.d.t)<3*3600*1000;if(wxOld){try{var wi=wxIconFull({code:WX.d.code,day:WX.d.day},new Date().getHours());if(wi)ic=wi}catch(e){}}
- var line=LANG==='ar'?g.ar:g.en;line=line.replace('{يا}',nm?' يا '+nm:'').replace('{,}',nm?', '+nm:'');return '<div class="home-hello"><div class="hh-main"><h2'+(g.q?' class="hh-q"':'')+'>'+esc(line)+'</h2><span>'+esc(d)+'</span></div>'+(wxOld?'<div class="hh-wxbox" title="'+esc(wxDesc(WX.d.code)||'')+'"><span class="hh-ic">'+ic+'</span><span class="hh-tl"><b>'+Math.round(WX.d.temp)+'°</b>'+(wxDesc(WX.d.code)?'<em>'+esc(wxDesc(WX.d.code))+'</em>':'')+'<small>'+(LANG==='ar'?'السويس':'Suez')+'</small></span></div>':'')+'</div>'}
+ var line=LANG==='ar'?g.ar:g.en;line=line.replace('{يا}',nm?' يا '+nm:'').replace('{,}',nm?', '+nm:'');return '<div class="home-hello"><div class="hh-main"><h2'+(g.q?' class="hh-q"':'')+'>'+esc(line)+'</h2><span>'+esc(d)+'</span></div>'+(wxOld?'<div class="hh-wxbox" title="'+esc(wxDesc(WX.d.code)||'')+'"><span class="hh-ic">'+ic+'</span><span class="hh-tl"><b>'+Math.round(WX.d.temp)+'°</b>'+(wxDesc(WX.d.code)?'<em>'+esc(wxDesc(WX.d.code))+'</em>':'')+'<small>'+esc(wxPlace())+'</small></span></div>':'')+'</div>'}
 function appsHtml(){
   var secs=navSecs(),g=STATE.appsGroup||'';STATE.appsGroup='';  /* the highlight frame is one-shot: shown once after a breadcrumb jump, never kept for later visits */
   return '<div class="apps-wrap">'+'<div class="home-top">'+homeHello()+dayCardHtml()+'</div>'+favCardHtml()+'<div class="apps-hd"><h2 class="apps-h2"><span class="apps-hd-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></span>'+esc(L('التطبيقات','Apps'))+'</h2>'+foldAllBtn()+'</div><div class="apps-grid">'+
