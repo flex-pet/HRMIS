@@ -120,6 +120,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahom
 header{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--navy);color:#fff;padding:12px 16px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;transition:padding .2s,background-color .2s,box-shadow .2s}
 #hdrSpacer{height:96px}
 header .logo,header h1,header .who,header .brand,header .hdr-btns button{transition:all .2s}
+/* 3D logo: depth shadows, tilt that follows the pointer / phone tilt, soft float and a light sweep */
+.l3d{position:relative;display:inline-flex;line-height:0}
+.l3d img.logo{filter:drop-shadow(0 1px 0 rgba(255,255,255,.55)) drop-shadow(0 5px 6px rgba(0,0,0,.35)) drop-shadow(0 12px 16px rgba(0,0,0,.22))}
+.l3d::after{content:"";position:absolute;inset:0;pointer-events:none;-webkit-mask:var(--lg-src) center/100% 100% no-repeat;mask:var(--lg-src) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.9) 50%,transparent 62%) no-repeat;background-size:250% 100%;background-position:160% 0;animation:l3dShine 10s ease-in-out infinite}
+@keyframes l3dShine{0%,78%{background-position:160% 0}100%{background-position:-60% 0}}
+@media (prefers-reduced-motion:reduce){.l3d,.l3d::after{animation:none!important}.l3d img.logo{transform:none!important}}
+
 header.compact{padding:5px 12px;align-items:center;background:rgba(31,56,100,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 1px 6px rgba(0,0,0,.18)}
 header.compact .brand{flex-direction:row;align-items:center;gap:10px}
 header.compact .logo{height:24px;max-width:90px}
@@ -200,6 +207,7 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .tabs button.on{border-color:transparent;text-shadow:none}
 .tabs button.on{background:var(--navy)}
 #navOverlay{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:65}
+#tabs,#navOverlay,#menuBtn{display:none!important}
 body.viewing #menuWrap{display:none !important}
 .msg{padding:10px 12px;border-radius:8px;margin:10px 0;font-size:14px}
 .msg.ok{background:#ecfdf5;color:var(--ok);border:1px solid #a7f3d0}
@@ -282,7 +290,67 @@ th{color:var(--muted);font-weight:600;font-size:13px}
 .chip{font-size:12px;padding:3px 10px;border-radius:999px;font-weight:700;background:#e0e7ff;color:#3730a3}
 .chip.cls{background:#ccfbf1;color:#115e59}
 .chip.plant{background:#fef3c7;color:#92400e}
-.rolebadge{position:absolute;top:10px;right:12px;z-index:2;font-size:12px;font-weight:800;letter-spacing:.2px;padding:4px 12px;border-radius:999px;color:#fff;background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 2px 8px rgba(124,58,237,.35)}
+.chip.pos{background:#fce7f3;color:#9d174d;font-size:15px;padding:5px 14px}
+.chipbr{flex:0 0 100%;height:0;padding:0;margin:0}
+.lkx{border-inline-start:4px solid var(--lkc,#2563EB)}.lkh{margin:0 0 10px;font-size:16px;color:var(--navy)}
+.lkl{display:flex;flex-direction:column;gap:8px}.lk{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card,#fff);color:var(--ink);text-decoration:none}
+.lk:hover{border-color:var(--lkc,#2563EB);box-shadow:0 2px 10px rgba(30,64,120,.12)}.lkt{font-weight:700;color:var(--navy)}.lkd{font-size:12.5px;color:var(--muted)}.lkh2{font-size:12px;color:var(--lkc,#2563EB);font-weight:700;word-break:break-all}
+.pd-special{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.pd-sp{position:relative;overflow:hidden;border:1px solid rgba(15,23,42,.06);border-radius:16px;padding:12px 10px;color:#334155;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;box-shadow:0 3px 10px rgba(15,23,42,.07);transition:transform .2s,box-shadow .2s}
+.pd-sp:hover,.pd-sp:active{transform:translateY(-4px) scale(1.02);box-shadow:0 14px 28px rgba(15,23,42,.3)}
+.pd-sp::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);animation:pdsh 3.6s ease-in-out infinite}
+.pd-spi{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.75);display:flex;align-items:center;justify-content:center;position:relative}
+.pd-spi svg{width:22px;height:22px}
+.pd-spt{font-weight:800;font-size:14px}
+@keyframes pdsh{0%{left:-60%}55%,100%{left:130%}}
+@keyframes pdpulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}100%{box-shadow:0 0 0 16px rgba(255,255,255,0)}}
+@keyframes pdring{0%,60%,100%{transform:rotate(0)}65%{transform:rotate(-14deg)}75%{transform:rotate(12deg)}85%{transform:rotate(-8deg)}}
+@media (prefers-reduced-motion:reduce){.pd-sp::after,.pd-spi,.pd-spi svg{animation:none!important}}
+#hdrSpacer{height:96px}
+#psBar{position:fixed;left:0;right:0;top:96px;z-index:45;padding:6px 12px;background:rgba(255,255,255,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(15,23,42,.06)}
+.psw{position:relative;max-width:900px;margin:0 auto}
+#psIn{width:100%;height:38px;border-radius:999px!important;border:1px solid rgba(15,23,42,.12)!important;background:rgba(255,255,255,.7)!important;padding:0 40px!important;font-size:14.5px!important;margin:0!important;outline:none}
+#psIn:focus{border-color:#0f766e!important;box-shadow:0 0 0 3px rgba(15,118,110,.15)}
+.psi{position:absolute;inset-inline-start:13px;top:10px;color:#64748b;pointer-events:none}
+.psx{position:absolute;inset-inline-end:8px;top:6px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(100,116,139,.18);color:#334155;cursor:pointer;padding:0;font-size:12px}
+#psRes{max-width:900px;margin:6px auto 0;max-height:60vh;overflow:auto;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(15,23,42,.2);padding:6px}
+.psk{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:inherit;font:inherit;text-align:start;padding:8px 10px;border-radius:10px;cursor:pointer}
+.psk.on,.psk:hover{background:#eef2f7}
+.psk .pst{display:flex;flex-direction:column;min-width:0;flex:1}.psk .pst b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.psk .pst small{opacity:.65;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.psc{flex:0 0 auto;font-size:10.5px;border-radius:999px;padding:2px 8px;background:#e2e8f0;color:#334155}
+.psc.scr{background:#dbeafe;color:#1e40af}.psc.req{background:#fef3c7;color:#92400e}.psc.tm{background:#ede9fe;color:#5b21b6}.psc.emp{background:#dcfce7;color:#166534}.psc.ph{background:#fee2e2;color:#991b1b}.psc.lk{background:#ccfbf1;color:#115e59}
+.psempty{padding:16px;text-align:center;opacity:.7}
+.psflash{animation:psfl 1.6s ease}@keyframes psfl{0%,60%{box-shadow:0 0 0 3px #f59e0b}100%{box-shadow:0 0 0 0 transparent}}
+html[data-theme="dark"] #psBar{background:rgba(15,23,42,.5);border-bottom-color:rgba(255,255,255,.08)}
+html[data-theme="dark"] #psIn{background:rgba(30,41,59,.75)!important;color:#e5e7eb;border-color:rgba(255,255,255,.15)!important}
+html[data-theme="dark"] #psRes{background:rgba(17,24,39,.97);border-color:#2b3b55}
+html[data-theme="dark"] .psk.on,html[data-theme="dark"] .psk:hover{background:#1f2a3d}
+html[data-theme="dark"] .psc{background:#334155;color:#e2e8f0}
+#pTabs.ptcards{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:8px!important;padding:2px 2px 6px!important;margin:0!important;scroll-snap-type:x proximity;scrollbar-width:none}
+#pTabs.ptcards::-webkit-scrollbar{display:none}
+#pTabs.ptcards button{flex:0 0 auto!important;width:150px;scroll-snap-align:center}
+@media (max-width:520px){#pTabs.ptcards button{width:138px;min-height:56px}}
+.etwrap{margin:0 0 12px}
+#pcMini{position:fixed;left:0;right:0;top:96px;z-index:44;display:flex;align-items:center;gap:10px;padding:6px 14px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 3px 10px rgba(15,23,42,.1)}
+#pcMini .pcm-ph{width:36px;height:36px;border-radius:50%;flex:0 0 36px;overflow:hidden;background:#e8edf5;color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:700;border:1px solid var(--line)}
+#pcMini .pcm-ph img{width:100%;height:100%;object-fit:cover;display:block}
+#pcMini .pcm-tx{display:flex;flex-direction:column;min-width:0;flex:1}#pcMini .pcm-tx b{font-size:14px;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#pcMini .pcm-tx small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* profile card: job title styled like the name (a bit smaller); the role badge lives only in the frozen strip */
+.pcard .chip.pos{background:none!important;border:0!important;padding:0!important;border-radius:0!important;font-size:17px;font-weight:700;color:var(--navy)}
+html[data-theme="dark"] .pcard .chip.pos{background:none!important;color:#9db8e6}
+.pcard .rolebox{display:none!important}
+#pcMini{direction:ltr}html[dir="rtl"] #pcMini{direction:rtl}
+#pcMini .pcm-role{margin-inline-start:auto;flex:0 0 auto;font-size:11px;font-weight:700;color:#fff;border-radius:999px;padding:3px 10px;background:linear-gradient(135deg,#7c3aed,#db2777)}
+html[data-theme="dark"] #pcMini{background:rgba(15,23,42,.85);border-bottom-color:#2b3b55}html[data-theme="dark"] #pcMini .pcm-tx b{color:#dbeafe}
+.phn{flex-direction:row;align-items:center;gap:12px}.phnum{flex:0 0 auto;min-width:92px;text-align:center;font-weight:800;font-size:17px;color:#fff;background:var(--lkc,#2563EB);border-radius:10px;padding:8px 6px;letter-spacing:.5px}.phtx{display:flex;flex-direction:column;gap:2px;min-width:0}
+html[data-theme="dark"] .lk{background:#1b2230;border-color:#2b3b55;color:#e5e7eb}html[data-theme="dark"] .lkt{color:#dbeafe}
+html[data-theme="dark"] .chip.pos{background:#4a1d38;color:#f9a8d4}
+#pInfo:empty{display:none}
+.rolebadge.roleTag{display:inline-block;vertical-align:middle;margin-inline-start:auto;flex:0 0 auto}
+.rolebadge.roleTag.hidden{display:none}
+h2:has(>.rolebadge.roleTag){display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rolebox{position:absolute;top:8px;inset-inline-end:10px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.rolebadge{font-size:10px;font-weight:800;letter-spacing:.1px;padding:1px 8px;line-height:1.4;border-radius:999px;color:#fff;background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 2px 8px rgba(124,58,237,.35)}
 .rolebadge[data-r="admin"]{background:linear-gradient(135deg,#0ea5e9,#2563eb);box-shadow:0 2px 8px rgba(37,99,235,.35)}
 .rolebadge[data-r="mgr"]{background:linear-gradient(135deg,#f97316,#ea580c);box-shadow:0 2px 8px rgba(234,88,12,.35)}
 .rolebadge[data-r="appr"]{background:linear-gradient(135deg,#10b981,#0d9488);box-shadow:0 2px 8px rgba(13,148,136,.35)}
@@ -681,6 +749,14 @@ html[data-theme="dark"] .mpchip .mp-time-out{color:#fb923c!important}
 #pdFav{margin:0 0 12px}#pdFav .pf-h{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:14px;color:var(--navy)}
 #pdFav .pf-h .pf-ic{color:#F59E0B;font-size:17px}#pdFav .pf-hint{margin-inline-start:auto;font-size:11px;color:var(--muted,#64748b);font-weight:400}
 .pf-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pf-sc{position:relative}
+.pf-sc .pf-chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none;padding:3px 2px;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}
+.pf-sc .pf-chips::-webkit-scrollbar{display:none}
+.pf-sc .pd-fchip{flex:0 0 auto;white-space:nowrap}
+.pf-arr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:28px;height:28px;border-radius:50%;border:1px solid var(--line,#d6dde8);background:var(--card,#fff);color:var(--navy,#1F3864);display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2);padding:0}
+.pf-arr.l{left:-6px}.pf-arr.r{right:-6px}
+.pf-sc.can-l .pf-arr.l,.pf-sc.can-r .pf-arr.r{display:inline-flex}
+[data-theme="dark"] .pf-arr{background:#1b2433;color:#F5E6C8;border-color:#334155}
 .pd-fchip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 7px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gc,#0B1F3A) 30%,transparent);background:color-mix(in srgb,var(--gc,#0B1F3A) 8%,var(--card,#fff));color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .12s,box-shadow .12s}
 .pd-fchip .ti{display:inline-flex;width:16px;height:16px;color:var(--gc,#0B1F3A)}.pd-fchip .ti svg{width:16px;height:16px}
 .pd-fchip.drag{transform:scale(1.07);box-shadow:0 6px 16px rgba(0,0,0,.18);opacity:.95;z-index:2;position:relative}
@@ -691,7 +767,7 @@ html[data-theme="dark"] .mpchip .mp-time-out{color:#fb923c!important}
 #tabs button.pf-nav{--gc:#FBBF24}
 #pTabs.ptcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:8px;overflow:visible;margin:0 0 12px;padding:0;flex:1 1 100%}
 @media (max-width:520px){#pTabs.ptcards{grid-template-columns:1fr 1fr}}
-.etwrap .etarr{display:none!important}.etwrap{display:block!important}
+
 #pTabs.ptcards button{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;white-space:normal;text-align:start;background:var(--card,#fff)!important;color:var(--ink)!important;border:1px solid var(--line,#e2e8f0);border-radius:14px;padding:12px;font-size:13.5px;font-weight:700;line-height:1.3;min-height:88px;box-shadow:0 1px 2px rgba(15,23,42,.05);transition:border-color .15s,box-shadow .15s,transform .1s}
 #pTabs.ptcards button:hover{border-color:color-mix(in srgb,var(--gc) 45%,transparent)}
 #pTabs.ptcards button:active{transform:scale(.98)}
@@ -986,7 +1062,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       <div class="who hidden" id="who"></div>
     </div>
   </div>
-  <div class="hdr-btns"><button class="sec" id="themeBtn" type="button" title="فاتح / داكن | Light / dark">&#127763;</button><button class="sec" id="langBtn" type="button">English</button><div class="hidden bell" id="bellWrap"><button class="sec" id="bellBtn" type="button" aria-label="Notifications">&#128276;<span id="bellCount" class="hidden"></span></button></div><div class="hidden" id="logoutWrap"><button class="sec" id="logoutBtn"><span class="bi"><span class="a">خروج</span><span class="e">Sign out</span></span></button></div><div class="hidden" id="menuWrap"><button class="sec" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><svg width="22" height="18" viewBox="0 0 22 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 2h18M2 6.7h18M2 11.3h18M2 16h18"/></svg></button></div></div>
+  <div class="hdr-btns"><button class="sec hidden" id="psBtn" type="button" title="بحث | Search" aria-label="Search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-2px"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button class="sec" id="themeBtn" type="button" title="فاتح / داكن | Light / dark">&#127763;</button><button class="sec" id="langBtn" type="button">English</button><div class="hidden bell" id="bellWrap"><button class="sec" id="bellBtn" type="button" aria-label="Notifications">&#128276;<span id="bellCount" class="hidden"></span></button></div><div class="hidden" id="logoutWrap"><button class="sec" id="logoutBtn"><span class="bi"><span class="a">خروج</span><span class="e">Sign out</span></span></button></div><div class="hidden" id="menuWrap"><button class="sec" id="menuBtn" type="button" aria-label="Home" title="الرئيسية | Home"><svg width="22" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button></div></div>
 </header>
 
 <div id="notePanel" class="hidden">
@@ -1014,8 +1090,12 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       <button data-tab="hr" id="hrTab" class="hidden"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/><path d="M12 22a10 10 0 1 0 0-20"/></svg></span><span class="bi"><span class="a">موافقات HR</span><span class="e">HR approvals</span></span></button>
       <button data-tab="sv" id="svTab"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h.01M9 16h.01M12 12h4M12 16h4"/></svg></span><span class="bi"><span class="a">الاستبيانات والاختبارات</span><span class="e">Surveys &amp; quizzes</span></span><span id="svBadge" class="tbadge hidden"></span></button>
       <button data-tab="fb"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span><span class="bi"><span class="a">شكاوي ومقترحات</span><span class="e">Complaints &amp; suggestions</span></span></button>
+      <button data-tab="links"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="bi"><span class="a">روابط هامة</span><span class="e">Useful links</span></span></button>
+      <button data-tab="phones"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><span class="bi"><span class="a">أرقام هامة</span><span class="e">Important numbers</span></span></button>
       <button id="connectionSettingsMenu" type="button"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 0 0-1.72.49l-.06.06h-3.4l-.02-.08a1.7 1.7 0 0 0-1.2-1.2l-.08-.02-1.7-2.94.06-.06A1.7 1.7 0 0 0 10.2 14l-.08-.02v-3.4l.08-.02a1.7 1.7 0 0 0 1.2-1.2l.02-.08 2.94-1.7.06.06a1.7 1.7 0 0 0 1.88.34l.06-.06 2.94 1.7-.02.08a1.7 1.7 0 0 0 .49 1.72l.06.06v3.4z"/></svg></span><span class="bi"><span class="a">إعدادات الاتصال</span><span class="e">Connection settings</span></span></button>
     </nav>
+<div id="psBar" class="hidden"><div class="psw"><span class="psi" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><input id="psIn" type="search" autocomplete="off" spellcheck="false"></div><div id="psRes" class="hidden"></div></div>
+<div id="pcMini" class="hidden"><span class="pcm-ph" id="pcmPh"></span><span class="pcm-tx"><b id="pcmName"></b><small id="pcmSub"></small></span><span class="pcm-role hidden" id="pcmRole"></span></div>
 <div id="hdrSpacer"></div>
 <main>
   <!-- LOGIN -->
@@ -1081,12 +1161,12 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
             </div>
             <div id="bioMsg"></div>
           </div>
-        </div></div>
+        </div><div id="pdSpecial" class="pd-special"></div></div>
 
     <!-- HOME (my profile) -->
     <div data-pane="home">
       <div class="card pcard" style="position:relative">
-        <span id="pRole" class="rolebadge hidden"></span>
+        <div id="pRole" class="rolebox hidden"></div>
         <div class="phwrap"><div class="photo" id="pPhoto"><span id="pInit">؟</span></div>
           <div class="phact" id="phAct"><button type="button" class="phb" id="phChange"></button><button type="button" class="phb del" id="phDel" title=""></button>
             <span id="phConfirm" class="hidden"><button type="button" class="phb ok" id="phSave"></button><button type="button" class="phb" id="phCancel"></button></span><div class="small" id="phMsg"></div></div>
@@ -1294,7 +1374,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <div id="svList"><p class="small">جاري التحميل... | Loading...</p></div>
       </div>
       <div class="card hidden" id="svTabCard">
-        <h2><span class="bi line"><span class="a">نتائج الاستبيانات والاختبارات</span><span class="e">Survey &amp; quiz results</span></span> <span class="chip plant roleTag"></span></h2>
+        <h2><span class="bi line"><span class="a">نتائج الاستبيانات والاختبارات</span><span class="e">Survey &amp; quiz results</span></span> <span class="rolebadge roleTag"></span></h2>
         <div id="svTabMsg" style="margin-top:8px"></div>
         <div id="svTabList"></div>
         <div id="svTabRes"></div>
@@ -1302,6 +1382,69 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     </div>
 
     <!-- COMPLAINTS & SUGGESTIONS (everyone) -->
+<div data-pane="links" class="hidden">
+      <div class="card"><h2><span class="bi line"><span class="a">روابط هامة</span><span class="e">Useful links</span></span></h2>
+        <p class="small bi"><span class="a">روابط رسمية لجهات مرتبطة بالعمل في مصر. بتفتح في تبويب جديد. لو رابط اتغير أو مش شغال بلّغ HR.</span><span class="e">Official links for work-related bodies in Egypt. They open in a new tab. If a link has changed or does not work, tell HR.</span></p></div>
+      <div class="card lkx" style="--lkc:#2563EB"><h3 class="lkh"><span class="bi line"><span class="a">وزارة العمل</span><span class="e">Ministry of Manpower</span></span></h3><div class="lkl">
+        <a class="lk" href="https://manpower.gov.eg/" target="_blank" rel="noopener noreferrer"><span class="lkt"><span class="bi"><span class="a">بوابة وزارة العمل</span><span class="e">Ministry of Manpower portal</span></span></span><span class="lkd bi"><span class="a">الموقع الرسمي للوزارة: الخدمات الرقمية وتسجيل العمالة والتراخيص.</span><span class="e">Official site: digital services, labour registration and licences.</span></span><span class="lkh2" dir="ltr">manpower.gov.eg ↗</span></a>
+        <a class="lk" href="https://digital.gov.eg/" target="_blank" rel="noopener noreferrer"><span class="lkt"><span class="bi"><span class="a">خدمات العمل على مصر الرقمية</span><span class="e">Labour services on Digital Egypt</span></span></span><span class="lkd bi"><span class="a">خدمات الوزارة المتاحة إلكترونياً من خلال المنصة الحكومية الموحدة.</span><span class="e">Ministry services available online through the unified government platform.</span></span><span class="lkh2" dir="ltr">digital.gov.eg ↗</span></a>
+      </div></div>
+      <div class="card lkx" style="--lkc:#16A34A"><h3 class="lkh"><span class="bi line"><span class="a">التأمينات الاجتماعية</span><span class="e">Social insurance</span></span></h3><div class="lkl">
+        <a class="lk" href="https://www.nosi.gov.eg/ar/Pages/HomePage/Home.aspx" target="_blank" rel="noopener noreferrer"><span class="lkt"><span class="bi"><span class="a">الهيئة القومية للتأمين الاجتماعي</span><span class="e">National Organization for Social Insurance</span></span></span><span class="lkd bi"><span class="a">الموقع الرسمي للهيئة: الخدمات التأمينية والقوانين والمكاتب.</span><span class="e">Official site: insurance services, laws and offices.</span></span><span class="lkh2" dir="ltr">nosi.gov.eg ↗</span></a>
+        <a class="lk" href="https://www.nosi.gov.eg/ar/pages/fba/login.aspx" target="_blank" rel="noopener noreferrer"><span class="lkt"><span class="bi"><span class="a">الخدمات الإلكترونية والاستعلام</span><span class="e">E-services and inquiry</span></span></span><span class="lkd bi"><span class="a">تسجيل الدخول للخدمات الإلكترونية والاستعلام عن الرقم التأميني.</span><span class="e">Sign in to the e-services and look up the insurance number.</span></span><span class="lkh2" dir="ltr">nosi.gov.eg ↗</span></a>
+      </div></div>
+      <div class="card lkx" style="--lkc:#F59E0B"><h3 class="lkh"><span class="bi line"><span class="a">الضرائب</span><span class="e">Taxes</span></span></h3><div class="lkl">
+        <a class="lk" href="https://www.eta.gov.eg/" target="_blank" rel="noopener noreferrer"><span class="lkt"><span class="bi"><span class="a">مصلحة الضرائب المصرية</span><span class="e">Egyptian Tax Authority</span></span></span><span class="lkd bi"><span class="a">البوابة الرسمية للمصلحة وأدلة الاستخدام والنماذج.</span><span class="e">The authority&#x27;s official portal, user guides and forms.</span></span><span class="lkh2" dir="ltr">eta.gov.eg ↗</span></a>
+        <a class="lk" href="https://www.eta.gov.eg/ar/content/payroll-services" target="_blank" rel="noopener noreferrer"><span class="lkt"><span class="bi"><span class="a">منظومة ضريبة الأجور والمرتبات</span><span class="e">Payroll tax system</span></span></span><span class="lkd bi"><span class="a">تقديم نماذج احتساب ضريبة الأجور والمرتبات والأدلة والأسئلة الشائعة.</span><span class="e">Submit payroll tax calculation forms; guides and FAQs.</span></span><span class="lkh2" dir="ltr">eta.gov.eg ↗</span></a>
+        <a class="lk" href="https://eservice.incometax.gov.eg/etax" target="_blank" rel="noopener noreferrer"><span class="lkt"><span class="bi"><span class="a">الخدمات الضريبية الإلكترونية</span><span class="e">Tax e-services</span></span></span><span class="lkd bi"><span class="a">بوابة الممول للخدمات الضريبية الإلكترونية.</span><span class="e">Taxpayer portal for the electronic tax services.</span></span><span class="lkh2" dir="ltr">eservice.incometax.gov.eg ↗</span></a>
+      </div></div>
+      <div class="card lkx" style="--lkc:#7C3AED"><h3 class="lkh"><span class="bi line"><span class="a">الخدمات الحكومية</span><span class="e">Government services</span></span></h3><div class="lkl">
+        <a class="lk" href="https://digital.gov.eg/" target="_blank" rel="noopener noreferrer"><span class="lkt"><span class="bi"><span class="a">منصة مصر الرقمية</span><span class="e">Digital Egypt</span></span></span><span class="lkd bi"><span class="a">الحساب الموحد للخدمات الحكومية الإلكترونية.</span><span class="e">The unified account for online government services.</span></span><span class="lkh2" dir="ltr">digital.gov.eg ↗</span></a>
+        <a class="lk" href="https://psm.gov.eg/" target="_blank" rel="noopener noreferrer"><span class="lkt"><span class="bi"><span class="a">دليل الخدمات العامة</span><span class="e">Public services guide</span></span></span><span class="lkd bi"><span class="a">البحث عن أي خدمة حكومية وشروطها وأماكن تقديمها.</span><span class="e">Find any government service, its requirements and where to apply.</span></span><span class="lkh2" dir="ltr">psm.gov.eg ↗</span></a>
+        <a class="lk" href="https://moi.gov.eg/home/directoryservices" target="_blank" rel="noopener noreferrer"><span class="lkt"><span class="bi"><span class="a">وزارة الداخلية: الخدمات الإلكترونية</span><span class="e">Ministry of Interior e-services</span></span></span><span class="lkd bi"><span class="a">الخدمات الإلكترونية للوزارة، منها تصريح العمل.</span><span class="e">The ministry&#x27;s e-services, including the work permit.</span></span><span class="lkh2" dir="ltr">moi.gov.eg ↗</span></a>
+      </div></div>
+      <div class="card lkx" style="--lkc:#DB2777"><h3 class="lkh"><span class="bi line"><span class="a">التأمين الصحي</span><span class="e">Health insurance</span></span></h3><div class="lkl">
+        <a class="lk" href="https://www.uhia.gov.eg/" target="_blank" rel="noopener noreferrer"><span class="lkt"><span class="bi"><span class="a">هيئة التأمين الصحي الشامل</span><span class="e">Universal Health Insurance Authority</span></span></span><span class="lkd bi"><span class="a">الموقع الرسمي للهيئة ومعلومات الاشتراك والتعاقد.</span><span class="e">Official site: subscription and contracting information.</span></span><span class="lkh2" dir="ltr">uhia.gov.eg ↗</span></a>
+      </div></div>
+      <div class="card lkx" style="--lkc:#0EA5E9"><h3 class="lkh"><span class="bi line"><span class="a">الاستثمار والشركات</span><span class="e">Investment and companies</span></span></h3><div class="lkl">
+        <a class="lk" href="https://gafi.gov.eg/" target="_blank" rel="noopener noreferrer"><span class="lkt"><span class="bi"><span class="a">الهيئة العامة للاستثمار والمناطق الحرة</span><span class="e">General Authority for Investment (GAFI)</span></span></span><span class="lkd bi"><span class="a">البوابة الإلكترونية لخدمات المستثمرين وتأسيس الشركات.</span><span class="e">The e-portal for investor services and company set-up.</span></span><span class="lkh2" dir="ltr">gafi.gov.eg ↗</span></a>
+        <a class="lk" href="https://mift.gov.eg/" target="_blank" rel="noopener noreferrer"><span class="lkt"><span class="bi"><span class="a">وزارة الاستثمار والتجارة الخارجية</span><span class="e">Ministry of Investment and Foreign Trade</span></span></span><span class="lkd bi"><span class="a">الموقع الرسمي للوزارة.</span><span class="e">The ministry&#x27;s official website.</span></span><span class="lkh2" dir="ltr">mift.gov.eg ↗</span></a>
+      </div></div>
+      <div class="card lkx" style="--lkc:#0D9488"><h3 class="lkh"><span class="bi line"><span class="a">قانون العمل</span><span class="e">Labour law</span></span></h3><div class="lkl">
+        <a class="lk" href="https://manshurat.org/content/qnwn-lml-ljdyd-rqm-14-lsn-2025" target="_blank" rel="noopener noreferrer"><span class="lkt"><span class="bi"><span class="a">قانون العمل رقم 14 لسنة 2025</span><span class="e">Labour Law No. 14 of 2025</span></span></span><span class="lkd bi"><span class="a">نص القانون على أرشيف منشورات قانونية (ساري من 1 سبتمبر 2025).</span><span class="e">Text of the law on the Manshurat legal archive (in force 1 Sept 2025).</span></span><span class="lkh2" dir="ltr">manshurat.org ↗</span></a>
+        <a class="lk" href="https://natlex.ilo.org/dyn/natlex2/r/natlex/fe/details?p3_isn=118430" target="_blank" rel="noopener noreferrer"><span class="lkt"><span class="bi"><span class="a">قاعدة بيانات تشريعات العمل (ILO NATLEX)</span><span class="e">Labour legislation database (ILO NATLEX)</span></span></span><span class="lkd bi"><span class="a">بيانات القانون في قاعدة منظمة العمل الدولية.</span><span class="e">The law&#x27;s record in the International Labour Organization database.</span></span><span class="lkh2" dir="ltr">natlex.ilo.org ↗</span></a>
+      </div></div>
+    </div>
+<div data-pane="phones" class="hidden">
+      <div class="card"><h2><span class="bi line"><span class="a">أرقام هامة</span><span class="e">Important numbers</span></span></h2>
+        <p class="small bi"><span class="a">اضغط على الرقم للاتصال مباشرة من الموبايل. لو رقم مش شغال بلّغ HR.</span><span class="e">Tap a number to call directly from your phone. If a number does not work, tell HR.</span></p></div>
+      <div class="card lkx" style="--lkc:#DC2626"><h3 class="lkh"><span class="bi line"><span class="a">الطوارئ</span><span class="e">Emergency</span></span></h3><div class="lkl">
+        <a class="lk phn" href="tel:123"><span class="phnum" dir="ltr">123</span><span class="phtx"><span class="lkt"><span class="bi"><span class="a">الإسعاف</span><span class="e">Ambulance</span></span></span><span class="lkd bi"><span class="a">حالات المرض المفاجئ والإصابات والحوادث (مجاني)</span><span class="e">Sudden illness, injuries and accidents (free)</span></span></span></a>
+        <a class="lk phn" href="tel:122"><span class="phnum" dir="ltr">122</span><span class="phtx"><span class="lkt"><span class="bi"><span class="a">شرطة النجدة</span><span class="e">Police</span></span></span><span class="lkd bi"><span class="a">الإبلاغ عن جريمة أو خطر يحتاج تدخل الشرطة</span><span class="e">Report a crime or danger needing police</span></span></span></a>
+        <a class="lk phn" href="tel:180"><span class="phnum" dir="ltr">180</span><span class="phtx"><span class="lkt"><span class="bi"><span class="a">المطافئ والحماية المدنية</span><span class="e">Fire and civil defence</span></span></span><span class="lkd bi"><span class="a">الحرائق والانهيارات وحوادث الاحتجاز</span><span class="e">Fires, collapses and entrapment</span></span></span></a>
+        <a class="lk phn" href="tel:112"><span class="phnum" dir="ltr">112</span><span class="phtx"><span class="lkt"><span class="bi"><span class="a">الرقم الموحد للطوارئ</span><span class="e">Unified emergency number</span></span></span><span class="lkd bi"><span class="a">من أي هاتف محمول</span><span class="e">From any mobile phone</span></span></span></a>
+        <a class="lk phn" href="tel:128"><span class="phnum" dir="ltr">128</span><span class="phtx"><span class="lkt"><span class="bi"><span class="a">شرطة المرور</span><span class="e">Traffic police</span></span></span><span class="lkd bi"><span class="a">حوادث الطرق والزحام الشديد</span><span class="e">Road accidents and heavy congestion</span></span></span></a>
+        <a class="lk phn" href="tel:01221110000"><span class="phnum" dir="ltr">01221110000</span><span class="phtx"><span class="lkt"><span class="bi"><span class="a">طوارئ الطرق السريعة</span><span class="e">Highway emergency</span></span></span><span class="lkd bi"><span class="a">الاستغاثة عند الحوادث على الطرق السريعة</span><span class="e">Help for accidents on highways</span></span></span></a>
+        <a class="lk phn" href="tel:15322"><span class="phnum" dir="ltr">15322</span><span class="phtx"><span class="lkt"><span class="bi"><span class="a">الهلال الأحمر المصري</span><span class="e">Egyptian Red Crescent</span></span></span><span class="lkd bi"><span class="a">الاستغاثة والإغاثة</span><span class="e">Relief and assistance</span></span></span></a>
+      </div></div>
+      <div class="card lkx" style="--lkc:#F59E0B"><h3 class="lkh"><span class="bi line"><span class="a">الكهرباء والغاز والمياه</span><span class="e">Utilities</span></span></h3><div class="lkl">
+        <a class="lk phn" href="tel:121"><span class="phnum" dir="ltr">121</span><span class="phtx"><span class="lkt"><span class="bi"><span class="a">طوارئ الكهرباء</span><span class="e">Electricity faults</span></span></span><span class="lkd bi"><span class="a">انقطاع التيار أو أعطال الكهرباء</span><span class="e">Power cuts and electrical faults</span></span></span></a>
+        <a class="lk phn" href="tel:129"><span class="phnum" dir="ltr">129</span><span class="phtx"><span class="lkt"><span class="bi"><span class="a">طوارئ الغاز الطبيعي</span><span class="e">Natural gas emergency</span></span></span><span class="lkd bi"><span class="a">تسريب أو رائحة غاز: أغلق المحبس وافتح الشبابيك</span><span class="e">Gas leak or smell: close the valve and open windows</span></span></span></a>
+        <a class="lk phn" href="tel:125"><span class="phnum" dir="ltr">125</span><span class="phtx"><span class="lkt"><span class="bi"><span class="a">المياه</span><span class="e">Water</span></span></span><span class="lkd bi"><span class="a">انقطاع المياه وتجمعات المياه</span><span class="e">Water cuts and water pooling</span></span></span></a>
+        <a class="lk phn" href="tel:175"><span class="phnum" dir="ltr">175</span><span class="phtx"><span class="lkt"><span class="bi"><span class="a">الصرف الصحي</span><span class="e">Sanitation</span></span></span><span class="lkd bi"><span class="a">شكاوى الصرف الصحي</span><span class="e">Sewage complaints</span></span></span></a>
+      </div></div>
+      <div class="card lkx" style="--lkc:#2563EB"><h3 class="lkh"><span class="bi line"><span class="a">أرقام تهم العامل</span><span class="e">For employees</span></span></h3><div class="lkl">
+        <a class="lk phn" href="tel:16528"><span class="phnum" dir="ltr">16528</span><span class="phtx"><span class="lkt"><span class="bi"><span class="a">منظومة الشكاوى الحكومية الموحدة</span><span class="e">Unified government complaints</span></span></span><span class="lkd bi"><span class="a">تقديم الشكاوى لأي جهة حكومية، منها وزارة العمل</span><span class="e">File a complaint with any government body, including the Ministry of Manpower</span></span></span></a>
+        <a class="lk phn" href="tel:16395"><span class="phnum" dir="ltr">16395</span><span class="phtx"><span class="lkt"><span class="bi"><span class="a">مصلحة الضرائب المصرية</span><span class="e">Egyptian Tax Authority</span></span></span><span class="lkd bi"><span class="a">استفسارات الضرائب ومنها ضريبة المرتبات والأجور</span><span class="e">Tax enquiries, including payroll tax</span></span></span></a>
+        <a class="lk phn" href="tel:15344"><span class="phnum" dir="ltr">15344</span><span class="phtx"><span class="lkt"><span class="bi"><span class="a">التأمين الصحي الشامل</span><span class="e">Universal Health Insurance</span></span></span><span class="lkd bi"><span class="a">الحجز والاستفسار وشكاوى المنتفعين</span><span class="e">Booking, enquiries and beneficiary complaints</span></span></span></a>
+        <a class="lk phn" href="tel:15999"><span class="phnum" dir="ltr">15999</span><span class="phtx"><span class="lkt"><span class="bi"><span class="a">منصة مصر الرقمية</span><span class="e">Digital Egypt</span></span></span><span class="lkd bi"><span class="a">الاستفسار عن الخدمات الحكومية الإلكترونية</span><span class="e">Enquiries on online government services</span></span></span></a>
+        <a class="lk phn" href="tel:19588"><span class="phnum" dir="ltr">19588</span><span class="phtx"><span class="lkt"><span class="bi"><span class="a">جهاز حماية المستهلك</span><span class="e">Consumer Protection Agency</span></span></span><span class="lkd bi"><span class="a">شكاوى المستهلك</span><span class="e">Consumer complaints</span></span></span></a>
+      </div></div>
+      <div class="card lkx" style="--lkc:#DB2777"><h3 class="lkh"><span class="bi line"><span class="a">الصحة</span><span class="e">Health</span></span></h3><div class="lkl">
+        <a class="lk phn" href="tel:105"><span class="phnum" dir="ltr">105</span><span class="phtx"><span class="lkt"><span class="bi"><span class="a">الخط الساخن لوزارة الصحة</span><span class="e">Ministry of Health hotline</span></span></span><span class="lkd bi"><span class="a">خدمات الصحة والشكاوى على مدار الساعة</span><span class="e">Health services and complaints, 24/7</span></span></span></a>
+        <a class="lk phn" href="tel:16474"><span class="phnum" dir="ltr">16474</span><span class="phtx"><span class="lkt"><span class="bi"><span class="a">طوارئ وزارة الصحة</span><span class="e">Health ministry emergency line</span></span></span><span class="lkd bi"><span class="a">الرعاية الحرجة والعاجلة</span><span class="e">Critical and urgent care</span></span></span></a>
+      </div></div>
+    </div>
     <div data-pane="fb" class="hidden">
       <div class="card">
         <h2><span class="bi line"><span class="a">شكوى أو اقتراح</span><span class="e">Complaint or suggestion</span></span></h2>
@@ -1322,7 +1465,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <div id="fList"><p class="small">جاري التحميل... | Loading...</p></div>
       </div>
       <div class="card hidden" id="fbTabCard">
-        <h2><span class="bi line"><span class="a">كل الشكاوي والمقترحات</span><span class="e">All complaints &amp; suggestions</span></span> <span class="chip plant roleTag"></span></h2>
+        <h2><span class="bi line"><span class="a">كل الشكاوي والمقترحات</span><span class="e">All complaints &amp; suggestions</span></span> <span class="rolebadge roleTag"></span></h2>
         <select id="fbTabFilter"><option value="open">الجديد والمفتوح | New and open</option><option value="closed">تم الرد / مغلق | Replied / closed</option><option value="all">الكل | All</option></select>
         <div id="fbTabMsg" style="margin-top:8px"></div>
         <div id="fbTabList"></div>
@@ -1381,6 +1524,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
               <select id="acType"><option value="Penalty">جزاء | Penalty</option><option value="Reward">مكافأة | Reward</option><option value="Warning">تنبيه | Warning</option><option value="Investigation">إحالة للتحقيق | Referral to investigation</option></select></div>
             <div><label for="acInc"><span class="bi"><span class="a">تاريخ الواقعة</span><span class="e">Incident date</span></span></label><input type="date" id="acInc"></div>
           </div>
+          <div id="acVioBox" class="hidden"><label for="acVio"><span class="bi"><span class="a">المخالفة (لائحة الجزاءات – قانون العمل 14 لسنة 2025)</span><span class="e">Violation (penalty regulation – Labour Law 14/2025)</span></span></label><select id="acVio"></select><p class="small" id="acVioHint"></p></div>
           <div id="acSubBox"><label for="acSub" id="acSubLbl"></label><select id="acSub"></select></div>
           <div id="acValBox" class="hidden"><label for="acVal" id="acValLbl"></label><select id="acVal"></select><input type="number" id="acMoney" min="1" step="1" class="hidden"></div>
           <div id="acInvBox" class="row2">
@@ -1436,7 +1580,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <div id="hrList"><p class="small">جاري التحميل... | Loading...</p></div>
       </div>
       <div class="card hidden" id="apprCard">
-        <h2><span class="bi line"><span class="a">الصلاحيات</span><span class="e">Permissions</span></span></h2>
+        <h2><span class="bi line"><span class="a">الصلاحيات</span><span class="e">Permissions</span></span> <span class="rolebadge roleTag"></span></h2>
         <p class="small bi"><span class="a">اختار مين يوافق على طلبات HR، وعلى أنهي أنواع وإدارات. للأدمن بس.</span><span class="e">Choose who may give HR's decision, for which request types and departments. Admin only.</span></p>
         <div id="apprMsg"></div>
         <div id="apprList"></div>
@@ -1455,7 +1599,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <button class="sec" id="apprClear"><span class="bi"><span class="a">مسح</span><span class="e">Clear</span></span></button></div>
       </div>
       <div class="card hidden" id="impCard">
-        <h2><span class="bi line"><span class="a">الدخول كـ موظف</span><span class="e">Enter as an employee</span></span></h2>
+        <h2><span class="bi line"><span class="a">الدخول كـ موظف</span><span class="e">Enter as an employee</span></span> <span class="rolebadge roleTag"></span></h2>
         <p class="small bi"><span class="a">افتح حساب أي موظف في تبويب جديد من غير الـ PIN بتاعه، عشان تشوف اللي بيشوفه أو تعمل طلب نيابة عنه. للأدمن بس. الجلسة ساعة واحدة، ومينفعش تغيّر الـ PIN أو الأجهزة، وكل اللي تعمله بيتسجل باسمك.</span><span class="e">Open any employee's account in a new tab without their PIN, to see what they see or act for them. Admin only. One hour session, no PIN or device changes, and everything you do is logged under your name.</span></p>
         <label for="impEmp"><span class="bi"><span class="a">الموظف (اكتب الكود أو الاسم)</span><span class="e">Employee (type the code or name)</span></span></label>
         <input id="impEmp" list="apprPeople" autocomplete="off"/>
@@ -1774,10 +1918,17 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     }
     if (restore) {
       var y = parseInt(ssGet('flexpet_scroll'), 10) || 0;
-      if (y > 0) { setTimeout(function () { window.scrollTo(0, y); }, 700); setTimeout(function () { window.scrollTo(0, y); }, 1800); }
+      if (y > 0) {
+        /* the screen may fill in late: keep returning to the saved place until the user touches the page, or 10 s */
+        var R = window.__pfRest = { on: true }, t0 = Date.now(), evs = ['pointerdown', 'keydown', 'wheel', 'touchstart'], iv = 0;
+        var stop = function () { if (!R.on) return; R.on = false; clearInterval(iv); evs.forEach(function (e) { document.removeEventListener(e, stop, true); }); };
+        evs.forEach(function (e) { document.addEventListener(e, stop, true); });
+        iv = setInterval(function () { if (Date.now() - t0 > 10000) { stop(); return; } if (Math.abs((window.pageYOffset || 0) - y) > 3) window.scrollTo(0, y); }, 250);
+      }
     }
   }
-  window.addEventListener('pagehide', function () { if (state.token && !state.viewCode) ssSet('flexpet_scroll', String(Math.round(window.scrollY || 0))); });
+  window.addEventListener('scroll', function () { if (state.token && !state.viewCode && !(window.__pfRest && window.__pfRest.on)) { clearTimeout(window.__pfSv); window.__pfSv = setTimeout(function () { ssSet('flexpet_scroll', String(Math.round(window.scrollY || 0))); }, 150); } }, { passive: true });
+  window.addEventListener('pagehide', function () { if (state.token && !state.viewCode && !(window.__pfRest && window.__pfRest.on)) ssSet('flexpet_scroll', String(Math.round(window.scrollY || 0))); });
 
   function logout() {
     var old = state.token;
@@ -1891,15 +2042,18 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 
   function openMenu() { $('tabs').classList.add('open'); $('navOverlay').classList.remove('hidden'); $('menuBtn').setAttribute('aria-expanded', 'true'); $('notePanel').classList.add('hidden'); }
   function closeMenu() { $('tabs').classList.remove('open'); $('navOverlay').classList.add('hidden'); $('menuBtn').setAttribute('aria-expanded', 'false'); }
-  $('menuBtn').addEventListener('click', function () { if ($('tabs').classList.contains('open')) closeMenu(); else openMenu(); });
+  $('menuBtn').addEventListener('click', function () { closeMenu(); $('notePanel').classList.add('hidden'); if (state.token) selectTab('dash'); });
   $('navOverlay').addEventListener('click', closeMenu);
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeMenu(); });
 
   function setRoleTags() {
     var mg = state.manager, t = mg && (mg.isSuper ? ['سوبر أدمن', 'Super admin'] : mg.isAdmin ? ['أدمن', 'Admin'] : (mg.canFb || mg.canSv || mg.isApprover) ? ['موافق HR', 'HR approver'] : null);
-    document.querySelectorAll('.roleTag').forEach(function (e) { e.textContent = t ? pair(t[0], t[1]) : ''; e.classList.toggle('hidden', !t); });
+    document.querySelectorAll('.roleTag').forEach(function (e) { e.textContent = t ? pair(t[0], t[1]) : ''; e.classList.toggle('hidden', !t); e.setAttribute('data-r', mg && mg.isSuper ? 'super' : mg && mg.isAdmin ? 'admin' : 'appr'); });
   }
   function selectTab(name, force) {
+    /* opening a different screen starts at its top; re-selecting the same one (refresh) keeps the place */
+    if (state._tabNow !== undefined && state._tabNow !== name && !(window.__pfRest && window.__pfRest.on)) { try { window.scrollTo(0, 0); } catch (e) {} }
+    state._tabNow = name;
     setRoleTags();
     closeMenu();
     if (name !== 'new' && state.editing) endEdit();
@@ -3035,16 +3189,59 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   /* HR actions: penalties per Egyptian Labour Law 14/2025 (Art. 139), rewards, warnings, referral to investigation */
   var AC_UNIT = { days: ['يوم', 'day(s)'], months: ['شهر', 'month(s)'], percent: ['% من العلاوة', '% of the increment'], EGP: ['جنيه', 'EGP'] };
   var AC_TYPE = { Penalty: ['جزاء', 'Penalty'], Reward: ['مكافأة', 'Reward'], Warning: ['تنبيه', 'Warning'], Investigation: ['إحالة للتحقيق', 'Referral to investigation'] };
+  var AC_OCC = 0, AC_OCC_SEQ = 0;
+  function acViol() { var id = $('acVio') && $('acVio').value; if (!id) return null; var l = acOpts().violations || []; for (var i = 0; i < l.length; i++) if (l[i][0] === id) return l[i]; return null; }
+  function acMaxCode() { var v = acViol(); return v ? v[4][Math.min(Math.max(AC_OCC, 1), 4) - 1] : null; }
+  var AC_VRANK = { W: 0, H: 6, D: 7, X: 8 };
+  function acRank(c) { return typeof c === 'number' ? c : AC_VRANK[c]; }
+  function acCodeOf(key, val) { return key === 'WrittenWarning' ? 'W' : key === 'Deduction' ? Number(val) : key === 'WithholdIncrement' && Number(val) === 50 ? 'H' : key === 'Demotion' ? 'D' : key === 'DismissalRequest' ? 'X' : null; }
+  function acPenTxt(c) { return c === 'W' ? L('إنذار كتابي', 'Written warning') : c === 'H' ? L('الحرمان من نصف العلاوة', 'Deprive half of the increment') : c === 'D' ? L('الخفض إلى الوظيفة الأدنى مباشرة', 'Demotion to the next lower job') : c === 'X' ? L('الإحالة للمحكمة العمالية للفصل', 'Referral to the labour court for dismissal') : acValText(c, 'days') + ' ' + L('خصم', 'deduction'); }
+  /* only the penalties the regulation allows for this violation and occurrence (up to the maximum) */
+  function acAllowedVals(it) {
+    var mx = acMaxCode(); if (mx == null) return it.values || [];
+    var vals = it.key === 'WithholdIncrement' ? [50] : (it.values || []);
+    if (!vals.length) { var c0 = acCodeOf(it.key, 0); return c0 != null && acRank(c0) <= acRank(mx) ? [] : null; }
+    return vals.filter(function (v) { var c = acCodeOf(it.key, v); return c != null && acRank(c) <= acRank(mx); });
+  }
+  function acVioFill() {
+    var o = acOpts(), l = o.violations || [], g = o.violGroups || {}, h = '<option value="">' + esc(L('— جزاء حر (بدون مخالفة محددة) —', '— Free penalty (no listed violation) —')) + '</option>';
+    for (var gi = 1; gi <= 5; gi++) {
+      var items = l.filter(function (x) { return x[1] === gi; }); if (!items.length) continue;
+      h += '<optgroup label="' + esc(g[gi] ? pair(g[gi].ar, g[gi].en) : String(gi)) + '">' + items.map(function (x) { var nm = /^\d+/.exec(x[0])[0] + (/[a-z]$/.test(x[0]) ? ' (' + x[0].slice(-1) + ')' : ''); return '<option value="' + esc(x[0]) + '">' + esc(nm + ' – ' + pair(x[2], x[3])) + '</option>'; }).join('') + '</optgroup>';
+    }
+    var cur = $('acVio').value; $('acVio').innerHTML = h; if (cur) $('acVio').value = cur;
+  }
+  function acOccFetch() {
+    var v = acViol(), seq = ++AC_OCC_SEQ;
+    if (!v || $('acType').value !== 'Penalty') { AC_OCC = 0; acVioHintRender(); return; }
+    if (!$('acEmp').value || !$('acInc').value) { AC_OCC = 1; acVioHintRender(); acRender(); return; }
+    api('actionOccur', { target: $('acEmp').value, violation: v[0], incidentDate: $('acInc').value, skipReq: state.mEditing ? state.mEditing.reqId : '' }).then(function (j) {
+      if (seq !== AC_OCC_SEQ) return; AC_OCC = j.occurrence || 1; acVioHintRender(); acRender(null, null, true);
+    }).catch(function () { if (seq !== AC_OCC_SEQ) return; AC_OCC = 1; acVioHintRender(); acRender(null, null, true); });
+  }
+  function acVioHintRender() {
+    var v = acViol(), el = $('acVioHint'); if (!v || !AC_OCC) { el.textContent = ''; return; }
+    var ord = [L('الأولى', '1st'), L('الثانية', '2nd'), L('الثالثة', '3rd'), L('الرابعة فأكثر', '4th or more')];
+    el.textContent = pickBi('المرة ' + L('رقم', 'no.') + ' ' + AC_OCC + ' (' + ord[AC_OCC - 1] + ') في نفس الشهر · الحد الأقصى للجزاء: ' + acPenTxt(v[4][AC_OCC - 1]) + ' | Occurrence no. ' + AC_OCC + ' in the same month · maximum penalty: ' + acPenTxt(v[4][AC_OCC - 1]));
+  }
   function acOpts() { return (state.mgrOpt && state.mgrOpt.actions) || { penalties: [], rewards: [], monthMax: 5 }; }
   function acItem() { var t = $('acType').value, list = t === 'Penalty' ? acOpts().penalties : t === 'Reward' ? acOpts().rewards : []; return list.filter(function (x) { return x.key === $('acSub').value; })[0] || null; }
   function acValText(v, unit) { var u = AC_UNIT[unit]; var n = v === 0.25 ? L('ربع', '1/4') : v === 0.5 ? L('نص', '1/2') : String(v); return n + (u ? ' ' + pair(u[0], u[1]) : ''); }
-  function acRender(keepSub, keepVal) {
+  function acRender(keepSub, keepVal, suggest) {
     var t = $('acType').value, list = t === 'Penalty' ? acOpts().penalties : t === 'Reward' ? acOpts().rewards : [];
+    $('acVioBox').classList.toggle('hidden', t !== 'Penalty' || !(acOpts().violations || []).length);
+    if (t === 'Penalty' && !$('acVio').options.length && (acOpts().violations || []).length) acVioFill();
+    if (t !== 'Penalty') $('acVio').value = '';
+    if (t === 'Penalty' && acViol()) list = list.filter(function (x) { var a = acAllowedVals(x); return a !== null && (a.length || !(x.values && x.values.length)); });
     $('acSubBox').classList.toggle('hidden', !list.length);
     $('acSubLbl').innerHTML = t === 'Penalty' ? bi('الجزاء (المادة 139)', 'Penalty (Art. 139)') : bi('نوع المكافأة', 'Reward type');
     var cur = keepSub || $('acSub').value;
     $('acSub').innerHTML = list.map(function (x) { return '<option value="' + esc(x.key) + '">' + esc(pair(x.ar, x.en)) + '</option>'; }).join('');
     if (cur && list.some(function (x) { return x.key === cur; })) $('acSub').value = cur;
+    if (suggest && t === 'Penalty' && acViol()) {
+      var mx = acMaxCode(), sk = mx === 'W' ? 'WrittenWarning' : mx === 'H' ? 'WithholdIncrement' : mx === 'D' ? 'Demotion' : mx === 'X' ? 'DismissalRequest' : 'Deduction';
+      if (list.some(function (x) { return x.key === sk; })) { $('acSub').value = sk; keepVal = typeof mx === 'number' ? mx : sk === 'WithholdIncrement' ? 50 : keepVal; }
+    }
     acRenderVal(keepVal);
   }
   function acRenderVal(keepVal) {
@@ -3054,8 +3251,9 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     $('acVal').classList.toggle('hidden', !!money); $('acMoney').classList.toggle('hidden', !money);
     if (hasVals) {
       var cur = keepVal != null ? String(keepVal) : $('acVal').value;
-      $('acVal').innerHTML = it.values.map(function (v) { return '<option value="' + v + '">' + esc(acValText(v, it.unit)) + '</option>'; }).join('');
-      if (cur && it.values.map(String).indexOf(cur) >= 0) $('acVal').value = cur;
+      var allowed = acViol() ? acAllowedVals(it) : it.values;
+      $('acVal').innerHTML = (allowed && allowed.length ? allowed : it.values).map(function (v) { return '<option value="' + v + '">' + esc(acValText(v, it.unit)) + '</option>'; }).join('');
+      if (cur && $('acVal').querySelector('option[value="' + cur + '"]')) $('acVal').value = cur;
     }
     if (money && keepVal != null) $('acMoney').value = keepVal;
     $('acValLbl').innerHTML = money ? bi('المبلغ (جنيه)', 'Amount (EGP)') : it && it.unit === 'days' ? bi('عدد الأيام', 'Days') : it && it.unit === 'months' ? bi('المدة (شهور)', 'Duration (months)') : bi('النسبة', 'Percentage');
@@ -3072,7 +3270,10 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     else if (t === 'Investigation') h = 'التحقيق يبدأ خلال 7 أيام من اكتشاف المخالفة (المادة 141). الوقف الاحتياطي لحد 60 يوم بأجر كامل (المادة 145). | The investigation starts within 7 days of discovering the violation (Art. 141). Precautionary suspension up to 60 days with full pay (Art. 145).';
     $('acHint').textContent = h ? pickBi(h) : ''; $('acHint').classList.toggle('hidden', !h);
   }
-  $('acType').addEventListener('change', function () { acRender(); });
+  $('acType').addEventListener('change', function () { acRender(); acOccFetch(); });
+  $('acVio').addEventListener('change', function () { acOccFetch(); acRender(null, null, true); });
+  $('acEmp').addEventListener('change', acOccFetch);
+  $('acInc').addEventListener('change', acOccFetch);
   $('acSub').addEventListener('change', function () { acRenderVal(); });
   $('acVal').addEventListener('change', function () { acRenderVal(); });
   function uploadAction(reqId) {
@@ -3153,6 +3354,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var what = it ? pair(it.ar, it.en) + (r.ActionValue !== '' && r.ActionValue != null ? ' · ' + (it.key === 'Money' ? r.ActionValue + ' ' + L('جنيه', 'EGP') : acValText(Number(r.ActionValue), it.unit)) : '') : '';
     var h = '<div class="meta">' + esc(L('الموظف', 'Employee') + ': ' + (r.TargetName || '') + ' · ' + (r.TargetCode || '')) + '</div>';
     if (what) h += '<div class="meta">' + esc(what) + '</div>';
+    if (r.ViolationNo) { var vl = (o.violations || []).filter(function (x) { return x[0] === r.ViolationNo; })[0]; if (vl) h += '<div class="meta">' + esc(L('المخالفة', 'Violation') + ' ' + r.ViolationNo + ': ' + pair(vl[2], vl[3]) + (r.Occurrence ? ' · ' + L('المرة', 'occurrence') + ' ' + r.Occurrence : '')) + '</div>'; }
     h += '<div class="meta">' + esc(L('تاريخ الواقعة', 'Incident date') + ': ' + dmy(r.IncidentDate)) + '</div>';
     if (r.ActionType === 'Penalty') h += '<div class="meta">' + esc((r.InvestigationMode === 'oral' ? L('تحقيق شفهي', 'Oral investigation') : L('تحقيق كتابي', 'Written investigation')) + ' · ' + L('انتهى', 'ended') + ' ' + dmy(r.InvestigationDate)) + '</div>';
     if (r.ActionType === 'Investigation' && Number(r.SuspensionDays)) h += '<div class="meta">' + esc(L('وقف احتياطي بأجر كامل', 'Precautionary suspension with full pay') + ': ' + r.SuspensionDays + ' ' + L('يوم', 'days')) + '</div>';
@@ -3225,6 +3427,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         if (idx >= 0 && r.Reason) $('hReason').value = r.Reason;
       } else if (r.Kind === 'Action') {
         $('acEmp').value = r.TargetCode || ''; $('acType').value = r.ActionType || 'Penalty'; $('acInc').value = r.IncidentDate || '';
+        acRender(); if (r.ViolationNo) { acVioFill(); $('acVio').value = r.ViolationNo; AC_OCC = Number(r.Occurrence) || 1; acVioHintRender(); }
         acRender(r.ActionSub, r.ActionValue);
         if (r.ActionType === 'Penalty') { $('acInvMode').value = r.InvestigationMode || 'written'; $('acInvDate').value = r.InvestigationDate || ''; }
         if (r.ActionType === 'Investigation') $('acSusp').value = r.SuspensionDays || 0;
@@ -3271,6 +3474,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         if (ai && ai.key === 'Money' && !(q.actionValue > 0)) { msg($('mMsg'), 'اكتب مبلغ المكافأة | Enter the reward amount', 'err'); return; }
       }
       if (q.actionType === 'Penalty') {
+        if ($('acVio').value) q.violation = $('acVio').value;
         q.investigationMode = $('acInvMode').value; q.investigationDate = $('acInvDate').value;
         if (!q.investigationDate) { msg($('mMsg'), 'اختار تاريخ انتهاء التحقيق | Choose the investigation end date', 'err'); return; }
         if (q.investigationDate < q.incidentDate) { msg($('mMsg'), 'تاريخ التحقيق قبل تاريخ الواقعة | The investigation date is before the incident date', 'err'); return; }
@@ -3299,7 +3503,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       var gl = j.step && j.step !== 'manager' ? WF_LBL[j.step] : null; msg($('mMsg'), j.goesTo === 'hr' ? 'تم إرسال الطلب إلى HR | Sent to HR' : (gl ? 'تم إرسال الطلب لـ ' + gl[0] + ' | Sent to the ' + gl[1] : 'تم إرسال الطلب لمديرك المباشر | Sent to your direct manager'), 'ok');
       $('mDetails').value = ''; $('hPosNew').value = '';
       $('oEmps').querySelectorAll('input').forEach(function (x) { x.checked = false; });
-      if (k === 'Action') { $('acEmp').value = ''; $('acInc').value = ''; $('acInvDate').value = ''; $('acSusp').value = 0; $('acMoney').value = ''; }
+      if (k === 'Action') { $('acVio').value = ''; AC_OCC = 0; acVioHintRender(); $('acEmp').value = ''; $('acInc').value = ''; $('acInvDate').value = ''; $('acSusp').value = 0; $('acMoney').value = ''; }
       loadMgrLists();
     }).catch(function (e) { if (e && e.shown) return; if (!handleError(e)) msg($('mMsg'), e.message, 'err'); })
       .then(function () { $('mSubmit').disabled = false; });
@@ -3919,6 +4123,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     $('staffList').innerHTML = loadingHtml(); $('sInboxMsg').innerHTML = '';
     loadMgrLists();
     api('staff').then(function (j) {
+      state.staffRows = j.rows || [];
       if (!j.rows.length) { $('staffList').innerHTML = '<p class="small">' + biText('مفيش موظفين تابعين ليك. | No direct reports.') + '</p>'; return; }
       $('staffList').innerHTML = j.rows.map(function (r) {
         return '<div class="srow" data-view="' + esc(r.EmpCode) + '" data-nm="' + esc(pair(r.NameAr, r.NameEn)) + '"><div><b>' + esc(pair(r.NameAr, r.NameEn)) + '</b><div class="meta">' +
@@ -3995,14 +4200,20 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       if (!state.viewCode) { state.pfOwn = String(p.EmpCode || ''); $('who').textContent = ''; /* name and code no longer shown in the top bar */ state.lastOwnName = pair(p.NameAr, p.NameEn); }
       $('pName').textContent = pair(p.NameAr, p.NameEn);
       $('pNameEn').textContent = '';
-      $('pInfo').textContent = [p.EmpCode, pair(p.PositionAr, p.Position)].filter(Boolean).join(' · ');
+      $('pInfo').textContent = '';
       $('pInit').textContent = ((pair(p.NameAr, p.NameEn) || '؟').trim().charAt(0) || '؟').toUpperCase();
-      var chips = '';
+      var chips = '', posTxt = pair(p.PositionAr, p.Position);
+      if (posTxt) chips += '<span class="chip pos">' + esc(posTxt) + '</span><span class="chipbr" aria-hidden="true"></span>';
       if (p.PlantID) chips += '<span class="chip plant">' + esc(plantLbl(p.PlantID)) + '</span>';
       var mg = !state.viewCode && state.manager;
       setRoleTags();
-      var roleTxt = mg && (mg.isSuper ? ['سوبر أدمن', 'Super admin'] : mg.isAdmin ? ['أدمن', 'Admin'] : mg.isApprover ? ['موافق HR', 'HR approver'] : mg.isManager ? ['مدير إدارة', 'Manager'] : null);
-      var rb = $('pRole'); if (rb) { rb.textContent = roleTxt ? pair(roleTxt[0], roleTxt[1]) : ''; rb.classList.toggle('hidden', !roleTxt); rb.setAttribute('data-r', mg && mg.isSuper ? 'super' : mg && mg.isAdmin ? 'admin' : mg && mg.isApprover ? 'appr' : 'mgr'); }
+      var roles = [];
+      if (mg) {
+        if (mg.isSuper) roles.push(['super', 'سوبر أدمن', 'Super admin']);
+        else if (mg.isAdmin) roles.push(['admin', 'أدمن', 'Admin']);
+        else if (mg.isApprover) roles.push(['appr', 'موافق HR', 'HR approver']);
+      }
+      var rb = $('pRole'); if (rb) { rb.innerHTML = roles.map(function (r) { return '<span class="rolebadge" data-r="' + r[0] + '">' + esc(pair(r[1], r[2])) + '</span>'; }).join(''); rb.classList.toggle('hidden', !roles.length); }
       if (p.Dept || p.DeptAr) chips += '<span class="chip">' + esc(pair(p.DeptAr, p.Dept)) + '</span>';
       if (p.Classification) chips += '<span class="chip cls">' + esc(dict(CLASSIF, p.Classification)) + '</span>';
       chips += '<span class="chip ' + (p.Status === 'Probation' ? 'warn' : 'ok') + '">' + esc(dict(STATUS, p.Status)) + '</span>';
@@ -4430,6 +4641,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     $('teamList').innerHTML = loadingHtml();
     msg($('teamMsg'), '', '');
     api('team').then(function (j) {
+      state.teamRows = j.rows || [];
       if (!j.rows.length) { $('teamList').innerHTML = '<p class="small">' + biText('مفيش طلبات من فريقك لسه. | No requests from your team yet.') + '</p>'; return; }
       $('teamList').innerHTML = j.rows.map(function (r) {
         var st = stageOf(r);
@@ -4850,6 +5062,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     { id: 'req', ar: 'الطلبات', en: 'Requests', c: '#16A34A', ic: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="M9 12h6M12 9v6"/>', tabs: ['new', 'mine'] },
     { id: 'time', ar: 'الوقت والجداول', en: 'Time & schedules', c: '#F59E0B', ic: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>', tabs: ['cal', 'ros'] },
     { id: 'mgr', ar: 'الإدارة والموافقات', en: 'Management & approvals', c: '#7C3AED', ic: '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/>', tabs: ['team', 'staff', 'mgr', 'hr'] },
+    { id: 'links', ar: 'روابط هامة', en: 'Useful links', c: '#0D9488', ic: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>', tabs: ['links'], sp: 1, g2: 'linear-gradient(135deg,#E3F2F1,#E4EEF8)', fg: '#2F6F6B' },
+    { id: 'phones', ar: 'أرقام هامة', en: 'Important numbers', c: '#DC2626', ic: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>', tabs: ['phones'], sp: 1, g2: 'linear-gradient(135deg,#FBE9E7,#FCEFE2)', fg: '#A3524D' },
     { id: 'talk', ar: 'التواصل', en: 'Feedback & surveys', c: '#DB2777', ic: '<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>', tabs: ['sv', 'fb'] }
   ];
   function pdGic(g, small) { return '<span class="pd-gic' + (small ? ' sm' : '') + '" style="--gc:' + g.c + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + g.ic + '</svg></span>'; }
@@ -4911,7 +5125,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var city = bi('السويس', 'Suez');
     return '<div class="pd-hello">' + (wx ? '' : '<span class="pd-hic">' + PD_SLOT_IC[slot] + '</span>') + '<div class="hh-main"><h2>' + bi(g[0] + (na ? ' يا ' + na : ''), g[1] + (ne ? ', ' + ne : '')) + '</h2>' +
       '<div class="pd-date">' + bi(da, de) + '</div></div>' +
-      (wx ? '<div class="hh-wxbox"><span class="pd-hic">' + pdWxIcon(wx, h) + '</span><span class="hh-tl"><b>' + Math.round(wx.temp) + '°</b>' + (wd[0] ? '<em>' + bi(wd[0], wd[1]) + '</em>' : '') + '<small>' + (wd[0] ? bi('، ', ', ') : '') + city + '</small></span></div>' : '') + '</div>';
+      (wx ? '<div class="hh-wxbox"><span class="pd-hic">' + pdWxIcon(wx, h) + '</span><span class="hh-tl"><b>' + Math.round(wx.temp) + '°</b>' + (wd[0] ? '<em>' + bi(wd[0], wd[1]) + '</em>' : '') + '<small>' + city + '</small></span></div>' : '') + '</div>';
   }
   function pdItem(t) { var b = pdTabBtn(t); if (!b) return ''; var ic = b.querySelector('.ti'), lb = b.querySelector('.bi'), bd = b.querySelector('.tbadge:not(.hidden)');
     return '<button type="button" class="pd-it" data-pdgo="' + t + '">' + (ic ? ic.outerHTML : '') + (lb ? lb.outerHTML : esc(t)) + (bd ? '<span class="pd-bd">' + esc(bd.textContent) + '</span>' : '') + '</button>'; }
@@ -4920,11 +5134,14 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var hello = $('pdHelloBox'); if (hello) hello.innerHTML = pdHello();
     var open = pdOpenList(), grid = '';
     PD_GROUPS.forEach(function (g) {
+      if (g.sp) return;
       var items = g.tabs.filter(pdVisible); if (!items.length) return; var op = open.indexOf(g.id) >= 0;
       grid += '<section class="pd-card' + (op ? ' open' : '') + '"><h3><button type="button" class="pd-tg" data-pdtg="' + g.id + '" aria-expanded="' + (op ? 'true' : 'false') + '">' + pdGic(g) + '<span class="pd-tt">' + bi(g.ar, g.en) + '</span><span class="pd-pm" aria-hidden="true"></span></button></h3>' +
         '<div class="pd-items"' + (op ? '' : ' hidden') + '>' + items.map(pdItem).join('') + '</div></section>';
     });
     var gb = $('pdGrid'); if (gb) gb.innerHTML = grid;
+    var sp = $('pdSpecial'); if (sp) sp.innerHTML = PD_GROUPS.filter(function (g) { return g.sp && g.tabs.some(pdVisible); }).map(function (g) {
+      return '<button type="button" class="pd-sp pd-sp-' + g.id + '" data-pdgo="' + g.tabs[0] + '" style="background:' + g.g2 + ';color:' + g.fg + '"><span class="pd-spi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + g.ic + '</svg></span><span class="pd-spt">' + bi(g.ar, g.en) + '</span></button>'; }).join('');
     if (!MP.info) mpLoad();
     try { if (typeof pdPlaceCard === 'function') pdPlaceCard(); } catch (e) {}
   }
@@ -5050,7 +5267,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   document.addEventListener('click', function (ev) { var g = ev.target.closest && ev.target.closest('[data-pdgo]'); if (!g || PF_SUPPRESS) return; var id = g.getAttribute('data-pdgo'); if (id.indexOf(':') < 0) return;
     ev.preventDefault(); ev.stopPropagation(); pfGo(id); window.scrollTo(0, 0); }, true);
   var __pfPSel = selectPTab;
-  selectPTab = function () { var r = __pfPSel.apply(this, arguments); try { pfCrumb(); pfNav(); } catch (e) {} return r; };
+  selectPTab = function (n) { if (state._ptNow !== undefined && state._ptNow !== n && !(window.__pfRest && window.__pfRest.on)) { try { window.scrollTo(0, 0); } catch (e) {} } state._ptNow = n; var r = __pfPSel.apply(this, arguments); try { pfCrumb(); pfNav(); } catch (e) {} return r; };
   function pfGroup(t) { for (var i = 0; i < PD_GROUPS.length; i++) if (PD_GROUPS[i].tabs.indexOf(t) >= 0) return PD_GROUPS[i]; return null; }
   function pfStar(t) { var on = pfHas(t), tt = on ? L('إزالة من المفضلة', 'Remove from favorites') : L('إضافة للمفضلة', 'Add to favorites');
     return '<button type="button" class="pd-star' + (on ? ' on' : '') + '" data-pdfav="' + esc(t) + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + esc(tt) + '" aria-label="' + esc(tt) + '">' + (on ? '★' : '☆') + '</button>'; }
@@ -5063,9 +5280,15 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       box.className = 'card pd-card' + (a.length ? '' : ' hidden');
       box.className = 'card pd-card' + (pfOwner() ? '' : ' hidden');
       box.innerHTML = '<h3 class="pf-h"><span class="pf-ic" aria-hidden="true">★</span>' + bi('المفضلة', 'Favorites') + (a.length > 1 ? '<span class="pf-hint">' + bi('اضغط مطولًا واسحب للترتيب', 'Long-press and drag to reorder') + '</span>' : '') + '</h3>' +
-        (a.length ? '<div class="pf-chips">' + a.map(pfChip).join('') + '</div>' : '<div class="pf-empty">' + bi('دوس ☆ جنب أي شاشة أو تبويب عشان تضيفها هنا', 'Tap ☆ next to any screen or tab to add it here') + '</div>'); }
+        (a.length ? '<div class="pf-sc"><button type="button" class="pf-arr l" data-pfarr="-1" aria-label="left"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="pf-chips">' + a.map(pfChip).join('') + '</div><button type="button" class="pf-arr r" data-pfarr="1" aria-label="right"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>' : '<div class="pf-empty">' + bi('دوس ☆ جنب أي شاشة أو تبويب عشان تضيفها هنا', 'Tap ☆ next to any screen or tab to add it here') + '</div>'); }
     pfNav(); pfCrumb();
   }
+  /* favorites row: swipe or use the arrows; an arrow shows only while there is more to see in that direction */
+  function pfArrows() { Array.prototype.forEach.call(document.querySelectorAll('.pf-sc'), function (w) { var it = w.querySelector('.pf-chips'); if (!it) return; var max = it.scrollWidth - it.clientWidth, x = it.scrollLeft, rtl = getComputedStyle(it).direction === 'rtl'; var l = rtl ? (max + x) : x, r = rtl ? -x : (max - x); w.classList.toggle('can-l', l > 2 && max > 2); w.classList.toggle('can-r', r > 2 && max > 2); }); }
+  document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-pfarr]'); if (!b) return; ev.preventDefault(); ev.stopPropagation(); var it = b.parentNode.querySelector('.pf-chips'); if (it) it.scrollBy({ left: Number(b.getAttribute('data-pfarr')) * Math.max(120, it.clientWidth * 0.7), behavior: 'smooth' }); }, true);
+  document.addEventListener('scroll', function (ev) { if (ev.target && ev.target.classList && ev.target.classList.contains('pf-chips')) pfArrows(); }, true);
+  window.addEventListener('resize', function () { setTimeout(pfArrows, 50); });
+  try { new MutationObserver(function () { setTimeout(pfArrows, 30); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
   function pfNav() {
     var nav = $('tabs'); if (!nav) return;
     /* no Favorites group in the side menu (the Favorites card on the home page stays) */
@@ -5613,6 +5836,7 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
     selectTab('dash', true);
     window.scrollTo(0, 0);
   }
+  (function(){var im=document.querySelector('header .logo');if(im&&!im.parentNode.classList.contains('lgw')){var w=document.createElement('span');w.className='lgw';im.parentNode.insertBefore(w,im);w.appendChild(im)}})();
   document.querySelector('header .logo').addEventListener('click', goHome);
   document.querySelector('header .logo').style.cursor = 'pointer';
   $('langBtn').addEventListener('click', function () { setLang(LANG === 'en' ? 'ar' : 'en'); });
@@ -5898,6 +6122,102 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
   logout = function () { try { sessionStorage.removeItem(DR_KEY); } catch (e) {} return _logout.apply(this, arguments); };
   $('logoutBtn').addEventListener('click', function () { try { sessionStorage.removeItem(DR_KEY); } catch (e) {} }, true);
 
+
+  /* ---- frozen profile strip: when the profile card scrolls away, a slim copy stays under the header ---- */
+  (function () {
+    var mini = document.getElementById('pcMini'); if (!mini) return;
+    var ph = document.getElementById('pcmPh'), nm = document.getElementById('pcmName'), sb = document.getElementById('pcmSub'), rl = document.getElementById('pcmRole'), busy = false;
+    function upd() {
+      busy = false;
+      var card = document.querySelector('.pcard'), hdr = document.getElementById('topHdr'), pane = card && card.closest('[data-pane]');
+      var on = !!(card && hdr && state && state.token && ((document.getElementById('pName') || {}).textContent || '').replace(/[\s\u2014-]/g, ''));
+      if (on) { var hh = hdr.offsetHeight, inView = pane && !pane.classList.contains('hidden'); on = inView ? card.getBoundingClientRect().bottom < hh + 4 : (window.scrollY || document.documentElement.scrollTop) > 70; mini.style.top = hh + 'px'; }
+      mini.classList.toggle('hidden', !on); if (!on) return;
+      var img = document.querySelector('#pPhoto img'), ini = document.getElementById('pInit');
+      ph.innerHTML = img ? '<img alt="" src="' + String(img.src).replace(/"/g, '&quot;') + '">' : esc((ini && ini.textContent) || '');
+      nm.textContent = (document.getElementById('pName') || {}).textContent || '';
+      var pos = card.querySelector('.chip.pos'); sb.textContent = pos ? pos.textContent : '';
+      var r = document.getElementById('pRole'); if (r && !r.classList.contains('hidden') && r.textContent.trim()) { rl.textContent = r.textContent.trim(); rl.classList.remove('hidden'); } else rl.classList.add('hidden');
+    }
+    function sched() { if (!busy) { busy = true; requestAnimationFrame(upd); } }
+    window.addEventListener('scroll', sched, { passive: true }); window.addEventListener('resize', sched); setInterval(sched, 700);
+  })();
+  /* ---- global search bar: floating, full width, searches what the portal has loaded ---- */
+  (function () {
+    var bar = document.getElementById('psBar'), inp = document.getElementById('psIn'), res = document.getElementById('psRes'), clr = document.getElementById('psX');
+    if (!bar || !inp || !res) return;
+    var items = [], sel = 0, opened = false, btn = document.getElementById('psBtn'); clr = clr || { classList: { toggle: function () {}, add: function () {} }, addEventListener: function () {} };
+    function nrm(t) { return String(t == null ? '' : t).toLowerCase().replace(/[ً-ٟـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim(); }
+    function txt(el, c) { var n = el && el.querySelector(c); return n ? n.textContent.trim() : ''; }
+    var KIND = { scr: ['شاشة', 'Screen'], req: ['طلب', 'Request'], tm: ['طلب فريق', 'Team request'], emp: ['موظف', 'Employee'], ph: ['رقم', 'Number'], lk: ['رابط', 'Link'] };
+    function sources() {
+      var out = [];
+      document.querySelectorAll('#tabs button[data-tab]').forEach(function (b) {
+        if (b.classList.contains('hidden')) return;
+        var a = txt(b, '.a'), e = txt(b, '.e'); if (!a && !e) return;
+        out.push({ k: 'scr', t: L(a, e), s: '', key: nrm(a + ' ' + e), go: function () { selectTab(b.getAttribute('data-tab')); window.scrollTo(0, 0); } });
+      });
+      document.querySelectorAll('[data-pane="phones"] a.phn').forEach(function (a) {
+        var n = txt(a, '.phnum'), a1 = txt(a, '.lkt .a'), e1 = txt(a, '.lkt .e'), d = txt(a, '.lkd .a');
+        out.push({ k: 'ph', t: n + ' · ' + L(a1, e1), s: d, key: nrm(n + ' ' + a1 + ' ' + e1 + ' ' + d + ' ' + txt(a, '.lkd .e')), go: function () { window.location.href = a.getAttribute('href'); } });
+      });
+      document.querySelectorAll('[data-pane="links"] a.lk').forEach(function (a) {
+        var a1 = txt(a, '.lkt .a'), e1 = txt(a, '.lkt .e'), h = txt(a, '.lkh2');
+        out.push({ k: 'lk', t: L(a1, e1), s: h, key: nrm(a1 + ' ' + e1 + ' ' + h + ' ' + txt(a, '.lkd .a') + ' ' + txt(a, '.lkd .e')), go: function () { window.open(a.getAttribute('href'), '_blank', 'noopener'); } });
+      });
+      Object.keys(state.myReqs || {}).forEach(function (k) {
+        var x = state.myReqs[k], r = x && x.r; if (!r || !r.ReqID) return; var t = '';
+        try { t = typeLabel(r.Type) + (r.SubType ? ' - ' + subLabel(r.SubType) : ''); } catch (e) { t = String(r.Type || ''); }
+        out.push({ k: 'req', t: t, s: r.ReqID + (r.SubmittedAt ? ' · ' + String(r.SubmittedAt).slice(0, 10) : ''), key: nrm(t + ' ' + r.ReqID + ' ' + (r.Type || '') + ' ' + (r.Status || '') + ' ' + (r.Reason || '')), go: function () { selectTab('mine'); setTimeout(function () { var el = document.querySelector('#reqList [data-rid="' + r.ReqID + '"]'); if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('psflash'); } }, 700); } });
+      });
+      (state.teamRows || []).forEach(function (r) {
+        if (!r || !r.ReqID) return; var t = '';
+        try { t = typeLabel(r.Type); } catch (e) { t = String(r.Type || ''); }
+        out.push({ k: 'tm', t: (r.EmpName || r.EmpCode || '') + ' · ' + t, s: r.ReqID, key: nrm([r.EmpName, r.EmpCode, r.Type, t, r.ReqID, r.Status].join(' ')), go: function () { selectTab('team'); setTimeout(function () { var el = document.querySelector('#teamList [data-rid="' + r.ReqID + '"]'); if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('psflash'); } }, 700); } });
+      });
+      (state.staffRows || []).forEach(function (r) {
+        if (!r || !r.EmpCode) return; var nm = pair(r.NameAr, r.NameEn);
+        out.push({ k: 'emp', t: nm + ' · ' + r.EmpCode, s: pair(r.PositionAr, r.Position), key: nrm([r.EmpCode, r.NameAr, r.NameEn, r.PositionAr, r.Position].join(' ')), go: function () { enterView(r.EmpCode, nm); } });
+      });
+      return out;
+    }
+    function search(v) {
+      var all = sources(), n = nrm(v);
+      if (!n) return all.filter(function (x) { return x.k === 'scr'; }).slice(0, 8);
+      var parts = n.split(' ');
+      var hits = all.filter(function (x) { return parts.every(function (p) { return x.key.indexOf(p) >= 0; }); });
+      hits.sort(function (a, b) { return (a.key.indexOf(n) === 0 ? 0 : 1) - (b.key.indexOf(n) === 0 ? 0 : 1); });
+      return hits.slice(0, 30);
+    }
+    function render() {
+      res.classList.remove('hidden');
+      res.innerHTML = items.length ? items.map(function (x, i) { var kd = KIND[x.k]; return '<button type="button" class="psk' + (i === sel ? ' on' : '') + '" data-psi="' + i + '"><span class="psc ' + x.k + '">' + esc(L(kd[0], kd[1])) + '</span><span class="pst"><b>' + esc(x.t) + '</b>' + (x.s ? '<small>' + esc(x.s) + '</small>' : '') + '</span></button>'; }).join('') : '<div class="psempty">' + esc(L('مفيش نتايج', 'No results')) + '</div>';
+      var on = res.querySelector('.psk.on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest' });
+    }
+    function closeRes() { res.classList.add('hidden'); }
+    function setOpen(v) { opened = v; place(); if (v) { try { inp.focus(); } catch (e) {} refresh(); } else closeRes(); }
+    function refresh() { items = search(inp.value); sel = 0; render(); clr.classList.toggle('hidden', !inp.value); }
+    function pick(i) { var x = items[i]; if (!x) return; inp.value = ''; clr.classList.add('hidden'); inp.blur(); setOpen(false); x.go(); }
+    function ph() { inp.placeholder = L('ابحث في البوابة: شاشة، طلب، رقم، رابط…', 'Search the portal: a screen, request, number or link…'); }
+    inp.addEventListener('focus', refresh);
+    if (btn) btn.addEventListener('click', function (ev) { ev.stopPropagation(); setOpen(!opened); });
+    inp.addEventListener('input', refresh);
+    clr.addEventListener('click', function () { inp.value = ''; refresh(); inp.focus(); });
+    res.addEventListener('mousedown', function (ev) { var b = ev.target.closest('[data-psi]'); if (b) { ev.preventDefault(); pick(+b.getAttribute('data-psi')); } });
+    inp.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') { inp.blur(); setOpen(false); }
+      else if (ev.key === 'ArrowDown') { ev.preventDefault(); sel = Math.min(items.length - 1, sel + 1); render(); }
+      else if (ev.key === 'ArrowUp') { ev.preventDefault(); sel = Math.max(0, sel - 1); render(); }
+      else if (ev.key === 'Enter') { ev.preventDefault(); pick(sel); }
+    });
+    document.addEventListener('mousedown', function (ev) { if (!bar.contains(ev.target) && !(btn && btn.contains(ev.target))) { closeRes(); if (opened) setOpen(false); } });
+    function place() {
+      var h = document.getElementById('topHdr'); if (h) bar.style.top = h.offsetHeight + 'px';
+      var on = !!(state && state.token); if (!on) opened = false; bar.classList.toggle('hidden', !(on && opened)); if (btn) btn.classList.toggle('hidden', !on); ph();
+    }
+    window.addEventListener('scroll', place, { passive: true }); window.addEventListener('resize', place);
+    setInterval(place, 500); setTimeout(place, 0);
+  })();
 })();
 
 /* every date shown on the page is dd/mm/yyyy: ISO dates (yyyy-mm-dd, with or without time) in the page text are rewritten
@@ -6075,5 +6395,39 @@ html[data-theme="dark"] [style*="FFD8A8" i] *,html[data-theme="dark"] [style*="F
   mo.observe(document.body,{childList:true,subtree:true});setTimeout(decorate,300);
 })();
 </script>
-</body>
+<style>.pd-hello,.home-hello{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"main clock" "wx wx";gap:12px 14px;align-items:center;margin:0;padding:14px 14px 12px;border-radius:22px;border:1px solid #dbe4f3;background:linear-gradient(135deg,#fff 0%,#eef4ff 100%);box-shadow:0 6px 18px rgba(30,64,120,.08)}
+html[data-theme="dark"] .pd-hello,html[data-theme="dark"] .home-hello{border-color:#2b3b55;background:linear-gradient(135deg,#16202e 0%,#1b2a40 100%);box-shadow:none}
+.pd-hello>.hh-main,.home-hello>.hh-main{grid-area:main;min-width:0}.pd-hello>.hh-main h2,.home-hello>.hh-main h2{font-size:23px;line-height:1.2;margin:0}.pd-hello .pd-date,.home-hello>.hh-main span{margin-top:4px;display:block;font-size:13px}
+.pd-hello>.pd-hic,.home-hello>.hh-ic{display:none}
+.pd-hello>.hh-clock,.home-hello>.hh-clock{grid-area:clock;flex-direction:column;align-items:center;gap:3px;justify-self:end;background:var(--card,var(--surface,#fff));border:1px solid #dbe4f3;border-radius:18px;padding:8px 12px;box-shadow:0 2px 8px rgba(30,64,120,.06)}
+html[data-theme="dark"] .pd-hello>.hh-clock,html[data-theme="dark"] .home-hello>.hh-clock{border-color:#2b3b55;box-shadow:none}
+.hh-clock svg{width:48px;height:48px}.hh-clock .hc-t{font-size:14px}
+.pd-hello>.hh-wxbox,.home-hello>.hh-wxbox{grid-area:wx;display:flex!important;flex-direction:row!important;align-items:center;gap:10px;width:auto;text-align:start;background:var(--card,var(--surface,#fff));border:1px solid #dbe4f3;border-radius:14px;padding:6px 12px}
+html[data-theme="dark"] .pd-hello>.hh-wxbox,html[data-theme="dark"] .home-hello>.hh-wxbox{border-color:#2b3b55}
+.hh-wxbox .pd-hic,.hh-wxbox .hh-ic{display:inline-flex}.hh-wxbox .pd-hic svg,.hh-wxbox .hh-ic svg{width:34px;height:34px}
+.hh-wxbox .hh-tl{display:flex!important;flex:1;align-items:baseline;gap:8px;flex-direction:row!important}.hh-wxbox .hh-tl b{font-size:22px;font-weight:800}.hh-wxbox .hh-tl em{font-style:normal;font-size:13px}.hh-wxbox .hh-tl small{margin-inline-start:auto;font-size:12px}</style>
+<style>.hh-clock{display:flex;flex-direction:column;align-items:center;gap:2px;flex:0 0 auto;line-height:1.2;color:inherit}.hh-clock svg{display:block}.hh-clock .hc-face{fill:#fff;stroke:#94a3b8;stroke-width:2}.hh-clock .hc-tk{stroke:#94a3b8;stroke-width:1.6;stroke-linecap:round}.hh-clock .hc-h,.hh-clock .hc-m{stroke:#1e293b;stroke-linecap:round}.hh-clock .hc-h{stroke-width:3}.hh-clock .hc-m{stroke-width:2.2}.hh-clock .hc-dot{fill:#ef4444}.hh-clock .hc-t{font-weight:800;font-size:14px;white-space:nowrap;direction:ltr;unicode-bidi:isolate}html[data-theme="dark"] .hh-clock .hc-face{fill:#1e293b;stroke:#64748b}html[data-theme="dark"] .hh-clock .hc-h,html[data-theme="dark"] .hh-clock .hc-m{stroke:#e2e8f0}</style>
+<script>
+/* live clock (Cairo time) next to the weather in the greeting */
+(function(){
+  var TZ='Africa/Cairo';
+  function parts(){try{var f=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),o={};f.forEach(function(p){o[p.type]=p.value});return {h:+o.hour%24,m:+o.minute}}catch(e){var d=new Date();return {h:d.getHours(),m:d.getMinutes()}}}
+  function txt(p){var rtl=getComputedStyle(document.body).direction==='rtl',h12=p.h%12||12,mm=('0'+p.m).slice(-2),pm=p.h>=12;return h12+':'+mm+' '+(rtl?(pm?'م':'ص'):(pm?'PM':'AM'))}
+  function svg(){var t='';for(var i=0;i<12;i++){var a=i*30*Math.PI/180,r1=i%3===0?14:16.5,x1=24+Math.sin(a)*r1,y1=24-Math.cos(a)*r1,x2=24+Math.sin(a)*19,y2=24-Math.cos(a)*19;t+='<line class="hc-tk" x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'"/>'}
+    return '<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><circle class="hc-face" cx="24" cy="24" r="21"/>'+t+'<line class="hc-h" x1="24" y1="24" x2="24" y2="12"/><line class="hc-m" x1="24" y1="24" x2="24" y2="8"/><circle class="hc-dot" cx="24" cy="24" r="2"/></svg>'}
+  function tick(){var p=parts(),ha=(p.h%12)*30+p.m*0.5,ma=p.m*6;document.querySelectorAll('.hh-clock').forEach(function(c){var h=c.querySelector('.hc-h'),m=c.querySelector('.hc-m'),t=c.querySelector('.hc-t');if(h)h.setAttribute('transform','rotate('+ha+' 24 24)');if(m)m.setAttribute('transform','rotate('+ma+' 24 24)');if(t)t.textContent=txt(p)})}
+  function ensure(){var hs=document.querySelectorAll('.pd-hello,.home-hello'),add=false;hs.forEach(function(h){if(h.querySelector('.hh-clock'))return;var c=document.createElement('div');c.className='hh-clock';c.innerHTML=svg()+'<span class="hc-t"></span>';h.appendChild(c);add=true});if(add)tick()}
+  var t=null,mo=new MutationObserver(function(){clearTimeout(t);t=setTimeout(ensure,60)});
+  function start(){mo.observe(document.body,{childList:true,subtree:true});ensure();setInterval(tick,15000)}
+  if(document.body)start();else document.addEventListener('DOMContentLoaded',start);
+})();
+</script>
+<script>
+(function(){
+  
+  function host(){return document.querySelector('header .lgw')}
+  function setup(h){if(!h||h._l3d)return;var im=h.querySelector('img');if(!im)return;h._l3d=1;h.classList.add('l3d');h.style.setProperty('--lg-src','url("'+im.src+'")')}
+  setTimeout(function(){setup(host())},400);setInterval(function(){setup(host())},3000);
+})();
+</script></body>
 </html>
