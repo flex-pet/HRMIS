@@ -5090,8 +5090,11 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function pdCoords() { return PD_LOC ? { lat: PD_LOC.lat, lon: PD_LOC.lon } : { lat: 29.9668, lon: 32.5498 }; }
   function pdMoved(a, b) { return Math.abs(a.lat - b.lat) > 0.05 || Math.abs(a.lon - b.lon) > 0.05; }
   function pdPlace() { if (PD_LOC) { var a = PD_LOC.ar || PD_LOC.en, e = PD_LOC.en || PD_LOC.ar; return a ? [a, e] : ['موقعك الحالي', 'Your location']; } return ['السويس', 'Suez']; }
+  /* no place known yet (first visit, or the question was dismissed): ask again, at most every 30 minutes, even when the Suez reading is still fresh */
+  function pdNeedAsk() { if (PD_LOC || !navigator.geolocation) return false; try { return Date.now() - (+localStorage.getItem('suite_wxloc_ask') || 0) > 30 * 60 * 1000; } catch (e) { return false; } }
   function pdLocate(done) {
     var fin = function () { try { done(); } catch (e) {} };
+    try { localStorage.setItem('suite_wxloc_ask', String(Date.now())); } catch (e) {}
     if (!navigator.geolocation) { fin(); return; }
     var clear = function () { PD_LOC = null; try { localStorage.removeItem(PD_LOC_KEY); } catch (e) {} };
     var go = function () {
@@ -5106,7 +5109,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   }
   function pdWxLoad() {
     pdWxRead(); pdLocRead();
-    if (PD_WX_BUSY || (PD_WX && Math.floor(PD_WX.t / 9e5) === Math.floor(Date.now() / 9e5) && !pdMoved({ lat: PD_WX.lat == null ? 29.9668 : PD_WX.lat, lon: PD_WX.lon == null ? 32.5498 : PD_WX.lon }, pdCoords()))) return; PD_WX_BUSY = true;   /* same quarter-hour = same reading on every device */
+    if (PD_WX_BUSY || (!pdNeedAsk() && PD_WX && Math.floor(PD_WX.t / 9e5) === Math.floor(Date.now() / 9e5) && !pdMoved({ lat: PD_WX.lat == null ? 29.9668 : PD_WX.lat, lon: PD_WX.lon == null ? 32.5498 : PD_WX.lon }, pdCoords()))) return; PD_WX_BUSY = true;   /* same quarter-hour = same reading on every device */
     pdLocate(function () {
       var c = pdCoords();
       fetch('https://api.open-meteo.com/v1/forecast?latitude=' + c.lat + '&longitude=' + c.lon + '&current=temperature_2m,weather_code,is_day&timezone=auto').then(function (r) { if (!r.ok) throw 0; return r.json(); })
