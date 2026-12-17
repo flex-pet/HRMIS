@@ -2044,6 +2044,9 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     document.querySelectorAll('.roleTag').forEach(function (e) { e.textContent = t ? pair(t[0], t[1]) : ''; e.classList.toggle('hidden', !t); e.setAttribute('data-r', mg && mg.isSuper ? 'super' : mg && mg.isAdmin ? 'admin' : 'appr'); });
   }
   function selectTab(name, force) {
+    /* opening a different screen starts at its top; re-selecting the same one (refresh) keeps the place */
+    if (state._tabNow !== undefined && state._tabNow !== name) { try { window.scrollTo(0, 0); } catch (e) {} }
+    state._tabNow = name;
     setRoleTags();
     closeMenu();
     if (name !== 'new' && state.editing) endEdit();
@@ -5257,7 +5260,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   document.addEventListener('click', function (ev) { var g = ev.target.closest && ev.target.closest('[data-pdgo]'); if (!g || PF_SUPPRESS) return; var id = g.getAttribute('data-pdgo'); if (id.indexOf(':') < 0) return;
     ev.preventDefault(); ev.stopPropagation(); pfGo(id); window.scrollTo(0, 0); }, true);
   var __pfPSel = selectPTab;
-  selectPTab = function () { var r = __pfPSel.apply(this, arguments); try { pfCrumb(); pfNav(); } catch (e) {} return r; };
+  selectPTab = function (n) { if (state._ptNow !== undefined && state._ptNow !== n) { try { window.scrollTo(0, 0); } catch (e) {} } state._ptNow = n; var r = __pfPSel.apply(this, arguments); try { pfCrumb(); pfNav(); } catch (e) {} return r; };
   function pfGroup(t) { for (var i = 0; i < PD_GROUPS.length; i++) if (PD_GROUPS[i].tabs.indexOf(t) >= 0) return PD_GROUPS[i]; return null; }
   function pfStar(t) { var on = pfHas(t), tt = on ? L('إزالة من المفضلة', 'Remove from favorites') : L('إضافة للمفضلة', 'Add to favorites');
     return '<button type="button" class="pd-star' + (on ? ' on' : '') + '" data-pdfav="' + esc(t) + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + esc(tt) + '" aria-label="' + esc(tt) + '">' + (on ? '★' : '☆') + '</button>'; }
