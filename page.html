@@ -4394,6 +4394,9 @@ document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closes
 var NAV_ICON_LIST='<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>';
 /* ---------- Attendance settings: the yellow cells of the Settings sheet of the Time Management file are edited from the page ---------- */
 var TSS={data:null,loading:false,err:'',msg:'',msgType:'',busy:false};
+/* a screen that loads its data when it is drawn may retry only every 20 seconds, so a failed request cannot loop; opening the screen from the menu again resets this */
+var LOAD_TRY={};
+function loadGuard(key,fn){var t=LOAD_TRY[key]||0;if(Date.now()-t<20000)return false;LOAD_TRY[key]=Date.now();setTimeout(fn,0);return true}
 var NAV_ICON_TSS='<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
 document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closest?ev.target.closest('[data-act^="tss-"]'):null;if(!t)return;var a=t.getAttribute('data-act');if(a==='tss-save')tssSave();else if(a==='tss-reload'){TSS.data=null;TSS.err='';TSS.msg='';tssLoad(true)}else if(a==='tss-pick-wb'){tmxPickFile()}});
 /* ======================================================================================
@@ -4485,7 +4488,7 @@ document.addEventListener('click',function(ev){
   else if(a==='trash-purge'){if(confirm(L('حذف نهائي؟ مش هتقدر ترجّعه بعد كده.','Delete for good? It cannot be restored after this.'))){trashSave(trashLoad().filter(function(t){return t.tid!==el.getAttribute('data-t')}));render()}}
   else if(a==='trash-empty'){if(confirm(L('تفريغ السلة كلها؟','Empty the whole bin?'))){trashSave([]);render()}}
   else if(a==='nav-drawer'){if(document.documentElement.classList.contains('nav-open'))navDrawerClose();else navDrawerOpen()}
-  else if(a==='nav'){navDrawerClose();var group=el.closest('.nav-group');if(group)NAV_OPEN_GROUP=FLEX_NAV_TOP?'':(group.getAttribute('data-nav-group')||NAV_OPEN_GROUP);flexViewChange(el.getAttribute('data-v'))}
+  else if(a==='nav'){LOAD_TRY={};navDrawerClose();var group=el.closest('.nav-group');if(group)NAV_OPEN_GROUP=FLEX_NAV_TOP?'':(group.getAttribute('data-nav-group')||NAV_OPEN_GROUP);flexViewChange(el.getAttribute('data-v'))}
   else if(a==='view-back'){if(FLEX_VIEW_HISTORY.length){FLEX_VIEW_FUTURE.push(STATE.view);STATE.view=FLEX_VIEW_HISTORY.pop();render();window.scrollTo(0,0);flexViewButtons();}}
   else if(a==='view-forward'){if(FLEX_VIEW_FUTURE.length){FLEX_VIEW_HISTORY.push(STATE.view);STATE.view=FLEX_VIEW_FUTURE.pop();render();window.scrollTo(0,0);flexViewButtons();}}
   else if(a==='mp-config-save'){mpSaveFromPage()}
@@ -6519,7 +6522,7 @@ async function usrLoad(){USR.busy=true;render();try{USR.d=await appApi('appUsers
 async function usrRun(act,req,ok){USR.busy=true;render();try{var d=await appApi(act,req);if(d.rows)USR.d=d;USR.msg=ok||'';if(d.issued)USR.issued=d.issued}catch(e){USR.msg='⚠ '+e.message}USR.busy=false;render()}
 function usrStatusChip(st){return st==='active'?'<span class="chip ok">'+L('شغال','Active')+'</span>':st==='pending'?'<span class="chip warn">'+L('مستني أول دخول','Waiting for first sign-in')+'</span>':st==='locked'?'<span class="chip crit">'+L('مقفول مؤقتاً','Locked')+'</span>':'<span class="chip">'+L('متوقف','Disabled')+'</span>'}
 function usrDt(iso){if(!iso)return '—';var d=new Date(iso);return isFinite(d)?('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2):'—'}
-function vUsers(){if(!appIsSuper())return '<div class="banner warn">'+L('الشاشة دي للسوبر أدمن بس.','Super admin only.')+'</div>';if(!USR.d&&!USR.busy){setTimeout(usrLoad,0)}
+function vUsers(){if(!appIsSuper())return '<div class="banner warn">'+L('الشاشة دي للسوبر أدمن بس.','Super admin only.')+'</div>';if(!USR.d&&!USR.busy){loadGuard('usrLoad',usrLoad)}
  var d=USR.d||{rows:[],names:{},templates:{}},tpl=Object.keys(d.templates||{});
  var h='<h2>'+L('المستخدمين والصلاحيات','Users & permissions')+' '+rbadge()+'</h2>';
  if(USR.msg)h+='<div class="banner '+(/^⚠/.test(USR.msg)?'crit':'ok')+'">'+esc(USR.msg)+'</div>';
@@ -6964,7 +6967,7 @@ function mphCfgLoad(){appApi('mpunchCfgGet',{}).then(function(j){MPH.cfg=j.cfg;M
 function mphFiltered(){var st=MPH.st;return (MPH.rows||[]).filter(function(r){return !st||st==='all'?true:st==='warn'?(r.warn||[]).length:r.status===st})}
 function mphChip(s){var c=s==='OK'||s==='Approved'?'ok':s==='Review'?'warn':'crit';return '<span class="mph-st mph-'+c+'">'+esc(L((MPH_ST[s]||[s,s])[0],(MPH_ST[s]||[s,s])[1]))+'</span>'}
 function vMpunch(){if(!daySrvOn())return '<h2>'+esc(L('بصمة الموبايل','Mobile clock-in'))+'</h2><div class="empty">'+esc(L('الشاشة دي محتاجة تسجيل دخول البرنامج.','This screen needs the program sign-in.'))+'</div>';
- if(!MPH.rows&&!MPH.busy)setTimeout(mphLoad,0);if(appIsSuper()&&!MPH.cfg&&!MPH.cfgErr)setTimeout(mphCfgLoad,0);
+ if(!MPH.rows&&!MPH.busy)loadGuard('mphLoad',mphLoad);if(appIsSuper()&&!MPH.cfg&&!MPH.cfgErr)loadGuard('mphCfgLoad',mphCfgLoad);
  var c=MPH.cnt||{},list=mphFiltered(),h='<h2>'+esc(L('بصمة الموبايل','Mobile clock-in'))+'</h2><p class="sub">'+esc(L('البصمات اللي الموظفين الإداريين سجّلوها من موبايلاتهم في البوابة. اللي برّه النطاق أو من غير موقع بتستنى قرارك.','Punches office staff made from their phones in the portal. Those outside the area or without a location wait for your decision.'))+'</p>';
  if(MPH.err)h+='<div class="banner crit">'+esc(MPH.err)+'</div>';if(MPH.msg)h+='<div class="banner ok">'+esc(MPH.msg)+'</div>';
  h+='<div class="kpis">'+kpi(L('محتاجة مراجعة','Needs review'),fmt(c.Review||0,0),null,c.Review?'warn':'ok')+kpi(L('داخل النطاق','Inside'),fmt(c.OK||0,0))+kpi(L('معتمدة','Approved'),fmt(c.Approved||0,0))+kpi(L('مرفوضة','Rejected'),fmt(c.Rejected||0,0))+kpi(L('تحذيرات','Warnings'),fmt(c.warn||0,0),null,c.warn?'crit':'ok')+'</div>';
@@ -14060,7 +14063,13 @@ function tmxTabs(){var T=[['board',L('لوحة الحضور','Attendance dashboa
 function tmxISO(s){var p=TMEngine.serialToYMD(s);return p.y+'-'+('0'+p.m).slice(-2)+'-'+('0'+p.d).slice(-2)}
 function tmxFromISO(t){return TMEngine.ymdToSerial(+t.slice(0,4),+t.slice(5,7),+t.slice(8,10))}
 function tmxCh(title,cats,groups,sec){return {title:title,autoDel:false,legend:groups.reduce(function(a,g){return a+g.series.length},0)>1,sec:!!sec,groups:groups.map(function(g){return {type:g.type,dir:g.dir||'col',grouping:'clustered',series:g.series.map(function(se){return {name:se.name,color:se.color||null,pt:se.pt||{},cats:cats,catFmt:se.catFmt||'',vals:se.vals,valFmt:''}})}})}}
-function tmxBoard(embedded){
+/* the dashboard is rebuilt (filters over every attendance row, then the dashboard engine) only when its data, period, filters or language changed, not on every redraw */
+var TB_MEMO=null;
+function tmxBoard(embedded){var T=(typeof TMX!=='undefined')?TMX:null;if(!T||!T.wb||!T.built||!T.abs||!T.dash)return tmxBoard0(embedded);
+  var D0=T.dash,M=STATE.model||{},k=[!!embedded,LANG,D0.from,D0.to,D0.dept||'',D0.plant||'',DASHBOARD_PLANT,(T.wb.leaves||[]).length].join('|');
+  if(TB_MEMO&&TB_MEMO.k===k&&TB_MEMO.b===T.built&&TB_MEMO.a===T.abs&&TB_MEMO.w===T.wb&&TB_MEMO.m===M&&TB_MEMO.i===M.attDailyImport&&TB_MEMO.wf===M.wf)return TB_MEMO.h;
+  var h=tmxBoard0(embedded);TB_MEMO={k:k,b:T.built,a:T.abs,w:T.wb,m:M,i:M.attDailyImport,wf:M.wf,h:h};return h}
+function tmxBoard0(embedded){
   var h='',X=TMX.wb.extra||{},B=TMX.built;
   if(!TMX.abs)return '<div class="banner warn">'+L('لوحة الحضور تحتاج إعدادات الغياب والإجازات من ورقة Settings (set_GenOff وset_LastSatWork وset_RotRest وset_FlexRest) وملقتهاش في الملف.','The dashboard needs the absence and leave settings of the Settings sheet (set_GenOff, set_LastSatWork, set_RotRest, set_FlexRest) and they were not found in the file.')+'</div>';
   if(X.grace==null)return '<div class="banner warn">'+L('إعداد set_Grace (دقائق السماح) ناقص في ورقة Settings.','The set_Grace setting (grace minutes) is missing in the Settings sheet.')+'</div>';
@@ -15112,7 +15121,13 @@ function mrDayCode(st,lateM,earlyM,G,tol){
 function mrLeaveCode(dayT,cat){
   if(dayT==='Absent')return 'A';if(dayT==='Rest Day')return 'R';if(dayT==='Holiday')return 'H';if(dayT==='Annual Leave')return 'AL';if(dayT==='Casual Leave')return 'CL';if(dayT==='Sick Leave')return 'SL';
   var c=String(cat||'').toLowerCase();if(c==='unpaid leave')return 'UL';if(c==='mission')return 'M';return 'OL'}
-function mrBuild(){
+/* the monthly and leaves reports are rebuilt only when the attendance data, the period or the plant filter changed (they were rebuilt on every redraw) */
+var MR_MEMO=null,LR_MEMO=null;
+function mrBuild(){var T=(typeof TMX!=='undefined')?TMX:null;if(!T||!T.wb||!T.built||!T.abs||!T.dash)return mrBuild0();
+  var k=[T.dash.from,T.dash.to,typeof WR_PLANT_ACTIVE!=='undefined'?WR_PLANT_ACTIVE:''].join('|');
+  if(MR_MEMO&&MR_MEMO.b===T.built&&MR_MEMO.a===T.abs&&MR_MEMO.w===T.wb&&MR_MEMO.k===k)return MR_MEMO.v;
+  var v=mrBuild0();MR_MEMO={b:T.built,a:T.abs,w:T.wb,k:k,v:v};return v}
+function mrBuild0(){
   var T=(typeof TMX!=='undefined')?TMX:null;if(!T||!T.wb||!T.built||!T.abs||!T.dash)return null;
   var from=Math.floor(T.dash.from),to=Math.floor(T.dash.to),nD=to-from+1,G=Number(T.wb.extra.grace)||0,tol=Number(T.wb.extra.tol)||0;
   var idx={},list=[];
@@ -15164,7 +15179,11 @@ function vTmMonthly(){
   return h}
 function lrBucket(dayT,cat){if(dayT==='Annual Leave')return 0;if(dayT==='Casual Leave')return 1;if(dayT==='Sick Leave')return 2;var c=String(cat||'').toLowerCase();if(c==='unpaid leave')return 4;if(c==='mission')return 5;return 3}
 function lrDmy(s){var d=new Date((s-25569)*86400000);return ('0'+d.getUTCDate()).slice(-2)+'/'+('0'+(d.getUTCMonth()+1)).slice(-2)+'/'+d.getUTCFullYear()}
-function lrBuild(T){
+function lrBuild(T){if(!T||T!==TMX||!T.wb||!T.abs||!T.dash)return lrBuild0(T);
+  var k=[T.dash.from,T.dash.to,typeof WR_PLANT_ACTIVE!=='undefined'?WR_PLANT_ACTIVE:'',Math.floor(TODAY),(T.wb.leaves||[]).length,(T.wb.leaveTable||[]).length].join('|');
+  if(LR_MEMO&&LR_MEMO.a===T.abs&&LR_MEMO.w===T.wb&&LR_MEMO.l===T.wb.leaves&&LR_MEMO.k===k)return LR_MEMO.v;
+  var v=lrBuild0(T);LR_MEMO={a:T.abs,w:T.wb,l:T.wb.leaves,k:k,v:v};return v}
+function lrBuild0(T){
   if(!T||!T.wb||!T.abs||!T.dash)return null;
   var from=Math.floor(T.dash.from),to=Math.floor(T.dash.to),today=Math.floor(TODAY)+25569;
   var emps=T.wb.employees||{},absR=T.abs.rows||[],lvRows=T.wb.leaves||[],lvTable=T.wb.leaveTable||[];
@@ -16311,9 +16330,9 @@ function buildPay(R){
   if(!o.result&&!o.all.length)o.result='Payroll workbook loaded, but no check results were found in the Checks sheet.';
   return o;
 }
-function payEngineRestoreIdb(){if(PAY_ENGINE_IDB_TRIED||!window.indexedDB)return;PAY_ENGINE_IDB_TRIED=true;IDB.get('pay_engine_v1').then(function(x){if(x&&Array.isArray(x.employees)&&!PAY_ENGINE_MEM){PAY_ENGINE_MEM=x;try{render()}catch(e){}}}).catch(function(){})}
+function payEngineRestoreIdb(){if(PAY_ENGINE_IDB_TRIED||!window.indexedDB)return;PAY_ENGINE_IDB_TRIED=true;IDB.get('pay_engine_v1').then(function(x){if(x&&Array.isArray(x.employees)&&!PAY_ENGINE_MEM){PAY_ENGINE_MEM=x;PAY_ALL_MEMO=null;try{render()}catch(e){}}}).catch(function(){})}
 function payEngineLoad(){try{var x=JSON.parse(localStorage.getItem(PAY_ENGINE_KEY)||'null');if(x&&Array.isArray(x.employees))return x}catch(e){}if(PAY_ENGINE_MEM)return PAY_ENGINE_MEM;payEngineRestoreIdb();return {employees:[],settings:JSON.parse(JSON.stringify(PAY_ENGINE_DEFAULT_SETTINGS)),importedAt:'',sourceFile:'',lastCalculatedAt:''}}
-function payEngineSave(x,opts){try{try{localStorage.setItem(PAY_ENGINE_KEY,JSON.stringify(x));PAY_ENGINE_MEM=null}catch(qe){PAY_ENGINE_MEM=x;try{localStorage.removeItem(PAY_ENGINE_KEY)}catch(e2){}}try{IDB.set('pay_engine_v1',x).catch(function(){})}catch(e3){}if(!(opts&&opts.nofile))payEngineWriteFile(x).catch(function(err){alert(L('تعذر الكتابة في ملف الرواتب: ','Could not write to the payroll file: ')+(err&&err.message||err))});return true}catch(e){alert(L('تعذر الحفظ المحلي. قلل حجم البيانات أو صدّر نسخة احتياطية.','Could not save locally. Reduce data size or export a backup.'));return false}}
+function payEngineSave(x,opts){PAY_ALL_MEMO=null;try{try{localStorage.setItem(PAY_ENGINE_KEY,JSON.stringify(x));PAY_ENGINE_MEM=null}catch(qe){PAY_ENGINE_MEM=x;try{localStorage.removeItem(PAY_ENGINE_KEY)}catch(e2){}}try{IDB.set('pay_engine_v1',x).catch(function(){})}catch(e3){}if(!(opts&&opts.nofile))payEngineWriteFile(x).catch(function(err){alert(L('تعذر الكتابة في ملف الرواتب: ','Could not write to the payroll file: ')+(err&&err.message||err))});return true}catch(e){alert(L('تعذر الحفظ المحلي. قلل حجم البيانات أو صدّر نسخة احتياطية.','Could not save locally. Reduce data size or export a backup.'));return false}}
 function payEngineNum(v,d){if(v==null||String(v).trim()==='')return d==null?0:d;var n=Number(v);return Number.isFinite(n)?n:(d==null?0:d)}
 /* V273: same as the sheet's ROUND(): 15 significant digits first, then half away from zero (1401.4999999999998 -> 1402) */
 function payEngineRound(v,dp){var n=Number(v);if(!isFinite(n))return 0;var f=Math.pow(10,dp||0),x=Number((n*f).toPrecision(15));return (x<0?-Math.round(-x):Math.round(x))/f}
@@ -16322,6 +16341,10 @@ function payEngineSourceWarn(s){var v=String(s.source||'');if(/^(defaults|time m
   var n=0,h=0;try{(payEngineLoad().employees||[]).forEach(function(e){var f=e.tmFeed,i=e.inputs||{};if(f&&((+f.otNormal>0&&(i.otNormal===''||i.otNormal==null))||(+f.otHoliday>0&&(i.otVacation===''||i.otVacation==null)))){n++;h+=(+f.otNormal||0)+(+f.otHoliday||0)}})}catch(x){}
   return '<div class="warn" style="grid-column:1/-1;padding:8px 10px;border-radius:8px;font-size:12px">'+L('مصدر الأيام والإضافي المكتوب "'+payEngineEsc(v)+'" مش من الاختيارات (Defaults أو Time Management)، فالحساب (زي معادلات شيت Payroll) بيعامله Defaults: ساعات الإضافي من Time Management مش داخلة في الراتب'+(n?' ('+n+' موظف، '+(Math.round(h*100)/100)+' ساعة)':'')+'. اختار Time Management لو عايزها تدخل.','The days / OT source "'+payEngineEsc(v)+'" is not one of the options (Defaults or Time Management), so the calculation (like the Payroll sheet formulas) treats it as Defaults: Time Management overtime hours are NOT included'+(n?' ('+n+' employees, '+(Math.round(h*100)/100)+' h)':'')+'. Choose Time Management to include them.')+'</div>'}
 /* ---- loan instalments of the payroll month, deducted automatically (from the Loans screen) ---- */
+/* payroll speed: one load timer for the three loaders, one re-render after they finish, and the result of the calculation is reused for a moment instead of being recomputed by every banner and table */
+var PAY_ALL_MEMO=null,PAY_LOAD_T=0,PAY_REND_T=0;
+function payLoadSoon(ym){if(PAY_LOAD_T)return;PAY_LOAD_T=setTimeout(function(){PAY_LOAD_T=0;payLoanLoad(ym);payGarnLoad(ym);payPenLoad(ym)},0)}
+function payRenderSoon(){PAY_ALL_MEMO=null;if(PAY_REND_T)return;PAY_REND_T=setTimeout(function(){PAY_REND_T=0;try{if(/^(payengine|payslip|pay|payreview|payexc|payactions|paytrend|paycapa)$/.test(STATE.view))render()}catch(e){}},250)}
 var PAY_LOAN={m:'',by:{},ok:false,err:'',busy:false,tried:0,n:0,total:0};
 function payLoanMonth(s){return String((s&&s.month)||'').slice(0,7)}
 function payLoanLoad(ym){
@@ -16331,8 +16354,8 @@ function payLoanLoad(ym){
   PAY_LOAN.busy=true;
   hraCall('loanInst',{request:{month:ym}}).then(function(j){var by={},n=0;(j.rows||[]).forEach(function(r){var c=String(r.EmpCode);by[c]=(by[c]||0)+(Number(r.Amount)||0);n++});PAY_LOAN.by=by;PAY_LOAN.n=n;PAY_LOAN.total=Number(j.total)||0;PAY_LOAN.ok=true;PAY_LOAN.err=''})
    .catch(function(e){PAY_LOAN.ok=false;PAY_LOAN.err=(e&&e.message)||String(e)})
-   .then(function(){PAY_LOAN.busy=false;try{if(/^(payengine|payslip|pay|payreview|payexc|payactions|paytrend|paycapa)$/.test(STATE.view))render()}catch(e){}})}
-function payEngineLoan(code,s){var ym=payLoanMonth(s);if(!ym)return 0;if(!(PAY_LOAN.ok&&PAY_LOAN.m===ym)){setTimeout(function(){payLoanLoad(ym)},0);return 0}return PAY_LOAN.by[String(code)]||0}
+   .then(function(){PAY_LOAN.busy=false;payRenderSoon()})}
+function payEngineLoan(code,s){var ym=payLoanMonth(s);if(!ym)return 0;if(!(PAY_LOAN.ok&&PAY_LOAN.m===ym)){payLoadSoon(ym);return 0}return PAY_LOAN.by[String(code)]||0}
 function payLoanBanner(s){var ym=payLoanMonth(s);if(!ym)return '';
   if(PAY_LOAN.ok&&PAY_LOAN.m===ym)return PAY_LOAN.n?'<div class="note" style="margin-top:8px">'+L('أقساط السلف لشهر '+ym+' اتخصمت أوتوماتيك: '+PAY_LOAN.n+' قسط، إجمالي '+fmt(PAY_LOAN.total,2)+'. ما تكتبهاش يدويًا في الاستقطاعات الأخرى.','Loan instalments for '+ym+' are deducted automatically: '+PAY_LOAN.n+' instalments, total '+fmt(PAY_LOAN.total,2)+'. Do not also type them in Other deductions.')+'</div>':'';
   if(PAY_LOAN.busy||(PAY_LOAN.m===ym&&!PAY_LOAN.err))return '<div class="note" style="margin-top:8px">'+L('بحمّل أقساط السلف…','Loading loan instalments…')+'</div>';
@@ -16356,13 +16379,13 @@ function payGarnLoad(ym){
   PAY_GARN.busy=true;
   hraCall('garnInst',{request:{month:ym}}).then(function(j){var by={},n=0;(j.rows||[]).forEach(function(r){var c=String(r.EmpCode);(by[c]=by[c]||[]).push(r);n++});PAY_GARN.by=by;PAY_GARN.n=n;if(j.cfg)PAY_GARN.cfg=j.cfg;PAY_GARN.ok=true;PAY_GARN.err=''})
    .catch(function(e){PAY_GARN.ok=false;PAY_GARN.err=(e&&e.message)||String(e)})
-   .then(function(){PAY_GARN.busy=false;try{if(/^(payengine|payslip|pay|payreview|payexc|payactions|paytrend|paycapa)$/.test(STATE.view))render()}catch(e){}})}
+   .then(function(){PAY_GARN.busy=false;payRenderSoon()})}
 /* alimony first, then debts; each kind has its own cap, and the total has a cap too. Whatever is above a cap is cut, not carried forward. */
 function payGarnCalc(rows,net,cfg){var al=0,db=0;(rows||[]).forEach(function(r){var a=r.Mode==='pct'?net*(Number(r.Value)||0)/100:(Number(r.Amount)||0);if(r.Kind==='alimony')al+=a;else db+=a});
   var req=al+db,c1=net*(cfg.alimonyPct/100),c2=net*(cfg.debtPct/100),c3=net*(cfg.totalPct/100);
   al=Math.min(al,c1);db=Math.min(db,c2);if(al+db>c3)db=Math.max(0,c3-al);if(al>c3)al=c3;
   al=Math.round(al*100)/100;db=Math.round(db*100)/100;return {alimony:al,debt:db,cut:Math.round((req-al-db)*100)/100}}
-function payEngineGarn(code,s,net){var ym=payLoanMonth(s);if(!ym)return {alimony:0,debt:0,cut:0};if(!(PAY_GARN.ok&&PAY_GARN.m===ym)){setTimeout(function(){payGarnLoad(ym)},0);return {alimony:0,debt:0,cut:0}}
+function payEngineGarn(code,s,net){var ym=payLoanMonth(s);if(!ym)return {alimony:0,debt:0,cut:0};if(!(PAY_GARN.ok&&PAY_GARN.m===ym)){payLoadSoon(ym);return {alimony:0,debt:0,cut:0}}
   return payGarnCalc(PAY_GARN.by[String(code)],net,PAY_GARN.cfg)}
 function payGarnBanner(s){var ym=payLoanMonth(s);if(!ym)return '';
   if(PAY_GARN.ok&&PAY_GARN.m===ym)return PAY_GARN.n?'<div class="note" style="margin-top:8px">'+L('النفقة والديون لشهر '+ym+' اتخصمت أوتوماتيك: '+PAY_GARN.n+' سجل. الحد القانوني بيتطبق تلقائي وأي زيادة بتتقص.','Alimony and debts for '+ym+' are deducted automatically: '+PAY_GARN.n+' records. Legal caps are applied and any excess is cut.')+'</div>':'';
@@ -16422,8 +16445,8 @@ function payPenLoad(ym){
   PAY_PEN.busy=true;
   hraCall('ohsPenInst',{request:{month:ym}}).then(function(j){PAY_PEN.by=j.by||{};PAY_PEN.n=(j.rows||[]).length;PAY_PEN.ok=true;PAY_PEN.err=''})
    .catch(function(e){PAY_PEN.ok=false;PAY_PEN.err=(e&&e.message)||String(e)})
-   .then(function(){PAY_PEN.busy=false;try{if(/^(payengine|payslip|pay|payreview|payexc|payactions|paytrend|paycapa)$/.test(STATE.view))render()}catch(e){}})}
-function payEnginePen(code,s,net,days,manual){var ym=payLoanMonth(s);if(ym&&!(PAY_PEN.ok&&PAY_PEN.m===ym))setTimeout(function(){payPenLoad(ym)},0);
+   .then(function(){PAY_PEN.busy=false;payRenderSoon()})}
+function payEnginePen(code,s,net,days,manual){var ym=payLoanMonth(s);if(ym&&!(PAY_PEN.ok&&PAY_PEN.m===ym))payLoadSoon(ym);
   var d=(PAY_PEN.ok&&PAY_PEN.m===ym)?(Number(PAY_PEN.by[String(code)])||0):0,auto=d>0?payEngineRound(net/(s.days||30)*d,0):0;
   return manual>0?{v:manual,auto:auto,days:d,both:auto>0}:{v:auto,auto:auto,days:d,both:false}}
 function payPenBanner(s){var ym=payLoanMonth(s);if(!ym)return '';
@@ -16536,7 +16559,8 @@ function payEngineCalculateOne(e,s){
  var salaryPay=payEngineRound(netSalary-advanceDed-otherDed-loanDed-gd.alimony-gd.debt,0)-medW-medC,totalPaid=salaryPay+netAdvance,bank=String(e.paymentMode||'By Bank').toUpperCase().includes('CASH')?0:totalPaid,cash=String(e.paymentMode||'By Bank').toUpperCase().includes('CASH')?totalPaid:0;
  return {code:e.code,name:e.name,department:e.department,section:e.section,position:e.position,paymentMode:e.paymentMode||'By Bank',daysWorked:days,conveyanceDays:conDays,sickDays:sickDays,netSalary:net,basic:basic,allowance:allowance,conveyance:conv,hra:hra,uniform:uniform,salaryMonth:salaryMonth,conveyancePay:conveyancePay,hraPay:hraPay,uniformPay:uniformPay,otN:otN,otR:otR,otV:otV,otO:otO,otNA:otNA,otRA:otRA,otVA:otVA,otOA:otOA,otTotal:otTotal,sickAmount:sickAmount,meal:mealPay,rewards:rewards,penalty:penalty,encash:encash,encashPrev:encashPrev,bonus:bonus,target:target,gross:parts.gross,grossUp:parts.gross-target,ssc:parts.ssc,exemption:exemption,insured:parts.insured,empSI:parts.empSI,erSI:parts.erSI,totalSI:parts.empSI+parts.erSI,medicalWife:medW,medicalChildren:medC,medicalPersonal:medP,medicalEmployer:medE,totalMedical:medW+medC+medP+medE,taxable:parts.taxable,annualTaxable:parts.annual,tax:parts.tax,net:parts.net,advanceDed:advanceDed,otherDed:otherDed,loanDed:loanDed,penAuto:pn.auto,penDays:pn.days,alimonyDed:gd.alimony,garnDebtDed:gd.debt,garnCut:gd.cut,legalWarn:payLegalCheck(net,days,s,penalty,advanceDed,otherDed,loanDed,salaryPay).concat(pn.both?[L('الجزاء مكتوب يدويًا وفي نفس الوقت فيه جزاء معتمد من السيرفر ('+pn.days+' يوم)، اتاخد المكتوب يدويًا','A penalty is typed manually and the server also has an approved one ('+pn.days+' days); the manual value was used')]:[]).concat(gd.cut>0?[L('اتقص '+fmt(gd.cut,2)+' من النفقة/الديون عشان الحد القانوني','Cut '+fmt(gd.cut,2)+' from alimony/debts to stay within the legal cap')]:[]),salaryPayable:salaryPay,profitAdvance:profit,advanceMonth:advanceMonth,advanceSick:advanceSick,profitDed:profitDed,netAdvance:netAdvance,totalPaid:totalPaid,bank:bank,cash:cash,ctc:parts.gross+parts.ssc+parts.erSI+netAdvance,check:check,ok:Math.abs(check)<=s.tolerance,insuredZone:parts.insured===s.insMin?'Minimum':parts.insured===s.insMax?'Maximum':'Middle'}
 }
-function payEngineAll(){var x=payEngineLoad(),s=x.settings||PAY_ENGINE_DEFAULT_SETTINGS;return x.employees.filter(function(e){return String(e.include||'Yes').toLowerCase()!=='no'&&String(e.code||'').trim()!==''}).map(function(e){return payEngineCalculateOne(e,s)})}
+function payEngineAll(){if(PAY_ALL_MEMO&&Date.now()-PAY_ALL_MEMO.t<2500)return PAY_ALL_MEMO.v;var v=payEngineAll0();PAY_ALL_MEMO={t:Date.now(),v:v};return v}
+function payEngineAll0(){var x=payEngineLoad(),s=x.settings||PAY_ENGINE_DEFAULT_SETTINGS;return x.employees.filter(function(e){return String(e.include||'Yes').toLowerCase()!=='no'&&String(e.code||'').trim()!==''}).map(function(e){return payEngineCalculateOne(e,s)})}
 function payEngineDefaultEmployee(){return {code:'',name:'',department:'',section:'',position:'',paymentMode:'By Bank',netSalary:0,conveyance:0,hra:0,uniform:0,profitAdvance:0,meal:'',include:'Yes',customerId:'',accountNumber:'',inputs:{daysWorked:'',conveyanceDays:'',sickLeaveDays:0,otNormal:0,otRest:0,otVacation:0,otOther:0,sickAmount:0,rewards:0,penalty:0,leaveEncashment:0,leavePrevious:0,bonusAdj:0,medicalWife:0,medicalChildren:0,medicalPersonal:0,medicalEmployer:0,advanceDeduction:0,otherDeductions:0,profitAdvanceDeduction:0}}}
 async function payEngineFileHandle(){var h=STATE.fh&&STATE.fh.pay;if(!h){try{h=await IDB.get('f_pay')}catch(e){h=null}}return h||null}
 function payEngineCellIdx(col){var n=0;for(var i=0;i<col.length;i++)n=n*26+(col.charCodeAt(i)-64);return n}
@@ -17889,7 +17913,7 @@ function reqCandsView(){
     '<label class="fld"><span>'+L('رفع السيرة الذاتية','Upload CV')+'</span><input id="rc_cv" type="file" accept=".pdf,.doc,.docx"></label></div>'+
     '<div class="frm" style="margin-top:10px"><button class="mini ebtn" data-act="rc-save"'+(RECS.busy||RC.loading?' disabled':'')+'>'+L('حفظ','Save')+'</button></div>'+
     '<p class="tmx-t">'+L('الـ CV يُحفظ في فولدر السير الذاتية الذي تختاره، باسم كود المتقدم (مثلًا App-0001.pdf). أول مرة المتصفح بيطلب الفولدر.','The CV is saved in the CV folder you choose, named by the applicant code (for example App-0001.pdf). The first time the browser asks for the folder.')+'</p></section>';
-  if(RC.list===undefined){if(!RC.loading)setTimeout(rcLoad,0);return h+'<div class="banner info">'+L('جاري تحميل المرشحين ...','Loading candidates ...')+'</div>'}
+  if(RC.list===undefined){if(!RC.loading)loadGuard('rcLoad',rcLoad);return h+'<div class="banner info">'+L('جاري تحميل المرشحين ...','Loading candidates ...')+'</div>'}
   var th=function(t){return '<th>'+esc(t)+'</th>'};
   var offerDates=candOfferDatesLoad(),offerResponseDates=candOfferResponseDatesLoad(),offerResults=candOfferResultsLoad();
   var body=RC.list.map(function(x){
@@ -18302,7 +18326,7 @@ function candFieldOptions(c){
   if(c==='BJ')return ['CORPORATE','CP-01','CP-02'];
   return null}
 function candEditFormHtml(r){
-  if(!CANDV.raw||CANDV.raw.ref!==CANDV.ref){if(!CANDV.rawBusy)setTimeout(candRawLoad,0);return '<section class="card"><p class="sub">'+L('جاري تحميل بيانات المرشح من ملف التوظيف ...','Loading the applicant from the Recruitment file ...')+'</p></section>'}
+  if(!CANDV.raw||CANDV.raw.ref!==CANDV.ref){if(!CANDV.rawBusy)loadGuard('candRawLoad',candRawLoad);return '<section class="card"><p class="sub">'+L('جاري تحميل بيانات المرشح من ملف التوظيف ...','Loading the applicant from the Recruitment file ...')+'</p></section>'}
   if(CANDV.raw.error)return '<div class="banner crit">'+esc(CANDV.raw.error)+'</div>';
   var v=CANDV.raw.vals,h='<section class="card" style="margin:14px 0"><h3 class="dh" style="margin-top:0">'+L('تعديل بيانات المتقدم وتقييمه','Edit applicant data and evaluation')+' ('+esc(CANDV.ref)+')</h3>'+
     '<p class="tmx-t">'+L('الخانات الفاضية ما بتتمسحش. الحقول المحسوبة (مثل الحالة النهائية) غير بتتعدّل من هنا.','Empty boxes are not cleared. Calculated fields (final statuses) are not edited here.')+'</p>';
@@ -18610,7 +18634,7 @@ function psAct2(a,el){
   else if(a==='ps-au-load')psaLoad();else if(a==='ps-au-x')psaExport();else if(a==='ps-au-cat'){PSA.cat=el.getAttribute('data-c');render()}
   else if(a==='ps-em-save')psEmSave();else if(a==='ps-em-test')psEmTest();else if(a==='ps-url')psUrlSave();else return false;return true}
 function psBackupHtml(dis){var B=PSB.list;
-  if(!B){if(!PS.busy)setTimeout(psBkLoad,0);return card(L('النسخ الاحتياطي','Backups'),'<div class="empty">'+L('جاري التحميل…','Loading…')+'</div>')}
+  if(!B){if(!PS.busy)loadGuard('psBkLoad',psBkLoad);return card(L('النسخ الاحتياطي','Backups'),'<div class="empty">'+L('جاري التحميل…','Loading…')+'</div>')}
   var list=B.rows.length?'<div class="tw"><table><thead><tr><th>'+L('النسخة','Backup')+'</th><th>'+L('التاريخ','Date')+'</th><th>'+L('النوع','Kind')+'</th><th></th></tr></thead><tbody>'+B.rows.map(function(r){return '<tr><td><code style="font:inherit">'+esc(r.name)+'</code></td><td>'+esc(psDmy(r.at))+'</td><td>'+(r.auto?L('تلقائية','Automatic'):L('يدوي','Manual'))+'</td><td><a class="mini" href="'+esc(r.url)+'" target="_blank" rel="noopener">'+L('فتح','Open')+'</a></td></tr>'}).join('')+'</tbody></table></div>':'<div class="empty">'+L('مفيش نسخ لسه.','No backups yet.')+'</div>';
   return card(L('نسخة من شيت جوجل في Drive','Google Sheet copy in Drive'),'<p style="margin:0 0 10px;color:var(--muted)">'+L('نسخة كاملة من الشيت بكل أوراقه (بما فيها الدخول) في فولدر "Flex PET Portal Backups". بيتحفظ آخر ','A full copy of the sheet with every tab (sign-ins included) in the "Flex PET Portal Backups" folder. The last ')+B.keep+L(' نسخة والأقدم بيتمسح.',' copies are kept; older ones are deleted.')+'</p><div class="frm"><button class="btn" data-act="ps-bk-now"'+dis+'>'+L('اعمل نسخة دلوقتي','Back up now')+'</button>'+(B.auto?'<span class="chip ok">'+L('النسخة التلقائية شغالة: كل يوم 2 بالليل','Automatic backup on: daily at 2 AM')+'</span><button class="mini" data-act="ps-bk-auto" data-on="0"'+dis+'>'+L('اقفل التلقائي','Turn automatic off')+'</button>':'<button class="mini" data-act="ps-bk-auto" data-on="1"'+dis+'>'+L('شغّل نسخة تلقائية كل يوم','Turn on a daily automatic backup')+'</button>')+'<a class="mini" href="'+esc(B.folderUrl)+'" target="_blank" rel="noopener">'+L('افتح الفولدر','Open the folder')+'</a><button class="mini" data-act="ps-bk-reload"'+dis+'>'+L('تحديث','Refresh')+'</button></div><div style="margin-top:12px">'+list+'</div><p style="margin:10px 0 0;color:var(--muted);font-size:12px">'+L('للرجوع لنسخة: افتحها، وانسخ منها الورقة اللي محتاجها، أو اعمل منها نسخة وخلّي Code.gs يشتغل عليها.','To restore: open the copy and take the tab you need from it, or make it the sheet Code.gs runs on.')+'</p>')+
     card(L('أرشفة البيانات القديمة','Archive old data'),'<p style="margin:0 0 10px;color:var(--muted)">'+L('عشان البوابة تفضل سريعة: الطلبات المقفولة اللي عدّى عليها 18 شهر، والتنبيهات المقروءة اللي عدّى عليها 90 يوم، والسجل اللي عدّى عليه 12 شهر، بيتنقلوا لأوراق "Archive" في نفس الشيت. الحضور اليومي الأقدم من 13 شهر بيتمسح من الشيت (موجود في ملف الحضور). ده بيحصل لوحده كل ليلة بعد النسخة التلقائية.','To keep the portal fast: closed requests older than 18 months, read notices older than 90 days and log lines older than 12 months move to "Archive" tabs in the same sheet. Daily attendance older than 13 months is removed from the sheet (the attendance file keeps it). It runs every night after the automatic backup.')+'</p><button class="btn" data-act="ps-arch-now"'+dis+'>'+L('أرشف دلوقتي','Archive now')+'</button>'+(PSB.arch?'<div style="margin-top:10px;font-size:13px">'+(Object.keys(PSB.arch).length?Object.keys(PSB.arch).map(function(k){return '<span class="chip">'+esc(k)+': '+PSB.arch[k]+'</span>'}).join(' '):L('مفيش حاجة قديمة تتأرشف.','Nothing old to archive.'))+'</div>':''))+
@@ -18651,7 +18675,7 @@ function psWorkflowHtml(dis){var D=PS.data,W=D.workflow||{},lv=D.wfLevels||Objec
   h+=card(L('جرّب المسار على موظف','Try the path on an employee'),'<div class="frm">'+psFld(L('الموظف','Employee'),'<input id="psw_pv" list="psw_people" style="min-width:280px" autocomplete="off">')+'<button class="mini" data-act="psw-pv"'+dis+'>'+L('عرض المسار','Show the path')+'</button></div>'+pv+'<div class="pst-note" style="margin:8px 0 0;font-size:12px;color:var(--muted)">'+esc(L('بيعرض المسار بالإعدادات المحفوظة، فاحفظ الأول لو غيّرت حاجة.','Shows the path with the saved settings, so save first if you changed something.'))+'</div>');
   return h}
 function psDelegHtml(dis){var G=PSW.deleg;
-  if(!G){if(!PS.busy)setTimeout(pswDelegLoad,0);return card(L('التفويضات','Delegations'),'<div class="empty">'+L('جاري التحميل…','Loading…')+'</div>')}
+  if(!G){if(!PS.busy)loadGuard('pswDelegLoad',pswDelegLoad);return card(L('التفويضات','Delegations'),'<div class="empty">'+L('جاري التحميل…','Loading…')+'</div>')}
   var t=new Date(),ti=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2);
   var st=function(d){return d.CancelledAt||!d.Active?['ملغي','Cancelled','']:d.EndDate<ti?['انتهى','Ended','']:d.StartDate>ti?['قادم','Upcoming','tm']:['ساري','Active','ok']};
   var tb=G.rows.map(function(d){var s=st(d);return '<tr><td>'+esc(d.FromCode+' · '+(LANG==='ar'?d.FromAr:d.FromEn))+'</td><td>'+esc(d.ToCode+' · '+(LANG==='ar'?d.ToAr:d.ToEn))+'</td><td style="white-space:normal">'+esc(d.Types.map(function(x){return hraType(x)}).join('، '))+'</td><td>'+esc(psDmy(d.StartDate)+' → '+psDmy(d.EndDate))+'</td><td><span class="chip '+s[2]+'">'+esc(L(s[0],s[1]))+'</span></td><td>'+(s[2]?'<button class="mini" data-act="psw-dl-cancel" data-id="'+esc(d.DelegID)+'"'+dis+'>'+L('إلغاء','Cancel')+'</button>':'')+'</td></tr>'}).join('');
@@ -18933,7 +18957,7 @@ function svExport(){var R=ENG.svRes;if(!R||typeof XLSX==='undefined')return;var 
 function vEngSurveys(){
   var h='<h2>'+L('الاستبيانات والاختبارات','Surveys & quizzes')+'</h2><div class="sub-note" style="color:var(--muted);margin:-4px 0 12px">'+L('استبيانات واستطلاعات رأي واختبارات للموظفين في البوابة، بإشعار على الجرس ووقت بداية ونهاية بيتشال بعده لوحده.','Surveys, polls and quizzes for employees in the portal, with a bell notification and start / end times after which they disappear by themselves.')+'</div>';
   var g=engGate();if(g)return h+g;h+=engMsgHtml();
-  if(!ENG.sv){if(!ENG.busy)setTimeout(svLoad,0);return h+card(L('الاستبيانات','Surveys'),'<div class="empty">'+L('جاري التحميل…','Loading…')+'</div>')}
+  if(!ENG.sv){if(!ENG.busy)loadGuard('svLoad',svLoad);return h+card(L('الاستبيانات','Surveys'),'<div class="empty">'+L('جاري التحميل…','Loading…')+'</div>')}
   if(ENG.svRes)return h+svResultsHtml();
   if(ENG.svEdit)return h+svEditorHtml();
   var D=ENG.sv,dis=ENG.busy?' disabled':'';
@@ -18970,7 +18994,7 @@ function grEditorHtml(){var E=ENG.grEdit,D=ENG.gr||{},dis=ENG.busy?' disabled':'
 function vEngGreetings(){
   var h='<h2>'+L('التهاني والمناسبات','Greetings & occasions')+'</h2><div class="sub-note" style="color:var(--muted);margin:-4px 0 12px">'+L('رسائل تهنئة بتظهر للموظف بعرض الشاشة أول ما يفتح البوابة، مرة واحدة: لمناسبة بيوم ووقت تختاره، أو لعيد ميلاد كل موظف تلقائي.','Greeting messages shown full screen the first time the employee opens the portal, once: for an occasion on the day and time you choose, or automatically on each employee\'s birthday.')+'</div>';
   var g=engGate();if(g)return h+g;h+=engMsgHtml();
-  if(!ENG.gr){if(!ENG.busy)setTimeout(grLoad,0);return h+card(L('التهاني','Greetings'),'<div class="empty">'+L('جاري التحميل…','Loading…')+'</div>')}
+  if(!ENG.gr){if(!ENG.busy)loadGuard('grLoad',grLoad);return h+card(L('التهاني','Greetings'),'<div class="empty">'+L('جاري التحميل…','Loading…')+'</div>')}
   if(ENG.grEdit)return h+grEditorHtml();
   var D=ENG.gr,dis=ENG.busy?' disabled':'';
   h+=card(L('جديد','New'),'<div class="frm"><button class="btn" data-act="eng-gr-new" data-k="Message"'+dis+'>'+L('+ رسالة / مناسبة','+ Message / occasion')+'</button><button class="btn" data-act="eng-gr-new" data-k="Birthday"'+dis+'>'+L('+ تهنئة أعياد الميلاد','+ Birthday greeting')+'</button><button class="mini" data-act="eng-gr-refresh"'+dis+'>'+L('تحديث','Refresh')+'</button></div>');
@@ -19005,7 +19029,7 @@ function asEditorHtml(){var E=ENG.asEdit,D=ENG.as,dis=ENG.busy?' disabled':'';va
 function vEngAssets(){
   var h='<h2>'+L('العهد والأصول','Custody & assets')+'</h2><div class="sub-note" style="color:var(--muted);margin:-4px 0 12px">'+L('سجل العهد المسلّمة للموظفين (كمبيوتر، موبايل، أدوات ومعدات…). الموظف بيشوف عهدته في البوابة ويأكّد الاستلام، والمدير بيشوف عهد فريقه.','Register of items handed to employees (computers, phones, tools and equipment…). Employees see their items in the portal and confirm receipt; managers see their team\'s.')+'</div>';
   var g=engGate();if(g)return h+g;h+=engMsgHtml();
-  if(!ENG.as){if(!ENG.busy)setTimeout(asLoad,0);return h+card(L('العهد','Assets'),'<div class="empty">'+L('جاري التحميل…','Loading…')+'</div>')}
+  if(!ENG.as){if(!ENG.busy)loadGuard('asLoad',asLoad);return h+card(L('العهد','Assets'),'<div class="empty">'+L('جاري التحميل…','Loading…')+'</div>')}
   if(ENG.asEdit)h+=asEditorHtml();
   var D=ENG.as,F=ENG.asF,dis=ENG.busy?' disabled':'',opt=function(v,t,c){return '<option value="'+esc(v)+'"'+(v===c?' selected':'')+'>'+esc(t)+'</option>'};
   var cur=D.rows.filter(function(r){return r.Status==='Issued'});
@@ -19182,7 +19206,7 @@ function vHrRoster(){
       (pend?'<div class="frm" style="margin-top:12px"><label class="fld" style="flex:1 1 300px">'+L('ملاحظة (إجبارية في الرفض)','Note (required to reject)')+'<input id="rsh_note" maxlength="500" style="width:100%"></label><button class="btn" data-act="rsh-ok" data-id="'+esc(R.RosterID)+'"'+dis+'>'+L('موافقة','Approve')+'</button><button class="mini" data-act="rsh-no" data-id="'+esc(R.RosterID)+'"'+dis+'>'+L('رفض','Reject')+'</button></div>':'')+
       '<div style="margin-top:10px"><button class="mini" data-act="rsh-back">'+L('رجوع للقائمة','Back to the list')+'</button></div>','full');
     return h}
-  if(!RSH.list){if(!RSH.busy)setTimeout(rshLoad,0);return h+card(L('الطلبات','Requests'),'<div class="empty">'+L('جاري التحميل…','Loading…')+'</div>')}
+  if(!RSH.list){if(!RSH.busy)loadGuard('rshLoad',rshLoad);return h+card(L('الطلبات','Requests'),'<div class="empty">'+L('جاري التحميل…','Loading…')+'</div>')}
   var D=RSH.list,opt=function(v,t){return '<option value="'+v+'"'+(RSH.status===v?' selected':'')+'>'+esc(t)+'</option>'};
   var tb=D.rows.map(function(r){var st={Pending:['تحت المراجعة','Pending','tm'],Approved:['اتعتمد','Approved','ok'],Rejected:['اترفض','Rejected','crit'],Withdrawn:['اتسحب','Withdrawn','']}[r.Status]||[r.Status,r.Status,''];
     return '<tr><td>'+esc(r.Period)+'</td><td>'+esc(r.Kind==='Plan'?L('جدول','Schedule'):L('تعديل','Change'))+'</td><td>'+esc(r.Dept)+'</td><td>'+esc((LANG==='ar'?r.SubmittedName:r.SubmittedNameEn||r.SubmittedName)+' ('+r.SubmittedBy+')')+'</td><td>'+r.Codes.length+'</td><td>'+esc(fdt(r.SubmittedAt))+'</td><td><span class="chip '+st[2]+'">'+esc(L(st[0],st[1]))+'</span></td><td><button class="mini ebtn" data-act="rsh-open" data-id="'+esc(r.RosterID)+'"'+dis+'>'+L('عرض','Open')+'</button></td></tr>'}).join('');
