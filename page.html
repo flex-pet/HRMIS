@@ -2510,7 +2510,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_171226e';
+var HRA_CODE_EXPECTED='Flex-HRMIS_171226f';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z])$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -16366,13 +16366,14 @@ function payGarnBanner(s){var ym=payLoanMonth(s);if(!ym)return '';
 /* ---- HR screen: alimony and debts ---- */
 var GRN={d:null,busy:false,msg:null,edit:null};
 function grnSay(t,k){GRN.msg=t?{t:t,k:k||'info'}:null}
-function grnRun(p,okMsg,after){GRN.busy=true;render();return p.then(function(j){if(after)after(j);else GRN.d=j;if(okMsg)grnSay(okMsg,'ok');PAY_GARN.ok=false;PAY_GARN.tried=0;return j}).catch(function(e){grnSay((e&&e.message)||String(e),'bad')}).then(function(){GRN.busy=false;render()})}
+function grnRun(p,okMsg,after){GRN.busy=true;render();return p.then(function(j){if(after)after(j);else GRN.d=j;if(okMsg)grnSay(okMsg,'ok');PAY_GARN.ok=false;PAY_GARN.tried=0;return j}).catch(function(e){grnSay((e&&e.message)||String(e),'bad');if(!GRN.d)GRN.failed=true}).then(function(){GRN.busy=false;render()})}
 function grnLoad(){return grnRun(hraCall('garnAdmin'),'')}
 function grnV(id){var e=document.getElementById(id);return e?String(e.value==null?'':e.value):''}
 var GRN_K={alimony:['نفقة','Alimony'],debt:['دين لجهة خارجية','External debt'],company:['دين للشركة','Company debt']};
 function vGarn(){
   var h='<h2>'+L('استقطاعات قضائية وديون','Alimony and debts')+'</h2><div class="sub-note" style="color:var(--muted);margin:-4px 0 12px">'+L('النفقة والديون بتتخصم أوتوماتيك من مرتب الشهر في محرك الرواتب. الترتيب: النفقة الأول ثم الديون، وكل نوع له حد أقصى من الأجر، وأي زيادة بتتقص ومش بتتأجل. النسب من الإعدادات تحت، وراجعها قانونيًا.','Alimony and debts are deducted automatically by the payroll engine. Alimony comes first, then debts; each type has a cap as a share of the wage, and any excess is cut, not carried forward. Percentages are in the settings below; verify them legally.')+'</div>';
   if(!HRA.token)return h+engGate();
+  if(!GRN.d&&GRN.failed)return h+'<div style="margin:0 0 10px;padding:10px 14px;border-radius:10px;font-size:13px;background:#FDECEA;color:#B71C1C">'+esc(GRN&&GRN.msg?GRN.msg.t:'')+'</div><button class="btn" data-gn="reload">'+L('إعادة المحاولة','Try again')+'</button>';
   if(!GRN.d){if(!GRN.busy)setTimeout(grnLoad,0);return h+card(L('النفقة والديون','Alimony and debts'),'<div class="empty">'+L('جاري التحميل…','Loading…')+'</div>')}
   var D=GRN.d,dis=GRN.busy?' disabled':'',m=GRN.msg,E=GRN.edit||{};
   if(m)h+='<div style="margin:0 0 10px;padding:10px 14px;border-radius:10px;font-size:13px;background:'+(m.k==='bad'?'#FDECEA;color:#B71C1C':m.k==='ok'?'#E8F5E9;color:#1B5E20':'#EEF2F7;color:#334')+'">'+esc(m.t)+'</div>';
@@ -16399,6 +16400,7 @@ function vGarn(){
 document.addEventListener('click',function(e){
   var el=e.target&&e.target.closest?e.target.closest('[data-gn]'):null;if(!el)return;e.preventDefault();e.stopPropagation();
   if(GRN.busy)return;var a=el.getAttribute('data-gn'),id=el.getAttribute('data-id');grnSay('');
+  if(a==='reload'){GRN.failed=false;render();return}
   if(a==='save'){var q={id:GRN.edit&&GRN.edit.GID||'',code:grnV('gn_code'),kind:grnV('gn_kind'),mode:grnV('gn_mode'),value:grnV('gn_value'),from:grnV('gn_from'),to:grnV('gn_to'),total:grnV('gn_total'),ref:grnV('gn_ref'),party:grnV('gn_party'),note:grnV('gn_note')};grnRun(hraCall('garnSave',{request:q}),L('اتحفظت.','Saved.'),function(j){GRN.d=j;GRN.edit=null})}
   else if(a==='edit'){GRN.edit=(GRN.d.rows.filter(function(r){return r.GID===id})[0])||null;render()}
   else if(a==='cancel'){GRN.edit=null;render()}
@@ -16426,7 +16428,7 @@ function payPenBanner(s){var ym=payLoanMonth(s);if(!ym)return '';
 /* ---- HR screen: OHS section (authority, delegation, penalty rules, approval path, report, log) ---- */
 var OHSC={d:null,busy:false,msg:null,draft:null,tab:'cfg',rep:null,from:'',to:''};
 function ohSay(t,k){OHSC.msg=t?{t:t,k:k||'info'}:null}
-function ohRun(p,okMsg,after){OHSC.busy=true;render();return p.then(function(j){if(after)after(j);else OHSC.d=j;if(okMsg)ohSay(okMsg,'ok')}).catch(function(e){ohSay((e&&e.message)||String(e),'bad')}).then(function(){OHSC.busy=false;render()})}
+function ohRun(p,okMsg,after){OHSC.busy=true;render();return p.then(function(j){if(after)after(j);else OHSC.d=j;if(okMsg)ohSay(okMsg,'ok')}).catch(function(e){ohSay((e&&e.message)||String(e),'bad');if(!OHSC.d)OHSC.failed=true}).then(function(){OHSC.busy=false;render()})}
 function ohV(id){var e=document.getElementById(id);return e?String(e.value==null?'':e.value):''}
 function ohChk(cls){var a=[];Array.prototype.forEach.call(document.querySelectorAll('.'+cls),function(c){if(c.checked)a.push(c.value)});return a}
 function ohRead(){var dp=document.getElementById('oh_depts'),ds=dp?Array.prototype.filter.call(dp.options,function(o){return o.selected}).map(function(o){return o.value}):[];
@@ -16437,6 +16439,7 @@ function ohPick(id,people,sel,dis){return '<select id="'+id+'"'+dis+'><option va
 function vOhs(){
   var h='<h2>'+L('قسم السلامة والصحة المهنية','Occupational health and safety section')+'</h2><div class="sub-note" style="color:var(--muted);margin:-4px 0 12px">'+L('كل ما يخص صلاحيات السلامة وتفويضها وقواعد جزاءاتها ومسار اعتمادها وتقاريرها من هنا. الجزاءات المعتمدة (خصم أيام) بتتحسب في محرك الرواتب أوتوماتيك. خطوة HR النهائية ثابتة.','Everything about OHS authority, delegation, penalty rules, approval path and reports. Approved deduction penalties are applied by the payroll engine. The final HR step is fixed.')+'</div>';
   if(!HRA.token)return h+engGate();
+  if(!OHSC.d&&OHSC.failed)return h+'<div style="margin:0 0 10px;padding:10px 14px;border-radius:10px;font-size:13px;background:#FDECEA;color:#B71C1C">'+esc(OHSC&&OHSC.msg?OHSC.msg.t:'')+'</div><button class="btn" data-oh="reload">'+L('إعادة المحاولة','Try again')+'</button>';
   if(!OHSC.d){if(!OHSC.busy)setTimeout(function(){ohRun(hraCall('ohsAdmin'),'')},0);return h+card(L('السلامة والصحة المهنية','OHS'),'<div class="empty">'+L('جاري التحميل…','Loading…')+'</div>')}
   var D=OHSC.d,c=OHSC.draft||D.cfg,dis=OHSC.busy?' disabled':'',m=OHSC.msg,tab=OHSC.tab,sel=function(v,x){return v===x?' selected':''};
   h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">'+[['cfg',L('الصلاحيات والمسار','Authority and path')],['rules',L('قواعد الجزاءات','Penalty rules')],['deleg',L('التفويض','Delegation')],['rep',L('التقرير','Report')],['log',L('سجل التغييرات','Change log')]].map(function(t){return '<button class="btn'+(tab===t[0]?'':' secondary')+'" data-oh="tab" data-id="'+t[0]+'"'+dis+'>'+t[1]+'</button>'}).join('')+'</div>';
@@ -16494,6 +16497,7 @@ function ohExport(){var R=OHSC.rep;if(!R||typeof XLSX==='undefined')return;var r
 document.addEventListener('click',function(e){
   var el=e.target&&e.target.closest?e.target.closest('[data-oh]'):null;if(!el)return;e.preventDefault();e.stopPropagation();
   if(OHSC.busy)return;var a=el.getAttribute('data-oh'),id=el.getAttribute('data-id');ohSay('');
+  if(a==='reload'){OHSC.failed=false;render();return}
   if(a==='tab'){if(OHSC.tab==='cfg'||OHSC.tab==='rules'){var cur=ohRead();OHSC.draft=Object.assign({},OHSC.draft||OHSC.d.cfg,OHSC.tab==='cfg'?{on:cur.on,teamMode:cur.teamMode,depts:cur.depts,team:cur.team,exclude:cur.exclude,manager:cur.manager,groups:cur.groups,groupsMgr:cur.groupsMgr,mgrLevel:cur.mgrLevel,memberVia:cur.memberVia,mgrVia:cur.mgrVia,plantMgr:cur.plantMgr,extra:cur.extra,cc:cur.cc}:{subs:cur.subs,maxDays:cur.maxDays,monthMax:cur.monthMax,maxAge:cur.maxAge,requireWritten:cur.requireWritten})}OHSC.tab=id;render();return}
   if(a==='save'){var base=Object.assign({},OHSC.draft||OHSC.d.cfg),cur2=ohRead(),part=OHSC.tab==='cfg'?{on:cur2.on,teamMode:cur2.teamMode,depts:cur2.depts,team:cur2.team,exclude:cur2.exclude,manager:cur2.manager,groups:cur2.groups,groupsMgr:cur2.groupsMgr,mgrLevel:cur2.mgrLevel,memberVia:cur2.memberVia,mgrVia:cur2.mgrVia,plantMgr:cur2.plantMgr,extra:cur2.extra,cc:cur2.cc}:{subs:cur2.subs,maxDays:cur2.maxDays,monthMax:cur2.monthMax,maxAge:cur2.maxAge,requireWritten:cur2.requireWritten},c=Object.assign(base,part);OHSC.draft=c;
     ohRun(hraCall('ohsCfgSave',{request:{cfg:c}}),L('اتحفظت.','Saved.'),function(j){OHSC.d=j;OHSC.draft=null});return}
@@ -19015,7 +19019,7 @@ function vEngAssets(){
 var LNH={d:null,busy:false,msg:null,draft:null,inst:null,month:'',hist:false};
 function lnSay(t,k){LNH.msg=t?{t:t,k:k||'info'}:null}
 function lnLoad(){return lnRun(hraCall('loanAdmin'),'',function(j){LNH.d=j;if(!LNH.month)LNH.month=j.month})}
-function lnRun(p,okMsg,after){LNH.busy=true;lnDraftSave();render();return p.then(function(j){if(after)after(j);if(okMsg)lnSay(okMsg,'ok');return j}).catch(function(e){lnSay((e&&e.message)||String(e),'crit')}).then(function(j){LNH.busy=false;render();return j})}
+function lnRun(p,okMsg,after){LNH.busy=true;lnDraftSave();render();return p.then(function(j){if(after)after(j);if(okMsg)lnSay(okMsg,'ok');return j}).catch(function(e){lnSay((e&&e.message)||String(e),'crit');if(!LNH.d)LNH.failed=true}).then(function(j){LNH.busy=false;render();return j})}
 function lnV(id){var e=document.getElementById(id);return e?String(e.value==null?'':e.value):''}
 function lnSel(id){var e=document.getElementById(id);if(!e)return [];return Array.prototype.filter.call(e.options,function(o){return o.selected}).map(function(o){return o.value})}
 function lnCfgRead(){
@@ -19056,6 +19060,7 @@ function lnCfgHtml(d){
 function vLoans(){
   var h='<h2>'+L('السلف','Employee loans')+'</h2><div class="sub-note" style="color:var(--muted);margin:-4px 0 12px">'+L('كل القواعد من الإعدادات اللي تحت. الموظف يطلب من البوابة، وبعد موافقتك الأقساط بتظهر في قسيمة مرتبه للعلم، وهنا بتطلّع كشف الأقساط الشهري لخصمه من المرتب.','Every rule comes from the settings below. Employees request in the portal; once you approve, the instalments show on their payslip for information, and here you export the monthly list to deduct in payroll.')+'</div>';
   if(!HRA.token)return h+engGate();
+  if(!LNH.d&&LNH.failed)return h+'<div style="margin:0 0 10px;padding:10px 14px;border-radius:10px;font-size:13px;background:#FDECEA;color:#B71C1C">'+esc(LNH&&LNH.msg?LNH.msg.t:'')+'</div><button class="btn" data-ln="reload">'+L('إعادة المحاولة','Try again')+'</button>';
   if(!LNH.d){if(!LNH.busy)setTimeout(lnLoad,0);return h+card(L('السلف','Loans'),'<div class="empty">'+L('جاري التحميل…','Loading…')+'</div>')}
   var D=LNH.d,dis=LNH.busy?' disabled':'',m=LNH.msg;
   if(m)h+='<div style="margin:0 0 12px;padding:10px 14px;border-radius:10px;font-size:13px;white-space:pre-wrap;background:'+(m.k==='crit'?'#FDECEA;color:#B71C1C':m.k==='ok'?'#E8F5E9;color:#1B5E20':'#E3F2FD;color:#0D47A1')+'">'+esc(m.t)+'</div>';
@@ -19082,6 +19087,7 @@ function lnExport(){var I=LNH.inst;if(!I||typeof XLSX==='undefined')return;var r
 document.addEventListener('click',function(e){
   var el=e.target&&e.target.closest?e.target.closest('[data-ln]'):null;if(!el)return;e.preventDefault();e.stopPropagation();
   if(LNH.busy)return;var a=el.getAttribute('data-ln'),id=el.getAttribute('data-id');lnSay('');
+  if(a==='reload'){LNH.failed=false;render();return}
   if(a==='approve'){lnRun(hraCall('loanDecide',{request:{id:id,decision:'approve',startMonth:lnV('ln_sm_'+id),note:lnV('ln_nt_'+id)}}),L('اتوافق عليها.','Approved.'),function(j){LNH.d=j})}
   else if(a==='reject'){lnRun(hraCall('loanDecide',{request:{id:id,decision:'reject',note:lnV('ln_nt_'+id)}}),L('اترفضت.','Rejected.'),function(j){LNH.d=j})}
   else if(a==='postpone'){if(confirm(L('تأجيل أول قسط شهر؟','Move the first instalment one month later?')))lnRun(hraCall('loanPostpone',{request:{id:id}}),L('اتأجلت.','Postponed.'),function(j){LNH.d=j})}
