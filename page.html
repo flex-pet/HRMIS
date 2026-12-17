@@ -6325,7 +6325,7 @@ function hlpHeadingOf(el){var sm=el.closest('summary');if(sm)return sm;
  var m=document.getElementById('main');if(!m)return null;return m.querySelector('h2')}
 var HLP_SRC={};
 function hlpButtonFor(h){var b=h.querySelector(':scope > .hlp');if(b)return b;b=document.createElement('button');b.type='button';b.className='hlp';b.setAttribute('aria-label',L('شرح','Help'));b.title=L('شرح','Help');b.setAttribute('data-hid','h'+(++HLP_N));HLP_SRC[b.getAttribute('data-hid')]=[];
- var sp=h.querySelector(':scope > .sp');if(sp)h.insertBefore(b,sp);else h.appendChild(b);return b}
+ var sp=h.querySelector(':scope > .sp'),rb=h.querySelector(':scope > .rolebadge');if(sp)h.insertBefore(b,sp);else if(rb)h.insertBefore(b,rb);else h.appendChild(b);return b}
 function hlpEnhance(){var m=document.getElementById('main');if(!m)return;var list=hlpCandidates(m);if(!list.length)return;
  list.forEach(function(x){var el=x.el,t=x.t;el.setAttribute('data-hlp-done','1');
   if(hlpIsDrop(t)){el.remove();HLP_LOG.push(['drop',STATE.view,t]);return}
