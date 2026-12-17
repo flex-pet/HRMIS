@@ -21823,7 +21823,11 @@ header.top{background-color:#081a33!important}
 </script>
 <style>select[data-fbf="st"]{font-weight:700;border-radius:8px}select[data-fbf="st"][data-s="New"]{background:#dbeafe;color:#1e40af}select[data-fbf="st"][data-s="InReview"]{background:#fef3c7;color:#92400e}select[data-fbf="st"][data-s="Replied"]{background:#dcfce7;color:#166534}select[data-fbf="st"][data-s="Closed"]{background:#e5e7eb;color:#374151}</style>
 <script>document.addEventListener('change',function(e){var t=e.target;if(t&&t.getAttribute&&t.getAttribute('data-fbf')==='st')t.setAttribute('data-s',t.value)});</script>
-<style>.rolebadge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.1px;padding:1px 8px;line-height:1.4;border-radius:999px;color:#fff;background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 2px 8px rgba(124,58,237,.35);vertical-align:middle;margin-inline-start:8px}.rolebadge[data-r="admin"]{background:linear-gradient(135deg,#0ea5e9,#2563eb);box-shadow:0 2px 8px rgba(37,99,235,.35)}.rolebadge[data-r="appr"]{background:linear-gradient(135deg,#10b981,#0d9488);box-shadow:0 2px 8px rgba(13,148,136,.35)}</style>
+<style>.rolebadge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.1px;padding:1px 8px;line-height:1.4;border-radius:999px;color:#fff;background:linear-gradient(135deg,#7c3aed,#db2777);box-shadow:0 2px 8px rgba(124,58,237,.35);vertical-align:middle;margin-inline-start:8px}.rolebadge[data-r="admin"]{background:linear-gradient(135deg,#0ea5e9,#2563eb);box-shadow:0 2px 8px rgba(37,99,235,.35)}.rolebadge[data-r="appr"]{background:linear-gradient(135deg,#10b981,#0d9488);box-shadow:0 2px 8px rgba(13,148,136,.35)}
+/* the role badge sits at the far end of the heading: far left in Arabic, far right in English */
+:is(h2,h3):has(>.rolebadge){display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+:is(h2,h3)>.rolebadge{margin-inline-start:auto;flex:0 0 auto}
+</style>
 <style>html #side,html.nav-drawer #side,html.nav-drawer.nav-open #side,.nav-overlay,#navOverlay{display:none!important}
 html #bBurger,html .nav-burger,html.nav-drawer .nav-burger{display:none!important}</style>
 <style>.pd-hello,.home-hello{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"main clock" "wx wx";gap:12px 14px;align-items:center;margin:0;padding:14px 14px 12px;border-radius:22px;border:1px solid #dbe4f3;background:linear-gradient(135deg,#fff 0%,#eef4ff 100%);box-shadow:0 6px 18px rgba(30,64,120,.08)}
