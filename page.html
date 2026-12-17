@@ -9420,6 +9420,7 @@ function ctSvcPreviewFromForm(){
   out.value=svcCalc(ctUnixDay(h.value),se&&se.value?ctUnixDay(se.value):null)}
 function ctUnixDay(iso){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso||''));if(!m)return null;return Math.round(Date.UTC(+m[1],+m[2]-1,+m[3])/86400000)}
 function recordProbationSuccess(code){
+  try{probOutcomeRestore()}catch(_po){}
   var e=wfEmp(code);if(!e){alert(L('الموظف غير موجود.','Employee not found.'));return}
   if(wfLiveSt(e)!=='Probation'||e.probationOutcome){alert(L('الموظف غير مؤهل لتسجيل اجتياز جديد.','This employee is not eligible for a new probation confirmation.'));return}
   var date=(document.getElementById('probation_success_date')||{}).value||'',notes=((document.getElementById('probation_success_notes')||{}).value||'').trim(),day=D(date);
@@ -12560,7 +12561,21 @@ function wfDateStatus(e,today){
   return raw||'Active';
 }
 function wfLiveSt(e){return wfDateStatus(e,TODAY)}
+/* A saved probation decision must survive every reload: re-apply it from the decisions register, and when the register lost it,
+   rebuild it from the employee audit log (action probation_success) so the person is not offered a new confirmation. */
+function probOutcomeRestore(){try{var M=STATE.model,w=M&&M.wf;if(!w||!Array.isArray(w.emps))return 0;var st=(M.probationDecisions&&typeof M.probationDecisions==='object')?M.probationDecisions:null,au=Array.isArray(M.empAudit)?M.empAudit:[],n=0,first={};
+  au.forEach(function(a){if(a&&a.action==='probation_success'){var k=String(a.code).trim();if(!first[k]||String(a.at)<String(first[k].at))first[k]=a}});
+  w.emps.forEach(function(e){if(!e||e.probationOutcome)return;var c=String(e.code).trim(),d=st&&st[c];
+    if(d&&d.outcome){e.probationOutcome=d.outcome;e.probationDecisionDate=d.decisionDate;e.probationDecisionNotes=d.notes||'';n++}
+    else if(first[c]){var a=first[c],dt=null,nt='';(a.changes||[]).forEach(function(x){if(x.field==='probationDecisionNotes')nt=x.newValue||''});try{dt=Math.floor(+new Date(a.at)/86400000)+25569}catch(_d){}
+      e.probationOutcome='Successful';e.probationDecisionDate=dt;e.probationDecisionNotes=nt;
+      if(!M.probationDecisions||typeof M.probationDecisions!=='object')M.probationDecisions={};M.probationDecisions[c]={outcome:'Successful',decisionDate:dt,notes:nt,probationEnd:e.pe==null?null:e.pe,recordedAt:a.at,restoredFromAudit:true};n++}
+    if(e.probationOutcome==='Successful'&&/^probation$/i.test(String(e.st||''))){e.st='Active';e.active=true}});
+  return n}catch(_e){return 0}}
+/* employees whose success was recorded more than once (the decision was lost in between) */
+function probDupSuccess(){var m={};(Array.isArray(STATE.model&&STATE.model.empAudit)?STATE.model.empAudit:[]).forEach(function(a){if(a&&a.action==='probation_success'){var k=String(a.code).trim();(m[k]=m[k]||[]).push(a)}});return Object.keys(m).filter(function(k){return m[k].length>1}).map(function(k){return {code:k,name:m[k][0].name,n:m[k].length}})}
 function wfRefreshDateStatuses(){
+  try{probOutcomeRestore()}catch(_po){}
   if(WF_DATE_STATUS_DAY===TODAY)return;
   var w=STATE.model&&STATE.model.wf;
   if(w&&Array.isArray(w.emps)){
@@ -20688,8 +20703,10 @@ function vLifecycle(){
   h+=exitStatsHtml();return h;
 }
 function vProbationSuccess(){
+  try{probOutcomeRestore()}catch(_po){}
   var e=STATE.emp.code&&wfEmp(STATE.emp.code);
   var h='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>'+L('تأكيد اجتياز فترة الاختبار','Confirm successful completion of probation')+'</h2><button class="mini" data-act="probation-cancel">'+L('إلغاء والعودة','Cancel and return')+'</button></div>';
+  var _dups=probDupSuccess();if(_dups.length)h+='<div class="banner warn">'+L('موظفين اتسجل لهم اجتياز أكتر من مرة (القرار ضاع بينهم): ','Employees with more than one recorded probation success (the decision was lost in between): ')+esc(_dups.map(function(x){return x.code+' '+(x.name||'')+' ×'+x.n}).join(' · '))+'</div>';
   if(!e)return h+'<div class="banner warn">'+L('اختر موظفًا من جدول فترة الاختبار أولًا.','Choose an employee from the probation table first.')+'</div>';
   if(wfLiveSt(e)!=='Probation'||e.probationOutcome)return h+'<div class="banner info">'+L('لا يمكن تسجيل اجتياز جديد لهذا الموظف. راجع حالته وسجل قرارات فترة الاختبار.','A new successful probation decision cannot be recorded for this employee. Review the employee status and probation decision history.')+'</div>';
   var today=new Date(),iso=today.getFullYear()+'-'+('0'+(today.getMonth()+1)).slice(-2)+'-'+('0'+today.getDate()).slice(-2);
