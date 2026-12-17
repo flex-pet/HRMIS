@@ -1089,6 +1089,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   <button data-tab="home"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="bi"><span class="a">ملفي الشخصي</span><span class="e">My profile</span></span></button>
       <button data-tab="new"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/></svg></span><span class="bi"><span class="a">طلب جديد</span><span class="e">New request</span></span></button>
       <button data-tab="mine"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="M9 10h6M9 14h6M9 18h4"/></svg></span><span class="bi"><span class="a">طلباتي</span><span class="e">My requests</span></span></button>
+      <button data-tab="loan" id="loanTab" class="hidden"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6.5C17 4.6 14.8 3.5 12 3.5S7 4.6 7 6.5 9 9.5 12 10.5s5 1.6 5 4S14.8 20.5 12 20.5 7 19.4 7 17.5"/></svg></span><span class="bi"><span class="a">السلف</span><span class="e">Loans</span></span></button>
       <button data-tab="salary"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span><span class="bi"><span class="a">المرتب</span><span class="e">Payslip</span></span></button>
       <button data-tab="docs"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><span class="bi"><span class="a">مستنداتي</span><span class="e">My documents</span></span></button>
       <button data-tab="cal"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 18h2"/></svg></span><span class="bi"><span class="a">التقويم</span><span class="e">Calendar</span></span></button>
@@ -1635,6 +1636,12 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <div class="callg" id="calLegend"></div>
       </div>
     </div>
+    <div data-pane="loan" class="hidden">
+      <div class="card">
+        <h2><span class="bi line"><span class="a">السلف</span><span class="e">Loans</span></span></h2>
+        <div id="loanWrap"><p class="small">جاري التحميل... | Loading...</p></div>
+      </div>
+    </div>
     <div data-pane="salary" class="hidden">
       <div class="card">
         <h2><span class="bi line"><span class="a">قسيمة الراتب</span><span class="e">Payslip</span></span></h2>
@@ -1735,7 +1742,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function arHours(n) { return arN(n, 'ساعة واحدة', 'ساعتين', 'ساعات', 'ساعة'); }
   function arFiles(n) { return arN(n, 'ملف واحد', 'ملفين', 'ملفات', 'ملف'); }
   function setCfg(c) {
-    if (c && c.rules) { CFG.off = Array.isArray(c.off) ? c.off : []; for (var k in c.rules) if (Object.prototype.hasOwnProperty.call(c.rules, k) && c.rules[k] != null) CFG.rules[k] = c.rules[k]; }
+    if (c && c.rules) { CFG.loans = !!c.loans; CFG.off = Array.isArray(c.off) ? c.off : []; for (var k in c.rules) if (Object.prototype.hasOwnProperty.call(c.rules, k) && c.rules[k] != null) CFG.rules[k] = c.rules[k]; }
     applyCfg();
   }
   function keepOpts(sel, list) {
@@ -2073,6 +2080,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (name === 'home' && (force || state.viewCode || !state.profile || Date.now() - (state.meAt || 0) > 30000)) loadMe();
     if (name === 'mine') loadRequests();
     if (name === 'salary') loadSalary();
+    if (name === 'loan') loadLoan();
     if (name === 'docs') loadDocs();
     if (name === 'cal') loadCal();
     if (name === 'team') { loadTeam(); loadDeleg(); }
@@ -2086,7 +2094,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (name === 'new') loadTypes();
   }
 
-  var TAB_ICONS = {home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>',new:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/>',mine:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="M9 10h6M9 14h6M9 18h4"/>',salary:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',mgr:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/>',staff:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',team:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="m9 13 2 2 4-4"/>',hr:'<path d="M20 6 9 17l-5-5"/><path d="M12 22a10 10 0 1 0 0-20"/>',ros:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h3M14 13h3M7 17h3"/>',sv:'<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h.01M9 16h.01M12 12h4M12 16h4"/>',fb:'<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>'};
+  var TAB_ICONS = {loan:'<path d="M12 2v20M17 6.5C17 4.6 14.8 3.5 12 3.5S7 4.6 7 6.5 9 9.5 12 10.5s5 1.6 5 4S14.8 20.5 12 20.5 7 19.4 7 17.5"/>',home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>',new:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/>',mine:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="M9 10h6M9 14h6M9 18h4"/>',salary:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',mgr:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/>',staff:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',team:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="m9 13 2 2 4-4"/>',hr:'<path d="M20 6 9 17l-5-5"/><path d="M12 22a10 10 0 1 0 0-20"/>',ros:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h3M14 13h3M7 17h3"/>',sv:'<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h.01M9 16h.01M12 12h4M12 16h4"/>',fb:'<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>'};
   function tabIco(k) { return '<span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (TAB_ICONS[k] || '') + '</svg></span>'; }
   function applyManagerTab() {
     var m = state.manager;
@@ -2094,6 +2102,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     tab.classList.toggle('hidden', !(m && (m.isManager || m.inbox || m.canDelegate)));
     $('staffTab').classList.toggle('hidden', !(m && (m.isManager || m.mgrPending || m.actingFor)));
     var tmc = $('teamMsgCard'); if (tmc) tmc.classList.toggle('hidden', !(m && m.isManager));
+    var lt = $('loanTab'); if (lt) lt.classList.toggle('hidden', !CFG.loans);
     $('mgrTab').classList.toggle('hidden', !(m && (m.isManager ? !(isOff('Hiring') && isOff('Overtime')) : (m.ohs && !isOff('Action')))));   /* the OHS team gets the form too, for penalties only */
     $('rosTab').classList.toggle('hidden', !(m && m.isManager) || isOff('Roster'));
     $('hrTab').classList.toggle('hidden', !(m && m.isApprover));
@@ -4852,6 +4861,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       prow('خصم من السلفة', 'Deduction from the advance', r.ProfitDeduction, true) + ptotal('صافي السلفة', 'NET ADVANCE', r.NetAdvance) + '</table></div>';
     h += '<div><h4>' + bi('الإجمالي', 'TOTAL') + '</h4><table class="ps-tbl">' +
       prow('الصافي المستحق الصرف', 'Salary payable', r.SalaryPayable) + prow('صافي السلفة', 'Net advance', r.NetAdvance) + ptotal('إجمالي المصروف', 'TOTAL PAID', r.TotalPaid) + '</table></div></div>';
+    if (r.LoanInst > 0 || r.LoanLeft > 0) h += '<div><h4>' + bi('السلف', 'LOAN') + '</h4><table class="ps-tbl">' + prow('قسط السلفة هذا الشهر (للعلم)', 'Loan instalment of the month (for information)', r.LoanInst) + prow('المتبقي من السلفة بعد هذا الشهر', 'Loan balance after this month', r.LoanLeft) + '</table></div>';
     h += '<table class="ps-tbl" style="margin-top:8px">' + prow('للعلم (صاحب العمل): الأجر التأميني', 'For information (employer): insured wage', r.InsuredWage) +
          prow('للعلم (صاحب العمل): تأمين صاحب العمل', 'For information (employer): employer insurance', r.EmployerSI) + '</table>';
     return h + '</div>';
@@ -4877,6 +4887,60 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     });
   }
 
+
+  /* ---- loans: the rules come from HR's settings; this screen only shows what applies to the signed-in employee ---- */
+  var LN = { d: null, busy: false };
+  var LN_ST = { Pending: ['بانتظار القرار', 'Pending', 'warn'], Approved: ['موافق عليها', 'Approved', 'ok'], Rejected: ['مرفوضة', 'Rejected', 'err'], Closed: ['اتسددت مبكرًا', 'Settled early', 'info'], Withdrawn: ['اتسحبت', 'Withdrawn', 'info'] };
+  function loadLoan() {
+    var w = $('loanWrap'); if (!w) return;
+    if (!LN.d) w.innerHTML = loadingHtml();
+    api('loanMine').then(function (j) { LN.d = j; renderLoan(); }).catch(function (e) { if (!handleError(e)) w.innerHTML = errHtml(e); });
+  }
+  function loanPreview() {
+    var d = LN.d, a = Number(($('lnAmt') || {}).value), n = Number(($('lnN') || {}).value), el = $('lnPrev'); if (!el || !d) return;
+    if (!(a > 0) || !(n >= 1)) { el.innerHTML = ''; return; }
+    var per = a / n, bad = '';
+    if (a > d.maxAmount) bad = bi('المبلغ أعلى من الحد المسموح (' + fmt(d.maxAmount) + ')', 'The amount is above the allowed maximum (' + fmt(d.maxAmount) + ')');
+    else if (d.maxPct > 0 && d.base > 0 && per > d.base * d.maxPct / 100 + 0.005) bad = bi('القسط أعلى من ' + d.maxPct + '% من المرتب، زوّد عدد الأقساط', 'The instalment is above ' + d.maxPct + '% of the salary, add instalments');
+    el.innerHTML = '<div class="msg ' + (bad ? 'err' : 'info') + '">' + (bad || bi('القسط الشهري تقريبًا: ' + fmt(per), 'About ' + fmt(per) + ' per month')) + '</div>';
+  }
+  function renderLoan() {
+    var d = LN.d, w = $('loanWrap'); if (!d || !w) return;
+    var h = '';
+    if (!d.on) h += '<p class="small">' + biText('السلف غير متاحة حاليًا. | Loans are not available at the moment.') + '</p>';
+    else if (!d.eligible) h += '<div class="msg info"><b>' + bi('مش متاح ليك طلب سلفة دلوقتي', 'You cannot request a loan right now') + '</b>' + d.why.map(function (x) { return '<div>• ' + bi(x.ar, x.en) + '</div>'; }).join('') + '</div>';
+    else {
+      var opts = ''; for (var i = 1; i <= d.maxInst; i++) opts += '<option value="' + i + '">' + i + '</option>';
+      h += '<div class="msg info">' + bi('أقصى مبلغ ' + fmt(d.maxAmount) + ' وأقصى عدد أقساط ' + d.maxInst + (d.maxPct > 0 ? '، والقسط لا يزيد عن ' + d.maxPct + '% من المرتب' : '') + '.', 'Maximum ' + fmt(d.maxAmount) + ' in up to ' + d.maxInst + ' instalments' + (d.maxPct > 0 ? ', each at most ' + d.maxPct + '% of the salary' : '') + '.') + '</div>' +
+        '<label for="lnAmt">' + bi('مبلغ السلفة', 'Loan amount') + '</label><input type="number" id="lnAmt" min="1" step="1" inputmode="decimal">' +
+        '<label for="lnN">' + bi('عدد الأقساط الشهرية', 'Monthly instalments') + '</label><select id="lnN">' + opts + '</select>' +
+        '<label for="lnWhy">' + bi('السبب', 'Reason') + '</label><textarea id="lnWhy" rows="3" maxlength="500"></textarea><div id="lnPrev"></div>' +
+        '<button type="button" class="btn" id="lnSend">' + bi('تقديم الطلب', 'Submit request') + '</button><div id="lnMsg"></div>';
+    }
+    h += '<h3 style="margin-top:18px">' + bi('سلفي', 'My loans') + '</h3>';
+    if (!d.loans.length) h += '<p class="small">' + biText('مفيش سلف لسه. | No loans yet.') + '</p>';
+    d.loans.forEach(function (l) {
+      var st = LN_ST[l.Status] || [l.Status, l.Status, 'info'];
+      h += '<div class="req"><div class="top"><b>' + fmt(l.Amount) + ' · ' + l.Installments + ' ' + bi('قسط', 'inst.') + '</b><span class="badge b-' + st[2] + '">' + bi(st[0], st[1]) + '</span></div>' +
+        '<div class="meta">' + esc(String(l.RequestedAt).slice(0, 10)) + (l.Reason ? ' · ' + esc(l.Reason) : '') + '</div>' +
+        (l.Status === 'Approved' || l.Status === 'Closed' ? '<div class="meta">' + bi('اتسدد: ' + fmt(l.Paid) + ' · المتبقي: ' + fmt(l.Left), 'Paid: ' + fmt(l.Paid) + ' · Left: ' + fmt(l.Left)) + '</div>' +
+          '<table class="ps-tbl" style="margin-top:6px">' + l.Schedule.map(function (s) { return '<tr><td class="ps-l">' + esc(s.m + ' — ' + monthName(s.m)) + (s.settled ? ' (' + biText('تسوية | settlement') + ')' : '') + '</td><td class="ps-v">' + fmt(s.a) + '</td></tr>'; }).join('') + '</table>' : '') +
+        (l.Status === 'Rejected' && l.Note ? '<div class="meta">' + bi('سبب الرفض', 'Reason') + ': ' + esc(l.Note) + '</div>' : '') +
+        (l.Status === 'Pending' ? '<div class="acts"><button type="button" class="btn ghost" data-lnw="' + esc(l.LoanID) + '">' + bi('سحب الطلب', 'Withdraw') + '</button></div>' : '') + '</div>';
+    });
+    w.innerHTML = h;
+    var s = $('lnSend'); if (s) s.addEventListener('click', loanSend);
+    ['lnAmt', 'lnN'].forEach(function (id) { var e = $(id); if (e) { e.addEventListener('input', loanPreview); e.addEventListener('change', loanPreview); } });
+    Array.prototype.forEach.call(w.querySelectorAll('[data-lnw]'), function (b) { b.addEventListener('click', function () {
+      if (LN.busy || !confirm(pickBi('سحب طلب السلفة؟ | Withdraw the loan request?'))) return; LN.busy = true;
+      api('loanWithdraw', { request: { id: b.getAttribute('data-lnw') } }).then(function () { LN.busy = false; loadLoan(); }).catch(function (e) { LN.busy = false; if (!handleError(e)) alert(pickBi(e.message)); }); }); });
+  }
+  function loanSend() {
+    if (LN.busy) return; var m = $('lnMsg'), a = Number($('lnAmt').value), n = Number($('lnN').value), why = $('lnWhy').value.trim();
+    if (!(a > 0)) { msg(m, 'اكتب مبلغ السلفة | Enter the loan amount', 'err'); return; }
+    LN.busy = true; $('lnSend').disabled = true;
+    api('loanRequest', { request: { amount: a, installments: n, reason: why } }).then(function () { LN.busy = false; LN.d = null; loadLoan(); }).catch(function (e) { LN.busy = false; $('lnSend').disabled = false; if (!handleError(e)) msg(m, e.message, 'err'); });
+  }
   function loadSalary() {
     $('salaryWrap').innerHTML = loadingHtml();
     api('salary').then(function (j) {
@@ -5109,7 +5173,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   /* ----- the home page like the HR program: greeting with the time of day and the weather, the mobile clock-in, and the app
      groups (+ / -); the side menu in the same groups with coloured icons and the clock-in buttons on top ----- */
   var PD_GROUPS = [
-    { id: 'me', ar: 'حسابي', en: 'My account', c: '#0EA5E9', ic: '<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/>', tabs: ['home', 'salary', 'docs'] },
+    { id: 'me', ar: 'حسابي', en: 'My account', c: '#0EA5E9', ic: '<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/>', tabs: ['home', 'salary', 'loan', 'docs'] },
     { id: 'req', ar: 'الطلبات', en: 'Requests', c: '#16A34A', ic: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="M9 12h6M12 9v6"/>', tabs: ['new', 'mine'] },
     { id: 'time', ar: 'الوقت والجداول', en: 'Time & schedules', c: '#F59E0B', ic: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>', tabs: ['cal', 'ros'] },
     { id: 'mgr', ar: 'الإدارة والموافقات', en: 'Management & approvals', c: '#7C3AED', ic: '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/>', tabs: ['team', 'staff', 'mgr', 'hr'] },
