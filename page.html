@@ -5057,6 +5057,7 @@ document.addEventListener('change',function(ev){var el=ev.target;if(!el)return;i
     });
   }
   function persist(){
+    if(restoring)return;
     var raw='';try{raw=JSON.stringify(snapshot())}catch(_){return}
     try{sessionStorage.setItem(POS_KEY,raw)}catch(_){ }
     try{localStorage.setItem(POS_KEY,raw)}catch(_){ }
@@ -5098,10 +5099,12 @@ document.addEventListener('change',function(ev){var el=ev.target;if(!el)return;i
     var route=routeFromUrl();
     if(route&&route!==STATE.view){STATE.view=route;try{render()}catch(_){ }}
     restoring=true;
+    /* the screen may be built late (sign-in, data load): keep putting the page back at the saved place until the user touches it, or 10 s */
+    var t0=Date.now(),iv=0,evs=['pointerdown','keydown','wheel','touchstart'];
+    function stop(){if(!restoring)return;restoring=false;clearInterval(iv);evs.forEach(function(e){document.removeEventListener(e,stop,true)});persist();navTopOn=true}
+    evs.forEach(function(e){document.addEventListener(e,stop,true)});
     restore(pending);
-    setTimeout(function(){restore(pending)},100);
-    setTimeout(function(){restore(pending)},300);
-    setTimeout(function(){restore(pending);restoring=false;persist();navTopOn=true},800);
+    iv=setInterval(function(){if(Date.now()-t0>10000){stop();return}var y=Number(pending.y)||0;if(y>0&&Math.abs((window.pageYOffset||0)-y)>3)restore(pending)},250);
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(restoreStartup,0)},{once:true});
   else setTimeout(restoreStartup,0);
