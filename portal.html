@@ -749,14 +749,6 @@ html[data-theme="dark"] .mpchip .mp-time-out{color:#fb923c!important}
 #pdFav{margin:0 0 12px}#pdFav .pf-h{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:14px;color:var(--navy)}
 #pdFav .pf-h .pf-ic{color:#F59E0B;font-size:17px}#pdFav .pf-hint{margin-inline-start:auto;font-size:11px;color:var(--muted,#64748b);font-weight:400}
 .pf-chips{display:flex;flex-wrap:wrap;gap:6px}
-.pf-sc{position:relative}
-.pf-sc .pf-chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;scrollbar-width:none;-ms-overflow-style:none;padding:3px 2px;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch}
-.pf-sc .pf-chips::-webkit-scrollbar{display:none}
-.pf-sc .pd-fchip{flex:0 0 auto;white-space:nowrap}
-.pf-arr{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:28px;height:28px;border-radius:50%;border:1px solid var(--line,#d6dde8);background:var(--card,#fff);color:var(--navy,#1F3864);display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2);padding:0}
-.pf-arr.l{left:-6px}.pf-arr.r{right:-6px}
-.pf-sc.can-l .pf-arr.l,.pf-sc.can-r .pf-arr.r{display:inline-flex}
-[data-theme="dark"] .pf-arr{background:#1b2433;color:#F5E6C8;border-color:#334155}
 .pd-fchip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 7px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gc,#0B1F3A) 30%,transparent);background:color-mix(in srgb,var(--gc,#0B1F3A) 8%,var(--card,#fff));color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .12s,box-shadow .12s}
 .pd-fchip .ti{display:inline-flex;width:16px;height:16px;color:var(--gc,#0B1F3A)}.pd-fchip .ti svg{width:16px;height:16px}
 .pd-fchip.drag{transform:scale(1.07);box-shadow:0 6px 16px rgba(0,0,0,.18);opacity:.95;z-index:2;position:relative}
@@ -5355,15 +5347,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')wxPickClose(
       box.className = 'card pd-card' + (a.length ? '' : ' hidden');
       box.className = 'card pd-card' + (pfOwner() ? '' : ' hidden');
       box.innerHTML = '<h3 class="pf-h"><span class="pf-ic" aria-hidden="true">★</span>' + bi('المفضلة', 'Favorites') + (a.length > 1 ? '<span class="pf-hint">' + bi('اضغط مطولًا واسحب للترتيب', 'Long-press and drag to reorder') + '</span>' : '') + '</h3>' +
-        (a.length ? '<div class="pf-sc"><button type="button" class="pf-arr l" data-pfarr="-1" aria-label="left"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><div class="pf-chips">' + a.map(pfChip).join('') + '</div><button type="button" class="pf-arr r" data-pfarr="1" aria-label="right"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>' : '<div class="pf-empty">' + bi('دوس ☆ جنب أي شاشة أو تبويب عشان تضيفها هنا', 'Tap ☆ next to any screen or tab to add it here') + '</div>'); }
+        (a.length ? '<div class="pf-chips">' + a.map(pfChip).join('') + '</div>' : '<div class="pf-empty">' + bi('دوس ☆ جنب أي شاشة أو تبويب عشان تضيفها هنا', 'Tap ☆ next to any screen or tab to add it here') + '</div>'); }
     pfNav(); pfCrumb();
   }
-  /* favorites row: swipe or use the arrows; an arrow shows only while there is more to see in that direction */
-  function pfArrows() { Array.prototype.forEach.call(document.querySelectorAll('.pf-sc'), function (w) { var it = w.querySelector('.pf-chips'); if (!it) return; var max = it.scrollWidth - it.clientWidth, x = it.scrollLeft, rtl = getComputedStyle(it).direction === 'rtl'; var l = rtl ? (max + x) : x, r = rtl ? -x : (max - x); w.classList.toggle('can-l', l > 2 && max > 2); w.classList.toggle('can-r', r > 2 && max > 2); }); }
-  document.addEventListener('click', function (ev) { var b = ev.target.closest && ev.target.closest('[data-pfarr]'); if (!b) return; ev.preventDefault(); ev.stopPropagation(); var it = b.parentNode.querySelector('.pf-chips'); if (it) it.scrollBy({ left: Number(b.getAttribute('data-pfarr')) * Math.max(120, it.clientWidth * 0.7), behavior: 'smooth' }); }, true);
-  document.addEventListener('scroll', function (ev) { if (ev.target && ev.target.classList && ev.target.classList.contains('pf-chips')) pfArrows(); }, true);
-  window.addEventListener('resize', function () { setTimeout(pfArrows, 50); });
-  try { new MutationObserver(function () { setTimeout(pfArrows, 30); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
   function pfNav() {
     var nav = $('tabs'); if (!nav) return;
     /* no Favorites group in the side menu (the Favorites card on the home page stays) */
