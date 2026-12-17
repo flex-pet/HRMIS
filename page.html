@@ -5074,6 +5074,8 @@ document.addEventListener('change',function(ev){var el=ev.target;if(!el)return;i
     var before=lastRenderedView,oldPos=null;
     try{oldPos=snapshot()}catch(_){ }
     var result=baseRender.apply(this,arguments);
+    /* leaving the orientation page wipes the employee typed there (the chosen departments stay); a refresh keeps it */
+    if(before==='orientation'&&STATE.view!=='orientation'){try{var _oe=oriEmp();oriEmpSave(_oe&&_oe.sel?{sel:_oe.sel}:{})}catch(_oc){}}
     lastRenderedView=STATE.view;
     writeRoute(STATE.view);
     /* opening a different screen always starts at its top; a refresh of the same screen keeps the place */
