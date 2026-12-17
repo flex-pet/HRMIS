@@ -252,7 +252,7 @@ RULES: keep HRA_CODE_EXPECTED here equal to CODE_VERSION in Code.gs. Never put s
 V202: Prevent global auto-date sorting from overriding Employees source-row order. -->
 <!-- V181: CP-specific workforce charts now respect locally saved Position Allocation plant assignments. -->
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' data: blob: https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://api.bigdatacloud.net; worker-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' data: blob: https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://api.bigdatacloud.net https://geocoding-api.open-meteo.com; worker-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <script>try{if(localStorage.getItem('suite_debug')!=='1'){console.log=function(){};console.info=function(){};console.debug=function(){}}}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flex PET | HR Management Suite V329 · master_entry_v3</title>
@@ -5782,6 +5782,7 @@ function wxFresh(){try{var w=JSON.parse(localStorage.getItem(WX_KEY)||'null');if
 function wxNeedAsk(){if(WX_LOC||!navigator.geolocation)return false;try{return Date.now()-(+localStorage.getItem('suite_wxloc_ask')||0)>30*60*1000}catch(e){return false}}
 function wxLocate(done){
   var fin=function(){try{done()}catch(e){}};
+  if(WX_LOC&&WX_LOC.man){fin();return}  /* a place picked by hand wins over the browser location */
   try{localStorage.setItem('suite_wxloc_ask',String(Date.now()))}catch(e){}
   if(!navigator.geolocation){fin();return}
   var go=function(){navigator.geolocation.getCurrentPosition(function(p){
@@ -5792,6 +5793,52 @@ function wxLocate(done){
   },function(err){if(err&&err.code===1){WX_LOC=null;try{localStorage.removeItem(WX_LOC_KEY)}catch(e){}}fin()},{timeout:8000,maximumAge:600000,enableHighAccuracy:false})};
   if(navigator.permissions&&navigator.permissions.query){navigator.permissions.query({name:'geolocation'}).then(function(st){if(st.state==='denied'){WX_LOC=null;try{localStorage.removeItem(WX_LOC_KEY)}catch(e){}fin()}else go()},go)}else go()
 }
+var T=function(a,b){return esc(L(a,b))},ESC=esc,GETLOC=function(){return WX_LOC},SETLOC=function(o){WX_LOC=o;try{localStorage.setItem(WX_LOC_KEY,JSON.stringify(o))}catch(e){}},CLRLOC=function(){WX_LOC=null;try{localStorage.removeItem(WX_LOC_KEY)}catch(e){}},CLRWX=function(){WX.d=null;try{localStorage.removeItem(WX_KEY)}catch(e){}},REFRESH=function(){WX.busy=false;try{wxPaint()}catch(e){}wxFetch(true)};
+/* manual weather location: pick a city from the list (or search any city) - saved on this device and shared by the HR program and the portal; "auto" goes back to the browser location */
+var WXC=[['السويس','Suez',29.97,32.55],['العين السخنة','Ain Sokhna',29.6,32.32],['القاهرة','Cairo',30.04,31.24],['الجيزة','Giza',30.01,31.21],['القاهرة الجديدة','New Cairo',30.03,31.47],['مدينة بدر','Badr City',30.13,31.72],['العاشر من رمضان','10th of Ramadan',30.29,31.75],['الإسكندرية','Alexandria',31.2,29.92],['برج العرب','Borg El Arab',30.85,29.6],['بورسعيد','Port Said',31.27,32.3],['الإسماعيلية','Ismailia',30.6,32.27],['دمياط','Damietta',31.42,31.81],['المنصورة','Mansoura',31.04,31.38],['طنطا','Tanta',30.79,31.0],['الزقازيق','Zagazig',30.58,31.5],['مدينة السادات','Sadat City',30.36,30.54],['الفيوم','Fayoum',29.31,30.84],['بني سويف','Beni Suef',29.07,31.1],['المنيا','Minya',28.11,30.75],['أسيوط','Assiut',27.18,31.18],['سوهاج','Sohag',26.56,31.7],['قنا','Qena',26.16,32.72],['الأقصر','Luxor',25.69,32.64],['أسوان','Aswan',24.09,32.9],['الغردقة','Hurghada',27.26,33.81],['شرم الشيخ','Sharm El Sheikh',27.91,34.33],['العريش','El Arish',31.13,33.8],['مرسى مطروح','Marsa Matrouh',31.35,27.24]];
+function wxPickClose(){var m=document.getElementById('wxPickM');if(m&&m.parentNode)m.parentNode.removeChild(m)}
+function wxPickApply(c){
+  SETLOC({lat:Math.round(c[2]*100)/100,lon:Math.round(c[3]*100)/100,t:Date.now(),ar:c[0],en:c[1],man:1});
+  wxPickClose();CLRWX();REFRESH()}
+function wxPickAuto(){CLRLOC();try{localStorage.removeItem('suite_wxloc_ask')}catch(e){}wxPickClose();CLRWX();REFRESH()}
+function wxPickOpen(){
+  wxPickClose();
+  var cur=GETLOC(),man=!!(cur&&cur.man),res=[],tok=0;
+  var bs='display:block;width:100%;text-align:start;padding:10px 14px;border:0;border-bottom:1px solid var(--line,#e5e7eb);background:none;color:inherit;font:inherit;cursor:pointer';
+  var rows=function(list,attr,withAuto){
+    var h=withAuto?'<button type="button" data-wxa="1" style="'+bs+';font-weight:700">'+(man?'':'✓ ')+T('تلقائي (حسب موقعي)','Automatic (my location)')+'</button>':'';
+    list.forEach(function(c,i){var on=man&&Math.abs(cur.lat-c[2])<0.02&&Math.abs(cur.lon-c[3])<0.02;h+='<button type="button" '+attr+'="'+i+'" style="'+bs+'">'+(on?'✓ ':'')+T(c[0],c[1])+(c[4]?'<small style="opacity:.6"> · '+ESC(c[4])+'</small>':'')+'</button>'});
+    return h};
+  var m=document.createElement('div');m.id='wxPickM';
+  m.setAttribute('style','position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:14px');
+  m.innerHTML='<div role="dialog" aria-modal="true" style="background:var(--card,var(--surface,#fff));color:var(--text,var(--ink,#111));border-radius:14px;max-width:380px;width:100%;max-height:82vh;display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.3);overflow:hidden">'+
+    '<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line,#e5e7eb)"><b>'+T('موقع الطقس','Weather location')+'</b><button type="button" data-wxx="1" aria-label="Close" style="background:none;border:0;color:inherit;font:inherit;font-size:18px;cursor:pointer;padding:2px 6px">✕</button></div>'+
+    '<div style="padding:10px 12px"><input id="wxPickQ" type="search" autocomplete="off" placeholder="بحث عن مدينة / Search a city" style="width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid var(--line,#d1d5db);border-radius:8px;background:transparent;color:inherit;font:inherit"></div>'+
+    '<div id="wxPickL" style="overflow:auto;flex:1">'+rows(WXC,'data-wxi',true)+'</div></div>';
+  m.addEventListener('click',function(e){
+    if(e.target===m){wxPickClose();return}
+    var t=e.target.closest?e.target.closest('[data-wxx],[data-wxi],[data-wxa],[data-wxr]'):null;if(!t)return;
+    if(t.hasAttribute('data-wxx'))wxPickClose();
+    else if(t.hasAttribute('data-wxa'))wxPickAuto();
+    else if(t.hasAttribute('data-wxi'))wxPickApply(WXC[+t.getAttribute('data-wxi')]);
+    else if(t.hasAttribute('data-wxr'))wxPickApply(res[+t.getAttribute('data-wxr')])});
+  document.body.appendChild(m);
+  var q=document.getElementById('wxPickQ'),L2=document.getElementById('wxPickL'),tm=0;
+  q.addEventListener('input',function(){
+    clearTimeout(tm);var v=q.value.trim(),my=++tok;
+    if(v.length<2){L2.innerHTML=rows(WXC,'data-wxi',true);return}
+    L2.innerHTML='<div style="padding:14px;opacity:.7">…</div>';
+    tm=setTimeout(function(){
+      var u=function(lg){return fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(v)+'&count=8&format=json&language='+lg).then(function(r){return r.ok?r.json():null}).catch(function(){return null})};
+      Promise.all([u('ar'),u('en')]).then(function(x){
+        if(my!==tok)return;
+        var a=(x[0]&&x[0].results)||[],e=(x[1]&&x[1].results)||[],em={};e.forEach(function(r){em[r.id]=r});
+        var src=a.length?a:e;
+        res=src.map(function(r){var en=em[r.id]||r;return [r.name,en.name,r.latitude,r.longitude,[r.admin1,r.country].filter(Boolean).join('، ')]});
+        L2.innerHTML=res.length?rows(res,'data-wxr',false):'<div style="padding:14px;opacity:.7">'+T('لا توجد نتائج','No results')+'</div>'})},350)});
+  setTimeout(function(){try{q.focus()}catch(e){}},50)}
+document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('.wx-pick'):null;if(b){e.preventDefault();e.stopPropagation();wxPickOpen()}},true);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')wxPickClose()});
 function wxDesc(c){c=+c;var M={0:['صافي','Clear'],1:['صافي غالباً','Mostly clear'],2:['غائم جزئياً','Partly cloudy'],3:['غائم','Cloudy'],45:['ضباب','Fog'],48:['ضباب','Fog'],51:['رذاذ خفيف','Light drizzle'],53:['رذاذ','Drizzle'],55:['رذاذ كثيف','Heavy drizzle'],56:['رذاذ متجمد','Freezing drizzle'],57:['رذاذ متجمد','Freezing drizzle'],61:['مطر خفيف','Light rain'],63:['مطر','Rain'],65:['مطر غزير','Heavy rain'],66:['مطر متجمد','Freezing rain'],67:['مطر متجمد','Freezing rain'],71:['ثلج خفيف','Light snow'],73:['ثلج','Snow'],75:['ثلج كثيف','Heavy snow'],77:['حبيبات ثلج','Snow grains'],80:['زخات مطر خفيفة','Light showers'],81:['زخات مطر','Showers'],82:['زخات مطر غزيرة','Heavy showers'],85:['زخات ثلج','Snow showers'],86:['زخات ثلج','Snow showers'],95:['عاصفة رعدية','Thunderstorm'],96:['عاصفة رعدية وبرد','Thunderstorm with hail'],99:['عاصفة رعدية وبرد','Thunderstorm with hail']};var m=M[c]||['',''];return LANG==='ar'?m[0]:m[1]}
 /* same weather picture as the employee portal */
   function wxIconFull(wx, h) {
@@ -5835,7 +5882,7 @@ function homeHello(noFetch){var h=new Date().getHours(),slot=h>=5&&h<12?0:h>=12&
   /* sunset */ '<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><defs><linearGradient id="hhSet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FB7185"/><stop offset="1" stop-color="#C2410C"/></linearGradient></defs><path d="M10 34a14 14 0 0 1 28 0z" fill="url(#hhSet)"/><g stroke="#F97316" stroke-width="3" stroke-linecap="round"><path d="M24 10v4M12 18l2.5 2.5M36 18l-2.5 2.5"/></g><path d="M4 38h40" stroke="#7C3AED" stroke-width="3" stroke-linecap="round"/><path d="M12 43h24" stroke="#A855F7" stroke-width="3" stroke-linecap="round"/></svg>',
   /* night */ '<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><defs><linearGradient id="hhMoon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A5B4FC"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs><path d="M30 6a17 17 0 1 0 12 26A14 14 0 0 1 30 6z" fill="url(#hhMoon)"/><path d="M37 9l1.2 2.6 2.8.4-2 2 .5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4z" fill="#FCD34D"/><circle cx="43" cy="20" r="1.5" fill="#FCD34D"/></svg>'],icA=ic;ic=ic[slot];
  if(!noFetch)wxFetch(false);var wxOld=WX.d&&(Date.now()-WX.d.t)<3*3600*1000;if(wxOld){try{var wi=wxIconFull({code:WX.d.code,day:WX.d.day},new Date().getHours());if(wi)ic=wi}catch(e){}}
- var line=LANG==='ar'?g.ar:g.en;line=line.replace('{يا}',nm?' يا '+nm:'').replace('{,}',nm?', '+nm:'');return '<div class="home-hello"><div class="hh-main"><h2'+(g.q?' class="hh-q"':'')+'>'+esc(line)+'</h2><span>'+esc(d)+'</span></div>'+(wxOld?'<div class="hh-wxbox" title="'+esc(wxDesc(WX.d.code)||'')+'"><span class="hh-ic">'+ic+'</span><span class="hh-tl"><b>'+Math.round(WX.d.temp)+'°</b>'+(wxDesc(WX.d.code)?'<em>'+esc(wxDesc(WX.d.code))+'</em>':'')+'<small>'+esc(wxPlace())+'</small></span></div>':'')+'</div>'}
+ var line=LANG==='ar'?g.ar:g.en;line=line.replace('{يا}',nm?' يا '+nm:'').replace('{,}',nm?', '+nm:'');return '<div class="home-hello"><div class="hh-main"><h2'+(g.q?' class="hh-q"':'')+'>'+esc(line)+'</h2><span>'+esc(d)+'</span></div>'+(wxOld?'<div class="hh-wxbox" title="'+esc(wxDesc(WX.d.code)||'')+'"><span class="hh-ic">'+ic+'</span><span class="hh-tl"><b>'+Math.round(WX.d.temp)+'°</b>'+(wxDesc(WX.d.code)?'<em>'+esc(wxDesc(WX.d.code))+'</em>':'')+'<small><button type="button" class="wx-pick" title="'+esc(L('تغيير الموقع','Change location'))+'" style="background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px">'+esc(wxPlace())+'</button></small></span></div>':'<div class="hh-wxbox"><span class="hh-tl"><small><button type="button" class="wx-pick" style="background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px">'+esc(L('الطقس · اختر الموقع','Weather · pick location'))+'</button></small></span></div>')+'</div>'}
 function appsHtml(){
   var secs=navSecs(),g=STATE.appsGroup||'';STATE.appsGroup='';  /* the highlight frame is one-shot: shown once after a breadcrumb jump, never kept for later visits */
   return '<div class="apps-wrap">'+'<div class="home-top">'+homeHello()+dayCardHtml()+'</div>'+favCardHtml()+'<div class="apps-hd"><h2 class="apps-h2"><span class="apps-hd-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></span>'+esc(L('التطبيقات','Apps'))+'</h2>'+foldAllBtn()+'</div><div class="apps-grid">'+

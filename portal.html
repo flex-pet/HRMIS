@@ -57,7 +57,7 @@ RULES: keep HRA_CODE_EXPECTED here equal to CODE_VERSION in Code.gs. Never put s
 <html lang="ar" dir="rtl" data-lang="ar">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' data: blob: https: https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://www.gstatic.com https://fcmregistrations.googleapis.com https://firebaseinstallations.googleapis.com https://www.googleapis.com; worker-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' data: blob: https: https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://www.gstatic.com https://fcmregistrations.googleapis.com https://firebaseinstallations.googleapis.com https://www.googleapis.com; worker-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>/* signed in already (page refresh): hide the login screen until the session is checked */try{if(sessionStorage.getItem('flexpet_portal_token'))document.documentElement.classList.add('resuming')}catch(e){}</script>
 <title>بوابة HR</title>
@@ -5094,6 +5094,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function pdNeedAsk() { if (PD_LOC || !navigator.geolocation) return false; try { return Date.now() - (+localStorage.getItem('suite_wxloc_ask') || 0) > 30 * 60 * 1000; } catch (e) { return false; } }
   function pdLocate(done) {
     var fin = function () { try { done(); } catch (e) {} };
+    if (PD_LOC && PD_LOC.man) { fin(); return; }  /* a place picked by hand wins over the browser location */
     try { localStorage.setItem('suite_wxloc_ask', String(Date.now())); } catch (e) {}
     if (!navigator.geolocation) { fin(); return; }
     var clear = function () { PD_LOC = null; try { localStorage.removeItem(PD_LOC_KEY); } catch (e) {} };
@@ -5107,6 +5108,52 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     };
     if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({ name: 'geolocation' }).then(function (st) { if (st.state === 'denied') { clear(); fin(); } else go(); }, go); else go();
   }
+  var T = function (a, b) { return bi(a, b); }, ESC = esc, GETLOC = function () { return PD_LOC; }, SETLOC = function (o) { PD_LOC = o; try { localStorage.setItem(PD_LOC_KEY, JSON.stringify(o)); } catch (e) {} }, CLRLOC = function () { PD_LOC = null; try { localStorage.removeItem(PD_LOC_KEY); } catch (e) {} }, CLRWX = function () { PD_WX = null; try { localStorage.removeItem(PD_WX_KEY); } catch (e) {} }, REFRESH = function () { PD_WX_BUSY = false; try { pdRender(); } catch (e) {} pdWxLoad(); };
+/* manual weather location: pick a city from the list (or search any city) - saved on this device and shared by the HR program and the portal; "auto" goes back to the browser location */
+var WXC=[['السويس','Suez',29.97,32.55],['العين السخنة','Ain Sokhna',29.6,32.32],['القاهرة','Cairo',30.04,31.24],['الجيزة','Giza',30.01,31.21],['القاهرة الجديدة','New Cairo',30.03,31.47],['مدينة بدر','Badr City',30.13,31.72],['العاشر من رمضان','10th of Ramadan',30.29,31.75],['الإسكندرية','Alexandria',31.2,29.92],['برج العرب','Borg El Arab',30.85,29.6],['بورسعيد','Port Said',31.27,32.3],['الإسماعيلية','Ismailia',30.6,32.27],['دمياط','Damietta',31.42,31.81],['المنصورة','Mansoura',31.04,31.38],['طنطا','Tanta',30.79,31.0],['الزقازيق','Zagazig',30.58,31.5],['مدينة السادات','Sadat City',30.36,30.54],['الفيوم','Fayoum',29.31,30.84],['بني سويف','Beni Suef',29.07,31.1],['المنيا','Minya',28.11,30.75],['أسيوط','Assiut',27.18,31.18],['سوهاج','Sohag',26.56,31.7],['قنا','Qena',26.16,32.72],['الأقصر','Luxor',25.69,32.64],['أسوان','Aswan',24.09,32.9],['الغردقة','Hurghada',27.26,33.81],['شرم الشيخ','Sharm El Sheikh',27.91,34.33],['العريش','El Arish',31.13,33.8],['مرسى مطروح','Marsa Matrouh',31.35,27.24]];
+function wxPickClose(){var m=document.getElementById('wxPickM');if(m&&m.parentNode)m.parentNode.removeChild(m)}
+function wxPickApply(c){
+  SETLOC({lat:Math.round(c[2]*100)/100,lon:Math.round(c[3]*100)/100,t:Date.now(),ar:c[0],en:c[1],man:1});
+  wxPickClose();CLRWX();REFRESH()}
+function wxPickAuto(){CLRLOC();try{localStorage.removeItem('suite_wxloc_ask')}catch(e){}wxPickClose();CLRWX();REFRESH()}
+function wxPickOpen(){
+  wxPickClose();
+  var cur=GETLOC(),man=!!(cur&&cur.man),res=[],tok=0;
+  var bs='display:block;width:100%;text-align:start;padding:10px 14px;border:0;border-bottom:1px solid var(--line,#e5e7eb);background:none;color:inherit;font:inherit;cursor:pointer';
+  var rows=function(list,attr,withAuto){
+    var h=withAuto?'<button type="button" data-wxa="1" style="'+bs+';font-weight:700">'+(man?'':'✓ ')+T('تلقائي (حسب موقعي)','Automatic (my location)')+'</button>':'';
+    list.forEach(function(c,i){var on=man&&Math.abs(cur.lat-c[2])<0.02&&Math.abs(cur.lon-c[3])<0.02;h+='<button type="button" '+attr+'="'+i+'" style="'+bs+'">'+(on?'✓ ':'')+T(c[0],c[1])+(c[4]?'<small style="opacity:.6"> · '+ESC(c[4])+'</small>':'')+'</button>'});
+    return h};
+  var m=document.createElement('div');m.id='wxPickM';
+  m.setAttribute('style','position:fixed;top:0;left:0;right:0;bottom:0;z-index:99999;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:14px');
+  m.innerHTML='<div role="dialog" aria-modal="true" style="background:var(--card,var(--surface,#fff));color:var(--text,var(--ink,#111));border-radius:14px;max-width:380px;width:100%;max-height:82vh;display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.3);overflow:hidden">'+
+    '<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line,#e5e7eb)"><b>'+T('موقع الطقس','Weather location')+'</b><button type="button" data-wxx="1" aria-label="Close" style="background:none;border:0;color:inherit;font:inherit;font-size:18px;cursor:pointer;padding:2px 6px">✕</button></div>'+
+    '<div style="padding:10px 12px"><input id="wxPickQ" type="search" autocomplete="off" placeholder="بحث عن مدينة / Search a city" style="width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid var(--line,#d1d5db);border-radius:8px;background:transparent;color:inherit;font:inherit"></div>'+
+    '<div id="wxPickL" style="overflow:auto;flex:1">'+rows(WXC,'data-wxi',true)+'</div></div>';
+  m.addEventListener('click',function(e){
+    if(e.target===m){wxPickClose();return}
+    var t=e.target.closest?e.target.closest('[data-wxx],[data-wxi],[data-wxa],[data-wxr]'):null;if(!t)return;
+    if(t.hasAttribute('data-wxx'))wxPickClose();
+    else if(t.hasAttribute('data-wxa'))wxPickAuto();
+    else if(t.hasAttribute('data-wxi'))wxPickApply(WXC[+t.getAttribute('data-wxi')]);
+    else if(t.hasAttribute('data-wxr'))wxPickApply(res[+t.getAttribute('data-wxr')])});
+  document.body.appendChild(m);
+  var q=document.getElementById('wxPickQ'),L2=document.getElementById('wxPickL'),tm=0;
+  q.addEventListener('input',function(){
+    clearTimeout(tm);var v=q.value.trim(),my=++tok;
+    if(v.length<2){L2.innerHTML=rows(WXC,'data-wxi',true);return}
+    L2.innerHTML='<div style="padding:14px;opacity:.7">…</div>';
+    tm=setTimeout(function(){
+      var u=function(lg){return fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(v)+'&count=8&format=json&language='+lg).then(function(r){return r.ok?r.json():null}).catch(function(){return null})};
+      Promise.all([u('ar'),u('en')]).then(function(x){
+        if(my!==tok)return;
+        var a=(x[0]&&x[0].results)||[],e=(x[1]&&x[1].results)||[],em={};e.forEach(function(r){em[r.id]=r});
+        var src=a.length?a:e;
+        res=src.map(function(r){var en=em[r.id]||r;return [r.name,en.name,r.latitude,r.longitude,[r.admin1,r.country].filter(Boolean).join('، ')]});
+        L2.innerHTML=res.length?rows(res,'data-wxr',false):'<div style="padding:14px;opacity:.7">'+T('لا توجد نتائج','No results')+'</div>'})},350)});
+  setTimeout(function(){try{q.focus()}catch(e){}},50)}
+document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('.wx-pick'):null;if(b){e.preventDefault();e.stopPropagation();wxPickOpen()}},true);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')wxPickClose()});
   function pdWxLoad() {
     pdWxRead(); pdLocRead();
     if (PD_WX_BUSY || (!pdNeedAsk() && PD_WX && Math.floor(PD_WX.t / 9e5) === Math.floor(Date.now() / 9e5) && !pdMoved({ lat: PD_WX.lat == null ? 29.9668 : PD_WX.lat, lon: PD_WX.lon == null ? 32.5498 : PD_WX.lon }, pdCoords()))) return; PD_WX_BUSY = true;   /* same quarter-hour = same reading on every device */
@@ -5153,7 +5200,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var pl = pdPlace(), city = bi(pl[0], pl[1]);
     return '<div class="pd-hello">' + (wx ? '' : '<span class="pd-hic">' + PD_SLOT_IC[slot] + '</span>') + '<div class="hh-main"><h2>' + bi(g[0] + (na ? ' يا ' + na : ''), g[1] + (ne ? ', ' + ne : '')) + '</h2>' +
       '<div class="pd-date">' + bi(da, de) + '</div></div>' +
-      (wx ? '<div class="hh-wxbox"><span class="pd-hic">' + pdWxIcon(wx, h) + '</span><span class="hh-tl"><b>' + Math.round(wx.temp) + '°</b>' + (wd[0] ? '<em>' + bi(wd[0], wd[1]) + '</em>' : '') + '<small>' + city + '</small></span></div>' : '') + '</div>';
+      (wx ? '<div class="hh-wxbox"><span class="pd-hic">' + pdWxIcon(wx, h) + '</span><span class="hh-tl"><b>' + Math.round(wx.temp) + '°</b>' + (wd[0] ? '<em>' + bi(wd[0], wd[1]) + '</em>' : '') + '<small><button type="button" class="wx-pick" style="background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px">' + city + '</button></small></span></div>' : '<div class="hh-wxbox"><span class="hh-tl"><small><button type="button" class="wx-pick" style="background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px">' + bi('الطقس · اختر الموقع', 'Weather · pick location') + '</button></small></span></div>') + '</div>';
   }
   function pdItem(t) { var b = pdTabBtn(t); if (!b) return ''; var ic = b.querySelector('.ti'), lb = b.querySelector('.bi'), bd = b.querySelector('.tbadge:not(.hidden)');
     return '<button type="button" class="pd-it" data-pdgo="' + t + '">' + (ic ? ic.outerHTML : '') + (lb ? lb.outerHTML : esc(t)) + (bd ? '<span class="pd-bd">' + esc(bd.textContent) + '</span>' : '') + '</button>'; }
