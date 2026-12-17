@@ -4479,7 +4479,7 @@ document.addEventListener('click',function(ev){
       var toggle=g.querySelector('.nav-group-toggle');if(toggle)toggle.setAttribute('aria-expanded',expanded?'true':'false');
     });
   }
-  else if(a==='crumb'){ev.preventDefault();navDrawerClose();STATE.appsGroup=el.getAttribute('data-g')||'';var cv=el.getAttribute('data-v');if(cv===STATE.view)render();else flexViewChange(cv);if(STATE.appsGroup){var ag=document.getElementById('app-'+STATE.appsGroup);if(ag&&ag.scrollIntoView)ag.scrollIntoView({behavior:'smooth',block:'center'})}}
+  else if(a==='crumb'){ev.preventDefault();navDrawerClose();STATE.appsGroup=el.getAttribute('data-g')||'';var _ag=STATE.appsGroup,cv=el.getAttribute('data-v');if(cv===STATE.view)render();else flexViewChange(cv);if(_ag){var ag=document.getElementById('app-'+_ag);if(ag&&ag.scrollIntoView)ag.scrollIntoView({behavior:'smooth',block:'center'})}}
   else if(a==='cmdk-open'){navDrawerClose();cmdkOpen()}
   else if(a==='trash-restore'){trashRestore(el.getAttribute('data-t'))}
   else if(a==='trash-purge'){if(confirm(L('حذف نهائي؟ مش هتقدر ترجّعه بعد كده.','Delete for good? It cannot be restored after this.'))){trashSave(trashLoad().filter(function(t){return t.tid!==el.getAttribute('data-t')}));render()}}
@@ -5759,6 +5759,7 @@ function crumbHtml(){
     (sub?'<a href="#" data-act="crumb" data-v="'+esc(f.item[0])+'">'+esc(f.item[1])+'</a>'+(extra?'<span class="cs">›</span><b>'+esc(extra)+'</b>':''):'<b>'+esc(f.item[1])+'</b>')+
     '</nav>'}
 /* the apps cards keep their order (row by row) and each one sits right under the card above it */
+document.addEventListener('pointerdown',function(ev){var h=document.querySelectorAll('.app-card.hl');if(!h.length)return;h.forEach(function(c){if(!c.contains(ev.target))c.classList.remove('hl')})},true);
 function appsMasonry(){var g=document.querySelector('#main .apps-grid');if(!g)return;g.classList.add('masonry');var row=4,gap=14;g.querySelectorAll(':scope > .app-card').forEach(function(c){c.style.gridRowEnd='auto';var h=c.getBoundingClientRect().height;c.style.gridRowEnd='span '+Math.ceil((h+gap)/row)})}
 window.addEventListener('resize',function(){clearTimeout(window.__amT);window.__amT=setTimeout(function(){try{appsMasonry()}catch(e){}},120)});
 /* ---- the home greeting: one fixed greeting for each of the 4 parts of the day ---- */
@@ -5813,7 +5814,7 @@ function homeHello(noFetch){var h=new Date().getHours(),slot=h>=5&&h<12?0:h>=12&
  if(!noFetch)wxFetch(false);var wxOld=WX.d&&(Date.now()-WX.d.t)<3*3600*1000;if(wxOld){try{var wi=wxIconFull({code:WX.d.code,day:WX.d.day},new Date().getHours());if(wi)ic=wi}catch(e){}}
  var line=LANG==='ar'?g.ar:g.en;line=line.replace('{يا}',nm?' يا '+nm:'').replace('{,}',nm?', '+nm:'');return '<div class="home-hello"><div class="hh-main"><h2'+(g.q?' class="hh-q"':'')+'>'+esc(line)+'</h2><span>'+esc(d)+'</span></div>'+(wxOld?'<div class="hh-wxbox" title="'+esc(wxDesc(WX.d.code)||'')+'"><span class="hh-ic">'+ic+'</span><span class="hh-tl"><b>'+Math.round(WX.d.temp)+'°</b>'+(wxDesc(WX.d.code)?'<em>'+esc(wxDesc(WX.d.code))+'</em>':'')+'<small>'+(LANG==='ar'?'السويس':'Suez')+'</small></span></div>':'')+'</div>'}
 function appsHtml(){
-  var secs=navSecs(),g=STATE.appsGroup||'';
+  var secs=navSecs(),g=STATE.appsGroup||'';STATE.appsGroup='';  /* the highlight frame is one-shot: shown once after a breadcrumb jump, never kept for later visits */
   return '<div class="apps-wrap">'+'<div class="home-top">'+homeHello()+dayCardHtml()+'</div>'+favCardHtml()+'<div class="apps-hd"><h2 class="apps-h2"><span class="apps-hd-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></span>'+esc(L('التطبيقات','Apps'))+'</h2>'+foldAllBtn()+'</div><div class="apps-grid">'+
     secs.map(function(sc){var op=appsOpenHas(sc.id)||g===sc.id;return '<section class="app-card'+(g===sc.id?' hl':'')+(op?' open':'')+'" id="app-'+esc(sc.id)+'"><h3><button type="button" class="app-tg" data-apptg="'+esc(sc.id)+'" aria-expanded="'+(op?'true':'false')+'">'+appGrpIcon(sc.id)+'<span class="app-tt">'+esc(sc.title)+'</span><span class="app-pm" aria-hidden="true"></span></button></h3><div class="app-items"'+(op?'':' hidden')+'>'+
       sc.items.map(function(it){return '<button type="button" data-act="nav" data-v="'+esc(it[0])+'"><span class="ic">'+it[2]+'</span><span>'+esc(it[1])+'</span>'+favStar(it[0])+'</button>'}).join('')+'</div></section>'}).join('')+'</div></div>'}
