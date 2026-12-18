@@ -6638,7 +6638,7 @@ html[data-theme="dark"] .pd-hello>.hh-wxbox,html[data-theme="dark"] .home-hello>
   +'#fxSelPop .fx-g.c0{background:#2563eb}#fxSelPop .fx-g.c1{background:#7c3aed}#fxSelPop .fx-g.c2{background:#0d9488}#fxSelPop .fx-g.c3{background:#ea580c}'
   +'#fxSelPop .fx-i{display:block;width:100%;box-sizing:border-box;text-align:start;padding:9px 12px;border:0;border-bottom:1px solid var(--line,#d0d7e2);background:none;color:inherit;font:inherit;cursor:pointer;white-space:normal;overflow-wrap:anywhere}'
   +'#fxSelPop .fx-i:hover,#fxSelPop .fx-i.act,#fxSelPop .fx-i.on{background:rgba(37,99,235,.10)}#fxSelPop .fx-i.on{font-weight:700}'
-  +'#fxSelPop .fx-i[disabled]{opacity:.45;cursor:default}#fxSelPop .fx-e{padding:12px;color:var(--muted,#6b7280);text-align:center}';
+  +'#fxSelPop [hidden]{display:none!important}#fxSelPop .fx-i[disabled]{opacity:.45;cursor:default}#fxSelPop .fx-e{padding:12px;color:var(--muted,#6b7280);text-align:center}';
   document.head.appendChild(css);
   var pop=document.createElement('div');pop.id='fxSelPop';pop.setAttribute('role','listbox');document.body.appendChild(pop);
   var SEL=null,items=[],act=-1,search=null,list=null;
@@ -6655,9 +6655,9 @@ html[data-theme="dark"] .pd-hello>.hh-wxbox,html[data-theme="dark"] .home-hello>
   function close(focus){if(!SEL)return;var s=SEL;SEL=null;pop.classList.remove('on');pop.textContent='';items=[];search=null;list=null;if(focus){try{s.focus()}catch(e){}}}
   function choose(o){var s=SEL;if(!s||o.disabled)return;var changed=s.selectedIndex!==o.index;s.selectedIndex=o.index;close(true);
     if(changed){s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}))}}
-  function filter(){var q=(search&&search.value||'').trim().toLowerCase(),any=false,lastG=null,gHas=false;
+  function filter(){var nz=function(t){return String(t==null?'':t).toLowerCase().replace(/[\u064B-\u065F\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')},q=nz(search&&search.value||'').trim(),any=false,lastG=null,gHas=false;
     var kids=list.children;for(var i=0;i<kids.length;i++){var k=kids[i];if(k.classList.contains('fx-g')){k.hidden=false;continue}if(k.classList.contains('fx-e')){continue}}
-    items.forEach(function(x){var show=!q||x.o.text.toLowerCase().indexOf(q)>=0;x.el.hidden=!show;if(show)any=true});
+    items.forEach(function(x){var show=!q||nz(x.o.text).indexOf(q)>=0;x.el.hidden=!show;if(show)any=true});
     /* a group header shows only while one of its items does */
     var g=null,has=false;Array.prototype.forEach.call(list.children,function(k){if(k.classList.contains('fx-g')){if(g)g.hidden=!has;g=k;has=false}else if(!k.hidden&&k.classList.contains('fx-i'))has=true});if(g)g.hidden=!has;
     var em=list.querySelector('.fx-e');if(em)em.hidden=any;setAct(0,false)}
