@@ -4962,6 +4962,15 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   var LS_DEV = 'flexpet_portal_device';
   function devGet() { try { return JSON.parse(localGet(LS_DEV) || 'null'); } catch (e) { return null; } }
   function devSet(o) { localSet(LS_DEV, o ? JSON.stringify(o) : ''); }
+  /* the fingerprint prompt with a time limit: if the phone never shows it (or it is left open), the screen is freed with a clear message instead of staying on "Identifying" */
+  var BIO_AC = null;
+  function bioGet(opts) {
+    try { if (BIO_AC) BIO_AC.abort(); } catch (e) {}
+    var ac = (typeof AbortController !== 'undefined') ? new AbortController() : null; BIO_AC = ac;
+    var t = ac ? setTimeout(function () { try { ac.abort(); } catch (e) {} }, 45000) : null;
+    var o = { publicKey: opts }; if (ac) o.signal = ac.signal;
+    return navigator.credentials.get(o).then(function (r) { if (t) clearTimeout(t); return r; }, function (e) { if (t) clearTimeout(t); throw e; });
+  }
   function bioSupported() { return !!(window.isSecureContext && location.protocol === 'https:' && window.PublicKeyCredential && navigator.credentials && navigator.credentials.create && navigator.credentials.get); }
   var BIO_CANCEL = 'تم الإلغاء، أو مفيش بصمة/قفل شاشة متسجل على الموبايل. سجّل بصمتك من إعدادات الموبايل وحاول تاني | Cancelled, or no fingerprint/screen lock is set up on this phone. Set one up in phone settings and try again';
   var BIO_UNSUPPORTED = 'الدخول بالبصمة محتاج رابط https وموبايل عليه بصمة أو قفل شاشة | Fingerprint sign-in needs an https link and a phone with fingerprint or screen lock';
@@ -5008,7 +5017,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if(!bioSupported()){msg($('loginMsg'),BIO_UNSUPPORTED,'err');return;}
     $('bioBtn').disabled=true; identifying();
     passkeyCall('/auth/options',{empCode:empCode}).then(function(j){
-      return navigator.credentials.get({publicKey:publicKeyGetOptions(j.options)});
+      msg($('loginMsg'),'المس حساس البصمة الآن… | Touch the fingerprint sensor now…','info');
+      return bioGet(publicKeyGetOptions(j.options));
     }).then(function(assertion){ if(!assertion) throw new Error(BIO_CANCEL); signingIn(); return passkeyCall('/auth/verify',{empCode:empCode,response:assertionJSON(assertion)}); })
       .then(function(j){ if(!j.device) throw new Error(L('تم التحقق من البصمة لكن جهاز الحضور لم يُسجّل.','Fingerprint verified but the clock-in device was not registered.')); msg($('loginMsg'),'',''); startSession(j); })
       .catch(function(e){ if(e && (e.name==='NotAllowedError'||e.name==='AbortError')) msg($('loginMsg'),BIO_CANCEL,'info'); else msg($('loginMsg'),e.message,'err'); })
@@ -5133,7 +5143,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     }
     mpBusyMsg('جاري التعرف عليك…', 'Identifying…');
     passkeyCall('/punch/options', { token: state.token, kind: kind }).then(function (j) {
-      return navigator.credentials.get({ publicKey: publicKeyGetOptions(j.options) });
+      mpBusyMsg('المس حساس البصمة الآن…', 'Touch the fingerprint sensor now…');
+      return bioGet(publicKeyGetOptions(j.options));
     }).then(function (assertion) {
       if (!assertion) throw new Error(BIO_CANCEL);
       if (kind === 'In') mpBusyMsg('جاري حفظ تسجيل الحضور…', 'Saving your Clock In…'); else mpBusyMsg('جاري حفظ تسجيل الانصراف…', 'Saving your Clock Out…');
