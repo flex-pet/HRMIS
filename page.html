@@ -6991,10 +6991,10 @@ document.addEventListener('click',function(ev){var b=ev.target&&ev.target.closes
  var id=b.getAttribute('data-apptg'),card=b.closest('.app-card'),a=appsOpenList(),k=a.indexOf(id),open=k<0;if(open)a.push(id);else a.splice(k,1);try{localStorage.setItem(appsOpenKey(),JSON.stringify(a))}catch(e){}
  if(card){card.classList.toggle('open',open);var it=card.querySelector('.app-items');if(it)it.hidden=!open}b.setAttribute('aria-expanded',open?'true':'false');try{appsMasonry()}catch(e){}},true);
 /* ---- one button opens / closes My day and every app list on the home page ---- */
-function foldAnyOpen(){var o=dayIsOpen();document.querySelectorAll('.app-card').forEach(function(c){if(c.classList.contains('open'))o=true});return o}
+function foldAnyOpen(){var o=false;document.querySelectorAll('.app-card').forEach(function(c){if(c.classList.contains('open'))o=true});return o}
 function foldAllBtn(){var op=foldAnyOpen();return '<button type="button" class="fold-all" data-foldall="'+(op?'close':'open')+'"><span class="fa-pm'+(op?' fa-o':'')+'" aria-hidden="true"></span>'+esc(op?L('قفل الكل','Collapse all'):L('فتح الكل','Expand all'))+'</button>'}
-function foldAllSet(op){try{localStorage.setItem(DAY_OPEN_KEY,op?'1':'0')}catch(e){}
- document.querySelectorAll('.day-card').forEach(function(c){c.classList.toggle('day-closed',!op);var t=c.querySelector('[data-daytg]');if(t)t.setAttribute('aria-expanded',op?'true':'false')});
+function foldAllSet(op){
+ /* "My day" is not touched by this button */
  var ids=[];document.querySelectorAll('.app-card').forEach(function(c){var id=(c.id||'').replace(/^app-/,'');if(op)ids.push(id);c.classList.toggle('open',op);var it=c.querySelector('.app-items');if(it)it.hidden=!op;var b=c.querySelector('[data-apptg]');if(b)b.setAttribute('aria-expanded',op?'true':'false')});
  try{localStorage.setItem(appsOpenKey(),JSON.stringify(ids))}catch(e){}
  try{appsMasonry()}catch(e){}foldAllPaint()}
