@@ -13895,7 +13895,26 @@ async function tmxNames(buf,wb){
     try{var z=await JSZip.loadAsync(buf),f=z.file('xl/workbook.xml');if(f){var x=await f.async('string'),re=/<definedName\b([^>]*)>([^<]*)<\/definedName>/g,m;
       while((m=re.exec(x))){var nm=/\bname="([^"]+)"/.exec(m[1]);if(nm&&!names[nm[1].toLowerCase()])names[nm[1].toLowerCase()]=m[2].replace(/&amp;/g,'&').replace(/&apos;/g,"'").replace(/&quot;/g,'"')}}}catch(e){}}
   return names}
-async function tmxLoadWorkbook(file){return flexWithRows(function(){return tmxLoadWorkbook0(file)})}
+/* reading the attendance workbook took many seconds and froze the whole page: it is parsed in a background worker (the same libraries the other workers use) and falls back to the old in-page read if a worker is not possible */
+var TMX_WORKER=null,TMX_WJOBS={},TMX_WSEQ=0;
+function tmxWorkerSrc(){
+  var xl=(typeof LIBTXT!=='undefined'&&LIBTXT.xl)||null,jz=(typeof LIBTXT!=='undefined'&&LIBTXT.jz)||null;if(!xl)return null;
+  var main=String(tmxLoadWorkbook0);if(main.indexOf('leaveRows')<0)return null;
+  var isNumSrc="function isNum(v){return v!==null&&v!==undefined&&v!==''&&typeof v!=='boolean'&&isFinite(Number(v))&&String(v).trim()!==''}";
+  return xl+'\n;\n'+(jz||'')+'\n;var LANG="ar",FLEX_MAX_WORKSHEET_ROWS=5000;function L(a,b){return LANG==="ar"?a:b}\n'+isNumSrc+'\nvar TMEngine={keyCode:'+String(TMEngine.keyCode)+',frac:'+String(TMEngine.frac)+'};\n'
+    +[tmxNum,tmxDir,tmxSheetRows,tmxNames].map(String).join('\n')+'\n'+main+'\n'
+    +'onmessage=async function(e){var d=e.data;try{LANG=d.lang;FLEX_MAX_WORKSHEET_ROWS=d.rows;var r=await tmxLoadWorkbook0(d.file);postMessage({id:d.id,ok:true,res:r})}catch(x){postMessage({id:d.id,ok:false,error:String(x&&x.message||x)})}};'}
+function tmxWorkerRun(file){
+  if(TMX_WORKER===false||typeof Worker==='undefined')return Promise.reject(new Error('no worker'));
+  try{if(!TMX_WORKER){var src=tmxWorkerSrc();if(!src)return Promise.reject(new Error('no worker source yet'))
+      TMX_WORKER=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
+      TMX_WORKER.onmessage=function(e){var j=TMX_WJOBS[e.data.id];if(!j)return;delete TMX_WJOBS[e.data.id];if(e.data.ok)j.res(e.data.res);else{var er=new Error(e.data.error);er.fromWorkbook=true;j.rej(er)}};
+      TMX_WORKER.onerror=function(e){Object.keys(TMX_WJOBS).forEach(function(k){TMX_WJOBS[k].rej(new Error('worker: '+(e&&e.message||e)))});TMX_WJOBS={};try{TMX_WORKER.terminate()}catch(_e){}TMX_WORKER=false}}
+  }catch(e){TMX_WORKER=false;return Promise.reject(e)}
+  var id=++TMX_WSEQ;return new Promise(function(res,rej){TMX_WJOBS[id]=({res:res,rej:rej});TMX_WORKER.postMessage({id:id,file:file,rows:FLEX_MAX_WORKSHEET_ROWS,lang:LANG})})}
+async function tmxLoadWorkbook(file){return flexWithRows(async function(){
+  try{var r=await tmxWorkerRun(file);(r.leaves||[]).forEach(function(a,i){a.row=(r.leaveRows||[])[i]});return r}
+  catch(e){if(e&&e.fromWorkbook)throw e;try{console.warn('attendance worker not used, reading in the page',e)}catch(_e){}return tmxLoadWorkbook0(file)}})}
 async function tmxLoadWorkbook0(file){
   var buf=await file.arrayBuffer();
   var wb=XLSX.read(buf,{type:'array',sheets:['Raw Log','Daily Attendance','Employees','Employee Setup','Settings','Leaves','Absences','Exceptions','Payroll Summary'],sheetRows:FLEX_MAX_WORKSHEET_ROWS,dense:true,cellFormula:false,cellStyles:false,cellNF:false,cellHTML:false,bookVBA:false,cellDates:false});
@@ -13908,7 +13927,7 @@ async function tmxLoadWorkbook0(file){
     throw new Error(L('إعدادات ناقصة في ورقة Settings: ','Missing settings in the Settings sheet: ')+miss.join(', ')+' | '+L('أسماء معرّفة في الملف: ','names found in the file: ')+nn.length+(nn.length?' ('+nn.slice(0,6).join(', ')+(nn.length>6?' ...':'')+')':'')+' | '+L('الأوراق الذي اتقرت: ','sheets read: ')+sn.join(', ')+' | '+L('ورقة Settings: ','Settings sheet: ')+(wb.Sheets&&wb.Sheets['Settings']?'yes':'NO')+' | '+L('الملف: ','file: ')+file.name)}
   var X={grace:cellRef('set_Grace'),genOff:cellRef('set_GenOff'),lastSat:cellRef('set_LastSatWork'),rotRest:cellRef('set_RotRest'),flexRest:cellRef('set_FlexRest'),from:cellRef('rpt_From'),to:cellRef('rpt_To'),graceUses:cellRef('set_GraceUses'),lateAbs:cellRef('set_LateAbsent'),tol:cellRef('set_EarlyTol'),capM:cellRef('set_PenCapMonth'),capOne:cellRef('set_PenCapOne'),absSpell:cellRef('set_AbsSpell'),compCat:cellRef('set_CompCategory'),compDepts:cellRef('set_CompDepts'),compPos:cellRef('set_CompPositions'),otPos:cellRef('set_OTPositions'),rateN:cellRef('set_OTRateNormal'),rateH:cellRef('set_OTRateHoliday'),tLG:rangeRef('tblLateGeneral'),tLS:rangeRef('tblLateShift'),tAbs:rangeRef('tblAbsence'),tEL:rangeRef('tblEarlyLeave'),lvAfter:cellRef('set_LvAfterMonths'),lvY1:cellRef('set_LvY1'),lvY2:cellRef('set_LvY2'),lvY10:cellRef('set_LvY10'),lvYears:cellRef('set_LvYears'),lvAge:cellRef('set_LvAge'),lvDis:cellRef('set_LvDis'),lvLow:cellRef('set_LvLow'),lvHazard:cellRef('set_LvHazard'),lvCasual:cellRef('set_LvCasualDed'),lvBasis:cellRef('set_LvBasis'),lvDisDept:cellRef('set_LvDisDept'),compHours:cellRef('set_CompHours'),compRestMin:cellRef('set_CompRestMin'),compHoliday:cellRef('set_CompHoliday')};
   var holidays={};(function(){var ref=names['rngholidays'];var m=ref&&/^'?([^'!]+)'?!\$?([A-Z]+)\$?(\d+):\$?([A-Z]+)\$?(\d+)$/.exec(ref);if(m){var c2=XLSX.utils.encode_col(XLSX.utils.decode_col(m[2])+1);tmxSheetRows(wb,m[1],m[2]+m[3]+':'+c2+m[5]).forEach(function(r){var d=tmxNum(r[0]);if(d!=null&&d>1000)holidays[Math.floor(d)]=r[1]==null?'':String(r[1])})}})();
-  var leaveTable=rangeRef('rngLeaveTable'),leaves=[];tmxSheetRows(wb,'Leaves','A2:H10001').forEach(function(r,i){if(r[0]!=null&&r[0]!==''){var a=r.slice();a.row=i+2;leaves.push(a)}});
+  var leaveTable=rangeRef('rngLeaveTable'),leaves=[],leaveRows=[];tmxSheetRows(wb,'Leaves','A2:H10001').forEach(function(r,i){if(r[0]!=null&&r[0]!==''){var a=r.slice();a.row=i+2;leaves.push(a);leaveRows.push(i+2)}});
   var payPrev={};tmxSheetRows(wb,'Payroll Summary','A5:Y30005').forEach(function(r){if(r[1]!=null&&r[1]!==''&&tmxNum(r[0])!=null){payPrev[TMEngine.keyCode(r[1])+'|'+Math.floor(tmxNum(r[0]))]=[r[18]==null||r[18]===''?null:r[18],r[24]==null?'':r[24]]}});
   var absExcel=tmxSheetRows(wb,'Absences','A2:J300000').filter(function(r){return r[2]!=null&&r[2]!==''}),excExcel=tmxSheetRows(wb,'Exceptions','A2:H300000').filter(function(r){return r[0]!=null&&r[0]!==''});
   var shifts=rangeRef('rngShifts').map(function(r){return {code:r[0],start:TMEngine.frac(r[3]),end:TMEngine.frac(r[4])}}).filter(function(s){return s.code&&s.start!=null&&s.end!=null});
@@ -13918,7 +13937,7 @@ async function tmxLoadWorkbook0(file){
   var setup={},daysOff={};var lvOver={},cmpOpen={};tmxSheetRows(wb,'Employee Setup','A2:K2000').forEach(function(r){var k=TMEngine.keyCode(r[0]);if(k){setup[k]=String(r[2]==null?'':r[2]).trim();daysOff[k]=r[4]==null?'':String(r[4]).trim();lvOver[k]={ent:tmxNum(r[8]),adj:tmxNum(r[9])};cmpOpen[k]=tmxNum(r[10])}});
   var daily=tmxSheetRows(wb,'Daily Attendance','A2:Y200000').filter(function(r){return r[2]!=null&&r[2]!==''});
   var overrides={};daily.forEach(function(d){if([d[20],d[21],d[22],d[23]].some(function(x){return x!=null&&String(x).trim()!==''})&&tmxNum(d[0])!=null)overrides[TMEngine.keyCode(d[2])+'|'+Math.round(Number(d[0]))+'|'+String(d[7]==null?'':d[7]).trim()]={shift:d[20],in:d[21],out:d[22],notes:d[23],name:d[3],wd:d[0]}});
-  return {file:file.name,mod:file.lastModified,at:new Date().toLocaleString('en-GB'),settings:S,shifts:shifts,types:types,raw:raw,employees:employees,setup:setup,daysOff:daysOff,daily:daily,overrides:overrides,extra:X,holidays:holidays,leaveTable:leaveTable,leaves:leaves,absExcel:absExcel,excExcel:excExcel,payPrev:payPrev,lvOver:lvOver,cmpOpen:cmpOpen}}
+  return {file:file.name,mod:file.lastModified,at:new Date().toLocaleString('en-GB'),settings:S,shifts:shifts,types:types,raw:raw,employees:employees,setup:setup,daysOff:daysOff,daily:daily,overrides:overrides,extra:X,holidays:holidays,leaveTable:leaveTable,leaves:leaves,leaveRows:leaveRows,absExcel:absExcel,excExcel:excExcel,payPrev:payPrev,lvOver:lvOver,cmpOpen:cmpOpen}}
 function tmxInput(wbd,extraRaw){
   var S=wbd.settings;
   return {raw:extraRaw?wbd.raw.concat(extraRaw):wbd.raw,settings:{window:S.window,dupMin:S.dupMin,maxSession:S.maxSession,payStart:S.payStart,otMin:S.otMin,otRound:S.otRound,noOTGrades:String(S.noOT||'').split(',')},
