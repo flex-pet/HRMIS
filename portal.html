@@ -2084,8 +2084,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function pnFlat() { var out = []; PD_GROUPS.forEach(function (g) { if (g.sp) return; out.push('G-' + g.id); g.tabs.forEach(function (t) { out.push(t); }); }); return out; }
   function pnSay(t, ok) { var e = $('pnMsg'); if (!e) return; e.textContent = t || ''; e.style.color = ok ? '#15803d' : '#b91c1c'; clearTimeout(pnSay.t); if (t) pnSay.t = setTimeout(function () { e.textContent = ''; }, 3500); }
   function pnSave(reset) {
-    return api('menuOrderSave', { request: { order: reset ? [] : pnFlat() } }).then(function (j) { CFG.menuOrder = (j && j.order) || []; pnSay('اتحفظ للكل | Saved for everyone', true); })
-      .catch(function (e) { pnSay((e && e.message) || 'مااتحفظش | Not saved', false); pnApply(CFG.menuOrder); try { pdRender(); } catch (x) {} });
+    return api('menuOrderSave', { request: { order: reset ? [] : pnFlat() } }).then(function (j) { CFG.menuOrder = (j && j.order) || []; pnSay(L('اتحفظ للكل', 'Saved for everyone'), true); })
+      .catch(function (e) { pnSay((e && e.message) || L('مااتحفظش', 'Not saved'), false); pnApply(CFG.menuOrder); try { pdRender(); } catch (x) {} });
   }
   function pnIsSuper() { return !!(state.manager && state.manager.isSuper && !state.viewCode); }
   function pnSync() {
@@ -2093,7 +2093,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var sup = pnIsSuper(), tb = $('pnBar');
     if (!tb) {
       tb = document.createElement('div'); tb.id = 'pnBar'; tb.className = 'pn-bar hidden';
-      tb.innerHTML = '<button type="button" id="pnEdit" class="pn-b"></button><button type="button" id="pnReset" class="pn-b hidden">الأصلي | Reset</button><span id="pnMsg" class="pn-m"></span>';
+      tb.innerHTML = '<button type="button" id="pnEdit" class="pn-b"></button><button type="button" id="pnReset" class="pn-b hidden"></button><span id="pnMsg" class="pn-m"></span>';
       grid.parentNode.insertBefore(tb, grid);
       $('pnEdit').addEventListener('click', function (e) { e.preventDefault(); pnSt().on = !pnSt().on; try { pdRender(); } catch (x) {} });
       $('pnReset').addEventListener('click', function (e) { e.preventDefault(); pnApply([]); pnSave(true); try { pdRender(); } catch (x) {} });
@@ -2119,12 +2119,12 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     }
     if (!sup && pnSt().on) { pnSt().on = false; }
     var on = sup && pnSt().on;
-    tb.classList.toggle('hidden', !sup); $('pnEdit').textContent = on ? '\u2713 تم | Done' : '\u21C5 ترتيب | Arrange'; $('pnEdit').classList.toggle('on', on); $('pnReset').classList.toggle('hidden', !on);
+    tb.classList.toggle('hidden', !sup); $('pnEdit').textContent = on ? '\u2713 ' + L('تم', 'Done') : '\u21C5 ' + L('ترتيب', 'Arrange'); $('pnReset').textContent = L('الترتيب الأصلي', 'Reset order'); $('pnEdit').classList.toggle('on', on); $('pnReset').classList.toggle('hidden', !on);
     grid.classList.toggle('pn-ed', !!on);
     if (on) { /* every list open, the rows become draggable and stop opening their screens */
       grid.querySelectorAll('.pd-card').forEach(function (c) { c.classList.add('open'); });
       grid.querySelectorAll('.pd-items').forEach(function (bx) { bx.hidden = false; var s = bx.closest('.pd-card'), b = s && s.querySelector('[data-pdtg]'); if (b) bx.setAttribute('data-pgrp', b.getAttribute('data-pdtg'));
-        [].forEach.call(bx.querySelectorAll(':scope > .pd-row'), function (r) { var it = r.querySelector('[data-pdgo]'); if (!it) return; r.setAttribute('data-pnid', it.getAttribute('data-pdgo')); it.removeAttribute('data-pdgo'); if (!r.querySelector('.pn-h')) { var h = document.createElement('span'); h.className = 'pn-h'; h.textContent = '\u22EE\u22EE'; r.insertBefore(h, r.firstChild); } }); });
+        [].forEach.call(bx.querySelectorAll(':scope > .pd-row'), function (r) { var it = r.querySelector('[data-pdgo]'); if (!it) return; r.setAttribute('data-pnid', it.getAttribute('data-pdgo')); it.removeAttribute('data-pdgo'); if (!r.querySelector('.pn-h')) { var h = document.createElement('span'); h.className = 'pn-h'; h.textContent = '\u22EE\u22EE'; h.title = L('اسحب لتغيير الترتيب', 'Drag to reorder'); r.insertBefore(h, r.firstChild); } }); });
     }
   }
   var __pnRender = pdRender; pdRender = function () { var r = __pnRender.apply(this, arguments); try { pnSync(); } catch (e) {} return r; };
