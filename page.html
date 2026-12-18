@@ -7653,7 +7653,7 @@ async function cloudOfflineStart(){await cloudLocalReady();if(!Object.keys(CLOUD
 /* removed: old cloudLogin */
 async function cloudOpen(){
   hrBanner('');CLOUD.busy++;cloudStatus();
-  try{await cloudLocalReady();CLOUD.online=true;CLOUD.wasOnline=true;await roleRefresh();var root=CLOUD.dir||new CloudDir([]);var j=await cloudListing([],true);CLOUD.dir=root;CLOUD.rootUrl=j.root||'';STATE.handle=root;try{MPE.dir=root}catch(e){}try{TMXW.dir=root}catch(e){}
+  try{await cloudLocalReady();CLOUD.online=true;CLOUD.wasOnline=true;var rolePromise=roleRefresh();/* the role check and the folder listing run together, not one after the other */var root=CLOUD.dir||new CloudDir([]);var j;try{j=await cloudListing([],true)}finally{await rolePromise}CLOUD.dir=root;CLOUD.rootUrl=j.root||'';STATE.handle=root;try{MPE.dir=root}catch(e){}try{TMXW.dir=root}catch(e){}
     if(cloudPendingCount()){await cloudSync();if(!CLOUD.online)throw new Error(L('مفيش اتصال بالنت: التعديلات لسه محفوظة على الجهاز.','No internet connection: the changes are still kept on this computer.'));await cloudListing([],true)}
     var ok=await hrLoadFromFolder(root);
     try{DOC.root=root;DOC.scanned=false}catch(e){}   /* the templates are read when the Documents screen needs them, not at every opening (that downloaded every template each time and slowed the start) */   /* the templates of the Drive folder, read at once and kept on this computer for offline use */
@@ -20823,9 +20823,12 @@ async function hrLoadFromFolder(dir){
   HR_BUSY=true;
   try{
     var best={};
+    var ents=[];
     for await(var ent of dir.values()){
-      if(ent.kind!=='file')continue;var k=hrKeyOfName(ent.name);if(!k)continue;
-      try{var f=await ent.getFile();if(!best[k]||f.lastModified>best[k].f.lastModified)best[k]={f:f,h:ent}}catch(e){}}
+      if(ent.kind!=='file')continue;var k=hrKeyOfName(ent.name);if(!k)continue;ents.push({k:k,ent:ent})}
+    /* the system files are fetched together (Google Drive files were downloaded one after the other) */
+    var got=await Promise.all(ents.map(function(x){return x.ent.getFile().then(function(f){return {k:x.k,f:f,h:x.ent}},function(){return null})}));
+    got.forEach(function(g){if(g&&(!best[g.k]||g.f.lastModified>best[g.k].f.lastModified))best[g.k]={f:g.f,h:g.h}});
     var list=Object.keys(best).map(function(k){return best[k].f});
     if(!list.length&&dir&&dir.isCloud){cloudNoFiles();return false}
     if(!list.length){hrBanner('<span>'+esc(L('الفولدر «'+(dir.name||'')+'» مفيهوش ملفات النظام (Workforce_Employees وWorkforce_Recruitment وTime_Management...).','The folder “'+(dir.name||'')+'” has no system files.'))+'</span>'+(dir.isCloud?'<button class="btn" data-act="hr-cloud-upload">'+esc(L('رفع ملفات النظام من الجهاز','Upload the system files from this computer'))+'</button> <button class="mini" data-act="hr-cloud-open">'+esc(L('فتح الفولدر في Google Drive','Open the folder in Google Drive'))+'</button> <button class="mini" data-act="hr-cloud-off">'+esc(L('رجوع لفولدر على الجهاز','Back to a folder on this computer'))+'</button>':'<button class="mini ebtn" data-act="hr-choose-folder">'+esc(L('اختيار فولدر تاني','Choose another folder'))+'</button>'));return false}
