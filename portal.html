@@ -1742,8 +1742,9 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function arHours(n) { return arN(n, 'ساعة واحدة', 'ساعتين', 'ساعات', 'ساعة'); }
   function arFiles(n) { return arN(n, 'ملف واحد', 'ملفين', 'ملفات', 'ملف'); }
   function setCfg(c) {
-    if (c && c.rules) { CFG.loans = !!c.loans; CFG.off = Array.isArray(c.off) ? c.off : []; for (var k in c.rules) if (Object.prototype.hasOwnProperty.call(c.rules, k) && c.rules[k] != null) CFG.rules[k] = c.rules[k]; }
+    if (c && c.rules) { CFG.loans = !!c.loans; CFG.off = Array.isArray(c.off) ? c.off : []; CFG.menuOrder = Array.isArray(c.menuOrder) ? c.menuOrder : []; for (var k in c.rules) if (Object.prototype.hasOwnProperty.call(c.rules, k) && c.rules[k] != null) CFG.rules[k] = c.rules[k]; }
     applyCfg();
+    try { mnuApply(CFG.menuOrder); } catch (e) {}
   }
   function keepOpts(sel, list) {
     var cur = sel.value;
@@ -2062,9 +2063,59 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   $('navOverlay').addEventListener('click', closeMenu);
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeMenu(); });
 
+  /* ----- side-menu order: ONE order for everybody, arranged by the super admin only (saved on the service; the others just see it) ----- */
+  function mnuTabs() { var n = $('tabs'); return n ? Array.prototype.slice.call(n.querySelectorAll(':scope > button[data-tab]')) : []; }
+  function mnuSt() { return window.__mnu = window.__mnu || { on: false, def: null }; }
+  function mnuApply(order) {
+    var nav = $('tabs'), M = mnuSt(); if (!nav) return;
+    if (!M.def) M.def = mnuTabs().map(function (b) { return b.getAttribute('data-tab'); });
+    var ord = (order && order.length) ? order : M.def, btn = {}, seen = {}, anchor = $('connectionSettingsMenu');
+    mnuTabs().forEach(function (b) { btn[b.getAttribute('data-tab')] = b; });
+    ord.concat(M.def).forEach(function (id) { if (btn[id] && !seen[id]) { seen[id] = 1; nav.insertBefore(btn[id], anchor && anchor.parentNode === nav ? anchor : null); } });
+  }
+  function mnuSay(t, ok) { var e = $('mnuMsg'); if (!e) return; e.textContent = t || ''; e.style.color = ok ? '#86efac' : '#fca5a5'; clearTimeout(mnuSay.t); if (t) mnuSay.t = setTimeout(function () { e.textContent = ''; }, 3500); }
+  function mnuIds() { return mnuTabs().map(function (b) { return b.getAttribute('data-tab'); }); }
+  function mnuSave(reset) {
+    var order = reset ? [] : mnuIds();
+    return api('menuOrderSave', { request: { order: order } }).then(function (j) { CFG.menuOrder = (j && j.order) || []; mnuSay('اتحفظ للكل | Saved for everyone', true); }).catch(function (e) { mnuSay((e && e.message) || 'مااتحفظش | Not saved', false); mnuApply(CFG.menuOrder); });
+  }
+  function mnuSet(on) {
+    var M = mnuSt(), nav = $('tabs'); M.on = !!on; nav.classList.toggle('mnu-ed', M.on);
+    mnuTabs().forEach(function (b) { var h = b.querySelector('.mnu-h'); if (M.on && !h) { h = document.createElement('span'); h.className = 'mnu-h'; h.textContent = '\u22EE\u22EE'; h.title = 'اسحب | Drag'; b.insertBefore(h, b.firstChild); } else if (!M.on && h) h.remove(); });
+    var eb = $('mnuEdit'), rb = $('mnuReset'); if (eb) eb.textContent = M.on ? '\u2713 تم | Done' : '\u21C5 ترتيب | Arrange'; if (rb) rb.classList.toggle('hidden', !M.on);
+  }
+  function mnuSync() {
+    var nav = $('tabs'); if (!nav) return; var head = nav.querySelector('.navhead'), sup = !!(state.manager && state.manager.isSuper && !state.viewCode);
+    if (!head) return;
+    if (!$('mnuEdit')) {
+      var eb = document.createElement('button'); eb.type = 'button'; eb.id = 'mnuEdit'; eb.className = 'mnu-b hidden'; eb.textContent = '\u21C5 ترتيب | Arrange'; head.appendChild(eb);
+      var rb = document.createElement('button'); rb.type = 'button'; rb.id = 'mnuReset'; rb.className = 'mnu-b hidden'; rb.textContent = 'الأصلي | Reset'; head.appendChild(rb);
+      var ms = document.createElement('span'); ms.id = 'mnuMsg'; ms.className = 'mnu-m'; nav.insertBefore(ms, head.nextSibling);
+      eb.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); mnuSet(!mnuSt().on); });
+      rb.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); mnuApply([]); mnuSave(true); });
+      var st = document.createElement('style'); st.textContent = '.mnu-b{flex:0 0 auto;width:auto!important;padding:4px 9px!important;font-size:12px;border-radius:8px;border:1px solid rgba(255,255,255,.3)!important;background:rgba(255,255,255,.1)!important;color:#fff!important}.mnu-b.hidden{display:none!important}.mnu-m{display:block;font-size:12px;padding:0 6px;min-height:0}#tabs.mnu-ed button[data-tab]{outline:1px dashed rgba(255,255,255,.35);outline-offset:-2px}.mnu-h{flex:0 0 22px;display:inline-flex;align-items:center;justify-content:center;font-size:16px;letter-spacing:-3px;opacity:.7;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;padding:6px 0}#tabs button.mnu-drag{background:rgba(37,99,235,.4)!important;box-shadow:0 4px 12px rgba(0,0,0,.35)}';
+      document.head.appendChild(st);
+      document.addEventListener('click', function (ev) { if (mnuSt().on && ev.target && ev.target.closest && ev.target.closest('#tabs button[data-tab]')) { ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation(); } }, true);
+      var D = null;
+      document.addEventListener('pointerdown', function (ev) { var h = ev.target && ev.target.closest && ev.target.closest('.mnu-h'); if (!h) return; var b = h.closest('button[data-tab]'); if (!b) return; ev.preventDefault(); D = { b: b, id: ev.pointerId }; b.classList.add('mnu-drag'); try { h.setPointerCapture(ev.pointerId); } catch (e) {} });
+      document.addEventListener('pointermove', function (ev) {
+        if (!D || ev.pointerId !== D.id) return; ev.preventDefault();
+        var el = document.elementFromPoint(ev.clientX, ev.clientY), t = el && el.closest && el.closest('#tabs > button[data-tab]');
+        if (!t || t === D.b || t.classList.contains('hidden')) return;
+        var r = t.getBoundingClientRect(), after = ev.clientY > r.top + r.height / 2; nav.insertBefore(D.b, after ? t.nextSibling : t);
+      }, { passive: false });
+      var end = function (ev) { if (!D || ev.pointerId !== D.id) return; var d = D; D = null; d.b.classList.remove('mnu-drag'); mnuSave(false); };
+      document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
+    }
+    $('mnuEdit').classList.toggle('hidden', !sup);
+    if (!sup && mnuSt().on) mnuSet(false);
+    if ($('mnuReset')) $('mnuReset').classList.toggle('hidden', !(sup && mnuSt().on));
+  }
+
   function setRoleTags() {
     var mg = state.manager, t = mg && (mg.isSuper ? ['سوبر أدمن', 'Super admin'] : mg.isAdmin ? ['أدمن', 'Admin'] : (mg.canFb || mg.canSv || mg.isApprover) ? ['موافق HR', 'HR approver'] : null);
     document.querySelectorAll('.roleTag').forEach(function (e) { e.textContent = t ? pair(t[0], t[1]) : ''; e.classList.toggle('hidden', !t); e.setAttribute('data-r', mg && mg.isSuper ? 'super' : mg && mg.isAdmin ? 'admin' : 'appr'); });
+    try { mnuSync(); } catch (e) {}
   }
   function selectTab(name, force) {
     /* opening a different screen starts at its top; re-selecting the same one (refresh) keeps the place */
