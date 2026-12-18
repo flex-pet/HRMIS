@@ -6624,5 +6624,78 @@ html[data-theme="dark"] .pd-hello>.hh-wxbox,html[data-theme="dark"] .home-hello>
   function setup(h){if(!h||h._l3d)return;var im=h.querySelector('img');if(!im)return;h._l3d=1;h.classList.add('l3d');h.style.setProperty('--lg-src','url("'+im.src+'")')}
   setTimeout(function(){setup(host())},400);setInterval(function(){setup(host())},3000);
 })();
-</script></body>
+</script><script>
+/* ---- Drop-down lists: every single-choice <select> opens the same list style as the penalty violations list
+   (grouped headers, full wrapped text, selected item marked, search box for long lists). The real <select> stays in the page and is
+   updated with the usual input/change events, so no screen needs to change. Multi-select boxes and selects with data-fx-native keep the browser's own. */
+(function(){
+  if(window.__fxSel)return;window.__fxSel=1;
+  var css=document.createElement('style');css.id='fxSelCss';
+  css.textContent='#fxSelPop{position:fixed;z-index:2147483600;display:none;flex-direction:column;box-sizing:border-box;background:var(--card,#fff);color:var(--ink,#1f2937);border:1px solid var(--line,#d0d7e2);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);overflow:hidden;font-size:14px}'
+  +'#fxSelPop.on{display:flex}#fxSelPop .fx-s{flex:0 0 auto;margin:6px;padding:8px 10px;border:1px solid var(--line,#d0d7e2);border-radius:8px;background:var(--bg,#f1f5f9);color:inherit;font:inherit;font-size:13px}'
+  +'#fxSelPop .fx-l{flex:1 1 auto;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}'
+  +'#fxSelPop .fx-g{position:sticky;top:0;z-index:1;padding:8px 12px;font-weight:800;font-size:13px;letter-spacing:.2px;color:#fff;background:#64748b}'
+  +'#fxSelPop .fx-g.c0{background:#2563eb}#fxSelPop .fx-g.c1{background:#7c3aed}#fxSelPop .fx-g.c2{background:#0d9488}#fxSelPop .fx-g.c3{background:#ea580c}'
+  +'#fxSelPop .fx-i{display:block;width:100%;box-sizing:border-box;text-align:start;padding:9px 12px;border:0;border-bottom:1px solid var(--line,#d0d7e2);background:none;color:inherit;font:inherit;cursor:pointer;white-space:normal;overflow-wrap:anywhere}'
+  +'#fxSelPop .fx-i:hover,#fxSelPop .fx-i.act,#fxSelPop .fx-i.on{background:rgba(37,99,235,.10)}#fxSelPop .fx-i.on{font-weight:700}'
+  +'#fxSelPop .fx-i[disabled]{opacity:.45;cursor:default}#fxSelPop .fx-e{padding:12px;color:var(--muted,#6b7280);text-align:center}';
+  document.head.appendChild(css);
+  var pop=document.createElement('div');pop.id='fxSelPop';pop.setAttribute('role','listbox');document.body.appendChild(pop);
+  var SEL=null,items=[],act=-1,search=null,list=null;
+  function eligible(t){return t&&t.tagName==='SELECT'&&!t.multiple&&!(t.size>1)&&!t.disabled&&!t.hasAttribute('data-fx-native')&&!(t.closest&&t.closest('#fxSelPop'))}
+  function visibleItems(){return items.filter(function(x){return !x.el.hidden&&!x.o.disabled})}
+  function setAct(i,scroll){var v=visibleItems();items.forEach(function(x){x.el.classList.remove('act')});if(!v.length){act=-1;return}
+    act=Math.max(0,Math.min(v.length-1,i));v[act].el.classList.add('act');if(scroll)try{v[act].el.scrollIntoView({block:'nearest'})}catch(e){}}
+  function place(){if(!SEL)return;var r=SEL.getBoundingClientRect(),vw=window.innerWidth||document.documentElement.clientWidth,vh=window.innerHeight||document.documentElement.clientHeight;
+    if(r.bottom<0||r.top>vh||r.right<0||r.left>vw){close();return}
+    var w=Math.min(Math.max(r.width,220),vw-16),rtl=getComputedStyle(SEL).direction==='rtl',left=rtl?r.right-w:r.left;left=Math.max(8,Math.min(left,vw-w-8));
+    var below=vh-r.bottom-8,above=r.top-8,up=below<220&&above>below,room=up?above:below,mh=Math.max(140,Math.min(room,Math.round(vh*.6)));
+    pop.style.width=w+'px';pop.style.left=left+'px';pop.style.maxHeight=mh+'px';pop.style.top='auto';pop.style.bottom='auto';
+    if(up)pop.style.bottom=(vh-r.top+4)+'px';else pop.style.top=(r.bottom+4)+'px'}
+  function close(focus){if(!SEL)return;var s=SEL;SEL=null;pop.classList.remove('on');pop.textContent='';items=[];search=null;list=null;if(focus){try{s.focus()}catch(e){}}}
+  function choose(o){var s=SEL;if(!s||o.disabled)return;var changed=s.selectedIndex!==o.index;s.selectedIndex=o.index;close(true);
+    if(changed){s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}))}}
+  function filter(){var q=(search&&search.value||'').trim().toLowerCase(),any=false,lastG=null,gHas=false;
+    var kids=list.children;for(var i=0;i<kids.length;i++){var k=kids[i];if(k.classList.contains('fx-g')){k.hidden=false;continue}if(k.classList.contains('fx-e')){continue}}
+    items.forEach(function(x){var show=!q||x.o.text.toLowerCase().indexOf(q)>=0;x.el.hidden=!show;if(show)any=true});
+    /* a group header shows only while one of its items does */
+    var g=null,has=false;Array.prototype.forEach.call(list.children,function(k){if(k.classList.contains('fx-g')){if(g)g.hidden=!has;g=k;has=false}else if(!k.hidden&&k.classList.contains('fx-i'))has=true});if(g)g.hidden=!has;
+    var em=list.querySelector('.fx-e');if(em)em.hidden=any;setAct(0,false)}
+  function open(sel){if(SEL===sel){close(true);return}close();SEL=sel;pop.textContent='';items=[];
+    var opts=sel.options,many=opts.length>10;
+    pop.dir=getComputedStyle(sel).direction||'ltr';
+    search=null;if(many){search=document.createElement('input');search.type='search';search.className='fx-s';search.placeholder=(pop.dir==='rtl')?'بحث...':'Search...';search.setAttribute('autocomplete','off');pop.appendChild(search);search.addEventListener('input',filter)}
+    list=document.createElement('div');list.className='fx-l';pop.appendChild(list);
+    var gi=-1,lastGrp=null;
+    for(var i=0;i<opts.length;i++){var o=opts[i];if(o.hidden)continue;
+      var gp=o.parentNode&&o.parentNode.tagName==='OPTGROUP'?o.parentNode:null;
+      if(gp!==lastGrp){lastGrp=gp;if(gp){gi++;var h=document.createElement('div');h.className='fx-g c'+(gi%4);h.textContent=gp.label||'';list.appendChild(h)}}
+      var b=document.createElement('button');b.type='button';b.className='fx-i'+(o.selected?' on':'');b.setAttribute('role','option');b.textContent=o.text||'\u00a0';if(o.disabled||(gp&&gp.disabled))b.disabled=true;b.__o=o;
+      list.appendChild(b);items.push({el:b,o:o})}
+    var em=document.createElement('div');em.className='fx-e';em.hidden=true;em.textContent=pop.dir==='rtl'?'مفيش نتيجة':'No match';list.appendChild(em);
+    pop.classList.add('on');place();
+    var on=items.filter(function(x){return x.o.selected&&!x.o.disabled})[0],v=visibleItems();setAct(on?v.indexOf(on):0,false);
+    if(on)try{on.el.scrollIntoView({block:'center'})}catch(e){}
+    if(search&&!(window.matchMedia&&window.matchMedia('(pointer:coarse)').matches))try{search.focus()}catch(e){}}
+  /* the popup's own events: choose an item, and keep outside-click handlers of menus / dialogs from seeing the click */
+  pop.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.fx-i');if(b&&!b.disabled&&b.__o)choose(b.__o);e.stopPropagation()});
+  ['mousedown','pointerdown','touchstart','mouseup','pointerup'].forEach(function(n){pop.addEventListener(n,function(e){e.stopPropagation()})});
+  /* opening: on mouse-down (also what a tap becomes); the browser's own list is suppressed */
+  document.addEventListener('mousedown',function(e){var t=e.target;if(!eligible(t))return;if(e.button&&e.button!==0)return;e.preventDefault();try{t.focus()}catch(_){}open(t)},true);
+  document.addEventListener('click',function(e){var t=e.target;if(eligible(t))e.preventDefault()},true);
+  document.addEventListener('mousedown',function(e){if(SEL&&!pop.contains(e.target)&&e.target!==SEL)close()},true);
+  document.addEventListener('touchstart',function(e){if(SEL&&!pop.contains(e.target)&&e.target!==SEL)close()},{capture:true,passive:true});
+  document.addEventListener('keydown',function(e){
+    if(!SEL){var t=e.target;if(eligible(t)&&(e.key===' '||e.key==='F4'||(e.altKey&&e.key==='ArrowDown'))){e.preventDefault();open(t)}return}
+    var k=e.key,v=visibleItems();
+    if(k==='Escape'){e.preventDefault();e.stopPropagation();close(true)}
+    else if(k==='ArrowDown'){e.preventDefault();setAct(act+1,true)}
+    else if(k==='ArrowUp'){e.preventDefault();setAct(act-1,true)}
+    else if(k==='Enter'){e.preventDefault();if(v[act])choose(v[act].o)}
+    else if(k==='Tab')close()},true);
+  window.addEventListener('resize',function(){if(SEL)place()});
+  document.addEventListener('scroll',function(e){if(SEL&&!pop.contains(e.target))place()},true);
+})();
+</script>
+</body>
 </html>
