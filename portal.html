@@ -2095,6 +2095,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       tb = document.createElement('div'); tb.id = 'pnBar'; tb.className = 'pn-bar hidden';
       tb.innerHTML = '<button type="button" id="pnEdit" class="pn-b"></button><button type="button" id="pnReset" class="pn-b hidden"></button><span id="pnMsg" class="pn-m"></span>';
       grid.parentNode.insertBefore(tb, grid);
+      var fb = $('pdFoldBar'); if (fb) { fb.style.margin = '0'; tb.insertBefore(fb, $('pnMsg')); } /* "Collapse all" sits next to "Arrange" */
       $('pnEdit').addEventListener('click', function (e) { e.preventDefault(); pnSt().on = !pnSt().on; try { pdRender(); } catch (x) {} });
       $('pnReset').addEventListener('click', function (e) { e.preventDefault(); pnApply([]); pnSave(true); try { pdRender(); } catch (x) {} });
       var st = document.createElement('style'); st.textContent = '.pn-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}.pn-bar.hidden{display:none}.pn-b{width:auto!important;padding:7px 12px;border-radius:10px;border:1px solid var(--line,#d0d7e2);background:rgba(125,125,125,.12);color:inherit;font-size:13px;font-weight:600;cursor:pointer}.pn-b.hidden{display:none!important}.pn-b.on{background:#0f766e;border-color:#0f766e;color:#fff}.pn-m{font-size:12px}#pdGrid.pn-ed .pd-row{outline:1px dashed rgba(125,125,125,.55);outline-offset:-1px;border-radius:8px;display:flex;align-items:center}#pdGrid.pn-ed .pd-row .pd-star{display:none}.pn-h{flex:0 0 22px;display:inline-flex;align-items:center;justify-content:center;font-size:16px;letter-spacing:-3px;opacity:.7;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;padding:8px 2px}#pdGrid.pn-ed .pd-items{min-height:40px}#pdGrid .pd-row.pn-drag{background:rgba(37,99,235,.18);outline:2px solid #2563eb;box-shadow:0 4px 12px rgba(0,0,0,.25)}';
@@ -2119,7 +2120,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     }
     if (!sup && pnSt().on) { pnSt().on = false; }
     var on = sup && pnSt().on;
-    tb.classList.toggle('hidden', !sup); $('pnEdit').textContent = on ? '\u2713 ' + L('تم', 'Done') : '\u21C5 ' + L('ترتيب', 'Arrange'); $('pnReset').textContent = L('الترتيب الأصلي', 'Reset order'); $('pnEdit').classList.toggle('on', on); $('pnReset').classList.toggle('hidden', !on);
+    tb.classList.toggle('hidden', !state.token); $('pnEdit').classList.toggle('hidden', !sup); $('pnEdit').textContent = on ? '\u2713 ' + L('تم', 'Done') : '\u21C5 ' + L('ترتيب', 'Arrange'); $('pnReset').textContent = L('الترتيب الأصلي', 'Reset order'); $('pnEdit').classList.toggle('on', on); $('pnReset').classList.toggle('hidden', !on);
     grid.classList.toggle('pn-ed', !!on);
     if (on) { /* every list open, the rows become draggable and stop opening their screens */
       grid.querySelectorAll('.pd-card').forEach(function (c) { c.classList.add('open'); });
@@ -6031,11 +6032,11 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
   pdRender = function () { var r = __dayRender.apply(this, arguments); try { var pane = document.querySelector('[data-pane="dash"]'); if (pane && !pane.classList.contains('hidden')) dayMount(); } catch (e) {} return r; };
   $('loginBtn').addEventListener('click', function () { DAYS.list = []; DAYS.me = ''; DAYS.at = 0; });
   })();
-  /* one button opens or closes every card from "My day" down (My day, mobile clock-in, the app groups) */
+  /* one button opens or closes the app groups (not "My day", the clock-in card or the fingerprint card) */
   function bioIsOpen() { var t = document.querySelector('[data-biotg]'); return !!(t && t.getAttribute('aria-expanded') === 'true'); }
   function bioSet(op) { var t = document.querySelector('[data-biotg]'), body = $('bioContent'), card = $('bioCard'); if (body) body.hidden = !op; if (card) card.classList.toggle('open', op); if (t) t.setAttribute('aria-expanded', op ? 'true' : 'false'); }
   function pfaState() {
-    var anyOpen = bioIsOpen(); try { anyOpen = anyOpen || localStorage.getItem('flexpet_day_open') === '1' || localStorage.getItem('flexpet_mp_open') === '1'; } catch (e) {}
+    var anyOpen = false; /* "My day", the clock-in card and the fingerprint card are not touched by this button */
     var vis = PD_GROUPS.filter(function (g) { return g.tabs.some(pdVisible); }).map(function (g) { return g.id; }), open = pdOpenList();
     return anyOpen || vis.some(function (id) { return open.indexOf(id) >= 0; });
   }
@@ -6045,10 +6046,6 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
     b.innerHTML = '<button type="button" class="pd-foldall" data-pfa="' + (op ? 'close' : 'open') + '"><span class="pd-pm' + (op ? ' pfa-open' : '') + '" aria-hidden="true"></span>' + (op ? bi('قفل الكل', 'Collapse all') : bi('فتح الكل', 'Expand all')) + '</button>';
   }
   function pfaSet(op) {
-    try { localStorage.setItem('flexpet_day_open', op ? '1' : '0'); localStorage.setItem('flexpet_mp_open', op ? '1' : '0'); } catch (e) {}
-    var dc = document.querySelector('#pdDay .day-card'); if (dc) { dc.classList.toggle('day-closed', !op); var t = dc.querySelector('[data-daytg]'); if (t) t.setAttribute('aria-expanded', op ? 'true' : 'false'); }
-    if (!op && MP.pending) { MP.pending = null; MP.busy = false; try { mpRender(); } catch (e) {} } else { try { mpFold(); } catch (e) {} }
-    try { bioSet(op); } catch (e) {}
     var ids = op ? PD_GROUPS.map(function (g) { return g.id; }) : []; try { localStorage.setItem(PD_OPEN_KEY, JSON.stringify(ids)); } catch (e) {}
     try { pdRender(); } catch (e) {} pfaPaint();
   }
