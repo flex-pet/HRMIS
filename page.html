@@ -16511,7 +16511,17 @@ function ohRun(p,okMsg,after){OHSC.busy=true;render();return p.then(function(j){
 function ohV(id){var e=document.getElementById(id);return e?String(e.value==null?'':e.value):''}
 function ohChk(cls){var a=[];Array.prototype.forEach.call(document.querySelectorAll('.'+cls),function(c){if(c.checked)a.push(c.value)});return a}
 function ohRead(){var dp=document.getElementById('oh_depts'),ds=dp?Array.prototype.filter.call(dp.options,function(o){return o.selected}).map(function(o){return o.value}):[];
-  return {on:!!(document.getElementById('oh_on')||{}).checked,teamMode:ohV('oh_mode'),depts:ds,team:ohV('oh_team'),exclude:ohV('oh_excl'),manager:ohV('oh_mgr'),groups:['5'],groupsMgr:['5'],mgrLevel:ohV('oh_lvl'),memberVia:ohV('oh_via'),mgrVia:ohV('oh_mvia'),plantMgr:{'CP-01':ohV('oh_p1'),'CP-02':ohV('oh_p2')},subs:ohChk('oh_s'),maxDays:{member:ohV('oh_dm'),manager:ohV('oh_dg')},monthMax:ohV('oh_mm'),maxAge:ohV('oh_age'),requireWritten:!!(document.getElementById('oh_rw')||{}).checked,extra:ohV('oh_extra'),cc:ohV('oh_cc')}}
+  return {on:!!(document.getElementById('oh_on')||{}).checked,teamMode:ohV('oh_mode'),depts:ds,team:ohV('oh_team'),exclude:ohTeamOff(),manager:ohV('oh_mgr'),groups:['5'],groupsMgr:['5'],mgrLevel:ohV('oh_lvl'),memberVia:ohV('oh_via'),mgrVia:ohV('oh_mvia'),plantMgr:{'CP-01':ohV('oh_p1'),'CP-02':ohV('oh_p2')},subs:ohChk('oh_s'),maxDays:{member:ohV('oh_dm'),manager:ohV('oh_dg')},monthMax:ohV('oh_mm'),maxAge:ohV('oh_age'),requireWritten:!!(document.getElementById('oh_rw')||{}).checked,extra:ohV('oh_extra'),cc:ohV('oh_cc')}}
+/* the current team, inside the form before Save: only the ticked people get the OHS authority (an unticked person is excluded) */
+function ohTeamBlock(D,c,dis){
+  var ex=(Array.isArray(c.exclude)?c.exclude:String(c.exclude||'').split(/[,;،\s]+/)).map(function(x){return String(x).trim().replace(/\.0+$/,'')}).filter(Boolean),seen={},rows=[],nm={};
+  (D.people||[]).forEach(function(p){nm[String(p.code)]=p.name||''});
+  (D.team||[]).forEach(function(t){seen[String(t.code)]=1;rows.push({code:String(t.code),name:t.name,role:t.role})});
+  ex.forEach(function(k){if(!seen[k]){seen[k]=1;rows.push({code:k,name:nm[k]||'',role:''})}});
+  var body=rows.map(function(t){var off=ex.indexOf(t.code)>=0;return '<tr><td><input type="checkbox" class="oh_tm" value="'+esc(t.code)+'"'+(off?'':' checked')+dis+'></td><td>'+esc(t.code)+'</td><td>'+esc(t.name)+'</td><td>'+(t.role==='manager'?L('مدير السلامة','OHS manager'):t.role?L('عضو','Member'):'<span style="color:var(--muted)">'+L('مستبعد','Excluded')+'</span>')+'</td></tr>'}).join('');
+  return '<div style="margin-top:14px"><b>'+L('الفريق الحالي — الصلاحية تتفعّل للمعلَّم عليهم بس','Current team — only the ticked people get the authority')+' ('+rows.length+')</b>'
+   +(rows.length?'<div class="tablewrap" style="margin-top:6px;max-height:340px;overflow:auto"><table><thead><tr><th></th><th>'+L('الكود','Code')+'</th><th>'+L('الاسم','Name')+'</th><th>'+L('الدور','Role')+'</th></tr></thead><tbody>'+body+'</tbody></table></div>':'<div class="empty">'+L('مفيش حد دلوقتي. فعّل الصلاحية واحفظ عشان يظهر الفريق.','Nobody yet. Enable the authority and save to see the team.')+'</div>')+'</div>'}
+function ohTeamOff(){return Array.prototype.filter.call(document.querySelectorAll('.oh_tm'),function(c){return !c.checked}).map(function(c){return c.value})}
 function ohList(v){return Array.isArray(v)?v.join(', '):String(v||'')}
 function ohStage(s){var m={approved:[L('معتمد','Approved'),'#1B5E20'],manager:[L('عند الموافق','With approver'),'#B26A00'],hr:[L('عند HR','With HR'),'#B26A00'],rejected_manager:[L('مرفوض','Rejected'),'#B71C1C'],rejected_hr:[L('مرفوض من HR','Rejected by HR'),'#B71C1C'],withdrawn:[L('مسحوب','Withdrawn'),'#667']},x=m[s]||[s,'#667'];return '<span style="color:'+x[1]+'">'+esc(x[0])+'</span>'}
 function ohPick(id,people,sel,dis){return '<select id="'+id+'"'+dis+'><option value="">-</option>'+people.slice().sort(function(a,b){return a.code<b.code?-1:1}).map(function(p){return '<option value="'+esc(p.code)+'"'+(sel===p.code?' selected':'')+'>'+esc(p.code+' - '+p.name)+'</option>'}).join('')+'</select>'}
@@ -16527,12 +16537,11 @@ function vOhs(){
   var gcheck=function(cls,list,only){return '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px;margin-top:6px">'+Object.keys(D.violGroups||{}).filter(function(k){return !only||only.indexOf(k)>=0}).map(function(k){var g=D.violGroups[k];return '<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" class="'+cls+'" value="'+esc(k)+'"'+((list||[]).map(String).indexOf(String(k))>=0?' checked':'')+dis+'> '+esc(L(g.ar,g.en))+'</label>'}).join('')+'</div>'};
   if(tab==='cfg'){
     var dh=(D.depts||[]).map(function(d){return '<option value="'+esc(d)+'"'+((c.depts||[]).indexOf(d)>=0?' selected':'')+'>'+esc(d)+'</option>'}).join(''),pm=c.plantMgr||{};
-    var f=grid
-     +'<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="oh_on"'+(c.on!==false?' checked':'')+dis+'> '+L('تفعيل صلاحية فريق السلامة','Enable the OHS team authority')+'</label>'
+    var f='<label style="display:flex;gap:8px;align-items:center;font-weight:700;font-size:15px;margin:0 0 14px"><input type="checkbox" id="oh_on"'+(c.on!==false?' checked':'')+dis+'> '+L('تفعيل صلاحية فريق السلامة','Enable the OHS team authority')+'</label>'
+     +grid
      +'<label>'+L('تحديد الفريق','Team selection')+'<select id="oh_mode"'+dis+'><option value="auto"'+sel(c.teamMode,'auto')+'>'+L('تلقائي (إدارة السلامة بالاسم)','Automatic (OHS department by name)')+'</option><option value="dept"'+sel(c.teamMode,'dept')+'>'+L('إدارات أحددها','Departments I choose')+'</option><option value="codes"'+sel(c.teamMode,'codes')+'>'+L('أكواد أحددها','Codes I enter')+'</option></select></label>'
      +'<label>'+L('الإدارات (لو اخترت إدارات)','Departments (when chosen)')+'<select id="oh_depts" multiple size="4"'+dis+'>'+dh+'</select></label>'
      +'<label>'+L('أكواد أعضاء الفريق (مفصولة بفاصلة)','Team member codes (comma separated)')+'<textarea id="oh_team" rows="2"'+dis+'>'+esc(ohList(c.team))+'</textarea></label>'
-     +'<label>'+L('أكواد مستثناة من الصلاحية','Codes excluded from the authority')+'<textarea id="oh_excl" rows="2"'+dis+'>'+esc(ohList(c.exclude))+'</textarea></label>'
      +'<label>'+L('كود مدير السلامة (فاضي = تلقائي)','OHS manager code (empty = automatic)')+'<input type="text" id="oh_mgr" value="'+esc(c.manager||'')+'"'+dis+'></label>'
      +'<label>'+L('رقم المستوى اللي من عنده الموظف يُعتبر مدير','Manager-level cutoff (grade level number)')+'<input type="number" id="oh_lvl" min="1" max="30" value="'+esc(c.mgrLevel||10)+'"'+dis+'></label>'
      +'<label>'+L('جزاء عضو الفريق يروح','A team member\'s penalty goes to')+'<select id="oh_via"'+dis+'><option value="manager"'+sel(c.memberVia,'manager')+'>'+L('مدير السلامة ثم HR','OHS manager, then HR')+'</option><option value="hr"'+sel(c.memberVia,'hr')+'>'+L('HR مباشرة','HR directly')+'</option></select></label>'
@@ -16541,10 +16550,9 @@ function vOhs(){
      +'<label>'+L('مدير مصنع CP-02 (فاضي = من إعدادات البوابة)','CP-02 plant manager (empty = portal settings)')+'<input type="text" id="oh_p2" value="'+esc(pm['CP-02']||'')+'"'+dis+'></label>'
      +'<label>'+L('موافق إضافي قبل HR (اختياري، كود)','Extra approver before HR (optional, code)')+'<input type="text" id="oh_extra" value="'+esc(c.extra||'')+'"'+dis+'></label>'
      +'<label>'+L('نسخة إشعار للعلم بس (أكواد)','Copy notification only (codes)')+'<textarea id="oh_cc" rows="2"'+dis+'>'+esc(ohList(c.cc))+'</textarea></label></div>'
+     +ohTeamBlock(D,c,dis)
      +saveBtn;
     h+=card(L('الصلاحيات ومسار الاعتماد','Authority and approval path'),f);
-    var tr=(D.team||[]).map(function(t){return '<tr><td>'+esc(t.code)+'</td><td>'+esc(t.name)+'</td><td>'+(t.role==='manager'?L('مدير السلامة','OHS manager'):L('عضو','Member'))+'</td></tr>'}).join('');
-    h+=card(L('الفريق الحالي (بعد آخر حفظ)','Current team (as last saved)')+' ('+(D.team||[]).length+')',(D.team||[]).length?'<div class="tablewrap"><table><thead><tr><th>'+L('الكود','Code')+'</th><th>'+L('الاسم','Name')+'</th><th>'+L('الدور','Role')+'</th></tr></thead><tbody>'+tr+'</tbody></table></div>':'<div class="empty">'+L('مفيش حد دلوقتي.','Nobody right now.')+'</div>');
   }else if(tab==='rules'){
     var md=c.maxDays||{},sb=(D.penalties||[]).map(function(p){return '<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" class="oh_s" value="'+esc(p.key)+'"'+((c.subs||[]).indexOf(p.key)>=0?' checked':'')+dis+'> '+esc(L(p.ar,p.en))+'</label>'}).join('');
     var f2='<div><b>'+L('أنواع الجزاء المسموحة لفريق السلامة (ولا واحد = الكل حسب اللائحة)','Penalty types the OHS team may impose (none ticked = all allowed by the regulation)')+'</b><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px;margin-top:6px">'+sb+'</div></div>'
