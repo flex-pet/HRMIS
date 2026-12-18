@@ -2510,7 +2510,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_171226f';
+var HRA_CODE_EXPECTED='Flex-HRMIS_181226a';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z])$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -16437,6 +16437,11 @@ function grnRun(p,okMsg,after){GRN.busy=true;render();return p.then(function(j){
 function grnLoad(){return grnRun(hraCall('garnAdmin'),'')}
 function grnV(id){var e=document.getElementById(id);return e?String(e.value==null?'':e.value):''}
 var GRN_K={alimony:['نفقة','Alimony'],debt:['دين لجهة خارجية','External debt'],company:['دين للشركة','Company debt']};
+/* the employee list of the form: sorted and written once for the same list and the same chosen employee */
+var GRN_OPT=null;
+function grnOpts(D,sel){if(GRN_OPT&&GRN_OPT.p===D.people&&GRN_OPT.s===(sel||''))return GRN_OPT.h;
+  var h=D.people.slice().sort(function(a,b){return a.code<b.code?-1:1}).map(function(p){return '<option value="'+esc(p.code)+'"'+(sel===p.code?' selected':'')+'>'+esc(p.code+' - '+p.name)+'</option>'}).join('');
+  GRN_OPT={p:D.people,s:sel||'',h:h};return h}
 function vGarn(){
   var h='<h2>'+L('استقطاعات قضائية وديون','Alimony and debts')+'</h2><div class="sub-note" style="color:var(--muted);margin:-4px 0 12px">'+L('النفقة والديون بتتخصم أوتوماتيك من مرتب الشهر في محرك الرواتب. الترتيب: النفقة الأول ثم الديون، وكل نوع له حد أقصى من الأجر، وأي زيادة بتتقص ومش بتتأجل. النسب من الإعدادات تحت، وراجعها قانونيًا.','Alimony and debts are deducted automatically by the payroll engine. Alimony comes first, then debts; each type has a cap as a share of the wage, and any excess is cut, not carried forward. Percentages are in the settings below; verify them legally.')+'</div>';
   if(!HRA.token)return h+engGate();
@@ -16444,7 +16449,7 @@ function vGarn(){
   if(!GRN.d){if(!GRN.busy)setTimeout(grnLoad,0);return h+card(L('النفقة والديون','Alimony and debts'),'<div class="empty">'+L('جاري التحميل…','Loading…')+'</div>')}
   var D=GRN.d,dis=GRN.busy?' disabled':'',m=GRN.msg,E=GRN.edit||{};
   if(m)h+='<div style="margin:0 0 10px;padding:10px 14px;border-radius:10px;font-size:13px;background:'+(m.k==='bad'?'#FDECEA;color:#B71C1C':m.k==='ok'?'#E8F5E9;color:#1B5E20':'#EEF2F7;color:#334')+'">'+esc(m.t)+'</div>';
-  var opts=D.people.slice().sort(function(a,b){return a.code<b.code?-1:1}).map(function(p){return '<option value="'+esc(p.code)+'"'+(E.EmpCode===p.code?' selected':'')+'>'+esc(p.code+' - '+p.name)+'</option>'}).join('');
+  var opts=grnOpts(D,E.EmpCode);
   var kind=E.Kind||'alimony',mode=E.Mode||'fixed';
   var f='<div class="frm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px">'
    +'<label>'+L('الموظف','Employee')+'<select id="gn_code"'+dis+'><option value="">-</option>'+opts+'</select></label>'
@@ -16459,15 +16464,16 @@ function vGarn(){
    +'<label>'+L('ملاحظة','Note')+'<input type="text" id="gn_note" value="'+esc(E.Note||'')+'"'+dis+'></label></div>'
    +'<div style="margin-top:10px"><button class="btn" data-gn="save"'+dis+'>'+(E.GID?L('حفظ التعديل','Save changes'):L('إضافة','Add'))+'</button>'+(E.GID?' <button class="btn secondary" data-gn="cancel"'+dis+'>'+L('إلغاء','Cancel')+'</button>':'')+'</div>';
   h+=card(E.GID?L('تعديل سجل','Edit record'):L('إضافة نفقة أو دين','Add alimony or debt'),f);
-  var rows=D.rows.map(function(r){var k=GRN_K[r.Kind]||[r.Kind,r.Kind],val=r.Mode==='pct'?r.Value+'%':fmt(r.Value,2),now=r.Now==='none'?'-':r.Now==='pct'?L('نسبة','% of wage'):fmt(r.Now,2);
+  var rows=D.rows.slice(0,GRN.all?800:100).map(function(r){var k=GRN_K[r.Kind]||[r.Kind,r.Kind],val=r.Mode==='pct'?r.Value+'%':fmt(r.Value,2),now=r.Now==='none'?'-':r.Now==='pct'?L('نسبة','% of wage'):fmt(r.Now,2);
    return '<tr'+(r.Status==='Closed'?' style="opacity:.55"':'')+'><td>'+esc(r.EmpCode)+'</td><td>'+esc(r.Name)+'</td><td>'+esc(L(k[0],k[1]))+'</td><td>'+val+'</td><td>'+esc(r.FromMonth)+(r.ToMonth?' → '+esc(r.ToMonth):'')+'</td><td>'+(r.Total?fmt(r.Total,2)+(r.Left!=null?' / '+L('باقي ','left ')+fmt(r.Left,2):''):'-')+'</td><td>'+now+'</td><td>'+esc(r.Ref)+(r.Party?' · '+esc(r.Party):'')+'</td><td>'+(r.Status==='Closed'?L('مقفول','Closed'):L('شغال','Active'))+'</td><td style="white-space:nowrap"><button class="btn secondary" data-gn="edit" data-id="'+esc(r.GID)+'"'+dis+'>'+L('تعديل','Edit')+'</button> <button class="btn secondary" data-gn="'+(r.Status==='Closed'?'reopen':'close')+'" data-id="'+esc(r.GID)+'"'+dis+'>'+(r.Status==='Closed'?L('إعادة فتح','Reopen'):L('قفل','Close'))+'</button></td></tr>'}).join('');
-  h+=card(L('السجلات','Records')+' ('+D.rows.length+')',D.rows.length?'<div class="tablewrap"><table><thead><tr><th>'+L('الكود','Code')+'</th><th>'+L('الاسم','Name')+'</th><th>'+L('النوع','Type')+'</th><th>'+L('القيمة','Value')+'</th><th>'+L('الفترة','Period')+'</th><th>'+L('الإجمالي','Total')+'</th><th>'+L('الشهر الحالي','This month')+'</th><th>'+L('المرجع','Reference')+'</th><th>'+L('الحالة','Status')+'</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<div class="empty">'+L('مفيش سجلات.','No records.')+'</div>');
+  h+=card(L('السجلات','Records')+' ('+D.rows.length+')',D.rows.length?'<div class="tablewrap"><table><thead><tr><th>'+L('الكود','Code')+'</th><th>'+L('الاسم','Name')+'</th><th>'+L('النوع','Type')+'</th><th>'+L('القيمة','Value')+'</th><th>'+L('الفترة','Period')+'</th><th>'+L('الإجمالي','Total')+'</th><th>'+L('الشهر الحالي','This month')+'</th><th>'+L('المرجع','Reference')+'</th><th>'+L('الحالة','Status')+'</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>'+(D.rows.length>100?'<div style="margin-top:8px"><button class="mini" data-gn="all">'+(GRN.all?L('عرض أقل','Show fewer'):L('عرض الكل ('+D.rows.length+')','Show all ('+D.rows.length+')'))+'</button></div>':''):'<div class="empty">'+L('مفيش سجلات.','No records.')+'</div>');
   if(D.canCfg){var c=D.cfg;h+=card(L('الحدود القصوى (% من الأجر)','Caps (% of wage)'),'<div class="frm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px"><label>'+L('النفقة','Alimony')+'<input type="number" id="gn_c1" min="0" max="100" value="'+esc(c.alimonyPct)+'"'+dis+'></label><label>'+L('الديون','Debts')+'<input type="number" id="gn_c2" min="0" max="100" value="'+esc(c.debtPct)+'"'+dis+'></label><label>'+L('إجمالي الاثنين','Total of both')+'<input type="number" id="gn_c3" min="0" max="100" value="'+esc(c.totalPct)+'"'+dis+'></label></div><div style="margin-top:10px"><button class="btn" data-gn="cfg"'+dis+'>'+L('حفظ الحدود','Save caps')+'</button></div>')}
   return h}
 document.addEventListener('click',function(e){
   var el=e.target&&e.target.closest?e.target.closest('[data-gn]'):null;if(!el)return;e.preventDefault();e.stopPropagation();
   if(GRN.busy)return;var a=el.getAttribute('data-gn'),id=el.getAttribute('data-id');grnSay('');
   if(a==='reload'){GRN.failed=false;render();return}
+  if(a==='all'){GRN.all=!GRN.all;render();return}
   if(a==='save'){var q={id:GRN.edit&&GRN.edit.GID||'',code:grnV('gn_code'),kind:grnV('gn_kind'),mode:grnV('gn_mode'),value:grnV('gn_value'),from:grnV('gn_from'),to:grnV('gn_to'),total:grnV('gn_total'),ref:grnV('gn_ref'),party:grnV('gn_party'),note:grnV('gn_note')};grnRun(hraCall('garnSave',{request:q}),L('اتحفظت.','Saved.'),function(j){GRN.d=j;GRN.edit=null})}
   else if(a==='edit'){GRN.edit=(GRN.d.rows.filter(function(r){return r.GID===id})[0])||null;render()}
   else if(a==='cancel'){GRN.edit=null;render()}
@@ -19148,7 +19154,7 @@ function vLoans(){
   if(I)it+=I.rows.length?'<div class="tw"><table><thead><tr><th>'+L('الكود','Code')+'</th><th>'+L('الموظف','Employee')+'</th><th>'+L('القسط','Instalment')+'</th><th>'+L('المبلغ','Amount')+'</th><th>'+L('المتبقي بعده','Left after')+'</th></tr></thead><tbody>'+I.rows.map(function(r){return '<tr><td>'+esc(r.EmpCode)+'</td><td>'+esc(r.Name)+'<div style="color:var(--muted);font-size:11px">'+esc(r.Dept)+'</div></td><td>'+r.k+'/'+r.n+(r.Settled?' ('+L('تسوية','settlement')+')':'')+'</td><td>'+fmt(r.Amount,2)+'</td><td>'+fmt(r.Left,2)+'</td></tr>'}).join('')+'<tr><th colspan="3">'+L('الإجمالي','Total')+'</th><th>'+fmt(I.total,2)+'</th><th></th></tr></tbody></table></div>':'<div class="empty">'+L('مفيش أقساط في الشهر ده.','No instalments in this month.')+'</div>';
   h+=card(L('أقساط شهر (لخصمها في المرتب)','Monthly instalments (to deduct in payroll)'),it);
   var hist=D.rows.filter(function(r){return pend.indexOf(r)<0&&act.indexOf(r)<0});
-  if(hist.length)h+=card(L('السجل','History')+' ('+hist.length+')','<div class="tw"><table><thead><tr><th>'+L('الموظف','Employee')+'</th><th>'+L('المبلغ','Amount')+'</th><th>'+L('الأقساط','Instalments')+'</th><th>'+L('الحالة','Status')+'</th><th>'+L('تاريخ الطلب','Requested')+'</th><th>'+L('ملاحظة','Note')+'</th></tr></thead><tbody>'+hist.slice(0,300).map(function(r){return '<tr><td>'+nm(r)+'</td><td>'+fmt(r.Amount,2)+'</td><td>'+r.Installments+'</td><td>'+lnStatus(r.Status)+'</td><td>'+esc(String(r.RequestedAt).slice(0,10))+'</td><td style="white-space:normal">'+esc(r.Note)+'</td></tr>'}).join('')+'</tbody></table></div>');
+  if(hist.length)h+=card(L('السجل','History')+' ('+hist.length+')','<div class="tw"><table><thead><tr><th>'+L('الموظف','Employee')+'</th><th>'+L('المبلغ','Amount')+'</th><th>'+L('الأقساط','Instalments')+'</th><th>'+L('الحالة','Status')+'</th><th>'+L('تاريخ الطلب','Requested')+'</th><th>'+L('ملاحظة','Note')+'</th></tr></thead><tbody>'+hist.slice(0,LNH.hist?300:60).map(function(r){return '<tr><td>'+nm(r)+'</td><td>'+fmt(r.Amount,2)+'</td><td>'+r.Installments+'</td><td>'+lnStatus(r.Status)+'</td><td>'+esc(String(r.RequestedAt).slice(0,10))+'</td><td style="white-space:normal">'+esc(r.Note)+'</td></tr>'}).join('')+'</tbody></table></div>'+(hist.length>60?'<div style="margin-top:8px"><button class="mini" data-ln="hist">'+(LNH.hist?L('عرض أقل','Show fewer'):L('عرض الأقدم ('+Math.min(300,hist.length)+')','Show older ('+Math.min(300,hist.length)+')'))+'</button></div>':''));
   h+=D.canCfg?card(L('إعدادات السلف','Loan settings'),lnCfgHtml(D)):card(L('إعدادات السلف','Loan settings'),'<div class="empty">'+L('الإعدادات للأدمن بس.','Settings are for the admin only.')+'</div>');
   return h}
 function lnExport(){var I=LNH.inst;if(!I||typeof XLSX==='undefined')return;var rows=[['LoanID','EmpCode','Employee','Dept','Instalment','Of','Amount','Left after','Settlement']].concat(I.rows.map(function(r){return [r.LoanID,r.EmpCode,r.Name,r.Dept,r.k,r.n,r.Amount,r.Left,r.Settled?'Yes':'']}));rows.push(['','','','','','','Total '+I.total]);
@@ -19157,6 +19163,7 @@ document.addEventListener('click',function(e){
   var el=e.target&&e.target.closest?e.target.closest('[data-ln]'):null;if(!el)return;e.preventDefault();e.stopPropagation();
   if(LNH.busy)return;var a=el.getAttribute('data-ln'),id=el.getAttribute('data-id');lnSay('');
   if(a==='reload'){LNH.failed=false;render();return}
+  if(a==='hist'){LNH.hist=!LNH.hist;render();return}
   if(a==='approve'){lnRun(hraCall('loanDecide',{request:{id:id,decision:'approve',startMonth:lnV('ln_sm_'+id),note:lnV('ln_nt_'+id)}}),L('اتوافق عليها.','Approved.'),function(j){LNH.d=j})}
   else if(a==='reject'){lnRun(hraCall('loanDecide',{request:{id:id,decision:'reject',note:lnV('ln_nt_'+id)}}),L('اترفضت.','Rejected.'),function(j){LNH.d=j})}
   else if(a==='postpone'){if(confirm(L('تأجيل أول قسط شهر؟','Move the first instalment one month later?')))lnRun(hraCall('loanPostpone',{request:{id:id}}),L('اتأجلت.','Postponed.'),function(j){LNH.d=j})}
