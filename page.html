@@ -13913,8 +13913,8 @@ function tmxWorkerRun(file){
   }catch(e){TMX_WORKER=false;return Promise.reject(e)}
   var id=++TMX_WSEQ;return new Promise(function(res,rej){TMX_WJOBS[id]=({res:res,rej:rej});TMX_WORKER.postMessage({id:id,file:file,rows:FLEX_MAX_WORKSHEET_ROWS,lang:LANG})})}
 async function tmxLoadWorkbook(file){return flexWithRows(async function(){
-  try{var r=await tmxWorkerRun(file);(r.leaves||[]).forEach(function(a,i){a.row=(r.leaveRows||[])[i]});return r}
-  catch(e){if(e&&e.fromWorkbook)throw e;try{console.warn('attendance worker not used, reading in the page',e)}catch(_e){}return tmxLoadWorkbook0(file)}})}
+  try{var r=await tmxWorkerRun(file);(r.leaves||[]).forEach(function(a,i){a.row=(r.leaveRows||[])[i]});try{window.__perfLog&&window.__perfLog('TM file read: background worker OK',0)}catch(_p){}return r}
+  catch(e){if(e&&e.fromWorkbook)throw e;try{console.warn('attendance worker not used, reading in the page',e);window.__perfLog&&window.__perfLog('TM file read: IN PAGE (worker failed: '+String(e&&e.message||e).slice(0,60)+')',0)}catch(_e){}return tmxLoadWorkbook0(file)}})}
 async function tmxLoadWorkbook0(file){
   var buf=await file.arrayBuffer();
   var wb=XLSX.read(buf,{type:'array',sheets:['Raw Log','Daily Attendance','Employees','Employee Setup','Settings','Leaves','Absences','Exceptions','Payroll Summary'],sheetRows:FLEX_MAX_WORKSHEET_ROWS,dense:true,cellFormula:false,cellStyles:false,cellNF:false,cellHTML:false,bookVBA:false,cellDates:false});
@@ -22286,6 +22286,7 @@ header.top{background-color:#081a33!important}
     if(!box){box=document.createElement('div');box.style.cssText='position:fixed;left:6px;bottom:6px;z-index:99999;max-width:340px;max-height:42vh;overflow:auto;background:#000c;color:#9f9;font:11px/1.4 monospace;padding:6px 8px;border-radius:8px;direction:ltr;white-space:pre';box.title='click to copy';box.onclick=function(){try{navigator.clipboard.writeText(box.textContent)}catch(e){}};document.body.appendChild(box)}
     box.textContent='speed meter (click = copy)\n'+P.slice(-30).map(function(x){return (x.ms?x.ms+' ms  ':'')+x.n}).join('\n')}
   function log(n,d){P.push({n:n,ms:Math.round(d)});if(P.length>90)P.shift();show()}
+  window.__perfLog=log;
   names.forEach(function(nm){var f=window[nm];if(typeof f!=='function'||f.__w)return;
     var g=function(){var t=performance.now(),r;try{r=f.apply(this,arguments)}finally{var d=performance.now()-t;if(d>=40)log(nm,d)}
       if(r&&typeof r.then==='function'){r.then(function(){var d2=performance.now()-t;if(d2>=400)log(nm+' (total, async)',d2)},function(){})}return r};
