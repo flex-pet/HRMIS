@@ -4623,6 +4623,7 @@ document.addEventListener('click',function(ev){
   else if(a==='emp-export-master'){exportEmployeeMaster()}
   else if(a==='emp-export-portal'){exportPortalPack()}
   else if(a==='hrs-missar'){hrsMissArXlsx()}
+  else if(a==='hrs-log-xlsx'){hrsLogXlsx()}
   else if(a.indexOf('rsh-')===0){rshAct(a,el)}
   else if(a.indexOf('eng-')===0){engAct(a,el)}
   else if(a.indexOf('hra-')===0){hraAct(a,el)}
@@ -5586,6 +5587,15 @@ function hrsMissArHtml(){var list=HRS.missAr||[];if(!list.length)return '';var b
     order.map(function(f){var lb=HRS_AR_FIELD[f]||[f,f];return '<div style="margin:8px 0 2px;font-weight:700">'+esc(L(lb[0],lb[1]))+' ('+by[f].length+')'+(HRS_AR_WHERE[f]?' <span style="font-weight:400;color:var(--muted);font-size:12px">'+esc(L('الترجمة بتتكتب في ورقة Settings في ملف القوى العاملة','The Arabic goes in the Settings sheet of the Workforce file'))+'</span>':' <span style="font-weight:400;color:var(--muted);font-size:12px">'+esc(L('مفيش قائمة عربي للحقل ده، فهيفضل بالإنجليزي','There is no Arabic list for this field, so it stays in English'))+'</span>')+'</div>'+
       '<div style="font-size:13px;line-height:1.8">'+by[f].map(function(x){return '<span style="display:inline-block;background:#fff;border:1px solid var(--line);border-radius:6px;padding:0 8px;margin:2px">'+esc(x[1])+' <span style="color:var(--muted)">('+x[2]+')</span></span>'}).join('')+'</div>'}).join('')+
     '<div style="margin-top:8px"><button class="mini" data-act="hrs-missar">'+L('تحميل القائمة Excel','Download the list (Excel)')+'</button> <span style="font-size:12px;color:var(--muted)">'+L('الرقم بين القوسين = عدد الموظفين.','The number in brackets = employees.')+'</span></div></details>'}
+/* the errors and warnings of the last push (and the values without an Arabic translation) as one Excel file */
+function hrsLogXlsx(){
+  if(typeof XLSX==='undefined'||!XLSX.utils){alert(L('مكتبة Excel غير متاحة.','The Excel library is unavailable.'));return}
+  var lv={crit:'Error',warn:'Warning',ok:'OK','':'Info'},bad=(HRS.log||[]).filter(function(x){return x.k==='crit'||x.k==='warn'});
+  var wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet([['#','Level','Message']].concat(bad.map(function(x,i){return [i+1,lv[x.k],x.t]})));ws['!cols']=[{wch:5},{wch:10},{wch:120}];
+  XLSX.utils.book_append_sheet(wb,ws,'Errors and warnings');
+  var all=XLSX.utils.aoa_to_sheet([['#','Level','Message']].concat((HRS.log||[]).map(function(x,i){return [i+1,lv[x.k||'']||'Info',x.t]})));all['!cols']=[{wch:5},{wch:10},{wch:120}];XLSX.utils.book_append_sheet(wb,all,'Full log');
+  if((HRS.missAr||[]).length)XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Field','الحقل','English value','Arabic (fill in Settings)','Employees']].concat(HRS.missAr.map(function(x){return [x[0],(HRS_AR_FIELD[x[0]]||[x[0]])[0],x[1],'',x[2]]}))),'MissingArabic');
+  XLSX.writeFile(wb,'PortalPush_Errors_'+new Date().toISOString().slice(0,10)+'.xlsx')}
 function hrsMissArXlsx(){if(typeof XLSX==='undefined'||!(HRS.missAr||[]).length)return;var wb=XLSX.utils.book_new();
   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Field','الحقل','English value','Arabic (fill in Settings)','Employees']].concat(HRS.missAr.map(function(x){return [x[0],(HRS_AR_FIELD[x[0]]||[x[0]])[0],x[1],'',x[2]]}))),'MissingArabic');
   XLSX.writeFile(wb,'MissingArabic_'+new Date().toISOString().slice(0,10)+'.xlsx')}
@@ -18779,7 +18789,7 @@ function vHrSyncPage(){
   if(!(HRA.me&&HRA.me.isAdmin))return h+card(L('للأدمن فقط','Admin only'),'<div class="empty">'+L('الرفع المباشر للشيت متاح للأدمن بس.','The direct push to the sheet is for the admin only.')+'</div>')+exp;
   return h+vHrSync()+exp}
 function vHrSync(){
-  var log=HRS.log.map(function(x){var c=x.k==='crit'?['#FDECEA','#B71C1C']:x.k==='ok'?['#E8F5E9','#1B5E20']:x.k==='warn'?['#FFF8E1','#8D6E00']:['#E3F2FD','#0D47A1'];return '<div class="hrs-line" style="margin:4px 0;padding:8px 12px;border-radius:8px;background:'+c[0]+';color:'+c[1]+';font-size:13px">'+esc(x.t)+'</div>'}).join('');
+  var log=HRS.log.map(function(x){var c=x.k==='crit'?['#FDECEA','#B71C1C']:x.k==='ok'?['#E8F5E9','#1B5E20']:x.k==='warn'?['#FFF8E1','#8D6E00']:['#E3F2FD','#0D47A1'];var bad=x.k==='crit'||x.k==='warn';return '<div class="hrs-line"'+(bad?' data-act="hrs-log-xlsx" title="'+esc(L('اضغط لتنزيل الأخطاء كملف Excel','Click to download the errors as an Excel file'))+'"':'')+' style="margin:4px 0;padding:8px 12px;border-radius:8px;background:'+c[0]+';color:'+c[1]+';font-size:13px'+(bad?';cursor:pointer':'')+'">'+esc(x.t)+(bad?' <span style="opacity:.7;font-size:11px">⬇ Excel</span>':'')+'</div>'}).join('');
   return card(L('رفع بيانات البوابة للشيت','Push portal data to the sheet'),'<p style="margin:0 0 10px;color:var(--muted)">'+L('بدل تصدير Excel والاستيراد يدويًا: يرفع نفس الحزمة مباشرة بنفس اتصالك الحالي. يتطلب تحميل ملفات القوى العاملة والحضور والأداء والمرتبات في البرنامج.','Replaces the manual Excel export and import: pushes the same pack directly over your current connection. The Workforce, Attendance, Performance and Payroll files must be loaded.')+'</p><label style="display:flex;gap:6px;margin:0 0 10px"><input type="checkbox" id="hra_deact" checked> '+L('إيقاف الموظفين غير الموجودين في الحزمة (Active=No)','Deactivate employees missing from the pack (Active=No)')+'</label><button class="btn" data-act="hra-sync"'+(HRS.busy?' disabled':'')+'>'+(HRS.busy?L('جاري الرفع…','Uploading…'):L('رفع للشيت الآن','Push to sheet now'))+'</button><div style="margin-top:10px">'+log+'</div>'+hrsMissArHtml(),'',rbadge())}
 /* sick-leave documents come through the service (HR approvers in scope only) */
 /* approved missing punches (last 60 days, inside the approver's scope) as an Excel file to correct the Time Management workbook */
