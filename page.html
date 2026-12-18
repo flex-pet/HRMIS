@@ -22220,7 +22220,7 @@ header.top{background-color:#081a33!important}
 </style>
 <script>
 (function () {
-  var RX = /(جاري التحميل|جارِ التحميل|بيحمّل|Loading)\s*(\.\.\.|…)?/;
+  var RX = /((?:جاري|جارِ)\s*(?:ال)?(?:تحميل|قراءة|جلب|تجهيز)|بيحمّل|Loading)\s*(\.\.\.|…)?/;   /* the unified Arabic progress line "جاري تحميل البيانات …" glows like the English one */
   var check = function (el) {
     if (!el || el.nodeType !== 1 || /^(SCRIPT|STYLE|SVG|svg|INPUT|SELECT|TEXTAREA|BUTTON|OPTION)$/.test(el.tagName)) return;
     var t = el.textContent || '', on = t.length < 70 && el.children.length <= 3 && RX.test(t);
