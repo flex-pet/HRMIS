@@ -13999,11 +13999,14 @@ function tmxHealth(){
   var minT=1e30,maxT=0;
   R.forEach(function(r){var l=r.label||'(none)';var o=lab[l]||(lab[l]={rows:0,min:1e30,max:0,imp:r.imp});o.rows++;if(r.t<o.min)o.min=r.t;if(r.t>o.max)o.max=r.t;
     var p=TMEngine.serialToYMD(r.t),m=p.y+'-'+('0'+p.m).slice(-2);mon[m]=(mon[m]||0)+1;dirs[String(r.dir)]=(dirs[String(r.dir)]||0)+1;if(r.t<minT)minT=r.t;if(r.t>maxT)maxT=r.t});
-  var key=function(c,d,s){return TMEngine.keyCode(c)+'|'+d+'|'+s};
-  R.forEach(function(r){r.sec=Math.round(r.t*86400);var k=key(r.code,r.dir,r.sec);if(exact[k]!==undefined){dupExact++;var l=r.label||'(none)';byLabelDup[l]=(byLabelDup[l]||0)+1}else exact[k]=1});
-  R.forEach(function(r){if(exact[key(r.code,r.dir,r.sec-1)]||exact[key(r.code,r.dir,r.sec+1)])dupNear++});
+  /* same checks as before, but each employee+direction has its own set of punch seconds and a sorted list, so the "shifted by hours" test is a binary search instead of about 60 string lookups per punch per hour */
+  var pks=new Array(n),sets={};
+  R.forEach(function(r,i){var pk=TMEngine.keyCode(r.code)+'|'+r.dir;pks[i]=pk;r.sec=Math.round(r.t*86400);var S=sets[pk]||(sets[pk]=new Set());if(S.has(r.sec)){dupExact++;var l=r.label||'(none)';byLabelDup[l]=(byLabelDup[l]||0)+1}else S.add(r.sec)});
+  var sorted={};Object.keys(sets).forEach(function(pk){var a=Float64Array.from(sets[pk]);a.sort();sorted[pk]=a});
+  function near(a,lo,hi){var l=0,u=a.length;while(l<u){var m=(l+u)>>1;if(a[m]<lo)l=m+1;else u=m}return l<a.length&&a[l]<=hi}
+  R.forEach(function(r,i){var S=sets[pks[i]];if(S.has(r.sec-1)||S.has(r.sec+1))dupNear++});
   /* the same punch stored again some hours earlier or later (a time-zone slip): same employee and direction, 1 to 4 hours apart (+- 15 s) */
-  for(var h=1;h<=4;h++){var c1=0,c2=0;R.forEach(function(r){var up=false,dn=false;for(var d=-15;d<=15;d++){if(!up&&exact[key(r.code,r.dir,r.sec+h*3600+d)])up=true;if(!dn&&exact[key(r.code,r.dir,r.sec-h*3600+d)])dn=true;if(up&&dn)break}if(up)c1++;if(dn)c2++});shift[h]=Math.max(c1,c2)}
+  for(var h=1;h<=4;h++){var c1=0,c2=0;R.forEach(function(r,i){var a=sorted[pks[i]];if(near(a,r.sec+h*3600-15,r.sec+h*3600+15))c1++;if(near(a,r.sec-h*3600-15,r.sec-h*3600+15))c2++});shift[h]=Math.max(c1,c2)}
   var emp=TMX.wb.employees,unk={};R.forEach(function(r){var k=TMEngine.keyCode(r.code);if(!emp[k])unk[k]=(unk[k]||0)+1});
   var labels=Object.keys(lab).map(function(l){return {label:l,rows:lab[l].rows,min:lab[l].min,max:lab[l].max,imp:lab[l].imp,dup:byLabelDup[l]||0}}).sort(function(a,b){return String(b.label)<String(a.label)?-1:1});
   TMX.health={rows:n,minT:minT,maxT:maxT,labels:labels,months:Object.keys(mon).sort().map(function(m){return [m,mon[m]]}),dirs:Object.keys(dirs).map(function(d){return [d,dirs[d]]}),dupExact:dupExact,dupNear:dupNear,shift:shift,unknown:unk,days:Math.max(1,Math.floor(maxT)-Math.floor(minT)+1)};
