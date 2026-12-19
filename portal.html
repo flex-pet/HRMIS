@@ -2230,7 +2230,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function pcalPopHtml(y, m, ev, loc) {
     var d = PCAL.pop; if (!d || !ev[d] || !ev[d].length) return '';
     var dt = new Date(y, m, d), row = function (dot, t1, t2, t3, xt, chip) { return '<div class="pcal-pi"><div class="pcal-pr"><span><i style="background:' + dot + '"></i><b dir="auto">' + esc(t1) + '</b></span>' + (chip || '') + '</div>' + (t2 ? '<div class="pcal-ps" dir="auto">' + esc(t2) + '</div>' : '') + (t3 ? '<div class="pcal-ps">' + esc(t3) + '</div>' : '') + (xt || '') + '</div>'; },
-      C = { hol: '#16A34A', bd: '#DB2777', lvm: '#2563EB', lvt: '#FB923C' };
+      C = { hol: '#2563EB', bd: '#DB2777', lvm: '#16A34A', lvt: '#FB923C' };
     var items = ev[d].map(function (e) {
       if (e.k === 'bd') { var df = pcalDiff(dt), rl = pcalRel(df), cw = pcalCan(e.c, dt), cls = df < 0 ? 'past' : df === 0 ? 'now' : 'f' + Math.min(df, 3), ds = pcalDtStr(dt);
         return row(C.bd, '\uD83C\uDF82 ' + e.t, [e.p, e.d].filter(Boolean).join(' · '), L('عيد ميلاده: ', 'Birthday: ') + dt.toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'long' }),
@@ -2272,7 +2272,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var now = new Date(); if (PCAL.y == null) { PCAL.y = now.getFullYear(); PCAL.m = now.getMonth(); PCAL.sel = now.getDate(); }
     var y = PCAL.y, m = PCAL.m, ev = pcalEvents(y, m), days = new Date(y, m + 1, 0).getDate(), lead = (new Date(y, m, 1).getDay() + 1) % 7, loc = LANG === 'en' ? 'en-GB' : 'ar-EG', op = pcalOpen(),
       title = new Date(y, m, 1).toLocaleDateString(loc, { month: 'long', year: 'numeric' }), wd = LANG === 'en' ? ['Sa', 'Su', 'Mo', 'Tu', 'We', 'Th', 'Fr'] : ['س', 'ح', 'ن', 'ث', 'ر', 'خ', 'ج'],
-      today = (now.getFullYear() === y && now.getMonth() === m) ? now.getDate() : -1, C = { hol: '#16A34A', bd: '#DB2777', lvm: '#2563EB', lvt: '#FB923C' };
+      today = (now.getFullYear() === y && now.getMonth() === m) ? now.getDate() : -1, C = { hol: '#2563EB', bd: '#DB2777', lvm: '#16A34A', lvt: '#FB923C' };
     var h = '<section class="pcal-card' + (op ? '' : ' pcal-closed') + '" id="pcalCard"><div class="pcal-h" data-pcal="fold">' + pcalIcon() + '<b>' + esc(L('التقويم', 'Calendar')) + '</b><span class="pcal-n">' + (y === now.getFullYear() && m === now.getMonth() ? '' : esc(title)) + '</span>' +
       '<button type="button" class="mini" data-pcal="prev" title="' + esc(L('الشهر السابق', 'Previous month')) + '">&lsaquo;</button><button type="button" class="mini" data-pcal="today">' + esc(L('اليوم', 'Today')) + '</button><button type="button" class="mini" data-pcal="next" title="' + esc(L('الشهر التالي', 'Next month')) + '">&rsaquo;</button><span class="pcal-pm" data-pcal="fold" role="button" tabindex="0" aria-label="' + esc(L('طي / فتح', 'Fold / unfold')) + '"></span></div><div class="pcal-body"><div class="pcal-g">';
     h += wd.map(function (x) { return '<span class="pcal-wd">' + x + '</span>'; }).join('');
