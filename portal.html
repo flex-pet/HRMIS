@@ -2079,7 +2079,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     P.top = tw.concat(TB.filter(function (i) { return tw.indexOf(i) < 0; })); pnTopApply();
     var want = { g: [], s: [] }, by = {}; PD_GROUPS.forEach(function (g) { by[g.id] = g; });
     (Array.isArray(arr) ? arr : []).forEach(function (x) { var m = typeof x === 'string' && /^([GS])-(.+)$/.exec(x); if (!m) return; var g = by[m[2]]; if (!g || (m[1] === 'S') !== !!g.sp) return; var k = g.sp ? 's' : 'g'; if (want[k].indexOf(g.id) < 0) want[k].push(g.id); });
-    var seq = []; [false, true].forEach(function (sp) { var k = sp ? 's' : 'g', base = P.base.filter(function (id) { return by[id] && !!by[id].sp === sp; }); want[k].concat(base.filter(function (id) { return want[k].indexOf(id) < 0; })).forEach(function (id) { seq.push(by[id]); }); });
+    var seq = []; [false, true].forEach(function (sp) { var k = sp ? 's' : 'g', base = P.base.filter(function (id) { return by[id] && !!by[id].sp === sp; }); var lst = want[k].slice(); base.forEach(function (id, bi) { if (lst.indexOf(id) >= 0) return; var pv = bi > 0 ? lst.indexOf(base[bi - 1]) : -1; lst.splice(pv + 1, 0, id); }); lst.forEach(function (id) { seq.push(by[id]); }); });
     PD_GROUPS.length = 0; seq.forEach(function (g) { PD_GROUPS.push(g); });
   }
   function pnReorder(cards, tiles, tops) {
