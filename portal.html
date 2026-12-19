@@ -687,6 +687,12 @@ html[data-theme="dark"] .tl .bub{background:#262b31}html[data-theme="dark"] .tl 
 .lvpage .stat:has(#lvCas){background:#faf5ff}.lvpage .stat:has(#lvCas) b{color:#7e22ce}
 .lvpage #compCard .stat{background:#faf5ff}
 html[data-theme="dark"] .lvpage .stat{background:#1b2430}html[data-theme="dark"] .lvpage .lvc{box-shadow:none}
+.lvr{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;background:#f8fafc}
+.lvr-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.lvr-top b{color:var(--navy)}
+.lvr-d{background:#e0f2fe;color:#075985;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.lvr-n{color:var(--muted);font-size:12.5px}.lvpage .lvc-mis{border-top-color:#F59E0B}
+.mrx label{display:flex;align-items:center;gap:4px;font-size:12.5px}.mrx input[type=date]{width:auto}
+html[data-theme="dark"] .lvr{background:#181f26}
 .mrx{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;padding:8px;border:1px solid var(--line);border-radius:8px}
 .mrx input[type=search]{flex:1 1 160px;min-width:140px}.mrx select{width:auto;flex:0 1 auto}
 .ibx{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;padding:8px;border:1px solid var(--line);border-radius:8px}
@@ -1251,10 +1257,10 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
           <div class="small" id="cpNote" style="margin-top:6px"></div>
         </div>
 
-        <div class="lvc"><h3 class="lvh"><span class="bi"><span class="a">📋 الإجازات والمأموريات المسجّلة</span><span class="e">📋 Recorded leave &amp; missions</span></span></h3>
-          <div id="attBox"></div></div>
-        <div class="lvc"><h3 class="lvh"><span class="bi"><span class="a">✅ الإجازات المعتمدة من البوابة</span><span class="e">✅ Leave approved through the portal</span></span></h3>
-          <div id="leaveHist"><p class="small">جاري التحميل... | Loading...</p></div></div>
+        <div class="lvc"><h3 class="lvh"><span class="bi"><span class="a">🌴 الأجازات</span><span class="e">🌴 Leaves</span></span></h3>
+          <div id="lvFlt"></div><div id="lvLeaves"><p class="small">جاري التحميل... | Loading...</p></div></div>
+        <div class="lvc lvc-mis"><h3 class="lvh"><span class="bi"><span class="a">🧭 المأموريات</span><span class="e">🧭 Missions</span></span></h3>
+          <div id="lvMFlt"></div><div id="lvMis"><p class="small">جاري التحميل... | Loading...</p></div></div>
       </div>
     </div>
 
@@ -2758,8 +2764,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         renderMonthly(0);
       }
 
-      $('attBox').innerHTML = j.leaves.length ? tbl([['النوع', 'Type'], ['من', 'From'], ['إلى', 'To'], ['الأيام', 'Days']], j.leaves.map(function (r) { return [subLabel(r.Type), r.From, r.To, r.Days]; }))
-                           : '<p class="small">' + biText('مفيش إجازات أو مأموريات مسجّلة. | No leave or missions recorded.') + '</p>';
+      LV.rec = j.leaves || []; lvRender();
     }).catch(function (e) { if (!handleError(e)) $('monBox').innerHTML = errHtml(e); });
   }
 
@@ -3294,13 +3299,55 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     }).catch(function (e) { if (!handleError(e)) $('perfBox').innerHTML = errHtml(e); });
   }
 
+  /* leaves and missions page: the attendance file's records (HR) and the approved portal requests, one list each, with filters */
+  var LV = { rec: null, req: null, f: { leave: { ty: '', from: '', to: '', src: '' }, mis: { ty: '', from: '', to: '', src: '' } } };
   function loadLeaveHist() {
     api('requests').then(function (j) {
-      var rows = j.rows.filter(function (r) { return (r.Type === 'Leave' || r.Type === 'Mission') && r.Stage === 'approved'; });
-      if (!rows.length) { $('leaveHist').innerHTML = '<p class="small">' + biText('مفيش إجازات معتمدة لسه. | No approved leave yet.') + '</p>'; return; }
-      $('leaveHist').innerHTML = tbl([['النوع', 'Type'], ['من', 'From'], ['إلى', 'To'], ['الأيام', 'Days']], rows.map(function (r) { return [subLabel(r.SubType), r.From, r.To, r.Days]; }));
-    }).catch(function (e) { if (!handleError(e)) $('leaveHist').innerHTML = errHtml(e); });
+      LV.req = j.rows.filter(function (r) { return (r.Type === 'Leave' || r.Type === 'Mission') && r.Stage === 'approved'; });
+      lvRender();
+    }).catch(function (e) { if (!handleError(e)) { $('lvLeaves').innerHTML = errHtml(e); $('lvMis').innerHTML = errHtml(e); } });
   }
+  function lvWhen(iso) {
+    var d = new Date(iso); if (!iso || isNaN(d)) return '';
+    var p2 = function (n) { return ('0' + n).slice(-2); };
+    return L('بتاريخ ', 'on ') + p2(d.getDate()) + '/' + p2(d.getMonth() + 1) + '/' + d.getFullYear() + L(' الساعة ', ' at ') + p2(d.getHours()) + ':' + p2(d.getMinutes());
+  }
+  function lvItems() {
+    var out = [], port = LV.req || [];
+    port.forEach(function (r) {
+      out.push({ k: r.Type === 'Mission' ? 'mis' : 'leave', ty: r.Type === 'Mission' ? L('مأمورية', 'Mission') : subLabel(r.SubType), from: r.From, to: r.To || r.From, days: r.Days, src: 'emp',
+        note: L('مسجّلة عن طريق الموظف ', 'Recorded by the employee ') + lvWhen(r.SubmittedAt) });
+    });
+    (LV.rec || []).forEach(function (r) {
+      if (port.some(function (x) { return x.From === r.From && (x.To || x.From) === (r.To || r.From); })) return;   /* the same leave, already listed from the portal */
+      var mis = /mission|مأمور/i.test(String(r.Type || ''));
+      out.push({ k: mis ? 'mis' : 'leave', ty: mis ? L('مأمورية', 'Mission') : subLabel(r.Type), from: r.From, to: r.To || r.From, days: r.Days, src: 'hr', note: L('مسجّلة عن طريق HR', 'Recorded by HR') });
+    });
+    out.sort(function (a, b) { return a.from < b.from ? 1 : -1; });
+    return out;
+  }
+  function lvOne(kind, items, fltId, listId) {
+    var F = LV.f[kind], all = items.filter(function (x) { return x.k === kind; }), tys = {};
+    all.forEach(function (x) { tys[x.ty] = 1; });
+    var rows = all.filter(function (x) { return (!F.ty || x.ty === F.ty) && (!F.src || x.src === F.src) && (!F.from || (x.to || x.from) >= F.from) && (!F.to || x.from <= F.to); });
+    var tyKeys = Object.keys(tys).sort();
+    $(fltId).innerHTML = all.length ? '<div class="mrx" data-lvk="' + kind + '">' +
+      (kind === 'leave' && tyKeys.length > 1 ? '<select data-lvf="ty"><option value="">' + esc(L('كل الأنواع', 'All types')) + '</option>' + tyKeys.map(function (k) { return '<option value="' + esc(k) + '"' + (F.ty === k ? ' selected' : '') + '>' + esc(k) + '</option>'; }).join('') + '</select>' : '') +
+      '<label>' + esc(L('من', 'From')) + ' <input type="date" data-lvf="from" value="' + esc(F.from) + '"></label><label>' + esc(L('إلى', 'To')) + ' <input type="date" data-lvf="to" value="' + esc(F.to) + '"></label>' +
+      '<select data-lvf="src"><option value="">' + esc(L('كل المصادر', 'All sources')) + '</option><option value="hr"' + (F.src === 'hr' ? ' selected' : '') + '>' + esc(L('مسجّلة من HR', 'Recorded by HR')) + '</option><option value="emp"' + (F.src === 'emp' ? ' selected' : '') + '>' + esc(L('من الموظف', 'By the employee')) + '</option></select></div>' : '';
+    $(listId).innerHTML = rows.length ? rows.map(function (x) {
+      return '<div class="lvr"><div class="lvr-top"><b>' + esc(x.ty) + '</b><span class="lvr-d">' + esc(x.days ? x.days + ' ' + L('يوم', 'days') : '') + '</span></div>' +
+        '<div class="meta">' + esc(dmy(x.from) + (x.to && x.to !== x.from ? '  →  ' + dmy(x.to) : '')) + '</div><div class="meta lvr-n">' + esc(x.note) + '</div></div>';
+    }).join('') : '<p class="small">' + biText(all.length ? 'مفيش نتيجة للفلتر ده. | Nothing matches this filter.' : (kind === 'leave' ? 'مفيش إجازات مسجّلة. | No leave recorded.' : 'مفيش مأموريات مسجّلة. | No missions recorded.')) + '</p>';
+  }
+  function lvRender() {
+    if (LV.rec === null && LV.req === null) return;
+    var it = lvItems(); lvOne('leave', it, 'lvFlt', 'lvLeaves'); lvOne('mis', it, 'lvMFlt', 'lvMis');
+  }
+  document.addEventListener('change', function (ev) {
+    var t = ev.target, bx = t.closest && t.closest('[data-lvk]'); if (!bx || !t.hasAttribute('data-lvf')) return;
+    LV.f[bx.getAttribute('data-lvk')][t.getAttribute('data-lvf')] = t.value; lvRender();
+  });
   document.querySelectorAll('#pTabs button').forEach(function (b) {
     b.addEventListener('click', function () { selectPTab(b.getAttribute('data-ptab')); });
   });
