@@ -679,7 +679,7 @@ html[data-theme="dark"] .tl .bub{background:#262b31}html[data-theme="dark"] .tl 
 .lvpage .lvc{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;background:var(--card);box-shadow:0 2px 8px rgba(31,56,100,.07);border-top:4px solid var(--navy)}
 .lvpage .lvc-bal{border-top-color:#16A34A}.lvpage #compCard{border-top-color:#7C3AED}.lvpage .lvc:nth-of-type(n+3){border-top-color:#0EA5E9}
 .lvpage .lvh{margin:0 0 10px;font-size:16px;color:var(--navy)}
-.lvpage .grid{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
+.lvpage .grid{grid-template-columns:1fr 1fr}
 .lvpage .stat{border-radius:12px;border:0;background:#eff6ff}.lvpage .stat b{font-size:24px}
 .lvpage .stat:has(#lvTaken){background:#fff7ed}.lvpage .stat:has(#lvTaken) b{color:#c2410c}
 .lvpage .stat:has(#lvPend){background:#fefce8}.lvpage .stat:has(#lvPend) b{color:#a16207}
@@ -691,7 +691,8 @@ html[data-theme="dark"] .lvpage .stat{background:#1b2430}html[data-theme="dark"]
 .lvr-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.lvr-top b{color:var(--navy)}
 .lvr-d{background:#e0f2fe;color:#075985;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
 .lvr-n{color:var(--muted);font-size:12.5px}.lvpage .lvc-mis{border-top-color:#F59E0B}
-.mrx label{display:flex;align-items:center;gap:4px;font-size:12.5px}.mrx input[type=date]{width:auto}
+.mrx label{display:flex;align-items:center;gap:6px;font-size:12.5px;flex:1 1 150px;white-space:nowrap}.mrx label input[type=date]{flex:1 1 auto;min-width:0;width:100%}
+.lvpage .grid .stat:last-child:nth-child(odd){grid-column:1/-1}
 html[data-theme="dark"] .lvr{background:#181f26}
 .mrx{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;padding:8px;border:1px solid var(--line);border-radius:8px}
 .mrx input[type=search]{flex:1 1 160px;min-width:140px}.mrx select{width:auto;flex:0 1 auto}
@@ -2397,7 +2398,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (name === 'fb') { loadFb(); if (state.manager && (state.manager.isAdmin || state.manager.canFb)) { $('fbTabCard').classList.remove('hidden'); loadFbAdm(); } }
     if (name === 'sv') { loadSurveys(); if (state.manager && (state.manager.isAdmin || state.manager.canSv)) { $('svTabCard').classList.remove('hidden'); loadSvAdm(); } }
     if (name === 'ros') { try { var rtc = $('rosTeamCard'); if (state.manager && state.manager.isManager) { if (rtc) rtc.classList.remove('hidden'); loadRoster(); } else if (rtc) rtc.classList.add('hidden'); } catch (e) {} if (!fresh('rm')) loadAttendance(); }
-    if (name === 'att' || name === 'lv') { try { attMount(true); } catch (e) {} if (!fresh('pl')) { loadAttendance(); loadLeaveHist(); } }
+    if (name === 'att' || name === 'lv') { if (!state.profile && !state.viewCode) loadMe(); try { attMount(true); } catch (e) {} if (!fresh('pl')) { loadAttendance(); loadLeaveHist(); } }
     if (name === 'bio') { try { renderBio(); } catch (e) {} }
     if (state.token && (force || Date.now() - (state.notesAt || 0) > 45000)) loadNotes();
     if (name === 'new') loadTypes();
