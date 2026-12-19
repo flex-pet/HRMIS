@@ -1559,6 +1559,14 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <button class="btn-block" id="mSubmit"><span class="bi"><span class="a">إرسال الطلب</span><span class="e">Submit request</span></span></button>
         <div id="mMsg"></div>
       </div>
+      <div class="card" id="mgrReqCard">
+        <details id="mgrReqDet">
+          <summary style="cursor:pointer;font-weight:800;font-size:16px;color:var(--navy)"><span class="bi line"><span class="a">ملخص طلباتي الإدارية</span><span class="e">My management requests summary</span></span> <span class="badge b-new" id="mgrReqCnt"></span></summary>
+          <p class="small">كل طلباتك الإدارية وطلبات جداول العمل بحالتها وتفاصيلها. | All your management and work-schedule requests with their status and details.</p>
+          <div id="mgrReqMsg"></div>
+          <div id="mgrReqList"><p class="small">جاري التحميل... | Loading...</p></div>
+        </details>
+      </div>
     </div>
 
     <!-- TEAM (managers only) -->
@@ -2354,7 +2362,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (name === 'cal') loadCal();
     if (name === 'team') { loadTeam(); loadDeleg(); }
     if (name === 'staff') loadStaff();
-    if (name === 'mgr') loadMgr();
+    if (name === 'mgr') { loadMgr(); loadRequests(); }
     if (name === 'hr') loadHr();
     if (name === 'fb') { loadFb(); if (state.manager && (state.manager.isAdmin || state.manager.canFb)) { $('fbTabCard').classList.remove('hidden'); loadFbAdm(); } }
     if (name === 'sv') { loadSurveys(); if (state.manager && (state.manager.isAdmin || state.manager.canSv)) { $('svTabCard').classList.remove('hidden'); loadSvAdm(); } }
@@ -4936,45 +4944,50 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       (s.Status === 'Pending' ? '<div class="req-acts"><button type="button" class="sec" data-rosmw="' + esc(s.RosterID) + '">' + bi('سحب', 'Withdraw') + '</button></div>' : '') + '</div>';
   }
   function loadRequests() {
-    $('reqList').innerHTML = loadingHtml();
+    $('reqList').innerHTML = loadingHtml(); if ($('mgrReqList')) $('mgrReqList').innerHTML = loadingHtml();
     var isMgr = !!(state.manager && state.manager.isManager);
     Promise.all([api('requests'), isMgr ? api('mgrMine').catch(function () { return { rows: [] }; }) : Promise.resolve({ rows: [] }), isMgr ? api('rosterSent').catch(function () { return { rows: [] }; }) : Promise.resolve({ rows: [] })]).then(function (res) {
       var all = res[0].rows.map(function (r) { return { src: 'Requests', r: r }; }).concat(res[1].rows.map(function (r) { return { src: 'MgrRequests', r: r }; })).concat((res[2].rows || []).map(function (r) { return { src: 'Rosters', r: r }; }));
       all.sort(function (a, b) { return a.r.SubmittedAt < b.r.SubmittedAt ? 1 : -1; });
       state.myReqs = {};
       all.forEach(function (x) { state.myReqs[x.src + '|' + x.r.ReqID] = x; });
-      if (!all.length) { $('reqList').innerHTML = '<p class="small">' + biText('مفيش طلبات لسه. | No requests yet.') + '</p>'; return; }
-      $('reqList').innerHTML = all.map(function (x) { return x.src === 'Requests' ? reqCardHtml(x.r) : x.src === 'Rosters' ? rosMineCard(x.r) : mgrCard(x.r, false, reqActs(x.r, 'MgrRequests')); }).join('');
+      var card = function (x) { return x.src === 'Requests' ? reqCardHtml(x.r) : x.src === 'Rosters' ? rosMineCard(x.r) : mgrCard(x.r, false, reqActs(x.r, 'MgrRequests')); },
+        mine = all.filter(function (x) { return x.src === 'Requests'; }), mg = all.filter(function (x) { return x.src !== 'Requests'; });
+      $('reqList').innerHTML = mine.length ? mine.map(card).join('') : '<p class="small">' + biText('مفيش طلبات لسه. | No requests yet.') + '</p>';
+      var ml = $('mgrReqList'), mc = $('mgrReqCnt'); if (mc) mc.textContent = mg.length ? String(mg.length) : '';
+      if (ml) ml.innerHTML = mg.length ? mg.map(card).join('') : '<p class="small">' + biText('مفيش طلبات إدارية لسه. | No management requests yet.') + '</p>';
     }).catch(function (e) {
-      if (!handleError(e)) $('reqList').innerHTML = errHtml(e);
+      if (!handleError(e)) { $('reqList').innerHTML = errHtml(e); if ($('mgrReqList')) $('mgrReqList').innerHTML = errHtml(e); }
     });
   }
-  $('reqList').addEventListener('click', function (ev) {
+  function reqListClick(ev) {
+    var root = ev.currentTarget, mEl = root.id === 'mgrReqList' ? $('mgrReqMsg') : $('reqMsg');
     var b = ev.target.closest('button'); if (!b) return;
     if (b.hasAttribute('data-rosmw')) {
       if (!window.confirm(L('سحب الطلب؟', 'Withdraw the request?'))) return;
       b.disabled = true;
-      api('rosterWithdraw', { request: { id: b.getAttribute('data-rosmw') } }).then(function () { loadRequests(); msg($('reqMsg'), 'تم سحب الطلب | Request withdrawn', 'ok'); }).catch(function (e) { if (!handleError(e)) { msg($('reqMsg'), e.message, 'err'); loadRequests(); } });
+      api('rosterWithdraw', { request: { id: b.getAttribute('data-rosmw') } }).then(function () { loadRequests(); msg(mEl, 'تم سحب الطلب | Request withdrawn', 'ok'); }).catch(function (e) { if (!handleError(e)) { msg(mEl, e.message, 'err'); loadRequests(); } });
       return;
     }
     var key = b.getAttribute('data-redit') || b.getAttribute('data-rwd') || b.getAttribute('data-rask') || b.getAttribute('data-rasksend');
     if (!key) return;
     var x = (state.myReqs || {})[key]; if (!x) return;
-    msg($('reqMsg'), '', '');
+    msg(mEl, '', '');
     if (b.hasAttribute('data-redit')) { if (x.src === 'Requests') startEdit(x.r); else startMgrEdit(x.r); return; }
-    if (b.hasAttribute('data-rask')) { var box = $('reqList').querySelector('[data-askbox="' + key.replace(/"/g, '') + '"]'); if (box) { box.classList.toggle('hidden'); var t = box.querySelector('textarea'); if (t && !box.classList.contains('hidden')) t.focus(); } return; }
+    if (b.hasAttribute('data-rask')) { var box = root.querySelector('[data-askbox="' + key.replace(/"/g, '') + '"]'); if (box) { box.classList.toggle('hidden'); var t = box.querySelector('textarea'); if (t && !box.classList.contains('hidden')) t.focus(); } return; }
     var reason = '';
     if (b.hasAttribute('data-rasksend')) {
-      var tb = $('reqList').querySelector('[data-askbox="' + key.replace(/"/g, '') + '"] textarea');
+      var tb = root.querySelector('[data-askbox="' + key.replace(/"/g, '') + '"] textarea');
       reason = tb ? tb.value.trim() : '';
-      if (reason.length < 3) { msg($('reqMsg'), 'اكتب سبب السحب | Write the reason for withdrawing', 'err'); if (tb) tb.focus(); return; }
+      if (reason.length < 3) { msg(mEl, 'اكتب سبب السحب | Write the reason for withdrawing', 'err'); if (tb) tb.focus(); return; }
     } else if (!window.confirm(L('سحب الطلب ده؟ مش هيتراجع.', 'Withdraw this request? This cannot be undone.'))) return;
-    $('reqList').querySelectorAll('button').forEach(function (z) { z.disabled = true; });
+    root.querySelectorAll('button').forEach(function (z) { z.disabled = true; });
     api('reqWithdraw', { source: x.src, reqId: x.r.ReqID, reason: reason }).then(function (j) {
       loadRequests(); loadMe();
-      msg($('reqMsg'), j.asked ? 'اتبعت طلب السحب لمديرك | The withdrawal was sent to your manager' : 'تم سحب الطلب | Request withdrawn', 'ok');
-    }).catch(function (e) { if (!handleError(e)) { msg($('reqMsg'), e.message, 'err'); loadRequests(); } });
-  });
+      msg(mEl, j.asked ? 'اتبعت طلب السحب لمديرك | The withdrawal was sent to your manager' : 'تم سحب الطلب | Request withdrawn', 'ok');
+    }).catch(function (e) { if (!handleError(e)) { msg(mEl, e.message, 'err'); loadRequests(); } });
+  }
+  $('reqList').addEventListener('click', reqListClick); $('mgrReqList').addEventListener('click', reqListClick);
 
   /* ----- team (manager) ----- */
 
