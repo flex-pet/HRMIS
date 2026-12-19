@@ -1575,7 +1575,6 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     <div data-pane="team" class="hidden">
       <div class="card">
         <h2><span class="bi line"><span class="a">طلبات الفريق</span><span class="e">Team requests</span></span></h2>
-        <input type="search" id="teamQ" placeholder="بحث بالكود أو الاسم | Search by code or name" autocomplete="off" style="margin:6px 0 10px">
         <div id="teamMsg"></div>
         <div id="teamList"><p class="small">جاري التحميل... | Loading...</p></div>
       </div>
@@ -1843,7 +1842,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     return '<div class="sbar">' + cells.map(function (x) { return '<div class="sb ' + esc(x.c) + '" title="' + esc(x.t + (x.s ? ' — ' + x.s : '')) + '"><b>' + esc(x.t) + '</b>' + (x.s ? '<small>' + esc(x.s) + '</small>' : '') + '</div>'; }).join('') + '</div>';
   }
   function thBtn(src, id) { return '<button type="button" class="sec thbtn" data-thread="' + esc(src) + '|' + esc(id) + '">&#128221; ' + bi('السجل والملاحظات', 'History & notes') + '</button>'; }
-  function ibAttrs(o) { return ' data-ib="1" data-src="' + esc(o.src) + '" data-id="' + esc(o.id) + '" data-type="' + esc(o.type || '') + '" data-dept="' + esc(o.dept || '') + '" data-emp="' + esc(o.emp || '') + '" data-at="' + esc(o.at || '') + '" data-dec="' + (o.dec ? '1' : '') + '" data-api="' + esc(o.api || '') + '"'; }
+  function ibSt(stage, dec) { return dec ? 'wait' : stage === 'approved' ? 'ok' : /^rejected/.test(stage || '') ? 'no' : stage === 'withdrawn' ? 'wd' : 'other'; }
+  function ibAttrs(o) { return ' data-st="' + ibSt(o.stage, o.dec) + '" data-ib="1" data-src="' + esc(o.src) + '" data-id="' + esc(o.id) + '" data-type="' + esc(o.type || '') + '" data-dept="' + esc(o.dept || '') + '" data-emp="' + esc(o.emp || '') + '" data-at="' + esc(o.at || '') + '" data-dec="' + (o.dec ? '1' : '') + '" data-api="' + esc(o.api || '') + '"'; }
 
 
 
@@ -3741,7 +3741,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     } else if (r.ManagerNote) acts = '<div class="meta">' + esc(L('ملاحظة المدير', 'Manager note')) + ': ' + esc(r.ManagerNote) + '</div>';
     if (!inbox && r.Note) acts += '<div class="meta">' + esc(L('ملاحظة HR', 'HR note')) + ': ' + esc(r.Note) + '</div>';
     var title = r.Kind === 'Hiring' ? L('طلب توظيف', 'Hiring request') : r.Kind === 'Action' ? L('إجراء إداري', 'HR action') + ' · ' + pair((AC_TYPE[r.ActionType] || [r.ActionType])[0], (AC_TYPE[r.ActionType] || [0, r.ActionType])[1]) : L('تكليف بعمل إضافي', 'Overtime assignment');
-    return '<div class="req" data-rid="' + esc(r.ReqID) + '"' + (inbox ? ibAttrs({ src: 'MgrRequests', id: r.ReqID, type: title, dept: r.Dept, emp: (r.EmpName || '') + ' ' + r.EmpCode, at: r.SubmittedAt, dec: !r.WithdrawPending && canDo, api: 'mgrDecide' }) : '') + '><div class="top"><b>' + esc(title + (inbox ? ' · ' + L('من', 'by') + ' ' + (r.EmpName || r.EmpCode) + ' ' + r.EmpCode : '')) + '</b>' +
+    return '<div class="req" data-rid="' + esc(r.ReqID) + '"' + (inbox ? ibAttrs({ src: 'MgrRequests', id: r.ReqID, type: title, dept: r.Dept, emp: (r.EmpName || '') + ' ' + r.EmpCode, at: r.SubmittedAt, dec: !r.WithdrawPending && canDo, stage: r.Stage, api: 'mgrDecide' }) : '') + '><div class="top"><b>' + esc(title + (inbox ? ' · ' + L('من', 'by') + ' ' + (r.EmpName || r.EmpCode) + ' ' + r.EmpCode : '')) + '</b>' +
       '<span class="badge b-' + esc(st.cls) + '">' + bi(st.ar, st.en) + '</span></div>' + body +
       '<div class="meta">' + esc((r.Kind === 'Action' ? L('الواقعة', 'Incident') : L('المبررات', 'Reason')) + ': ' + r.Details) + '</div>' + (r.Kind === 'Action' ? attHtml(r, 'MgrRequests') : '') + stepsHtml(r) + thBtn('MgrRequests', r.ReqID) + acts + (extra || '') + '</div>';
   }
@@ -3912,7 +3912,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     } else if (r.Note || r.DecidedBy) {
       acts = '<div class="meta">' + esc(L('قرارك / ملاحظة HR', 'HR decision note')) + ': ' + esc(r.Note || '—') + (r.DecidedBy ? ' · ' + esc(r.DecidedBy) : '') + '</div>';
     }
-    return '<div class="req" data-rid="' + esc(r.ReqID) + '"' + ibAttrs({ src: r.Source, id: r.ReqID, type: apprTypeName(r.Type), dept: r.Dept, emp: pair(r.EmpName, r.EmpNameEn) + ' ' + r.EmpCode, at: r.SubmittedAt, dec: r.Stage === 'hr', api: 'hrDecide' }) + '><div class="top"><b>' + esc(pair(r.EmpName, r.EmpNameEn) + ' · ' + r.EmpCode + (r.Dept ? ' · ' + r.Dept : '')) + '</b>' +
+    return '<div class="req" data-rid="' + esc(r.ReqID) + '"' + ibAttrs({ src: r.Source, id: r.ReqID, type: apprTypeName(r.Type), dept: r.Dept, emp: pair(r.EmpName, r.EmpNameEn) + ' ' + r.EmpCode, at: r.SubmittedAt, dec: r.Stage === 'hr', stage: r.Stage, api: 'hrDecide' }) + '><div class="top"><b>' + esc(pair(r.EmpName, r.EmpNameEn) + ' · ' + r.EmpCode + (r.Dept ? ' · ' + r.Dept : '')) + '</b>' +
       '<span class="badge b-' + esc(st.cls) + '">' + bi(st.ar, st.en) + '</span></div>' +
       '<div class="meta"><b>' + esc(apprTypeName(r.Type)) + '</b> · ' + esc(String(r.SubmittedAt || '').slice(0, 10)) + '</div>' + body + stepsHtml(r) + thBtn(r.Source, r.ReqID) + acts + '</div>';
   }
@@ -4217,7 +4217,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   /* ----- inbox tools: search, filters, grouping and bulk decisions (team, management and HR inboxes) ----- */
   var IBX = {};
   var IBX_LISTS = { teamList: 'teamMsg', mInbox: 'sInboxMsg', hrList: 'hrMsg' };
-  function ibxState(id) { return IBX[id] || (IBX[id] = { q: '', type: '', dept: '', late: false, group: '', sel: {} }); }
+  function ibxState(id) { return IBX[id] || (IBX[id] = { q: '', type: '', dept: '', st: '', late: false, group: '', sel: {} }); }
   function ibxCards(list) { return Array.prototype.slice.call(list.querySelectorAll('.req[data-ib]')); }
   function ibxOpts(cards, attr, cur) {
     var seen = {}; cards.forEach(function (c) { var v = c.getAttribute(attr); if (v) seen[v] = 1; });
@@ -4235,8 +4235,13 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (!cards.length) { bar.classList.add('hidden'); return; }
     bar.classList.remove('hidden');
     var ty = ibxOpts(cards, 'data-type', st.type), dp = ibxOpts(cards, 'data-dept', st.dept), anyDec = cards.some(function (c) { return c.getAttribute('data-dec'); });
+    var STL = { wait: ['بانتظار قراري', 'Awaiting my decision'], other: ['عند جهة تانية', 'Awaiting someone else'], ok: ['تمت الموافقة', 'Approved'], no: ['مرفوض', 'Rejected'], wd: ['مسحوب', 'Withdrawn'] }, stSeen = {};
+    cards.forEach(function (c) { stSeen[c.getAttribute('data-st')] = 1; });
+    var stKeys = ['wait', 'other', 'ok', 'no', 'wd'].filter(function (k) { return stSeen[k]; });
+    var stSel = '<select data-ibstatus><option value="">' + esc(L('كل الحالات', 'All statuses')) + '</option>' + stKeys.map(function (k) { return '<option value="' + k + '"' + (st.st === k ? ' selected' : '') + '>' + esc(L(STL[k][0], STL[k][1])) + '</option>'; }).join('') + '</select>';
     bar.innerHTML = '<input type="search" data-ibq placeholder="' + esc(L('بحث بالاسم أو الكود أو النوع…', 'Search by name, code or type…')) + '" value="' + esc(st.q) + '">' +
       (ty.n > 1 ? '<select data-ibtype><option value="">' + esc(L('كل الأنواع', 'All types')) + '</option>' + ty.html + '</select>' : '') +
+      stSel +
       (dp.n > 1 ? '<select data-ibdept><option value="">' + esc(L('كل الإدارات', 'All departments')) + '</option>' + dp.html + '</select>' : '') +
       (anyDec ? '<label><input type="checkbox" data-iblate' + (st.late ? ' checked' : '') + '> ' + esc(L('متأخر (أكتر من يومين)', 'Late (over 2 days)')) + '</label>' : '') +
       '<select data-ibgroup><option value="">' + esc(L('بدون تجميع', 'No grouping')) + '</option><option value="type"' + (st.group === 'type' ? ' selected' : '') + '>' + esc(L('تجميع حسب النوع', 'Group by type')) + '</option>' +
@@ -4260,7 +4265,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         var tb = c.querySelector('.top b') || c.querySelector('.top') || c; tb.insertBefore(cb, tb.firstChild);
       }
       var at = Date.parse(c.getAttribute('data-at') || ''), late = c.getAttribute('data-dec') && at && now - at > 2 * 86400000;
-      var ok = (!q || c.textContent.toLowerCase().indexOf(q) >= 0) && (!st.type || c.getAttribute('data-type') === st.type) && (!st.dept || c.getAttribute('data-dept') === st.dept) && (!st.late || late);
+      var ok = (!q || c.textContent.toLowerCase().indexOf(q) >= 0) && (!st.type || c.getAttribute('data-type') === st.type) && (!st.dept || c.getAttribute('data-dept') === st.dept) && (!st.st || c.getAttribute('data-st') === st.st) && (!st.late || late);
       c.style.display = ok ? '' : 'none';
     });
     var vis = cards.filter(function (c) { return c.style.display !== 'none'; });
@@ -4317,7 +4322,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   document.addEventListener('input', function (ev) { var b = ev.target.closest('.ibx'); if (!b || !ev.target.hasAttribute('data-ibq')) return; var id = b.getAttribute('data-ibx'); ibxState(id).q = ev.target.value; ibxApply(id); });
   document.addEventListener('change', function (ev) {
     var b = ev.target.closest('.ibx'); if (!b) return; var id = b.getAttribute('data-ibx'), st = ibxState(id), t = ev.target;
-    if (t.hasAttribute('data-ibtype')) st.type = t.value; else if (t.hasAttribute('data-ibdept')) st.dept = t.value; else if (t.hasAttribute('data-iblate')) st.late = t.checked; else if (t.hasAttribute('data-ibgroup')) st.group = t.value; else return;
+    if (t.hasAttribute('data-ibtype')) st.type = t.value; else if (t.hasAttribute('data-ibdept')) st.dept = t.value; else if (t.hasAttribute('data-ibstatus')) st.st = t.value; else if (t.hasAttribute('data-iblate')) st.late = t.checked; else if (t.hasAttribute('data-ibgroup')) st.group = t.value; else return;
     ibxApply(id);
   });
   document.addEventListener('click', function (ev) {
@@ -4489,7 +4494,6 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     else if (nm) nm.remove();
   }
   $('staffQ').addEventListener('input', function () { qFilter('staffQ', 'staffList', '.srow'); });
-  $('teamQ').addEventListener('input', function () { qFilter('teamQ', 'teamList', '.req'); });
   function loadStaff() {
     $('staffList').innerHTML = loadingHtml(); $('sInboxMsg').innerHTML = '';
     loadMgrLists();
@@ -5032,12 +5036,11 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
             '<div class="row2" style="margin-top:8px"><button data-decide="Approved" data-id="' + esc(r.ReqID) + '">' + bi('موافقة', 'Approve') + '</button>' +
             '<button class="sec" data-decide="Rejected" data-id="' + esc(r.ReqID) + '">' + bi('رفض', 'Reject') + '</button></div>'
           : (r.ManagerNote ? '<div class="meta">' + esc(L('ملاحظتك', 'Your note')) + ': ' + esc(r.ManagerNote) + '</div>' : '');
-        return '<div class="req" data-rid="' + esc(r.ReqID) + '"' + ibAttrs({ src: 'Requests', id: r.ReqID, type: typeLabel(r.Type), emp: (r.EmpName || '') + ' ' + r.EmpCode, at: r.SubmittedAt, dec: !r.WithdrawPending && (r.CanDecide !== undefined ? r.CanDecide : r.Stage === 'manager'), api: 'decide' }) + '><div class="top"><b>' + esc(r.EmpName || r.EmpCode) + ' · ' + esc(r.EmpCode) + '</b>' +
+        return '<div class="req" data-rid="' + esc(r.ReqID) + '"' + ibAttrs({ src: 'Requests', id: r.ReqID, type: typeLabel(r.Type), emp: (r.EmpName || '') + ' ' + r.EmpCode, at: r.SubmittedAt, dec: !r.WithdrawPending && (r.CanDecide !== undefined ? r.CanDecide : r.Stage === 'manager'), stage: r.Stage, api: 'decide' }) + '><div class="top"><b>' + esc(r.EmpName || r.EmpCode) + ' · ' + esc(r.EmpCode) + '</b>' +
                '<span class="badge b-' + esc(st.cls) + '">' + bi(st.ar, st.en) + '</span></div>' +
                '<div class="meta">' + esc(typeLabel(r.Type) + ' - ' + subLabel(r.SubType) + ' · ' + whenText(r)) + '</div>' +
                '<div class="meta">' + esc(L('السبب', 'Reason')) + ': ' + esc(reasonText(r.Reason)) + '</div>' + attHtml(r) + stepsHtml(r) + thBtn('Requests', r.ReqID) + actions + '</div>';
       }).join('');
-      qFilter('teamQ', 'teamList', '.req');
     }).catch(function (e) {
       if (!handleError(e)) $('teamList').innerHTML = errHtml(e);
     });
