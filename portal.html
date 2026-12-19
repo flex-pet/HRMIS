@@ -4239,7 +4239,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     cards.forEach(function (c) { stSeen[c.getAttribute('data-st')] = 1; });
     var stKeys = ['wait', 'other', 'ok', 'no', 'wd'].filter(function (k) { return stSeen[k]; });
     var stSel = '<select data-ibstatus><option value="">' + esc(L('كل الحالات', 'All statuses')) + '</option>' + stKeys.map(function (k) { return '<option value="' + k + '"' + (st.st === k ? ' selected' : '') + '>' + esc(L(STL[k][0], STL[k][1])) + '</option>'; }).join('') + '</select>';
-    bar.innerHTML = '<input type="search" data-ibq placeholder="' + esc(L('بحث بالاسم أو الكود أو النوع…', 'Search by name, code or type…')) + '" value="' + esc(st.q) + '">' +
+    bar.innerHTML = (id === 'teamList' ? '' : '<input type="search" data-ibq placeholder="' + esc(L('بحث بالاسم أو الكود أو النوع…', 'Search by name, code or type…')) + '" value="' + esc(st.q) + '">') +   /* Team requests: filter by status instead of the name search */
       (ty.n > 1 ? '<select data-ibtype><option value="">' + esc(L('كل الأنواع', 'All types')) + '</option>' + ty.html + '</select>' : '') +
       stSel +
       (dp.n > 1 ? '<select data-ibdept><option value="">' + esc(L('كل الإدارات', 'All departments')) + '</option>' + dp.html + '</select>' : '') +
