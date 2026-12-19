@@ -2067,17 +2067,25 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   /* ----- home screen: arrange the items of each list and move them between lists. ONE arrangement for everybody, made by the super admin only (kept on the service, the others just see it) ----- */
   function pnSt() { return window.__pn = window.__pn || { on: false, def: null }; }
   function pnDef() { var P = pnSt(); if (!P.def) { P.def = {}; PD_GROUPS.forEach(function (g) { P.def[g.id] = g.tabs.slice(); }); } return P.def; }
+  function pnTopApply() {
+    var P = pnSt(), grid = $('pdGrid'); if (!grid || !P.top) return; var anchor = $('pnBar2') || grid, ids = { day: 'pdDay', cal: 'pdCal', punch: 'dashPunch' };
+    P.top.forEach(function (k) { var el = $(ids[k]); if (el && el.parentNode === anchor.parentNode) anchor.parentNode.insertBefore(el, anchor); });
+  }
   function pnOrder(arr) {
     var P = pnSt(); if (!P.base) P.base = PD_GROUPS.map(function (g) { return g.id; });
+    var TB = ['day', 'cal', 'punch'], tw = [];
+    (Array.isArray(arr) ? arr : []).forEach(function (x) { var m = typeof x === 'string' && /^B-(\w+)$/.exec(x); if (m && TB.indexOf(m[1]) >= 0 && tw.indexOf(m[1]) < 0) tw.push(m[1]); });
+    P.top = tw.concat(TB.filter(function (i) { return tw.indexOf(i) < 0; })); pnTopApply();
     var want = { g: [], s: [] }, by = {}; PD_GROUPS.forEach(function (g) { by[g.id] = g; });
     (Array.isArray(arr) ? arr : []).forEach(function (x) { var m = typeof x === 'string' && /^([GS])-(.+)$/.exec(x); if (!m) return; var g = by[m[2]]; if (!g || (m[1] === 'S') !== !!g.sp) return; var k = g.sp ? 's' : 'g'; if (want[k].indexOf(g.id) < 0) want[k].push(g.id); });
     var seq = []; [false, true].forEach(function (sp) { var k = sp ? 's' : 'g', base = P.base.filter(function (id) { return by[id] && !!by[id].sp === sp; }); want[k].concat(base.filter(function (id) { return want[k].indexOf(id) < 0; })).forEach(function (id) { seq.push(by[id]); }); });
     PD_GROUPS.length = 0; seq.forEach(function (g) { PD_GROUPS.push(g); });
   }
-  function pnReorder(cards, tiles) {
+  function pnReorder(cards, tiles, tops) {
     var P = pnSt(); if (!P.base) P.base = PD_GROUPS.map(function (g) { return g.id; });
     var arr = []; cards.forEach(function (id) { arr.push('G-' + id); }); tiles.forEach(function (id) { arr.push('S-' + id); });
     var keep = []; PD_GROUPS.forEach(function (g) { var l = g.sp ? tiles : cards; if (l.indexOf(g.id) < 0) keep.push((g.sp ? 'S-' : 'G-') + g.id); });
+    (tops || P.top || []).forEach(function (k) { arr.push('B-' + k); });
     pnOrder(arr.concat(keep));
   }
   function pnApply(arr) {
@@ -2087,7 +2095,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     PD_GROUPS.forEach(function (g) { lay[g.id] = []; });
     (Array.isArray(arr) ? arr : []).forEach(function (x) {
       if (typeof x !== 'string') return;
-      if (x.indexOf('S-') === 0) { cur = null; return; }
+      if (x.indexOf('S-') === 0 || x.indexOf('B-') === 0) { cur = null; return; }
       if (x.indexOf('G-') === 0) { var gid = x.slice(2), g = PD_GROUPS.filter(function (y) { return y.id === gid && !y.sp; })[0]; cur = g ? g.id : null; return; }
       if (cur && valid[x] && !put[x] && !PD_GROUPS.filter(function (y) { return y.id === valid[x]; })[0].sp) { lay[cur].push(x); put[x] = 1; }
     });
@@ -2097,7 +2105,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       g.tabs = lay[g.id].concat(rest);
     });
   }
-  function pnFlat() { var out = []; PD_GROUPS.forEach(function (g) { if (g.sp) { out.push('S-' + g.id); return; } out.push('G-' + g.id); g.tabs.forEach(function (t) { out.push(t); }); }); return out; }
+  function pnFlat() { var out = []; (pnSt().top || []).forEach(function (k) { out.push('B-' + k); }); PD_GROUPS.forEach(function (g) { if (g.sp) { out.push('S-' + g.id); return; } out.push('G-' + g.id); g.tabs.forEach(function (t) { out.push(t); }); }); return out; }
   function pnSay(t, ok) { var e = $('pnMsg'); if (!e) return; e.textContent = t || ''; e.style.color = ok ? '#15803d' : '#b91c1c'; clearTimeout(pnSay.t); if (t) pnSay.t = setTimeout(function () { e.textContent = ''; }, 3500); }
   function pnSave(reset) {
     return api('menuOrderSave', { request: { order: reset ? [] : pnFlat() } }).then(function (j) { CFG.menuOrder = (j && j.order) || []; pnSay(L('اتحفظ للكل', 'Saved for everyone'), true); })
@@ -2149,6 +2157,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (!sup && pnSt().on) { pnSt().on = false; }
     var on = sup && pnSt().on;
     tb.classList.toggle('hidden', !state.token); $('pnEdit').classList.toggle('hidden', !sup); $('pnEdit').textContent = on ? '\u2713 ' + L('تم', 'Done') : '\u21C5 ' + L('ترتيب', 'Arrange'); $('pnReset').textContent = L('الترتيب الأصلي', 'Reset order'); $('pnEdit').classList.toggle('on', on); $('pnReset').classList.toggle('hidden', !on);
+    [['pdDay', 'day'], ['pdCal', 'cal'], ['dashPunch', 'punch']].forEach(function (p) { var e = $(p[0]); if (!e) return; e.classList.add('pn-top'); e.setAttribute('data-pnb', p[1]); e.classList.toggle('pn-edt', !!on); });
     grid.classList.toggle('pn-ed', !!on); if (!on) { var spo = $('pdSpecial'); if (spo) spo.classList.remove('pn-ed2'); }
     if (on) { /* every list open, the rows become draggable and stop opening their screens */
       grid.querySelectorAll('.pd-card').forEach(function (c) { c.classList.add('open'); if (!c.querySelector('.pn-gh')) { var gh = document.createElement('span'); gh.className = 'pn-gh'; gh.textContent = '\u22EE\u22EE'; gh.title = L('اسحب الكارت لتغيير مكانه', 'Drag the card to move it'); c.insertBefore(gh, c.firstChild); } });
@@ -2163,12 +2172,15 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var GD = null, rtl = function () { return (document.documentElement.getAttribute('dir') || document.dir || getComputedStyle(document.documentElement).direction) === 'rtl'; };
     document.addEventListener('pointerdown', function (ev) {
       if (ev.pointerType === 'mouse' && ev.button !== 0) return;
-      var h = ev.target && ev.target.closest && ev.target.closest('.pn-gh'); if (!h) return; var it = h.closest('#pdGrid .pd-card, #pdSpecial .pd-sp'); if (!it || !it.parentNode) return;
+      var h = ev.target && ev.target.closest && ev.target.closest('.pn-gh'), it = null;
+      if (h) it = h.closest('#pdGrid .pd-card, #pdSpecial .pd-sp');
+      else { var tp = ev.target; if (tp && tp.classList && tp.classList.contains('pn-edt')) { var r0 = tp.getBoundingClientRect(), rl = rtl(), dx = rl ? ev.clientX - r0.left : r0.right - ev.clientX; if (dx >= 0 && dx <= 52 && ev.clientY - r0.top >= 0 && ev.clientY - r0.top <= 52) { it = tp; h = tp; } } }
+      if (!it || !it.parentNode) return;
       ev.preventDefault(); ev.stopPropagation(); GD = { it: it, box: it.parentNode, id: ev.pointerId }; it.classList.add('pn-drag'); try { h.setPointerCapture(ev.pointerId); } catch (e) {}
     }, true);
     document.addEventListener('pointermove', function (ev) {
       var d = GD; if (!d || ev.pointerId !== d.id) return; if (ev.cancelable) ev.preventDefault();
-      var el = document.elementFromPoint(ev.clientX, ev.clientY), t = el && el.closest && el.closest(d.it.classList.contains('pd-card') ? '#pdGrid .pd-card' : '#pdSpecial .pd-sp');
+      var el = document.elementFromPoint(ev.clientX, ev.clientY), t = el && el.closest && el.closest(d.it.classList.contains('pd-card') ? '#pdGrid .pd-card' : d.it.classList.contains('pn-top') ? '.pn-top' : '#pdSpecial .pd-sp');
       if (!t || t === d.it || t.parentNode !== d.box) return;
       var rc = t.getBoundingClientRect(), gr = d.it.getBoundingClientRect(), same = Math.abs((rc.top + rc.height / 2) - (gr.top + gr.height / 2)) < Math.min(rc.height, gr.height) / 2,
         after = same ? (rtl() ? rc.left < gr.left : rc.left > gr.left) : rc.top > gr.top;
@@ -2178,10 +2190,11 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var end = function (ev) {
       var d = GD; if (!d || (ev && ev.pointerId !== d.id)) return; GD = null; d.it.classList.remove('pn-drag');
       var cards = [].map.call(document.querySelectorAll('#pdGrid .pd-card [data-pdtg]'), function (b) { return b.getAttribute('data-pdtg'); }), tiles = [].map.call(document.querySelectorAll('#pdSpecial .pd-sp[data-pnsp]'), function (t) { return t.getAttribute('data-pnsp'); });
-      pnReorder(cards, tiles); pnSave(false); try { pdRender(); } catch (e) {}
+      var tops = [].map.call(document.querySelectorAll('[data-pane="dash"] .pn-top'), function (e) { return e.getAttribute('data-pnb'); });
+      pnReorder(cards, tiles, tops); pnSave(false); try { pdRender(); } catch (e) {}
     };
     document.addEventListener('pointerup', end, true); document.addEventListener('pointercancel', end, true);
-    var st = document.createElement('style'); st.textContent = '.pn-gh{position:absolute;top:12px;inset-inline-end:56px;z-index:6;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:9px;background:rgba(125,125,125,.2);border:1px solid rgba(125,125,125,.3);color:inherit;font-weight:800;letter-spacing:-2px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}#pdGrid.pn-ed .pd-card,#pdSpecial.pn-ed2 .pd-sp{position:relative}#pdSpecial.pn-ed2 .pd-sp .pn-gh{top:6px;inset-inline-end:6px;width:30px;height:30px}#pnBar2:has(> #pdFoldBar.hidden){display:none}'; document.head.appendChild(st);
+    var st = document.createElement('style'); st.textContent = '.pn-gh{position:absolute;top:12px;inset-inline-end:56px;z-index:6;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:9px;background:rgba(125,125,125,.2);border:1px solid rgba(125,125,125,.3);color:inherit;font-weight:800;letter-spacing:-2px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}#pdGrid.pn-ed .pd-card,#pdSpecial.pn-ed2 .pd-sp{position:relative}#pdSpecial.pn-ed2 .pd-sp .pn-gh{top:6px;inset-inline-end:6px;width:30px;height:30px}#pnBar2:has(> #pdFoldBar.hidden){display:none}.pn-edt{position:relative;outline:2px dashed rgba(125,125,125,.45);outline-offset:-2px;border-radius:12px}.pn-edt::before{content:"\\22EE\\22EE";position:absolute;top:8px;inset-inline-end:8px;z-index:6;width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:9px;background:rgba(125,125,125,.25);border:1px solid rgba(125,125,125,.35);font-weight:800;letter-spacing:-2px;cursor:grab;touch-action:none;user-select:none}.pn-top.pn-drag{opacity:.6}'; document.head.appendChild(st);
   })();
 
   /* ---- portal home: month calendar under "My day": colleagues' birthdays (day + month only, no year / age) and official holidays ---- */
