@@ -1100,6 +1100,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       <button data-tab="att" id="attTab" class="hidden"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18"/><path d="m9 15 2 2 4-4"/></svg></span><span class="bi"><span class="a">الحضور والانصراف</span><span class="e">Attendance</span></span></button>
       <button data-tab="team" id="teamTab" class="hidden"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="m9 13 2 2 4-4"/></svg></span><span class="bi"><span class="a">طلبات الفريق</span><span class="e">Team requests</span></span></button>
       <button data-tab="hr" id="hrTab" class="hidden"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/><path d="M12 22a10 10 0 1 0 0-20"/></svg></span><span class="bi"><span class="a">موافقات HR</span><span class="e">HR approvals</span></span></button>
+      <button data-tab="perm" id="permTab" class="hidden"></button>
       <button data-tab="sv" id="svTab"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h.01M9 16h.01M12 12h4M12 16h4"/></svg></span><span class="bi"><span class="a">الاستبيانات والاختبارات</span><span class="e">Surveys &amp; quizzes</span></span><span id="svBadge" class="tbadge hidden"></span></button>
       <button data-tab="fb"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span><span class="bi"><span class="a">شكاوي ومقترحات</span><span class="e">Complaints &amp; suggestions</span></span></button>
       <button data-tab="links"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="bi"><span class="a">روابط مفيدة</span><span class="e">Useful links</span></span></button>
@@ -1605,7 +1606,19 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <div id="hrMsg" style="margin-top:8px"></div>
         <div id="hrList"><p class="small">جاري التحميل... | Loading...</p></div>
       </div>
-      <div class="card hidden" id="apprCard">
+      <div class="card hidden" id="impCard">
+        <h2><span class="bi line"><span class="a">الدخول كـ موظف</span><span class="e">Enter as an employee</span></span> <span class="rolebadge roleTag"></span></h2>
+        <p class="small bi"><span class="a">افتح حساب أي موظف في تبويب جديد من غير الـ PIN بتاعه، عشان تشوف اللي بيشوفه أو تعمل طلب نيابة عنه. للأدمن بس. الجلسة ساعة واحدة، ومينفعش تغيّر الـ PIN أو الأجهزة، وكل اللي تعمله بيتسجل باسمك.</span><span class="e">Open any employee's account in a new tab without their PIN, to see what they see or act for them. Admin only. One hour session, no PIN or device changes, and everything you do is logged under your name.</span></p>
+        <label for="impEmp"><span class="bi"><span class="a">الموظف (اكتب الكود أو الاسم)</span><span class="e">Employee (type the code or name)</span></span></label>
+        <input id="impEmp" list="apprPeople" autocomplete="off"/>
+        <div id="impMsg" style="margin-top:8px"></div>
+        <div class="row2" style="margin-top:10px"><button id="impGo"><span class="bi"><span class="a">دخول كـ</span><span class="e">Enter as</span></span></button></div>
+      </div>
+    </div>
+
+    <!-- PERMISSIONS (admin) -->
+    <div data-pane="perm" class="hidden">
+      <div class="card" id="apprCard">
         <h2><span class="bi line"><span class="a">الصلاحيات</span><span class="e">Permissions</span></span> <span class="rolebadge roleTag"></span></h2>
         <p class="small bi"><span class="a">اختار مين يوافق على طلبات HR، وعلى أنهي أنواع وإدارات. للأدمن بس.</span><span class="e">Choose who may give HR's decision, for which request types and departments. Admin only.</span></p>
         <div id="apprMsg"></div>
@@ -1623,14 +1636,6 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <p class="small" id="apprScopeNote"></p>
         <div class="row2" style="margin-top:10px"><button id="apprSave"><span class="bi"><span class="a">حفظ الصلاحية</span><span class="e">Save permission</span></span></button>
         <button class="sec" id="apprClear"><span class="bi"><span class="a">مسح</span><span class="e">Clear</span></span></button></div>
-      </div>
-      <div class="card hidden" id="impCard">
-        <h2><span class="bi line"><span class="a">الدخول كـ موظف</span><span class="e">Enter as an employee</span></span> <span class="rolebadge roleTag"></span></h2>
-        <p class="small bi"><span class="a">افتح حساب أي موظف في تبويب جديد من غير الـ PIN بتاعه، عشان تشوف اللي بيشوفه أو تعمل طلب نيابة عنه. للأدمن بس. الجلسة ساعة واحدة، ومينفعش تغيّر الـ PIN أو الأجهزة، وكل اللي تعمله بيتسجل باسمك.</span><span class="e">Open any employee's account in a new tab without their PIN, to see what they see or act for them. Admin only. One hour session, no PIN or device changes, and everything you do is logged under your name.</span></p>
-        <label for="impEmp"><span class="bi"><span class="a">الموظف (اكتب الكود أو الاسم)</span><span class="e">Employee (type the code or name)</span></span></label>
-        <input id="impEmp" list="apprPeople" autocomplete="off"/>
-        <div id="impMsg" style="margin-top:8px"></div>
-        <div class="row2" style="margin-top:10px"><button id="impGo"><span class="bi"><span class="a">دخول كـ</span><span class="e">Enter as</span></span></button></div>
       </div>
     </div>
 
@@ -2364,6 +2369,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (name === 'staff') loadStaff();
     if (name === 'mgr') { loadMgr(); loadRequests(); }
     if (name === 'hr') loadHr();
+    if (name === 'perm') { if (state.manager && state.manager.isAdmin) loadAppr(); }
     if (name === 'fb') { loadFb(); if (state.manager && (state.manager.isAdmin || state.manager.canFb)) { $('fbTabCard').classList.remove('hidden'); loadFbAdm(); } }
     if (name === 'sv') { loadSurveys(); if (state.manager && (state.manager.isAdmin || state.manager.canSv)) { $('svTabCard').classList.remove('hidden'); loadSvAdm(); } }
     if (name === 'ros') { try { var rtc = $('rosTeamCard'); if (state.manager && state.manager.isManager) { if (rtc) rtc.classList.remove('hidden'); loadRoster(); } else if (rtc) rtc.classList.add('hidden'); } catch (e) {} if (!fresh('rm')) loadAttendance(); }
@@ -2373,7 +2379,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (name === 'new') loadTypes();
   }
 
-  var TAB_ICONS = {loan:'<path d="M12 2v20M17 6.5C17 4.6 14.8 3.5 12 3.5S7 4.6 7 6.5 9 9.5 12 10.5s5 1.6 5 4S14.8 20.5 12 20.5 7 19.4 7 17.5"/>',home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>',new:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/>',mine:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="M9 10h6M9 14h6M9 18h4"/>',salary:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',mgr:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/>',staff:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',team:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="m9 13 2 2 4-4"/>',hr:'<path d="M20 6 9 17l-5-5"/><path d="M12 22a10 10 0 1 0 0-20"/>',ros:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h3M14 13h3M7 17h3"/>',sv:'<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h.01M9 16h.01M12 12h4M12 16h4"/>',fb:'<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>'};
+  var TAB_ICONS = {perm:'<path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6z"/><circle cx="12" cy="11" r="2"/><path d="M12 13v3"/>',loan:'<path d="M12 2v20M17 6.5C17 4.6 14.8 3.5 12 3.5S7 4.6 7 6.5 9 9.5 12 10.5s5 1.6 5 4S14.8 20.5 12 20.5 7 19.4 7 17.5"/>',home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>',new:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/>',mine:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="M9 10h6M9 14h6M9 18h4"/>',salary:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',mgr:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/>',staff:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',team:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="m9 13 2 2 4-4"/>',hr:'<path d="M20 6 9 17l-5-5"/><path d="M12 22a10 10 0 1 0 0-20"/>',ros:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h3M14 13h3M7 17h3"/>',sv:'<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h.01M9 16h.01M12 12h4M12 16h4"/>',fb:'<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>'};
   function tabIco(k) { return '<span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (TAB_ICONS[k] || '') + '</svg></span>'; }
   function applyManagerTab() {
     var m = state.manager;
@@ -2388,6 +2394,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var tc = $('rosTeamCard'); if (tc) tc.classList.toggle('hidden', !(m && m.isManager));
     $('hrTab').classList.toggle('hidden', !(m && m.isApprover));
     $('hrTab').innerHTML = tabIco('hr') + bi('موافقات HR' + (m && m.hrPending ? ' (' + m.hrPending + ')' : ''), 'HR approvals' + (m && m.hrPending ? ' (' + m.hrPending + ')' : ''));
+    var pt = $('permTab'); if (pt) { pt.classList.toggle('hidden', !(m && m.isAdmin)); pt.innerHTML = tabIco('perm') + bi('الصلاحيات', 'Permissions'); }
     $('mgrTab').innerHTML = tabIco('mgr') + bi('طلبات الإدارة', 'Management requests');
     $('staffTab').innerHTML = tabIco('staff') + bi('فريقي' + (m && m.mgrPending ? ' (' + m.mgrPending + ')' : ''), 'My team' + (m && m.mgrPending ? ' (' + m.mgrPending + ')' : ''));
     tab.innerHTML = tabIco('team') + bi('طلبات الفريق' + (m && m.pending ? ' (' + m.pending + ')' : ''), 'Team requests' + (m && m.pending ? ' (' + m.pending + ')' : ''));
@@ -3924,12 +3931,11 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     api('hrInbox').then(function (j) { state.hrData = j; renderHr(); })
       .catch(function (e) { if (!handleError(e)) $('hrList').innerHTML = errHtml(e); });
     var adm = state.manager && state.manager.isAdmin;
-    $('apprCard').classList.toggle('hidden', !adm);
     $('impCard').classList.toggle('hidden', !adm);
     var cfb = state.manager && (state.manager.isAdmin || state.manager.canFb), csv = state.manager && (state.manager.isAdmin || state.manager.canSv);
     $('fbTabCard').classList.toggle('hidden', !cfb);
     $('svTabCard').classList.toggle('hidden', !csv);
-    if (adm) loadAppr();
+    if (adm) loadAppr();   /* also fills the people list used by "Enter as an employee" */
   }
   $('hrFilter').addEventListener('change', renderHr);
 
@@ -5481,7 +5487,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     { id: 'me', ar: 'حسابي', en: 'My account', c: '#0EA5E9', ic: '<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/>', tabs: ['home', 'salary', 'loan', 'docs'] },
     { id: 'req', ar: 'الطلبات', en: 'Requests', c: '#16A34A', ic: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="M9 12h6M12 9v6"/>', tabs: ['new', 'mine'] },
     { id: 'time', ar: 'جداول العمل', en: 'Work schedules', c: '#F59E0B', ic: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>', tabs: ['att', 'ros'] },
-    { id: 'mgr', ar: 'الإدارة والموافقات', en: 'Management & approvals', c: '#7C3AED', ic: '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/>', tabs: ['team', 'staff', 'mgr', 'hr'] },
+    { id: 'mgr', ar: 'الإدارة والموافقات', en: 'Management & approvals', c: '#7C3AED', ic: '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/>', tabs: ['team', 'staff', 'mgr', 'hr', 'perm'] },
     { id: 'bio', ar: 'البصمة / Face ID', en: 'Fingerprint / Face ID', c: '#4F46E5', ic2: '<path d="M3 8V6a3 3 0 0 1 3-3h2"/><path d="M16 3h2a3 3 0 0 1 3 3v2"/><path d="M21 16v2a3 3 0 0 1-3 3h-2"/><path d="M8 21H6a3 3 0 0 1-3-3v-2"/><path d="M9 9v1.5M15 9v1.5"/><path d="M12 9v4h-1"/><path d="M9 15.5c.8.8 1.8 1.2 3 1.2s2.2-.4 3-1.2"/>', ic: '<path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" /><path d="M14 13.12c0 2.38 0 6.38-1 8.88" /><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" /><path d="M2 12a10 10 0 0 1 18-6" /><path d="M2 16h.01" /><path d="M21.8 16c.2-2 .131-5.354 0-6" /><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" /><path d="M8.65 22c.21-.66.45-1.32.57-2" /><path d="M9 6.8a6 6 0 0 1 9 5.2v2" />', tabs: ['bio'], sp: 1, g2: 'linear-gradient(135deg,#E8E6FA,#E3ECF9)', fg: '#4338CA' },
     { id: 'talk', ar: 'الاستبيانات', en: 'Surveys', c: '#D97706', ic: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>', tabs: ['sv'], sp: 1, g2: 'linear-gradient(135deg,#FEF3C7,#FDE68A)', fg: '#92400E' },
     { id: 'fbk', ar: 'شكاوي ومقترحات', en: 'Complaints & suggestions', c: '#DB2777', ic: '<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>', tabs: ['fb'], sp: 1, g2: 'linear-gradient(135deg,#FCE7F3,#FFE4E6)', fg: '#BE185D' },
