@@ -676,6 +676,19 @@ html[data-theme="dark"] #thModal .tbx{background:#1c1c1c}
 .tl .bub{margin-top:4px;background:#f1f5f9;border-radius:8px;padding:7px 10px;font-size:13px;white-space:pre-wrap;word-break:break-word}
 .tl .bub.me{background:#e0f2fe}
 html[data-theme="dark"] .tl .bub{background:#262b31}html[data-theme="dark"] .tl .bub.me{background:#14303f}
+.lvpage .lvc{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;background:var(--card);box-shadow:0 2px 8px rgba(31,56,100,.07);border-top:4px solid var(--navy)}
+.lvpage .lvc-bal{border-top-color:#16A34A}.lvpage #compCard{border-top-color:#7C3AED}.lvpage .lvc:nth-of-type(n+3){border-top-color:#0EA5E9}
+.lvpage .lvh{margin:0 0 10px;font-size:16px;color:var(--navy)}
+.lvpage .grid{grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
+.lvpage .stat{border-radius:12px;border:0;background:#eff6ff}.lvpage .stat b{font-size:24px}
+.lvpage .stat:has(#lvTaken){background:#fff7ed}.lvpage .stat:has(#lvTaken) b{color:#c2410c}
+.lvpage .stat:has(#lvPend){background:#fefce8}.lvpage .stat:has(#lvPend) b{color:#a16207}
+.lvpage .stat:has(#lvBal){background:#f0fdf4}.lvpage .stat:has(#lvBal) b{color:#15803d}
+.lvpage .stat:has(#lvCas){background:#faf5ff}.lvpage .stat:has(#lvCas) b{color:#7e22ce}
+.lvpage #compCard .stat{background:#faf5ff}
+html[data-theme="dark"] .lvpage .stat{background:#1b2430}html[data-theme="dark"] .lvpage .lvc{box-shadow:none}
+.mrx{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;padding:8px;border:1px solid var(--line);border-radius:8px}
+.mrx input[type=search]{flex:1 1 160px;min-width:140px}.mrx select{width:auto;flex:0 1 auto}
 .ibx{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;padding:8px;border:1px solid var(--line);border-radius:8px}
 .ibx input[type=search]{flex:1 1 160px;min-width:140px}
 .ibx select{width:auto;flex:0 1 auto}
@@ -1098,6 +1111,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       <button data-tab="staff" id="staffTab" class="hidden"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span><span class="bi"><span class="a">فريقي</span><span class="e">My team</span></span></button>
       <button data-tab="ros" id="rosTab" class="hidden"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h3M14 13h3M7 17h3"/></svg></span><span class="bi"><span class="a">جدول العمل</span><span class="e">Work schedule</span></span></button>
       <button data-tab="att" id="attTab" class="hidden"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18"/><path d="m9 15 2 2 4-4"/></svg></span><span class="bi"><span class="a">الحضور والانصراف</span><span class="e">Attendance</span></span></button>
+      <button data-tab="lv" id="lvTab" class="hidden"></button>
       <button data-tab="team" id="teamTab" class="hidden"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="m9 13 2 2 4-4"/></svg></span><span class="bi"><span class="a">طلبات الفريق</span><span class="e">Team requests</span></span></button>
       <button data-tab="hr" id="hrTab" class="hidden"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/><path d="M12 22a10 10 0 1 0 0-20"/></svg></span><span class="bi"><span class="a">موافقات HR</span><span class="e">HR approvals</span></span></button>
       <button data-tab="perm" id="permTab" class="hidden"></button>
@@ -1211,9 +1225,10 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 
         <h2><span class="bi line"><span class="a">جدول الحضور الشهري</span><span class="e">Monthly attendance</span></span></h2>
         <div id="monBox"><p class="small">جاري التحميل... | Loading...</p></div>
-
-
-        <h2 style="margin-top:18px"><span class="bi line"><span class="a">رصيد الإجازات السنوية</span><span class="e">Annual leave balance</span></span></h2>
+      </div>
+      <div class="card hidden lvpage" data-ppane="l" data-att="2">
+        <h2><span class="bi line"><span class="a">الأجازات والمأموريات</span><span class="e">Leaves &amp; missions</span></span></h2>
+        <div class="lvc lvc-bal"><h3 class="lvh"><span class="bi"><span class="a">🌴 رصيد الإجازات السنوية</span><span class="e">🌴 Annual leave balance</span></span></h3>
         <div class="grid">
           <div class="stat"><b id="lvEnt">0</b><span class="bi"><span class="a">المستحق</span><span class="e">Entitled</span></span></div>
           <div class="stat"><b id="lvTaken">0</b><span class="bi"><span class="a">المستخدم</span><span class="e">Used</span></span></div>
@@ -1224,8 +1239,9 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <p class="small" style="margin-top:6px"><span class="bi"><span class="a">العارضة بتتخصم من الرصيد السنوي: يومين بالكتير في المرة و7 أيام في السنة.</span><span class="e">Casual leave comes out of the annual balance: at most 2 days at a time and 7 days a year.</span></span></p>
         <p class="small hidden" id="lvAsOf" style="margin-top:4px"></p>
 
-        <div id="compCard" class="hidden">
-          <h2 style="margin-top:18px"><span class="bi line"><span class="a">رصيد الأيام التعويضية</span><span class="e">Compensatory days balance</span></span></h2>
+        </div>
+        <div id="compCard" class="lvc hidden">
+          <h3 class="lvh"><span class="bi"><span class="a">رصيد الأيام التعويضية</span><span class="e">Compensatory days balance</span></span></h3>
           <div class="grid">
             <div class="stat"><b id="cpBal">0</b><span class="bi"><span class="a">الرصيد المحسوب</span><span class="e">Calculated balance</span></span></div>
             <div class="stat"><b id="cpUsed">0</b><span class="bi"><span class="a">اتاخد بعد الحساب</span><span class="e">Taken since</span></span></div>
@@ -1235,11 +1251,10 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
           <div class="small" id="cpNote" style="margin-top:6px"></div>
         </div>
 
-        <h2 style="margin-top:18px"><span class="bi line"><span class="a">الإجازات والمأموريات المسجّلة</span><span class="e">Recorded leave &amp; missions</span></span></h2>
-        <div id="attBox"></div>
-
-        <h2 style="margin-top:18px"><span class="bi line"><span class="a">الإجازات المعتمدة من البوابة</span><span class="e">Leave approved through the portal</span></span></h2>
-        <div id="leaveHist"><p class="small">جاري التحميل... | Loading...</p></div>
+        <div class="lvc"><h3 class="lvh"><span class="bi"><span class="a">📋 الإجازات والمأموريات المسجّلة</span><span class="e">📋 Recorded leave &amp; missions</span></span></h3>
+          <div id="attBox"></div></div>
+        <div class="lvc"><h3 class="lvh"><span class="bi"><span class="a">✅ الإجازات المعتمدة من البوابة</span><span class="e">✅ Leave approved through the portal</span></span></h3>
+          <div id="leaveHist"><p class="small">جاري التحميل... | Loading...</p></div></div>
       </div>
     </div>
 
@@ -1363,6 +1378,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 
     <!-- MONTHLY WORK SCHEDULES (managers) -->
     <div data-pane="att" class="hidden"><div id="attHost"></div></div>
+    <div data-pane="lv" class="hidden"><div id="lvHost"></div></div>
     <div data-pane="ros" class="hidden">
       <div class="card" id="rosMineCard">
         <h2><span class="bi line"><span class="a">جدول عملي</span><span class="e">My work schedule</span></span></h2>
@@ -2375,13 +2391,13 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (name === 'fb') { loadFb(); if (state.manager && (state.manager.isAdmin || state.manager.canFb)) { $('fbTabCard').classList.remove('hidden'); loadFbAdm(); } }
     if (name === 'sv') { loadSurveys(); if (state.manager && (state.manager.isAdmin || state.manager.canSv)) { $('svTabCard').classList.remove('hidden'); loadSvAdm(); } }
     if (name === 'ros') { try { var rtc = $('rosTeamCard'); if (state.manager && state.manager.isManager) { if (rtc) rtc.classList.remove('hidden'); loadRoster(); } else if (rtc) rtc.classList.add('hidden'); } catch (e) {} if (!fresh('rm')) loadAttendance(); }
-    if (name === 'att') { try { attMount(true); } catch (e) {} if (!fresh('pl')) { loadAttendance(); loadLeaveHist(); } }
+    if (name === 'att' || name === 'lv') { try { attMount(true); } catch (e) {} if (!fresh('pl')) { loadAttendance(); loadLeaveHist(); } }
     if (name === 'bio') { try { renderBio(); } catch (e) {} }
     if (state.token && (force || Date.now() - (state.notesAt || 0) > 45000)) loadNotes();
     if (name === 'new') loadTypes();
   }
 
-  var TAB_ICONS = {perm:'<path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6z"/><circle cx="12" cy="11" r="2"/><path d="M12 13v3"/>',loan:'<path d="M12 2v20M17 6.5C17 4.6 14.8 3.5 12 3.5S7 4.6 7 6.5 9 9.5 12 10.5s5 1.6 5 4S14.8 20.5 12 20.5 7 19.4 7 17.5"/>',home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>',new:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/>',mine:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="M9 10h6M9 14h6M9 18h4"/>',salary:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',mgr:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/>',staff:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',team:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="m9 13 2 2 4-4"/>',hr:'<path d="M20 6 9 17l-5-5"/><path d="M12 22a10 10 0 1 0 0-20"/>',ros:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h3M14 13h3M7 17h3"/>',sv:'<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h.01M9 16h.01M12 12h4M12 16h4"/>',fb:'<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>'};
+  var TAB_ICONS = {lv:'<path d="M8 2v4M16 2v4"/><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M9 15l2 2 4-4"/>',perm:'<path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6z"/><circle cx="12" cy="11" r="2"/><path d="M12 13v3"/>',loan:'<path d="M12 2v20M17 6.5C17 4.6 14.8 3.5 12 3.5S7 4.6 7 6.5 9 9.5 12 10.5s5 1.6 5 4S14.8 20.5 12 20.5 7 19.4 7 17.5"/>',home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>',new:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/>',mine:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="M9 10h6M9 14h6M9 18h4"/>',salary:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',mgr:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/>',staff:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',team:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="m9 13 2 2 4-4"/>',hr:'<path d="M20 6 9 17l-5-5"/><path d="M12 22a10 10 0 1 0 0-20"/>',ros:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h3M14 13h3M7 17h3"/>',sv:'<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h.01M9 16h.01M12 12h4M12 16h4"/>',fb:'<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>'};
   function tabIco(k) { return '<span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (TAB_ICONS[k] || '') + '</svg></span>'; }
   function applyManagerTab() {
     var m = state.manager;
@@ -2393,6 +2409,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     $('mgrTab').classList.toggle('hidden', !(m && (m.isManager ? !(isOff('Hiring') && isOff('Overtime')) : (m.ohs && !isOff('Action')))));   /* the OHS team gets the form too, for penalties only */
     $('rosTab').classList.toggle('hidden', !state.token || isOff('Roster'));
     var at = $('attTab'); if (at) at.classList.toggle('hidden', !state.token);
+    var lt2 = $('lvTab'); if (lt2) { lt2.classList.toggle('hidden', !state.token); lt2.innerHTML = tabIco('lv') + bi('الأجازات والمأموريات', 'Leaves & missions'); }
     var tc = $('rosTeamCard'); if (tc) tc.classList.toggle('hidden', !(m && m.isManager));
     $('hrTab').classList.toggle('hidden', !(m && m.isApprover));
     $('hrTab').innerHTML = tabIco('hr') + bi('موافقات HR' + (m && m.hrPending ? ' (' + m.hrPending + ')' : ''), 'HR approvals' + (m && m.hrPending ? ' (' + m.hrPending + ')' : ''));
@@ -2434,9 +2451,9 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   }
 
   function attMount(host) {
-    var c = document.querySelector('.card[data-att]'); if (!c) return;
-    if (host) { var h = $('attHost'); c.removeAttribute('data-ppane'); c.classList.remove('hidden'); if (h && c.parentNode !== h) h.appendChild(c); }
-    else { var pa = document.querySelector('[data-ppane="a"]'); c.setAttribute('data-ppane', 'l'); if (pa && pa.parentNode && c.parentNode !== pa.parentNode) pa.parentNode.insertBefore(c, pa.nextSibling); }
+    var cs = document.querySelectorAll('.card[data-att]'); if (!cs.length) return;
+    if (host) { cs.forEach(function (c) { var h = $(c.getAttribute('data-att') === '2' ? 'lvHost' : 'attHost'); c.removeAttribute('data-ppane'); c.classList.remove('hidden'); if (h && c.parentNode !== h) h.appendChild(c); }); }
+    else { var pa = document.querySelector('[data-ppane="a"]'), prev = pa; cs.forEach(function (c) { c.setAttribute('data-ppane', 'l'); if (pa && pa.parentNode && c.parentNode !== pa.parentNode) pa.parentNode.insertBefore(c, prev.nextSibling); prev = c; }); }
   }
   function selectPTab(name, force) {
     if (name === 'l' && !state.viewCode) { selectTab('att'); return; }
@@ -4982,11 +4999,34 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         mine = all.filter(function (x) { return x.src === 'Requests'; }), mg = all.filter(function (x) { return x.src !== 'Requests'; });
       $('reqList').innerHTML = mine.length ? mine.map(card).join('') : '<p class="small">' + biText('مفيش طلبات لسه. | No requests yet.') + '</p>';
       var ml = $('mgrReqList'), mc = $('mgrReqCnt'); if (mc) mc.textContent = mg.length ? String(mg.length) : '';
-      if (ml) ml.innerHTML = mg.length ? mg.map(card).join('') : '<p class="small">' + biText('مفيش طلبات إدارية لسه. | No management requests yet.') + '</p>';
+      state.mgrMineAll = mg.map(function (x) {
+        var r = x.r, k = x.src === 'Rosters' ? ({ Pending: 'other', Approved: 'ok', Rejected: 'no', Withdrawn: 'wd' }[r.Status] || 'other') : ibSt(r.Stage, false),
+          ty = x.src === 'Rosters' ? L('جدول عمل', 'Work schedule') : apprTypeName(r.Kind || r.Type);
+        return { k: k, ty: ty, html: card(x) };
+      });
+      mgrFilterRender();
     }).catch(function (e) {
       if (!handleError(e)) { $('reqList').innerHTML = errHtml(e); if ($('mgrReqList')) $('mgrReqList').innerHTML = errHtml(e); }
     });
   }
+  var MRF = { q: '', st: '', ty: '' };
+  function mgrFilterRender() {
+    var ml = $('mgrReqList'); if (!ml) return; var all = state.mgrMineAll || [];
+    if (!all.length) { ml.innerHTML = '<p class="small">' + biText('مفيش طلبات إدارية لسه. | No management requests yet.') + '</p>'; return; }
+    var STL = { other: ['تحت المراجعة', 'Under review'], ok: ['تمت الموافقة', 'Approved'], no: ['مرفوض', 'Rejected'], wd: ['مسحوب', 'Withdrawn'] }, seen = {}, tys = {};
+    all.forEach(function (x) { seen[x.k] = 1; tys[x.ty] = 1; });
+    var stOpts = ['other', 'ok', 'no', 'wd'].filter(function (k) { return seen[k]; }).map(function (k) { return '<option value="' + k + '"' + (MRF.st === k ? ' selected' : '') + '>' + esc(L(STL[k][0], STL[k][1])) + '</option>'; }).join('');
+    var tyOpts = Object.keys(tys).sort().map(function (k) { return '<option value="' + esc(k) + '"' + (MRF.ty === k ? ' selected' : '') + '>' + esc(k) + '</option>'; }).join('');
+    var q = MRF.q.toLowerCase(), rows = all.filter(function (x) { return (!MRF.st || x.k === MRF.st) && (!MRF.ty || x.ty === MRF.ty) && (!q || x.html.replace(/<[^>]*>/g, ' ').toLowerCase().indexOf(q) >= 0); });
+    var keepFocus = document.activeElement && document.activeElement.hasAttribute && document.activeElement.hasAttribute('data-mrq');
+    ml.innerHTML = '<div class="mrx"><input type="search" data-mrq placeholder="' + esc(L('بحث في طلباتي الإدارية…', 'Search my management requests…')) + '" value="' + esc(MRF.q) + '">' +
+      '<select data-mrst><option value="">' + esc(L('كل الحالات', 'All statuses')) + '</option>' + stOpts + '</select>' +
+      (Object.keys(tys).length > 1 ? '<select data-mrty><option value="">' + esc(L('كل الأنواع', 'All types')) + '</option>' + tyOpts + '</select>' : '') + '</div>' +
+      (rows.length ? rows.map(function (x) { return x.html; }).join('') : '<p class="small">' + biText('مفيش نتيجة للفلتر ده. | Nothing matches this filter.') + '</p>');
+    if (keepFocus) { var qi = ml.querySelector('[data-mrq]'); if (qi) { qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length); } }
+  }
+  document.addEventListener('input', function (ev) { if (ev.target.hasAttribute && ev.target.hasAttribute('data-mrq')) { MRF.q = ev.target.value; mgrFilterRender(); } });
+  document.addEventListener('change', function (ev) { var t = ev.target; if (!t.hasAttribute) return; if (t.hasAttribute('data-mrst')) { MRF.st = t.value; mgrFilterRender(); } else if (t.hasAttribute('data-mrty')) { MRF.ty = t.value; mgrFilterRender(); } });
   function reqListClick(ev) {
     var root = ev.currentTarget, mEl = root.id === 'mgrReqList' ? $('mgrReqMsg') : $('reqMsg');
     var b = ev.target.closest('button'); if (!b) return;
@@ -5507,7 +5547,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   var PD_GROUPS = [
     { id: 'me', ar: 'حسابي', en: 'My account', c: '#0EA5E9', ic: '<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/>', tabs: ['home', 'salary', 'loan', 'docs'] },
     { id: 'req', ar: 'الطلبات', en: 'Requests', c: '#16A34A', ic: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="M9 12h6M12 9v6"/>', tabs: ['new', 'mine'] },
-    { id: 'time', ar: 'جداول العمل', en: 'Work schedules', c: '#F59E0B', ic: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>', tabs: ['att', 'ros'] },
+    { id: 'time', ar: 'جداول العمل', en: 'Work schedules', c: '#F59E0B', ic: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>', tabs: ['att', 'lv', 'ros'] },
     { id: 'mgr', ar: 'الإدارة والموافقات', en: 'Management & approvals', c: '#7C3AED', ic: '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/>', tabs: ['team', 'staff', 'mgr', 'hr', 'perm'] },
     { id: 'bio', ar: 'البصمة / Face ID', en: 'Fingerprint / Face ID', c: '#4F46E5', ic2: '<path d="M3 8V6a3 3 0 0 1 3-3h2"/><path d="M16 3h2a3 3 0 0 1 3 3v2"/><path d="M21 16v2a3 3 0 0 1-3 3h-2"/><path d="M8 21H6a3 3 0 0 1-3-3v-2"/><path d="M9 9v1.5M15 9v1.5"/><path d="M12 9v4h-1"/><path d="M9 15.5c.8.8 1.8 1.2 3 1.2s2.2-.4 3-1.2"/>', ic: '<path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" /><path d="M14 13.12c0 2.38 0 6.38-1 8.88" /><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" /><path d="M2 12a10 10 0 0 1 18-6" /><path d="M2 16h.01" /><path d="M21.8 16c.2-2 .131-5.354 0-6" /><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" /><path d="M8.65 22c.21-.66.45-1.32.57-2" /><path d="M9 6.8a6 6 0 0 1 9 5.2v2" />', tabs: ['bio'], sp: 1, g2: 'linear-gradient(135deg,#E8E6FA,#E3ECF9)', fg: '#4338CA' },
     { id: 'talk', ar: 'الاستبيانات', en: 'Surveys', c: '#D97706', ic: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>', tabs: ['sv'], sp: 1, g2: 'linear-gradient(135deg,#FEF3C7,#FDE68A)', fg: '#92400E' },
