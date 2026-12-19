@@ -1340,6 +1340,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       <div class="card">
         <h2><span class="bi line"><span class="a">فريقي</span><span class="e">My team</span></span></h2>
         <p class="small">اضغط على اسم الموظف لعرض بياناته (بدون الراتب، للاطلاع فقط). | Tap a name to view their data (no salary, read-only).</p>
+        <input type="search" id="staffQ" placeholder="بحث بالكود أو الاسم | Search by code or name" autocomplete="off" style="margin:6px 0 10px">
         <div id="staffList"><p class="small">جاري التحميل... | Loading...</p></div>
       </div>
       <div class="card" id="teamMsgCard">
@@ -1574,6 +1575,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     <div data-pane="team" class="hidden">
       <div class="card">
         <h2><span class="bi line"><span class="a">طلبات الفريق</span><span class="e">Team requests</span></span></h2>
+        <input type="search" id="teamQ" placeholder="بحث بالكود أو الاسم | Search by code or name" autocomplete="off" style="margin:6px 0 10px">
         <div id="teamMsg"></div>
         <div id="teamList"><p class="small">جاري التحميل... | Loading...</p></div>
       </div>
@@ -4474,6 +4476,20 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 
   /* ----- manager: view a direct report's pages (read-only, no salary) ----- */
 
+  /* search box over a list: by employee code or name (Arabic or English); rows carry data-q, or their header text */
+  function qNorm(t) { return String(t || '').toLowerCase().replace(/[\u064B-\u0652\u0640]/g, '').replace(/[\u0623\u0625\u0622]/g, '\u0627').replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647').trim(); }
+  function qFilter(inId, listId, sel) {
+    var q = qNorm($(inId).value), list = $(listId), any = false, rows = list.querySelectorAll(sel);
+    rows.forEach(function (el) {
+      var hay = qNorm(el.getAttribute('data-q') || ((el.querySelector('.top') || el).textContent));
+      var ok = !q || hay.indexOf(q) >= 0; el.style.display = ok ? '' : 'none'; if (ok) any = true;
+    });
+    var nm = list.querySelector('.qnone');
+    if (rows.length && q && !any) { if (!nm) { nm = document.createElement('p'); nm.className = 'small qnone'; nm.innerHTML = biText('مفيش نتيجة للبحث ده. | No match for this search.'); list.appendChild(nm); } }
+    else if (nm) nm.remove();
+  }
+  $('staffQ').addEventListener('input', function () { qFilter('staffQ', 'staffList', '.srow'); });
+  $('teamQ').addEventListener('input', function () { qFilter('teamQ', 'teamList', '.req'); });
   function loadStaff() {
     $('staffList').innerHTML = loadingHtml(); $('sInboxMsg').innerHTML = '';
     loadMgrLists();
@@ -4481,9 +4497,10 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       state.staffRows = j.rows || [];
       if (!j.rows.length) { $('staffList').innerHTML = '<p class="small">' + biText('مفيش موظفين تابعين ليك. | No direct reports.') + '</p>'; return; }
       $('staffList').innerHTML = j.rows.map(function (r) {
-        return '<div class="srow" data-view="' + esc(r.EmpCode) + '" data-nm="' + esc(pair(r.NameAr, r.NameEn)) + '"><div><b>' + esc(pair(r.NameAr, r.NameEn)) + '</b><div class="meta">' +
+        return '<div class="srow" data-view="' + esc(r.EmpCode) + '" data-nm="' + esc(pair(r.NameAr, r.NameEn)) + '" data-q="' + esc(r.EmpCode + ' ' + (r.NameAr || '') + ' ' + (r.NameEn || '')) + '"><div><b>' + esc(pair(r.NameAr, r.NameEn)) + '</b><div class="meta">' +
           esc(r.EmpCode + ' · ' + pair(r.PositionAr, r.Position)) + '</div></div><span>&#8249;</span></div>';
       }).join('');
+      qFilter('staffQ', 'staffList', '.srow');
     }).catch(function (e) { if (!handleError(e)) $('staffList').innerHTML = errHtml(e); });
   }
   $('staffList').addEventListener('click', function (ev) {
@@ -5020,6 +5037,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
                '<div class="meta">' + esc(typeLabel(r.Type) + ' - ' + subLabel(r.SubType) + ' · ' + whenText(r)) + '</div>' +
                '<div class="meta">' + esc(L('السبب', 'Reason')) + ': ' + esc(reasonText(r.Reason)) + '</div>' + attHtml(r) + stepsHtml(r) + thBtn('Requests', r.ReqID) + actions + '</div>';
       }).join('');
+      qFilter('teamQ', 'teamList', '.req');
     }).catch(function (e) {
       if (!handleError(e)) $('teamList').innerHTML = errHtml(e);
     });
