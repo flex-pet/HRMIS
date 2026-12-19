@@ -1619,7 +1619,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     <!-- PERMISSIONS (admin) -->
     <div data-pane="perm" class="hidden">
       <div class="card" id="apprCard">
-        <h2><span class="bi line"><span class="a">الصلاحيات</span><span class="e">Permissions</span></span> <span class="rolebadge roleTag"></span></h2>
+        <h2><span class="bi line"><span class="a">صلاحيات الموافقات</span><span class="e">Approval permissions</span></span> <span class="rolebadge roleTag"></span></h2>
         <p class="small bi"><span class="a">اختار مين يوافق على طلبات HR، وعلى أنهي أنواع وإدارات. للأدمن بس.</span><span class="e">Choose who may give HR's decision, for which request types and departments. Admin only.</span></p>
         <div id="apprMsg"></div>
         <div id="apprList"></div>
@@ -2394,7 +2394,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var tc = $('rosTeamCard'); if (tc) tc.classList.toggle('hidden', !(m && m.isManager));
     $('hrTab').classList.toggle('hidden', !(m && m.isApprover));
     $('hrTab').innerHTML = tabIco('hr') + bi('موافقات HR' + (m && m.hrPending ? ' (' + m.hrPending + ')' : ''), 'HR approvals' + (m && m.hrPending ? ' (' + m.hrPending + ')' : ''));
-    var pt = $('permTab'); if (pt) { pt.classList.toggle('hidden', !(m && m.isAdmin)); pt.innerHTML = tabIco('perm') + bi('الصلاحيات', 'Permissions'); }
+    var pt = $('permTab'); if (pt) { pt.classList.toggle('hidden', !(m && m.isAdmin)); pt.innerHTML = tabIco('perm') + bi('صلاحيات الموافقات', 'Approval permissions'); }
     $('mgrTab').innerHTML = tabIco('mgr') + bi('طلبات الإدارة', 'Management requests');
     $('staffTab').innerHTML = tabIco('staff') + bi('فريقي' + (m && m.mgrPending ? ' (' + m.mgrPending + ')' : ''), 'My team' + (m && m.mgrPending ? ' (' + m.mgrPending + ')' : ''));
     tab.innerHTML = tabIco('team') + bi('طلبات الفريق' + (m && m.pending ? ' (' + m.pending + ')' : ''), 'Team requests' + (m && m.pending ? ' (' + m.pending + ')' : ''));
