@@ -1419,11 +1419,6 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <button class="btn-block" id="aSend"><span class="bi"><span class="a">إرسال</span><span class="e">Send</span></span></button>
         <div id="aMsg"></div>
       </div>
-      <div class="card">
-        <h2><span class="bi line"><span class="a">للموافقة (من فريقي)</span><span class="e">To approve (from my team)</span></span></h2>
-        <div id="sInboxMsg"></div>
-        <div id="mInbox"><p class="small">جاري التحميل... | Loading...</p></div>
-      </div>
     </div>
 
     <!-- MONTHLY WORK SCHEDULES (managers) -->
@@ -1629,21 +1624,26 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <div id="mMsg"></div>
       </div>
       <div class="card" id="mgrReqCard">
-        <details id="mgrReqDet">
-          <summary style="cursor:pointer;font-weight:800;font-size:16px;color:var(--navy)"><span class="bi line"><span class="a">ملخص طلباتي الإدارية</span><span class="e">My management requests summary</span></span> <span class="badge b-new" id="mgrReqCnt"></span></summary>
+        <div id="mgrReqDet">
+          <h2><span class="bi line"><span class="a">حالة طلبات الإدارة</span><span class="e">Management requests status</span></span> <span class="badge b-new" id="mgrReqCnt"></span></h2>
           <p class="small">كل طلباتك الإدارية وطلبات جداول العمل بحالتها وتفاصيلها. | All your management and work-schedule requests with their status and details.</p>
           <div id="mgrReqMsg"></div>
           <div id="mgrReqList"><p class="small">جاري التحميل... | Loading...</p></div>
-        </details>
+        </div>
       </div>
     </div>
 
     <!-- TEAM (managers only) -->
     <div data-pane="team" class="hidden">
       <div class="card">
-        <h2><span class="bi line"><span class="a">طلبات الفريق</span><span class="e">Team requests</span></span></h2>
+        <h2 id="teamH"><span class="bi line"><span class="a">طلبات الفريق</span><span class="e">Team requests</span></span></h2>
         <div id="teamMsg"></div>
         <div id="teamList"><p class="small">جاري التحميل... | Loading...</p></div>
+      </div>
+      <div class="card" id="mInboxCard">
+        <h2><span class="bi line"><span class="a">للموافقة (من فريقي)</span><span class="e">To approve (from my team)</span></span></h2>
+        <div id="sInboxMsg"></div>
+        <div id="mInbox"><p class="small">جاري التحميل... | Loading...</p></div>
       </div>
       <div class="card hidden" id="delegCard">
         <h2><span class="bi line"><span class="a">التفويض</span><span class="e">Delegation</span></span></h2>
@@ -2437,7 +2437,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (name === 'loan') loadLoan();
     if (name === 'docs') loadDocs();
     if (name === 'cal') loadCal();
-    if (name === 'team') { loadTeam(); loadDeleg(); }
+    if (name === 'team') { loadTeam(); loadDeleg(); loadMgrLists(); }
     if (name === 'staff') loadStaff();
     if (name === 'mgr') { loadMgr(); loadRequests(); }
     if (name === 'hr') loadHr();
@@ -2540,7 +2540,10 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   }
   function rqApplyView(p) {
     var v = state.rqView[p];
-    if (p === 'team') { rqTeamFilter(); $('delegCard').classList.toggle('rq-off', v !== 'pending'); }
+    if (p === 'team') {
+      rqTeamFilter(); $('delegCard').classList.toggle('rq-off', v !== 'pending'); $('mInboxCard').classList.toggle('rq-off', v !== 'pending');
+      var th = $('teamH'); if (th) { var hl = v === 'pending' ? bi('طلبات الفريق', 'Team requests') : bi('حالة طلبات الفريق', 'Team requests status'); if (th.getAttribute('data-hl') !== hl) { th.setAttribute('data-hl', hl); th.innerHTML = hl.replace('<span class="bi">', '<span class="bi line">'); } }
+    }
     if (p === 'mgr') {
       if (state.mEditing) { state.rqView.mgr = v = 'new'; }
       var pane = document.querySelector('[data-pane="mgr"]'), nc = pane.querySelector(':scope > .card:not(#mgrReqCard)'), sc = $('mgrReqCard');
@@ -5283,7 +5286,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       all.forEach(function (x) { state.myReqs[x.src + '|' + x.r.ReqID] = x; });
       var card = function (x) { return x.src === 'Requests' ? reqCardHtml(x.r) : x.src === 'Rosters' ? rosMineCard(x.r) : mgrCard(x.r, false, reqActs(x.r, 'MgrRequests')); },
         mine = all.filter(function (x) { return x.src === 'Requests'; }), mg = all.filter(function (x) { return x.src !== 'Requests'; });
-      $('reqList').innerHTML = mine.length ? mine.map(card).join('') : '<p class="small">' + biText('مفيش طلبات لسه. | No requests yet.') + '</p>';
+      state.mineAll = mine.map(function (x) { return { k: ibSt(x.r.Stage, false), ty: typeLabel(x.r.Type), html: card(x) }; });
+      reqFilterRender();
       var ml = $('mgrReqList'), mc = $('mgrReqCnt'); if (mc) mc.textContent = mg.length ? String(mg.length) : '';
       state.mgrMineAll = mg.map(function (x) {
         var r = x.r, k = x.src === 'Rosters' ? ({ Pending: 'other', Approved: 'ok', Rejected: 'no', Withdrawn: 'wd' }[r.Status] || 'other') : ibSt(r.Stage, false),
@@ -5295,7 +5299,24 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       if (!handleError(e)) { $('reqList').innerHTML = errHtml(e); if ($('mgrReqList')) $('mgrReqList').innerHTML = errHtml(e); }
     });
   }
-  var MRF = { q: '', st: '', ty: '' };
+  var MRF = { q: '', st: '', ty: '' }, RQF = { q: '', st: '', ty: '' };
+  function reqFilterRender() {
+    var rl = $('reqList'); if (!rl) return; var all = state.mineAll || [];
+    if (!all.length) { rl.innerHTML = '<p class="small">' + biText('مفيش طلبات لسه. | No requests yet.') + '</p>'; return; }
+    var STL = { other: ['تحت المراجعة', 'Under review'], ok: ['تمت الموافقة', 'Approved'], no: ['مرفوض', 'Rejected'], wd: ['مسحوب', 'Withdrawn'] }, seen = {}, tys = {};
+    all.forEach(function (x) { seen[x.k] = 1; tys[x.ty] = 1; });
+    var stOpts = ['other', 'ok', 'no', 'wd'].filter(function (k) { return seen[k]; }).map(function (k) { return '<option value="' + k + '"' + (RQF.st === k ? ' selected' : '') + '>' + esc(L(STL[k][0], STL[k][1])) + '</option>'; }).join('');
+    var tyOpts = Object.keys(tys).sort().map(function (k) { return '<option value="' + esc(k) + '"' + (RQF.ty === k ? ' selected' : '') + '>' + esc(k) + '</option>'; }).join('');
+    var q = RQF.q.toLowerCase(), rows = all.filter(function (x) { return (!RQF.st || x.k === RQF.st) && (!RQF.ty || x.ty === RQF.ty) && (!q || x.html.replace(/<[^>]*>/g, ' ').toLowerCase().indexOf(q) >= 0); });
+    var keepFocus = document.activeElement && document.activeElement.hasAttribute && document.activeElement.hasAttribute('data-rqq');
+    rl.innerHTML = '<div class="mrx"><input type="search" data-rqq placeholder="' + esc(L('بحث في طلباتي…', 'Search my requests…')) + '" value="' + esc(RQF.q) + '">' +
+      '<select data-rqst><option value="">' + esc(L('كل الحالات', 'All statuses')) + '</option>' + stOpts + '</select>' +
+      (Object.keys(tys).length > 1 ? '<select data-rqty><option value="">' + esc(L('كل الأنواع', 'All types')) + '</option>' + tyOpts + '</select>' : '') + '</div>' +
+      (rows.length ? rows.map(function (x) { return x.html; }).join('') : '<p class="small">' + biText('مفيش نتيجة للفلتر ده. | Nothing matches this filter.') + '</p>');
+    if (keepFocus) { var qi = rl.querySelector('[data-rqq]'); if (qi) { qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length); } }
+  }
+  document.addEventListener('input', function (ev) { if (ev.target.hasAttribute && ev.target.hasAttribute('data-rqq')) { RQF.q = ev.target.value; reqFilterRender(); } });
+  document.addEventListener('change', function (ev) { var t = ev.target; if (!t.hasAttribute) return; if (t.hasAttribute('data-rqst')) { RQF.st = t.value; reqFilterRender(); } else if (t.hasAttribute('data-rqty')) { RQF.ty = t.value; reqFilterRender(); } });
   function mgrFilterRender() {
     var ml = $('mgrReqList'); if (!ml) return; var all = state.mgrMineAll || [];
     if (!all.length) { ml.innerHTML = '<p class="small">' + biText('مفيش طلبات إدارية لسه. | No management requests yet.') + '</p>'; return; }
