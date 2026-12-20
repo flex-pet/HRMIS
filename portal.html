@@ -1372,8 +1372,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
               <label><input type="radio" name="dlLvOn" value="1"> <span class="bi"><span class="a">تفويض الصلاحيات</span><span class="e">Delegate approvals</span></span></label>
             </div>
             <div id="dlLvFields" class="hidden">
-              <label for="dlLvTo"><span class="bi"><span class="a">فوّض</span><span class="e">Delegate to</span></span></label>
-              <select id="dlLvTo"></select>
+              <div class="small" id="dlLvWho"></div>
+              <select id="dlLvTo" class="hidden"></select>
               <div class="row2">
                 <div><label for="dlLvFrom"><span class="bi"><span class="a">من</span><span class="e">From</span></span></label><input type="date" id="dlLvFrom"></div>
                 <div><label for="dlLvUntil"><span class="bi"><span class="a">إلى</span><span class="e">To</span></span></label><input type="date" id="dlLvUntil"></div>
@@ -4991,10 +4991,12 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         $('dlLvTo').value = ed.deleg.to; $('dlLvFrom').value = ed.deleg.from; $('dlLvUntil').value = ed.deleg.until; cvTouched = true;
         Array.prototype.forEach.call($('dlLvTypes').querySelectorAll('input'), function (x) { x.checked = (ed.deleg.types || []).indexOf(x.value) >= 0; });
       }
-      $('dlLvFields').classList.toggle('hidden', !document.querySelector('input[name="dlLvOn"][value="1"]').checked);
+      $('dlLvFields').classList.toggle('hidden', !document.querySelector('input[name="dlLvOn"][value="1"]').checked); dlLvWho();
     }
   }
-  Array.prototype.forEach.call(document.querySelectorAll('input[name="dlLvOn"]'), function (x) { x.addEventListener('change', function () { $('dlLvFields').classList.toggle('hidden', !document.querySelector('input[name="dlLvOn"][value="1"]').checked); }); });
+  function dlLvWho() { var o = $('coverSel').options[$('coverSel').selectedIndex], v = $('coverSel').value; $('dlLvWho').textContent = v ? L('التفويض هيروح تلقائي للقائم بالعمل: ', 'Approvals go automatically to your cover: ') + o.text : L('اختار القائم بالعمل فوق، والتفويض هيروح له تلقائي.', 'Choose your cover above; the delegation goes to them automatically.'); }
+  $('coverSel').addEventListener('change', dlLvWho);
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="dlLvOn"]'), function (x) { x.addEventListener('change', function () { dlLvWho(); $('dlLvFields').classList.toggle('hidden', !document.querySelector('input[name="dlLvOn"][value="1"]').checked); }); });
   ['dlLvFrom', 'dlLvUntil'].forEach(function (id) { $(id).addEventListener('change', function () { cvTouched = true; }); });
   $('lvFrom').addEventListener('change', function () { cvTouched = false; });
   $('lvTo').addEventListener('change', function () { cvTouched = false; });
@@ -5006,9 +5008,9 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (cv) payload.cover = cv;
     if (j.canDelegate && !document.querySelector('input[name="dlLvOn"]:checked')) { msg($('submitMsg'), 'اختار: تفويض الصلاحيات أو عدم تفويض | Choose: delegate approvals or no delegation', 'err'); return false; }
     if (j.canDelegate && document.querySelector('input[name="dlLvOn"][value="1"]').checked) {
-      var to = $('dlLvTo').value, from = $('dlLvFrom').value, until = $('dlLvUntil').value;
+      var to = cv, from = $('dlLvFrom').value, until = $('dlLvUntil').value;
       var types = Array.prototype.map.call($('dlLvTypes').querySelectorAll('input:checked'), function (x) { return x.value; });
-      if (!to) { msg($('submitMsg'), 'اختار الموظف اللي هتفوّضه | Choose the employee to delegate to', 'err'); return false; }
+      if (!to) { msg($('submitMsg'), 'التفويض بيروح للقائم بالعمل، اختاره الأول | Delegation goes to the person covering for you, choose them first', 'err'); $('coverSel').focus(); return false; }
       if (!types.length) { msg($('submitMsg'), 'اختار نطاق الموافقات للتفويض | Choose the approvals to delegate', 'err'); return false; }
       if (!from || !until || until < from) { msg($('submitMsg'), 'راجع تاريخ بداية ونهاية التفويض | Check the delegation dates', 'err'); return false; }
       payload.deleg = { to: to, types: types, from: from, until: until };
