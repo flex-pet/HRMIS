@@ -17085,15 +17085,45 @@ function jdsLoad(){JDS.busy=true;render();return hraCall('jdPositions').then(fun
 function jdsRow(key){return (JDS.d||[]).filter(function(r){return r.key===key})[0]||null}
 function jdsNum(items){var out=[];JDS_ORDER.forEach(function(s){items.forEach(function(x){if(x.s===s)out.push(x)})});out.forEach(function(x,i){x.n=i+1});return out}
 /* the bilingual document: used for the preview, the print and (copied) in the portal */
-function jdsDocHtml(meta,c){
-  var items=jdsNum((c.items||[]).slice()),h='<div class="jdd" dir="rtl" style="font-family:inherit;line-height:1.7">';
-  h+='<div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:3px solid #1d6b52;padding-bottom:10px;margin-bottom:12px"><div><div style="font-size:20px;font-weight:700">'+esc(meta.PositionAr||meta.Position)+'</div><div dir="ltr" style="font-size:15px;color:#555;text-align:left">'+esc(meta.Position||meta.PositionAr)+'</div></div><div style="text-align:center;font-size:12px;color:#555">'+esc((meta.DeptAr||meta.Dept||''))+(meta.Grade?'<br>'+esc(meta.Grade):'')+(meta.Version?'<br>v'+esc(meta.Version):'')+'</div></div>';
-  var kv=[['الغرض من الوظيفة','Job purpose',c.purpose],['تتبع (المسؤول المباشر)','Reports to',c.reports],['يشرف على','Supervises',c.supervises]];
-  kv.forEach(function(k){var o=k[2]||{};if(!o.ar&&!o.en)return;h+='<div style="margin:0 0 10px;padding:8px 12px;border-radius:8px;background:#f3f7f5"><b>'+esc(k[0])+' / <span dir="ltr">'+esc(k[1])+'</span></b><div>'+esc(o.ar||'')+'</div><div dir="ltr" style="text-align:left;color:#444">'+esc(o.en||'')+'</div></div>'});
+function jdsDocHtml(meta,c,lang){
+  var en=lang==='en',items=jdsNum((c.items||[]).slice()),pk=function(o){o=o||{};return en?(o.en||o.ar||''):(o.ar||o.en||'')};
+  var T=en?{pu:'Job purpose',rp:'Reports to',sp:'Supervises'}:{pu:'الغرض من الوظيفة',rp:'تتبع (المسؤول المباشر)',sp:'يشرف على'};
+  var h='<div class="jdd" dir="'+(en?'ltr':'rtl')+'" style="line-height:1.7;text-align:'+(en?'left':'right')+'">';
+  h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"><button class="btn'+(en?' secondary':'')+'" data-jd="pv" data-l="ar">عربي</button><button class="btn'+(en?'':' secondary')+'" data-jd="pv" data-l="en">English</button><button class="btn secondary" data-jd="print" data-l="'+(en?'en':'ar')+'">&#128424; '+(en?'Print / PDF':'طباعة / PDF')+'</button></div>';
+  h+='<div style="border-bottom:3px solid #1d6b52;padding-bottom:8px;margin-bottom:10px"><div style="font-size:20px;font-weight:700">'+esc(en?(meta.Position||meta.PositionAr):(meta.PositionAr||meta.Position))+'</div><div style="font-size:13px;color:#667">'+esc(en?(meta.Dept||meta.DeptAr||''):(meta.DeptAr||meta.Dept||''))+(meta.Grade?' · '+esc(meta.Grade):'')+'</div></div>';
+  [[T.pu,c.purpose],[T.rp,c.reports],[T.sp,c.supervises]].forEach(function(k){var t=pk(k[1]);if(!t)return;h+='<div style="margin:0 0 8px;padding:8px 12px;border-radius:8px;background:#f1f7f4;border-'+(en?'left':'right')+':4px solid #1d6b52"><b style="color:#1d6b52;font-size:12px">'+esc(k[0])+'</b><div>'+esc(t)+'</div></div>'});
   JDS_ORDER.forEach(function(s){var list=items.filter(function(x){return x.s===s});if(!list.length)return;
-    h+='<h4 style="margin:16px 0 6px;color:#1d6b52;border-bottom:1px solid #d6e3dd;padding-bottom:3px">'+esc(JDS_SEC[s][0])+' <span dir="ltr" style="font-weight:400;color:#777;font-size:12px">/ '+esc(JDS_SEC[s][1])+'</span></h4>';
-    list.forEach(function(x){h+='<div style="display:flex;gap:10px;padding:5px 0;border-bottom:1px dashed #e4ebe8"><span style="min-width:34px;height:24px;border-radius:12px;background:#1d6b52;color:#fff;text-align:center;font-size:12px;line-height:24px">'+x.n+'</span><div style="flex:1"><div>'+esc(x.ar||'')+'</div><div dir="ltr" style="text-align:left;color:#555;font-size:13px">'+esc(x.en||'')+'</div></div></div>'})});
+    h+='<h4 style="margin:14px 0 6px;padding:4px 10px;background:#1d6b52;color:#fff;border-radius:6px;font-size:14px">'+esc(JDS_SEC[s][en?1:0])+'</h4>';
+    list.forEach(function(x){h+='<div style="display:flex;gap:10px;padding:5px 2px;border-bottom:1px solid #e4ebe8"><span style="flex:none;min-width:30px;height:22px;border-radius:11px;background:#e6f2ec;color:#1d6b52;font-weight:700;text-align:center;font-size:12px;line-height:22px">'+x.n+'</span><div style="flex:1;min-width:0">'+esc(pk(x))+'</div></div>'})});
   return h+'</div>'}
+function jdPrintDoc(m, c, lang, secs) {
+  var en = lang === 'en', ord = ['resp', 'auth', 'qual', 'skills', 'cond', 'qhse', 'kpi', 'rel'];
+  var T = en ? { co: 'Flex PET Egypt', ti: 'Job Description', pos: 'Position', dep: 'Department', gr: 'Grade', cd: 'Code', ver: 'Version', dt: 'Date', pu: 'Job purpose', rp: 'Reports to', sp: 'Supervises', no: 'No.', emp: 'Employee', mg: 'Direct manager', hr: 'Human Resources', sg: 'Name / signature / date' }
+    : { co: 'فلكس PET مصر', ti: 'التوصيف الوظيفي', pos: 'الوظيفة', dep: 'الإدارة', gr: 'الدرجة', cd: 'الكود', ver: 'الإصدار', dt: 'التاريخ', pu: 'الغرض من الوظيفة', rp: 'تتبع (المسؤول المباشر)', sp: 'يشرف على', no: 'م', emp: 'الموظف', mg: 'المدير المباشر', hr: 'الموارد البشرية', sg: 'الاسم / التوقيع / التاريخ' };
+  var pk = function (o) { o = o || {}; return en ? (o.en || o.ar || '') : (o.ar || o.en || ''); };
+  var title = en ? (m.Position || m.PositionAr || '') : (m.PositionAr || m.Position || ''), dept = en ? (m.Dept || m.DeptAr || '') : (m.DeptAr || m.Dept || '');
+  var dt = String(m.PublishedAt || '').slice(0, 10) || new Date().toISOString().slice(0, 10);
+  var items = c.items || [], body = '';
+  [[T.pu, c.purpose], [T.rp, c.reports], [T.sp, c.supervises]].forEach(function (k) { var t = pk(k[1]); if (t) body += '<div class="bx"><b>' + esc(k[0]) + '</b><div>' + esc(t) + '</div></div>'; });
+  ord.forEach(function (s) {
+    var list = items.filter(function (x) { return x.s === s; }); if (!list.length || !secs[s]) return;
+    body += '<h3>' + esc(secs[s][en ? 1 : 0]) + '</h3><table class="it"><tbody>' + list.map(function (x) { return '<tr><td class="n">' + x.n + '</td><td>' + esc(pk(x)) + '</td></tr>'; }).join('') + '</tbody></table>';
+  });
+  var cell = function (k, v) { return '<td><span>' + esc(k) + '</span><b>' + esc(v || '-') + '</b></td>'; };
+  var css = '@page{size:A4;margin:14mm 12mm 18mm}*{box-sizing:border-box}body{font-family:' + (en ? '"Segoe UI",Arial,sans-serif' : 'Tahoma,"Segoe UI",Arial,sans-serif') + ';font-size:12px;line-height:1.65;color:#14201b;margin:0}' +
+    '.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #1d6b52;padding-bottom:8px;margin-bottom:10px}.co{font-size:12px;color:#1d6b52;font-weight:700}.ti{font-size:21px;font-weight:700;margin-top:2px}' +
+    '.pt{font-size:16px;font-weight:700;margin:0 0 8px}table.mt{width:100%;border-collapse:collapse;margin:0 0 10px}table.mt td{border:1px solid #cfe0d8;padding:5px 8px;width:33.33%;vertical-align:top}table.mt td span{display:block;font-size:10px;color:#5b6b65}' +
+    '.bx{background:#f1f7f4;border-inline-start:4px solid #1d6b52;border-radius:4px;padding:6px 10px;margin:6px 0}.bx b{display:block;color:#1d6b52;font-size:11px}' +
+    'h3{margin:14px 0 4px;padding:4px 10px;background:#1d6b52;color:#fff;font-size:13px;border-radius:4px;page-break-after:avoid}table.it{width:100%;border-collapse:collapse}table.it th{height:0;padding:0;border:0}table.it td{border-bottom:1px solid #dfe9e4;padding:5px 6px;vertical-align:top}table.it tr{page-break-inside:avoid}td.n{width:34px;text-align:center;color:#1d6b52;font-weight:700}' +
+    '.sg{margin-top:22px;width:100%;border-collapse:collapse;page-break-inside:avoid}.sg td{border:1px solid #9db8ac;height:64px;width:33.33%;vertical-align:top;padding:5px 8px;font-size:11px}.sg td span{display:block;color:#1d6b52;font-weight:700}' +
+    '.ft{position:fixed;bottom:0;left:0;right:0;border-top:1px solid #cfe0d8;padding-top:3px;font-size:9px;color:#6a7a73;display:flex;justify-content:space-between}';
+  return '<!doctype html><html lang="' + (en ? 'en' : 'ar') + '" dir="' + (en ? 'ltr' : 'rtl') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(T.ti + ' - ' + title) + '</title><style>' + css + '</style></head><body>' +
+    '<div class="top"><div><div class="co">' + esc(T.co) + '</div><div class="ti">' + esc(T.ti) + '</div></div><div class="co">v' + esc(m.Version || '') + '</div></div><div class="pt">' + esc(title) + '</div>' +
+    '<table class="mt"><tr>' + cell(T.dep, dept) + cell(T.gr, m.Grade) + cell(T.cd, m.Code) + '</tr><tr>' + cell(T.pos, title) + cell(T.ver, m.Version ? 'v' + m.Version : '') + cell(T.dt, dt) + '</tr></table>' + body +
+    '<table class="sg"><tr><td><span>' + esc(T.emp) + '</span>' + esc(T.sg) + '</td><td><span>' + esc(T.mg) + '</span>' + esc(T.sg) + '</td><td><span>' + esc(T.hr) + '</span>' + esc(T.sg) + '</td></tr></table>' +
+    '<div class="ft"><span>' + esc(T.co + ' · ' + T.ti) + '</span><span>' + esc(title) + '</span></div><script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>';
+}
+function jdsPrintNow(meta,c,lang){var w=window.open('','_blank');if(!w){jdsSay(L('المتصفح منع نافذة الطباعة.','The browser blocked the print window.'),'bad');render();return}w.document.open();w.document.write(jdPrintDoc(meta,c,lang,JDS_SEC));w.document.close()}
 function jdsBuildFor(r){var p={Position:r.Position,PositionAr:r.PositionAr,Dept:r.Dept,DeptAr:r.DeptAr,Section:r.Section,Unit:r.Unit,Grade:r.Grade,Plants:r.Plants,Reports:r.Reports,Supervises:r.Supervises};return JDG.build(p).content}
 function jdsItem(r,c,status){return {Code:r.Code,Position:r.Position,PositionAr:r.PositionAr,Dept:r.Dept,DeptAr:r.DeptAr,Grade:r.Grade,content:c,status:status}}
 async function jdsGenerate(rows){
@@ -17140,8 +17170,8 @@ function jdsEditor(){
   if(m)h+='<div style="margin:0 0 10px;padding:10px 14px;border-radius:10px;font-size:13px;background:'+(m.k==='bad'?'#FDECEA;color:#B71C1C':m.k==='ok'?'#E8F5E9;color:#1B5E20':'#EEF2F7;color:#334')+'">'+esc(m.t)+'</div>';
   h+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;position:sticky;top:0;background:var(--bg,#fff);padding:6px 0;z-index:5"><button class="btn secondary" data-jd="back"'+dis+'>'+L('رجوع للقائمة','Back to list')+'</button><button class="btn" data-jd="savedraft"'+dis+'>'+L('حفظ كمسودة','Save as draft')+'</button><button class="btn" data-jd="publish"'+dis+' style="background:#1d6b52">'+L('نشر للموظفين','Publish')+'</button><button class="btn secondary" data-jd="preview">'+L('معاينة','Preview')+'</button><button class="btn secondary" data-jd="regen"'+dis+'>'+L('إعادة توليد المحتوى','Regenerate content')+'</button></div>';
   var head='<div style="margin-bottom:8px"><b>'+esc(r.PositionAr||r.Position)+'</b> <span dir="ltr" style="color:#667">'+esc(r.Position)+'</span> · '+esc(r.DeptAr||r.Dept)+(r.Grade?' · '+esc(r.Grade):'')+'</div>';
-  [['purpose',L('الغرض من الوظيفة','Job purpose'),'3'],['reports',L('تتبع (المسؤول المباشر)','Reports to'),'1'],['supervises',L('يشرف على','Supervises'),'2']].forEach(function(f){var o=c[f[0]]||{ar:'',en:''};
-    head+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px"><label>'+esc(f[1])+' (ع)<textarea data-jdf="'+f[0]+'" data-l="ar" rows="'+f[2]+'" style="width:100%">'+esc(o.ar||'')+'</textarea></label><label dir="ltr" style="text-align:left">'+esc(f[1])+' (EN)<textarea data-jdf="'+f[0]+'" data-l="en" rows="'+f[2]+'" style="width:100%">'+esc(o.en||'')+'</textarea></label></div>'});
+  [['purpose','','3','الغرض من الوظيفة (عربي)','Job purpose (English)'],['reports','','1','تتبع (المسؤول المباشر) (عربي)','Reports to (English)'],['supervises','','2','يشرف على (عربي)','Supervises (English)']].forEach(function(f){var o=c[f[0]]||{ar:'',en:''};
+    head+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px"><label>'+esc(f[3])+'<textarea data-jdf="'+f[0]+'" data-l="ar" rows="'+f[2]+'" style="width:100%">'+esc(o.ar||'')+'</textarea></label><label dir="ltr" style="text-align:left">'+esc(f[4])+'<textarea data-jdf="'+f[0]+'" data-l="en" rows="'+f[2]+'" style="width:100%">'+esc(o.en||'')+'</textarea></label></div>'});
   h+=card(L('بيانات الوظيفة','Position summary'),head);
   JDS_ORDER.forEach(function(s){var list=items.filter(function(x){return x.s===s});
     var body=list.map(function(x){var ix=c.items.indexOf(x);return '<div style="display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed #dde6e2"><span style="min-width:34px;height:24px;border-radius:12px;background:#1d6b52;color:#fff;text-align:center;font-size:12px;line-height:24px;margin-top:6px">'+x.n+'</span><div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px"><textarea data-jdi="'+ix+'" data-l="ar" rows="2" style="width:100%">'+esc(x.ar||'')+'</textarea><textarea dir="ltr" data-jdi="'+ix+'" data-l="en" rows="2" style="width:100%;text-align:left">'+esc(x.en||'')+'</textarea></div><div style="display:flex;flex-direction:column;gap:2px"><button class="mini" data-jd="up" data-i="'+ix+'" title="'+L('لأعلى','Up')+'">▲</button><button class="mini" data-jd="down" data-i="'+ix+'" title="'+L('لأسفل','Down')+'">▼</button><button class="mini" data-jd="del" data-i="'+ix+'" title="'+L('حذف','Delete')+'">✕</button></div></div>'}).join('');
@@ -17161,7 +17191,7 @@ document.addEventListener('input',function(e){var t=e.target;if(!t||!t.closest)r
 document.addEventListener('change',function(e){var t=e.target;if(!t)return;if(t.id==='jd_dept'){JDS.dept=t.value;render()}else if(t.id==='jd_st'){JDS.st=t.value;render()}});
 document.addEventListener('click',function(e){
   var el=e.target&&e.target.closest?e.target.closest('[data-jd]'):null;if(!el)return;e.preventDefault();e.stopPropagation();
-  var a=el.getAttribute('data-jd');if(JDS.busy&&a!=='preview')return;jdsSay('');
+  var a=el.getAttribute('data-jd');if(JDS.busy&&a!=='preview'&&a!=='pv'&&a!=='print')return;jdsSay('');
   if(a==='reload'){JDS.failed=false;JDS.d=null;render()}
   else if(a==='all'){JDS.all=!JDS.all;render()}
   else if(a==='genall'){jdsGenerate(jdsFiltered().filter(function(r){return !r.Status}))}
@@ -17172,7 +17202,8 @@ document.addEventListener('click',function(e){
   else if(a==='back'){if(confirm(L('الرجوع من غير حفظ هيمسح التغييرات اللي ماتحفظتش. تكمل؟','Leaving without saving discards unsaved changes. Continue?'))){JDS.edit=null;render()}}
   else if(a==='savedraft'){jdsSaveEdit('Draft')}
   else if(a==='publish'){jdsSaveEdit('Published')}
-  else if(a==='preview'){jdsCopyIn();dlgShow(L('معاينة التوصيف','Preview'),jdsDocHtml(JDS.edit.row,JDS.edit.c))}
+  else if(a==='preview'||a==='pv'){if(JDS.edit){jdsCopyIn();dlgShow(L('معاينة التوصيف','Preview'),jdsDocHtml(JDS.edit.row,JDS.edit.c,a==='pv'?el.getAttribute('data-l'):(LANG==='en'?'en':'ar')))}}
+  else if(a==='print'){if(JDS.edit){jdsCopyIn();jdsPrintNow(JDS.edit.row,JDS.edit.c,el.getAttribute('data-l'))}}
   else if(a==='regen'){if(confirm(L('هيتم استبدال كل البنود بمحتوى جديد متولّد. تكمل؟','All items will be replaced by newly generated content. Continue?'))){JDS.edit.c=jdsBuildFor(JDS.edit.row);render()}}
   else{jdsCopyIn();var c=JDS.edit.c,i=+el.getAttribute('data-i');
     if(a==='del'){c.items.splice(i,1)}
