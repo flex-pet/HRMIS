@@ -694,6 +694,8 @@ html[data-theme="dark"] .lvpage .stat{background:#1b2430}html[data-theme="dark"]
 .lvr-n{color:var(--muted);font-size:12.5px}.lvpage .lvc-mis{border-top-color:#F59E0B}.lvpage .lvc-perm{border-top-color:#8B5CF6}
 .mrx label{display:flex;align-items:center;gap:6px;font-size:12.5px;flex:1 1 150px;white-space:nowrap}.mrx label input[type=date]{flex:1 1 auto;min-width:0;width:100%}
 .lvpage .grid .stat:last-child:nth-child(odd){grid-column:1/-1}
+.lvpage .stat:has(#lvPm){background:#ecfeff}.lvpage .stat:has(#lvPm) b{color:#0e7490}
+@media (min-width:900px){.lvpage .lvc-bal .grid{grid-template-columns:repeat(6,1fr)}}
 .mrx[data-lvk]{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .mrx[data-lvk] select{grid-column:1/-1;width:100%}
 .mrx[data-lvk] label{display:flex;flex-direction:column;align-items:stretch;gap:3px;flex:none;min-width:0}
@@ -1248,6 +1250,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
           <div class="stat"><b id="lvBal">0</b><span class="bi"><span class="a">المتاح للطلب</span><span class="e">Available to request</span></span></div>
           <div class="stat"><b id="lvCas">0</b><span class="bi"><span class="a" id="lvCasA">العارضة المتاحة (من 7)</span><span class="e" id="lvCasE">Casual left (of 7)</span></span></div>
           <div class="stat"><b id="lvPend">0</b><span class="bi"><span class="a">أيام معلقة</span><span class="e">Pending days</span></span></div>
+          <div class="stat"><b id="lvPm" dir="ltr">0 / 4</b><span class="bi"><span class="a" id="lvPmA">ساعات الأذن هذا الشهر</span><span class="e" id="lvPmE">Permission hours this month</span></span></div>
         </div>
         <p class="small" style="margin-top:6px"><span class="bi"><span class="a">العارضة بتتخصم من الرصيد السنوي: يومين بالكتير في المرة و7 أيام في السنة.</span><span class="e">Casual leave comes out of the annual balance: at most 2 days at a time and 7 days a year.</span></span></p>
         <p class="small hidden" id="lvAsOf" style="margin-top:4px"></p>
@@ -3355,7 +3358,15 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         '<div class="meta">' + esc(dmy(x.from) + (x.to && x.to !== x.from ? '  →  ' + dmy(x.to) : '')) + '</div><div class="meta lvr-n">' + esc(x.note) + '</div></div>';
     }).join('') : '<p class="small">' + biText(all.length ? 'مفيش نتيجة للفلتر ده. | Nothing matches this filter.' : (kind === 'leave' ? 'مفيش إجازات مسجّلة. | No leave recorded.' : kind === 'perm' ? 'مفيش أذونات مسجّلة. | No permissions recorded.' : 'مفيش مأموريات مسجّلة. | No missions recorded.')) + '</p>';
   }
+  function lvPermPaint() {
+    var el = $('lvPm'); if (!el) return;
+    var d = new Date(), ym = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2), used = 0, max = (CFG.rules && CFG.rules.permMonth) || 4;
+    (LV.req || []).forEach(function (r) { if (r.Type === 'Permission' && String(r.From || '').slice(0, 7) === ym && !/^rejected/.test(r.Stage || '') && r.Stage !== 'withdrawn') used += Number(r.Hours) || 0; });
+    el.textContent = (Math.round(used * 100) / 100) + ' / ' + max;
+    var A = $('lvPmA'), E = $('lvPmE'); if (A) A.textContent = 'ساعات الأذن هذا الشهر (من ' + max + ')'; if (E) E.textContent = 'Permission hours this month (of ' + max + ')';
+  }
   function lvRender() {
+    lvPermPaint();
     if (LV.rec === null && LV.req === null) return;
     var it = lvItems(); lvOne('leave', it, 'lvFlt', 'lvLeaves'); lvOne('mis', it, 'lvMFlt', 'lvMis');
   }
