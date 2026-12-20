@@ -690,6 +690,7 @@ html[data-theme="dark"] .lvpage .stat{background:#1b2430}html[data-theme="dark"]
 .lvr{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;background:#f8fafc}
 .lvr-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.lvr-top b{color:var(--navy)}
 .lvr-d{background:#e0f2fe;color:#075985;border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.lvr-s{display:inline-block;margin-top:4px;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}.lvr-ok{background:#dcfce7;color:#15803d}.lvr-pend{background:#fef3c7;color:#a16207}.lvr-no{background:#fee2e2;color:#b91c1c}.lvr-wd{background:#e5e7eb;color:#475569}
 .lvr-n{color:var(--muted);font-size:12.5px}.lvpage .lvc-mis{border-top-color:#F59E0B}
 .mrx label{display:flex;align-items:center;gap:6px;font-size:12.5px;flex:1 1 150px;white-space:nowrap}.mrx label input[type=date]{flex:1 1 auto;min-width:0;width:100%}
 .lvpage .grid .stat:last-child:nth-child(odd){grid-column:1/-1}
@@ -1243,9 +1244,9 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <div class="grid">
           <div class="stat"><b id="lvEnt">0</b><span class="bi"><span class="a">المستحق</span><span class="e">Entitled</span></span></div>
           <div class="stat"><b id="lvTaken">0</b><span class="bi"><span class="a">المستخدم</span><span class="e">Used</span></span></div>
-          <div class="stat"><b id="lvPend">0</b><span class="bi"><span class="a">أيام معلقة</span><span class="e">Pending days</span></span></div>
           <div class="stat"><b id="lvBal">0</b><span class="bi"><span class="a">المتاح للطلب</span><span class="e">Available to request</span></span></div>
           <div class="stat"><b id="lvCas">0</b><span class="bi"><span class="a" id="lvCasA">العارضة المتاحة (من 7)</span><span class="e" id="lvCasE">Casual left (of 7)</span></span></div>
+          <div class="stat"><b id="lvPend">0</b><span class="bi"><span class="a">أيام معلقة</span><span class="e">Pending days</span></span></div>
         </div>
         <p class="small" style="margin-top:6px"><span class="bi"><span class="a">العارضة بتتخصم من الرصيد السنوي: يومين بالكتير في المرة و7 أيام في السنة.</span><span class="e">Casual leave comes out of the annual balance: at most 2 days at a time and 7 days a year.</span></span></p>
         <p class="small hidden" id="lvAsOf" style="margin-top:4px"></p>
@@ -3305,10 +3306,10 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   }
 
   /* leaves and missions page: the attendance file's records (HR) and the approved portal requests, one list each, with filters */
-  var LV = { rec: null, req: null, f: { leave: { ty: '', from: '', to: '', src: '' }, mis: { ty: '', from: '', to: '', src: '' } } };
+  var LV = { rec: null, req: null, f: { leave: { ty: '', from: '', to: '', src: '', st: '' }, mis: { ty: '', from: '', to: '', src: '', st: '' } } };
   function loadLeaveHist() {
     api('requests').then(function (j) {
-      LV.req = j.rows.filter(function (r) { return (r.Type === 'Leave' || r.Type === 'Mission') && r.Stage === 'approved'; });
+      LV.req = j.rows.filter(function (r) { return r.Type === 'Leave' || r.Type === 'Mission'; });
       lvRender();
     }).catch(function (e) { if (!handleError(e)) { $('lvLeaves').innerHTML = errHtml(e); $('lvMis').innerHTML = errHtml(e); } });
   }
@@ -3317,16 +3318,18 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var p2 = function (n) { return ('0' + n).slice(-2); };
     return L('بتاريخ ', 'on ') + p2(d.getDate()) + '/' + p2(d.getMonth() + 1) + '/' + d.getFullYear() + L(' الساعة ', ' at ') + p2(d.getHours()) + ':' + p2(d.getMinutes());
   }
+  function lvSt(stage) { return stage === 'approved' ? 'ok' : /^rejected/.test(stage || '') ? 'no' : stage === 'withdrawn' ? 'wd' : 'pend'; }
+  var LV_ST = { ok: ['تمت الموافقة', 'Approved', 'ok'], pend: ['معلّقة', 'Pending', 'pend'], no: ['مرفوضة', 'Rejected', 'no'], wd: ['مسحوبة', 'Withdrawn', 'wd'] };
   function lvItems() {
     var out = [], port = LV.req || [];
     port.forEach(function (r) {
-      out.push({ k: r.Type === 'Mission' ? 'mis' : 'leave', ty: r.Type === 'Mission' ? L('مأمورية', 'Mission') : subLabel(r.SubType), from: r.From, to: r.To || r.From, days: r.Days, src: 'emp',
+      out.push({ k: r.Type === 'Mission' ? 'mis' : 'leave', ty: r.Type === 'Mission' ? L('مأمورية', 'Mission') : subLabel(r.SubType), from: r.From, to: r.To || r.From, days: r.Days, src: 'emp', st: lvSt(r.Stage),
         note: L('مسجّلة عن طريق الموظف ', 'Recorded by the employee ') + lvWhen(r.SubmittedAt) });
     });
     (LV.rec || []).forEach(function (r) {
       if (port.some(function (x) { return x.From === r.From && (x.To || x.From) === (r.To || r.From); })) return;   /* the same leave, already listed from the portal */
       var mis = /mission|مأمور/i.test(String(r.Type || ''));
-      out.push({ k: mis ? 'mis' : 'leave', ty: mis ? L('مأمورية', 'Mission') : subLabel(r.Type), from: r.From, to: r.To || r.From, days: r.Days, src: 'hr', note: L('مسجّلة عن طريق HR', 'Recorded by HR') });
+      out.push({ k: mis ? 'mis' : 'leave', ty: mis ? L('مأمورية', 'Mission') : subLabel(r.Type), from: r.From, to: r.To || r.From, days: r.Days, src: 'hr', st: 'ok', note: L('مسجّلة عن طريق HR', 'Recorded by HR') });
     });
     out.sort(function (a, b) { return a.from < b.from ? 1 : -1; });
     return out;
@@ -3334,14 +3337,15 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function lvOne(kind, items, fltId, listId) {
     var F = LV.f[kind], all = items.filter(function (x) { return x.k === kind; }), tys = {};
     all.forEach(function (x) { tys[x.ty] = 1; });
-    var rows = all.filter(function (x) { return (!F.ty || x.ty === F.ty) && (!F.src || x.src === F.src) && (!F.from || (x.to || x.from) >= F.from) && (!F.to || x.from <= F.to); });
+    var rows = all.filter(function (x) { return (!F.ty || x.ty === F.ty) && (!F.src || x.src === F.src) && (!F.st || x.st === F.st) && (!F.from || (x.to || x.from) >= F.from) && (!F.to || x.from <= F.to); });
     var tyKeys = Object.keys(tys).sort();
     $(fltId).innerHTML = all.length ? '<div class="mrx" data-lvk="' + kind + '">' +
       (kind === 'leave' && tyKeys.length > 1 ? '<select data-lvf="ty"><option value="">' + esc(L('كل الأنواع', 'All types')) + '</option>' + tyKeys.map(function (k) { return '<option value="' + esc(k) + '"' + (F.ty === k ? ' selected' : '') + '>' + esc(k) + '</option>'; }).join('') + '</select>' : '') +
       '<label>' + esc(L('من', 'From')) + ' <input type="date" data-lvf="from" value="' + esc(F.from) + '"></label><label>' + esc(L('إلى', 'To')) + ' <input type="date" data-lvf="to" value="' + esc(F.to) + '"></label>' +
+      '<select data-lvf="st"><option value="">' + esc(L('كل الحالات', 'All statuses')) + '</option>' + ['ok', 'pend', 'no', 'wd'].filter(function (k) { return all.some(function (x) { return x.st === k; }); }).map(function (k) { return '<option value="' + k + '"' + (F.st === k ? ' selected' : '') + '>' + esc(L(LV_ST[k][0], LV_ST[k][1])) + '</option>'; }).join('') + '</select>' +
       '<select data-lvf="src"><option value="">' + esc(L('كل المصادر', 'All sources')) + '</option><option value="hr"' + (F.src === 'hr' ? ' selected' : '') + '>' + esc(L('مسجّلة من HR', 'Recorded by HR')) + '</option><option value="emp"' + (F.src === 'emp' ? ' selected' : '') + '>' + esc(L('من الموظف', 'By the employee')) + '</option></select></div>' : '';
     $(listId).innerHTML = rows.length ? rows.map(function (x) {
-      return '<div class="lvr"><div class="lvr-top"><b>' + esc(x.ty) + '</b><span class="lvr-d">' + esc(x.days ? x.days + ' ' + L('يوم', 'days') : '') + '</span></div>' +
+      return '<div class="lvr"><div class="lvr-top"><b>' + esc(x.ty) + '</b><span class="lvr-d">' + esc(x.days ? x.days + ' ' + L('يوم', 'days') : '') + '</span></div><div><span class="lvr-s lvr-' + x.st + '">' + esc(L(LV_ST[x.st][0], LV_ST[x.st][1])) + '</span></div>' +
         '<div class="meta">' + esc(dmy(x.from) + (x.to && x.to !== x.from ? '  →  ' + dmy(x.to) : '')) + '</div><div class="meta lvr-n">' + esc(x.note) + '</div></div>';
     }).join('') : '<p class="small">' + biText(all.length ? 'مفيش نتيجة للفلتر ده. | Nothing matches this filter.' : (kind === 'leave' ? 'مفيش إجازات مسجّلة. | No leave recorded.' : 'مفيش مأموريات مسجّلة. | No missions recorded.')) + '</p>';
   }
