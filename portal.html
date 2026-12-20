@@ -1353,6 +1353,29 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         </div>
         <p class="small hidden" id="ruleHint"></p>
         <p class="small hidden" id="lvCount" style="font-weight:600"></p>
+        <div id="coverBox" class="hidden">
+          <label for="coverSel"><span class="bi"><span class="a">القائم بالعمل بدلك</span><span class="e">Colleague covering for you</span></span> <span class="small" id="coverReq"></span></label>
+          <select id="coverSel"></select>
+          <p class="small" id="coverHint"></p>
+          <div id="dlLvBox" class="hidden">
+            <label><span class="bi"><span class="a">تفويض الصلاحيات أثناء الإجازة</span><span class="e">Delegate your approvals during the leave</span></span></label>
+            <div class="deleg-types">
+              <label><input type="radio" name="dlLvOn" value="0" checked> <span class="bi"><span class="a">عدم تفويض</span><span class="e">No delegation</span></span></label>
+              <label><input type="radio" name="dlLvOn" value="1"> <span class="bi"><span class="a">تفويض الصلاحيات</span><span class="e">Delegate approvals</span></span></label>
+            </div>
+            <div id="dlLvFields" class="hidden">
+              <label for="dlLvTo"><span class="bi"><span class="a">فوّض</span><span class="e">Delegate to</span></span></label>
+              <select id="dlLvTo"></select>
+              <div class="row2">
+                <div><label for="dlLvFrom"><span class="bi"><span class="a">من</span><span class="e">From</span></span></label><input type="date" id="dlLvFrom"></div>
+                <div><label for="dlLvUntil"><span class="bi"><span class="a">إلى</span><span class="e">To</span></span></label><input type="date" id="dlLvUntil"></div>
+              </div>
+              <label><span class="bi"><span class="a">نطاق الموافقات</span><span class="e">Approvals covered</span></span></label>
+              <div class="deleg-types" id="dlLvTypes"></div>
+              <p class="small"><span class="bi"><span class="a">التفويض بيشتغل لما الإجازة تتوافق عليها نهائيًا.</span><span class="e">The delegation starts once the leave is finally approved.</span></span></p>
+            </div>
+          </div>
+        </div>
         <label for="reason" id="reasonLbl"><span class="bi"><span class="a">السبب</span><span class="e">Reason</span></span></label>
         <textarea id="reason" placeholder="اكتب السبب باختصار | Write the reason briefly"></textarea>
         <button class="btn-block" id="submitBtn"><span class="bi"><span class="a">إرسال الطلب</span><span class="e">Submit request</span></span></button>
@@ -4800,6 +4823,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   /* how many days the leave will count (rest days and official holidays are left out by the service) */
   var pvTimer = null, pvSeq = 0;
   function previewDays(k, rule) {
+    coverRefresh(k);
     var box = $('lvCount'), sub = $('lvSub').value, f = $('lvFrom').value, t = $('lvTo').value || f;
     if (pvTimer) clearTimeout(pvTimer);
     if (k !== 'Leave' || !f || !t || t < f || !state.token) { box.classList.add('hidden'); state.lvCount = null; return; }
@@ -4814,6 +4838,70 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         box.classList.remove('hidden');
       }).catch(function () { box.classList.add('hidden'); });
     }, 350);
+  }
+  /* cover person (required when the leave spans more than 6 days) and, for managers, a delegation chosen with the leave */
+  var cvTimer = null, cvSeq = 0, cvTouched = false;
+  function coverRefresh(k) {
+    var box = $('coverBox'), f = $('lvFrom').value, t = $('lvTo').value || f;
+    if (cvTimer) clearTimeout(cvTimer);
+    if (k !== 'Leave' || !f || !t || t < f || !state.token) { box.classList.add('hidden'); state.cover = null; return; }
+    var my = ++cvSeq;
+    cvTimer = setTimeout(function () {
+      api('coverList', { request: { from: f, to: t } }).then(function (j) {
+        if (my !== cvSeq) return;
+        j.f = f; j.t = t; state.cover = j; renderCover();
+      }).catch(function () { box.classList.add('hidden'); state.cover = null; });
+    }, 350);
+  }
+  function cvOpt(p) { return '<option value="' + esc(p.EmpCode) + '"' + (p.Busy ? ' disabled' : '') + '>' + esc(pair(p.NameAr, p.NameEn) + ' · ' + p.EmpCode + (p.Position ? ' · ' + p.Position : '') + (p.Busy ? L(' (عنده إجازة)', ' (on leave)') : '')) + '</option>'; }
+  function renderCover() {
+    var j = state.cover, box = $('coverBox'); if (!j) return;
+    var ed = state.editing || {}, sel = $('coverSel'), keep = sel.value || (ed.cover || '');
+    box.classList.remove('hidden');
+    sel.innerHTML = '<option value="">' + esc(j.required ? L('— اختار —', '— Choose —') : L('— من غير —', '— None —')) + '</option>' + j.people.map(cvOpt).join('');
+    if (keep && j.people.some(function (p) { return p.EmpCode === keep && !p.Busy; })) sel.value = keep;
+    $('coverReq').textContent = j.required ? L('(إجباري)', '(required)') : L('(اختياري)', '(optional)');
+    $('coverHint').textContent = !j.people.length ? L('مفيش زملاء في إدارتك تختار منهم.', 'There are no colleagues in your department to choose from.')
+      : j.required ? L('الإجازة أكتر من 6 أيام، فلازم تحدد زميل من إدارتك يقوم بشغلك.', 'The leave is longer than 6 days, so choose a colleague from your department to cover for you.') : '';
+    $('dlLvBox').classList.toggle('hidden', !j.canDelegate);
+    if (j.canDelegate) {
+      var cur = $('dlLvTo').value || (ed.deleg && ed.deleg.to) || '';
+      $('dlLvTo').innerHTML = '<option value="">' + esc(L('— اختار —', '— Choose —')) + '</option>' + j.delegPeople.map(cvOpt).join('');
+      if (cur) $('dlLvTo').value = cur;
+      if (!cvTouched) { $('dlLvFrom').value = j.f; $('dlLvUntil').value = j.t; }
+      if (!$('dlLvTypes').children.length || $('dlLvTypes').getAttribute('data-lang') !== LANG) {
+        var had = {}; Array.prototype.forEach.call($('dlLvTypes').querySelectorAll('input:checked'), function (x) { had[x.value] = 1; });
+        var first = !$('dlLvTypes').children.length;
+        $('dlLvTypes').setAttribute('data-lang', LANG);
+        $('dlLvTypes').innerHTML = j.types.map(function (t) { return '<label><input type="checkbox" value="' + esc(t) + '"' + ((first ? /^(Leave|Permission|Mission|MissingPunch)$/.test(t) : had[t]) ? ' checked' : '') + '> ' + esc(apprTypeName(t)) + '</label>'; }).join('');
+      }
+      if (ed.deleg && !ed.delegDone) {
+        ed.delegDone = true;
+        document.querySelector('input[name="dlLvOn"][value="1"]').checked = true;
+        $('dlLvTo').value = ed.deleg.to; $('dlLvFrom').value = ed.deleg.from; $('dlLvUntil').value = ed.deleg.until; cvTouched = true;
+        Array.prototype.forEach.call($('dlLvTypes').querySelectorAll('input'), function (x) { x.checked = (ed.deleg.types || []).indexOf(x.value) >= 0; });
+      }
+      $('dlLvFields').classList.toggle('hidden', !document.querySelector('input[name="dlLvOn"][value="1"]').checked);
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="dlLvOn"]'), function (x) { x.addEventListener('change', function () { $('dlLvFields').classList.toggle('hidden', !document.querySelector('input[name="dlLvOn"][value="1"]').checked); }); });
+  ['dlLvFrom', 'dlLvUntil'].forEach(function (id) { $(id).addEventListener('change', function () { cvTouched = true; }); });
+  $('lvFrom').addEventListener('change', function () { cvTouched = false; });
+  $('lvTo').addEventListener('change', function () { cvTouched = false; });
+  function coverPayload(payload) {
+    var j = state.cover; if (!j) return true;
+    var cv = $('coverSel').value;
+    if (j.required && !cv) { msg($('submitMsg'), 'اختار القائم بالعمل بدلك | Choose who covers for you', 'err'); $('coverSel').focus(); return false; }
+    if (cv) payload.cover = cv;
+    if (j.canDelegate && document.querySelector('input[name="dlLvOn"][value="1"]').checked) {
+      var to = $('dlLvTo').value, from = $('dlLvFrom').value, until = $('dlLvUntil').value;
+      var types = Array.prototype.map.call($('dlLvTypes').querySelectorAll('input:checked'), function (x) { return x.value; });
+      if (!to) { msg($('submitMsg'), 'اختار الموظف اللي هتفوّضه | Choose the employee to delegate to', 'err'); return false; }
+      if (!types.length) { msg($('submitMsg'), 'اختار نطاق الموافقات للتفويض | Choose the approvals to delegate', 'err'); return false; }
+      if (!from || !until || until < from) { msg($('submitMsg'), 'راجع تاريخ بداية ونهاية التفويض | Check the delegation dates', 'err'); return false; }
+      payload.deleg = { to: to, types: types, from: from, until: until };
+    }
+    return true;
   }
   function renderSickList() {
     var fs = $('sickFiles').files || [], ex = (state.editing && state.editing.att) || [];
@@ -4914,7 +5002,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function startEdit(r) {
     if (r.Type === 'Profile') { pfFromReq(r); selectTab('home'); selectPTab('p', true); renderProf(); var pfm = $('pfForm'); if (pfm) setTimeout(function () { pfm.scrollIntoView({ block: 'start' }); }, 50); return; }
     if (r.Type === 'Experience') { var ex = r.Exp || {}; expFromReq(r.ReqID, { SubType: r.SubType, Old: ex.Old, Employer: ex.Employer, Position: ex.Position, From: r.From, To: r.To, Notes: r.Reason }, r.Attachments || []); return; }
-    state.editing = { source: 'Requests', reqId: r.ReqID, att: r.Attachments || [] };
+    state.editing = { source: 'Requests', reqId: r.ReqID, att: r.Attachments || [], cover: r.CoverCode || '', deleg: r.Deleg || null };
     selectTab('new');
     msg($('submitMsg'), '', '');
     ensureTypes().then(function () {
@@ -4937,6 +5025,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     $('rType').disabled = false; $('editBar').classList.add('hidden');
     $('submitBtn').innerHTML = bi('إرسال الطلب', 'Submit request');
     $('reason').value = ''; $('ltTo').value = ''; $('sickFiles').value = '';
+    $('coverSel').value = ''; document.querySelector('input[name="dlLvOn"][value="0"]').checked = true; $('dlLvFields').classList.add('hidden'); cvTouched = false;
   }
   $('editCancel').addEventListener('click', function () { endEdit(); msg($('submitMsg'), '', ''); toggleFields(); selectTab('mine'); });
   $('rType').addEventListener('change', toggleFields);
@@ -4975,6 +5064,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       if (!(payload.hours >= CFG.rules.permMin && payload.hours <= CFG.rules.permMonth)) { msg($('submitMsg'), 'الإذن لا يقل عن ' + arHours(CFG.rules.permMin) + ' ولا يزيد عن ' + arHours(CFG.rules.permMonth) + ' | A permission is at least ' + CFG.rules.permMin + ' hours and at most ' + CFG.rules.permMonth + ' hours', 'err'); return; }
     }
     if (reasonRequired() && reason.length < 3) { msg($('submitMsg'), 'اكتب السبب | Write the reason', 'err'); $('reason').focus(); return; }
+    if (type === 'Leave' && !coverPayload(payload)) return;
     $('submitBtn').disabled = true;
     var wasMp = type === 'MissingPunch';
     var ed = state.editing;
@@ -4990,6 +5080,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       }
       msg($('submitMsg'), 'تم إرسال الطلب. تقدر تتابع حالته في "طلباتي". | Request sent. Follow its status in "My requests".', 'ok');
       $('reason').value = ''; renderSickList();
+      $('coverSel').value = ''; document.querySelector('input[name="dlLvOn"][value="0"]').checked = true; $('dlLvFields').classList.add('hidden'); cvTouched = false; coverRefresh('Leave');
       if (wasMp) { var keep = $('submitMsg').innerHTML; loadMissingDays(); $('submitMsg').innerHTML = keep; }
       loadMe();
     }).catch(function (e) {
@@ -5000,6 +5091,13 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 
   /* ----- my requests ----- */
 
+  function coverHtml(r) {
+    var h = '';
+    if (r.CoverCode) h += '<div class="meta">' + esc(L('القائم بالعمل', 'Covering') + ': ' + pair(r.CoverAr, r.CoverEn) + ' · ' + r.CoverCode) + '</div>';
+    var d = r.Deleg;
+    if (d && d.to) h += '<div class="meta">' + esc(L('تفويض', 'Delegation') + ': ' + pair(d.ToAr, d.ToEn) + ' · ' + (d.types || []).map(apprTypeName).join('، ') + ' · ' + dmy(d.from) + ' → ' + dmy(d.until)) + '</div>';
+    return h;
+  }
   function whenText(r) {
     if (r.Type === 'Letter') return String(r.SubmittedAt || '').slice(0, 10);
     if (r.Type === 'Profile') return ((r.Prof && r.Prof.Changes) || []).map(function (c) { return L(c.ar, c.en) + ': ' + (c.nu || '—'); }).join(' · ');
@@ -5047,7 +5145,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var st = stageOf(r);
     return '<div class="req" data-rid="' + esc(r.ReqID) + '"><div class="top"><b>' + esc(typeLabel(r.Type) + ' - ' + subLabel(r.SubType)) + '</b>' +
            '<span class="badge b-' + esc(st.cls) + '">' + bi(st.ar, st.en) + '</span></div>' +
-           '<div class="meta">' + esc(whenText(r)) + '</div>' +
+           '<div class="meta">' + esc(whenText(r)) + '</div>' + coverHtml(r) +
            (r.Type === 'Experience' || r.Type === 'Profile' ? (r.Reason ? '<div class="meta">' + esc(L('ملاحظات', 'Notes')) + ': ' + esc(r.Reason) + '</div>' : '') : '<div class="meta">' + esc(L('السبب', 'Reason')) + ': ' + esc(reasonText(r.Reason)) + '</div>') +
            (r.ManagerStatus === 'Approved' ? '<div class="meta">' + esc(L('المدير: وافق', 'Manager: approved')) + (r.ManagerNote ? ' - ' + esc(r.ManagerNote) : '') + '</div>' : '') +
            (r.ManagerStatus === 'Rejected' ? '<div class="meta">' + esc(L('سبب رفض المدير', 'Manager rejection reason')) + ': ' + esc(r.ManagerNote) + '</div>' : '') +
@@ -5152,7 +5250,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         return '<div class="req" data-rid="' + esc(r.ReqID) + '"' + ibAttrs({ src: 'Requests', id: r.ReqID, type: typeLabel(r.Type), emp: (r.EmpName || '') + ' ' + r.EmpCode, at: r.SubmittedAt, dec: !r.WithdrawPending && (r.CanDecide !== undefined ? r.CanDecide : r.Stage === 'manager'), stage: r.Stage, api: 'decide' }) + '><div class="top"><b>' + esc(r.EmpName || r.EmpCode) + ' · ' + esc(r.EmpCode) + '</b>' +
                '<span class="badge b-' + esc(st.cls) + '">' + bi(st.ar, st.en) + '</span></div>' +
                '<div class="meta">' + esc(typeLabel(r.Type) + ' - ' + subLabel(r.SubType) + ' · ' + whenText(r)) + '</div>' +
-               '<div class="meta">' + esc(L('السبب', 'Reason')) + ': ' + esc(reasonText(r.Reason)) + '</div>' + attHtml(r) + stepsHtml(r) + thBtn('Requests', r.ReqID) + actions + '</div>';
+               '<div class="meta">' + esc(L('السبب', 'Reason')) + ': ' + esc(reasonText(r.Reason)) + '</div>' + coverHtml(r) + attHtml(r) + stepsHtml(r) + thBtn('Requests', r.ReqID) + actions + '</div>';
       }).join('');
     }).catch(function (e) {
       if (!handleError(e)) $('teamList').innerHTML = errHtml(e);
