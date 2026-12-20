@@ -1360,7 +1360,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
           <div id="dlLvBox" class="hidden">
             <label><span class="bi"><span class="a">تفويض الصلاحيات أثناء الإجازة</span><span class="e">Delegate your approvals during the leave</span></span></label>
             <div class="deleg-types">
-              <label><input type="radio" name="dlLvOn" value="0" checked> <span class="bi"><span class="a">عدم تفويض</span><span class="e">No delegation</span></span></label>
+              <label><input type="radio" name="dlLvOn" value="0"> <span class="bi"><span class="a">عدم تفويض</span><span class="e">No delegation</span></span></label>
               <label><input type="radio" name="dlLvOn" value="1"> <span class="bi"><span class="a">تفويض الصلاحيات</span><span class="e">Delegate approvals</span></span></label>
             </div>
             <div id="dlLvFields" class="hidden">
@@ -4875,6 +4875,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         $('dlLvTypes').setAttribute('data-lang', LANG);
         $('dlLvTypes').innerHTML = j.types.map(function (t) { return '<label><input type="checkbox" value="' + esc(t) + '"' + ((first ? /^(Leave|Permission|Mission|MissingPunch)$/.test(t) : had[t]) ? ' checked' : '') + '> ' + esc(apprTypeName(t)) + '</label>'; }).join('');
       }
+      if (state.editing && !ed.delegDone && !ed.deleg) { ed.delegDone = true; document.querySelector('input[name="dlLvOn"][value="0"]').checked = true; }
       if (ed.deleg && !ed.delegDone) {
         ed.delegDone = true;
         document.querySelector('input[name="dlLvOn"][value="1"]').checked = true;
@@ -4888,11 +4889,13 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   ['dlLvFrom', 'dlLvUntil'].forEach(function (id) { $(id).addEventListener('change', function () { cvTouched = true; }); });
   $('lvFrom').addEventListener('change', function () { cvTouched = false; });
   $('lvTo').addEventListener('change', function () { cvTouched = false; });
+  function dlLvReset() { Array.prototype.forEach.call(document.querySelectorAll('input[name="dlLvOn"]'), function (x) { x.checked = false; }); $('dlLvFields').classList.add('hidden'); cvTouched = false; }
   function coverPayload(payload) {
     var j = state.cover; if (!j) return true;
     var cv = $('coverSel').value;
     if (j.required && !cv) { msg($('submitMsg'), 'اختار القائم بالعمل بدلك | Choose who covers for you', 'err'); $('coverSel').focus(); return false; }
     if (cv) payload.cover = cv;
+    if (j.canDelegate && !document.querySelector('input[name="dlLvOn"]:checked')) { msg($('submitMsg'), 'اختار: تفويض الصلاحيات أو عدم تفويض | Choose: delegate approvals or no delegation', 'err'); return false; }
     if (j.canDelegate && document.querySelector('input[name="dlLvOn"][value="1"]').checked) {
       var to = $('dlLvTo').value, from = $('dlLvFrom').value, until = $('dlLvUntil').value;
       var types = Array.prototype.map.call($('dlLvTypes').querySelectorAll('input:checked'), function (x) { return x.value; });
@@ -5025,7 +5028,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     $('rType').disabled = false; $('editBar').classList.add('hidden');
     $('submitBtn').innerHTML = bi('إرسال الطلب', 'Submit request');
     $('reason').value = ''; $('ltTo').value = ''; $('sickFiles').value = '';
-    $('coverSel').value = ''; document.querySelector('input[name="dlLvOn"][value="0"]').checked = true; $('dlLvFields').classList.add('hidden'); cvTouched = false;
+    $('coverSel').value = ''; dlLvReset();
   }
   $('editCancel').addEventListener('click', function () { endEdit(); msg($('submitMsg'), '', ''); toggleFields(); selectTab('mine'); });
   $('rType').addEventListener('change', toggleFields);
@@ -5065,6 +5068,13 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     }
     if (reasonRequired() && reason.length < 3) { msg($('submitMsg'), 'اكتب السبب | Write the reason', 'err'); $('reason').focus(); return; }
     if (type === 'Leave' && !coverPayload(payload)) return;
+    if (type === 'Leave' && !state.editing) {
+      var cj = state.cover || {}, cp = (cj.people || []).filter(function (x) { return x.EmpCode === payload.cover; })[0], dp = payload.deleg ? (cj.delegPeople || []).filter(function (x) { return x.EmpCode === payload.deleg.to; })[0] : null;
+      var cm = L('تأكيد إرسال الإجازة', 'Confirm the leave request') + '\n' + L('من ', 'From ') + payload.from + L(' إلى ', ' to ') + payload.to +
+        '\n' + L('القائم بالعمل: ', 'Covering: ') + (cp ? pair(cp.NameAr, cp.NameEn) : L('من غير', 'none')) +
+        (cj.canDelegate ? '\n' + L('التفويض: ', 'Delegation: ') + (payload.deleg ? pair(dp ? dp.NameAr : '', dp ? dp.NameEn : '') + ' · ' + payload.deleg.types.map(apprTypeName).join('، ') + ' · ' + payload.deleg.from + ' → ' + payload.deleg.until : L('عدم تفويض', 'no delegation')) : '');
+      if (!window.confirm(cm)) return;
+    }
     $('submitBtn').disabled = true;
     var wasMp = type === 'MissingPunch';
     var ed = state.editing;
@@ -5080,7 +5090,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       }
       msg($('submitMsg'), 'تم إرسال الطلب. تقدر تتابع حالته في "طلباتي". | Request sent. Follow its status in "My requests".', 'ok');
       $('reason').value = ''; renderSickList();
-      $('coverSel').value = ''; document.querySelector('input[name="dlLvOn"][value="0"]').checked = true; $('dlLvFields').classList.add('hidden'); cvTouched = false; coverRefresh('Leave');
+      if (type === 'Leave') { $('coverSel').value = ''; dlLvReset(); $('dlLvTo').value = ''; $('lvFrom').value = ''; $('lvTo').value = ''; state.cover = null; $('coverBox').classList.add('hidden'); applyRules(); }
       if (wasMp) { var keep = $('submitMsg').innerHTML; loadMissingDays(); $('submitMsg').innerHTML = keep; }
       loadMe();
     }).catch(function (e) {
