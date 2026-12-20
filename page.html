@@ -777,6 +777,7 @@ html.app-gated .app,html.app-gated #hrBanner,html.app-gated .qtoast{visibility:h
 html #side .nav-group-toggle>.app-gic{flex:0 0 26px!important;max-width:26px}html #side .nav-group-toggle>.ngt-t{flex:1 1 auto!important;min-width:0;text-align:start}
 .nav-group-toggle .app-gic{flex:0 0 26px;width:26px;height:26px;border-radius:8px;color:color-mix(in srgb,var(--gc) 60%,#fff);background:color-mix(in srgb,var(--gc) 30%,transparent);border-color:color-mix(in srgb,var(--gc) 45%,transparent)}
 .nav-group-toggle .app-gic svg{width:15px;height:15px}
+.oh-grid>label{display:flex!important;flex-direction:column;gap:5px;align-items:stretch!important;min-width:0;font-size:13px}.oh-grid input:not([type=checkbox]),.oh-grid select,.oh-grid textarea{width:100%!important;min-width:0;box-sizing:border-box}.oh-grid select[multiple]{height:auto}
 </style>
 </style>
 <!-- V71: use the application state exposed by __hr and fall back to attendance/performance employee lists for dependable employee-code lookup. -->
@@ -16758,7 +16759,7 @@ function vOhs(emb){
   var D=OHSC.d,c=OHSC.draft||D.cfg,dis=OHSC.busy?' disabled':'',m=OHSC.msg,tab=OHSC.tab,sel=function(v,x){return v===x?' selected':''};
   h+='<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">'+[['cfg',L('الصلاحيات والمسار','Authority and path')],['rules',L('قواعد الجزاءات','Penalty rules')],['deleg',L('التفويض','Delegation')],['rep',L('التقرير','Report')],['log',L('سجل التغييرات','Change log')]].map(function(t){return '<button class="btn'+(tab===t[0]?'':' secondary')+'" data-oh="tab" data-id="'+t[0]+'"'+dis+'>'+t[1]+'</button>'}).join('')+'</div>';
   if(m)h+='<div style="margin:0 0 10px;padding:10px 14px;border-radius:10px;font-size:13px;background:'+(m.k==='bad'?'#FDECEA;color:#B71C1C':m.k==='ok'?'#E8F5E9;color:#1B5E20':'#EEF2F7;color:#334')+'">'+esc(m.t)+'</div>';
-  var grid='<div class="frm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">',saveBtn='<div style="margin-top:12px"><button class="btn" data-oh="save"'+dis+'>'+L('حفظ','Save')+'</button></div>';
+  var grid='<div class="frm oh-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;align-items:start">',saveBtn='<div style="margin-top:12px"><button class="btn" data-oh="save"'+dis+'>'+L('حفظ','Save')+'</button></div>';
   var gcheck=function(cls,list,only){return '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px;margin-top:6px">'+Object.keys(D.violGroups||{}).filter(function(k){return !only||only.indexOf(k)>=0}).map(function(k){var g=D.violGroups[k];return '<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" class="'+cls+'" value="'+esc(k)+'"'+((list||[]).map(String).indexOf(String(k))>=0?' checked':'')+dis+'> '+esc(L(g.ar,g.en))+'</label>'}).join('')+'</div>'};
   if(tab==='cfg'){
     var dh=(D.depts||[]).map(function(d){return '<option value="'+esc(d)+'"'+((c.depts||[]).indexOf(d)>=0?' selected':'')+'>'+esc(d)+'</option>'}).join(''),pm=c.plantMgr||{};
