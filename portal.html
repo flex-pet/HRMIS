@@ -1141,6 +1141,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       <button data-tab="loan" id="loanTab" class="hidden"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6.5C17 4.6 14.8 3.5 12 3.5S7 4.6 7 6.5 9 9.5 12 10.5s5 1.6 5 4S14.8 20.5 12 20.5 7 19.4 7 17.5"/></svg></span><span class="bi"><span class="a">السلف</span><span class="e">Loans</span></span></button>
       <button data-tab="salary"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span><span class="bi"><span class="a">قسيمة الراتب</span><span class="e">Payslip</span></span></button>
       <button data-tab="docs"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span><span class="bi"><span class="a">مستنداتي</span><span class="e">My documents</span></span></button>
+      <button data-tab="jd"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 11h.01M9 15h.01M12.5 11H16M12.5 15H16"/></svg></span><span class="bi"><span class="a">التوصيف الوظيفي</span><span class="e">Job description</span></span></button>
       <button data-tab="cal"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 18h2"/></svg></span><span class="bi"><span class="a">التقويم</span><span class="e">Calendar</span></span></button>
       <button data-tab="mgr" id="mgrTab" class="hidden"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></span><span class="bi"><span class="a">طلبات الإدارة</span><span class="e">Management requests</span></span></button>
       <button data-tab="staff" id="staffTab" class="hidden"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg></span><span class="bi"><span class="a">فريقي</span><span class="e">My team</span></span></button>
@@ -2260,6 +2261,17 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         pnSave(false); try { pdRender(); } catch (e) {}
       };
       document.addEventListener('pointerup', drop); document.addEventListener('pointercancel', drop);
+      /* super admin: a long press (a bit over half a second) on any home icon turns the arrange mode on, then drag the icon to its place */
+      var lp = 0, lpx = 0, lpy = 0;
+      document.addEventListener('pointerdown', function (ev) {
+        if (!pnIsSuper() || pnSt().on || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+        var it = ev.target && ev.target.closest && ev.target.closest('#pdGrid .pd-it'); if (!it) return;
+        lpx = ev.clientX; lpy = ev.clientY; clearTimeout(lp);
+        lp = setTimeout(function () { lp = 0; window.__pnLP = Date.now(); pnSt().on = true; try { if (navigator.vibrate) navigator.vibrate(20); } catch (e) {} try { pdRender(); } catch (x) {} pnSay(L('وضع الترتيب شغال، اسحب أي أيقونة لمكانها', 'Arrange mode is on, drag any icon to its place'), true); }, 600);
+      }, true);
+      document.addEventListener('pointermove', function (ev) { if (lp && Math.abs(ev.clientX - lpx) + Math.abs(ev.clientY - lpy) > 10) { clearTimeout(lp); lp = 0; } }, true);
+      ['pointerup', 'pointercancel'].forEach(function (n) { document.addEventListener(n, function () { clearTimeout(lp); lp = 0; }, true); });
+      document.addEventListener('click', function (ev) { if (window.__pnLP && Date.now() - window.__pnLP < 900 && ev.target.closest && ev.target.closest('#pdGrid .pd-it')) { ev.preventDefault(); ev.stopPropagation(); } }, true);
     }
     if (!sup && pnSt().on) { pnSt().on = false; }
     var on = sup && pnSt().on;
@@ -2434,6 +2446,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     try { pnSync(); } catch (e) {}
   }
   function selectTab(name, force) {
+    if (name === 'jd') { selectTab('home', force); selectPTab('j', true); document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === 'jd'); }); try { window.scrollTo(0, 0); } catch (e) {} return; }
     if (RQ[name]) { var rq0 = rqFirst(name); if (!rq0) return; if (rq0.v) state.rqView[rq0.p] = rq0.v; RQ_KEEP = name; name = rq0.p; }
     var rqg = RQ_KEEP || rqGroupOfPane(name); RQ_KEEP = '';
     /* opening a different screen starts at its top; re-selecting the same one (refresh) keeps the place */
@@ -6170,7 +6183,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   /* ----- the home page like the HR program: greeting with the time of day and the weather, the mobile clock-in, and the app
      groups (+ / -); the side menu in the same groups with coloured icons and the clock-in buttons on top ----- */
   var PD_GROUPS = [
-    { id: 'me', ar: 'حسابي', en: 'My account', c: '#0EA5E9', ic: '<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/>', tabs: ['home', 'rqmy', 'salary', 'loan', 'docs'] },
+    { id: 'me', ar: 'حسابي', en: 'My account', c: '#0EA5E9', ic: '<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/>', tabs: ['home', 'rqmy', 'salary', 'loan', 'docs', 'jd'] },
     { id: 'time', ar: 'جداول العمل', en: 'Work schedules', c: '#F59E0B', ic: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>', tabs: ['att', 'lv', 'mis', 'ros'] },
     { id: 'mgr', ar: 'الإدارة والموافقات', en: 'Management & approvals', c: '#7C3AED', ic: '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/>', tabs: ['rqteam', 'rqmgr', 'rqhr'] },
     { id: 'bio', ar: 'البصمة / Face ID', en: 'Fingerprint / Face ID', c: '#4F46E5', ic2: '<path d="M3 8V6a3 3 0 0 1 3-3h2"/><path d="M16 3h2a3 3 0 0 1 3 3v2"/><path d="M21 16v2a3 3 0 0 1-3 3h-2"/><path d="M8 21H6a3 3 0 0 1-3-3v-2"/><path d="M9 9v1.5M15 9v1.5"/><path d="M12 9v4h-1"/><path d="M9 15.5c.8.8 1.8 1.2 3 1.2s2.2-.4 3-1.2"/>', ic: '<path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" /><path d="M14 13.12c0 2.38 0 6.38-1 8.88" /><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" /><path d="M2 12a10 10 0 0 1 18-6" /><path d="M2 16h.01" /><path d="M21.8 16c.2-2 .131-5.354 0-6" /><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" /><path d="M8.65 22c.21-.66.45-1.32.57-2" /><path d="M9 6.8a6 6 0 0 1 9 5.2v2" />', tabs: ['bio'], sp: 1, g2: 'linear-gradient(135deg,#E8E6FA,#E3ECF9)', fg: '#4338CA' },
