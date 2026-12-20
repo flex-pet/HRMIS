@@ -2426,7 +2426,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     $('staffTab').classList.toggle('hidden', !(m && (m.isManager || m.mgrPending || m.actingFor)));
     var tmc = $('teamMsgCard'); if (tmc) tmc.classList.toggle('hidden', !(m && m.isManager));
     var lt = $('loanTab'); if (lt) lt.classList.toggle('hidden', !CFG.loans);
-    $('mgrTab').classList.toggle('hidden', !(m && (m.isManager ? !(isOff('Hiring') && isOff('Overtime')) : (m.ohs && !isOff('Action')))));   /* the OHS team gets the form too, for penalties only */
+    $('mgrTab').classList.toggle('hidden', !(m && (m.isManager ? !(isOff('Hiring') && isOff('Overtime')) : (m.ohs && !isOff('Action')))));   /* the EHS team gets the form too, for penalties only */
     $('rosTab').classList.toggle('hidden', !state.token || isOff('Roster'));
     var at = $('attTab'); if (at) at.classList.toggle('hidden', !state.token);
     var lt2 = $('lvTab'); if (lt2) { lt2.classList.toggle('hidden', !state.token); lt2.innerHTML = tabIco('lv') + bi('الأجازات والأذونات', 'Leaves & permissions'); }
@@ -3610,7 +3610,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     return vals.filter(function (v) { var c = acCodeOf(it.key, v); return c != null && acRank(c) <= acRank(mx); });
   }
   function acVioFill() {
-    var o = acOpts(), l = o.violations || [], g = o.violGroups || {}, oh = acTargetOhs(), h = '<option value="">' + esc(oh ? L('— اختر مخالفة السلامة والصحة المهنية —', '— Choose an OHS violation —') : L('— جزاء حر (بدون مخالفة محددة) —', '— Free penalty (no listed violation) —')) + '</option>';
+    var o = acOpts(), l = o.violations || [], g = o.violGroups || {}, oh = acTargetOhs(), h = '<option value="">' + esc(oh ? L('— اختر مخالفة السلامة والصحة المهنية —', '— Choose an EHS violation —') : L('— جزاء حر (بدون مخالفة محددة) —', '— Free penalty (no listed violation) —')) + '</option>';
     for (var gi = oh ? 5 : 2; gi <= 5; gi++) {  /* group 1 (working hours: lateness, attendance, early leave, absence) is applied by the attendance engine, not picked by managers */
       var items = l.filter(function (x) { return x[1] === gi; }); if (!items.length) continue;
       h += '<optgroup label="' + esc(g[gi] ? pair(g[gi].ar, g[gi].en) : String(gi)) + '">' + items.map(function (x) { var nm = /^\d+/.exec(x[0])[0] + (/[a-z]$/.test(x[0]) ? ' (' + x[0].slice(-1) + ')' : ''); return '<option value="' + esc(x[0]) + '">' + esc(nm + ' – ' + pair(x[2], x[3])) + '</option>'; }).join('') + '</optgroup>';
@@ -3644,7 +3644,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function acVioSync() {
     var sel = $('acVio'), btn = $('acVioBtn'); if (!sel || !btn) return;
     var v = sel.value, o = sel.options[sel.selectedIndex];
-    btn.textContent = v && o ? o.textContent : (acTargetOhs() ? L('— اختر مخالفة السلامة والصحة المهنية —', '— Choose an OHS violation —') : L('— جزاء حر (بدون مخالفة محددة) —', '— Free penalty (no listed violation) —'));
+    btn.textContent = v && o ? o.textContent : (acTargetOhs() ? L('— اختر مخالفة السلامة والصحة المهنية —', '— Choose an EHS violation —') : L('— جزاء حر (بدون مخالفة محددة) —', '— Free penalty (no listed violation) —'));
     var on = $('acVioPop') && $('acVioPop').querySelectorAll('.vp-it'); if (on) for (var i = 0; i < on.length; i++) on[i].classList.toggle('on', on[i].getAttribute('data-vv') === v);
   }
   function acOccFetch() {
@@ -3710,7 +3710,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   }
   $('acType').addEventListener('change', function () { acRender(); acOccFetch(); });
   $('acVio').addEventListener('change', function () { acOccFetch(); acRender(null, null, true); });
-  /* an employee outside the manager's own line (OHS team): penalties only, OHS violations only */
+  /* an employee outside the manager's own line (EHS team): penalties only, EHS violations only */
   function acTarget() { var c = $('acEmp') && $('acEmp').value, l = (state.mgrOpt && state.mgrOpt.actionEmployees) || []; for (var i = 0; i < l.length; i++) if (l[i].EmpCode === c) return l[i]; return null; }
   function acTargetOhs() { var t = acTarget(); return !!(t && t.o); }
   function acScope() {
