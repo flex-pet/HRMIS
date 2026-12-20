@@ -1640,7 +1640,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <div id="teamMsg"></div>
         <div id="teamList"><p class="small">جاري التحميل... | Loading...</p></div>
       </div>
-      <div class="card" id="mInboxCard">
+      <div class="card" id="mInboxCard" style="display:none">
         <h2><span class="bi line"><span class="a">للموافقة (من فريقي)</span><span class="e">To approve (from my team)</span></span></h2>
         <div id="sInboxMsg"></div>
         <div id="mInbox"><p class="small">جاري التحميل... | Loading...</p></div>
@@ -2437,7 +2437,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (name === 'loan') loadLoan();
     if (name === 'docs') loadDocs();
     if (name === 'cal') loadCal();
-    if (name === 'team') { loadTeam(); loadDeleg(); loadMgrLists(); }
+    if (name === 'team') { loadTeam(); loadDeleg(); }
     if (name === 'staff') loadStaff();
     if (name === 'mgr') { loadMgr(); loadRequests(); }
     if (name === 'hr') loadHr();
@@ -2484,8 +2484,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       { p: 'staff', v: '', ar: 'بيانات فريقي', en: 'My team' }, { p: 'team', v: 'pending', ar: 'طلبات فريقي', en: 'Team requests' }, { p: 'team', v: 'done', ar: 'حالة طلبات فريقي', en: 'Team requests status' }] },
     rqmgr:  { ar: 'طلبات الإدارة', en: 'Management requests', ico: 'mgr', panes: ['mgr'], subs: [
       { p: 'mgr', v: 'new', ar: 'طلب جديد', en: 'New request' }, { p: 'ros', v: '', ar: 'جدول عمل', en: 'Work schedule' }, { p: 'mgr', v: 'status', ar: 'حالة طلبات الإدارة', en: 'Management requests status' }] },
-    rqhr:   { ar: 'موافقات HR', en: 'HR approvals', ico: 'hr', panes: ['hr'], subs: [
-      { p: 'hr', v: 'pending', ar: 'بانتظار قراري', en: 'Waiting for my decision' }, { p: 'hr', v: 'done', ar: 'سجل موافقات HR', en: 'HR approvals log' }] }
+    rqhr:   { ar: 'موافقات HR', en: 'HR approvals', ico: 'hr', panes: ['hr', 'perm'], subs: [
+      { p: 'hr', v: 'pending', ar: 'بانتظار قراري', en: 'Waiting for my decision' }, { p: 'hr', v: 'done', ar: 'سجل موافقات HR', en: 'HR approvals log' }, { p: 'perm', v: '', ar: 'صلاحيات الموافقات', en: 'Approval permissions' }] }
   };
   state.rqView = { team: 'pending', mgr: 'new', hr: 'pending' };
   function rqOldBtn(p) { return document.querySelector('#tabs button[data-tab="' + p + '"]'); }
@@ -2516,7 +2516,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     try { new MutationObserver(function () { try { rqSync(); } catch (e) {} }).observe(document.getElementById('tabs'), { subtree: true, attributes: true, attributeFilter: ['class'] }); } catch (e) {}
     try { new MutationObserver(function () { if (state._tabNow === 'team') rqTeamFilter(); }).observe(document.getElementById('teamList'), { childList: true }); } catch (e) {}
   })();
-  function rqCount(g) { var m = state.manager || {}; return g === 'rqteam' ? (m.pending || 0) + (m.mgrPending || 0) : g === 'rqhr' ? (m.hrPending || 0) : 0; }
+  function rqCount(g) { var m = state.manager || {}; return g === 'rqteam' ? (m.pending || 0) : g === 'rqhr' ? (m.hrPending || 0) : 0; }
   function rqSync() {
     Object.keys(RQ).forEach(function (g) {
       var b = document.getElementById(g + 'Tab'); if (!b) return;
@@ -2541,7 +2541,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function rqApplyView(p) {
     var v = state.rqView[p];
     if (p === 'team') {
-      rqTeamFilter(); $('delegCard').classList.toggle('rq-off', v !== 'pending'); $('mInboxCard').classList.toggle('rq-off', v !== 'pending');
+      rqTeamFilter(); $('delegCard').classList.toggle('rq-off', v !== 'pending');
       var th = $('teamH'); if (th) { var hl = v === 'pending' ? bi('طلبات الفريق', 'Team requests') : bi('حالة طلبات الفريق', 'Team requests status'); if (th.getAttribute('data-hl') !== hl) { th.setAttribute('data-hl', hl); th.innerHTML = hl.replace('<span class="bi">', '<span class="bi line">'); } }
     }
     if (p === 'mgr') {
@@ -5855,7 +5855,6 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     { id: 'me', ar: 'حسابي', en: 'My account', c: '#0EA5E9', ic: '<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/>', tabs: ['home', 'salary', 'loan', 'docs'] },
     { id: 'req', ar: 'الطلبات', en: 'Requests', c: '#16A34A', ic: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="M9 12h6M12 9v6"/>', tabs: ['rqmy', 'rqteam', 'rqmgr', 'rqhr'] },
     { id: 'time', ar: 'جداول العمل', en: 'Work schedules', c: '#F59E0B', ic: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>', tabs: ['att', 'lv', 'mis', 'ros'] },
-    { id: 'mgr', ar: 'الإدارة والموافقات', en: 'Management & approvals', c: '#7C3AED', ic: '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/>', tabs: ['perm'] },
     { id: 'bio', ar: 'البصمة / Face ID', en: 'Fingerprint / Face ID', c: '#4F46E5', ic2: '<path d="M3 8V6a3 3 0 0 1 3-3h2"/><path d="M16 3h2a3 3 0 0 1 3 3v2"/><path d="M21 16v2a3 3 0 0 1-3 3h-2"/><path d="M8 21H6a3 3 0 0 1-3-3v-2"/><path d="M9 9v1.5M15 9v1.5"/><path d="M12 9v4h-1"/><path d="M9 15.5c.8.8 1.8 1.2 3 1.2s2.2-.4 3-1.2"/>', ic: '<path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" /><path d="M14 13.12c0 2.38 0 6.38-1 8.88" /><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" /><path d="M2 12a10 10 0 0 1 18-6" /><path d="M2 16h.01" /><path d="M21.8 16c.2-2 .131-5.354 0-6" /><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" /><path d="M8.65 22c.21-.66.45-1.32.57-2" /><path d="M9 6.8a6 6 0 0 1 9 5.2v2" />', tabs: ['bio'], sp: 1, g2: 'linear-gradient(135deg,#E8E6FA,#E3ECF9)', fg: '#4338CA' },
     { id: 'talk', ar: 'الاستبيانات', en: 'Surveys', c: '#D97706', ic: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>', tabs: ['sv'], sp: 1, g2: 'linear-gradient(135deg,#FEF3C7,#FDE68A)', fg: '#92400E' },
     { id: 'fbk', ar: 'شكاوي ومقترحات', en: 'Complaints & suggestions', c: '#DB2777', ic: '<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>', tabs: ['fb'], sp: 1, g2: 'linear-gradient(135deg,#FCE7F3,#FFE4E6)', fg: '#BE185D' },
