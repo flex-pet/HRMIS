@@ -1000,9 +1000,9 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 #jdBox{overflow-wrap:anywhere}#jdBox *{box-sizing:border-box;max-width:100%}#jdBox .jdhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:3px solid #1d6b52;padding-bottom:10px;margin-bottom:12px}#jdBox .jdtools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}#jdBox .jdtools button{width:auto}
 #jdBox .jdt{font-size:20px;font-weight:700}#jdBox .jdt2{color:#667;font-size:13px;font-weight:400;margin-top:2px}#jdBox .jdmeta{font-size:12px;color:#667;text-align:center;white-space:nowrap}
 #jdBox .jdbox{background:#f3f7f5;border-radius:10px;padding:8px 12px;margin:0 0 10px}#jdBox .jde{color:#556;font-size:13px;text-align:left}
-#jdBox .jdh{margin:18px 0 6px;color:#1d6b52;border-bottom:1px solid #d6e3dd;padding-bottom:4px;font-size:15px}
+#jdBox .jdh{margin:18px 0 6px;padding:6px 12px;border-radius:8px;font-size:15px}
 #jdBox .jdi{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;border-bottom:1px dashed #dde6e2;border-radius:8px}#jdBox .jdi.sel{background:#fff8e1}
-#jdBox .jdn{min-width:34px;height:26px;border-radius:13px;background:#1d6b52;color:#fff;text-align:center;font-size:13px;line-height:26px;margin-top:2px}
+#jdBox .jdn{display:inline-block;min-width:44px;padding:0 8px;height:26px;border-radius:13px;text-align:center;font-size:13px;font-weight:700;line-height:26px;margin-top:2px;flex:none}
 #jdBox .jdx{flex:1;min-width:0}#jdBox .jdac{flex:none}#jdBox .jdb{padding:4px 10px;font-size:12px;width:auto}
 #jdBox .jdfind{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin:0 0 12px}#jdBox .jdfind label{flex:0 0 150px;margin:0}#jdBox .jdfind button{width:auto}
 #jdBox .jdsecbar{margin:8px 0 2px}#jdBox .jdhint{margin:2px 0 0}#jdBox .jdmk{flex:none;display:flex;gap:6px;align-items:center;margin-inline-start:4px}#jdBox .jdm{width:38px;height:38px;border-radius:50%;padding:0;font-size:20px;line-height:1;cursor:pointer;border:2px solid;background:#fff}#jdBox .jdm-e{color:#1d6b52;border-color:#1d6b52}#jdBox .jdm-x{color:#c62828;border-color:#c62828}#jdBox .jdform-del{border-color:#c62828}#jdBox .jdbtn-del{background:#c62828}.jdgone{background:#fdecea;font-weight:700}
@@ -5242,7 +5242,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (r.Type === 'Letter') return String(r.SubmittedAt || '').slice(0, 10);
     if (r.Type === 'Profile') return ((r.Prof && r.Prof.Changes) || []).map(function (c) { return L(c.ar, c.en) + ': ' + (c.nu || '—'); }).join(' · ');
     if (r.Type === 'Experience') { var ex = r.Exp || {}; return ex.Employer + ' · ' + ex.Position + ' · ' + r.From + ' → ' + r.To + (ex.Old ? ' (' + L('بدل: ', 'instead of: ') + ex.Old.Employer + ' ' + ex.Old.From + ' → ' + ex.Old.To + ')' : ''); }
-    if (r.Type === 'JobDescEdit') return L('المادة رقم ', 'Item no. ') + ((r.Jd && r.Jd.Item) || r.SubType || '');
+    if (r.Type === 'JobDescEdit') return L('المادة رقم ', 'Item no. ') + ((r.Jd && ((r.Jd.Old && r.Jd.Old.lbl) || r.Jd.Item)) || '');
     if (r.Type === 'MissionExp') { var mx = r.Mx || {}, mm = mx.Mission || {}; return dmy(mm.From) + (mm.To && mm.To !== mm.From ? ' → ' + dmy(mm.To) : '') + ' · ' + mxMoney(mx.Total) + ' ' + L('جنيه', 'EGP'); }
     if (r.Type === 'MissingPunch') return r.From + ' · ' + L('حضور ', 'IN ') + (r.PunchIn || '—') + ' · ' + L('انصراف ', 'OUT ') + (r.PunchOut || '—');
     return r.Type === 'Permission' ? (r.From + ' · ' + r.Hours + ' ' + L('ساعة', 'hours'))
@@ -5294,18 +5294,21 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var dt = String(m.PublishedAt || '').slice(0, 10) || new Date().toISOString().slice(0, 10);
     var items = c.items || [], body = '';
     [[T.pu, c.purpose], [T.rp, c.reports], [T.sp, c.supervises]].forEach(function (k) { var t = pk(k[1]); if (t) body += '<div class="bx"><b>' + esc(k[0]) + '</b><div>' + esc(t) + '</div></div>'; });
+    var COL = { resp: ['#dcebf2', '#2f6f8a'], auth: ['#e6e0f2', '#5e4b8b'], qual: ['#dff0e4', '#2f7a4d'], skills: ['#f6ead4', '#8a6a22'], cond: ['#f3dfe0', '#8a4a52'], qhse: ['#d9eeee', '#2a7676'], kpi: ['#ebe8d6', '#6f6a2b'], rel: ['#e4e6ef', '#4d5780'] };
+    var present = ord.filter(function (s) { return items.some(function (x) { return x.s === s; }); });
     ord.forEach(function (s) {
       var list = items.filter(function (x) { return x.s === s; }); if (!list.length || !secs[s]) return;
-      body += '<h3>' + esc(secs[s][en ? 1 : 0]) + '</h3><table class="it"><tbody>' + list.map(function (x) { return '<tr><td class="n">' + x.n + '</td><td>' + esc(pk(x)) + '</td></tr>'; }).join('') + '</tbody></table>';
+      var cl = COL[s], si = present.indexOf(s) + 1;
+      body += '<h3 style="background:' + cl[0] + ';color:' + cl[1] + ';border-' + (en ? 'left' : 'right') + ':5px solid ' + cl[1] + '">' + si + ' · ' + esc(secs[s][en ? 1 : 0]) + '</h3><table class="it"><tbody>' + list.map(function (x, k) { return '<tr><td class="n"><span style="background:' + cl[0] + ';color:' + cl[1] + '">' + si + '.' + (k + 1) + '</span></td><td>' + esc(pk(x)) + '</td></tr>'; }).join('') + '</tbody></table>';
     });
     var cell = function (k, v) { return '<td><span>' + esc(k) + '</span><b>' + esc(v || '-') + '</b></td>'; };
     var css = '@page{size:A4;margin:14mm 12mm 18mm}*{box-sizing:border-box}body{font-family:' + (en ? '"Segoe UI",Arial,sans-serif' : 'Tahoma,"Segoe UI",Arial,sans-serif') + ';font-size:12px;line-height:1.65;color:#14201b;margin:0}' +
       '.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #1d6b52;padding-bottom:8px;margin-bottom:10px}.co{font-size:12px;color:#1d6b52;font-weight:700}.ti{font-size:21px;font-weight:700;margin-top:2px}' +
       '.pt{font-size:16px;font-weight:700;margin:0 0 8px}table.mt{width:100%;border-collapse:collapse;margin:0 0 10px}table.mt td{border:1px solid #cfe0d8;padding:5px 8px;width:33.33%;vertical-align:top}table.mt td span{display:block;font-size:10px;color:#5b6b65}' +
       '.bx{background:#f1f7f4;border-inline-start:4px solid #1d6b52;border-radius:4px;padding:6px 10px;margin:6px 0}.bx b{display:block;color:#1d6b52;font-size:11px}' +
-      'h3{margin:14px 0 4px;padding:4px 10px;background:#1d6b52;color:#fff;font-size:13px;border-radius:4px;page-break-after:avoid}table.it{width:100%;border-collapse:collapse}table.it th{height:0;padding:0;border:0}table.it td{border-bottom:1px solid #dfe9e4;padding:5px 6px;vertical-align:top}table.it tr{page-break-inside:avoid}td.n{width:34px;text-align:center;color:#1d6b52;font-weight:700}' +
+      'h3{margin:14px 0 4px;padding:4px 10px;font-size:13px;border-radius:4px;page-break-after:avoid}table.it{width:100%;border-collapse:collapse}table.it th{height:0;padding:0;border:0}table.it td{border-bottom:1px solid #dfe9e4;padding:5px 6px;vertical-align:top}table.it tr{page-break-inside:avoid}td.n{width:48px;text-align:center}td.n span{display:inline-block;min-width:38px;padding:1px 6px;border-radius:10px;font-weight:700;font-size:11px}' +
       '.sg{margin-top:22px;width:100%;border-collapse:collapse;page-break-inside:avoid}.sg td{border:1px solid #9db8ac;height:64px;width:33.33%;vertical-align:top;padding:5px 8px;font-size:11px}.sg td span{display:block;color:#1d6b52;font-weight:700}' +
-      '.ft{position:fixed;bottom:0;left:0;right:0;border-top:1px solid #cfe0d8;padding-top:3px;font-size:9px;color:#6a7a73;display:flex;justify-content:space-between}';
+      '.ft{margin-top:14px;border-top:1px solid #cfe0d8;padding-top:3px;font-size:9px;color:#6a7a73;display:flex;justify-content:space-between}';
     return '<!doctype html><html lang="' + (en ? 'en' : 'ar') + '" dir="' + (en ? 'ltr' : 'rtl') + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(T.ti + ' - ' + title) + '</title><style>' + css + '</style></head><body>' +
       '<div class="top"><div><div class="co">' + esc(T.co) + '</div><div class="ti">' + esc(T.ti) + '</div></div><div class="co">v' + esc(m.Version || '') + '</div></div><div class="pt">' + esc(title) + '</div>' +
       '<table class="mt"><tr>' + cell(T.dep, dept) + cell(T.gr, m.Grade) + cell(T.cd, m.Code) + '</tr><tr>' + cell(T.pos, title) + cell(T.ver, m.Version ? 'v' + m.Version : '') + cell(T.dt, dt) + '</tr></table>' + body +
@@ -5315,6 +5318,14 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 
   var JD_SECS = { resp: ['المهام والمسؤوليات', 'Duties and responsibilities'], auth: ['الصلاحيات', 'Authorities'], qual: ['المؤهلات والخبرات', 'Qualifications and experience'], skills: ['المهارات والكفاءات', 'Skills and competencies'], cond: ['ظروف العمل', 'Working conditions'], qhse: ['الجودة وسلامة الغذاء والسلامة والبيئة', 'Quality, food safety, health, safety and environment'], kpi: ['مؤشرات الأداء', 'Performance indicators'], rel: ['علاقات العمل', 'Working relationships'] };
   var JD_ORDER = ['resp', 'auth', 'qual', 'skills', 'cond', 'qhse', 'kpi', 'rel'];
+  var JD_COL = { resp: ['#dcebf2', '#2f6f8a'], auth: ['#e6e0f2', '#5e4b8b'], qual: ['#dff0e4', '#2f7a4d'], skills: ['#f6ead4', '#8a6a22'], cond: ['#f3dfe0', '#8a4a52'], qhse: ['#d9eeee', '#2a7676'], kpi: ['#ebe8d6', '#6f6a2b'], rel: ['#e4e6ef', '#4d5780'] };
+  /* every section has its own numbering (3.2 = section 3, item 2); n stays the stored item number used by the requests */
+  function jdLabels() {
+    var items = (JD.j && JD.j.jd && JD.j.jd.content.items) || [], present = JD_ORDER.filter(function (s) { return items.some(function (x) { return x.s === s; }); }), out = {};
+    present.forEach(function (s, si) { items.filter(function (x) { return x.s === s; }).forEach(function (x, k) { out[x.n] = { l: (si + 1) + '.' + (k + 1), s: s, si: si + 1 }; }); });
+    return out;
+  }
+  function jdChip(lb) { var c = JD_COL[lb.s]; return '<span class="jdn" style="background:' + c[0] + ';color:' + c[1] + '">' + lb.l + '</span>'; }
   function jdCan() { return !state.viewCode && !isOff('JobDescEdit'); }
   function jdPend(n) { return ((JD.j && JD.j.pending) || []).filter(function (p) { return p.Item === n; })[0] || null; }
   function jdItem(n) { return (((JD.j && JD.j.jd && JD.j.jd.content.items) || []).filter(function (x) { return x.n === n; })[0]) || null; }
@@ -5336,15 +5347,16 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var c = d.content, items = c.items || [], can = jdCan(), f = JD.form;
     var h = '<div class="jdhead"><div class="jdt">' + esc(ttl) + '<div class="jdt2">' + esc(dep) + (j.Grade ? ' · ' + esc(j.Grade) : '') + (j.Code ? ' · ' + esc(j.Code) : '') + '</div></div><div class="jdmeta"><span>' + bi('الإصدار', 'Version') + '</span> <b>' + esc(d.Version) + '</b></div></div>';
     h += '<div id="jdTop"></div><div class="jdtools"><button type="button" class="sec" data-jdprint="ar">&#128424; طباعة بالعربي</button><button type="button" class="sec" data-jdprint="en">&#128424; Print in English</button></div>';
-    if (can) h += '<div class="jdfind"><label>' + bi('رقم المادة', 'Item number') + '<input type="number" id="jdNum" min="1" max="' + items.length + '" inputmode="numeric" placeholder="1 - ' + items.length + '"></label><button type="button" data-jdgo="1">' + bi('عرض المادة وطلب تعديل', 'View item / request edit') + '</button></div>';
+    if (can) h += '<div class="jdfind"><label>' + bi('رقم المادة', 'Item number') + '<input type="text" id="jdNum" inputmode="decimal" maxlength="6" placeholder="' + esc(L('مثال: 2.3', 'e.g. 2.3')) + '"></label><button type="button" data-jdgo="1">' + bi('عرض المادة وطلب تعديل', 'View item / request edit') + '</button></div>';
     else if (!state.viewCode) h += '<p class="small">' + biText('طلبات تعديل التوصيف الوظيفي موقوفة حاليًا من HR. | Job description edit requests are currently switched off by HR.') + '</p>';
     if (f) h += jdFormHtml(f);
     h += jdBlock(['الغرض من الوظيفة', 'Job purpose'], c.purpose) + jdBlock(['تتبع (المسؤول المباشر)', 'Reports to'], c.reports) + jdBlock(['يشرف على', 'Supervises'], c.supervises);
+    var LB = jdLabels();
     JD_ORDER.forEach(function (s) {
       var list = items.filter(function (x) { return x.s === s; }); if (!list.length) return;
-      h += '<h3 class="jdh">' + bi(JD_SECS[s][0], JD_SECS[s][1]) + '</h3>' + list.map(function (x) {
+      h += '<h3 class="jdh" style="background:' + JD_COL[s][0] + ';color:' + JD_COL[s][1] + ';border-inline-start:5px solid ' + JD_COL[s][1] + '">' + LB[list[0].n].si + ' · ' + bi(JD_SECS[s][0], JD_SECS[s][1]) + '</h3>' + list.map(function (x) {
         var p = jdPend(x.n), mark = JD.sec === s && can && !p;
-        return '<div class="jdi' + (f && f.n === x.n ? ' sel' : '') + '" id="jdi' + x.n + '"><span class="jdn">' + x.n + '</span><div class="jdx"><div class="jda">' + esc(jdPk(x)) + '</div>' +
+        return '<div class="jdi' + (f && f.n === x.n ? ' sel' : '') + '" id="jdi' + x.n + '">' + jdChip(LB[x.n]) + '<div class="jdx"><div class="jda">' + esc(jdPk(x)) + '</div>' +
           (p ? '<span class="badge b-Pending">' + bi('طلب قيد المراجعة', 'Request under review') + '</span>' : '') + '</div>' +
           (mark ? '<div class="jdmk"><button type="button" class="jdm jdm-e" data-jde="' + x.n + '" title="' + esc(L('طلب تعديل نص المادة', 'Request an edit of this item')) + '" aria-label="' + esc(L('تعديل', 'Edit')) + '">&#8943;</button><button type="button" class="jdm jdm-x" data-jddel="' + x.n + '" title="' + esc(L('طلب إلغاء المادة', 'Request removal of this item')) + '" aria-label="' + esc(L('إلغاء', 'Remove')) + '">&#10005;</button></div>' : '') + '</div>';
       }).join('') + (can ? '<div class="jdsecbar"><button type="button" class="sec jdb" data-jdsec="' + s + '">' + (JD.sec === s ? bi('إغلاق', 'Close') : bi('طلب تعديل', 'Request edit')) + '</button></div>' + (JD.sec === s ? '<p class="small jdhint">' + biText('✕ لطلب إلغاء المادة، و ⋯ لطلب تعديل نصها. | ✕ requests removal of the item, ⋯ requests an edit of its text.') + '</p>' : '') : '');
@@ -5354,11 +5366,11 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   }
   function jdFormHtml(f) {
     var x = jdItem(f.n); if (!x) return '';
-    var cur = '<div class="jdbox"><b>' + bi('النص الحالي', 'Current text') + '</b><div class="jda">' + esc(jdPk(x)) + '</div></div>';
-    if (f.del) return '<div class="jdform jdform-del" id="jdForm"><b>' + bi('طلب إلغاء المادة رقم ', 'Request to remove item no. ') + f.n + '</b>' + cur +
+    var lb = jdLabels()[f.n], cur = '<div class="jdbox"><b>' + (lb ? jdChip(lb) + ' ' : '') + bi('النص الحالي', 'Current text') + '</b><div class="jda">' + esc(jdPk(x)) + '</div></div>';
+    if (f.del) return '<div class="jdform jdform-del" id="jdForm">' + cur +
       '<label>' + bi('سبب الإلغاء', 'Reason for removal') + '<textarea id="jdWhy" rows="2" maxlength="300">' + esc(f.why) + '</textarea></label>' +
       '<div id="jdMsg"></div><div class="req-acts"><button type="button" class="jdbtn-del" data-jdsend="1">' + bi('إرسال طلب الإلغاء إلى HR', 'Send removal request to HR') + '</button> <button type="button" class="sec" data-jdclose="1">' + bi('إلغاء', 'Cancel') + '</button></div></div>';
-    return '<div class="jdform" id="jdForm"><b>' + bi('طلب تعديل المادة رقم ', 'Edit request for item no. ') + f.n + '</b>' + cur +
+    return '<div class="jdform" id="jdForm">' + cur +
       '<label>' + bi('النص المقترح بالعربي', 'Proposed text (Arabic)') + '<textarea id="jdNewAr" rows="3" maxlength="600">' + esc(f.ar) + '</textarea></label>' +
       '<label>' + bi('النص المقترح بالإنجليزي', 'Proposed text (English)') + '<textarea id="jdNewEn" dir="ltr" rows="3" maxlength="600" style="text-align:left">' + esc(f.en) + '</textarea></label>' +
       '<label>' + bi('سبب التعديل', 'Reason for the change') + '<textarea id="jdWhy" rows="2" maxlength="300">' + esc(f.why) + '</textarea></label>' +
@@ -5376,7 +5388,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function jdDetail(r) {
     var o = r.Jd; if (!o) return '';
     var ot = jdPk(o.Old), nt = jdPk(o.New);
-    var h = '<div class="jdreq"><div class="meta"><b>' + esc(L('المادة رقم ', 'Item no. ') + o.Item) + (o.Position || o.PositionAr ? ' · ' + esc(LANG === 'en' ? (o.Position || o.PositionAr) : (o.PositionAr || o.Position)) : '') + '</b></div>' +
+    var h = '<div class="jdreq"><div class="meta"><b>' + esc(L('المادة رقم ', 'Item no. ') + ((o.Old && o.Old.lbl) || o.Item)) + (o.Position || o.PositionAr ? ' · ' + esc(LANG === 'en' ? (o.Position || o.PositionAr) : (o.PositionAr || o.Position)) : '') + '</b></div>' +
       '<div class="jdold"><span>' + esc(L('الحالي', 'Current')) + '</span>' + esc(ot) + '</div>' + (o.Del ? '<div class="jdnew jdgone"><span>' + esc(L('المطلوب', 'Requested')) + '</span>' + esc(L('إلغاء هذه المادة', 'Remove this item')) + '</div>' : '<div class="jdnew"><span>' + esc(L('المقترح', 'Proposed')) + '</span>' + esc(nt) + '</div>');
     if (r.Stage === 'approved') h += '<div class="meta">' + esc(o.Applied === 'Yes' ? L('اتطبّق على التوصيف.', 'Applied to the description.') : o.Applied === 'Stale' ? L('اتوافق عليه لكن البند اتغيّر قبل كده، راجع HR.', 'Approved, but the item had changed meanwhile; HR will review.') : L('جاري التطبيق.', 'Being applied.')) + '</div>';
     return h + '</div>';
@@ -5415,9 +5427,10 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     else if (t.hasAttribute('data-jddel')) jdOpenForm(Number(t.getAttribute('data-jddel')), null, true);
     else if (t.hasAttribute('data-jdsec')) { var sc = t.getAttribute('data-jdsec'); JD.sec = JD.sec === sc ? '' : sc; JD.form = null; renderJd(); }
     else if (t.hasAttribute('data-jdgo')) {
-      var n = Math.floor(Number($('jdNum').value)), items = (JD.j && JD.j.jd && JD.j.jd.content.items) || [];
-      if (!(n >= 1 && n <= items.length)) { msg($('jdTop'), 'رقم المادة لازم يكون من 1 إلى ' + items.length + ' | The item number must be from 1 to ' + items.length, 'err'); return; }
-      if (jdPend(n)) { var el = $('jdi' + n); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center' }); msg($('jdTop'), 'عندك طلب تعديل قيد المراجعة على المادة دي | You already have an edit request under review on this item', 'info'); return; }
+      var raw = String($('jdNum').value || '').trim().replace(',', '.'), LB = jdLabels(), n = 0;
+      Object.keys(LB).forEach(function (k) { if (LB[k].l === raw) n = Number(k); });
+      if (!n) { msg($('jdTop'), 'رقم المادة مش موجود، اكتبه بالشكل ده: 2.3 (رقم القسم ثم رقم المادة) | Item number not found; write it like 2.3 (section number, then item number)', 'err'); return; }
+      if (jdPend(n)) { var el = $('jdi' + n); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center' }); msg($('jdTop'), 'عندك طلب على المادة دي قيد المراجعة | You already have a request under review on this item', 'info'); return; }
       jdOpenForm(n);
     }
     else if (t.hasAttribute('data-jdsend')) jdSend();
