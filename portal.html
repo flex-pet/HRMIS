@@ -3227,6 +3227,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (PF.form) h += pfFormHtml();
     else if (!off && !open) h += '<p class="small">' + biText('لو فيه حاجة في بياناتك اتغيّرت أو مكتوبة غلط (التليفون، العنوان، الإيميل، الحالة الاجتماعية، رقم الطوارئ، المؤهل) ابعت طلب لـ HR. | If something in your data changed or is wrong (phone, address, e-mail, marital status, emergency contact, qualification), send a request to HR.') + '</p>' +
       '<button type="button" class="btn-block" data-pfnew="1">' + bi('طلب تعديل بياناتي', 'Request a data update') + '</button>';
+    else if (!PF.form && off) h += '<p class="small">' + biText('طلب تعديل البيانات موقوف حاليًا من HR | Data change requests are currently turned off by HR') + '</p>';
     $('profBox').innerHTML = h;
     if (PF.flash) { msg($('pfMsg'), PF.flash, 'ok'); PF.flash = ''; }
   }
