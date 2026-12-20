@@ -7397,6 +7397,7 @@ function hfMenuOpen(btn){var tb=btn.closest('table'),th=btn.closest('th');if(!tb
 }
 function hfAutoEnhanceTables(){
   var root=document.getElementById('main');if(!root)return;
+  try{pltInjectDom()}catch(e){}
   var tables=root.querySelectorAll('table'),occ={},pmxTab=(typeof PMX!=='undefined'&&PMX&&PMX.tab)?String(PMX.tab):'';
   for(var i=0;i<tables.length;i++){
     var tb=tables[i];if(tb.closest('.ps-sheet,.efcard,.doc-preview,[data-no-global-filter]'))continue;
@@ -8051,6 +8052,7 @@ function xrGridSheet(S,sp,st){
   return {xml:xml,drawing:sp.chart?xrChartDrawing(sp.chart,wPt):null,chart:sp.chart||null,ref:sp.filter||null,top:sp.filterTop||1,noTitles:!(sp.printRows||sp.printCols),printRows:sp.printRows,printCols:sp.printCols}}
 /* spec: {generated:'dd/mm/yyyy hh:mm', sheets:[{kind:'report'|'breakdown', name, ...}]} -> Promise<Uint8Array> */
 async function xrBuildWorkbook(spec){
+  try{pltXrPrep(spec)}catch(e){}
   var st=new XrStyles(),zip=new JSZip(),sheets=[],names=[],defined='',rels='',ct='',dn=0;
   spec.sheets.forEach(function(sp,i){var nm=String(sp.name).replace(/[\\\/?*\[\]:]/g,' ').slice(0,31);names.push(nm);
     var r=sp.kind==='breakdown'?xrBreakdownSheet(i,sp,st):(sp.kind==='detail'?xrDetailSheet(i,sp,st):(sp.kind==='grid'?xrGridSheet(i,sp,st):xrReportSheet(i,Object.assign({generated:spec.generated},sp),st)));sheets.push(r);
@@ -13882,6 +13884,58 @@ function mpPlantIsRow(r,i,P){if(!mpPlantList(P).length)return true;if(!r)return 
 function mpMatchPlantRow(r,i){return mpIsCentralDept(r&&r.dept)?'CORPORATE':mpPositionPlant(r,i)}
 function mpMatchPlantEmp(e){return mpIsCentralDept(e&&e.dept)?'CORPORATE':mpEmployeePlant(e)}
 function mpPlantForCode(code){var raw=String(code==null?'':code),hit=null;try{hit=mpEmployeeRecordForCode(raw)}catch(e){}return hit?mpEmployeePlant(hit):mpEmployeePlant({code:raw})}
+
+/* ---- Plant column (Corporate / CP-01 / CP-02) in every report: on-screen tables, the report workbooks (xrBuildWorkbook) and every SheetJS export. Placed right BEFORE the Department column, only where the table has an employee code. ---- */
+var PLT_DEPT=/^(department|dept\.?|الإدارة|الادارة|القسم)$/i,PLT_PLANT=/^(plant|المصنع)$/i,PLT_CODE=/^(emp(loyee)?\.?\s*(code|id|no\.?|number)|code|id|كود|الكود|كود الموظف|رقم الموظف|الرقم الوظيفي|employee|الموظف|name|الاسم)$/i,PLT_SKIPFILE=/Template|REBUILT|^TM_|Master_Data|Employee_Portal_Data/i;
+function pltLabel(){return L('المصنع','Plant')}
+function pltCodeOf(v){var m=String(v==null?'':v).trim().match(/^([A-Za-z]{0,3}\d{3,7})(?![\dA-Za-z])/);return m?m[1]:''}
+function pltVal(code){if(!code)return '';var r=null;try{r=mpEmpRec(code)}catch(e){}if(!r)return '';var p='';try{p=mpEmployeePlant(r)}catch(e){return ''}p=String(p||'');return p==='CORPORATE'?'Corporate':p.toUpperCase()}
+function pltFind(hdr,samples){var d=-1,i;for(i=0;i<hdr.length;i++){var h=String(hdr[i]==null?'':hdr[i]).replace(/\s+/g,' ').trim();if(PLT_PLANT.test(h))return null;if(d<0&&PLT_DEPT.test(h))d=i}
+ if(d<0)return null;
+ for(i=0;i<hdr.length;i++){if(i===d)continue;var h2=String(hdr[i]==null?'':hdr[i]).replace(/\s+/g,' ').trim();if(!PLT_CODE.test(h2))continue;
+  var sm=samples(i)||[],n=0,ok=0,hit=0;sm.forEach(function(v){if(v==null||v==='')return;n++;var c=pltCodeOf(v);if(c){ok++;if(pltVal(c))hit++}});
+  if(n&&ok*2>=n&&hit>0)return {d:d,c:i}}
+ return null}
+function pltDomOne(tb){
+ if(tb.closest('.ps-sheet,.efcard,.doc-preview,[data-no-global-filter],.pmx-form,.lv-grp'))return 0;
+ var thead=tb.tHead,body=tb.tBodies&&tb.tBodies[0];if(!thead||!body||!body.rows.length)return -1;
+ var hrs=Array.prototype.slice.call(thead.rows).filter(function(r){return !r.classList.contains('hfr')});if(hrs.length!==1)return 0;
+ var ths=Array.prototype.slice.call(hrs[0].cells);if(ths.length<3||ths.some(function(c){return c.colSpan>1||c.rowSpan>1}))return 0;
+ var rows=Array.prototype.slice.call(body.rows);if(rows.some(function(r){return r.cells.length!==ths.length}))return 0;
+ if(body.querySelector('input:not(.lb-sel),select,textarea'))return 0;
+ var labels=ths.map(function(th){var l=th.querySelector('.hf-head-label');return String(l?l.textContent:th.textContent||'').replace(/\s+/g,' ').trim()});
+ var f=pltFind(labels,function(ci){return rows.slice(0,15).map(function(r){return String(r.cells[ci].textContent||'').trim()})});if(!f)return 0;
+ var th0=ths[f.d],nth=document.createElement('th');nth.className=String(th0.className||'').replace(/\bhf-head-cell\b/g,'').trim();nth.textContent=pltLabel();nth.setAttribute('data-plt-col','1');th0.parentNode.insertBefore(nth,th0);
+ rows.forEach(function(r){var td=document.createElement('td'),src=r.cells[f.d];if(src&&src.className)td.className=src.className;td.textContent=pltVal(pltCodeOf(r.cells[f.c].textContent));td.setAttribute('data-plt-col','1');r.insertBefore(td,r.cells[f.d])});
+ var tf=tb.tFoot;if(tf)Array.prototype.forEach.call(tf.rows,function(r){if(r.cells.length===ths.length){var c=document.createElement(r.cells[f.d].tagName.toLowerCase());r.insertBefore(c,r.cells[f.d])}});
+ return 1}
+function pltInjectDom(){var root=document.getElementById('main');if(!root)return;
+ root.querySelectorAll('table:not([data-plt])').forEach(function(tb){var r;try{r=pltDomOne(tb)}catch(e){r=0}if(r===-1)return;tb.setAttribute('data-plt',String(r))})}
+function pltXrPrep(spec){((spec&&spec.sheets)||[]).forEach(function(sp){try{
+ if(!sp||!sp.hdr||!Array.isArray(sp.hdr))return;var rowsArr=sp.rows||(sp.items?sp.items.filter(function(i){return i.t==='row'}).map(function(i){return i.cells}):null);if(!rowsArr)return;
+ var f=pltFind(sp.hdr,function(ci){return rowsArr.slice(0,15).map(function(r){return r[ci]})});if(!f)return;var d=f.d,sh=function(e){return e-1>=d?e+1:e};
+ sp.hdr=sp.hdr.slice();sp.hdr.splice(d,0,pltLabel());
+ var ins=function(r){r=r.slice();r.splice(d,0,pltVal(pltCodeOf(r[f.c<d?f.c:f.c])));return r};
+ if(sp.rows)sp.rows=sp.rows.map(function(r){var c=r.slice();c.splice(d,0,pltVal(pltCodeOf(r[f.c])));return c});
+ if(sp.items)sp.items=sp.items.map(function(it){if(it.t!=='row')return it;var c=it.cells.slice();c.splice(d,0,pltVal(pltCodeOf(it.cells[f.c])));return Object.assign({},it,{cells:c})});
+ if(sp.dateCols)sp.dateCols=sp.dateCols.map(sh);if(sp.wrapCols)sp.wrapCols=sp.wrapCols.map(sh);if(sp.alertCol&&sp.alertCol-1>=d)sp.alertCol=sp.alertCol+1}catch(e){}})}
+function pltInjectSheet(ws){try{
+ if(!ws||!ws['!ref']||typeof XLSX==='undefined')return;var U=XLSX.utils,R=U.decode_range(ws['!ref']),k;
+ for(k in ws){if(k.charAt(0)!=='!'&&ws[k]&&ws[k].f)return}
+ var V=function(r,c){var x=ws[U.encode_cell({r:r,c:c})];return x?x.v:undefined};
+ for(var r=R.s.r;r<=Math.min(R.e.r,R.s.r+8);r++){
+  var hdr=[];for(var c=R.s.c;c<=R.e.c;c++)hdr.push(V(r,c));
+  var f=pltFind(hdr,function(ci){var a=[];for(var q=r+1;q<=Math.min(R.e.r,r+15);q++)a.push(V(q,ci+R.s.c));return a});if(!f)continue;
+  var d=f.d+R.s.c,cc=f.c+R.s.c,codes={};for(var q2=r+1;q2<=R.e.r;q2++)codes[q2]=pltVal(pltCodeOf(V(q2,cc)));
+  for(var rr=R.s.r;rr<=R.e.r;rr++){for(var c2=R.e.c;c2>=d;c2--){var a1=U.encode_cell({r:rr,c:c2}),b1=U.encode_cell({r:rr,c:c2+1});if(ws[a1]!==undefined){ws[b1]=ws[a1];delete ws[a1]}else delete ws[b1]}}
+  ws[U.encode_cell({r:r,c:d})]={t:'s',v:pltLabel()};
+  for(var q3=r+1;q3<=R.e.r;q3++){if(codes[q3])ws[U.encode_cell({r:q3,c:d})]={t:'s',v:codes[q3]}}
+  R.e.c++;ws['!ref']=U.encode_range(R);
+  if(ws['!cols']){var cl=ws['!cols'].slice();cl.splice(d-R.s.c,0,{wch:10});ws['!cols']=cl}
+  if(ws['!merges'])ws['!merges'].forEach(function(m){if(m.s.c>=d){m.s.c++;m.e.c++}else if(m.e.c>=d)m.e.c++});
+  if(ws['!autofilter']&&ws['!autofilter'].ref){try{var af=U.decode_range(ws['!autofilter'].ref);if(af.e.c>=d){af.e.c++;ws['!autofilter'].ref=U.encode_range(af)}}catch(e){}}
+  return}}catch(e){}}
+(function(){try{if(typeof XLSX!=='undefined'&&XLSX.writeFile&&!XLSX.__plt){var _wf=XLSX.writeFile;XLSX.__plt=1;XLSX.writeFile=function(wb,name){try{if(wb&&wb.Sheets&&!PLT_SKIPFILE.test(String(name||'')))Object.keys(wb.Sheets).forEach(function(n){pltInjectSheet(wb.Sheets[n])})}catch(e){}return _wf.apply(this,arguments)}}}catch(e){}})();
 function mpDepartmentNames(){var w=STATE.model&&STATE.model.wf,seen={},a=[];function put(x){x=S(x);if(x&&!seen[norm(x)]){seen[norm(x)]=1;a.push(x)}}
   if(w){(w.emps||[]).forEach(function(e){put(e.dept)});(w.mp||[]).forEach(function(r){put(r.dept)})}
   var c=mpConfig();Object.keys(c.departments||{}).forEach(function(k){put(k)});return a.sort(function(x,y){return x.localeCompare(y)})}
