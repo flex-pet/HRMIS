@@ -1178,6 +1178,11 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       </div>
       <div id="settingsMsg"></div>
     </div>
+    <div class="card hidden" id="homeSetCard">
+      <h2><span class="bi"><span class="a">الصفحة الرئيسية</span><span class="e">Home page</span></span></h2>
+      <p class="small bi"><span class="a">فتح أو قفل التحية و"يومي" والتقويم وتسجيل الحضور من الموبايل وبصمة الدخول وكل الكروت مرة واحدة (ما عدا المفضلة).</span><span class="e">Open or close the greeting, My day, the calendar, mobile clock-in, fingerprint and every card at once (favourites excluded).</span></p>
+      <div id="pfaSetHost"></div>
+    </div>
   </section>
 
   <!-- APP -->
@@ -2085,7 +2090,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     $('apiUrl').value = apiUrl();
     msg($('settingsMsg'), '', '');
     closeMenu();
-    show('settingsView');
+    show('settingsView'); try { pfaPaint(); } catch (e) {}
   });
   $('settingsBack').addEventListener('click', function () { show(state.token ? 'appView' : 'loginView'); });
   $('settingsSave').addEventListener('click', function () {
@@ -2172,7 +2177,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       var fb = $('pdFoldBar'); if (fb && !$('pnBar2')) { var hb = document.createElement('div'); hb.id = 'pnBar2'; hb.className = 'pn-bar'; fb.style.margin = '0'; var dp0 = $('dashPunch'); if (dp0 && dp0.parentNode) dp0.parentNode.insertBefore(hb, dp0); else grid.parentNode.insertBefore(hb, grid); hb.appendChild(fb); }   /* "Collapse all" sits above the mobile clock-in, at the far right */
       $('pnEdit').addEventListener('click', function (e) { e.preventDefault(); pnSt().on = !pnSt().on; try { pdRender(); } catch (x) {} });
       $('pnReset').addEventListener('click', function (e) { e.preventDefault(); pnApply([]); pnSave(true); try { pdRender(); } catch (x) {} });
-      var st = document.createElement('style'); st.textContent = '.pn-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}.pn-bar.hidden{display:none}.pn-b{width:auto!important;padding:7px 12px;border-radius:10px;border:1px solid var(--line,#d0d7e2);background:rgba(125,125,125,.12);color:inherit;font-size:13px;font-weight:600;cursor:pointer}.pn-b.hidden{display:none!important}.pn-b.on{background:#0f766e;border-color:#0f766e;color:#fff}.pn-m{font-size:12px}#pdGrid.pn-ed .pd-row{outline:1px dashed rgba(125,125,125,.55);outline-offset:-1px;border-radius:8px;display:flex;align-items:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}#pdGrid.pn-ed .pd-row *{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#pdGrid.pn-ed .pd-row .pd-star{display:none}.pn-h{flex:0 0 22px;display:inline-flex;align-items:center;justify-content:center;font-size:16px;letter-spacing:-3px;opacity:.7;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;padding:8px 2px}#pdGrid.pn-ed .pd-items{min-height:40px}#pdGrid .pd-row.pn-drag{background:rgba(37,99,235,.18);outline:2px solid #2563eb;box-shadow:0 4px 12px rgba(0,0,0,.25)}';
+      var st = document.createElement('style'); st.textContent = '#pnBar2,#pdFoldBar{display:none!important}.pn-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px}.pn-bar.hidden{display:none}.pn-b{width:auto!important;padding:7px 12px;border-radius:10px;border:1px solid var(--line,#d0d7e2);background:rgba(125,125,125,.12);color:inherit;font-size:13px;font-weight:600;cursor:pointer}.pn-b.hidden{display:none!important}.pn-b.on{background:#0f766e;border-color:#0f766e;color:#fff}.pn-m{font-size:12px}#pdGrid.pn-ed .pd-row{outline:1px dashed rgba(125,125,125,.55);outline-offset:-1px;border-radius:8px;display:flex;align-items:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}#pdGrid.pn-ed .pd-row *{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#pdGrid.pn-ed .pd-row .pd-star{display:none}.pn-h{flex:0 0 22px;display:inline-flex;align-items:center;justify-content:center;font-size:16px;letter-spacing:-3px;opacity:.7;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;padding:8px 2px}#pdGrid.pn-ed .pd-items{min-height:40px}#pdGrid .pd-row.pn-drag{background:rgba(37,99,235,.18);outline:2px solid #2563eb;box-shadow:0 4px 12px rgba(0,0,0,.25)}';
       document.head.appendChild(st);
       /* mouse: drag from the handle (or the row) at once; phone: touch the handle and drag, or hold anywhere on the row for 1/3 second and then drag (a quick swipe still scrolls) */
       var D = null;
@@ -6389,7 +6394,7 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
     return anyOpen || vis.some(function (id) { return open.indexOf(id) >= 0; });
   }
   function pfaPaint() {
-    var b = $('pdFoldBar'); if (!b) return; if (!state.token) { b.classList.add('hidden'); return; } b.classList.remove('hidden');
+    var b = $('pfaSetHost'), hc = $('homeSetCard'); if (!b) return; if (hc) hc.classList.toggle('hidden', !state.token); if (!state.token) return;
     var op = pfaState();
     b.innerHTML = '<button type="button" class="pd-foldall" data-pfa="' + (op ? 'close' : 'open') + '"><span class="pd-pm' + (op ? ' pfa-open' : '') + '" aria-hidden="true"></span>' + (op ? bi('قفل الكل', 'Collapse all') : bi('فتح الكل', 'Expand all')) + '</button>';
   }
