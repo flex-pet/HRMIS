@@ -997,6 +997,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 #rqSub.hidden{display:none}
 #rqSub button{width:auto;flex:1 1 0;min-width:104px;padding:9px 10px;font-size:14px;font-weight:600;border-radius:10px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
 #rqSub button.on{background:var(--teal);color:#fff;border-color:transparent}
+#mxOv{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9000;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:12px}#mxOv.hidden{display:none}#mxOv .mxp{background:var(--card);color:var(--ink);border-radius:12px;max-width:640px;width:100%;padding:14px;margin:auto}.mxrow{border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px}.mxrow .mxw{grid-column:1/-1}.mxrow label{font-size:12px;color:var(--muted)}.mxtot{margin:10px 0;font-size:16px}.mxlist{margin-top:4px}
 </style>
 
 <style id="colorfix">
@@ -1811,7 +1812,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
                    'permanent': ['غير محدد المدة', 'Permanent'], 'unlimited': ['غير محدد المدة', 'Unlimited'], 'temporary': ['مؤقت', 'Temporary'],
                    'seasonal': ['موسمي', 'Seasonal'], 'part time': ['جزئي', 'Part time'], 'probation': ['تحت التجربة', 'Probation'] };
 
-  var LABEL_TYPE = { Leave: ['إجازة', 'Leave'], Permission: ['إذن', 'Permission'], Mission: ['مأمورية', 'Mission'], Letter: ['خطاب HR', 'HR letter'], MissingPunch: ['بصمة مفقودة', 'Missing punch'], Experience: ['خبرة سابقة', 'Previous experience'], Profile: ['تعديل بيانات', 'Data change'] };
+  var LABEL_TYPE = { Leave: ['إجازة', 'Leave'], Permission: ['إذن', 'Permission'], Mission: ['مأمورية', 'Mission'], Letter: ['خطاب HR', 'HR letter'], MissingPunch: ['بصمة مفقودة', 'Missing punch'], Experience: ['خبرة سابقة', 'Previous experience'], Profile: ['تعديل بيانات', 'Data change'], MissionExp: ['تسوية مصاريف', 'Expense settlement'] };
   function typeLabel(t) { var m = LABEL_TYPE[t]; return m ? pair(m[0], m[1]) : t; }
   var LABEL_SUB = {
     In: ['ناقص الحضور', 'Missing IN'], Out: ['ناقص الانصراف', 'Missing OUT'], Both: ['ناقص الحضور والانصراف', 'Missing IN and OUT'],
@@ -4107,7 +4108,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 
   /* ----- HR approvals (final decision) and the admin's permissions ----- */
 
-  var APPR_TYPE_LBL = { Leave: ['إجازة', 'Leave'], Permission: ['إذن', 'Permission'], Mission: ['مأمورية', 'Mission'], Letter: ['خطاب HR', 'HR letter'], MissingPunch: ['بصمة مفقودة', 'Missing punch'], Hiring: ['طلب توظيف', 'Hiring request'], Overtime: ['تكليف بعمل إضافي', 'Overtime assignment'], Action: ['إجراء إداري', 'HR action'], Experience: ['خبرة سابقة', 'Previous experience'], Profile: ['تعديل بيانات شخصية', 'Personal data change'], Roster: ['جدول عمل', 'Work schedule'], FeedbackReply: ['الرد على الشكاوي والمقترحات', 'Reply to complaints & suggestions'], SurveyResults: ['نتائج الاستبيانات والاختبارات', 'Survey & quiz results'] };
+  var APPR_TYPE_LBL = { Leave: ['إجازة', 'Leave'], Permission: ['إذن', 'Permission'], Mission: ['مأمورية', 'Mission'], Letter: ['خطاب HR', 'HR letter'], MissingPunch: ['بصمة مفقودة', 'Missing punch'], Hiring: ['طلب توظيف', 'Hiring request'], Overtime: ['تكليف بعمل إضافي', 'Overtime assignment'], Action: ['إجراء إداري', 'HR action'], Experience: ['خبرة سابقة', 'Previous experience'], Profile: ['تعديل بيانات شخصية', 'Personal data change'], Roster: ['جدول عمل', 'Work schedule'], MissionExp: ['تسوية مصاريف مأمورية', 'Mission expense settlement'], FeedbackReply: ['الرد على الشكاوي والمقترحات', 'Reply to complaints & suggestions'], SurveyResults: ['نتائج الاستبيانات والاختبارات', 'Survey & quiz results'] };
   function apprTypeName(t) { var m = APPR_TYPE_LBL[t]; return m ? pair(m[0], m[1]) : t; }
 
   function hrCard(r) {
@@ -4119,7 +4120,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         '<div class="meta">' + esc(L('الموظفون', 'Employees') + ': ' + d.EmployeeNames) + '</div>';
       body += '<div class="meta">' + esc(L('المبررات', 'Reason') + ': ' + (d.Details || r.Reason)) + '</div>';
     } else {
-      body = '<div class="meta">' + esc(typeLabel(r.Type) + ' - ' + subLabel(r.SubType) + ' · ' + whenText(r)) + '</div>' +
+      body = '<div class="meta">' + esc(typeLabel(r.Type) + ' - ' + subLabel(r.SubType) + ' · ' + whenText(r)) + '</div>' + mxDetail(r) +
              '<div class="meta">' + esc(L('السبب', 'Reason')) + ': ' + esc(reasonText(r.Reason)) + '</div>';
     }
     if (r.ManagerNote) body += '<div class="meta">' + esc(L('ملاحظة المدير', 'Manager note')) + ': ' + esc(r.ManagerNote) + '</div>';
@@ -5114,6 +5115,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   var TIMING_VAL = { 'أول اليوم': 'Start of day', 'آخر اليوم': 'End of day', 'خلال اليوم': 'During the day' };
   /* edit one of my own requests (only while nobody has acted on it): the form is filled with it and saving updates the same request */
   function startEdit(r) {
+    if (r.Type === 'MissionExp') { mxOpen(r.Mx && r.Mx.Ref, r); return; }
     if (r.Type === 'Profile') { pfFromReq(r); selectTab('home'); selectPTab('p', true); renderProf(); var pfm = $('pfForm'); if (pfm) setTimeout(function () { pfm.scrollIntoView({ block: 'start' }); }, 50); return; }
     if (r.Type === 'Experience') { var ex = r.Exp || {}; expFromReq(r.ReqID, { SubType: r.SubType, Old: ex.Old, Employer: ex.Employer, Position: ex.Position, From: r.From, To: r.To, Notes: r.Reason }, r.Attachments || []); return; }
     state.editing = { source: 'Requests', reqId: r.ReqID, att: r.Attachments || [], cover: r.CoverCode || '', deleg: r.Deleg || null };
@@ -5223,6 +5225,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (r.Type === 'Letter') return String(r.SubmittedAt || '').slice(0, 10);
     if (r.Type === 'Profile') return ((r.Prof && r.Prof.Changes) || []).map(function (c) { return L(c.ar, c.en) + ': ' + (c.nu || '—'); }).join(' · ');
     if (r.Type === 'Experience') { var ex = r.Exp || {}; return ex.Employer + ' · ' + ex.Position + ' · ' + r.From + ' → ' + r.To + (ex.Old ? ' (' + L('بدل: ', 'instead of: ') + ex.Old.Employer + ' ' + ex.Old.From + ' → ' + ex.Old.To + ')' : ''); }
+    if (r.Type === 'MissionExp') { var mx = r.Mx || {}, mm = mx.Mission || {}; return dmy(mm.From) + (mm.To && mm.To !== mm.From ? ' → ' + dmy(mm.To) : '') + ' · ' + mxMoney(mx.Total) + ' ' + L('جنيه', 'EGP'); }
     if (r.Type === 'MissingPunch') return r.From + ' · ' + L('حضور ', 'IN ') + (r.PunchIn || '—') + ' · ' + L('انصراف ', 'OUT ') + (r.PunchOut || '—');
     return r.Type === 'Permission' ? (r.From + ' · ' + r.Hours + ' ' + L('ساعة', 'hours'))
                                    : (r.From + (r.To !== r.From ? ' → ' + r.To : '') + ' · ' + r.Days + ' ' + L('يوم', 'days'));
@@ -5262,12 +5265,150 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       '<button type="button" data-rasksend="' + key + '">' + bi('إرسال طلب السحب للمدير', 'Send the withdrawal to my manager') + '</button></div>';
     return h;
   }
+  /* ---------- mission expense settlement: optional, after an approved mission; same approval path; printable once approved ---------- */
+  var MXR = {}, MXF = null;
+  var MX_KIND = { transport: ['انتقال', 'Transport'], lodging: ['إقامة', 'Lodging'], meals: ['وجبات', 'Meals'], other: ['أخرى', 'Other'] };
+  function mxKind(k) { var m = MX_KIND[k] || [k, k]; return pair(m[0], m[1]); }
+  function mxMoney(n) { return (Math.round(Number(n || 0) * 100) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function mxActive(ref) {
+    return (state.reqRows || []).filter(function (r) { return r.Type === 'MissionExp' && r.Mx && r.Mx.Ref === ref && r.Stage !== 'withdrawn' && !/^rejected/.test(r.Stage || ''); })[0] || null;
+  }
+  function mxDetail(r) {
+    if (r.Type !== 'MissionExp' || !r.Mx) return '';
+    MXR[r.ReqID] = r;
+    var h = '<div class="mxlist">' + (r.Mx.Items || []).map(function (x) {
+      return '<div class="meta">' + esc(dmy(x.d) + ' · ' + mxKind(x.k) + ' · ' + x.t + (x.n ? ' (' + L('فاتورة ', 'Inv. ') + x.n + ')' : '') + ' · ' + mxMoney(x.a)) + '</div>';
+    }).join('') + '<div class="meta"><b>' + esc(L('الإجمالي: ', 'Total: ') + mxMoney(r.Mx.Total) + ' ' + L('جنيه', 'EGP')) + '</b></div></div>';
+    if (r.Stage === 'approved') h += '<div class="req-acts"><button type="button" class="sec" data-mxprint="' + esc(r.ReqID) + '">&#128424; ' + bi('طباعة / PDF', 'Print / PDF') + '</button></div>';
+    return h;
+  }
+  function mxMissionInfo(r) {
+    if (r.Type !== 'Mission' || r.Stage !== 'approved' || state.viewCode || isOff('MissionExp')) return '';
+    var a = mxActive(r.ReqID);
+    if (a) { var s = stageOf(a); return '<div class="meta">' + esc(L('تسوية المصاريف: ', 'Expense settlement: ') + mxMoney(a.Mx.Total) + ' ' + L('جنيه', 'EGP') + ' · ' + pair(s.ar, s.en)) + '</div>'; }
+    return '<div class="req-acts"><button type="button" class="sec" data-mxnew="' + esc(r.ReqID) + '">&#129534; ' + bi('إضافة تسوية مصاريف (اختياري)', 'Add expense settlement (optional)') + '</button></div>';
+  }
+  function mxRowHtml(x, i) {
+    var m = MXF.m, opts = Object.keys(MX_KIND).map(function (k) { return '<option value="' + k + '"' + (x.k === k ? ' selected' : '') + '>' + esc(mxKind(k)) + '</option>'; }).join('');
+    return '<div class="mxrow" data-mxr="' + i + '"><div><label>' + bi('التاريخ', 'Date') + '</label><input type="date" data-mxi="' + i + '" data-mxf="d" min="' + esc(m.From) + '" max="' + esc(m.To) + '" value="' + esc(x.d || '') + '"></div>' +
+      '<div><label>' + bi('النوع', 'Type') + '</label><select data-mxi="' + i + '" data-mxf="k">' + opts + '</select></div>' +
+      '<div class="mxw"><label>' + bi('البيان', 'Description') + '</label><input type="text" maxlength="120" data-mxi="' + i + '" data-mxf="t" value="' + esc(x.t || '') + '"></div>' +
+      '<div><label>' + bi('المبلغ (جنيه)', 'Amount (EGP)') + '</label><input type="number" step="0.01" min="0" inputmode="decimal" dir="ltr" data-mxi="' + i + '" data-mxf="a" value="' + esc(x.a === undefined || x.a === '' ? '' : x.a) + '"></div>' +
+      '<div><label>' + bi('رقم الفاتورة', 'Invoice no.') + '</label><input type="text" maxlength="30" dir="ltr" data-mxi="' + i + '" data-mxf="n" value="' + esc(x.n || '') + '"></div>' +
+      '<div class="mxw"><button type="button" class="sec" data-mxdel="' + i + '">' + bi('حذف البند', 'Remove item') + '</button></div></div>';
+  }
+  function mxTotal() { return MXF.items.reduce(function (s, x) { var a = Number(x.a); return s + (a > 0 ? a : 0); }, 0); }
+  function mxRender() {
+    $('mxRows').innerHTML = MXF.items.map(mxRowHtml).join('');
+    $('mxTot').textContent = mxMoney(mxTotal());
+  }
+  function mxOpen(ref, editRow) {
+    var m = (state.reqRows || []).filter(function (r) { return r.ReqID === ref; })[0];
+    if (!m) return;
+    var ov = $('mxOv');
+    if (!ov) { ov = document.createElement('div'); ov.id = 'mxOv'; ov.className = 'hidden'; document.body.appendChild(ov); }
+    var ex = editRow && editRow.Mx ? editRow : null;
+    MXF = { ref: ref, m: m, edit: ex, items: ex ? ex.Mx.Items.map(function (x) { return { d: x.d, k: x.k, t: x.t, a: x.a, n: x.n }; }) : [{ d: m.From, k: 'transport', t: '', a: '', n: '' }] };
+    ov.innerHTML = '<div class="mxp"><h2><span class="bi line"><span class="a">تسوية مصاريف المأمورية</span><span class="e">Mission expense settlement</span></span></h2>' +
+      '<div class="meta">' + esc(subLabel(m.SubType) + ' · ' + dmy(m.From) + (m.To !== m.From ? ' → ' + dmy(m.To) : '') + (m.Reason ? ' · ' + reasonText(m.Reason) : '')) + '</div>' +
+      '<p class="small">' + biText('ضيف كل بند مصروف جوه فترة المأمورية. بعد اكتمال الموافقات تقدر تطبع الورقة أو تحفظها PDF. | Add each expense inside the mission period. After the approvals complete you can print the sheet or save it as PDF.') + '</p>' +
+      '<div id="mxRows"></div><button type="button" class="sec" data-mxadd="1">+ ' + bi('إضافة بند', 'Add item') + '</button>' +
+      '<div class="mxtot">' + bi('الإجمالي', 'Total') + ': <b id="mxTot">0.00</b> ' + esc(L('جنيه', 'EGP')) + '</div>' +
+      '<label for="mxNote">' + bi('ملاحظات (اختياري)', 'Notes (optional)') + '</label><textarea id="mxNote" maxlength="300" rows="2">' + esc(ex ? ex.Reason || '' : '') + '</textarea>' +
+      '<label for="mxFiles">' + bi('صور الفواتير (اختياري، صور أو PDF)', 'Receipts (optional, images or PDF)') + '</label><input type="file" id="mxFiles" accept="image/*,application/pdf" multiple>' +
+      (ex && (ex.Attachments || []).length ? '<div class="meta">' + esc(L('مرفوع قبل كده: ', 'Already uploaded: ') + ex.Attachments.length) + '</div>' : '') +
+      '<div id="mxMsg"></div><div class="row2" style="margin-top:10px"><button type="button" data-mxsend="1">' + bi(ex ? 'حفظ التعديل' : 'إرسال للموافقة', ex ? 'Save changes' : 'Send for approval') + '</button><button type="button" class="sec" data-mxclose="1">' + bi('إلغاء', 'Cancel') + '</button></div></div>';
+    ov.classList.remove('hidden'); mxRender();
+  }
+  function mxClose() { var ov = $('mxOv'); if (ov) ov.classList.add('hidden'); MXF = null; }
+  function mxSend() {
+    if (!MXF) return;
+    var items = [], i;
+    if (!MXF.items.length) { msg($('mxMsg'), 'ضيف بند مصروف واحد على الأقل | Add at least one expense item', 'err'); return; }
+    for (i = 0; i < MXF.items.length; i++) {
+      var x = MXF.items[i], a = Math.round(Number(x.a) * 100) / 100, n = i + 1;
+      if (!x.d || x.d < MXF.m.From || x.d > MXF.m.To) { msg($('mxMsg'), 'البند ' + n + ': اختار تاريخ جوه فترة المأمورية | Item ' + n + ': choose a date inside the mission period', 'err'); return; }
+      if (String(x.t || '').trim().length < 2) { msg($('mxMsg'), 'البند ' + n + ': اكتب البيان | Item ' + n + ': write the description', 'err'); return; }
+      if (!(a > 0)) { msg($('mxMsg'), 'البند ' + n + ': اكتب مبلغ صحيح | Item ' + n + ': enter a valid amount', 'err'); return; }
+      items.push({ d: x.d, k: x.k, t: String(x.t).trim(), a: a, n: String(x.n || '').trim() });
+    }
+    var payload = { type: 'MissionExp', ref: MXF.ref, items: items, reason: String($('mxNote').value || '').trim() };
+    var fs = Array.prototype.slice.call($('mxFiles').files || []), ed = MXF.edit;
+    document.querySelectorAll('#mxOv button').forEach(function (z) { z.disabled = true; });
+    msg($('mxMsg'), 'جاري الإرسال... | Sending...', 'info');
+    (ed ? api('reqEdit', { source: 'Requests', reqId: ed.ReqID, request: payload }).then(function () { return { reqId: ed.ReqID }; }) : api('submit', { request: payload })).then(function (j) {
+      var up = 0;
+      return fs.reduce(function (p, f) {
+        return p.then(function () {
+          msg($('mxMsg'), 'جاري رفع الفواتير ' + (up + 1) + ' من ' + fs.length + ' | Uploading receipts ' + (up + 1) + ' of ' + fs.length, 'info');
+          return fileB64(f).then(function (file) { return api('reqAttach', { reqId: j.reqId, file: file }); }).then(function () { up++; });
+        });
+      }, Promise.resolve()).then(function () { return up; });
+    }).then(function () {
+      mxClose(); loadRequests();
+      window.alert(L('اتبعتت التسوية للموافقة. تابعها من طلباتي.', 'The settlement was sent for approval. Follow it in My requests.'));
+    }).catch(function (e) {
+      document.querySelectorAll('#mxOv button').forEach(function (z) { z.disabled = false; });
+      if (!handleError(e)) msg($('mxMsg'), pickBi(e.message), 'err');
+    });
+  }
+  function mxPrint(id) {
+    var r = MXR[id]; if (!r || !r.Mx) return;
+    var p = state.profile || {}, mi = r.Mx.Mission || {}, nm = r.EmpName ? pair(r.EmpName, r.EmpNameEn) : pair(p.NameAr, p.NameEn),
+      cd = r.EmpCode || p.EmpCode || '', dp = r.Dept || p.Dept || '', dir = LANG === 'en' ? 'ltr' : 'rtl';
+    var rowsH = (r.Mx.Items || []).map(function (x, i) { return '<tr><td>' + (i + 1) + '</td><td>' + esc(dmy(x.d)) + '</td><td>' + esc(mxKind(x.k)) + '</td><td>' + esc(x.t) + '</td><td>' + esc(x.n || '') + '</td><td class="n">' + esc(mxMoney(x.a)) + '</td></tr>'; }).join('');
+    var appr = [{ t: L('تقديم الطلب', 'Submitted'), w: nm, at: r.SubmittedAt }].concat((r.Steps || []).filter(function (x) { return x.state === 'done'; }).map(function (x) {
+      var lb = WF_LBL[x.lv] || [x.lv, x.lv], who = x.by && x.by !== x.code ? pair(x.byAr, x.byEn) + (x.forAr ? L(' (بالنيابة)', ' (on behalf)') : '') : pair(x.nameAr, x.nameEn);
+      return { t: L('موافقة ', 'Approved by ') + pair(lb[0], lb[1]), w: who, at: x.at };
+    }));
+    var apprH = appr.map(function (x) { return '<tr><td>' + esc(x.t) + '</td><td>' + esc(x.w || '') + '</td><td>' + esc(sbDate(x.at)) + '</td></tr>'; }).join('');
+    var T = function (a, e) { return esc(a + ' / ' + e); };
+    var html = '<!doctype html><html dir="' + dir + '" lang="' + (LANG === 'en' ? 'en' : 'ar') + '"><head><meta charset="utf-8"><title>' + esc(L('تسوية مصاريف مأمورية', 'Mission expense settlement') + ' ' + id) + '</title><style>' +
+      '@page{size:A4;margin:14mm}body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:13px;color:#111;margin:0}h1{font-size:18px;margin:0 0 4px}.sub{color:#555;margin-bottom:12px}' +
+      'table{width:100%;border-collapse:collapse;margin:8px 0 14px}th,td{border:1px solid #888;padding:6px 8px;text-align:start;vertical-align:top}th{background:#eee}td.n{text-align:end;direction:ltr;white-space:nowrap}' +
+      '.kv td:first-child{width:28%;background:#f5f5f5;font-weight:600}.tot td{font-weight:700;background:#f5f5f5}.sig{display:flex;gap:16px;margin-top:34px}.sig div{flex:1;border-top:1px solid #000;padding-top:6px;text-align:center;font-size:12px}' +
+      '.foot{margin-top:18px;color:#666;font-size:11px}</style></head><body>' +
+      '<h1>Flex PET Egypt — ' + T('تسوية مصاريف مأمورية', 'Mission expense settlement') + '</h1><div class="sub">' + esc(L('رقم الطلب: ', 'Request no.: ') + id) + '</div>' +
+      '<table class="kv"><tr><td>' + T('اسم الموظف', 'Employee') + '</td><td>' + esc(nm) + '</td></tr><tr><td>' + T('الكود', 'Code') + '</td><td>' + esc(cd) + '</td></tr><tr><td>' + T('الإدارة', 'Department') + '</td><td>' + esc(dp) + '</td></tr>' +
+      '<tr><td>' + T('المأمورية', 'Mission') + '</td><td>' + esc(subLabel(mi.SubType || 'Mission') + ' · ' + dmy(mi.From) + (mi.To && mi.To !== mi.From ? ' → ' + dmy(mi.To) : '')) + '</td></tr>' +
+      '<tr><td>' + T('الغرض', 'Purpose') + '</td><td>' + esc(reasonText(mi.Reason || '')) + '</td></tr></table>' +
+      '<table><thead><tr><th>#</th><th>' + T('التاريخ', 'Date') + '</th><th>' + T('النوع', 'Type') + '</th><th>' + T('البيان', 'Description') + '</th><th>' + T('رقم الفاتورة', 'Invoice no.') + '</th><th>' + T('المبلغ (جنيه)', 'Amount (EGP)') + '</th></tr></thead><tbody>' + rowsH +
+      '<tr class="tot"><td colspan="5">' + T('الإجمالي', 'Total') + '</td><td class="n">' + esc(mxMoney(r.Mx.Total)) + '</td></tr></tbody></table>' +
+      (r.Reason ? '<p><b>' + T('ملاحظات', 'Notes') + ':</b> ' + esc(r.Reason) + '</p>' : '') +
+      '<table><thead><tr><th>' + T('الخطوة', 'Step') + '</th><th>' + T('بواسطة', 'By') + '</th><th>' + T('التاريخ', 'Date') + '</th></tr></thead><tbody>' + apprH + '</tbody></table>' +
+      '<div class="sig"><div>' + T('الموظف', 'Employee') + '</div><div>' + T('المدير المباشر', 'Direct manager') + '</div><div>' + T('الموارد البشرية', 'HR') + '</div></div>' +
+      '<div class="foot">' + esc(L('اتطبعت من بوابة الموظف في ', 'Printed from the Employee Portal on ') + new Date().toISOString().slice(0, 10)) + '</div>' +
+      '<script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>';
+    var w = window.open('', '_blank');
+    if (!w) { window.alert(L('المتصفح منع النافذة. اسمح بالنوافذ المنبثقة وجرّب تاني.', 'The browser blocked the window. Allow pop-ups and try again.')); return; }
+    w.document.open(); w.document.write(html); w.document.close();
+  }
+  document.addEventListener('click', function (ev) {
+    var t = ev.target && ev.target.closest ? ev.target.closest('[data-mxnew],[data-mxprint],[data-mxadd],[data-mxdel],[data-mxsend],[data-mxclose]') : null; if (!t) return;
+    if (t.hasAttribute('data-mxnew')) mxOpen(t.getAttribute('data-mxnew'), null);
+    else if (t.hasAttribute('data-mxprint')) mxPrint(t.getAttribute('data-mxprint'));
+    else if (!MXF) return;
+    else if (t.hasAttribute('data-mxadd')) { var last = MXF.items[MXF.items.length - 1]; MXF.items.push({ d: last && last.d ? last.d : MXF.m.From, k: 'transport', t: '', a: '', n: '' }); mxRender(); }
+    else if (t.hasAttribute('data-mxdel')) { MXF.items.splice(+t.getAttribute('data-mxdel'), 1); mxRender(); }
+    else if (t.hasAttribute('data-mxsend')) mxSend();
+    else if (t.hasAttribute('data-mxclose')) mxClose();
+  });
+  document.addEventListener('input', function (ev) {
+    var t = ev.target; if (!MXF || !t || !t.getAttribute || t.getAttribute('data-mxi') === null) return;
+    var it = MXF.items[+t.getAttribute('data-mxi')]; if (!it) return;
+    it[t.getAttribute('data-mxf')] = t.value; $('mxTot').textContent = mxMoney(mxTotal());
+  });
+  document.addEventListener('change', function (ev) {
+    var t = ev.target; if (!MXF || !t || !t.getAttribute || t.getAttribute('data-mxi') === null) return;
+    var it = MXF.items[+t.getAttribute('data-mxi')]; if (it) it[t.getAttribute('data-mxf')] = t.value;
+  });
+
   function reqCardHtml(r) {
     var st = stageOf(r);
     return '<div class="req" data-rid="' + esc(r.ReqID) + '"><div class="top"><b>' + esc(typeLabel(r.Type) + ' - ' + subLabel(r.SubType)) + '</b>' +
            '<span class="badge b-' + esc(st.cls) + '">' + bi(st.ar, st.en) + '</span></div>' +
-           '<div class="meta">' + esc(whenText(r)) + '</div>' + coverHtml(r) +
-           (r.Type === 'Experience' || r.Type === 'Profile' ? (r.Reason ? '<div class="meta">' + esc(L('ملاحظات', 'Notes')) + ': ' + esc(r.Reason) + '</div>' : '') : '<div class="meta">' + esc(L('السبب', 'Reason')) + ': ' + esc(reasonText(r.Reason)) + '</div>') +
+           '<div class="meta">' + esc(whenText(r)) + '</div>' + coverHtml(r) + mxDetail(r) + mxMissionInfo(r) +
+           (r.Type === 'Experience' || r.Type === 'Profile' || r.Type === 'MissionExp' ? (r.Reason ? '<div class="meta">' + esc(L('ملاحظات', 'Notes')) + ': ' + esc(r.Reason) + '</div>' : '') : '<div class="meta">' + esc(L('السبب', 'Reason')) + ': ' + esc(reasonText(r.Reason)) + '</div>') +
            (r.ManagerStatus === 'Approved' ? '<div class="meta">' + esc(L('المدير: وافق', 'Manager: approved')) + (r.ManagerNote ? ' - ' + esc(r.ManagerNote) : '') + '</div>' : '') +
            (r.ManagerStatus === 'Rejected' ? '<div class="meta">' + esc(L('سبب رفض المدير', 'Manager rejection reason')) + ': ' + esc(r.ManagerNote) + '</div>' : '') +
            (r.Note ? '<div class="meta">' + esc(L('ملاحظة HR', 'HR note')) + ': ' + esc(r.Note) + '</div>' : '') +
@@ -5283,6 +5424,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     $('reqList').innerHTML = loadingHtml(); if ($('mgrReqList')) $('mgrReqList').innerHTML = loadingHtml();
     var isMgr = !!(state.manager && state.manager.isManager);
     Promise.all([api('requests'), isMgr ? api('mgrMine').catch(function () { return { rows: [] }; }) : Promise.resolve({ rows: [] }), isMgr ? api('rosterSent').catch(function () { return { rows: [] }; }) : Promise.resolve({ rows: [] })]).then(function (res) {
+      state.reqRows = res[0].rows;
       var all = res[0].rows.map(function (r) { return { src: 'Requests', r: r }; }).concat(res[1].rows.map(function (r) { return { src: 'MgrRequests', r: r }; })).concat((res[2].rows || []).map(function (r) { return { src: 'Rosters', r: r }; }));
       all.sort(function (a, b) { return a.r.SubmittedAt < b.r.SubmittedAt ? 1 : -1; });
       state.myReqs = {};
@@ -5388,7 +5530,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
           : (r.ManagerNote ? '<div class="meta">' + esc(L('ملاحظتك', 'Your note')) + ': ' + esc(r.ManagerNote) + '</div>' : '');
         return '<div class="req" data-rid="' + esc(r.ReqID) + '"' + ibAttrs({ src: 'Requests', id: r.ReqID, type: typeLabel(r.Type), emp: (r.EmpName || '') + ' ' + r.EmpCode, at: r.SubmittedAt, dec: !r.WithdrawPending && (r.CanDecide !== undefined ? r.CanDecide : r.Stage === 'manager'), stage: r.Stage, api: 'decide' }) + '><div class="top"><b>' + esc(r.EmpName || r.EmpCode) + ' · ' + esc(r.EmpCode) + '</b>' +
                '<span class="badge b-' + esc(st.cls) + '">' + bi(st.ar, st.en) + '</span></div>' +
-               '<div class="meta">' + esc(typeLabel(r.Type) + ' - ' + subLabel(r.SubType) + ' · ' + whenText(r)) + '</div>' +
+               '<div class="meta">' + esc(typeLabel(r.Type) + ' - ' + subLabel(r.SubType) + ' · ' + whenText(r)) + '</div>' + mxDetail(r) +
                '<div class="meta">' + esc(L('السبب', 'Reason')) + ': ' + esc(reasonText(r.Reason)) + '</div>' + coverHtml(r) + attHtml(r) + stepsHtml(r) + thBtn('Requests', r.ReqID) + actions + '</div>';
       }).join('');
     }).catch(function (e) {
