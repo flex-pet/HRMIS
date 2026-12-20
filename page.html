@@ -16772,8 +16772,8 @@ function vOhs(emb){
      +'<label>'+L('رقم المستوى اللي من عنده الموظف يُعتبر مدير','Manager-level cutoff (grade level number)')+'<input type="number" id="oh_lvl" min="1" max="30" value="'+esc(c.mgrLevel||10)+'"'+dis+'></label>'
      +'<label>'+L('جزاء عضو الفريق يروح','A team member\'s penalty goes to')+'<select id="oh_via"'+dis+'><option value="manager"'+sel(c.memberVia,'manager')+'>'+L('مدير السلامة ثم HR','OHS manager, then HR')+'</option><option value="hr"'+sel(c.memberVia,'hr')+'>'+L('HR مباشرة','HR directly')+'</option></select></label>'
      +'<label>'+L('جزاء المديرين ونوابهم ومساعديهم (من مدير السلامة) يروح','Managers\' penalties (from the OHS manager) go to')+'<select id="oh_mvia"'+dis+'><option value="plant"'+sel(c.mgrVia,'plant')+'>'+L('مدير المصنع ثم HR','Plant manager, then HR')+'</option><option value="hr"'+sel(c.mgrVia,'hr')+'>'+L('HR مباشرة','HR directly')+'</option></select></label>'
-     +'<label>'+L('مدير مصنع CP-01 (فاضي = من إعدادات البوابة)','CP-01 plant manager (empty = portal settings)')+'<input type="text" id="oh_p1" value="'+esc(pm['CP-01']||'')+'"'+dis+'></label>'
-     +'<label>'+L('مدير مصنع CP-02 (فاضي = من إعدادات البوابة)','CP-02 plant manager (empty = portal settings)')+'<input type="text" id="oh_p2" value="'+esc(pm['CP-02']||'')+'"'+dis+'></label>'
+     +'<label>'+L('مدير مصنع CP-01','CP-01 plant manager')+'<input type="text" id="oh_p1" value="'+esc(pm['CP-01']||'')+'"'+dis+'></label>'
+     +'<label>'+L('مدير مصنع CP-02','CP-02 plant manager')+'<input type="text" id="oh_p2" value="'+esc(pm['CP-02']||'')+'"'+dis+'></label>'
      +'<label>'+L('موافق إضافي قبل HR (اختياري، كود)','Extra approver before HR (optional, code)')+'<input type="text" id="oh_extra" value="'+esc(c.extra||'')+'"'+dis+'></label>'
      +'<label>'+L('نسخة إشعار للعلم بس (أكواد)','Copy notification only (codes)')+'<textarea id="oh_cc" rows="2"'+dis+'>'+esc(ohList(c.cc))+'</textarea></label></div>'
      +ohTeamBlock(D,c,dis)
