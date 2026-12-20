@@ -6074,7 +6074,7 @@ function daySrvLoad(force){if(!daySrvOn()||DAYS.busy)return;if(!force&&DAYS.me==
  appApi('taskList',{all:appIsSuper()}).then(function(j){DAYS.busy=false;daySrvApply(j)}).catch(function(e){DAYS.busy=false;DAYS.err=String(e&&e.message||e);DAYS.at=Date.now()})}
 function daySrvCall(action,req){req=req||{};req.all=appIsSuper();return appApi(action,req).then(function(j){daySrvApply(j);return j})}
 setInterval(function(){try{if(!document.hidden)daySrvLoad(false)}catch(e){}},300000);document.addEventListener('visibilitychange',function(){try{if(!document.hidden)daySrvLoad(false)}catch(e){}});
-try{var __appStartDay=appStart;appStart=function(){var r=__appStartDay.apply(this,arguments);try{DAYS.list=[];DAYS.me='';setTimeout(function(){daySrvLoad(true)},400)}catch(e){}return r}}catch(e){}
+try{if(typeof appStart!=='function')throw 0;var __appStartDay=appStart;appStart=function(){var r=__appStartDay.apply(this,arguments);try{DAYS.list=[];DAYS.me='';setTimeout(function(){daySrvLoad(true)},400)}catch(e){}return r}}catch(e){}
 /* a new task from someone else: a message once */
 function dayNewCheck(){var me=dayMe(),k='suite_task_seen_v1_'+me,seen=null;try{seen=JSON.parse(localStorage.getItem(k)||'null')}catch(e){}
  var mine=DAYS.list.filter(function(t){return t.owner===me&&t.by!==me}),ids=mine.map(function(t){return t.id});
@@ -6210,7 +6210,7 @@ document.addEventListener('click',function(ev){var el=ev.target&&ev.target.close
  if(act==='snooze'){dayToastClose(tid);var d=new Date(Date.now()+10*60000),s=daySnoozes();s[id]={d:dayStr(d),at:('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)};try{localStorage.setItem(DAY_SNOOZE_KEY,JSON.stringify(s))}catch(e){}return}
  if(act==='tf'){TV.f=el.getAttribute('data-f')||'today';return render()}
  if(act==='sync')return daySrvLoad(true);
- if(act==='import')return dayImport();
+ if(act==='import')return typeof dayImport==='function'?dayImport():undefined;
 },true);
 document.addEventListener('change',function(ev){var t=ev.target;if(t&&t.closest&&t.closest('.day-f'))dayFormSync();if(t&&t.id==='tv_owner'){TV.owner=t.value;render()}});
 document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&&ev.target.id==='dy_title'){ev.preventDefault();dayFormSave()}});

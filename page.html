@@ -2709,7 +2709,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_181226l';
+var HRA_CODE_EXPECTED='Flex-HRMIS_181226m';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z])$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -4562,7 +4562,7 @@ document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closes
     var kind=t.getAttribute('data-kind')||'',value=t.getAttribute('data-value')||'',op={t:'delete'};
     if(a==='sl-delete-grade'){kind='grade';value=slVal('sl_grade_delete')}
     else if(a==='sl-delete-item'){var lk=slVal('sl_item_kind'),lv=slVal('sl_item_delete_value');if(!lv){alert(L('اختر قيمة موجودة للحذف.','Choose an existing value to delete.'));return}if(lk==='SPEC'){var q=slVal('sl_item_qual');if(!q){alert(L('اختر المؤهل المرتبط بالتخصص.','Choose the qualification linked to the specialization.'));return}op.kind='spec';op.qual=q;}else{op.kind='item';op.name=lk;}value=lv;}
-    else {op.kind=kind;op.dept=t.getAttribute('data-dept')||'';op.sec=t.getAttribute('data-sec')||'';value=value;}
+    else {op.kind=kind;op.dept=t.getAttribute('data-dept')||'';op.sec=t.getAttribute('data-sec')||'';}
     if(!value){alert(L('اختر القيمة المطلوب حذفها.','Choose a value to delete.'));return}
     op.value=value;
     var confirmation=L('سيتم فحص Employees Log وباقي سجلات Workforce المرتبطة. إذا كانت القيمة مستخدمة سيرفض النظام الحذف. إذا لم تكن مستخدمة، سيحذفها من Settings بعد إنشاء نسخة احتياطية. هل تريد المتابعة؟','The Employees Log and related Workforce records will be checked. If this value is used, deletion will be blocked. If unused, it will be removed from Settings after creating a backup. Continue?');
@@ -5155,7 +5155,7 @@ window.addEventListener('DOMContentLoaded',async function(){
 });
 window.__hrLFn=function(a,b){return L(a,b)};
 window.__hrRenderFn=function(){return render()};
-window.__hr={rec:{req:reqWriteFile,stage:candStageWrite},ent:{get list(){return ENT.list},set list(v){ENT.list=v},save:function(k){return entSaveFile(k)}},sync:{SYNC:SYNC,once:syncOnce,get:syncGet,set:syncSet,merge:syncMerge,setCfg:function(c){SYNC.cfg=c;SYNC.state={}}},tmx:{TMX:function(){return TMX},exportPpt:tmxExportPpt,writeFile:tmxWriteFile,newPunches:tmxNewPunches,penCompute:tmxPenCompute,penSave:tmxPenSave,penRemove:tmxPenRemove,penEdits:function(){return TMX.penEdits},importRun:tmxImportRun,importRes:function(){return TMI},loadWb:tmxPickedWb,loadDev:tmxPickedDev,view:vTmx,exportTo:tmxExport,mpe:{apply:mpeApply,submit:mpeSubmit,MPE:MPE},xw:{build:tmxBuild,plan:twrPlan,append:twrAppendRaw,daily:twrDailyXml,abs:twrAbsXml,exc:twrExcXml,styles:twrStyles},mps:{apply:mpsApply,lists:mpsLists,formulaOf:mpsFormulaOf,cellGet:mpsCellGet,lastData:mpsLastData,shift:mpsShift,rowMap:mpsRowMap,formulasUniform:mpsFormulasUniform,cellText:mpeCellText,sst:mpeSst,sheetPath:mpeSheetPath},org:{model:orgModel,build:orgDeckBuild,exportDeck:orgExport},de:{DE:DE,info:deWorkbookInfo,shared:deLoadSharedStrings,lists:deLoadWfLists,load:deLoadWorkbookFile,cellText:deCellText,sheet:deSheet,fast:function(n){DE_FAST=n;DE_EPOCH++}},docs:{DOC:DOC,quick:docQuick,fields:docFields,fill:docFill,make:docMake,open:docOpen,scan:docScan,missing:docMissing},exceptions:tmxExceptions,health:tmxHealth,reconcile:tmxReconcile,names:tmxNames,TMXW:function(){return TMXW},leaveApply:tmxLeaveApply,leaveCheck:tmxLeaveCheck,leaveSubmit:tmxLeaveSubmit,EF:EF,efList:efList,efPrintHtml:efPrintHtml,efOpen:efOpen},loadFiles:loadFiles,loadOne:loadOne,state:STATE,portalBundle:portalBundle,reqImportFile:reqImportFile,decisionsObj:decisionsObj,REQ:REQ,pptExport:pptExport,pptSections:pptSections};
+window.__hr={rec:{req:reqWriteFile,stage:candStageWrite},ent:{get list(){return ENT.list},set list(v){ENT.list=v},save:function(k){return entSaveFile(k)}},sync:{SYNC:SYNC,once:syncOnce,get:syncGet,set:syncSet,merge:syncMerge,setCfg:function(c){SYNC.cfg=c;SYNC.state={}}},tmx:{TMX:function(){return TMX},exportPpt:tmxExportPpt,writeFile:tmxWriteFile,newPunches:tmxNewPunches,penCompute:tmxPenCompute,penSave:tmxPenSave,penRemove:tmxPenRemove,penEdits:function(){return TMX.penEdits},importRun:tmxImportRun,importRes:function(){return TMI},loadWb:tmxPickedWb,loadDev:tmxPickedDev,view:vTmx,exportTo:tmxExport,mpe:{apply:mpeApply,submit:mpeSubmit,MPE:MPE},xw:{build:tmxBuild,plan:twrPlan,append:twrAppendRaw,daily:twrDailyXml,abs:twrAbsXml,exc:twrExcXml,styles:twrStyles},mps:{apply:mpsApply,lists:mpsLists,formulaOf:mpsFormulaOf,cellGet:mpsCellGet,lastData:mpsLastData,shift:mpsShift,rowMap:mpsRowMap,formulasUniform:mpsFormulasUniform,cellText:mpeCellText,sst:mpeSst,sheetPath:mpeSheetPath},org:{model:orgModel,build:orgDeckBuild,exportDeck:orgExport},de:{DE:DE,info:deWorkbookInfo,shared:deLoadSharedStrings,lists:deLoadWfLists,load:deLoadWorkbookFile,cellText:deCellText,sheet:deSheet,fast:function(n){DE_FAST=n;DE_EPOCH++}},docs:{DOC:DOC,quick:docQuick,fields:docFields,fill:docFill,make:docMake,open:docOpen,scan:docScan,missing:docMissing},exceptions:tmxExceptions,health:tmxHealth,reconcile:tmxReconcile,names:tmxNames,TMXW:function(){return TMXW},leaveApply:tmxLeaveApply,leaveCheck:tmxLeaveCheck,leaveSubmit:tmxLeaveSubmit,EF:EF,efList:efList,efPrintHtml:efPrintHtml,efOpen:efOpen},loadFiles:loadFiles,loadOne:loadOne,state:STATE,portalBundle:portalBundle,reqImportFile:reqImportFile,decisionsObj:decisionsObj,REQ:REQ,pptExport:pptExport,pptSections:pptSections,get views(){return VIEWS},get hrr(){return HRR},get hra(){return HRA},render:function(){return render()},nav:function(v){return flexViewChange(v)}};
 /* V204: expose the document-edit state to the autofill script through the existing bridge */
 Object.defineProperty(window.__hr,'DE',{get:function(){return DE},enumerable:false,configurable:true});
 Object.defineProperty(window.__hr,'DE_PROFILES',{get:function(){return DE_PROFILES},enumerable:false,configurable:true});
@@ -14715,7 +14715,7 @@ async function tmxWriteFile(recsIn,opts){
     var nf=await fh.getFile();TMX.wb.mod=nf.lastModified;TMX.wb.at=new Date().toLocaleString('en-GB');TMX.fromSnap=null;
     TMX.snapPromise=tmxSaveSnapshot();
     try{var k='suite_tmx_build_log',a=JSON.parse(localStorage.getItem(k)||'[]');a.push({at:new Date().toISOString().slice(0,19).replace('T',' '),new_punches:imp.recs.length,already:imp.dups,invalid:imp.bad,daily_rows:B.rows.length,statuses:B.status,backup:bak});localStorage.setItem(k,JSON.stringify(a.slice(-200)))}catch(e){}
-    TMX.dev=TMX.dev;if(TMX.dev)tmxDeviceCheck();
+    if(TMX.dev)tmxDeviceCheck();
     TMX.msg=L('كُتب الملف: '+imp.recs.length+' بصمة جديدة، Daily Attendance '+B.rows.length.toLocaleString('en-US')+' صف. '+(bak?'نسخة احتياطية: '+bak:''),'File written: '+imp.recs.length+' new punches, Daily Attendance '+B.rows.length.toLocaleString('en-US')+' rows. '+(bak?'Backup: '+bak:''));TMX.msgType='ok';
   }catch(e){TMX.wb.raw=savedRaw;tmxBuild();var nm=e&&e.name||'';TMX.err=String(e&&e.message||e)+((nm==='NoModificationAllowedError'||nm==='InvalidStateError'||nm==='NotReadableError'||nm==='NotAllowedError')?' \u00b7 '+L('اقفل الملف في إكسيل وحاول تاني.','Close the file in Excel and try again.'):'')}
   TMX.busy='';render()}
@@ -20446,7 +20446,7 @@ function docFields(e){
   T['[[ASSESSMENT_DATE]]']=F.assessmentDate;T['[[REVIEW_STAGE]]']='';
   var di=docDayIdx(sign);T['[[DAY_EN]]']=di>=0?DOC_EN_DAYS[di]:'';T['[[DAY_AR]]']=di>=0?DOC_AR_DAYS[di]:'';T['[[CURRENT_DATE]]']=docDate(TODAY);var _tdi=docDayIdx(TODAY);T['[[CURRENT_DAY_EN]]']=_tdi>=0?DOC_EN_DAYS[_tdi]:'';T['[[CURRENT_DAY_AR]]']=_tdi>=0?DOC_AR_DAYS[_tdi]:'';
   T['[[CONTRACT_DATE]]']=docDate(sign);var _cy=docYMD(e.cs!=null?e.cs:e.hire);if(_cy){var _cm=_cy.m+3,_cyy=_cy.y;if(_cm>12){_cm-=12;_cyy++}T['[[CONFIRM_DATE]]']=('0'+_cy.d).slice(-2)+'/'+('0'+_cm).slice(-2)+'/'+_cyy}else T['[[CONFIRM_DATE]]']='';T['[[START_DATE]]']=F.contractStart;T['[[END_DATE]]']=F.contractEnd;T['[[CONTRACT_START_DATE]]']=F.contractStart;T['[[CONTRACT_END_DATE]]']=F.contractEnd;T['[[REVIEW_DATE]]']=F.assessmentDate;T['[[CONTRACT_TYPE]]']=docCtAr(e);T['[[CONTRACT_TYPE_AR]]']=docCtAr(e);T['[[CONTRACT_TYPE_EN]]']=docCtEn(docCtAr(e));T['[[YEARS_OF_SERVICE]]']=docSvc(e);T['[[NOTICE_DATE]]']=docDate(TODAY);T['[[HIRE_DATE]]']=F.hire;
-  var hd=docDayIdx(e.hire);if(hd>=0){T['[[DAY_EN]]']=T['[[DAY_EN]]'];}
+  var hd=docDayIdx(e.hire);
   T['[[END_DATE_SVC]]']=F.svcEnd;var ed=docDayIdx(end);T['[[END_DAY_AR]]']=ed>=0?DOC_AR_DAYS[ed]:'';T['[[END_REASON_AR]]']=F.reasonAR;
   T['[[CAT1]]']='\u2713';T['[[CR]]']=box==='R'?'\u2612':'\u2610';T['[[CE]]']=box==='E'?'\u2612':'\u2610';T['[[CT]]']=box==='T'?'\u2612':'\u2610';T['[[CO]]']=box==='O'?'\u2612':'\u2610';
   docBoxes('S',docDigits(sin),9,T);docBoxes('N',docDigits(idn),14,T);
@@ -22551,10 +22551,10 @@ header.top{background-color:#081a33!important}
   function nextTarget(k){var row=k.closest('.kpis')||k.parentNode,n=row.nextElementSibling;
     while(n&&!/(^|\s)(card|tw|grid|tbl)(\s|$)/.test(n.className||'')&&n.tagName!=='TABLE'&&n.tagName!=='SECTION'){n=n.nextElementSibling}
     return n}
-  function dest(k){var l=labelOf(k),v=(typeof STATE!=='undefined'&&STATE.view)||'';
+  function dest(k){var l=labelOf(k),v=((window.__hr&&window.__hr.state)||{}).view||'';
     if(v==='hrrep'){for(var i=0;i<HRR_MAP.length;i++)if(HRR_MAP[i][0].test(l))return {t:'hrr',s:HRR_MAP[i][1]}}
     if(v==='hrappr')return {t:'hra'};
-    if(v==='exec'||v==='dash'){for(var j=0;j<GLOBAL.length;j++)if(GLOBAL[j][0].test(l)&&typeof VIEWS!=='undefined'&&VIEWS[GLOBAL[j][1]]&&GLOBAL[j][1]!==v)return {t:'nav',v:GLOBAL[j][1]}}
+    if(v==='exec'||v==='dash'){for(var j=0;j<GLOBAL.length;j++)if(GLOBAL[j][0].test(l)&&window.__hr&&window.__hr.views&&window.__hr.views[GLOBAL[j][1]]&&GLOBAL[j][1]!==v)return {t:'nav',v:GLOBAL[j][1]}}
     if(nextTarget(k))return {t:'scroll'};
     return null}
   function flash(el){if(!el)return;try{el.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){el.scrollIntoView()}el.classList.add('kgo-flash');setTimeout(function(){el.classList.remove('kgo-flash')},1400)}
@@ -22563,9 +22563,9 @@ header.top{background-color:#081a33!important}
       if(k.closest('button,a,[data-act]')&&!k.closest('.kpis'))continue;
       if(dest(k)){k.classList.add('kgo');k.setAttribute('title',(typeof L==='function'?L('اضغط لفتح التفاصيل','Click to open the details'):''));k.setAttribute('role','button');k.setAttribute('tabindex','0')}}}
   function go(k){var d=dest(k);if(!d)return;
-    if(d.t==='hrr'){HRR.status=d.s;render();setTimeout(function(){flash(document.querySelector('#main .card:not(.kgo)'))},60);return}
-    if(d.t==='hra'){HRA.filter='pending';render();return}
-    if(d.t==='nav'){flexViewChange(d.v);return}
+    if(d.t==='hrr'){window.__hr.hrr.status=d.s;window.__hr.render();setTimeout(function(){flash(document.querySelector('#main .card:not(.kgo)'))},60);return}
+    if(d.t==='hra'){window.__hr.hra.filter='pending';window.__hr.render();return}
+    if(d.t==='nav'){window.__hr.nav(d.v);return}
     flash(nextTarget(k))}
   document.addEventListener('click',function(ev){var k=ev.target.closest&&ev.target.closest('.kpi.kgo');if(k)go(k)});
   document.addEventListener('keydown',function(ev){if((ev.key==='Enter'||ev.key===' ')&&ev.target.classList&&ev.target.classList.contains('kgo')){ev.preventDefault();go(ev.target)}});
