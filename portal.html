@@ -693,6 +693,10 @@ html[data-theme="dark"] .lvpage .stat{background:#1b2430}html[data-theme="dark"]
 .lvr-n{color:var(--muted);font-size:12.5px}.lvpage .lvc-mis{border-top-color:#F59E0B}
 .mrx label{display:flex;align-items:center;gap:6px;font-size:12.5px;flex:1 1 150px;white-space:nowrap}.mrx label input[type=date]{flex:1 1 auto;min-width:0;width:100%}
 .lvpage .grid .stat:last-child:nth-child(odd){grid-column:1/-1}
+.mrx[data-lvk]{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mrx[data-lvk] select{grid-column:1/-1;width:100%}
+.mrx[data-lvk] label{display:flex;flex-direction:column;align-items:stretch;gap:3px;flex:none;min-width:0}
+.mrx[data-lvk] input[type=date]{width:100%;min-width:0;box-sizing:border-box}
 html[data-theme="dark"] .lvr{background:#181f26}
 .mrx{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0;padding:8px;border:1px solid var(--line);border-radius:8px}
 .mrx input[type=search]{flex:1 1 160px;min-width:140px}.mrx select{width:auto;flex:0 1 auto}
@@ -2398,7 +2402,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (name === 'fb') { loadFb(); if (state.manager && (state.manager.isAdmin || state.manager.canFb)) { $('fbTabCard').classList.remove('hidden'); loadFbAdm(); } }
     if (name === 'sv') { loadSurveys(); if (state.manager && (state.manager.isAdmin || state.manager.canSv)) { $('svTabCard').classList.remove('hidden'); loadSvAdm(); } }
     if (name === 'ros') { try { var rtc = $('rosTeamCard'); if (state.manager && state.manager.isManager) { if (rtc) rtc.classList.remove('hidden'); loadRoster(); } else if (rtc) rtc.classList.add('hidden'); } catch (e) {} if (!fresh('rm')) loadAttendance(); }
-    if (name === 'att' || name === 'lv') { if (!state.profile && !state.viewCode) loadMe(); try { attMount(true); } catch (e) {} if (!fresh('pl')) { loadAttendance(); loadLeaveHist(); } }
+    if (name === 'att' || name === 'lv') { if (!state.lastMe && !state.viewCode) loadMe(); try { attMount(true); } catch (e) {} if (!fresh('pl')) { loadAttendance(); loadLeaveHist(); } }
     if (name === 'bio') { try { renderBio(); } catch (e) {} }
     if (state.token && (force || Date.now() - (state.notesAt || 0) > 45000)) loadNotes();
     if (name === 'new') loadTypes();
