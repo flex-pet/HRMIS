@@ -1266,8 +1266,6 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 
         <div class="lvc"><h3 class="lvh"><span class="bi"><span class="a">🌴 الأجازات</span><span class="e">🌴 Leaves</span></span></h3>
           <div id="lvFlt"></div><div id="lvLeaves"><p class="small">جاري التحميل... | Loading...</p></div></div>
-        <div class="lvc lvc-perm"><h3 class="lvh"><span class="bi"><span class="a">🕒 الأذونات</span><span class="e">🕒 Permissions</span></span></h3>
-          <div id="lvPFlt"></div><div id="lvPerm"><p class="small">جاري التحميل... | Loading...</p></div></div>
       </div>
       <div class="card hidden lvpage" data-ppane="l" data-att="3">
         <h2><span class="bi line"><span class="a">المأموريات</span><span class="e">Missions</span></span></h2>
@@ -3331,7 +3329,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function lvItems() {
     var out = [], port = LV.req || [];
     port.forEach(function (r) {
-      out.push({ k: r.Type === 'Mission' ? 'mis' : r.Type === 'Permission' ? 'perm' : 'leave', ty: r.Type === 'Mission' ? L('مأمورية', 'Mission') : subLabel(r.SubType), from: r.From, to: r.To || r.From, days: r.Days, hrs: r.Type === 'Permission' ? r.Hours : '', src: 'emp', st: lvSt(r.Stage),
+      out.push({ k: r.Type === 'Mission' ? 'mis' : 'leave', ty: r.Type === 'Mission' ? L('مأمورية', 'Mission') : r.Type === 'Permission' ? L('إذن', 'Permission') + ' - ' + subLabel(r.SubType) : subLabel(r.SubType), from: r.From, to: r.To || r.From, days: r.Days, hrs: r.Type === 'Permission' ? r.Hours : '', src: 'emp', st: lvSt(r.Stage),
         note: L('مسجّلة عن طريق الموظف ', 'Recorded by the employee ') + lvWhen(r.SubmittedAt) });
     });
     (LV.rec || []).forEach(function (r) {
@@ -3359,7 +3357,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   }
   function lvRender() {
     if (LV.rec === null && LV.req === null) return;
-    var it = lvItems(); lvOne('leave', it, 'lvFlt', 'lvLeaves'); lvOne('perm', it, 'lvPFlt', 'lvPerm'); lvOne('mis', it, 'lvMFlt', 'lvMis');
+    var it = lvItems(); lvOne('leave', it, 'lvFlt', 'lvLeaves'); lvOne('mis', it, 'lvMFlt', 'lvMis');
   }
   document.addEventListener('change', function (ev) {
     var t = ev.target, bx = t.closest && t.closest('[data-lvk]'); if (!bx || !t.hasAttribute('data-lvf')) return;
