@@ -784,6 +784,9 @@ html #side .nav-group-toggle>.app-gic{flex:0 0 26px!important;max-width:26px}htm
 /* stacked cards/sections: always a gap between them (block containers only, not grids or flex rows) */
 #main>section.card+section.card,#main>.card+section.card,#main>section.card+.card,#dlgB>section.card+section.card,
 #main div:not([class]):not([style*="display:grid"]):not([style*="display:flex"])>section.card+section.card{margin-top:16px}
+/* rows that mix captioned fields with buttons: bottoms line up with the fields */
+.filters:has(>label:not(.fld)){align-items:flex-end}.formgrid:has(>label:not(.fld)){align-items:end}
+.filters:has(>label:not(.fld))>.btn,.filters:has(>label:not(.fld))>button,.frm>.btn,.frm>button{margin-bottom:0}
 </style>
 </style>
 <!-- V71: use the application state exposed by __hr and fall back to attendance/performance employee lists for dependable employee-code lookup. -->
