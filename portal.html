@@ -6558,33 +6558,65 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')wxPickClose(
     var want = bs.map(function (b, i) { return { b: b, i: i }; }).sort(function (x, y) { return rank(x.b) - rank(y.b) || x.i - y.i; }).map(function (x) { return x.b; });
     if (want.some(function (b, i) { return b !== bs[i]; })) want.forEach(function (b) { nav.appendChild(b); });
   }
-  /* super admin: hold a profile tab (a third of a second on the phone) and drag it to a new place; the order is saved for everybody */
+  /* super admin: hold a profile tab (a third of a second on the phone) and drag it to a new place; the order is saved for everybody.
+     The tab follows the finger with a transform (no layout jumps), the others slide aside, and the row scrolls by itself near its ends */
   (function () {
-    var D = null;
+    var D = null, raf = 0;
     var sup = function () { return pnIsSuper() && !state.viewCode; };
+    var tabs = function (nav) { return [].slice.call(nav.querySelectorAll('button[data-ptab]')); };
+    function flip(nav, fn, skip) {
+      var bs = tabs(nav), before = bs.map(function (b) { return b.getBoundingClientRect().left; });
+      fn();
+      bs.forEach(function (b, k) {
+        if (b === skip) return; var dx = before[k] - b.getBoundingClientRect().left; if (!dx) return;
+        b.style.transition = 'none'; b.style.transform = 'translateX(' + dx + 'px)';
+        requestAnimationFrame(function () { b.style.transition = 'transform .16s ease'; b.style.transform = ''; setTimeout(function () { if (!b.classList.contains('pt-drag')) b.style.transition = ''; }, 200); });
+      });
+    }
+    function place(d) {
+      var b = d.b, nav = b.parentNode, cur = d.tx || 0, lay = b.getBoundingClientRect().left - cur;
+      d.tx = d.left0 + (d.px - d.x0) - lay; b.style.transform = 'translateX(' + d.tx + 'px)';
+    }
+    function pick(d) {
+      var b = d.b, nav = b.parentNode; d.on = true; nav.style.scrollBehavior = 'auto'; nav.classList.add('pt-sorting');
+      d.left0 = b.getBoundingClientRect().left; d.x0 = d.px; d.tx = 0; b.classList.add('pt-drag'); b.style.transition = 'none'; b.style.pointerEvents = 'none';
+      try { if (navigator.vibrate) navigator.vibrate(15); } catch (e) {} loop();
+    }
+    function step(d) {
+      var b = d.b, nav = b.parentNode, nr = nav.getBoundingClientRect(), sp = 0;
+      if (d.px < nr.left + 50) sp = -Math.ceil((nr.left + 50 - d.px) / 4); else if (d.px > nr.right - 50) sp = Math.ceil((d.px - (nr.right - 50)) / 4);
+      if (sp) nav.scrollLeft += Math.max(-18, Math.min(18, sp));
+      var el = document.elementFromPoint(d.px, d.py), t = el && el.closest && el.closest('#pTabs button[data-ptab]');
+      if (t && t !== b && t.parentNode === nav) {
+        var rc = t.getBoundingClientRect(), mid = rc.left + rc.width / 2, rtl = getComputedStyle(nav).direction === 'rtl', after = rtl ? d.px < mid : d.px > mid;
+        var seq = tabs(nav), ib = seq.indexOf(b), it = seq.indexOf(t);
+        if ((after && it > ib) || (!after && it < ib)) flip(nav, function () { nav.insertBefore(b, after ? t.nextSibling : t); }, b);
+      }
+      place(d);
+    }
+    function loop() { if (!D || !D.on) { raf = 0; return; } step(D); raf = requestAnimationFrame(loop); }
     document.addEventListener('contextmenu', function (ev) { if (sup() && ev.target.closest && ev.target.closest('#pTabs button[data-ptab]')) ev.preventDefault(); });
     document.addEventListener('pointerdown', function (ev) {
       if (!sup() || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
-      var b = ev.target && ev.target.closest && ev.target.closest('#pTabs button[data-ptab]'); if (!b || (ev.target.closest('.pt-star'))) return;
-      var d = D = { b: b, id: ev.pointerId, x: ev.clientX, y: ev.clientY, on: false, touch: ev.pointerType !== 'mouse', tm: 0 };
-      if (d.touch) d.tm = setTimeout(function () { if (D === d) { d.on = true; b.classList.add('pt-drag'); try { if (navigator.vibrate) navigator.vibrate(15); } catch (e) {} } }, 380);
+      var b = ev.target && ev.target.closest && ev.target.closest('#pTabs button[data-ptab]'); if (!b || ev.target.closest('.pt-star')) return;
+      var d = D = { b: b, id: ev.pointerId, x: ev.clientX, y: ev.clientY, px: ev.clientX, py: ev.clientY, on: false, touch: ev.pointerType !== 'mouse', tm: 0 };
+      if (d.touch) d.tm = setTimeout(function () { if (D === d) pick(d); }, 380);
     }, true);
     document.addEventListener('pointermove', function (ev) {
-      var d = D; if (!d || ev.pointerId !== d.id) return;
-      if (!d.on) { if (Math.abs(ev.clientX - d.x) + Math.abs(ev.clientY - d.y) > 8) { if (d.touch) { clearTimeout(d.tm); D = null; } else { d.on = true; d.b.classList.add('pt-drag'); } } return; }
+      var d = D; if (!d || ev.pointerId !== d.id) return; d.px = ev.clientX; d.py = ev.clientY;
+      if (!d.on) { if (Math.abs(ev.clientX - d.x) + Math.abs(ev.clientY - d.y) > 8) { if (d.touch) { clearTimeout(d.tm); D = null; } else pick(d); } return; }
       if (ev.cancelable) ev.preventDefault();
-      var nav = d.b.parentNode, el = document.elementFromPoint(ev.clientX, ev.clientY), t = el && el.closest && el.closest('#pTabs button[data-ptab]');
-      if (t && t !== d.b && t.parentNode === nav) { var rc = t.getBoundingClientRect(), rtl = getComputedStyle(nav).direction === 'rtl', mid = rc.left + rc.width / 2, after = rtl ? ev.clientX < mid : ev.clientX > mid; nav.insertBefore(d.b, after ? t.nextSibling : t); }
-      var nr = nav.getBoundingClientRect(); if (ev.clientX < nr.left + 40) nav.scrollLeft -= 12; else if (ev.clientX > nr.right - 40) nav.scrollLeft += 12;
     }, true);
     document.addEventListener('touchmove', function (ev) { if (D && D.on && ev.cancelable) ev.preventDefault(); }, { passive: false });
     var drop = function (ev) {
-      var d = D; if (!d || (ev && ev.pointerId !== d.id)) return; D = null; clearTimeout(d.tm); if (!d.on) return; d.b.classList.remove('pt-drag');
+      var d = D; if (!d || (ev && ev.pointerId !== d.id)) return; D = null; clearTimeout(d.tm); if (!d.on) return;
+      var b = d.b, nav = b.parentNode; b.classList.remove('pt-drag'); b.style.pointerEvents = ''; nav.classList.remove('pt-sorting'); nav.style.scrollBehavior = '';
+      b.style.transition = 'transform .15s ease'; b.style.transform = ''; setTimeout(function () { b.style.transition = ''; }, 200);
       window.__ptNoClick = Date.now(); window.__ptOrd = ptFlat().map(function (x) { return x.slice(3); }); pnSave(false);
     };
     document.addEventListener('pointerup', drop, true); document.addEventListener('pointercancel', drop, true);
     document.addEventListener('click', function (ev) { if (window.__ptNoClick && Date.now() - window.__ptNoClick < 500 && ev.target.closest && ev.target.closest('#pTabs button[data-ptab]')) { ev.preventDefault(); ev.stopPropagation(); } }, true);
-    var st = document.createElement('style'); st.textContent = '#pTabs button.pt-drag{opacity:.9;transform:scale(1.05);box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:5;position:relative}#pTabs button{-webkit-touch-callout:none}'; document.head.appendChild(st);
+    var st = document.createElement('style'); st.textContent = '#pTabs button.pt-drag{opacity:.92;box-shadow:0 10px 24px rgba(0,0,0,.28);z-index:5;position:relative;touch-action:none}#pTabs.pt-sorting{scroll-snap-type:none!important;user-select:none;-webkit-user-select:none}#pTabs button{-webkit-touch-callout:none}'; document.head.appendChild(st);
   })();
   function ptCards() {
     var nav = $('pTabs'); if (!nav) return; nav.classList.add('ptcards'); try { ptApplyOrder(); } catch (e) {}
