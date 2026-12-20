@@ -997,6 +997,16 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 #rqSub.hidden{display:none}
 #rqSub button{width:auto;flex:1 1 0;min-width:104px;padding:9px 10px;font-size:14px;font-weight:600;border-radius:10px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
 #rqSub button.on{background:var(--teal);color:#fff;border-color:transparent}
+#jdBox .jdhead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:3px solid var(--g,#1d6b52);padding-bottom:10px;margin-bottom:12px}
+#jdBox .jdt{font-size:20px;font-weight:700}#jdBox .jdt2{color:#667;font-size:14px;text-align:left}#jdBox .jdmeta{font-size:12px;color:#667;text-align:center;white-space:nowrap}
+#jdBox .jdbox{background:#f3f7f5;border-radius:10px;padding:8px 12px;margin:0 0 10px}#jdBox .jde{color:#556;font-size:13px;text-align:left}
+#jdBox .jdh{margin:18px 0 6px;color:#1d6b52;border-bottom:1px solid #d6e3dd;padding-bottom:4px;font-size:15px}
+#jdBox .jdi{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;border-bottom:1px dashed #dde6e2;border-radius:8px}#jdBox .jdi.sel{background:#fff8e1}
+#jdBox .jdn{min-width:34px;height:26px;border-radius:13px;background:#1d6b52;color:#fff;text-align:center;font-size:13px;line-height:26px;margin-top:2px}
+#jdBox .jdx{flex:1;min-width:0}#jdBox .jdac{flex:none}#jdBox .jdb{padding:4px 10px;font-size:12px;width:auto}
+#jdBox .jdfind{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;margin:0 0 12px}#jdBox .jdfind label{flex:0 0 150px;margin:0}#jdBox .jdfind button{width:auto}
+#jdBox .jdform{border:2px solid #1d6b52;border-radius:12px;padding:12px;margin:0 0 14px}
+.jdreq{margin:6px 0}.jdold,.jdnew{border-radius:8px;padding:6px 10px;margin:4px 0;font-size:13px}.jdold{background:#fdecea}.jdnew{background:#e8f5e9}.jdold span,.jdnew span{display:block;font-size:11px;color:#667}
 #mxOv{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9000;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:12px}#mxOv.hidden{display:none}#mxOv .mxp{background:var(--card);color:var(--ink);border-radius:12px;max-width:640px;width:100%;padding:14px;margin:auto}.mxrow{border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px}.mxrow .mxw{grid-column:1/-1}.mxrow label{font-size:12px;color:var(--muted)}.mxtot{margin:10px 0;font-size:16px}.mxlist{margin-top:4px}
 </style>
 
@@ -1226,6 +1236,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <button data-ptab="f"><span class="bi"><span class="a">الأداء</span><span class="e">Performance</span></span></button>
         <button data-ptab="e"><span class="bi"><span class="a">المؤهلات والمستندات</span><span class="e">Qualifications &amp; documents</span></span></button>
         <button data-ptab="x"><span class="bi"><span class="a">الخبرة العملية</span><span class="e">Work experience</span></span></button>
+        <button data-ptab="j"><span class="bi"><span class="a">توصيف الوظيفة</span><span class="e">Job description</span></span></button>
         <button data-ptab="a"><span class="bi"><span class="a">العهد والأصول</span><span class="e">Custody &amp; assets</span></span></button>
       </nav>
       <div class="card" data-ppane="p"><div class="fg" id="fgP"></div></div>
@@ -1243,6 +1254,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <p class="small bi" style="margin-top:14px"><span class="a">مستنداتك الأصلية (العقد، الشهادات...) محفوظة عند HR، اطلبها منهم لو احتجت نسخة.</span><span class="e">Your original documents (contract, certificates...) are kept by HR. Ask them if you need a copy.</span></p>
       </div>
       <div class="card hidden" data-ppane="x"><div id="expBox"><p class="small">جاري التحميل... | Loading...</p></div></div>
+      <div class="card hidden" data-ppane="j"><div id="jdBox"><p class="small">جاري التحميل... | Loading...</p></div></div>
       <div class="card hidden" data-ppane="a"><div id="asBox"><p class="small">جاري التحميل... | Loading...</p></div></div>
       <div class="card hidden" data-ppane="l" data-att="1">
         <div class="fg" id="fgL" style="margin-bottom:14px"></div>
@@ -1812,7 +1824,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
                    'permanent': ['غير محدد المدة', 'Permanent'], 'unlimited': ['غير محدد المدة', 'Unlimited'], 'temporary': ['مؤقت', 'Temporary'],
                    'seasonal': ['موسمي', 'Seasonal'], 'part time': ['جزئي', 'Part time'], 'probation': ['تحت التجربة', 'Probation'] };
 
-  var LABEL_TYPE = { Leave: ['إجازة', 'Leave'], Permission: ['إذن', 'Permission'], Mission: ['مأمورية', 'Mission'], Letter: ['خطاب HR', 'HR letter'], MissingPunch: ['بصمة مفقودة', 'Missing punch'], Experience: ['خبرة سابقة', 'Previous experience'], Profile: ['تعديل بيانات', 'Data change'], MissionExp: ['تسوية مصاريف', 'Expense settlement'] };
+  var LABEL_TYPE = { Leave: ['إجازة', 'Leave'], Permission: ['إذن', 'Permission'], Mission: ['مأمورية', 'Mission'], Letter: ['خطاب HR', 'HR letter'], MissingPunch: ['بصمة مفقودة', 'Missing punch'], Experience: ['خبرة سابقة', 'Previous experience'], Profile: ['تعديل بيانات', 'Data change'], MissionExp: ['تسوية مصاريف', 'Expense settlement'], JobDescEdit: ['تعديل التوصيف الوظيفي', 'Job description edit'] };
   function typeLabel(t) { var m = LABEL_TYPE[t]; return m ? pair(m[0], m[1]) : t; }
   var LABEL_SUB = {
     In: ['ناقص الحضور', 'Missing IN'], Out: ['ناقص الانصراف', 'Missing OUT'], Both: ['ناقص الحضور والانصراف', 'Missing IN and OUT'],
@@ -1976,14 +1988,14 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function api(action, payload) {
     var url = apiUrl();
     if (!url) return Promise.reject(new Error('لازم تضيف رابط الخدمة من إعدادات الاتصال | Add the service link from Connection settings'));
-    if (!/^(me|org|attendance|performance|photo|requests|experience|assets|surveysMine|greetPending|greetImage|notes|staff|staffLeave|salary|types|team|mgrOptions|mgrMine|mgrInbox|hrInbox|approversList|feedbackMine|feedbackTrack|login|deviceLogin|leaveDays|reqThread|myDocs|myDocGet|calendar|mpunchInfo|taskList|pushCfg)$/.test(action)) { state.loadedAt = {}; state.meAt = 0; }
+    if (!/^(me|org|attendance|performance|photo|requests|experience|assets|jdMine|surveysMine|greetPending|greetImage|notes|staff|staffLeave|salary|types|team|mgrOptions|mgrMine|mgrInbox|hrInbox|approversList|feedbackMine|feedbackTrack|login|deviceLogin|leaveDays|reqThread|myDocs|myDocGet|calendar|mpunchInfo|taskList|pushCfg)$/.test(action)) { state.loadedAt = {}; state.meAt = 0; }
     var body = Object.assign({ action: action, token: state.token }, payload || {});
-    if (state.viewCode && /^(me|org|attendance|performance|photo|requests|experience|assets)$/.test(action)) {
+    if (state.viewCode && /^(me|org|attendance|performance|photo|requests|experience|assets|jdMine)$/.test(action)) {
       body.target = state.viewCode;
       if (action === 'requests') body.action = 'staffLeave';
     }
     // a reply about one person that arrives after switching to another person (or back) is dropped, so it never paints over the screen
-    var forView = /^(me|org|attendance|performance|photo|requests|experience|assets)$/.test(action) ? state.viewCode : null;
+    var forView = /^(me|org|attendance|performance|photo|requests|experience|assets|jdMine)$/.test(action) ? state.viewCode : null;
     return fetchT(url, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -2614,13 +2626,14 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (!state.viewCode && state.token) ssSet('flexpet_ptab', name);
     document.querySelectorAll('#pTabs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-ptab') === name); });
     document.querySelectorAll('[data-ppane]').forEach(function (p) { p.classList.toggle('hidden', p.getAttribute('data-ppane') !== name); });
-    if (!force && (name === 'l' || name === 'o' || name === 'f' || name === 'x' || name === 'a') && fresh('p' + name)) return;
+    if (!force && (name === 'l' || name === 'o' || name === 'f' || name === 'x' || name === 'a' || name === 'j') && fresh('p' + name)) return;
     if (force && state.loadedAt) state.loadedAt['p' + name + '|' + state.viewCode] = Date.now();
     if (name === 'l') { loadAttendance(); loadLeaveHist(); }
     if (name === 'o') loadOrg();
     if (name === 'f') loadPerf();
     if (name === 'x') loadExp();
     if (name === 'a') loadAssets();
+    if (name === 'j') loadJd();
     if (name === 'p') loadProfReq();
   }
 
@@ -4108,7 +4121,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 
   /* ----- HR approvals (final decision) and the admin's permissions ----- */
 
-  var APPR_TYPE_LBL = { Leave: ['إجازة', 'Leave'], Permission: ['إذن', 'Permission'], Mission: ['مأمورية', 'Mission'], Letter: ['خطاب HR', 'HR letter'], MissingPunch: ['بصمة مفقودة', 'Missing punch'], Hiring: ['طلب توظيف', 'Hiring request'], Overtime: ['تكليف بعمل إضافي', 'Overtime assignment'], Action: ['إجراء إداري', 'HR action'], Experience: ['خبرة سابقة', 'Previous experience'], Profile: ['تعديل بيانات شخصية', 'Personal data change'], Roster: ['جدول عمل', 'Work schedule'], MissionExp: ['تسوية مصاريف مأمورية', 'Mission expense settlement'], FeedbackReply: ['الرد على الشكاوي والمقترحات', 'Reply to complaints & suggestions'], SurveyResults: ['نتائج الاستبيانات والاختبارات', 'Survey & quiz results'] };
+  var APPR_TYPE_LBL = { Leave: ['إجازة', 'Leave'], Permission: ['إذن', 'Permission'], Mission: ['مأمورية', 'Mission'], Letter: ['خطاب HR', 'HR letter'], MissingPunch: ['بصمة مفقودة', 'Missing punch'], Hiring: ['طلب توظيف', 'Hiring request'], Overtime: ['تكليف بعمل إضافي', 'Overtime assignment'], Action: ['إجراء إداري', 'HR action'], Experience: ['خبرة سابقة', 'Previous experience'], Profile: ['تعديل بيانات شخصية', 'Personal data change'], Roster: ['جدول عمل', 'Work schedule'], MissionExp: ['تسوية مصاريف مأمورية', 'Mission expense settlement'], JobDescEdit: ['طلب تعديل التوصيف الوظيفي', 'Job description edit'], FeedbackReply: ['الرد على الشكاوي والمقترحات', 'Reply to complaints & suggestions'], SurveyResults: ['نتائج الاستبيانات والاختبارات', 'Survey & quiz results'] };
   function apprTypeName(t) { var m = APPR_TYPE_LBL[t]; return m ? pair(m[0], m[1]) : t; }
 
   function hrCard(r) {
@@ -5116,6 +5129,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   /* edit one of my own requests (only while nobody has acted on it): the form is filled with it and saving updates the same request */
   function startEdit(r) {
     if (r.Type === 'MissionExp') { mxOpen(r.Mx && r.Mx.Ref, r); return; }
+    if (r.Type === 'JobDescEdit') { selectTab('home'); selectPTab('j', true); var jn = (r.Jd && r.Jd.Item) || 0, jgo = function () { if (JD.j && JD.j.jd) jdOpenForm(jn, r); else setTimeout(jgo, 300); }; setTimeout(jgo, 300); return; }
     if (r.Type === 'Profile') { pfFromReq(r); selectTab('home'); selectPTab('p', true); renderProf(); var pfm = $('pfForm'); if (pfm) setTimeout(function () { pfm.scrollIntoView({ block: 'start' }); }, 50); return; }
     if (r.Type === 'Experience') { var ex = r.Exp || {}; expFromReq(r.ReqID, { SubType: r.SubType, Old: ex.Old, Employer: ex.Employer, Position: ex.Position, From: r.From, To: r.To, Notes: r.Reason }, r.Attachments || []); return; }
     state.editing = { source: 'Requests', reqId: r.ReqID, att: r.Attachments || [], cover: r.CoverCode || '', deleg: r.Deleg || null };
@@ -5225,6 +5239,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (r.Type === 'Letter') return String(r.SubmittedAt || '').slice(0, 10);
     if (r.Type === 'Profile') return ((r.Prof && r.Prof.Changes) || []).map(function (c) { return L(c.ar, c.en) + ': ' + (c.nu || '—'); }).join(' · ');
     if (r.Type === 'Experience') { var ex = r.Exp || {}; return ex.Employer + ' · ' + ex.Position + ' · ' + r.From + ' → ' + r.To + (ex.Old ? ' (' + L('بدل: ', 'instead of: ') + ex.Old.Employer + ' ' + ex.Old.From + ' → ' + ex.Old.To + ')' : ''); }
+    if (r.Type === 'JobDescEdit') return L('المادة رقم ', 'Item no. ') + ((r.Jd && r.Jd.Item) || r.SubType || '');
     if (r.Type === 'MissionExp') { var mx = r.Mx || {}, mm = mx.Mission || {}; return dmy(mm.From) + (mm.To && mm.To !== mm.From ? ' → ' + dmy(mm.To) : '') + ' · ' + mxMoney(mx.Total) + ' ' + L('جنيه', 'EGP'); }
     if (r.Type === 'MissingPunch') return r.From + ' · ' + L('حضور ', 'IN ') + (r.PunchIn || '—') + ' · ' + L('انصراف ', 'OUT ') + (r.PunchOut || '—');
     return r.Type === 'Permission' ? (r.From + ' · ' + r.Hours + ' ' + L('ساعة', 'hours'))
@@ -5265,6 +5280,112 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       '<button type="button" data-rasksend="' + key + '">' + bi('إرسال طلب السحب للمدير', 'Send the withdrawal to my manager') + '</button></div>';
     return h;
   }
+  /* ---------- job description (own profile tab): numbered items, edit request by item number ---------- */
+  var JD = { j: null, form: null };
+  var JD_SECS = { resp: ['المهام والمسؤوليات', 'Duties and responsibilities'], auth: ['الصلاحيات', 'Authorities'], qual: ['المؤهلات والخبرات', 'Qualifications and experience'], skills: ['المهارات والكفاءات', 'Skills and competencies'], cond: ['ظروف العمل', 'Working conditions'], qhse: ['الجودة وسلامة الغذاء والسلامة والبيئة', 'Quality, food safety, health, safety and environment'], kpi: ['مؤشرات الأداء', 'Performance indicators'], rel: ['علاقات العمل', 'Working relationships'] };
+  var JD_ORDER = ['resp', 'auth', 'qual', 'skills', 'cond', 'qhse', 'kpi', 'rel'];
+  function jdCan() { return !state.viewCode && !isOff('JobDescEdit'); }
+  function jdPend(n) { return ((JD.j && JD.j.pending) || []).filter(function (p) { return p.Item === n; })[0] || null; }
+  function jdItem(n) { return (((JD.j && JD.j.jd && JD.j.jd.content.items) || []).filter(function (x) { return x.n === n; })[0]) || null; }
+  function loadJd() {
+    var b = $('jdBox'); if (!b) return;
+    b.innerHTML = loadingHtml();
+    api('jdMine').then(function (j) { JD.j = j; JD.form = null; renderJd(); }).catch(function (e) { if (!handleError(e)) b.innerHTML = errHtml(e); });
+  }
+  function jdBlock(ttl, o) {
+    if (!o || (!o.ar && !o.en)) return '';
+    return '<div class="jdbox"><b>' + bi(ttl[0], ttl[1]) + '</b><div class="jda">' + esc(o.ar || o.en) + '</div>' + (o.en && o.ar ? '<div class="jde" dir="ltr">' + esc(o.en) + '</div>' : '') + '</div>';
+  }
+  function renderJd() {
+    var b = $('jdBox'); if (!b) return;
+    var j = JD.j || {}, d = j.jd;
+    if (!d) { b.innerHTML = '<div class="jdhead"><div><div class="jdt">' + esc(pair(j.PositionAr, j.Position)) + '</div><div class="jdt2" dir="ltr">' + esc(j.Position || '') + '</div></div></div><p class="small">' + biText('التوصيف الوظيفي لوظيفتك لسه ما اتنشرش من HR. | The job description for your position has not been published by HR yet.') + '</p>'; return; }
+    var c = d.content, items = c.items || [], can = jdCan(), f = JD.form;
+    var h = '<div class="jdhead"><div><div class="jdt">' + esc(j.PositionAr || j.Position) + '</div><div class="jdt2" dir="ltr">' + esc(j.Position || '') + '</div></div><div class="jdmeta">' + esc(pair(j.DeptAr, j.Dept)) + (j.Grade ? '<br>' + esc(j.Grade) : '') + (j.Code ? '<br>' + esc(j.Code) : '') + '<br>' + bi('الإصدار', 'Version') + ' ' + esc(d.Version) + '</div></div>';
+    h += '<div id="jdTop"></div><div class="req-acts" style="margin:0 0 10px"><button type="button" class="sec" data-jdprint="1">&#128424; ' + bi('طباعة / PDF', 'Print / PDF') + '</button></div>';
+    if (can) h += '<div class="jdfind"><label>' + bi('رقم المادة', 'Item number') + '<input type="number" id="jdNum" min="1" max="' + items.length + '" inputmode="numeric" placeholder="1 - ' + items.length + '"></label><button type="button" data-jdgo="1">' + bi('عرض المادة وطلب تعديل', 'View item / request edit') + '</button></div>';
+    else if (!state.viewCode) h += '<p class="small">' + biText('طلبات تعديل التوصيف الوظيفي موقوفة حاليًا من HR. | Job description edit requests are currently switched off by HR.') + '</p>';
+    if (f) h += jdFormHtml(f);
+    h += jdBlock(['الغرض من الوظيفة', 'Job purpose'], c.purpose) + jdBlock(['تتبع (المسؤول المباشر)', 'Reports to'], c.reports) + jdBlock(['يشرف على', 'Supervises'], c.supervises);
+    JD_ORDER.forEach(function (s) {
+      var list = items.filter(function (x) { return x.s === s; }); if (!list.length) return;
+      h += '<h3 class="jdh">' + bi(JD_SECS[s][0], JD_SECS[s][1]) + '</h3>' + list.map(function (x) {
+        var p = jdPend(x.n);
+        return '<div class="jdi' + (f && f.n === x.n ? ' sel' : '') + '" id="jdi' + x.n + '"><span class="jdn">' + x.n + '</span><div class="jdx"><div class="jda">' + esc(x.ar || x.en) + '</div>' + (x.ar && x.en ? '<div class="jde" dir="ltr">' + esc(x.en) + '</div>' : '') + '</div><div class="jdac">' +
+          (p ? '<span class="badge b-Pending">' + bi('طلب تعديل قيد المراجعة', 'Edit under review') + '</span>' : (can ? '<button type="button" class="sec jdb" data-jde="' + x.n + '">' + bi('طلب تعديل', 'Request edit') + '</button>' : '')) + '</div></div>';
+      }).join('');
+    });
+    b.innerHTML = h;
+    if (JD.flash) { msg($('jdTop'), JD.flash, 'ok'); JD.flash = ''; }
+  }
+  function jdFormHtml(f) {
+    var x = jdItem(f.n); if (!x) return '';
+    return '<div class="jdform"><b>' + bi('طلب تعديل المادة رقم ', 'Edit request for item no. ') + f.n + '</b>' +
+      '<div class="jdbox"><b>' + bi('النص الحالي', 'Current text') + '</b><div class="jda">' + esc(x.ar) + '</div><div class="jde" dir="ltr">' + esc(x.en) + '</div></div>' +
+      '<label>' + bi('النص المقترح بالعربي', 'Proposed text (Arabic)') + '<textarea id="jdNewAr" rows="3" maxlength="600">' + esc(f.ar) + '</textarea></label>' +
+      '<label dir="ltr" style="text-align:left">' + bi('النص المقترح بالإنجليزي', 'Proposed text (English)') + '<textarea id="jdNewEn" rows="3" maxlength="600" style="text-align:left">' + esc(f.en) + '</textarea></label>' +
+      '<label>' + bi('سبب التعديل', 'Reason for the change') + '<textarea id="jdWhy" rows="2" maxlength="300">' + esc(f.why) + '</textarea></label>' +
+      '<div id="jdMsg"></div><div class="req-acts"><button type="button" data-jdsend="1">' + bi(f.edit ? 'حفظ التعديل' : 'إرسال الطلب إلى HR', f.edit ? 'Save changes' : 'Send to HR') + '</button> <button type="button" class="sec" data-jdclose="1">' + bi('إلغاء', 'Cancel') + '</button></div></div>';
+  }
+  function jdOpenForm(n, ed) {
+    var x = jdItem(n); if (!x) return;
+    var nw = ed && ed.Jd ? ed.Jd.New || {} : {};
+    JD.form = { n: n, ar: ed ? (nw.ar || '') : x.ar, en: ed ? (nw.en || '') : x.en, why: ed ? (ed.Reason || '') : '', edit: ed || null };
+    renderJd();
+    var el = $('jdi' + n); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center' });
+  }
+  function jdDetail(r) {
+    var o = r.Jd; if (!o) return '';
+    var ot = o.Old || {}, nt = o.New || {};
+    var h = '<div class="jdreq"><div class="meta"><b>' + esc(L('المادة رقم ', 'Item no. ') + o.Item) + (o.Position || o.PositionAr ? ' · ' + esc(pair(o.PositionAr, o.Position)) : '') + '</b></div>' +
+      '<div class="jdold"><span>' + esc(L('الحالي', 'Current')) + '</span>' + esc(ot.ar || '') + (ot.en ? '<div dir="ltr" style="text-align:left">' + esc(ot.en) + '</div>' : '') + '</div>' +
+      '<div class="jdnew"><span>' + esc(L('المقترح', 'Proposed')) + '</span>' + esc(nt.ar || '') + (nt.en ? '<div dir="ltr" style="text-align:left">' + esc(nt.en) + '</div>' : '') + '</div>';
+    if (r.Stage === 'approved') h += '<div class="meta">' + esc(o.Applied === 'Yes' ? L('اتطبّق على التوصيف.', 'Applied to the description.') : o.Applied === 'Stale' ? L('اتوافق عليه لكن البند اتغيّر قبل كده، راجع HR.', 'Approved, but the item had changed meanwhile; HR will review.') : L('جاري التطبيق.', 'Being applied.')) + '</div>';
+    return h + '</div>';
+  }
+  function jdPrint() {
+    var j = JD.j; if (!j || !j.jd) return;
+    var c = j.jd.content, items = c.items || [], w = window.open('', '_blank'); if (!w) return;
+    var blk = function (t, o) { return o && (o.ar || o.en) ? '<div class="bx"><b>' + esc(t[0] + ' / ' + t[1]) + '</b><div>' + esc(o.ar || '') + '</div><div dir="ltr" class="en">' + esc(o.en || '') + '</div></div>' : ''; };
+    var body = blk(['الغرض من الوظيفة', 'Job purpose'], c.purpose) + blk(['تتبع', 'Reports to'], c.reports) + blk(['يشرف على', 'Supervises'], c.supervises);
+    JD_ORDER.forEach(function (s) {
+      var list = items.filter(function (x) { return x.s === s; }); if (!list.length) return;
+      body += '<h3>' + esc(JD_SECS[s][0] + ' / ' + JD_SECS[s][1]) + '</h3>' + list.map(function (x) { return '<div class="it"><span>' + x.n + '</span><div><div>' + esc(x.ar || '') + '</div><div dir="ltr" class="en">' + esc(x.en || '') + '</div></div></div>'; }).join('');
+    });
+    w.document.open();
+    w.document.write('<!doctype html><html dir="rtl"><head><meta charset="utf-8"><title>Job description</title><style>@page{size:A4;margin:14mm}body{font-family:Tahoma,Arial,sans-serif;font-size:12px;line-height:1.6;color:#111}h1{margin:0;font-size:20px}.t2{color:#555;direction:ltr;text-align:left}.hd{display:flex;justify-content:space-between;border-bottom:3px solid #1d6b52;padding-bottom:8px;margin-bottom:10px}.mt{font-size:11px;color:#555;text-align:center}h3{margin:14px 0 4px;color:#1d6b52;border-bottom:1px solid #cfe0d8;font-size:13px}.bx{background:#f3f7f5;border-radius:6px;padding:6px 10px;margin:6px 0}.it{display:flex;gap:8px;padding:3px 0;border-bottom:1px dashed #ddd;page-break-inside:avoid}.it>span{min-width:26px;height:20px;border-radius:10px;background:#1d6b52;color:#fff;text-align:center;font-size:11px;line-height:20px}.en{color:#555;text-align:left;font-size:11px}</style></head><body><div class="hd"><div><h1>' + esc(j.PositionAr || j.Position) + '</h1><div class="t2">' + esc(j.Position || '') + '</div></div><div class="mt">' + esc(pair(j.DeptAr, j.Dept)) + (j.Grade ? '<br>' + esc(j.Grade) : '') + '<br>v' + esc(j.jd.Version) + '</div></div>' + body + '<script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>');
+    w.document.close();
+  }
+  function jdSend() {
+    var f = JD.form; if (!f) return;
+    var ar = String($('jdNewAr').value || '').trim(), en = String($('jdNewEn').value || '').trim(), why = String($('jdWhy').value || '').trim(), x = jdItem(f.n);
+    if (!ar && !en) { msg($('jdMsg'), 'اكتب النص المقترح | Write the proposed text', 'err'); return; }
+    if (x && ar === x.ar && (!en || en === x.en)) { msg($('jdMsg'), 'النص المقترح زي الحالي | The proposed text is the same as the current one', 'err'); return; }
+    var payload = { type: 'JobDescEdit', item: f.n, newAr: ar, newEn: en, reason: why };
+    document.querySelectorAll('.jdform button').forEach(function (z) { z.disabled = true; });
+    msg($('jdMsg'), 'جاري الإرسال... | Sending...', 'info');
+    (f.edit ? api('reqEdit', { source: 'Requests', reqId: f.edit.ReqID, request: payload }) : api('submit', { request: payload })).then(function () {
+      JD.flash = 'اتبعت طلب تعديل المادة رقم ' + f.n + ' إلى HR | The edit request for item ' + f.n + ' was sent to HR';
+      try { loadRequests(); } catch (e) {}
+      loadJd();
+    }).catch(function (e) {
+      document.querySelectorAll('.jdform button').forEach(function (z) { z.disabled = false; });
+      if (!handleError(e)) msg($('jdMsg'), biText(e.message), 'err');
+    });
+  }
+  $('jdBox').addEventListener('click', function (ev) {
+    var t = ev.target && ev.target.closest ? ev.target.closest('button') : null; if (!t) return;
+    if (t.hasAttribute('data-jde')) jdOpenForm(Number(t.getAttribute('data-jde')));
+    else if (t.hasAttribute('data-jdgo')) {
+      var n = Math.floor(Number($('jdNum').value)), items = (JD.j && JD.j.jd && JD.j.jd.content.items) || [];
+      if (!(n >= 1 && n <= items.length)) { msg($('jdTop'), 'رقم المادة لازم يكون من 1 إلى ' + items.length + ' | The item number must be from 1 to ' + items.length, 'err'); return; }
+      if (jdPend(n)) { var el = $('jdi' + n); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center' }); msg($('jdTop'), 'عندك طلب تعديل قيد المراجعة على المادة دي | You already have an edit request under review on this item', 'info'); return; }
+      jdOpenForm(n);
+    }
+    else if (t.hasAttribute('data-jdsend')) jdSend();
+    else if (t.hasAttribute('data-jdclose')) { JD.form = null; renderJd(); }
+    else if (t.hasAttribute('data-jdprint')) jdPrint();
+  });
   /* ---------- mission expense settlement: optional, after an approved mission; same approval path; printable once approved ---------- */
   var MXR = {}, MXF = null;
   var MX_KIND = { transport: ['انتقال', 'Transport'], lodging: ['إقامة', 'Lodging'], meals: ['وجبات', 'Meals'], other: ['أخرى', 'Other'] };
@@ -5274,6 +5395,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     return (state.reqRows || []).filter(function (r) { return r.Type === 'MissionExp' && r.Mx && r.Mx.Ref === ref && r.Stage !== 'withdrawn' && !/^rejected/.test(r.Stage || ''); })[0] || null;
   }
   function mxDetail(r) {
+    if (r.Type === 'JobDescEdit') return jdDetail(r);
     if (r.Type !== 'MissionExp' || !r.Mx) return '';
     MXR[r.ReqID] = r;
     var h = '<div class="mxlist">' + (r.Mx.Items || []).map(function (x) {
@@ -5408,7 +5530,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     return '<div class="req" data-rid="' + esc(r.ReqID) + '"><div class="top"><b>' + esc(typeLabel(r.Type) + ' - ' + subLabel(r.SubType)) + '</b>' +
            '<span class="badge b-' + esc(st.cls) + '">' + bi(st.ar, st.en) + '</span></div>' +
            '<div class="meta">' + esc(whenText(r)) + '</div>' + coverHtml(r) + mxDetail(r) + mxMissionInfo(r) +
-           (r.Type === 'Experience' || r.Type === 'Profile' || r.Type === 'MissionExp' ? (r.Reason ? '<div class="meta">' + esc(L('ملاحظات', 'Notes')) + ': ' + esc(r.Reason) + '</div>' : '') : '<div class="meta">' + esc(L('السبب', 'Reason')) + ': ' + esc(reasonText(r.Reason)) + '</div>') +
+           (r.Type === 'Experience' || r.Type === 'Profile' || r.Type === 'MissionExp' || r.Type === 'JobDescEdit' ? (r.Reason ? '<div class="meta">' + esc(L('ملاحظات', 'Notes')) + ': ' + esc(r.Reason) + '</div>' : '') : '<div class="meta">' + esc(L('السبب', 'Reason')) + ': ' + esc(reasonText(r.Reason)) + '</div>') +
            (r.ManagerStatus === 'Approved' ? '<div class="meta">' + esc(L('المدير: وافق', 'Manager: approved')) + (r.ManagerNote ? ' - ' + esc(r.ManagerNote) : '') + '</div>' : '') +
            (r.ManagerStatus === 'Rejected' ? '<div class="meta">' + esc(L('سبب رفض المدير', 'Manager rejection reason')) + ': ' + esc(r.ManagerNote) + '</div>' : '') +
            (r.Note ? '<div class="meta">' + esc(L('ملاحظة HR', 'HR note')) + ': ' + esc(r.Note) + '</div>' : '') +
@@ -7125,7 +7247,7 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
   var _api = api;
   api = function (action) {
     var p = _api.apply(this, arguments);
-    if (/^(me|org|attendance|performance|photo|requests|experience|assets|surveysMine|greetPending|greetImage|notes|notesRead|greetSeen|staff|staffLeave|salary|types|team|mgrOptions|mgrMine|mgrInbox|hrInbox|approversList|feedbackMine|feedbackTrack|login|deviceLogin|leaveDays|missingDays|logout|delegMine|reqFile|reqThread|myDocs|myDocGet|calendar)$/.test(action)) return p;
+    if (/^(me|org|attendance|performance|photo|requests|experience|assets|jdMine|surveysMine|greetPending|greetImage|notes|notesRead|greetSeen|staff|staffLeave|salary|types|team|mgrOptions|mgrMine|mgrInbox|hrInbox|approversList|feedbackMine|feedbackTrack|login|deviceLogin|leaveDays|missingDays|logout|delegMine|reqFile|reqThread|myDocs|myDocGet|calendar)$/.test(action)) return p;
     var b = DR.btn, keys = DR.keys || [], recent = b && Date.now() - DR.btnAt < 120000;
     return p.then(function (j) { if (recent && !(j && (j.ok === false || j.error))) { var o = drAll(), ch = false; keys.forEach(function (k) { if (k in o) { delete o[k]; ch = true; } }); if (ch) drPut(o); if (b.isConnected) drClear(drScope(b)); } return j; });
   };

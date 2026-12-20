@@ -1915,7 +1915,7 @@ var ORIENTATION_PROGRAM_V311=[
   recEn:['IT infrastructure, network, endpoints and shared folders','User accounts and access rights, helpdesk tickets and escalation','Cybersecurity, passwords, phishing awareness and data confidentiality','Backup and recovery, IT asset and software management','IT SOPs, documentation and change management']}
 ];
 document.addEventListener('change',function(ev){var t=ev.target;if(!t||!t.getAttribute)return;var k=t.getAttribute('data-ori-key');if(!k)return;var nm=t.getAttribute('data-ori-name');if(nm){var l=oriLayout();l.names=l.names||{};l.names[k]=l.names[k]||{};l.names[k][nm]=t.value;oriSaveLayout(l)}else{var f=t.getAttribute('data-ori-f');if(!f)return;oriSet(k,f,t.value)}try{render()}catch(_r){}},true);
-var VIEWS={users:vUsers,trash:vTrash,tasks:vTasks,hrros:vHrRoster,hrappr:vHrAppr,hrrep:vHrReports,hrsv:vEngSurveys,hrgr:vEngGreetings,hras:vEngAssets,hrloan:vLoans,hrgarn:vGarn,hrohs:vOhs,hrsync:vHrSyncPage,pset:vPortalSettings,multiplant:vMultiPlant,home:vHome,wfrep:vWfReports,tmreports:vAttendanceReports,tmmonthly:vTmMonthly,tmleaves:vTmLeaves,tmsettings:vTss,setlists:vSetLists,candview:candViewPage,reqCands:reqCandsView,mpplan:vMpPlan,tmx:(function(){return vTmx()}),efile:vEfile,docs:vDocs,sysaudit:vSystemAudit,masterdata:vMasterData,files:(function(){return vSettings()}),alerts:function(){return vAlertsAll('due')},exec:vExec,dash:vDash,emps:vEmps,orientation:vOrientationEntry,emp:vEmp,empnew:vEmpNew,life:vLifecycle,separate:vSeparation,probationSuccess:vProbationSuccess,clrdash:vClearanceDashboard,clearance:vExitClearance,audit:vAudit,review:vReview,empdq:vEmpDQ,linkaudit:vLinkAudit,org:vOrgChart,att:(function(){return vTmx()}),contracts:vContracts,shift:vShift,leave:vLeaves,lvrecon:vLeaveReconcile,payengine:(function(){return vPayEngine()}),payreview:vPayReview,payexc:vPayExcDashboard,payactions:vPayActions,paytrend:vPayTrend,paycapa:vPayCapa,payslip:vPayslip,appraisal:(function(){PMX.tab='appr';return vPmx()}),hcacDash:vHRAlertCADashboard,unifiedActions:vUnifiedActions,req:function(){STATE.view='home';return vHome()},pay:vPay,rec:vRecMp,cand:vRecCand,pms:vPMS,pmx:(function(){return vPmx()}),train:vTrain,rep:function(){return vWfReports()},dq:function(){return vAlertsAll('dq')}};
+var VIEWS={users:vUsers,trash:vTrash,tasks:vTasks,hrros:vHrRoster,hrjd:vHrJd,hrappr:vHrAppr,hrrep:vHrReports,hrsv:vEngSurveys,hrgr:vEngGreetings,hras:vEngAssets,hrloan:vLoans,hrgarn:vGarn,hrohs:vOhs,hrsync:vHrSyncPage,pset:vPortalSettings,multiplant:vMultiPlant,home:vHome,wfrep:vWfReports,tmreports:vAttendanceReports,tmmonthly:vTmMonthly,tmleaves:vTmLeaves,tmsettings:vTss,setlists:vSetLists,candview:candViewPage,reqCands:reqCandsView,mpplan:vMpPlan,tmx:(function(){return vTmx()}),efile:vEfile,docs:vDocs,sysaudit:vSystemAudit,masterdata:vMasterData,files:(function(){return vSettings()}),alerts:function(){return vAlertsAll('due')},exec:vExec,dash:vDash,emps:vEmps,orientation:vOrientationEntry,emp:vEmp,empnew:vEmpNew,life:vLifecycle,separate:vSeparation,probationSuccess:vProbationSuccess,clrdash:vClearanceDashboard,clearance:vExitClearance,audit:vAudit,review:vReview,empdq:vEmpDQ,linkaudit:vLinkAudit,org:vOrgChart,att:(function(){return vTmx()}),contracts:vContracts,shift:vShift,leave:vLeaves,lvrecon:vLeaveReconcile,payengine:(function(){return vPayEngine()}),payreview:vPayReview,payexc:vPayExcDashboard,payactions:vPayActions,paytrend:vPayTrend,paycapa:vPayCapa,payslip:vPayslip,appraisal:(function(){PMX.tab='appr';return vPmx()}),hcacDash:vHRAlertCADashboard,unifiedActions:vUnifiedActions,req:function(){STATE.view='home';return vHome()},pay:vPay,rec:vRecMp,cand:vRecCand,pms:vPMS,pmx:(function(){return vPmx()}),train:vTrain,rep:function(){return vWfReports()},dq:function(){return vAlertsAll('dq')}};
 /* ---- the employee-portal screens now live inside the screens they belong to: extra tabs on top of Leaves, Attendance, Employees and Recruitment ---- */
 var XT={tab:{}};
 function xtTabs(h){var ok=function(v){try{return typeof roleViewOk==='function'?roleViewOk(v):true}catch(e){return true}},out=[];
@@ -2597,7 +2597,7 @@ var HRA={url:'',code:'',token:'',me:null,rows:null,pending:0,filter:'pending',ms
 var HRA_DEFAULT_URL='https://script.google.com/macros/s/AKfycbz81xT_dJYLPapZXeD3xfyxBs15ZF10ieIauIPhw8l930rgsi0f-KbJXvPqlXSjltG7Uw/exec';
    /* the portal service of Flex PET (the same Apps Script as the employee portal) */
 try{var _su=localStorage.getItem('suite_hra_url')||'';/* nothing saved, or the old retired service link: use the built-in link and save it in the settings */if(!_su||_su.indexOf('AKfycbw47koJWGUOLmqF1aRb7maMA3IRfVQG3bS_vh3fivWn3ImLq2WBl31EcWs-2w_3DRGe7w')>=0){_su=HRA_DEFAULT_URL;localStorage.setItem('suite_hra_url',_su)}HRA.url=_su;HRA.code=localStorage.getItem('suite_hra_code')||''}catch(_hraLs){HRA.url=HRA_DEFAULT_URL}
-var HRA_TYPES={FeedbackReply:['الرد على الشكاوي والمقترحات','Reply to complaints & suggestions'],SurveyResults:['نتائج الاستبيانات والاختبارات','Survey & quiz results'],Leave:['إجازة','Leave'],Permission:['إذن','Permission'],Mission:['مأمورية','Mission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف','Hiring request'],Overtime:['تكليف بعمل إضافي','Overtime assignment'],Action:['إجراء إداري','HR action'],Experience:['خبرة سابقة','Previous experience'],Profile:['تعديل بيانات شخصية','Personal data change'],Roster:['جدول العمل الشهري','Monthly work schedule'],MissionExp:['تسوية مصاريف مأمورية','Mission expense settlement']};
+var HRA_TYPES={FeedbackReply:['الرد على الشكاوي والمقترحات','Reply to complaints & suggestions'],SurveyResults:['نتائج الاستبيانات والاختبارات','Survey & quiz results'],Leave:['إجازة','Leave'],Permission:['إذن','Permission'],Mission:['مأمورية','Mission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف','Hiring request'],Overtime:['تكليف بعمل إضافي','Overtime assignment'],Action:['إجراء إداري','HR action'],Experience:['خبرة سابقة','Previous experience'],Profile:['تعديل بيانات شخصية','Personal data change'],Roster:['جدول العمل الشهري','Monthly work schedule'],MissionExp:['تسوية مصاريف مأمورية','Mission expense settlement'],JobDescEdit:['طلب تعديل التوصيف الوظيفي','Job description edit']};
 /* HR APPROVALS has its own sign-in (code + PIN of the person deciding): its calls pass that session's token as the 3rd argument */
 var HRAP={token:'',me:null,rows:null,pending:0,last:0};
 /* ======================================================================================
@@ -2706,10 +2706,10 @@ var PS_RULES=[
   ['HR_DONE_DAYS','موافقات HR: الطلبات المبتوت فيها تفضل ظاهرة','HR approvals: decided requests stay listed for','يوم','days'],
   ['ROSTER_DEADLINE_DAY','جدول العمل: آخر يوم لإرسال جدول الفترة الجاية (في الشهر اللي قبلها)','Work schedule: last day to send the next period (in the month before it)','يوم','day'],
   ['ROSTER_CLOSE_DAY','جدول العمل: قفل التعديلات (يوم قفل المرتبات في آخر شهر الفترة)','Work schedule: changes close (payroll close day in the period\'s last month)','يوم','day']];
-var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
+var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_201226a';
+var HRA_CODE_EXPECTED='Flex-HRMIS_201226b';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z])$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -2730,7 +2730,7 @@ document.addEventListener('change',function(ev){var t=ev.target;if(!t)return;if(
 /* ----- Portal settings: approval workflow and delegations ----- */
 var PSW={preview:null,deleg:null};
 var PSW_LV={manager:['المدير المباشر','Direct manager'],depthead:['مدير الإدارة','Department head'],hr:['HR (الموافقين)','HR (approvers)'],hrmanager:['مدير HR','HR manager'],plant:['مدير المصنع','Plant manager']};
-var PSW_TYPES={Leave:['الإجازات','Leave'],Permission:['الأذونات','Permissions'],Mission:['المأموريات والتدريب','Missions & training'],MissingPunch:['البصمة المفقودة','Missing punch'],Letter:['خطابات HR','HR letters'],Hiring:['طلبات التوظيف','Hiring requests'],Overtime:['التكليف بعمل إضافي','Overtime assignments'],Action:['الإجراءات الإدارية','HR actions'],Experience:['الخبرة السابقة','Previous experience'],Profile:['تعديل البيانات الشخصية','Personal data changes'],MissionExp:['تسوية مصاريف المأمورية','Mission expense settlements']};
+var PSW_TYPES={Leave:['الإجازات','Leave'],Permission:['الأذونات','Permissions'],Mission:['المأموريات والتدريب','Missions & training'],MissingPunch:['البصمة المفقودة','Missing punch'],Letter:['خطابات HR','HR letters'],Hiring:['طلبات التوظيف','Hiring requests'],Overtime:['التكليف بعمل إضافي','Overtime assignments'],Action:['الإجراءات الإدارية','HR actions'],Experience:['الخبرة السابقة','Previous experience'],Profile:['تعديل البيانات الشخصية','Personal data changes'],MissionExp:['تسوية مصاريف المأمورية','Mission expense settlements'],JobDescEdit:['تعديل التوصيف الوظيفي','Job description edits']};
 var HRS_AR_FIELD={'Department':['الإدارة','Department'],'Section':['القسم','Section'],'Unit':['الوحدة','Unit'],'Position':['الوظيفة','Position'],'Manager (Reports To)':['المدير المباشر (Reports To)','Manager (Reports To)'],'Qualification':['المؤهل','Qualification'],'University':['الجامعة / المعهد','University / institute'],'Specialization':['التخصص','Specialization'],'Nationality':['الجنسية','Nationality']};
 var HRS_AR_WHERE={'Department':'Settings','Section':'Settings','Unit':'Settings','Position':'Settings','Manager (Reports To)':'Settings','Qualification':'Settings'};
 /* an approved personal-data request is applied by itself (Workforce file with a backup first, then the portal data is pushed) */
@@ -5938,12 +5938,12 @@ function navHtml(){
   ];
   var cur=(STATE.view==='emp'||STATE.view==='empdq'||STATE.view==='life'||STATE.view==='separate')?'emps':STATE.view;if(cur==='att')cur='tmx';if(cur==='dq')cur='alerts';if(cur==='rep')cur='wfrep';if(cur==='efile'||cur==='docs')cur='emps';
   /* Employee Portal group (before System & Data): HR approvals, portal reports, push data to the sheet */
-  try{var _pi=secs.map(function(sc){return sc.id}).indexOf('reports');secs.splice(_pi<0?secs.length:_pi,0,{id:'portal',title:L('بوابة الموظف','Employee Portal'),items:[['hrappr',L('موافقات HR','HR Approvals'),'<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /><path d="M12 22a10 10 0 1 0 0-20" /></svg>'],['hrrep',L('تقارير البوابة','Portal Reports'),'<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18" /><rect x="7" y="12" width="3" height="6" /><rect x="12" y="8" width="3" height="10" /><rect x="17" y="5" width="3" height="13" /></svg>'],['hrsync',L('رفع بيانات البوابة','Push Portal Data'),'<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /><path d="m12 17 0-6" /><path d="m9.5 13.5 2.5-2.5 2.5 2.5" /></svg>'],['hrros',L('جداول العمل الشهرية','Monthly Work Schedules'),'<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2" /><path d="M3 9h18M8 2v4M16 2v4M7 13h3M14 13h3M7 17h3" /></svg>'],['hrsv',L('الاستبيانات والاختبارات','Surveys & Quizzes'),'<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" /><rect x="9" y="3" width="6" height="4" rx="1" /><path d="m9 14 2 2 4-4" /></svg>'],['hrgr',L('التهاني والمناسبات','Greetings & Occasions'),'<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12" /><path d="M2 7h20v5H2z" /><path d="M12 22V7" /><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" /><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" /></svg>'],['hras',L('العهد والأصول','Custody & Assets'),'<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2" /><path d="M8 21h8M12 17v4" /></svg>'],['hrloan',L('السلف','Loans'),'<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20" /><path d="M17 6.5C17 4.6 14.8 3.5 12 3.5S7 4.6 7 6.5 9 9.5 12 10.5s5 1.6 5 4S14.8 20.5 12 20.5 7 19.4 7 17.5" /></svg>'],['hrgarn',L('النفقة والديون','Alimony & debts'),'<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18" /><path d="M5 7h14" /><path d="M5 7l-3 7a3 3 0 0 0 6 0z" /><path d="M19 7l-3 7a3 3 0 0 0 6 0z" /></svg>'],['hrohs',L('قسم السلامة','EHS section'),'<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M9 12l2 2 4-4" /></svg>'],['pset',L('إعدادات البوابة','Portal Setup & Settings'),'<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7" /><path d="M4 10V3" /><path d="M12 21v-9" /><path d="M12 8V3" /><path d="M20 21v-5" /><path d="M20 12V3" /><path d="M2 14h4" /><path d="M10 8h4" /><path d="M18 16h4" /></svg>']]})}catch(_hrn){}
+  try{var _pi=secs.map(function(sc){return sc.id}).indexOf('reports');secs.splice(_pi<0?secs.length:_pi,0,{id:'portal',title:L('بوابة الموظف','Employee Portal'),items:[['hrappr',L('موافقات HR','HR Approvals'),'<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /><path d="M12 22a10 10 0 1 0 0-20" /></svg>'],['hrrep',L('تقارير البوابة','Portal Reports'),'<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18" /><rect x="7" y="12" width="3" height="6" /><rect x="12" y="8" width="3" height="10" /><rect x="17" y="5" width="3" height="13" /></svg>'],['hrsync',L('رفع بيانات البوابة','Push Portal Data'),'<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /><path d="m12 17 0-6" /><path d="m9.5 13.5 2.5-2.5 2.5 2.5" /></svg>'],['hrros',L('جداول العمل الشهرية','Monthly Work Schedules'),'<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2" /><path d="M3 9h18M8 2v4M16 2v4M7 13h3M14 13h3M7 17h3" /></svg>'],['hrsv',L('الاستبيانات والاختبارات','Surveys & Quizzes'),'<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" /><rect x="9" y="3" width="6" height="4" rx="1" /><path d="m9 14 2 2 4-4" /></svg>'],['hrgr',L('التهاني والمناسبات','Greetings & Occasions'),'<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12" /><path d="M2 7h20v5H2z" /><path d="M12 22V7" /><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" /><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" /></svg>'],['hras',L('العهد والأصول','Custody & Assets'),'<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2" /><path d="M8 21h8M12 17v4" /></svg>'],['hrloan',L('السلف','Loans'),'<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20" /><path d="M17 6.5C17 4.6 14.8 3.5 12 3.5S7 4.6 7 6.5 9 9.5 12 10.5s5 1.6 5 4S14.8 20.5 12 20.5 7 19.4 7 17.5" /></svg>'],['hrgarn',L('النفقة والديون','Alimony & debts'),'<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18" /><path d="M5 7h14" /><path d="M5 7l-3 7a3 3 0 0 0 6 0z" /><path d="M19 7l-3 7a3 3 0 0 0 6 0z" /></svg>'],['hrohs',L('قسم السلامة','EHS section'),'<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M9 12l2 2 4-4" /></svg>'],['hrjd',L('التوصيف الوظيفي','Job descriptions'),'<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5" /><path d="M9 13h6M9 17h6" /></svg>'],['pset',L('إعدادات البوابة','Portal Setup & Settings'),'<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7" /><path d="M4 10V3" /><path d="M12 21v-9" /><path d="M12 8V3" /><path d="M20 21v-5" /><path d="M20 12V3" /><path d="M2 14h4" /><path d="M10 8h4" /><path d="M18 16h4" /></svg>']]})}catch(_hrn){}
   secs.forEach(function(sc){sc.items.forEach(function(it){var o=NAV_ICON_OVERRIDE[it[0]];if(o)it[2]=o})});
   /* the Employee Portal group is spread over the groups it belongs to; each moved icon carries a small blue "Portal" tag (it[3]).
      The EHS icon is not in the menu: it is opened from "Users & permissions" (kept in System & Data, hidden, so breadcrumbs and permissions still work). */
   try{var _pg=secs.filter(function(x){return x.id==='portal'})[0];if(_pg){
-    var _pm={hrloan:'payroll',hrgarn:'payroll',hrros:'timepay',hrsv:'development',hrgr:'people',hras:'people',hrappr:'people',hrrep:'hrtools',hrsync:'reports',pset:'reports',hrohs:'reports'};
+    var _pm={hrloan:'payroll',hrgarn:'payroll',hrros:'timepay',hrsv:'development',hrgr:'people',hras:'people',hrappr:'people',hrjd:'people',hrrep:'hrtools',hrsync:'reports',pset:'reports',hrohs:'reports'};
     _pg.items.forEach(function(it){if(it[0]==='hrrep'||it[0]==='hrros')return;var t=secs.filter(function(x){return x.id===(_pm[it[0]]||'reports')})[0]||secs[secs.length-1];if(it[0]==='hrohs')it[4]='hide';t.items.push(it)});
     secs.splice(secs.indexOf(_pg),1)}}catch(_pg2){}try{var _rg=secs.filter(function(x){return x.id==='reports'})[0],_hg=secs.filter(function(x){return x.id==='hrtools'})[0]||_rg;if(_hg&&!_hg.items.some(function(i){return i[0]==='tasks'})){var _ai=_hg.items.map(function(i){return i[0]}).indexOf('alerts');_hg.items.splice(_ai<0?_hg.items.length:_ai+1,0,['tasks',L('مهامي','My tasks'),'<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>']);}if(_rg&&!_rg.items.some(function(i){return i[0]==='trash'}))_rg.items.push(['trash',L('سلة المحذوفات','Recycle bin'),'<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></svg>'])}catch(_tr){}try{var _tp=secs.filter(function(x){return x.id==='timepay'})[0];if(_tp&&!_tp.items.some(function(i){return i[0]==='mpunch'}))_tp.items.push(['mpunch',L('بصمة الموبايل','Mobile clock-in'),'<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 14s3-2.6 3-5a3 3 0 0 0-6 0c0 2.4 3 5 3 5z"/><path d="M11 18h2"/></svg>'])}catch(_mp){}try{secs=roleFilterSecs(secs)}catch(_rf){}try{secs=navOrderApply(secs)}catch(_no){}NAV_SECS_LAST=secs;return secs.map(function(sc){
     var open=NAV_OPEN_GROUP===sc.id;
@@ -6524,7 +6524,7 @@ document.addEventListener('click',function(ev){var el=ev.target.closest&&ev.targ
 });
 
 /* ===== Phase 4: HR app roles (from the portal service), write-lock messages, scheduled alerts settings ===== */
-var ROLE_VIEWS={pay:['payengine','payslip','pay','payreview','payexc','payactions','paytrend','paycapa'],tm:['tmx','att','leave','lvrecon','tmsettings','tmmonthly','tmleaves','shift','tmreports'],pms:['pmx','pms','train','appraisal'],rec:['rec','cand','candview','reqCands','mpplan','multiplant','org'],portal:['hrappr','hrrep','hrsync','hrros','hrsv','hrgr','hras','hrloan','hrgarn','hrohs','pset'],sys:['masterdata','setlists','linkaudit','sysaudit']};
+var ROLE_VIEWS={pay:['payengine','payslip','pay','payreview','payexc','payactions','paytrend','paycapa'],tm:['tmx','att','leave','lvrecon','tmsettings','tmmonthly','tmleaves','shift','tmreports'],pms:['pmx','pms','train','appraisal'],rec:['rec','cand','candview','reqCands','mpplan','multiplant','org'],portal:['hrappr','hrrep','hrsync','hrros','hrsv','hrgr','hras','hrloan','hrgarn','hrohs','hrjd','pset'],sys:['masterdata','setlists','linkaudit','sysaudit']};
 var ROLE_DENY={rec:['pay','tm','pms','portal','sys'],pay:['pms','rec','portal','sys'],tm:['pay','pms','rec','portal','sys'],pms:['pay','tm','rec','portal','sys'],plant:['pay','tm','pms','portal','sys'],view:['pay','portal','sys'],hrm:[],admin:[]};
 /* removed: old roleNow */
 /* removed: old roleKey */
@@ -16726,6 +16726,461 @@ function payGarnBanner(s){var ym=payLoanMonth(s);if(!ym)return '';
   if(PAY_GARN.busy||(PAY_GARN.m===ym&&!PAY_GARN.err))return '<div class="note" style="margin-top:8px">'+L('بحمّل النفقة والديون…','Loading alimony and debts…')+'</div>';
   return '<div style="margin-top:8px;padding:10px 14px;border-radius:10px;font-size:13px;background:#FDECEA;color:#B71C1C">'+L('النفقة والديون ما اتحمّلتش، والرواتب دلوقتي محسوبة من غيرها: ','Alimony and debts were NOT loaded, payroll is currently calculated without them: ')+esc(PAY_GARN.err||'')+'</div>'}
 /* ---- HR screen: alimony and debts ---- */
+/* ---- Job description content engine (draft generator) ---- */
+/* ---------- job description engine: builds a bilingual draft from the position's department, title, grade and reporting line ---------- */
+var JDG = {};
+/* every text is 'Arabic§English' */
+JDG.K = {
+  hr: { site: 'office', field: 'إدارة الأعمال أو الموارد البشرية أو ما يعادلها§business administration, human resources or similar',
+    cert: 'الإلمام بقانون العمل المصري والتأمينات الاجتماعية، وشهادة مهنية في الموارد البشرية مفضلة§Knowledge of Egyptian labor and social insurance law; a professional HR certificate is preferred',
+    pur: 'أنشطة الموارد البشرية (الاستقطاب وعلاقات العاملين والمرتبات والتدريب والالتزام بقانون العمل المصري)§human resources activities (recruitment, employee relations, payroll, training and compliance with Egyptian labor law)',
+    core: ['تحديث ملفات العاملين وسجلاتهم والمحافظة على سريتها§Maintain employee files and records and keep them confidential',
+      'متابعة الحضور والانصراف والإجازات والأذونات وتسجيلها في النظام§Follow up attendance, leave and permissions and record them in the system',
+      'تجهيز المستندات والخطابات والعقود وفق النماذج المعتمدة§Prepare documents, letters and contracts using the approved templates',
+      'الرد على استفسارات العاملين وإحالة الحالات الخارجة عن الصلاحية للمسؤول§Answer employee queries and refer cases outside the authority to the responsible person',
+      'تنفيذ إجراءات التعيين والنقل وإنهاء الخدمة وإخلاء الطرف§Carry out hiring, transfer, termination and clearance procedures'],
+    pro: ['تنفيذ خطط الاستقطاب والاختيار والتعيين وإعداد العروض الوظيفية§Execute recruitment, selection and hiring plans and prepare job offers',
+      'إعداد مدخلات المرتبات والحوافز والخصومات ومراجعة نتائجها قبل الصرف§Prepare payroll, incentive and deduction inputs and review results before payment',
+      'إدارة دورة تقييم الأداء والتدريب وتحليل الاحتياجات التدريبية§Run the performance appraisal and training cycle and analyze training needs',
+      'معالجة الشكاوى والمخالفات والإجراءات التأديبية وفق اللائحة والقانون§Handle complaints, violations and disciplinary actions according to the policy and the law',
+      'إعداد تقارير شهرية عن العمالة والدوران والغياب والتكلفة§Prepare monthly reports on headcount, turnover, absence and cost'],
+    mgmt: ['وضع استراتيجية وخطة الموارد البشرية السنوية وموازنتها§Set the HR strategy, the annual HR plan and its budget',
+      'إعداد وتحديث الهيكل التنظيمي والتوصيف الوظيفي ونظام الدرجات والأجور§Maintain the organization structure, job descriptions and the grading and pay system',
+      'ضمان الالتزام بقانون العمل واللوائح الداخلية وإدارة العلاقات مع الجهات الرسمية§Ensure compliance with labor law and internal regulations and manage relations with official bodies',
+      'قيادة فريق الموارد البشرية وتطوير أدائه وعرض مؤشرات الإدارة على الإدارة العليا§Lead and develop the HR team and report HR indicators to senior management'],
+    kpi: ['نسبة الالتزام بمواعيد صرف المرتبات§Payroll on-time rate', 'متوسط زمن شغل الوظائف الشاغرة§Average time to fill vacancies', 'معدل دوران العمالة§Employee turnover rate', 'نسبة إتمام خطة التدريب§Training plan completion', 'دقة بيانات العاملين§Employee data accuracy'],
+    skills: ['معرفة بقانون العمل والتأمينات§Labor and social insurance law knowledge', 'إتقان Excel وأنظمة الموارد البشرية§Excel and HR systems proficiency', 'مهارات المقابلات والتفاوض§Interviewing and negotiation skills'],
+    rel: ['جميع الإدارات والمصانع§All departments and plants'], ext: ['التأمينات الاجتماعية ومكتب العمل والبنوك وشركات التدريب§Social insurance, labor office, banks and training providers'] },
+  fin: { site: 'office', field: 'المحاسبة أو المالية أو التجارة§accounting, finance or commerce',
+    cert: 'الإلمام بمعايير المحاسبة المصرية وقوانين الضرائب، وشهادة ACCA أو CMA مفضلة§Knowledge of Egyptian accounting standards and tax law; ACCA or CMA is preferred',
+    pur: 'الأنشطة المالية والمحاسبية (القيود والمدفوعات والتحصيل والتقارير والموازنات)§financial and accounting activities (journals, payments, collections, reporting and budgets)',
+    core: ['تسجيل القيود المحاسبية وترحيلها وفق المستندات المؤيدة§Record and post accounting entries supported by documents',
+      'مراجعة المستندات والفواتير واستيفاء الاعتمادات قبل الصرف§Check documents and invoices and obtain approvals before payment',
+      'متابعة الحسابات البنكية والخزينة وتسوية الأرصدة§Follow up bank and cash accounts and reconcile balances',
+      'حفظ المستندات والسجلات المالية وفق نظام الأرشفة§File financial documents and records per the archiving system'],
+    pro: ['إعداد التقارير المالية الشهرية وتحليل الانحرافات§Prepare monthly financial reports and analyze variances',
+      'متابعة حسابات الموردين والعملاء وتحصيل المستحقات§Follow up supplier and customer accounts and collect receivables',
+      'حساب تكلفة المنتجات والمخزون وتحليلها§Calculate and analyze product and inventory costs',
+      'إعداد الإقرارات الضريبية والتأمينية بالتنسيق مع الجهات المختصة§Prepare tax and insurance returns in coordination with the authorities',
+      'دعم عمليات المراجعة الداخلية والخارجية بالمستندات والتوضيحات§Support internal and external audits with documents and explanations'],
+    mgmt: ['إعداد الموازنة التقديرية ومتابعة تنفيذها§Prepare the annual budget and follow its execution',
+      'إدارة التدفقات النقدية والسيولة والعلاقات مع البنوك§Manage cash flow, liquidity and bank relations',
+      'ضمان سلامة الضوابط الداخلية والالتزام بالمعايير والضرائب§Ensure sound internal controls and compliance with standards and taxes',
+      'عرض النتائج المالية على الإدارة العليا وقيادة فريق الإدارة المالية§Present financial results to senior management and lead the finance team'],
+    kpi: ['إقفال الشهر في الموعد المحدد§Month-end close on time', 'دقة القيود والتسويات§Accuracy of entries and reconciliations', 'نسبة التحصيل في الموعد§On-time collection rate', 'الالتزام بالموازنة§Budget adherence', 'عدد ملاحظات المراجعة§Number of audit findings'],
+    skills: ['إتقان Excel ونظم ERP المحاسبية§Excel and ERP accounting proficiency', 'الدقة والتحليل الرقمي§Accuracy and numerical analysis', 'معرفة بمعايير المحاسبة والضرائب§Knowledge of accounting and tax standards'],
+    rel: ['المشتريات والمخازن والموارد البشرية والإنتاج§Procurement, warehouses, HR and production'], ext: ['البنوك ومصلحة الضرائب والمراجع الخارجي والموردون§Banks, tax authority, external auditor and suppliers'] },
+  proc: { site: 'office', field: 'التجارة أو الهندسة أو إدارة الأعمال§commerce, engineering or business administration',
+    cert: 'الإلمام بإجراءات الاستيراد والتخليص، وشهادة CIPS مفضلة§Knowledge of import and customs procedures; CIPS is preferred',
+    pur: 'عمليات الشراء والتوريد (طلبات الشراء والموردون والتفاوض والمتابعة)§purchasing and sourcing (purchase requests, suppliers, negotiation and follow-up)',
+    core: ['استلام طلبات الشراء ومراجعة بياناتها ومواصفاتها§Receive purchase requests and check their data and specifications',
+      'طلب عروض الأسعار من الموردين المعتمدين وتجميعها§Request quotations from approved suppliers and compile them',
+      'إصدار أوامر الشراء ومتابعة مواعيد التوريد§Issue purchase orders and follow delivery dates',
+      'حفظ ملفات الموردين والعقود وسجلات المشتريات§Keep supplier files, contracts and purchasing records'],
+    pro: ['المقارنة الفنية والمالية للعروض والتفاوض على السعر وشروط الدفع§Compare offers technically and financially and negotiate price and payment terms',
+      'تقييم الموردين دوريًا ومتابعة الجودة والالتزام بالمواعيد§Evaluate suppliers periodically on quality and delivery',
+      'متابعة الشحنات والإفراج الجمركي بالتنسيق مع المخلص§Follow shipments and customs release with the clearing agent',
+      'تحليل الأسعار والسوق وتقديم بدائل لخفض التكلفة§Analyze prices and the market and propose cost-saving alternatives'],
+    mgmt: ['وضع استراتيجية الشراء وخطة التوريد السنوية§Set the sourcing strategy and annual supply plan',
+      'تطوير قاعدة الموردين المعتمدين وإبرام العقود السنوية§Develop the approved supplier base and conclude annual contracts',
+      'ضمان الالتزام بسياسة الشراء والصلاحيات المالية§Ensure compliance with the purchasing policy and financial authorities',
+      'قيادة فريق المشتريات ومتابعة مؤشرات الأداء والتكلفة§Lead the procurement team and follow performance and cost indicators'],
+    kpi: ['وفر التكلفة المحقق§Cost savings achieved', 'نسبة التوريد في الموعد§On-time delivery rate', 'زمن دورة أمر الشراء§Purchase order cycle time', 'نسبة الموردين المعتمدين المقيَّمين§Share of approved suppliers evaluated'],
+    skills: ['التفاوض والتحليل التجاري§Negotiation and commercial analysis', 'معرفة بالمواد الخام والمستلزمات الصناعية§Knowledge of raw and industrial materials', 'إتقان Excel ونظم ERP§Excel and ERP proficiency'],
+    rel: ['المخازن والمالية والإنتاج والصيانة والجودة§Warehouses, finance, production, maintenance and quality'], ext: ['الموردون وشركات الشحن والتخليص§Suppliers, freight and clearing companies'] },
+  whs: { site: 'plant', field: 'التجارة أو الهندسة أو اللوجستيات§commerce, engineering or logistics',
+    cert: 'رخصة تشغيل الرافعة الشوكية للوظائف المعنية، والتدريب على المناولة الآمنة§Forklift license where applicable and safe-handling training',
+    pur: 'عمليات المخازن واللوجستيات (الاستلام والتخزين والصرف والشحن وسلامة المخزون)§warehouse and logistics operations (receiving, storing, issuing, shipping and inventory integrity)',
+    core: ['استلام الخامات والمنتجات ومطابقتها بالمستندات وفحصها ظاهريًا§Receive materials and products, match them to documents and inspect them visually',
+      'تخزين الأصناف في الأماكن المخصصة وفق نظام الوارد أولًا يصرف أولًا§Store items in designated locations following FIFO',
+      'صرف الأصناف بموجب أذون معتمدة وتسجيل الحركة فورًا§Issue items against approved requests and record each movement immediately',
+      'المحافظة على نظافة المخزن وترتيبه وسلامة المنصات والتغليف§Keep the warehouse clean, orderly and pallets and packaging intact',
+      'المشاركة في الجرد الدوري ومعالجة فروق المخزون§Take part in periodic counts and resolve stock differences'],
+    pro: ['تحديث أرصدة المخزون في النظام وضمان مطابقتها للواقع§Update stock balances in the system and keep them equal to the physical stock',
+      'تنسيق الشحن وتجهيز المستندات وتحميل الشاحنات والتحقق من الكميات§Coordinate shipping, prepare documents, load trucks and verify quantities',
+      'تتبع الدفعات وضمان إمكانية التتبع من المورد حتى العميل§Track batches and ensure traceability from supplier to customer',
+      'إعداد تقارير الأصناف الراكدة وحدود الطلب الدنيا والتالف§Report slow-moving items, minimum stock levels and damaged goods'],
+    mgmt: ['تخطيط سعة التخزين وتصميم مسارات الحركة داخل المخازن§Plan storage capacity and design material flow inside the warehouses',
+      'ضمان دقة المخزون ونتائج الجرد والالتزام بالسياسات§Ensure inventory accuracy, count results and policy compliance',
+      'إدارة تعاقدات النقل واللوجستيات ومتابعة تكلفتها§Manage transport and logistics contracts and their cost',
+      'قيادة فريق المخازن وتأمين سلامة التشغيل ومعدات المناولة§Lead the warehouse team and ensure safe operation of handling equipment'],
+    kpi: ['دقة المخزون§Inventory accuracy', 'الالتزام بمواعيد الشحن§On-time shipping rate', 'نسبة التالف والفاقد§Damage and loss rate', 'زمن الاستلام والصرف§Receiving and issuing time', 'عدد حوادث المناولة§Handling incidents'],
+    skills: ['تشغيل معدات المناولة بأمان§Safe operation of handling equipment', 'استخدام نظام المخازن (ERP/WMS)§Use of the inventory system (ERP/WMS)', 'الدقة والتنظيم§Accuracy and organization'],
+    rel: ['الإنتاج والمشتريات والجودة والمبيعات والمالية§Production, procurement, quality, sales and finance'], ext: ['الموردون وشركات النقل والعملاء§Suppliers, carriers and customers'] },
+  prod: { site: 'plant', field: 'الهندسة الكيميائية أو الميكانيكية أو الصناعية أو كلية العلوم§chemical, mechanical or industrial engineering, or science',
+    cert: 'التدريب على ممارسات التصنيع الجيد GMP وسلامة العمليات، والإلمام بصناعة البوليمر وتعبئة الأغذية§GMP and process-safety training; knowledge of polymer and food-packaging manufacturing',
+    pur: 'عمليات إنتاج البولي إيثيلين تيريفثاليت PET (تشغيل الخطوط وضبط العمليات وتحقيق الإنتاج بالجودة المطلوبة)§PET production operations (running lines, controlling the process and meeting output at the required quality)',
+    core: ['تشغيل الماكينات والخطوط وفق تعليمات التشغيل وخطة الإنتاج§Operate machines and lines according to operating instructions and the production plan',
+      'مراقبة معاملات التشغيل (درجات الحرارة والضغوط والسرعات) وتسجيلها في المواعيد§Monitor and record process parameters (temperatures, pressures, speeds) on schedule',
+      'سحب العينات وإجراء الفحوص الأولية وإبلاغ الجودة عند أي انحراف§Take samples, run basic checks and inform quality of any deviation',
+      'تنفيذ التشغيل والإيقاف والتغيير بين الدرجات بأمان وبدون هدر§Perform start-up, shut-down and grade changes safely and with minimum waste',
+      'المحافظة على نظافة موقع العمل والمعدات وتسليم الوردية بتقرير واضح§Keep the work area and equipment clean and hand over the shift with a clear report'],
+    pro: ['تحليل أسباب التوقف والفاقد واقتراح إجراءات تصحيحية ووقائية§Analyze causes of stoppages and scrap and propose corrective and preventive actions',
+      'ضبط معاملات العملية لتحسين الإنتاجية والجودة واستهلاك الطاقة§Tune process parameters to improve productivity, quality and energy use',
+      'إعداد تقارير الإنتاج والكفاءة الإجمالية للمعدات OEE§Prepare production and OEE reports',
+      'التنسيق مع الصيانة والجودة لحل أعطال العملية وتنفيذ الأوامر§Coordinate with maintenance and quality to resolve process problems and execute work orders',
+      'تدريب المشغلين على إجراءات التشغيل وتتبع الدفعات§Train operators on operating procedures and batch traceability'],
+    mgmt: ['تحقيق خطة الإنتاج الشهرية والسنوية بالجودة والتكلفة المستهدفة§Achieve the monthly and annual production plan at target quality and cost',
+      'تحسين الكفاءة وتقليل الفاقد وخفض تكلفة التحويل§Improve efficiency, reduce scrap and lower conversion cost',
+      'إعداد جداول الورديات والعمالة وتنمية مهارات الفريق§Prepare shift and manpower schedules and develop the team skills',
+      'ضمان التزام الإدارة بالسلامة والجودة وسلامة الغذاء وإدارة التغيير§Ensure the department complies with safety, quality and food safety and manage change'],
+    kpi: ['الإنتاج الفعلي مقابل الخطة§Actual output vs plan', 'الكفاءة الإجمالية للمعدات OEE§Overall equipment effectiveness (OEE)', 'نسبة الفاقد والمرتجع§Scrap and reject rate', 'استهلاك الطاقة لكل طن§Energy use per ton', 'حوادث العمل والالتزام بالسلامة§Safety incidents and compliance'],
+    skills: ['فهم عمليات التصنيع ومعاملات التشغيل§Understanding of manufacturing processes and parameters', 'حل المشكلات وتحليل الأسباب الجذرية§Problem solving and root-cause analysis', 'الالتزام بالإجراءات والسلامة§Discipline in procedures and safety'],
+    rel: ['الصيانة والجودة والمخازن والتخطيط والسلامة§Maintenance, quality, warehouses, planning and safety'], ext: ['مندوبو الموردين والمقاولون عند الحاجة§Vendor representatives and contractors when needed'] },
+  qual: { site: 'plant', field: 'العلوم أو الكيمياء أو الهندسة§science, chemistry or engineering',
+    cert: 'التدريب على FSSC 22000 وHACCP والمراجعة الداخلية، والإلمام بطرق الفحص المعملي للبوليمر§FSSC 22000, HACCP and internal-auditor training; knowledge of polymer laboratory testing',
+    pur: 'ضمان جودة المنتج وسلامة الغذاء (الفحص والمعايرة والمراجعة والتعامل مع الشكاوى)§product quality and food safety assurance (testing, calibration, auditing and complaint handling)',
+    core: ['سحب العينات من الخامات والمنتج تحت التشغيل والمنتج النهائي وفق خطة الفحص§Sample raw materials, in-process and finished product per the inspection plan',
+      'إجراء الفحوص والاختبارات المعملية وتسجيل نتائجها بدقة§Run laboratory tests and record results accurately',
+      'مقارنة النتائج بالمواصفات وإبلاغ الإنتاج فورًا عند أي انحراف§Compare results with specifications and inform production immediately of any deviation',
+      'المحافظة على نظافة المعمل ونظام المعايرة وصلاحية الكواشف والعينات§Keep the lab clean, instruments calibrated and reagents and samples valid'],
+    pro: ['إصدار شهادات الجودة والإفراج أو حجز الدفعات غير المطابقة§Issue quality certificates and release or hold non-conforming batches',
+      'تحليل نتائج الجودة بالأدوات الإحصائية ومتابعة الاتجاهات§Analyze quality data with statistical tools and follow trends',
+      'التحقيق في الشكاوى وعدم المطابقة وإعداد الإجراءات التصحيحية والوقائية§Investigate complaints and non-conformities and prepare corrective and preventive actions',
+      'تنفيذ المراجعات الداخلية وبرنامج التحقق من الموردين§Carry out internal audits and the supplier verification program',
+      'تحديث الوثائق والسجلات وضمان إمكانية تتبع الدفعات§Maintain documents and records and ensure batch traceability'],
+    mgmt: ['وضع وتطبيق نظام إدارة الجودة وسلامة الغذاء FSSC 22000 وHACCP§Establish and maintain the quality and food safety system (FSSC 22000, HACCP)',
+      'إدارة المراجعات الخارجية ومراجعة العملاء وإغلاق ملاحظاتها§Manage external and customer audits and close their findings',
+      'تحديد مواصفات المنتج والخامات وخطط الفحص مع الإدارات المعنية§Define product and material specifications and inspection plans with the departments',
+      'قيادة فريق الجودة وعرض مؤشرات الجودة على الإدارة العليا§Lead the quality team and report quality indicators to senior management'],
+    kpi: ['نسبة المنتج المطابق من أول مرة§First-pass conforming product rate', 'عدد شكاوى العملاء§Number of customer complaints', 'زمن إغلاق الإجراءات التصحيحية§Corrective action closing time', 'نتائج المراجعات الداخلية والخارجية§Internal and external audit results', 'الالتزام بمواعيد المعايرة§Calibration schedule compliance'],
+    skills: ['معرفة طرق الفحص والمواصفات§Knowledge of test methods and specifications', 'الأدوات الإحصائية وتحليل الأسباب§Statistical tools and root-cause analysis', 'الدقة وكتابة التقارير الفنية§Accuracy and technical reporting'],
+    rel: ['الإنتاج والمخازن والمشتريات والصيانة والمبيعات§Production, warehouses, procurement, maintenance and sales'], ext: ['العملاء وجهات المنح والمراجعة والمعامل الخارجية§Customers, certification and audit bodies and external labs'] },
+  maint: { site: 'plant', field: 'الهندسة الميكانيكية أو الكهربائية أو الميكاترونيكس أو التدريب المهني§mechanical, electrical or mechatronics engineering, or vocational training',
+    cert: 'التدريب على إجراءات القفل والعزل LOTO والعمل على المرتفعات والأماكن المحصورة§LOTO, working-at-height and confined-space training',
+    pur: 'صيانة المعدات والمرافق (الوقائية والتصحيحية وقطع الغيار وتقليل التوقفات)§equipment and utilities maintenance (preventive, corrective, spare parts and downtime reduction)',
+    core: ['تنفيذ أوامر الصيانة الوقائية والتصحيحية وفق الجدول والتعليمات§Carry out preventive and corrective work orders per schedule and instructions',
+      'تشخيص الأعطال وإصلاحها وإعادة المعدة للتشغيل بأمان§Diagnose and repair faults and return equipment to service safely',
+      'تطبيق إجراءات القفل والعزل وتصاريح العمل قبل أي تدخل§Apply lock-out/tag-out and work permits before any intervention',
+      'تسجيل الأعمال المنفذة وقطع الغيار المستخدمة والأعطال المتكررة§Record work done, spare parts used and recurring faults',
+      'المحافظة على العدد والأدوات ونظافة الورشة§Look after tools and keep the workshop clean'],
+    pro: ['إعداد خطط الصيانة الوقائية وضبط فتراتها وفق حالة المعدات§Prepare preventive maintenance plans and set intervals by equipment condition',
+      'تحليل الأعطال المتكررة وتنفيذ الإجراءات التحسينية§Analyze repeated failures and implement improvements',
+      'تحديد احتياجات قطع الغيار ومتابعة توفيرها بالتنسيق مع المشتريات§Define spare-parts needs and follow supply with procurement',
+      'قياس مؤشرات التوقف والاعتمادية MTBF وMTTR§Measure downtime and reliability indicators (MTBF, MTTR)',
+      'الإشراف على أعمال المقاولين ومراجعة جودة التنفيذ§Supervise contractor work and check its quality'],
+    mgmt: ['وضع استراتيجية الصيانة وموازنتها وخطط الإيقاف الشامل§Set the maintenance strategy, its budget and the shutdown plans',
+      'ضمان جاهزية المعدات والمرافق وتقليل التوقفات غير المخططة§Ensure equipment and utility availability and reduce unplanned downtime',
+      'إدارة المخزون الاستراتيجي لقطع الغيار وعقود الصيانة§Manage strategic spare-parts stock and maintenance contracts',
+      'قيادة فريق الصيانة وتنمية مهاراته وضمان الالتزام بالسلامة§Lead the maintenance team, develop its skills and ensure safety compliance'],
+    kpi: ['نسبة التوقف غير المخطط§Unplanned downtime rate', 'الالتزام بخطة الصيانة الوقائية§Preventive maintenance plan compliance', 'متوسط زمن الإصلاح MTTR§Mean time to repair (MTTR)', 'تكلفة الصيانة مقابل الموازنة§Maintenance cost vs budget', 'حوادث العمل§Work incidents'],
+    skills: ['المعرفة الفنية بالمعدات والأنظمة الكهربائية والميكانيكية§Technical knowledge of mechanical and electrical equipment', 'قراءة الرسومات والكتالوجات§Reading drawings and catalogs', 'تشخيص الأعطال§Fault diagnosis'],
+    rel: ['الإنتاج والمخازن والمشتريات والسلامة§Production, warehouses, procurement and safety'], ext: ['مقاولو الصيانة وموردو قطع الغيار§Maintenance contractors and spare-part suppliers'] },
+  eng: { site: 'office', field: 'الهندسة§engineering',
+    cert: 'الإلمام ببرامج التصميم وإدارة المشروعات، وشهادة PMP مفضلة§Knowledge of design tools and project management; PMP is preferred',
+    pur: 'الأعمال الهندسية والمشروعات (التصميم والتنفيذ والتحسين المستمر للعمليات والمعدات)§engineering and projects (design, execution and continuous improvement of processes and equipment)',
+    core: ['تجهيز الرسومات والمستندات الفنية وتحديثها§Prepare and update drawings and technical documents', 'متابعة التنفيذ في الموقع وتسجيل التقدم§Follow up site execution and record progress', 'جمع القياسات والبيانات الفنية المطلوبة للدراسات§Collect measurements and technical data for studies'],
+    pro: ['إعداد الدراسات الفنية والتكلفة التقديرية للمشروعات والتحسينات§Prepare technical studies and cost estimates for projects and improvements', 'إعداد مواصفات المعدات والمواد وتقييم العروض الفنية§Prepare equipment and material specifications and evaluate technical offers', 'إدارة تنفيذ المشروعات وفق الجدول والتكلفة والجودة§Manage project execution to schedule, cost and quality', 'اقتراح وتنفيذ مشروعات خفض الفاقد والطاقة وزيادة الطاقة الإنتاجية§Propose and implement projects that cut scrap and energy and raise capacity'],
+    mgmt: ['وضع خطة المشروعات الرأسمالية وموازنتها§Set the capital projects plan and its budget', 'اعتماد التصميمات والمواصفات وإدارة المقاولين والموردين§Approve designs and specifications and manage contractors and suppliers', 'ضمان تطبيق معايير السلامة وإدارة التغيير في المشروعات§Ensure safety standards and change management in projects', 'قيادة فريق الهندسة ومتابعة مؤشرات المشروعات§Lead the engineering team and follow project indicators'],
+    kpi: ['إنجاز المشروعات في الموعد§Projects delivered on time', 'الالتزام بالموازنة§Budget adherence', 'الوفر المحقق من المشروعات§Savings achieved by projects', 'جودة التنفيذ وعدد الملاحظات§Execution quality and punch items'],
+    skills: ['التصميم الهندسي والرسم§Engineering design and drafting', 'إدارة المشروعات§Project management', 'التحليل الفني والتكلفة§Technical and cost analysis'],
+    rel: ['الإنتاج والصيانة والمشتريات والمالية§Production, maintenance, procurement and finance'], ext: ['المقاولون والاستشاريون والموردون§Contractors, consultants and suppliers'] },
+  hse: { site: 'plant', field: 'الهندسة أو العلوم أو السلامة والصحة المهنية§engineering, science or occupational health and safety',
+    cert: 'شهادة NEBOSH أو IOSH أو ما يعادلها، والتدريب على مكافحة الحريق والإسعافات الأولية§NEBOSH, IOSH or equivalent; fire-fighting and first-aid training',
+    pur: 'السلامة والصحة المهنية والبيئة (تقييم المخاطر والوقاية والاستجابة للطوارئ والالتزام القانوني)§occupational health, safety and environment (risk assessment, prevention, emergency response and legal compliance)',
+    core: ['المرور الميداني اليومي على مواقع العمل ورصد المخالفات وأعمال الخطر§Carry out daily site rounds and spot violations and unsafe acts', 'متابعة استخدام معدات الوقاية الشخصية وتوزيعها وصلاحيتها§Follow use, issue and condition of personal protective equipment', 'فحص طفايات الحريق ومعدات الطوارئ وسجلاتها§Inspect fire extinguishers and emergency equipment and their records', 'تسجيل الحوادث والحوادث الوشيكة وإبلاغها§Record and report incidents and near-misses'],
+    pro: ['إعداد تقييمات المخاطر ومتابعة تنفيذ إجراءات التحكم§Prepare risk assessments and follow implementation of controls', 'التحقيق في الحوادث وتحديد الأسباب الجذرية والإجراءات التصحيحية§Investigate incidents, find root causes and set corrective actions', 'إصدار تصاريح العمل الساخن والأماكن المحصورة ومراجعتها§Issue and review hot-work and confined-space permits', 'تنفيذ برامج التوعية والتدريب وتمارين الإخلاء§Run awareness and training programs and evacuation drills', 'متابعة الالتزام البيئي (المخلفات والانبعاثات والصرف)§Follow environmental compliance (waste, emissions and discharge)'],
+    mgmt: ['وضع نظام إدارة السلامة والصحة المهنية والبيئة وخطط الطوارئ§Establish the HSE management system and emergency plans', 'ضمان الالتزام بالتشريعات والاشتراطات وتراخيص الجهات الرسمية§Ensure compliance with legislation, requirements and official licenses', 'عرض مؤشرات السلامة على الإدارة العليا وقيادة لجنة السلامة§Report safety indicators to senior management and lead the safety committee', 'قيادة فريق السلامة وتنمية ثقافة السلامة§Lead the HSE team and build the safety culture'],
+    kpi: ['معدل تكرار الإصابات§Injury frequency rate', 'عدد الحوادث الوشيكة المُبلَّغ عنها§Near-misses reported', 'نسبة إغلاق إجراءات السلامة في موعدها§Safety actions closed on time', 'نسبة إتمام التدريب والتمارين§Training and drill completion', 'الالتزام البيئي§Environmental compliance'],
+    skills: ['معرفة تشريعات السلامة والبيئة§Knowledge of safety and environmental legislation', 'تقييم المخاطر وتحليل الحوادث§Risk assessment and incident analysis', 'مهارات التوعية والإقناع§Awareness and influencing skills'],
+    rel: ['الإنتاج والصيانة والمخازن والموارد البشرية§Production, maintenance, warehouses and HR'], ext: ['الدفاع المدني ووزارة العمل وجهاز شؤون البيئة والمقاولون§Civil defense, ministry of labor, environment agency and contractors'] },
+  it: { site: 'office', field: 'علوم الحاسب أو نظم المعلومات أو الهندسة§computer science, information systems or engineering',
+    cert: 'شهادات الشبكات أو الأنظمة أو أمن المعلومات (CCNA أو Microsoft أو ما يعادلها)§Networking, systems or information security certificates (CCNA, Microsoft or equivalent)',
+    pur: 'تقنية المعلومات (الأنظمة والشبكات والدعم الفني وأمن المعلومات والنسخ الاحتياطي)§information technology (systems, networks, user support, information security and backups)',
+    core: ['تقديم الدعم الفني للمستخدمين وحل الأعطال وفق أولوياتها§Provide user support and resolve incidents by priority', 'صيانة أجهزة الحاسب والطابعات وملحقاتها وتسجيل العهدة§Maintain computers, printers and accessories and record custody', 'إنشاء الحسابات وإدارة الصلاحيات وفق الطلبات المعتمدة§Create accounts and manage access per approved requests', 'تنفيذ النسخ الاحتياطي ومتابعة نجاحه§Run backups and verify they succeed'],
+    pro: ['إدارة الشبكات والخوادم والأنظمة وضمان توافرها§Administer networks, servers and systems and ensure availability', 'دعم وتهيئة أنظمة ERP والتقارير وتحسينها مع المستخدمين§Support and configure ERP and reports and improve them with users', 'تطبيق سياسات أمن المعلومات وحماية البيانات§Apply information security and data protection policies', 'توثيق الأنظمة والتغييرات وخطة التعافي من الكوارث§Document systems and changes and the disaster-recovery plan'],
+    mgmt: ['وضع استراتيجية تقنية المعلومات وموازنتها§Set the IT strategy and budget', 'ضمان استمرارية الخدمات وأمن البيانات والامتثال§Ensure service continuity, data security and compliance', 'إدارة الموردين وعقود الدعم والتراخيص§Manage vendors, support contracts and licenses', 'قيادة فريق التقنية وتنفيذ مشروعات التحول الرقمي§Lead the IT team and deliver digital transformation projects'],
+    kpi: ['نسبة توافر الأنظمة§System availability', 'زمن حل البلاغات§Ticket resolution time', 'نجاح النسخ الاحتياطي§Backup success rate', 'حوادث أمن المعلومات§Information security incidents', 'رضا المستخدمين§User satisfaction'],
+    skills: ['إدارة الشبكات والأنظمة§Network and systems administration', 'حل المشكلات التقنية§Technical troubleshooting', 'أمن المعلومات§Information security'],
+    rel: ['جميع الإدارات والمصانع§All departments and plants'], ext: ['موردو التقنية ومزودو الإنترنت والتراخيص§Technology vendors, ISPs and licensors'] },
+  plan: { site: 'office', field: 'الهندسة أو إدارة الأعمال أو الإنتاج§engineering, business administration or production',
+    cert: 'الإلمام بتخطيط المواد MRP وجدولة الإنتاج، وشهادة APICS مفضلة§Knowledge of MRP and production scheduling; APICS is preferred',
+    pur: 'تخطيط الإنتاج والمواد (جدولة الطلبيات والخامات وتوازن الطاقة مع الطلب)§production and materials planning (order scheduling, materials and balancing capacity with demand)',
+    core: ['تجميع الطلبيات وتحويلها إلى أوامر إنتاج§Consolidate orders and convert them into production orders', 'تحديث جداول الإنتاج وإبلاغ الإدارات بالتغييرات§Update production schedules and inform departments of changes', 'متابعة تنفيذ الخطة يوميًا وتسجيل الانحرافات§Follow plan execution daily and record deviations'],
+    pro: ['إعداد خطة الإنتاج والمواد حسب الطلب والطاقة المتاحة§Prepare the production and materials plan against demand and available capacity', 'حساب احتياجات الخامات ومستويات المخزون الآمن وتنسيق طلبات الشراء§Calculate material needs and safety stock and coordinate purchase requests', 'تحليل الانحرافات عن الخطة وتحسين الجدولة§Analyze plan deviations and improve scheduling', 'إعداد تقارير الخطة مقابل الفعلي ومستوى الخدمة§Report plan vs actual and service level'],
+    mgmt: ['إدارة عملية المبيعات والتشغيل S&OP مع الإدارات§Run the sales and operations planning (S&OP) with the departments', 'تحديد مستويات المخزون المستهدفة وطاقة المصنع§Set target inventory levels and plant capacity', 'ضمان التوازن بين الخدمة والتكلفة والمخزون§Balance service, cost and inventory', 'قيادة فريق التخطيط ومتابعة مؤشراته§Lead the planning team and follow its indicators'],
+    kpi: ['الالتزام بخطة الإنتاج§Production plan adherence', 'مستوى الخدمة وتسليم الطلبيات في الموعد§Service level and on-time orders', 'دقة التنبؤ بالطلب§Forecast accuracy', 'دوران المخزون§Inventory turnover'],
+    skills: ['التحليل الرقمي وإتقان Excel§Numerical analysis and Excel', 'فهم عمليات التصنيع§Understanding of manufacturing processes', 'التنسيق والتواصل§Coordination and communication'],
+    rel: ['الإنتاج والمبيعات والمشتريات والمخازن§Production, sales, procurement and warehouses'], ext: ['كبار العملاء والموردون§Key customers and suppliers'] },
+  sales: { site: 'office', field: 'التجارة أو إدارة الأعمال أو الهندسة§commerce, business administration or engineering',
+    cert: 'الإلمام بصناعة التعبئة والتغليف والمشروبات والتصدير§Knowledge of the packaging, beverage and export industries',
+    pur: 'المبيعات وخدمة العملاء (العروض والطلبيات والتحصيل ورضا العملاء)§sales and customer service (offers, orders, collection and customer satisfaction)',
+    core: ['استقبال طلبات العملاء وإدخال الطلبيات في النظام§Receive customer requests and enter orders in the system', 'متابعة تسليم الطلبيات والمستندات مع العملاء§Follow order deliveries and documents with customers', 'الرد على استفسارات العملاء وتسجيل الشكاوى وإحالتها§Answer customer queries and log and refer complaints'],
+    pro: ['إعداد عروض الأسعار والتفاوض على الشروط التجارية§Prepare price quotations and negotiate commercial terms', 'متابعة حسابات العملاء والتحصيل بالتنسيق مع المالية§Follow customer accounts and collection with finance', 'تحليل المبيعات والسوق والمنافسين وتقديم التوصيات§Analyze sales, the market and competitors and give recommendations', 'تنسيق الجودة والإنتاج لتلبية متطلبات العملاء§Coordinate quality and production to meet customer requirements'],
+    mgmt: ['وضع خطة المبيعات والأهداف السنوية وسياسة التسعير§Set the sales plan, annual targets and pricing policy', 'تنمية العلاقات مع كبار العملاء وفتح أسواق جديدة§Develop key accounts and open new markets', 'إدارة الائتمان وضمان الالتزام بالسياسات التجارية§Manage credit and ensure commercial policy compliance', 'قيادة فريق المبيعات وعرض النتائج على الإدارة العليا§Lead the sales team and present results to senior management'],
+    kpi: ['المبيعات الفعلية مقابل المستهدف§Actual sales vs target', 'نسبة التحصيل والأرصدة المتأخرة§Collection rate and overdue balances', 'عدد شكاوى العملاء ورضاهم§Customer complaints and satisfaction', 'هامش الربح§Gross margin'],
+    skills: ['التفاوض والتواصل مع العملاء§Negotiation and customer communication', 'تحليل السوق§Market analysis', 'العرض والتقديم§Presentation'],
+    rel: ['التخطيط والجودة والمخازن والمالية§Planning, quality, warehouses and finance'], ext: ['العملاء ووكلاء الشحن§Customers and freight agents'] },
+  adm: { site: 'office', field: 'التجارة أو الآداب أو إدارة الأعمال أو الدبلوم الفني§commerce, arts, business administration or a technical diploma',
+    cert: 'التدريب على الخدمة الإدارية وتنظيم الأعمال، ورخصة القيادة للسائقين§Training in administrative services; a driving license for drivers',
+    pur: 'الخدمات الإدارية والمساندة (المرافق والنقل والأمن والاستقبال والعيادة والتغذية)§administrative and support services (facilities, transport, security, reception, clinic and catering)',
+    core: ['تنفيذ المهام الإدارية والمساندة المكلف بها وفق التعليمات§Carry out the assigned administrative and support tasks per instructions', 'المحافظة على السجلات والمستندات والمعدات التي في عهدته§Look after the records, documents and equipment in his custody', 'تقديم الخدمة للعاملين والزائرين بأسلوب مهذب§Serve employees and visitors courteously', 'إبلاغ المسؤول بأي ملاحظة أو عطل أو خطر§Report any issue, fault or hazard to the supervisor'],
+    pro: ['تنظيم الخدمات المساندة ومتابعة عقود الموردين§Organize support services and follow supplier contracts', 'إعداد التقارير والإحصاءات الدورية لنطاق عمله§Prepare periodic reports and statistics for his area', 'متابعة الالتزام بالإجراءات واللوائح داخل نطاق عمله§Follow compliance with procedures and regulations in his area', 'اقتراح تحسينات لخفض التكلفة ورفع مستوى الخدمة§Propose improvements that cut cost and raise service'],
+    mgmt: ['وضع خطة الخدمات المساندة وموازنتها§Set the support services plan and its budget', 'إدارة عقود الخدمات (النقل والأمن والنظافة والتغذية) وجودتها§Manage service contracts (transport, security, cleaning, catering) and their quality', 'ضمان الالتزام بإجراءات الأمن والسلامة والامتثال§Ensure security, safety and compliance procedures', 'قيادة الفريق ومتابعة مؤشرات الخدمة§Lead the team and follow service indicators'],
+    kpi: ['رضا المستفيدين عن الخدمة§Service user satisfaction', 'الالتزام بالمواعيد والإجراءات§Timeliness and procedure compliance', 'تكلفة الخدمة مقابل الموازنة§Service cost vs budget', 'عدد الملاحظات والشكاوى§Number of findings and complaints'],
+    skills: ['حسن التعامل والتنظيم§Courtesy and organization', 'الالتزام بالمواعيد§Punctuality', 'الاهتمام بالتفاصيل§Attention to detail'],
+    rel: ['جميع الإدارات§All departments'], ext: ['مقدمو الخدمات والجهات الرسمية§Service providers and official bodies'] },
+  gen: { site: 'office', field: 'التخصص المناسب للوظيفة§a field suitable for the position',
+    cert: 'الدورات التدريبية المرتبطة بطبيعة الوظيفة§Training courses related to the nature of the position',
+    pur: 'الأنشطة الخاصة بالوظيفة داخل الإدارة§the activities of the position within the department',
+    core: ['تنفيذ المهام المسندة وفق الإجراءات المعتمدة وفي المواعيد المحددة§Carry out assigned tasks per approved procedures and on time', 'توثيق الأعمال المنفذة وتسليم تقارير واضحة للمسؤول المباشر§Document the work done and give clear reports to the direct manager', 'التنسيق مع الزملاء والإدارات الأخرى لإنجاز العمل§Coordinate with colleagues and other departments to complete the work', 'المحافظة على المعدات والسجلات المسلمة للوظيفة§Look after equipment and records entrusted to the position'],
+    pro: ['تحليل العمل وتحسين الأساليب والإجراءات في نطاق الوظيفة§Analyze the work and improve methods and procedures in the scope of the position', 'إعداد تقارير دورية بنتائج العمل والانحرافات§Prepare periodic reports on results and deviations', 'متابعة الالتزام بالسياسات واللوائح داخل نطاق العمل§Follow compliance with policies and regulations in the work scope'],
+    mgmt: ['وضع خطة الإدارة وموازنتها ومتابعة تنفيذها§Set the department plan and budget and follow its execution', 'ضمان الالتزام بالسياسات والإجراءات والامتثال§Ensure compliance with policies and procedures', 'قيادة الفريق وتنميته وعرض النتائج على الإدارة العليا§Lead and develop the team and present results to senior management'],
+    kpi: ['إنجاز المهام في المواعيد§Tasks completed on time', 'جودة العمل ودقته§Quality and accuracy of work', 'الالتزام بالإجراءات§Procedure compliance'],
+    skills: ['التواصل الفعال§Effective communication', 'التنظيم وإدارة الوقت§Organization and time management'],
+    rel: ['الإدارات المعنية§Relevant departments'], ext: ['حسب طبيعة العمل§As the work requires'] }
+};
+JDG.FN = [
+  ['hr', /human resource|\bhr\b|personnel|recruit|payroll|talent|موارد بشر|شؤون العاملين|شئون العاملين|شؤون الموظفين|توظيف|مرتبات|استقطاب/],
+  ['fin', /financ|account|treasur|\bcost\b|costing|audit|budget|tax|مالي|حسابات|محاسب|خزين|تكاليف|مراجع|ضرائب|موازن/],
+  ['proc', /procure|purchas|buyer|sourcing|مشتريات|مشتري|شراء|توريدات/],
+  ['whs', /warehouse|storekeep|\bstores?\b|inventory|logistic|dispatch|shipping|forklift|material handling|مخزن|مخازن|مستودع|لوجست|شحن|مخزون|رافعة|أمين مخزن/],
+  ['qual', /quality|\bqa\b|\bqc\b|laborator|\blab\b|food safety|haccp|inspect|جودة|معمل|مختبر|فحص|ضمان الجودة|سلامة الغذاء/],
+  ['maint', /maintenance|mechanic|electric|instrument|utilit|boiler|hvac|chiller|compressor|workshop|صيانة|ميكانيك|كهرباء|كهربائ|قياس وتحكم|مرافق|غلاية|ورشة/],
+  ['hse', /safety|\bhse\b|\bohs\b|environment|fire ?fight|occupational|سلامة|صحة مهنية|بيئة|إطفاء|مكافحة الحريق/],
+  ['plan', /planning|planner|schedul|\bppc\b|\bmrp\b|s&op|تخطيط|جدولة|مخطط/],
+  ['eng', /project|engineering|design|civil|مشاريع|مشروعات|هندسة|تصميم/],
+  ['it', /\bit\b|information tech|software|network|system admin|\berp\b|\bsap\b|helpdesk|help desk|developer|programmer|database|تقنية المعلومات|تكنولوجيا المعلومات|شبكات|نظم المعلومات|برمج|دعم فني/],
+  ['sales', /sales|marketing|customer|commercial|business develop|export|مبيعات|تسويق|عملاء|تجاري|تصدير/],
+  ['prod', /production|extru|polymer|resin|\bssp\b|preform|reactor|crystalli|pellet|dryer|plant operator|process operator|machine operator|إنتاج|انتاج|بلمرة|ماكينة|مشغل خط|مشغل ماكينة|تصنيع/],
+  ['adm', /admin|facilit|security|guard|driver|transport|clinic|nurse|doctor|canteen|cafeteria|housekeep|reception|messenger|office boy|secretar|إداري|خدمات|أمن|حراسة|سائق|نقل|عيادة|ممرض|طبيب|مطعم|نظافة|استقبال|فراش|بوفيه|سكرتير/]
+];
+JDG.sp = function (s) { var a = String(s).split('§'); return { ar: a[0], en: a[1] || a[0] }; };
+JDG.detectFn = function (p) {
+  var low = function (x) { return String(x || '').toLowerCase(); }, pos = low(p.Position) + ' ' + low(p.PositionAr), unit = low(p.Unit) + ' ' + low(p.Section), dept = low(p.Dept) + ' ' + low(p.DeptAr), best = 'gen', bs = 0;
+  JDG.FN.forEach(function (f) { var s = (f[1].test(pos) ? 3 : 0) + (f[1].test(unit) ? 2 : 0) + (f[1].test(dept) ? 2 : 0); if (s > bs) { bs = s; best = f[0]; } });
+  return best;
+};
+JDG.detectLevel = function (p) {
+  var t = (String(p.Position || '') + ' ' + String(p.PositionAr || '')).toLowerCase(), g = String(p.Grade || '').toUpperCase().trim();
+  if (/\b(vp|svp|vice president|president|ceo|coo|cfo|chief|general manager|plant manager|director|head of)\b|مدير عام|نائب رئيس|رئيس تنفيذي|مدير المصنع|مدير مصنع|رئيس قطاع|رئيس مجلس/.test(t)) return 'exec';
+  if (/\bmanager\b|\bhead\b|مدير|رئيس قسم|رئيس إدارة/.test(t)) return 'mgr';
+  if (/supervisor|shift leader|team leader|foreman|charge ?hand|\bleader\b|مشرف|رئيس وردية|رئيس فريق|ملاحظ/.test(t)) return 'sup';
+  if (/engineer|specialist|analyst|accountant|chemist|planner|auditor|pharmacist|doctor|physician|lawyer|programmer|developer|officer|executive|coordinator|controller|inspector|مهندس|أخصائي|اخصائي|محلل|محاسب|كيميائي|مخطط|مراجع|طبيب|صيدلي|مبرمج|ضابط|منسق|مفتش|مراقب/.test(t)) return 'prof';
+  if (/technician|operator|electrician|mechanic|fitter|welder|فني|مشغل|كهربائي|ميكانيكي|لحام|مبرد|سباك/.test(t)) return 'tech';
+  if (/clerk|secretary|assistant|receptionist|data entry|storekeeper|كاتب|سكرتير|مساعد|موظف|أمين|استقبال|مدخل بيانات/.test(t)) return 'clerk';
+  if (/worker|labou?rer|helper|loader|cleaner|guard|driver|janitor|packer|handyman|office boy|waiter|cook|عامل|عمال|سائق|حارس|أمن|نظافة|مناول|شيال|فراش|بوفيه|طباخ/.test(t)) return 'work';
+  if (/^(VP|SVP|GM|SGM)$/.test(g)) return 'exec';
+  if (/^(DGM|AGM|SM|M|DM|AM)$/.test(g)) return 'mgr';
+  if (/^(S|SS|SE)$/.test(g)) return 'sup';
+  if (/^(O|SO|E)$/.test(g)) return 'prof';
+  if (g === 'BO') return 'tech';
+  if (g === 'W') return 'work';
+  return 'prof';
+};
+JDG.LVN = { exec: ['قيادة عليا§senior leadership'], mgr: ['إدارة§management'], sup: ['إشراف§supervision'], prof: ['مهني / تخصصي§professional'], tech: ['فني / تشغيل§technical / operations'], clerk: ['مساندة إدارية§administrative support'], work: ['عمالة§operations staff'] };
+JDG.LVL = {
+  exec: ['وضع الأهداف والاستراتيجية للقطاع وتحويلها إلى خطط تنفيذية§Set the sector objectives and strategy and turn them into executable plans', 'اعتماد الموازنات والاستثمارات ومتابعة العائد منها§Approve budgets and investments and follow their return', 'تمثيل الشركة أمام الجهات الرسمية والعملاء والشركاء§Represent the company before official bodies, customers and partners', 'بناء الكفاءات وخطط التعاقب القيادي§Build capabilities and leadership succession plans'],
+  mgr: ['التخطيط وتوزيع المهام والموارد على الفريق ومتابعة الإنجاز§Plan and assign tasks and resources to the team and follow achievement', 'متابعة مؤشرات الأداء KPI للإدارة وإعداد تقارير دورية للإدارة العليا§Follow the department KPIs and give periodic reports to senior management', 'تقييم أداء العاملين وتطوير مهاراتهم وتحفيزهم§Appraise employees, develop their skills and motivate them'],
+  sup: ['توزيع العمل على أفراد الوردية أو الفريق ومتابعة التنفيذ§Assign work to the shift or team and follow execution', 'متابعة حضور الفريق والتزامه بالسلامة والإجراءات§Follow team attendance and compliance with safety and procedures', 'رفع تقرير يومي للمدير بالإنجاز والمشكلات وتسليم الوردية§Give the manager a daily report on output and problems and hand over the shift', 'تدريب العاملين الجدد وتقييم أدائهم§Train new staff and appraise their performance'],
+  prof: ['اقتراح التحسينات في نطاق التخصص ومتابعة تنفيذها§Propose improvements in the area of expertise and follow their implementation', 'تقديم الخبرة الفنية للزملاء والإدارات المرتبطة§Provide technical expertise to colleagues and related departments'],
+  tech: ['الالتزام بتعليمات العمل ونماذج التسجيل المعتمدة§Follow work instructions and approved record forms', 'إبلاغ المشرف بأي انحراف أو عطل أو خطر فور حدوثه§Inform the supervisor of any deviation, fault or hazard immediately'],
+  clerk: ['إنجاز الأعمال المكتبية بدقة وفي المواعيد§Complete clerical work accurately and on time', 'حفظ المراسلات والسجلات وترتيب الأرشيف§File correspondence and records and keep the archive in order'],
+  work: ['تنفيذ تعليمات المشرف بدقة وفي المواعيد§Follow the supervisor’s instructions accurately and on time', 'المحافظة على نظافة موقع العمل وسلامة الأدوات§Keep the work area clean and tools in good condition']
+};
+JDG.AUTH = {
+  exec: ['اعتماد الخطط والموازنات وفق حدود الصلاحيات المالية§Approve plans and budgets within the financial authority limits', 'التعيين والترقية والنقل لشاغلي الوظائف القيادية بالتنسيق مع الموارد البشرية§Hire, promote and transfer senior positions in coordination with HR', 'تمثيل الشركة والتوقيع نيابة عنها في حدود التفويض§Represent the company and sign on its behalf within the delegation', 'إصدار القرارات التنظيمية للقطاع§Issue organizational decisions for the sector'],
+  mgr: ['اعتماد الإجازات والأذونات والعمل الإضافي لأفراد الفريق§Approve leave, permissions and overtime for the team', 'توزيع المهام وتحديد أولويات العمل بالإدارة§Assign tasks and set the priorities of the department', 'الموافقة على المشتريات والمصروفات في حدود الصلاحية المالية§Approve purchases and expenses within the financial authority', 'التوصية بالتعيين والترقية والجزاءات لأفراد الفريق§Recommend hiring, promotion and disciplinary actions for the team'],
+  sup: ['إسناد المهام وتعديل توزيع العمالة داخل الوردية أو الفريق§Assign tasks and re-allocate staff within the shift or team', 'إيقاف أي عمل يمثل خطرًا على السلامة أو الجودة فورًا§Stop any work that endangers safety or quality immediately', 'التوصية بالإجازات والجزاءات والتقييم لأفراد الفريق§Recommend leave, disciplinary actions and appraisals for the team'],
+  prof: ['اتخاذ القرارات الفنية في حدود الوظيفة والإجراءات المعتمدة§Take technical decisions within the position and approved procedures', 'طلب المعلومات والبيانات اللازمة من الإدارات المعنية§Request the information and data needed from relevant departments', 'اقتراح تغييرات على الإجراءات لعرضها على المدير§Propose procedure changes for the manager’s approval'],
+  tech: ['استخدام المعدات والأدوات المخصصة للوظيفة§Use the equipment and tools assigned to the position', 'إيقاف المعدة أو العملية عند وجود خطر على السلامة والإبلاغ فورًا§Stop the equipment or process when safety is at risk and report at once'],
+  clerk: ['الاطلاع على السجلات المرتبطة بالوظيفة واستخدامها§Access and use the records related to the position', 'مطالبة الإدارات بالمستندات المطلوبة لإتمام العمل§Ask departments for the documents needed to complete the work'],
+  work: ['استخدام الأدوات والمعدات المخصصة للعمل§Use the tools and equipment assigned for the work', 'إيقاف العمل والإبلاغ فورًا عند وجود خطر§Stop work and report immediately when there is a hazard']
+};
+JDG.EDU = {
+  exec: ['بكالوريوس في {f}، ويفضل ماجستير أو دبلوم إدارة أعمال§Bachelor’s degree in {f}; a master’s or MBA is preferred', 'خبرة لا تقل عن 15 سنة منها 5 سنوات على الأقل في مستوى إدارة عليا بقطاع التصنيع§At least 15 years of experience, including 5 or more in senior management in manufacturing'],
+  mgr: ['بكالوريوس في {f}§Bachelor’s degree in {f}', 'خبرة لا تقل عن 10 سنوات منها 5 سنوات في موقع إشرافي§At least 10 years of experience, including 5 in a supervisory role'],
+  sup: ['بكالوريوس أو دبلوم فني في {f}§Bachelor’s degree or technical diploma in {f}', 'خبرة لا تقل عن 5 سنوات منها سنتان في الإشراف على فريق§At least 5 years of experience, including 2 supervising a team'],
+  prof: ['بكالوريوس في {f}§Bachelor’s degree in {f}', 'خبرة من سنتين إلى 5 سنوات في المجال، ويفضل في الصناعة§Two to five years of experience in the field, preferably in industry'],
+  tech: ['دبلوم فني أو شهادة تدريب مهني في {f}§Technical diploma or vocational certificate in {f}', 'خبرة لا تقل عن سنتين في الوظيفة أو ما يماثلها§At least two years of experience in the same or a similar role'],
+  clerk: ['مؤهل متوسط أو جامعي مناسب، ويفضل في {f}§Intermediate or university qualification, preferably in {f}', 'خبرة سنة على الأقل في الأعمال المكتبية أو المساندة§At least one year of clerical or support experience'],
+  work: ['إجادة القراءة والكتابة، ويفضل التدريب على مهام الوظيفة§Basic literacy; training in the duties of the position is preferred', 'الخبرة في مهام مماثلة ميزة§Experience in similar tasks is an advantage']
+};
+JDG.LANGS = {
+  hi: ['إجادة اللغة العربية وإتقان اللغة الإنجليزية في الكتابة والمحادثة، وإجادة Microsoft Office§Fluent Arabic and strong English (written and spoken); Microsoft Office proficiency'],
+  lo: ['القراءة والكتابة بالعربية وفهم تعليمات العمل والسلامة§Read and write Arabic and understand work and safety instructions']
+};
+JDG.SOFT = {
+  exec: ['التفكير الاستراتيجي واتخاذ القرار§Strategic thinking and decision making', 'القيادة وبناء الفرق§Leadership and team building', 'التفاوض والتأثير§Negotiation and influence'],
+  mgr: ['القيادة وتحفيز الفريق§Leadership and team motivation', 'التخطيط وتحديد الأولويات§Planning and prioritization', 'التواصل واتخاذ القرار§Communication and decision making'],
+  sup: ['قيادة الفريق في الميدان§Leading the team on the floor', 'التواصل وحل المشكلات§Communication and problem solving', 'إدارة الوقت§Time management'],
+  prof: ['التحليل وحل المشكلات§Analysis and problem solving', 'التواصل الفعال والعمل الجماعي§Effective communication and teamwork', 'المبادرة والتعلم المستمر§Initiative and continuous learning'],
+  tech: ['العمل الجماعي والانضباط§Teamwork and discipline', 'الدقة في تنفيذ الإجراءات§Accuracy in following procedures', 'الاستعداد للتعلم§Willingness to learn'],
+  clerk: ['الدقة والتنظيم§Accuracy and organization', 'التواصل بأسلوب مهذب§Courteous communication', 'إدارة الوقت§Time management'],
+  work: ['الانضباط وتنفيذ التعليمات§Discipline and following instructions', 'العمل الجماعي§Teamwork', 'الاهتمام بالنظافة والسلامة§Care for cleanliness and safety']
+};
+JDG.COND = {
+  office: ['العمل في مكتب مكيف وفق ساعات العمل الرسمية، مع استخدام الحاسب بشكل أساسي§Air-conditioned office work during official working hours, with mainly computer use', 'قد يتطلب العمل زيارات دورية لمواقع المصنع وارتداء معدات الوقاية المطلوبة عند الزيارة§May involve periodic plant visits wearing the required protective equipment'],
+  plant: ['العمل داخل المصنع بنظام الورديات الدوارة بما فيها الليل والإجازات حسب الجدول§Work inside the plant on rotating shifts, including nights and holidays per the schedule', 'التعرض للضوضاء والحرارة والغبار، وارتداء معدات الوقاية الشخصية إلزامي§Exposure to noise, heat and dust; personal protective equipment is mandatory', 'الوقوف والحركة لفترات طويلة، والفحص الطبي الدوري للياقة للعمل§Long periods of standing and moving; periodic medical fitness checks']
+};
+JDG.QHSE = [
+  'الالتزام بنظام سلامة الغذاء FSSC 22000 وHACCP وممارسات التصنيع الجيد GMP في نطاق العمل§Comply with the food safety system (FSSC 22000, HACCP) and good manufacturing practices (GMP) in the work area',
+  'الالتزام بقواعد السلامة والصحة المهنية وارتداء معدات الوقاية الشخصية المناسبة§Follow occupational health and safety rules and wear the proper personal protective equipment',
+  'الإبلاغ الفوري عن الحوادث والحوادث الوشيكة والأعمال والظروف غير الآمنة§Report incidents, near-misses and unsafe acts and conditions immediately',
+  'المشاركة في التدريب وتمارين الإخلاء والطوارئ والمراجعات الداخلية والخارجية§Take part in training, evacuation and emergency drills, and internal and external audits',
+  'ترشيد استهلاك الطاقة والمياه والتخلص الآمن من المخلفات وفق إجراءات البيئة§Save energy and water and dispose of waste safely per environmental procedures',
+  'الحفاظ على سرية معلومات الشركة والعملاء وسلامة السجلات والوثائق§Keep company and customer information confidential and keep records and documents intact'
+];
+JDG.QHSE_PLANT = 'منع تلوث المنتج بأي أجسام غريبة وعدم إدخال مقتنيات شخصية إلى مناطق الإنتاج والتخزين§Prevent product contamination by foreign matter and keep personal items out of production and storage areas';
+JDG.QHSE_MGR = 'ضمان التزام الفريق بمتطلبات الجودة والسلامة وتوفير الموارد والتدريب اللازم لذلك§Make sure the team complies with quality and safety requirements and provide the resources and training for it';
+JDG.VERB = {
+  exec: ['يقود§Leads'], mgr: ['يدير ويطوّر§Manages and develops'], sup: ['يشرف على التنفيذ اليومي لـ§Supervises the day-to-day execution of'],
+  prof: ['ينفّذ ويتابع ويطوّر§Performs, follows up and improves'], tech: ['ينفّذ§Carries out'], clerk: ['يدعم§Supports'], work: ['ينفّذ المهام المكلف بها في نطاق§Performs the assigned tasks within']
+};
+JDG.build = function (p) {
+  var fn = JDG.detectFn(p), lv = JDG.detectLevel(p), k = JDG.K[fn] || JDG.K.gen, sp = JDG.sp, items = [], add = function (s, str) { var x = sp(str); items.push({ s: s, ar: x.ar, en: x.en }); }, pick = function (a, n) { return (a || []).slice(0, n); };
+  var title = { ar: p.PositionAr || p.Position || '', en: p.Position || p.PositionAr || '' }, dept = { ar: p.DeptAr || p.Dept || '', en: p.Dept || p.DeptAr || '' };
+  var hi = lv === 'exec' || lv === 'mgr' || lv === 'sup' || lv === 'prof' || lv === 'clerk';
+  /* responsibilities */
+  var resp = [];
+  if (lv === 'exec') resp = pick(k.mgmt, 4).concat(pick(k.pro, 2));
+  else if (lv === 'mgr') resp = pick(k.mgmt, 4).concat(pick(k.pro, 3));
+  else if (lv === 'sup') resp = pick(k.core, 3).concat(pick(k.pro, 3));
+  else if (lv === 'prof') resp = pick(k.core, 2).concat(pick(k.pro, 5));
+  else if (lv === 'tech') resp = pick(k.core, 5).concat(pick(k.pro, 1));
+  else if (lv === 'clerk') resp = pick(k.core, 4).concat(pick(k.pro, 1));
+  else resp = pick(k.core, 4);
+  resp.concat(JDG.LVL[lv] || []).forEach(function (x) { add('resp', x); });
+  (JDG.AUTH[lv] || []).forEach(function (x) { add('auth', x); });
+  /* qualifications */
+  var f = sp(k.field);
+  (JDG.EDU[lv] || []).forEach(function (x) { var y = sp(x); items.push({ s: 'qual', ar: y.ar.replace('{f}', f.ar), en: y.en.replace('{f}', f.en) }); });
+  add('qual', k.cert); (JDG.LANGS[hi ? 'hi' : 'lo'] || []).forEach(function (x) { add('qual', x); });
+  /* skills */
+  pick(k.skills, hi ? 3 : 2).concat(JDG.SOFT[lv] || []).forEach(function (x) { add('skills', x); });
+  /* conditions */
+  var plants = (p.Plants || []).filter(Boolean);
+  if (plants.length) items.push({ s: 'cond', ar: 'مكان العمل: ' + plants.join('، '), en: 'Work location: ' + plants.join(', ') });
+  var cond = JDG.COND[k.site] || JDG.COND.office;
+  cond.forEach(function (x) { add('cond', x); });
+  if (lv === 'exec' || lv === 'mgr') add('cond', 'قد يتطلب العمل تجاوز ساعات العمل الرسمية والسفر داخل الدولة أو خارجها عند الحاجة§May require work beyond official hours and travel inside or outside the country when needed');
+  /* quality, food safety, health, safety and environment */
+  JDG.QHSE.forEach(function (x) { add('qhse', x); });
+  if (k.site === 'plant' || fn === 'qual') add('qhse', JDG.QHSE_PLANT);
+  if (lv === 'exec' || lv === 'mgr' || lv === 'sup') add('qhse', JDG.QHSE_MGR);
+  /* performance indicators */
+  pick(k.kpi, lv === 'exec' || lv === 'mgr' ? 5 : lv === 'sup' || lv === 'prof' ? 4 : 3).forEach(function (x) { add('kpi', x); });
+  add('kpi', lv === 'exec' || lv === 'mgr' ? 'تحقيق أهداف الإدارة (KRA وKPI) وتنمية الفريق§Achievement of the department KRAs/KPIs and team development' : 'الالتزام بالحضور والإجراءات وتعليمات السلامة§Attendance and compliance with procedures and safety instructions');
+  /* relations */
+  var rl = sp((k.rel || [])[0] || ''), ex = sp((k.ext || [])[0] || '');
+  if (rl.ar) items.push({ s: 'rel', ar: 'التنسيق الداخلي مع: ' + rl.ar, en: 'Internal coordination with: ' + rl.en });
+  if (ex.ar && (hi || lv === 'tech')) items.push({ s: 'rel', ar: 'التنسيق الخارجي مع: ' + ex.ar, en: 'External coordination with: ' + ex.en });
+  /* header */
+  var vb = sp(JDG.VERB[lv][0]), pu = sp(k.pur);
+  var purpose = {
+    ar: vb.ar + ' ' + pu.ar + ' في ' + (dept.ar ? 'إدارة ' + dept.ar : 'الشركة') + ' في فلكس PET مصر، وذلك بصفته ' + title.ar + '، وفق سياسات الشركة ومتطلبات الجودة وسلامة الغذاء (FSSC 22000 / HACCP) والسلامة والصحة المهنية.',
+    en: 'The ' + title.en + ' ' + vb.en.charAt(0).toLowerCase() + vb.en.slice(1) + ' ' + pu.en + (dept.en ? ' in the ' + dept.en + ' department' : '') + ' at Flex PET Egypt, in line with company policies, quality and food safety requirements (FSSC 22000 / HACCP) and occupational health and safety.'
+  };
+  var rep = p.Reports ? { ar: p.Reports.ar || p.Reports.en || '', en: p.Reports.en || p.Reports.ar || '' } : { ar: 'حسب الهيكل التنظيمي المعتمد', en: 'As per the approved organization chart' };
+  var sup = (p.Supervises || []).length ? { ar: p.Supervises.map(function (x) { return x.ar || x.en; }).join('، '), en: p.Supervises.map(function (x) { return x.en || x.ar; }).join(', ') } : { ar: 'لا يوجد', en: 'None' };
+  return { fn: fn, lv: lv, content: { purpose: purpose, reports: rep, supervises: sup, items: items } };
+};
+
+/* ---- Job descriptions (HR screen): numbered bilingual items, drafts, publish ---- */
+var JDS_SEC={resp:['المهام والمسؤوليات','Duties and responsibilities'],auth:['الصلاحيات','Authorities'],qual:['المؤهلات والخبرات','Qualifications and experience'],skills:['المهارات والكفاءات','Skills and competencies'],cond:['ظروف العمل','Working conditions'],qhse:['الجودة وسلامة الغذاء والسلامة والبيئة','Quality, food safety, health, safety and environment'],kpi:['مؤشرات الأداء','Performance indicators'],rel:['علاقات العمل','Working relationships']};
+var JDS_ORDER=['resp','auth','qual','skills','cond','qhse','kpi','rel'];
+var JDS={d:null,busy:false,msg:null,q:'',st:'',dept:'',edit:null,prog:'',failed:false};
+function jdsSay(t,k){JDS.msg=t?{t:t,k:k||'info'}:null}
+function jdsLoad(){JDS.busy=true;render();return hraCall('jdPositions').then(function(j){JDS.d=j.rows||[]}).catch(function(e){jdsSay((e&&e.message)||String(e),'bad');if(!JDS.d)JDS.failed=true}).then(function(){JDS.busy=false;render()})}
+function jdsRow(key){return (JDS.d||[]).filter(function(r){return r.key===key})[0]||null}
+function jdsNum(items){var out=[];JDS_ORDER.forEach(function(s){items.forEach(function(x){if(x.s===s)out.push(x)})});out.forEach(function(x,i){x.n=i+1});return out}
+/* the bilingual document: used for the preview, the print and (copied) in the portal */
+function jdsDocHtml(meta,c){
+  var items=jdsNum((c.items||[]).slice()),h='<div class="jdd" dir="rtl" style="font-family:inherit;line-height:1.7">';
+  h+='<div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:3px solid #1d6b52;padding-bottom:10px;margin-bottom:12px"><div><div style="font-size:20px;font-weight:700">'+esc(meta.PositionAr||meta.Position)+'</div><div dir="ltr" style="font-size:15px;color:#555;text-align:left">'+esc(meta.Position||meta.PositionAr)+'</div></div><div style="text-align:center;font-size:12px;color:#555">'+esc((meta.DeptAr||meta.Dept||''))+(meta.Grade?'<br>'+esc(meta.Grade):'')+(meta.Version?'<br>v'+esc(meta.Version):'')+'</div></div>';
+  var kv=[['الغرض من الوظيفة','Job purpose',c.purpose],['تتبع (المسؤول المباشر)','Reports to',c.reports],['يشرف على','Supervises',c.supervises]];
+  kv.forEach(function(k){var o=k[2]||{};if(!o.ar&&!o.en)return;h+='<div style="margin:0 0 10px;padding:8px 12px;border-radius:8px;background:#f3f7f5"><b>'+esc(k[0])+' / <span dir="ltr">'+esc(k[1])+'</span></b><div>'+esc(o.ar||'')+'</div><div dir="ltr" style="text-align:left;color:#444">'+esc(o.en||'')+'</div></div>'});
+  JDS_ORDER.forEach(function(s){var list=items.filter(function(x){return x.s===s});if(!list.length)return;
+    h+='<h4 style="margin:16px 0 6px;color:#1d6b52;border-bottom:1px solid #d6e3dd;padding-bottom:3px">'+esc(JDS_SEC[s][0])+' <span dir="ltr" style="font-weight:400;color:#777;font-size:12px">/ '+esc(JDS_SEC[s][1])+'</span></h4>';
+    list.forEach(function(x){h+='<div style="display:flex;gap:10px;padding:5px 0;border-bottom:1px dashed #e4ebe8"><span style="min-width:34px;height:24px;border-radius:12px;background:#1d6b52;color:#fff;text-align:center;font-size:12px;line-height:24px">'+x.n+'</span><div style="flex:1"><div>'+esc(x.ar||'')+'</div><div dir="ltr" style="text-align:left;color:#555;font-size:13px">'+esc(x.en||'')+'</div></div></div>'})});
+  return h+'</div>'}
+function jdsBuildFor(r){var p={Position:r.Position,PositionAr:r.PositionAr,Dept:r.Dept,DeptAr:r.DeptAr,Section:r.Section,Unit:r.Unit,Grade:r.Grade,Plants:r.Plants,Reports:r.Reports,Supervises:r.Supervises};return JDG.build(p).content}
+function jdsItem(r,c,status){return {Code:r.Code,Position:r.Position,PositionAr:r.PositionAr,Dept:r.Dept,DeptAr:r.DeptAr,Grade:r.Grade,content:c,status:status}}
+async function jdsGenerate(rows){
+  if(!rows.length){jdsSay(L('مفيش وظائف محتاجة مسودة.','No positions need a draft.'),'info');render();return}
+  JDS.busy=true;var done=0;
+  try{for(var i=0;i<rows.length;i+=20){var part=rows.slice(i,i+20);JDS.prog=L('بيتولّد '+Math.min(i+20,rows.length)+' من '+rows.length,'Generating '+Math.min(i+20,rows.length)+' of '+rows.length);render();
+    var j=await hraCall('jdSave',{request:{items:part.map(function(r){return jdsItem(r,jdsBuildFor(r),'Draft')})}});
+    (j.saved||[]).forEach(function(s){var r=jdsRow(s.key);if(r){r.Status=s.Status;r.Version=s.Version}});done+=part.length}
+    jdsSay(L('اتعملت '+done+' مسودة. راجعها وانشرها.','Created '+done+' drafts. Review and publish them.'),'ok')}
+  catch(e){jdsSay((e&&e.message)||String(e),'bad')}
+  JDS.busy=false;JDS.prog='';await jdsLoad()}
+async function jdsPublishAll(rows){
+  JDS.busy=true;var done=0;
+  try{for(var i=0;i<rows.length;i+=20){var part=rows.slice(i,i+20);JDS.prog=L('بيتنشر '+Math.min(i+20,rows.length)+' من '+rows.length,'Publishing '+Math.min(i+20,rows.length)+' of '+rows.length);render();
+    var ld=await hraCall('jdLoad',{request:{keys:part.map(function(r){return r.key}).slice(0,30)}});
+    var items=part.filter(function(r){return ld.items&&ld.items[r.key]}).map(function(r){return jdsItem(r,ld.items[r.key].content,'Published')});
+    if(items.length){await hraCall('jdSave',{request:{items:items}});done+=items.length}}
+    jdsSay(L('اتنشر '+done+' توصيف وبقى ظاهر للموظفين.','Published '+done+' descriptions; employees can see them now.'),'ok')}
+  catch(e){jdsSay((e&&e.message)||String(e),'bad')}
+  JDS.busy=false;JDS.prog='';await jdsLoad()}
+function jdsChip(r){var s=r.Status;return s==='Published'?'<span style="background:#E8F5E9;color:#1B5E20;padding:2px 9px;border-radius:10px;font-size:12px">'+L('منشور','Published')+' v'+esc(r.Version)+'</span>':s==='Draft'?'<span style="background:#FFF8E1;color:#8a6d00;padding:2px 9px;border-radius:10px;font-size:12px">'+L('مسودة','Draft')+' v'+esc(r.Version)+'</span>':'<span style="background:#EEF2F7;color:#556;padding:2px 9px;border-radius:10px;font-size:12px">'+L('بدون توصيف','None')+'</span>'}
+function jdsFiltered(){var q=String(JDS.q||'').toLowerCase().trim();return (JDS.d||[]).filter(function(r){if(JDS.st==='none'&&r.Status)return false;if(JDS.st==='Draft'&&r.Status!=='Draft')return false;if(JDS.st==='Published'&&r.Status!=='Published')return false;if(JDS.dept&&(r.Dept||r.DeptAr)!==JDS.dept)return false;if(!q)return true;return (r.Position+' '+r.PositionAr+' '+r.Dept+' '+r.DeptAr+' '+r.Code).toLowerCase().indexOf(q)>=0})}
+function vHrJd(){
+  var h='<h2>'+L('التوصيف الوظيفي','Job descriptions')+'</h2><div class="sub-note" style="color:var(--muted);margin:-4px 0 12px">'+L('كل وظيفة ليها توصيف مرقّم بالعربي والإنجليزي بيظهر للموظف في ملفه. المسودات بتتولّد من اسم الوظيفة والإدارة والدرجة، ولازم تتراجع قبل النشر. الموظف يقدر يطلب تعديل بند برقمه، وبتوافق عليه من موافقات HR.','Each position has a numbered bilingual description shown in the employee profile. Drafts are generated from the title, department and grade and must be reviewed before publishing. Employees can request a change to an item by its number; you approve it in HR Approvals.')+'</div>';
+  if(!HRA.token)return h+engGate();
+  if(JDS.edit)return h+jdsEditor();
+  if(!JDS.d&&JDS.failed)return h+'<div style="margin:0 0 10px;padding:10px 14px;border-radius:10px;font-size:13px;background:#FDECEA;color:#B71C1C">'+esc(JDS.msg?JDS.msg.t:'')+'</div><button class="btn" data-jd="reload">'+L('إعادة المحاولة','Try again')+'</button>';
+  if(!JDS.d){if(!JDS.busy)setTimeout(jdsLoad,0);return h+card(L('التوصيف الوظيفي','Job descriptions'),'<div class="empty">'+L('جاري التحميل…','Loading…')+'</div>')}
+  var m=JDS.msg,dis=JDS.busy?' disabled':'';
+  if(m)h+='<div style="margin:0 0 10px;padding:10px 14px;border-radius:10px;font-size:13px;background:'+(m.k==='bad'?'#FDECEA;color:#B71C1C':m.k==='ok'?'#E8F5E9;color:#1B5E20':'#EEF2F7;color:#334')+'">'+esc(m.t)+'</div>';
+  if(JDS.prog)h+='<div style="margin:0 0 10px;padding:10px 14px;border-radius:10px;font-size:13px;background:#EEF2F7;color:#334">'+esc(JDS.prog)+'</div>';
+  var all=JDS.d,nNone=all.filter(function(r){return !r.Status}).length,nD=all.filter(function(r){return r.Status==='Draft'}).length,nP=all.filter(function(r){return r.Status==='Published'}).length;
+  h+='<div class="kpis">'+kpi(L('الوظائف','Positions'),all.length)+kpi(L('بدون توصيف','No description'),nNone,'',nNone?'warn':'')+kpi(L('مسودات','Drafts'),nD)+kpi(L('منشورة','Published'),nP,'','good')+'</div>';
+  var depts={};all.forEach(function(r){var d=r.Dept||r.DeptAr;if(d)depts[d]=r.DeptAr||r.Dept});
+  var rows=jdsFiltered();
+  var bar='<div class="frm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:10px"><label>'+L('بحث','Search')+'<input type="text" id="jd_q" value="'+esc(JDS.q)+'" placeholder="'+L('اسم الوظيفة أو الإدارة','Position or department')+'"></label><label>'+L('الإدارة','Department')+'<select id="jd_dept"><option value="">'+L('الكل','All')+'</option>'+Object.keys(depts).sort().map(function(k){return '<option value="'+esc(k)+'"'+(JDS.dept===k?' selected':'')+'>'+esc(depts[k]===k?k:depts[k]+' - '+k)+'</option>'}).join('')+'</select></label><label>'+L('الحالة','Status')+'<select id="jd_st"><option value="">'+L('الكل','All')+'</option><option value="none"'+(JDS.st==='none'?' selected':'')+'>'+L('بدون توصيف','No description')+'</option><option value="Draft"'+(JDS.st==='Draft'?' selected':'')+'>'+L('مسودات','Drafts')+'</option><option value="Published"'+(JDS.st==='Published'?' selected':'')+'>'+L('منشورة','Published')+'</option></select></label></div>';
+  var nonef=rows.filter(function(r){return !r.Status}).length,draftf=rows.filter(function(r){return r.Status==='Draft'}).length;
+  bar+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button class="btn" data-jd="genall"'+dis+(nonef?'':' disabled')+'>'+L('توليد مسودات للوظائف بدون توصيف ('+nonef+')','Generate drafts for positions without one ('+nonef+')')+'</button><button class="btn secondary" data-jd="puball"'+dis+(draftf?'':' disabled')+'>'+L('نشر كل المسودات المعروضة ('+draftf+')','Publish all listed drafts ('+draftf+')')+'</button><button class="btn secondary" data-jd="reload"'+dis+'>'+L('تحديث','Refresh')+'</button></div>';
+  var show=rows.slice(0,JDS.all?2000:150).map(function(r){return '<tr><td>'+esc(r.DeptAr||r.Dept)+'</td><td><b>'+esc(r.PositionAr||r.Position)+'</b><div dir="ltr" style="color:#667;font-size:12px;text-align:left">'+esc(r.Position)+'</div></td><td>'+esc(r.Grade||'')+'</td><td>'+esc(r.Holders==null?'':r.Holders)+'</td><td>'+jdsChip(r)+'</td><td style="white-space:nowrap"><button class="btn secondary" data-jd="edit" data-k="'+esc(r.key)+'"'+dis+'>'+(r.Status?L('فتح وتعديل','Open & edit'):L('إنشاء','Create'))+'</button></td></tr>'}).join('');
+  h+=card(L('الوظائف','Positions')+' ('+rows.length+')',bar+(rows.length?'<div class="tablewrap"><table><thead><tr><th>'+L('الإدارة','Department')+'</th><th>'+L('الوظيفة','Position')+'</th><th>'+L('الدرجة','Grade')+'</th><th>'+L('عدد الشاغلين','Holders')+'</th><th>'+L('الحالة','Status')+'</th><th></th></tr></thead><tbody>'+show+'</tbody></table></div>'+(rows.length>150?'<div style="margin-top:8px"><button class="mini" data-jd="all">'+(JDS.all?L('عرض أقل','Show fewer'):L('عرض الكل ('+rows.length+')','Show all ('+rows.length+')'))+'</button></div>':''):'<div class="empty">'+L('مفيش وظائف مطابقة.','No matching positions.')+'</div>'));
+  return h}
+function jdsEditor(){
+  var E=JDS.edit,r=E.row,c=E.c,dis=JDS.busy?' disabled':'',m=JDS.msg,items=jdsNum(c.items),h='';
+  if(m)h+='<div style="margin:0 0 10px;padding:10px 14px;border-radius:10px;font-size:13px;background:'+(m.k==='bad'?'#FDECEA;color:#B71C1C':m.k==='ok'?'#E8F5E9;color:#1B5E20':'#EEF2F7;color:#334')+'">'+esc(m.t)+'</div>';
+  h+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;position:sticky;top:0;background:var(--bg,#fff);padding:6px 0;z-index:5"><button class="btn secondary" data-jd="back"'+dis+'>'+L('رجوع للقائمة','Back to list')+'</button><button class="btn" data-jd="savedraft"'+dis+'>'+L('حفظ كمسودة','Save as draft')+'</button><button class="btn" data-jd="publish"'+dis+' style="background:#1d6b52">'+L('نشر للموظفين','Publish')+'</button><button class="btn secondary" data-jd="preview">'+L('معاينة','Preview')+'</button><button class="btn secondary" data-jd="regen"'+dis+'>'+L('إعادة توليد المحتوى','Regenerate content')+'</button></div>';
+  var head='<div style="margin-bottom:8px"><b>'+esc(r.PositionAr||r.Position)+'</b> <span dir="ltr" style="color:#667">'+esc(r.Position)+'</span> · '+esc(r.DeptAr||r.Dept)+(r.Grade?' · '+esc(r.Grade):'')+'</div>';
+  [['purpose',L('الغرض من الوظيفة','Job purpose'),'3'],['reports',L('تتبع (المسؤول المباشر)','Reports to'),'1'],['supervises',L('يشرف على','Supervises'),'2']].forEach(function(f){var o=c[f[0]]||{ar:'',en:''};
+    head+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px"><label>'+esc(f[1])+' (ع)<textarea data-jdf="'+f[0]+'" data-l="ar" rows="'+f[2]+'" style="width:100%">'+esc(o.ar||'')+'</textarea></label><label dir="ltr" style="text-align:left">'+esc(f[1])+' (EN)<textarea data-jdf="'+f[0]+'" data-l="en" rows="'+f[2]+'" style="width:100%">'+esc(o.en||'')+'</textarea></label></div>'});
+  h+=card(L('بيانات الوظيفة','Position summary'),head);
+  JDS_ORDER.forEach(function(s){var list=items.filter(function(x){return x.s===s});
+    var body=list.map(function(x){var ix=c.items.indexOf(x);return '<div style="display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed #dde6e2"><span style="min-width:34px;height:24px;border-radius:12px;background:#1d6b52;color:#fff;text-align:center;font-size:12px;line-height:24px;margin-top:6px">'+x.n+'</span><div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px"><textarea data-jdi="'+ix+'" data-l="ar" rows="2" style="width:100%">'+esc(x.ar||'')+'</textarea><textarea dir="ltr" data-jdi="'+ix+'" data-l="en" rows="2" style="width:100%;text-align:left">'+esc(x.en||'')+'</textarea></div><div style="display:flex;flex-direction:column;gap:2px"><button class="mini" data-jd="up" data-i="'+ix+'" title="'+L('لأعلى','Up')+'">▲</button><button class="mini" data-jd="down" data-i="'+ix+'" title="'+L('لأسفل','Down')+'">▼</button><button class="mini" data-jd="del" data-i="'+ix+'" title="'+L('حذف','Delete')+'">✕</button></div></div>'}).join('');
+    h+=card(L(JDS_SEC[s][0],JDS_SEC[s][1])+' ('+list.length+')',(body||'<div class="empty">'+L('مفيش بنود.','No items.')+'</div>')+'<div style="margin-top:8px"><button class="btn secondary" data-jd="add" data-s="'+s+'">'+L('إضافة بند','Add item')+'</button></div>')});
+  return h}
+function jdsCopyIn(){document.querySelectorAll('[data-jdf]').forEach(function(t){var f=t.getAttribute('data-jdf'),l=t.getAttribute('data-l');JDS.edit.c[f]=JDS.edit.c[f]||{ar:'',en:''};JDS.edit.c[f][l]=t.value});document.querySelectorAll('[data-jdi]').forEach(function(t){var x=JDS.edit.c.items[+t.getAttribute('data-jdi')];if(x)x[t.getAttribute('data-l')]=t.value})}
+async function jdsSaveEdit(status){
+  jdsCopyIn();var E=JDS.edit,c=E.c;c.items=c.items.filter(function(x){return String(x.ar||'').trim()||String(x.en||'').trim()});
+  if(!c.items.length){jdsSay(L('لازم يبقى فيه بند واحد على الأقل.','At least one item is required.'),'bad');render();return}
+  if(status==='Published'&&!confirm(L('هتنشر التوصيف ده ويظهر للموظفين في ملفهم. تكمل؟','This publishes the description to employees in their profile. Continue?')))return;
+  JDS.busy=true;render();
+  try{var j=await hraCall('jdSave',{request:{items:[jdsItem(E.row,c,status)]}});var s=(j.saved||[])[0]||{};E.row.Status=s.Status||status;E.row.Version=s.Version||E.row.Version;
+    JDS.edit=null;jdsSay(status==='Published'?L('اتنشر.','Published.'):L('اتحفظت المسودة.','Draft saved.'),'ok')}
+  catch(e){jdsSay((e&&e.message)||String(e),'bad')}
+  JDS.busy=false;render()}
+document.addEventListener('input',function(e){var t=e.target;if(!t||!t.closest)return;if(t.id==='jd_q'){JDS.q=t.value;clearTimeout(JDS._t);JDS._t=setTimeout(function(){var p=t.selectionStart;render();var n=document.getElementById('jd_q');if(n){n.focus();try{n.setSelectionRange(p,p)}catch(_e){}}},250)}});
+document.addEventListener('change',function(e){var t=e.target;if(!t)return;if(t.id==='jd_dept'){JDS.dept=t.value;render()}else if(t.id==='jd_st'){JDS.st=t.value;render()}});
+document.addEventListener('click',function(e){
+  var el=e.target&&e.target.closest?e.target.closest('[data-jd]'):null;if(!el)return;e.preventDefault();e.stopPropagation();
+  var a=el.getAttribute('data-jd');if(JDS.busy&&a!=='preview')return;jdsSay('');
+  if(a==='reload'){JDS.failed=false;JDS.d=null;render()}
+  else if(a==='all'){JDS.all=!JDS.all;render()}
+  else if(a==='genall'){jdsGenerate(jdsFiltered().filter(function(r){return !r.Status}))}
+  else if(a==='puball'){var rs=jdsFiltered().filter(function(r){return r.Status==='Draft'});if(rs.length&&confirm(L('هتنشر '+rs.length+' توصيف ويظهروا للموظفين. راجعتهم؟','This publishes '+rs.length+' descriptions to employees. Have you reviewed them?')))jdsPublishAll(rs)}
+  else if(a==='edit'){var r=jdsRow(el.getAttribute('data-k'));if(!r)return;
+    if(!r.Status){JDS.edit={row:r,c:jdsBuildFor(r)};render();return}
+    JDS.busy=true;render();hraCall('jdLoad',{request:{keys:[r.key]}}).then(function(j){var x=j.items&&j.items[r.key];JDS.edit={row:r,c:x?x.content:jdsBuildFor(r)}}).catch(function(er){jdsSay((er&&er.message)||String(er),'bad')}).then(function(){JDS.busy=false;render()})}
+  else if(a==='back'){if(confirm(L('الرجوع من غير حفظ هيمسح التغييرات اللي ماتحفظتش. تكمل؟','Leaving without saving discards unsaved changes. Continue?'))){JDS.edit=null;render()}}
+  else if(a==='savedraft'){jdsSaveEdit('Draft')}
+  else if(a==='publish'){jdsSaveEdit('Published')}
+  else if(a==='preview'){jdsCopyIn();dlgShow(L('معاينة التوصيف','Preview'),jdsDocHtml(JDS.edit.row,JDS.edit.c))}
+  else if(a==='regen'){if(confirm(L('هيتم استبدال كل البنود بمحتوى جديد متولّد. تكمل؟','All items will be replaced by newly generated content. Continue?'))){JDS.edit.c=jdsBuildFor(JDS.edit.row);render()}}
+  else{jdsCopyIn();var c=JDS.edit.c,i=+el.getAttribute('data-i');
+    if(a==='del'){c.items.splice(i,1)}
+    else if(a==='up'||a==='down'){var x=c.items[i],s=x.s,j=i+(a==='up'?-1:1);if(c.items[j]&&c.items[j].s===s){c.items[i]=c.items[j];c.items[j]=x}}
+    else if(a==='add'){var s2=el.getAttribute('data-s'),last=-1;c.items.forEach(function(y,k){if(y.s===s2)last=k});c.items.splice(last+1,0,{s:s2,ar:'',en:''})}
+    render()}
+},true);
+
 var GRN={d:null,busy:false,msg:null,edit:null};
 function grnSay(t,k){GRN.msg=t?{t:t,k:k||'info'}:null}
 function grnRun(p,okMsg,after){GRN.busy=true;render();return p.then(function(j){if(after)after(j);else GRN.d=j;if(okMsg)grnSay(okMsg,'ok');PAY_GARN.ok=false;PAY_GARN.tried=0;return j}).catch(function(e){grnSay((e&&e.message)||String(e),'bad');if(!GRN.d)GRN.failed=true}).then(function(){GRN.busy=false;render()})}
