@@ -1239,7 +1239,8 @@ var SUITE_HEADER_BG_KEY='flexpet_suite_header_bg_v1',SUITE_HOME_BG_KEY='flexpet_
 /* V339: appearance: header-bar color, and dropdown-menus color/transparency, saved on this computer */
 var SUITE_TOP_COLOR_KEY='flexpet_suite_top_color_v1',SUITE_MENU_COLOR_KEY='flexpet_suite_menu_color_v1',SUITE_MENU_OP_KEY='flexpet_suite_menu_op_v1';
 function suiteBgGet(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
-function suiteBgSet(k,v){try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k);return true}catch(e){alert(L('تعذر الحفظ: الصورة كبيرة جداً.','Could not save: the image is too large.'));return false}}
+function suiteL(a,b){return typeof L==='function'?L(a,b):(document.documentElement.lang==='en'?b:a)}
+function suiteBgSet(k,v){try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k);return true}catch(e){alert(suiteL('تعذر الحفظ: الصورة كبيرة جداً.','Could not save: the image is too large.'));return false}}
 function suiteHomeOpacity(){var n=Number(suiteBgGet(SUITE_HOME_BG_OP_KEY));return (n>0&&n<=1)?n:0.5}
 function suiteTopColor(){return suiteBgGet(SUITE_TOP_COLOR_KEY)||''}
 function suiteMenuColor(){return suiteBgGet(SUITE_MENU_COLOR_KEY)||''}
@@ -1258,8 +1259,8 @@ function suiteApplyAppearance(){
   st.textContent=css;
 }
 function suiteStoreBg(file,key){
-  if(!file||!/^image\//.test(file.type)){alert(L('اختر ملف صورة.','Choose an image file.'));return}
-  if(file.size>1.5*1024*1024){alert(L('الصورة كبيرة. اختر صورة أقل من 1.5 ميجا.','The image is too large. Choose one under 1.5 MB.'));return}
+  if(!file||!/^image\//.test(file.type)){alert(suiteL('اختر ملف صورة.','Choose an image file.'));return}
+  if(file.size>1.5*1024*1024){alert(suiteL('الصورة كبيرة. اختر صورة أقل من 1.5 ميجا.','The image is too large. Choose one under 1.5 MB.'));return}
   var r=new FileReader();r.onload=function(){if(suiteBgSet(key,String(r.result)))suiteApplyAppearance()};r.readAsDataURL(file);
 }
 function suiteApplyBrandLogo(){
@@ -22059,7 +22060,7 @@ try{window.__hrPatchV321={queue:typeof cloudRevive,ent:typeof entNorm}}catch(e){
       var k=normCode(e.code);if(!k)return;
       var x=by[k];
       if(!x){
-        x={code:String(e.code),name:e.name||'',nameAr:e.nameAr||'',dept:e.dept||'',sec:e.sec||'',unit:e.unit||'',pos:e.pos||'',grade:e.grade||e.gr||'',jcode:e.jcode||e.jc||'',gender:e.gender||e.gn||'',cls:e.cls||e.classification||'',cat:e.cat||e.category||'',hire:e.hire||e.hireDate,cs:e.cs||e.contractStart,ce:e.ce||e.contractEnd,pe:e.pe||e.probationEnd,se:e.se||e.serviceEnd,endReason:e.endReason||'',rt:e.rt||e.reportsTo||'',id:e.id||e.nationalId||'',og:e.og||e.overallGrade||'',spec:e.spec||e.specialization||'',qual:e.qual||e.qualification||'',uni:e.uni||e.university||'',gy:gyFix(e.gy||e.graduationYear||''),phone:e.phone||e.phoneNumber||e.mobile||'',status:e.st||e.status||'',active:e.active};
+        x={code:String(e.code),name:e.name||'',nameAr:e.nameAr||'',dept:e.dept||'',sec:e.sec||'',unit:e.unit||'',pos:e.pos||'',grade:e.grade||e.gr||'',jcode:e.jcode||e.jc||'',gender:e.gender||e.gn||'',cls:e.cls||e.classification||'',cat:e.cat||e.category||'',hire:e.hire||e.hireDate,cs:e.cs||e.contractStart,ce:e.ce||e.contractEnd,pe:e.pe||e.probationEnd,se:e.se||e.serviceEnd,endReason:e.endReason||'',rt:e.rt||e.reportsTo||'',id:e.id||e.nationalId||'',og:e.og||e.overallGrade||'',spec:e.spec||e.specialization||'',qual:e.qual||e.qualification||'',uni:e.uni||e.university||'',gy:String(e.gy||e.graduationYear||'').trim().replace(/^(\d{4})\.0+$/,'$1'),phone:e.phone||e.phoneNumber||e.mobile||'',status:e.st||e.status||'',active:e.active};
         by[k]=x;out.push(x);
       }else{
         /* Fill missing details from secondary sources without overwriting the richer Workforce record. */
