@@ -1,0 +1,5 @@
+passkey-worker/
+*.xlsx
+*.xls
+*.csv
+*.gs
