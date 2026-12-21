@@ -5987,15 +5987,16 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var c = $('kppCnt'); if (c) { var h = document.createElement('div'); h.innerHTML = kppCntHtml(); c.className = h.firstChild.className; c.textContent = h.firstChild.textContent; }
   });
   /* the employee's own approved KPIs, shown above the job description */
+  function kmPer(p) { var m = /^(\d{4})-(M(\d\d)|Q(\d)|Y)$/.exec(p || ''); if (!m) return ''; var mn = ['يناير|Jan', 'فبراير|Feb', 'مارس|Mar', 'أبريل|Apr', 'مايو|May', 'يونيو|Jun', 'يوليو|Jul', 'أغسطس|Aug', 'سبتمبر|Sep', 'أكتوبر|Oct', 'نوفمبر|Nov', 'ديسمبر|Dec']; if (m[3]) { var x = mn[+m[3] - 1].split('|'); return L(x[0], x[1]) + ' ' + m[1]; } return m[4] ? L('الربع ' + m[4] + ' ' + m[1], 'Q' + m[4] + ' ' + m[1]) : L('سنة ' + m[1], 'Year ' + m[1]); }
   function kmLoad() {
     var b = $('kmBox'); if (!b) return; b.innerHTML = '';
     api('kpiMine').then(function (j) {
       var rows = (j && j.rows) || []; if (!rows.length) return;
       var tot = 0; rows.forEach(function (r) { tot += Number(r.Weight) || 0; });
-      b.innerHTML = '<div class="jdhead"><div class="jdt">' + esc(L('مؤشرات أدائي المعتمدة', 'My approved performance indicators')) + '</div></div><div style="overflow-x:auto"><table class="kmt"><thead><tr><th>' + esc(L('م', 'No.')) + '</th><th>' + esc(L('المؤشر', 'Indicator')) + '</th><th>' + esc(L('الوزن', 'Weight')) + '</th><th>' + esc(L('المستهدف', 'Target')) + '</th></tr></thead><tbody>' +
+      b.innerHTML = '<div class="jdhead"><div class="jdt">' + esc(L('مؤشرات أدائي المعتمدة', 'My approved performance indicators')) + '</div></div><div style="overflow-x:auto"><table class="kmt"><thead><tr><th>' + esc(L('م', 'No.')) + '</th><th>' + esc(L('المؤشر', 'Indicator')) + '</th><th>' + esc(L('الوزن', 'Weight')) + '</th><th>' + esc(L('المستهدف', 'Target')) + '</th><th>' + esc(L('المحقق', 'Actual')) + '</th></tr></thead><tbody>' +
         rows.map(function (r, i) {
           var nm = LANG === 'en' ? (r.NameEn || r.NameAr) : (r.NameAr || r.NameEn), df = LANG === 'en' ? (r.DefEn || r.DefAr) : (r.DefAr || r.DefEn), fm = LANG === 'en' ? (r.FmEn || r.FmAr) : (r.FmAr || r.FmEn);
-          return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(nm) + '</b>' + (df ? '<div class="kd">' + esc(df) + '</div>' : '') + (fm ? '<div class="kf" dir="' + (LANG === 'en' ? 'ltr' : 'rtl') + '">' + esc(fm) + '</div>' : '') + '</td><td>' + esc(r.Weight) + '%</td><td>' + (r.Target == null ? '—' : esc(r.Target) + (r.Unit ? ' ' + esc(r.Unit) : '')) + (r.Upcoming ? '<div class="kd">' + esc(L('من ', 'From ') + r.From) + '</div>' : '') + '</td></tr>';
+          return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(nm) + '</b>' + (df ? '<div class="kd">' + esc(df) + '</div>' : '') + (fm ? '<div class="kf" dir="' + (LANG === 'en' ? 'ltr' : 'rtl') + '">' + esc(fm) + '</div>' : '') + '</td><td>' + esc(r.Weight) + '%</td><td>' + (r.Target == null ? '—' : esc(r.Target) + (r.Unit ? ' ' + esc(r.Unit) : '')) + (r.Upcoming ? '<div class="kd">' + esc(L('من ', 'From ') + r.From) + '</div>' : '') + '</td><td>' + (r.Actual == null ? '—' : esc(r.Actual) + (r.Unit ? ' ' + esc(r.Unit) : '') + (r.Pct == null ? '' : ' <b>(' + esc(Math.round(r.Pct)) + '%)</b>') + '<div class="kd">' + esc(kmPer(r.ActualPeriod)) + '</div>') + '</td></tr>';
         }).join('') + '</tbody></table></div><p class="small" style="margin-top:-6px">' + esc(L('مجموع الأوزان: ', 'Total weight: ') + Math.round(tot * 100) / 100 + '%') + '</p>';
     }).catch(function () { b.innerHTML = ''; });
   }
