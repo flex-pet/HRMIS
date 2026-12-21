@@ -17079,6 +17079,30 @@ JDG.subFor = function (p, fn, lv) {
   JDG.SUB.forEach(function (x) { if (!r && x[0].test(t)) r = x[1]; });
   return r;
 };
+JDG.locTxt = function (body, en) {
+  var s = String(body || ''), adm = /corporate|central|المبنى الإداري|Administration Building/i.test(s), c1 = /CP-01|CB1/.test(s), c2 = /CP-02|CB2/.test(s), set = [];
+  if (!(adm || c1 || c2)) return null;
+  if (adm) { set.push(en ? 'Administration Building' : 'المبنى الإداري'); c1 = c2 = true; }
+  if (c1) set.push('CB1'); if (c2) set.push('CB2');
+  var pre = en ? 'Flex PET Egypt - Ain Sokhna - ' : 'فليكس بي إي تي مصر - العين السخنة - ';
+  return set.map(function (x) { return pre + x; }).join(en ? ', ' : '، ');
+};
+JDG.fixContent = function (c) {
+  if (!c || typeof c !== 'object') return c;
+  (c.items || []).forEach(function (x) {
+    if (!x || x.s !== 'cond') return;
+    ['ar', 'en'].forEach(function (l) {
+      var m = String(x[l] || '').match(l === 'ar' ? /^(مكان العمل:\s*)([\s\S]*)$/ : /^(Work location:\s*)([\s\S]*)$/);
+      if (m) { var r = JDG.locTxt(m[2], l === 'en'); if (r) x[l] = m[1] + r; }
+    });
+  });
+  var pu = c.purpose;
+  if (pu && typeof pu === 'object') {
+    if (pu.ar) pu.ar = String(pu.ar).replace(/^[^:：.]{1,90}[:：]\s*/, '').replace(/،\s*وذلك بصفته [^،]+،/, '،');
+    if (pu.en) pu.en = String(pu.en).replace(/^The .{1,90}? is accountable to /, 'To ').replace(/^The .{1,90}? (leads|manages and develops|supervises the day-to-day execution of|performs, follows up and improves|carries out|supports|performs the assigned tasks within) /i, function (m0, v) { return v.charAt(0).toUpperCase() + v.slice(1) + ' '; });
+  }
+  return c;
+};
 JDG.isJr = function (p) { return /^(JO|BO|GT|GTE|GET)$/.test(String(p.Grade || '').toUpperCase().trim()); };
 JDG.STOPWORK = 'إيقاف أي عمل أو نشاط يمثل خطرًا فوريًا على السلامة أو سلامة الغذاء والإبلاغ عنه فورًا§Stop any work or activity that presents an immediate danger to safety or food safety and report it at once';
 JDG.build = function (p) {
@@ -17105,12 +17129,8 @@ JDG.build = function (p) {
   /* skills */
   pick(k.skills, hi ? 3 : 2).concat(JDG.SOFT[lv] || []).forEach(function (x) { add('skills', x); });
   /* conditions */
-  var plants = (p.Plants || []).filter(Boolean), plAr = [], plEn = [];
-  plants.forEach(function (x) {
-    var u = String(x).trim().toUpperCase(), L3 = u === 'CORPORATE' || u === 'CENTRAL' ? ['المبنى الإداري§Administration Building', 'CP-01§CP-01', 'CP-02§CP-02'] : [x + '§' + x];
-    L3.forEach(function (z) { var q = z.split('§'), a1 = (q[0] === x ? q[0] : 'مصنع فليكس بي إي تي مصر - ' + q[0]), e1 = (q[1] === x ? q[1] : 'Flex PET Egypt Plant - ' + q[1]); if (plAr.indexOf(a1) < 0) { plAr.push(a1); plEn.push(e1); } });
-  });
-  if (plants.length) items.push({ s: 'cond', ar: 'مكان العمل: ' + plAr.join(' - '), en: 'Work location: ' + plEn.join(' - ') });
+  var plants = (p.Plants || []).filter(Boolean);
+  if (plants.length) items.push({ s: 'cond', ar: 'مكان العمل: ' + (JDG.locTxt(plants.join(', '), false) || plants.join('، ')), en: 'Work location: ' + (JDG.locTxt(plants.join(', '), true) || plants.join(', ')) });
   var cond = JDG.COND[k.site] || JDG.COND.office;
   cond.forEach(function (x) { add('cond', x); });
   if (lv === 'exec' || lv === 'mgr') add('cond', 'قد يتطلب العمل تجاوز ساعات العمل الرسمية والسفر داخل الدولة أو خارجها عند الحاجة§May require work beyond official hours and travel inside or outside the country when needed');
@@ -17128,8 +17148,8 @@ JDG.build = function (p) {
   /* header */
   var vb = sp(JDG.VERB[lv][0]), pu = sp(k.pur);
   var purpose = {
-    ar: vb.ar + ' ' + pu.ar + ' في ' + (dept.ar ? 'إدارة ' + dept.ar : 'الشركة') + ' في فليكس بي إي تي مصر، وذلك بصفته ' + title.ar + '، وفق سياسات الشركة ومتطلبات الجودة وسلامة الغذاء (FSSC 22000 / HACCP) والسلامة والصحة المهنية.',
-    en: 'The ' + title.en + ' ' + vb.en.charAt(0).toLowerCase() + vb.en.slice(1) + ' ' + pu.en + (dept.en ? ' in the ' + dept.en + ' department' : '') + ' at Flex PET Egypt, in line with company policies, quality and food safety requirements (FSSC 22000 / HACCP) and occupational health and safety.'
+    ar: vb.ar + ' ' + pu.ar + ' في ' + (dept.ar ? 'إدارة ' + dept.ar : 'الشركة') + ' في فليكس بي إي تي مصر، وفق سياسات الشركة ومتطلبات الجودة وسلامة الغذاء (FSSC 22000 / HACCP) والسلامة والصحة المهنية.',
+    en: vb.en + ' ' + pu.en + (dept.en ? ' in the ' + dept.en + ' department' : '') + ' at Flex PET Egypt, in line with company policies, quality and food safety requirements (FSSC 22000 / HACCP) and occupational health and safety.'
   };
   var rep = p.Reports ? { ar: p.Reports.ar || p.Reports.en || '', en: p.Reports.en || p.Reports.ar || '' } : { ar: 'حسب الهيكل التنظيمي المعتمد', en: 'As per the approved organization chart' };
   var sup = (p.Supervises || []).length ? { ar: p.Supervises.map(function (x) { return x.ar || x.en; }).join('، '), en: p.Supervises.map(function (x) { return x.en || x.ar; }).join(', ') } : { ar: 'لا يوجد', en: 'None' };
@@ -17240,7 +17260,7 @@ function jdsLibRead(f){
   }).catch(function(e){jdsSay((e&&e.message)||String(e),'bad')}).then(function(){JDS.busy=false;render()})}
 function jdsLibContent(r,lp){
   var c=jdsBuildFor(r),pa=r.PositionAr||r.Position||'',pe=r.Position||r.PositionAr||'',da=r.DeptAr||r.Dept||'',de=r.Dept||r.DeptAr||'';
-  c.purpose={ar:String(lp.purpose.ar).split('{P}').join(pa).split('{D}').join(da),en:String(lp.purpose.en).split('{P}').join(pe).split('{D}').join(de)};
+  c.purpose={ar:String(lp.purpose.ar).split('{P}').join(pa).split('{D}').join(da),en:String(lp.purpose.en).split('{P}').join(pe).split('{D}').join(de)};JDG.fixContent(c);
   var keep=c.items.filter(function(x){return x.s!=='resp'&&x.s!=='kpi'}),eng=c.items.filter(function(x){return x.s==='resp'});
   var ks=(lp.kpi||[]).map(function(x){return {s:'kpi',ar:x.ar,en:x.en}}),tag=function(g,x){var y=JDG.tg(g,x.ar+'§'+x.en);return {s:'resp',ar:y.ar,en:y.en}};
   var rs=(lp.resp||[]).map(function(x){return /^أي مهام أخرى/.test(x.ar)?tag('other',x):tag('kra',x)});
@@ -17320,14 +17340,14 @@ function vHrJd(){
   var rows=jdsFiltered();
   var bar='<div class="frm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:10px"><label>'+L('بحث','Search')+'<input type="text" id="jd_q" value="'+esc(JDS.q)+'" placeholder="'+L('اسم الوظيفة أو الإدارة','Position or department')+'"></label><label>'+L('الإدارة','Department')+'<select id="jd_dept"><option value="">'+L('الكل','All')+'</option>'+Object.keys(depts).sort().map(function(k){return '<option value="'+esc(k)+'"'+(JDS.dept===k?' selected':'')+'>'+esc(depts[k]===k?k:depts[k]+' - '+k)+'</option>'}).join('')+'</select></label><label>'+L('الحالة','Status')+'<select id="jd_st"><option value="">'+L('الكل','All')+'</option><option value="none"'+(JDS.st==='none'?' selected':'')+'>'+L('بدون توصيف','No description')+'</option><option value="Draft"'+(JDS.st==='Draft'?' selected':'')+'>'+L('مسودات','Drafts')+'</option><option value="Published"'+(JDS.st==='Published'?' selected':'')+'>'+L('منشورة','Published')+'</option></select></label></div>';
   var pubf=rows.filter(function(r){return r.Status==='Published'}).length,nonef=rows.filter(function(r){return !r.Status}).length,draftf=rows.filter(function(r){return r.Status==='Draft'}).length;
-  bar+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button class="btn" data-jd="genall"'+dis+(nonef?'':' disabled')+'>'+L('توليد مسودات للوظائف بدون توصيف ('+nonef+')','Generate drafts for positions without one ('+nonef+')')+'</button><button class="btn secondary" data-jd="puball"'+dis+(draftf?'':' disabled')+'>'+L('نشر كل المسودات المعروضة ('+draftf+')','Publish all listed drafts ('+draftf+')')+'</button><button class="btn secondary" data-jd="unpuball"'+dis+(pubf?'':' disabled')+' style="color:#b3261e">'+L('إلغاء نشر كل المعروض ('+pubf+')','Unpublish all listed ('+pubf+')')+'</button><button class="btn secondary" data-jd="reload"'+dis+'>'+L('تحديث','Refresh')+'</button><span style="display:inline-flex;gap:6px;align-items:center"><select id="jd_pl"><option value="ar"'+(JDS.pl!=='en'?' selected':'')+'>'+L('عربي','Arabic')+'</option><option value="en"'+(JDS.pl==='en'?' selected':'')+'>English</option></select><button class="btn secondary" data-jd="printall"'+dis+(draftf?'':' disabled')+'>'+L('طباعة كل المسودات المعروضة ('+draftf+')','Print all listed drafts ('+draftf+')')+'</button></span></div>';
-  var show=rows.slice(0,JDS.all?2000:150).map(function(r){return '<tr><td>'+esc(r.DeptAr||r.Dept)+'</td><td><b>'+esc(r.PositionAr||r.Position)+'</b><div dir="ltr" style="color:#667;font-size:12px;text-align:left">'+esc(r.Position)+'</div></td><td>'+esc(r.Grade||'')+'</td><td>'+esc(r.Holders==null?'':r.Holders)+'</td><td>'+jdsChip(r)+'</td><td style="white-space:nowrap"><button class="btn secondary" data-jd="edit" data-k="'+esc(r.key)+'"'+dis+'>'+(r.Status?L('فتح وتعديل','Open & edit'):L('إنشاء','Create'))+'</button>'+(r.Status==='Published'?' <button class="btn secondary" data-jd="unpub" data-k="'+esc(r.key)+'"'+dis+' style="color:#b3261e">'+L('إلغاء النشر','Unpublish')+'</button>':'')+'</td></tr>'}).join('');
+  bar+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button class="btn" data-jd="genall"'+dis+(nonef?'':' disabled')+'>'+L('توليد مسودات للوظائف بدون توصيف ('+nonef+')','Generate drafts for positions without one ('+nonef+')')+'</button><button class="btn secondary" data-jd="puball"'+dis+(draftf?'':' disabled')+'>'+L('نشر كل المسودات المعروضة ('+draftf+')','Publish all listed drafts ('+draftf+')')+'</button><button class="btn secondary" data-jd="unpuball"'+dis+(pubf?'':' disabled')+' style="color:#ff5252;font-weight:700">'+L('إلغاء نشر كل المعروض ('+pubf+')','Unpublish all listed ('+pubf+')')+'</button><button class="btn secondary" data-jd="reload"'+dis+'>'+L('تحديث','Refresh')+'</button><span style="display:inline-flex;gap:6px;align-items:center"><select id="jd_pl"><option value="ar"'+(JDS.pl!=='en'?' selected':'')+'>'+L('عربي','Arabic')+'</option><option value="en"'+(JDS.pl==='en'?' selected':'')+'>English</option></select><button class="btn secondary" data-jd="printall"'+dis+(draftf?'':' disabled')+'>'+L('طباعة كل المسودات المعروضة ('+draftf+')','Print all listed drafts ('+draftf+')')+'</button></span></div>';
+  var show=rows.slice(0,JDS.all?2000:150).map(function(r){return '<tr><td>'+esc(r.DeptAr||r.Dept)+'</td><td><b>'+esc(r.PositionAr||r.Position)+'</b><div dir="ltr" style="color:#667;font-size:12px;text-align:left">'+esc(r.Position)+'</div></td><td>'+esc(r.Grade||'')+'</td><td>'+esc(r.Holders==null?'':r.Holders)+'</td><td>'+jdsChip(r)+'</td><td style="white-space:nowrap"><button class="btn secondary" data-jd="edit" data-k="'+esc(r.key)+'"'+dis+'>'+(r.Status?L('فتح وتعديل','Open & edit'):L('إنشاء','Create'))+'</button>'+(r.Status==='Published'?' <button class="btn secondary" data-jd="unpub" data-k="'+esc(r.key)+'"'+dis+' style="color:#ff5252;font-weight:700">'+L('إلغاء النشر','Unpublish')+'</button>':'')+'</td></tr>'}).join('');
   h+=card(L('الوظائف','Positions')+' ('+rows.length+')',bar+(rows.length?'<div class="tablewrap"><table><thead><tr><th>'+L('الإدارة','Department')+'</th><th>'+L('الوظيفة','Position')+'</th><th>'+L('الدرجة','Grade')+'</th><th>'+L('عدد الشاغلين','Holders')+'</th><th>'+L('الحالة','Status')+'</th><th></th></tr></thead><tbody>'+show+'</tbody></table></div>'+(rows.length>150?'<div style="margin-top:8px"><button class="mini" data-jd="all">'+(JDS.all?L('عرض أقل','Show fewer'):L('عرض الكل ('+rows.length+')','Show all ('+rows.length+')'))+'</button></div>':''):'<div class="empty">'+L('مفيش وظائف مطابقة.','No matching positions.')+'</div>'));
   return h}
 function jdsEditor(){
   var E=JDS.edit,r=E.row,c=E.c,dis=JDS.busy?' disabled':'',m=JDS.msg,items=jdsNum(c.items),h='';
   if(m)h+='<div style="margin:0 0 10px;padding:10px 14px;border-radius:10px;font-size:13px;background:'+(m.k==='bad'?'#FDECEA;color:#B71C1C':m.k==='ok'?'#E8F5E9;color:#1B5E20':'#EEF2F7;color:#334')+'">'+esc(m.t)+'</div>';
-  h+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;position:sticky;top:0;background:var(--bg,#fff);padding:6px 0;z-index:5"><button class="btn secondary" data-jd="back"'+dis+'>'+L('رجوع للقائمة','Back to list')+'</button><button class="btn" data-jd="savedraft"'+dis+'>'+L('حفظ كمسودة','Save as draft')+'</button><button class="btn" data-jd="publish"'+dis+' style="background:#1d6b52">'+L('نشر للموظفين','Publish')+'</button>'+(JDS.edit&&JDS.edit.row&&JDS.edit.row.Status==='Published'?'<button class="btn secondary" data-jd="unpubedit"'+dis+' style="color:#b3261e">'+L('إلغاء النشر','Unpublish')+'</button>':'')+'<button class="btn secondary" data-jd="preview">'+L('معاينة','Preview')+'</button><button class="btn secondary" data-jd="regen"'+dis+'>'+L('إعادة توليد المحتوى','Regenerate content')+'</button></div>';
+  h+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;position:sticky;top:0;background:var(--bg,#fff);padding:6px 0;z-index:5"><button class="btn secondary" data-jd="back"'+dis+'>'+L('رجوع للقائمة','Back to list')+'</button><button class="btn" data-jd="savedraft"'+dis+'>'+L('حفظ كمسودة','Save as draft')+'</button><button class="btn" data-jd="publish"'+dis+' style="background:#1d6b52">'+L('نشر للموظفين','Publish')+'</button>'+(JDS.edit&&JDS.edit.row&&JDS.edit.row.Status==='Published'?'<button class="btn secondary" data-jd="unpubedit"'+dis+' style="color:#ff5252;font-weight:700">'+L('إلغاء النشر','Unpublish')+'</button>':'')+'<button class="btn secondary" data-jd="preview">'+L('معاينة','Preview')+'</button><button class="btn secondary" data-jd="regen"'+dis+'>'+L('إعادة توليد المحتوى','Regenerate content')+'</button></div>';
   var head='<div style="margin-bottom:8px"><b>'+esc(r.PositionAr||r.Position)+'</b> <span dir="ltr" style="color:#667">'+esc(r.Position)+'</span> · '+esc(r.DeptAr||r.Dept)+(r.Grade?' · '+esc(r.Grade):'')+'</div>';
   [['purpose','','3','الغرض من الوظيفة (عربي)','Job purpose (English)'],['reports','','1','تتبع (المسؤول المباشر) (عربي)','Reports to (English)'],['supervises','','2','يشرف على (عربي)','Supervises (English)']].forEach(function(f){var o=c[f[0]]||{ar:'',en:''};
     head+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px"><label>'+esc(f[3])+'<textarea data-jdf="'+f[0]+'" data-l="ar" rows="'+f[2]+'" style="width:100%">'+esc(o.ar||'')+'</textarea></label><label dir="ltr" style="text-align:left">'+esc(f[4])+'<textarea data-jdf="'+f[0]+'" data-l="en" rows="'+f[2]+'" style="width:100%">'+esc(o.en||'')+'</textarea></label></div>'});
@@ -19592,7 +19612,8 @@ async function hraCall(action,payload,tok){
     try{return await hraCallRaw(action,payload,tok)}catch(e){var m=String(e&&e.message||'');if(!/^PAIR\|/.test(m))throw e;
       var pc=window.prompt(m.replace(/^PAIR\|/,'')+'\n\n'+L('كود الربط:','Pairing code:'),'');if(!pc)throw new Error(m.replace(/^PAIR\|/,''));
       try{return await hraCallRaw(action,Object.assign({},payload,{pair:String(pc).trim()}),tok)}catch(e2){throw new Error(String(e2&&e2.message||'').replace(/^PAIR\|/,''))}}}
-  return hraCallRaw(action,payload,tok)}
+  var rr=await hraCallRaw(action,payload,tok);if(action==='jdLoad'&&rr&&rr.items){try{Object.keys(rr.items).forEach(function(k){if(rr.items[k]&&rr.items[k].content)JDG.fixContent(rr.items[k].content)})}catch(_e){}}
+  return rr}
 async function hraCallRaw(action,payload,tok){
   if(!/^https:\/\//.test(HRA.url))throw new Error(L('اكتب رابط خدمة البوابة (يبدأ بـ https وينتهي بـ /exec).','Enter the portal service link (starts with https and ends with /exec).'));
   var res=await fetch(HRA.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:action,token:tok===undefined?HRA.token:tok},payload||{}))});

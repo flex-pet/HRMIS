@@ -5361,7 +5361,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function loadJd() {
     var b = $('jdBox'); if (!b) return;
     b.innerHTML = loadingHtml();
-    api('jdMine').then(function (j) { JD.j = j; JD.form = null; renderJd(); }).catch(function (e) { if (!handleError(e)) b.innerHTML = errHtml(e); });
+    api('jdMine').then(function (j) { try { if (j && j.jd && j.jd.content) jdFixContent(j.jd.content); } catch (_e) {} JD.j = j; JD.form = null; renderJd(); }).catch(function (e) { if (!handleError(e)) b.innerHTML = errHtml(e); });
   }
   /* a responsibility may carry its group as "group name¦text"; KPI items have several ¦ and are left alone */
   function jdGrp(t) { t = String(t == null ? '' : t); var i = t.indexOf('\u00a6'); if (i <= 0 || t.indexOf('\u00a6', i + 1) >= 0) return { g: '', t: t }; return { g: t.slice(0, i), t: t.slice(i + 1) }; }
@@ -5371,6 +5371,31 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var t = jdPk(o); if (!t) return '';
     return '<div class="jdbox"><b>' + bi(ttl[0], ttl[1]) + '</b><div class="jda">' + esc(t) + '</div></div>';
   }
+  function jdLocTxt(body, en) {
+    var s = String(body || ''), adm = /corporate|central|المبنى الإداري|Administration Building/i.test(s), c1 = /CP-01|CB1/.test(s), c2 = /CP-02|CB2/.test(s), set = [];
+    if (!(adm || c1 || c2)) return null;
+    if (adm) { set.push(en ? 'Administration Building' : 'المبنى الإداري'); c1 = c2 = true; }
+    if (c1) set.push('CB1'); if (c2) set.push('CB2');
+    var pre = en ? 'Flex PET Egypt - Ain Sokhna - ' : 'فليكس بي إي تي مصر - العين السخنة - ';
+    return set.map(function (x) { return pre + x; }).join(en ? ', ' : '، ');
+  }
+  function jdFixContent(c) {
+    if (!c || typeof c !== 'object') return c;
+    (c.items || []).forEach(function (x) {
+      if (!x || x.s !== 'cond') return;
+      ['ar', 'en'].forEach(function (l) {
+        var m = String(x[l] || '').match(l === 'ar' ? /^(مكان العمل:\s*)([\s\S]*)$/ : /^(Work location:\s*)([\s\S]*)$/);
+        if (m) { var r = jdLocTxt(m[2], l === 'en'); if (r) x[l] = m[1] + r; }
+      });
+    });
+    var pu = c.purpose;
+    if (pu && typeof pu === 'object') {
+      if (pu.ar) pu.ar = String(pu.ar).replace(/^[^:：.]{1,90}[:：]\s*/, '').replace(/،\s*وذلك بصفته [^،]+،/, '،');
+      if (pu.en) pu.en = String(pu.en).replace(/^The .{1,90}? is accountable to /, 'To ').replace(/^The .{1,90}? (leads|manages and develops|supervises the day-to-day execution of|performs, follows up and improves|carries out|supports|performs the assigned tasks within) /i, function (m0, v) { return v.charAt(0).toUpperCase() + v.slice(1) + ' '; });
+    }
+    return c;
+  }
+  
   function renderJd() {
     var b = $('jdBox'); if (!b) return;
     var j = JD.j || {}, d = j.jd, en = LANG === 'en';
