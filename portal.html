@@ -2058,6 +2058,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 
   function logout() {
     var old = state.token;
+    try { sessionStorage.setItem('flexpet_no_auto_bio', '1'); } catch (e) {}
     try { var _ib = document.getElementById('impBar'); if (_ib) _ib.remove(); document.body.style.paddingTop = ''; } catch (e) {}
     if (old) { api('logout', { token: old }).catch(function () {}); }
     state = { viewCode: '', token: '', setupToken: '', profile: null, leave: null, manager: null, photoTried: false, pay: [], monthly: [], absences: [] };
@@ -2102,6 +2103,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         return;
       }
       msg($('loginMsg'), '', '');
+      try { localStorage.setItem('flexpet_login_method', 'pin'); } catch (e) {}
       startSession(j);
     }).catch(function (e) {
       msg($('loginMsg'), e.message, 'err');
@@ -6077,7 +6079,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       msg($('loginMsg'),'المس حساس البصمة الآن… | Touch the fingerprint sensor now…','info');
       return bioGet(publicKeyGetOptions(j.options));
     }).then(function(assertion){ if(!assertion) throw new Error(BIO_CANCEL); signingIn(); return passkeyCall('/auth/verify',{empCode:empCode,response:assertionJSON(assertion)}); })
-      .then(function(j){ if(!j.device) throw new Error(L('تم التحقق من البصمة لكن جهاز الحضور لم يُسجّل.','Fingerprint verified but the clock-in device was not registered.')); msg($('loginMsg'),'',''); startSession(j); })
+      .then(function(j){ if(!j.device) throw new Error(L('تم التحقق من البصمة لكن جهاز الحضور لم يُسجّل.','Fingerprint verified but the clock-in device was not registered.')); msg($('loginMsg'),'',''); try { localStorage.setItem('flexpet_login_method', 'bio'); } catch (e) {} startSession(j); })
       .catch(function(e){ if(e && (e.name==='NotAllowedError'||e.name==='AbortError')) msg($('loginMsg'),BIO_CANCEL,'info'); else msg($('loginMsg'),e.message,'err'); })
       .then(function(){ $('bioBtn').disabled=false; });
   });
@@ -7248,6 +7250,8 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
   } else {
     show('loginView');
     renderBioLogin(); // Show the passkey sign-in option on the first page load, not only after logout or language change.
+    /* last sign-in was by fingerprint: open the fingerprint prompt by itself (not after a manual sign-out, so another person can sign in) */
+    try { if (localStorage.getItem('flexpet_login_method') === 'bio' && !sessionStorage.getItem('flexpet_no_auto_bio') && $('empCode').value.trim() && bioSupported() && apiUrl()) setTimeout(function () { if (!$('bioBtn').disabled && !$('loginView').classList.contains('hidden')) $('bioBtn').click(); }, 500); } catch (e) {}
     if (!apiUrl()) msg($('loginMsg'), 'أول مرة؟ اضغط "إعدادات الاتصال" وألصق رابط الخدمة من HR. | First time? Open "Connection settings" and paste the service link from HR.', 'info');
   }
 
