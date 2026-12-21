@@ -3486,7 +3486,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     api('performance').then(function (j) {
       if (!j.row) { $('perfBox').innerHTML = '<p class="small">' + biText('مفيش بيانات أداء مسجّلة ليك لسه. | No performance data recorded for you yet.') + '</p>'; return; }
       var r = j.row;
-      $('perfBox').innerHTML = '<div class="fg">' + fields([
+      var pushed = r.PushedAt ? '<p class="small" style="margin:0 0 8px">' + biText('آخر تحديث للبيانات دي: ' + r.PushedAt + ' | Data last updated: ' + r.PushedAt) + '</p>' : '<p class="small" style="margin:0 0 8px">' + biText('تاريخ آخر تحديث غير مسجّل، هيظهر بعد التحديث الجاي. | Last-update date not recorded yet; it will show after the next update.') + '</p>';
+      $('perfBox').innerHTML = pushed + '<div class="fg">' + fields([
         ['فحص إعداد الأهداف', 'Goal-setting check', r.GoalCheck], ['مؤشرات مختارة', 'Selected KPIs', r.KPIs], ['مجالات النتائج', 'Key result areas', r.KRAs],
         ['الدرجة النهائية', 'Final score', r.FinalScore], ['التقدير', 'Rating', r.Rating], ['النتيجة', 'Outcome', r.Outcome], ['حالة الاعتماد', 'Approval status', r.ApprovalStatus],
         ['احتياجات تدريب من المؤشرات', 'KPI training needs', r.TrainingNeedsKPI], ['فجوات الكفاءات', 'Competency gaps', r.CompetencyGaps],

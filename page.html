@@ -2709,7 +2709,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_211226g';
+var HRA_CODE_EXPECTED='Flex-HRMIS_211226i';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z])$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -17517,6 +17517,22 @@ async function kpsRunImport(){
     KPS.imp=null;kpsSay('');KPS.loading=false;KPS.d=null}
   catch(e){kpsSay((e&&e.message)||String(e),'bad')}
   KPS.busy=false;render()}
+/* approved KPIs -> a "KPI Library" sheet in the layout of the Performance workbook, so they are pasted there once instead of being typed twice */
+function kpsExportRows(){
+  var rows=[];(KPS.d||[]).forEach(function(d){if(d.Status!=='Active')return;
+    var t=(KPS.tg&&KPS.tg[d.KpiId]||[]).slice(-1)[0],tv=t&&t.Target!=null&&t.Target!==''?Number(t.Target):'',pct=d.Unit==='%';
+    rows.push([d.KpiId,d.SourceCode||'',d.Position||d.PositionAr||'',d.KRA||'',d.NameEn||d.NameAr||'',Math.round(Number(d.Weight||0)*100)/10000,d.Selection||'',d.Dir==='down'?'Lower':'Higher',(tv!==''&&pct)?Math.round(tv*1e4)/1e6:tv,d.Unit||'',d.Freq==='Q'?'Quarterly':d.Freq==='Y'?'Annual':'Monthly',d.DefinitionEn||d.Definition||'',d.FormulaEn||d.Formula||'',d.TargetStatus||'',d.Scope?(d.ScopeEn||d.ScopeAr||d.Scope):'']);
+  });return rows}
+function kpsExport(){
+  if(typeof XLSX==='undefined'||!XLSX.utils){kpsSay(L('مكتبة الإكسل ما اتحملتش. اعمل تحديث للصفحة.','The Excel library did not load. Refresh the page.'),'bad');render();return}
+  var rows=kpsExportRows();if(!rows.length){kpsSay(L('مفيش مؤشرات شغالة تتصدّر.','There are no active KPIs to export.'),'bad');render();return}
+  var aoa=[['KPI ID','Position Code','Position','KRA','KPI','KPI Weight','Selection','Scoring Method','Target','Unit','Frequency','Definition','Calculation Formula','Target Status','Scope (info only)']].concat(rows);
+  var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(aoa),'KPI Library');
+  XLSX.writeFile(wb,'KPI_Library_from_HRMIS.xlsx');
+  var noCode=rows.filter(function(r){return !r[1]}).length,sc=rows.filter(function(r){return r[14]}).length;
+  kpsSay(L('اتصدّر '+rows.length+' مؤشر.'+(noCode?' '+noCode+' منهم من غير كود وظيفة، اكتب الكود يدوي قبل اللصق.':'')+(sc?' '+sc+' مؤشر خاص بقسم فرعي أو وحدة، والملف مالوش عمود لده فراجعهم.':''),'Exported '+rows.length+' KPIs.'+(noCode?' '+noCode+' have no position code; fill it in before pasting.':'')+(sc?' '+sc+' are scoped to a section/unit, which the workbook cannot hold; review them.':'')),'ok');render()}
+function kpsExportCard(){
+  return card(L('تصدير المؤشرات المعتمدة لملف الأداء','Export approved KPIs to the Performance workbook'),'<div style="font-size:13px;color:#667;margin-bottom:8px">'+L('بينزّل ملف فيه شيت KPI Library بنفس أعمدة ملف الأداء، بالمؤشرات الشغالة بأوزانها وآخر مستهدف متسجل. انسخ الصفوف في شيت KPI Library في ملف الأداء بدل ما تكتبها تاني.','Downloads a KPI Library sheet in the Performance workbook layout with the active KPIs, their weights and the latest target. Paste the rows into the workbook KPI Library sheet instead of typing them twice.')+'</div><button class="btn secondary" data-kp="expkpi"'+(KPS.busy?' disabled':'')+'>'+L('تصدير ملف Excel','Export Excel file')+'</button>')}
 function kpsImportCard(){
   var I=KPS.imp,R=KPS.impRes,dis=KPS.busy?' disabled':'',b='';
   if(R){b+='<div style="padding:10px 14px;border-radius:10px;background:#E8F5E9;color:#1B5E20;font-size:13px;margin-bottom:8px">'+L('اتضاف '+R.imported+' مؤشر. اتخطّى '+R.skipped+' لأنهم موجودين.','Added '+R.imported+' KPIs. Skipped '+R.skipped+' that already exist.')+'</div>';
@@ -17688,7 +17704,7 @@ function vHrKpi(){
   if(!KPS.d){if(!KPS.busy)setTimeout(kpsLoad,0);return h+card(L('مؤشرات الأداء','KPIs'),'<div class="empty">'+L('جاري التحميل…','Loading…')+'</div>')}
   var dis=KPS.busy?' disabled':'';
   if(KPS.sel)return h+kpsReadingsView();
-  h+=kpsBox()+kpsImportCard();
+  h+=kpsBox()+kpsImportCard()+kpsExportCard();
   if(KPS.form)h+=kpsFormHtml();
   var pos=(JDS.d||[]).slice().sort(function(a,b){return (a.Dept+'|'+a.Position)<(b.Dept+'|'+b.Position)?-1:1});
   h+='<div class="frm" style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px"><label style="flex:1;min-width:220px">'+L('إضافة مؤشر لوظيفة','Add a KPI to a position')+'<select id="kp_np"><option value="">'+L('اختار الوظيفة…','Choose a position…')+'</option>'+pos.map(function(r){return '<option value="'+esc(r.key)+'"'+(KPS.np===r.key?' selected':'')+'>'+esc(kpsDn(r)+' - '+kpsPn(r))+'</option>'}).join('')+'</select></label><button class="btn" data-kp="add"'+dis+'>'+L('إضافة','Add')+'</button>'+
@@ -17727,6 +17743,7 @@ document.addEventListener('click',function(e){
   else if(a==='cancel'){KPS.form=null;render()}
   else if(a==='all'){KPS.all=true;render()}
   else if(a==='runimp'){kpsRunImport()}
+  else if(a==='expkpi'){kpsExport()}
   else if(a==='cancelimp'){KPS.imp=null;kpsSay('');render()}
   else if(a==='closeimp'){KPS.impRes=null;render()}
   else if(a==='savedef'){kpsSaveDef()}
@@ -21025,13 +21042,13 @@ function exportPortalPack(capture){
     var ins=e.ins==null?'':((e.ins&&String(e.ins)!=='0')?'Yes':'No');
     return [String(e.code),e.nameAr||'',e.name||'',e.dept||'',e.pos||'',e.rt||'',mc,day(e.hire),lbOf(e.code).ent,'Yes',e.phone||'',e.gender||'',e.cls||'',e.cat||'',e.sec||'',e.unit||'',e.grade||'',e.jcode||'',e.ct||'',day(e.cs),day(e.ce),day(e.pe),e.id?String(e.id):'',ins,shift[String(e.code)]||'',e.qual||'',e.uni||'',e.spec||'',e.gy?String(e.gy):'',e.og||'',e.address||'',e.sinNo||'',mpEmployeePlant(e)||e.plantId||'',day(e.se),e.endReason||'',e.posAr||seedAr('position',e.pos),e.deptAr||seedAr('dept',e.dept),e.qualAr||seedAr('education',e.qual),arOf(w.secArabicMap,e.sec)||seedAr('section',e.sec),arOf(w.unitArabicMap,e.unit)||seedAr('unit',e.unit),arOf(w.nameArabicMap,e.rt)||seedAr('position',e.rt),e.nationality||'',e.nationalityAr||'',seedAr('university',e.uni),seedAr('specialization',e.spec),msNorm(e.marital)].concat(compOf(e.code)).concat(lbOf(e.code).cols).concat(['','','','','',0,'','']);
   });
-  var absRows=[],lvRows=[],perfRows=[];
+  var absRows=[],lvRows=[],perfRows=[];var _pd=new Date(),pushStamp=_pd.getFullYear()+'-'+('0'+(_pd.getMonth()+1)).slice(-2)+'-'+('0'+_pd.getDate()).slice(-2)+' '+('0'+_pd.getHours()).slice(-2)+':'+('0'+_pd.getMinutes()).slice(-2);
   if(A){
     Object.keys(A.empAbs||{}).forEach(function(c){if(!codes[c])return;(A.empAbs[c]||[]).forEach(function(x){var i=+x[0];absRows.push([c,Math.floor(i/12)+'-'+('0'+(i%12+1)).slice(-2),x[1]])})});
     (A.leaveList||[]).forEach(function(x){var c=String(x[0]);if(!codes[c])return;var f=Number(x[4]),t=Number(x[5]);lvRows.push([c,x[3]||'',day(f),day(t),(isFinite(f)&&isFinite(t)&&t>=f)?Math.floor(t)-Math.floor(f)+1:''])});
   }
   if(P&&P.ap&&P.ap.rows){
-    Object.keys(P.ap.rows).forEach(function(c){if(!codes[c])return;var r=P.ap.rows[c],tn=(P.tn&&P.tn.byEmp&&P.tn.byEmp[c])||{n:0,open:0};perfRows.push([c,r[1],r[2],r[3],r[4],r[5],r[6],r[7],r[8],r[9],tn.n,tn.open].map(function(v){return v==null?'':v}))});
+    Object.keys(P.ap.rows).forEach(function(c){if(!codes[c])return;var r=P.ap.rows[c],tn=(P.tn&&P.tn.byEmp&&P.tn.byEmp[c])||{n:0,open:0};perfRows.push([c,r[1],r[2],r[3],r[4],r[5],r[6],r[7],r[8],r[9],tn.n,tn.open,pushStamp].map(function(v){return v==null?'':v}))});
   }
   var TAR={'Annual Leave':'إجازة اعتيادية','Casual Leave':'إجازة عارضة','Sick Leave':'إجازة مرضية','Unpaid Leave':'إجازة بدون مرتب','Compensatory Day Off':'يوم راحة تعويضي','Mission':'مأمورية','Permission':'إذن','Maternity Leave':'إجازة وضع','Paternity Leave':'إجازة أبوة','Hajj Leave':'إجازة حج','Bereavement Leave':'إجازة وفاة','Training':'تدريب'};
   var ltSrc=(typeof TMX!=='undefined'&&TMX.wb&&Array.isArray(TMX.wb.leaveTable))?TMX.wb.leaveTable.filter(function(r){return r&&String(r[0]==null?'':r[0]).trim()}):[];
@@ -21098,7 +21115,7 @@ function exportPortalPack(capture){
   addSheet('Employees',[H].concat(empRows));
   addSheet('Absences',[['EmpCode','Month','Days']].concat(absRows));
   addSheet('Leaves',[['EmpCode','Type','From','To','Days']].concat(lvRows));
-  addSheet('Performance',[['EmpCode','GoalCheck','KPIs','KRAs','FinalScore','Rating','Outcome','ApprovalStatus','TrainingNeedsKPI','CompetencyGaps','TrainingAll','TrainingOpen']].concat(perfRows));
+  addSheet('Performance',[['EmpCode','GoalCheck','KPIs','KRAs','FinalScore','Rating','Outcome','ApprovalStatus','TrainingNeedsKPI','CompetencyGaps','TrainingAll','TrainingOpen','PushedAt']].concat(perfRows));
   addSheet('LeaveTypes',[['Type','NameAr','Kind','DeductsAnnual','YearlyLimit']].concat(typeRows));
   addSheet('Payroll',[['EmpCode','Month','DaysWorked','PaymentMode','SalaryMonth','Conveyance','HRA','Uniform','Meal','Overtime','OtherAdditions','TargetNet','Gross','EmpSI','IncomeTax','SSC','NetSalary','Medical','OtherDeductions','SalaryPayable','AdvanceMonth','AdvanceSick','ProfitDeduction','NetAdvance','TotalPaid','InsuredWage','EmployerSI','BasicSalary','Allowances','Deductions']].concat(payRows));
   addSheet('MonthlyAttendance',[['EmpCode','PeriodFrom','PeriodTo','Month','Days','Attended','Absent','Rest','Holiday','Annual','Casual','Sick','OtherPaid','UnpaidLeave','Mission','LateDays','EarlyDays','MissingPunch','UnpaidDays','OTHours']].concat(mAttRows));
