@@ -2512,7 +2512,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     rqmy:   { ar: 'طلباتي', en: 'My requests', ico: 'mine', panes: ['new', 'mine'], subs: [
       { p: 'new', v: '', ar: 'طلب جديد', en: 'New request' }, { p: 'mine', v: '', ar: 'حالة طلباتي', en: 'My requests status' }] },
     rqteam: { ar: 'فريقي', en: 'My team', ico: 'staff', panes: ['staff', 'team'], subs: [
-      { p: 'staff', v: '', ar: 'بيانات فريقي', en: 'My team' }, { p: 'team', v: 'pending', ar: 'طلبات فريقي', en: 'Team requests' }, { p: 'team', v: 'done', ar: 'حالة طلبات فريقي', en: 'Team requests status' }] },
+      { p: 'staff', v: '', ar: 'بيانات فريقي', en: 'My team' }, { p: 'team', v: 'pending', ar: 'طلبات فريقي', en: 'Team requests' }, { p: 'team', v: 'done', ar: 'حالة طلبات فريقي', en: 'Team requests status' }, { p: 'team', v: 'deleg', ar: 'التفويض', en: 'Delegation' }] },
     rqmgr:  { ar: 'طلبات الإدارة', en: 'Management requests', ico: 'mgr', panes: ['mgr'], subs: [
       { p: 'mgr', v: 'new', ar: 'طلب جديد', en: 'New request' }, { p: 'ros', v: '', ar: 'جدول المناوبات', en: 'Roster' }, { p: 'mgr', v: 'status', ar: 'حالة طلبات الإدارة', en: 'Management requests status' }] },
     rqhr:   { ar: 'موافقات HR', en: 'HR approvals', ico: 'hr', panes: ['hr', 'perm'], subs: [
@@ -2523,6 +2523,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function rqSubVisible(s) {
     var b = rqOldBtn(s.p); if (!b || b.classList.contains('hidden')) return false;
     if (s.p === 'ros') { var m = state.manager; return !!(m && m.isManager); }
+    if (s.v === 'deleg') { var md = state.manager; return !!(md && (md.canDelegate || md.actingFor)); }
     return true;
   }
   function rqFirst(g) { return RQ[g].subs.filter(rqSubVisible)[0] || null; }
@@ -2560,6 +2561,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   }
   function rqTeamFilter() {
     var v = state.rqView.team, rows = {}, list = $('teamList'), shown = 0;
+    if (v === 'deleg') { var em0 = $('rqTeamEmpty'); if (em0) em0.innerHTML = ''; return; }
     (state.teamRows || []).forEach(function (r) { rows[r.ReqID] = r; });
     var reqs = list.querySelectorAll('.req[data-rid]');
     Array.prototype.forEach.call(reqs, function (el) {
@@ -2572,7 +2574,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function rqApplyView(p) {
     var v = state.rqView[p];
     if (p === 'team') {
-      rqTeamFilter(); $('delegCard').classList.toggle('rq-off', v !== 'pending');
+      rqTeamFilter(); var dvw = v === 'deleg'; $('delegCard').classList.toggle('rq-off', !dvw); var tp = document.querySelector('[data-pane="team"]'), tc = tp && tp.querySelector(':scope > .card'); if (tc) tc.classList.toggle('rq-off', dvw); $('mInboxCard').classList.toggle('rq-off', dvw);
       var th = $('teamH'); if (th) { var hl = v === 'pending' ? bi('طلبات الفريق', 'Team requests') : bi('حالة طلبات الفريق', 'Team requests status'); if (th.getAttribute('data-hl') !== hl) { th.setAttribute('data-hl', hl); th.innerHTML = hl.replace('<span class="bi">', '<span class="bi line">'); } }
     }
     if (p === 'mgr') {
