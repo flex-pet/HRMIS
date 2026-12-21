@@ -17417,6 +17417,7 @@ function kpsPer(y,i,fq){return y+(fq==='Y'?'-Y':fq==='Q'?'-Q'+i:'-M'+(i<10?'0':'
 function kpsPeriod(d){return kpsPer(KPS.py,KPS.pi,d.Freq)}
 function kpsPerLbl(p){if(/-Y$/.test(p))return L('سنة '+p.slice(0,4),'Year '+p.slice(0,4));var q=/-Q(\d)$/.exec(p);return q?L('الربع '+q[1]+' / '+p.slice(0,4),'Q'+q[1]+' '+p.slice(0,4)):L('شهر '+(+p.slice(6))+' / '+p.slice(0,4),'Month '+(+p.slice(6))+' '+p.slice(0,4))}
 function kpsChip(p){if(p==null)return '<span style="color:#889">-</span>';var c=p>=100?['#E8F5E9','#1B5E20']:p>=80?['#FFF8E1','#8a6a22']:['#FDECEA','#B71C1C'];return '<span style="background:'+c[0]+';color:'+c[1]+';padding:2px 9px;border-radius:10px;font-size:12px;font-weight:700">'+p+'%</span>'}
+function kpsGoForm(){var go=function(){var f=document.getElementById('kpForm');if(!f)return;var y=f.getBoundingClientRect().top+(window.pageYOffset||document.documentElement.scrollTop||0)-70;window.scrollTo({top:Math.max(0,y),behavior:'smooth'});try{var m=document.scrollingElement;if(m&&m.scrollTop!==undefined&&Math.abs(m.scrollTop-y)>400)f.scrollIntoView({block:'start',behavior:'smooth'})}catch(_e){}};setTimeout(go,50);setTimeout(go,350)}
 function kpsPn(o){return esc(LANG==='en'?(o.Position||o.PositionAr||''):(o.PositionAr||o.Position||''))}
 function kpsDn(o){return esc(LANG==='en'?(o.Dept||o.DeptAr||''):(o.DeptAr||o.Dept||''))}
 function kpsName(d){return LANG==='en'?(d.NameEn||d.NameAr):(d.NameAr||d.NameEn)}
@@ -17600,9 +17601,9 @@ document.addEventListener('click',function(e){
   else if(a==='cancelimp'){KPS.imp=null;kpsSay('');render()}
   else if(a==='closeimp'){KPS.impRes=null;render()}
   else if(a==='savedef'){kpsSaveDef()}
-  else if(a==='edit'){var d=kpsDef(el.getAttribute('data-id'));if(d){kpsNewForm(null,'','',d);KPS.form.src=kpsSrcForDef(d);render();var f=document.getElementById('kpForm');if(f&&f.scrollIntoView)f.scrollIntoView({block:'start',behavior:'smooth'})}}
-  else if(a==='add'){var np=kpsV('kp_np');KPS.np=np;var r=(JDS.d||[]).filter(function(x){return x.key===np})[0];if(!r){kpsSay(L('اختار الوظيفة الأول.','Choose a position first.'),'bad');render();return}kpsNewForm(r,'','');render();var f2=document.getElementById('kpForm');if(f2&&f2.scrollIntoView)f2.scrollIntoView({block:'start',behavior:'smooth'})}
-  else if(a==='fromitem'){if(!JDS.edit)return;jdsCopyIn();var it=JDS.edit.c.items[+el.getAttribute('data-i')];if(!it)return;kpsFromItem(JDS.edit.row,it);render();var f3=document.getElementById('kpForm');if(f3&&f3.scrollIntoView)f3.scrollIntoView({block:'center',behavior:'smooth'})}
+  else if(a==='edit'){var d=kpsDef(el.getAttribute('data-id'));if(d){kpsNewForm(null,'','',d);KPS.form.src=kpsSrcForDef(d);render();kpsGoForm()}}
+  else if(a==='add'){var np=kpsV('kp_np');KPS.np=np;var r=(JDS.d||[]).filter(function(x){return x.key===np})[0];if(!r){kpsSay(L('اختار الوظيفة الأول.','Choose a position first.'),'bad');render();return}kpsNewForm(r,'','');render();kpsGoForm()}
+  else if(a==='fromitem'){if(!JDS.edit)return;jdsCopyIn();var it=JDS.edit.c.items[+el.getAttribute('data-i')];if(!it)return;kpsFromItem(JDS.edit.row,it);render();kpsGoForm()}
   else if(a==='approveall'){if(JDS.edit)kpsApproveAll(JDS.edit.row)}
   else if(a==='open'){if(JDS.edit)jdsCopyIn();kpsOpen(el.getAttribute('data-id'))}
   else if(a==='back'){KPS.sel=null;KPS.rd=null;render()}
