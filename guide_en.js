@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226k",
+ "version": "Flex-HRMIS_221226l",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226l": {
+   "title": "The side menu remembers your place",
+   "items": [
+    "The side menu remembers the group you had open and its scroll position, so it no longer jumps back to the top when you reopen it or move between screens, and also after refreshing the page."
+   ]
+  },
   "Flex-HRMIS_221226k": {
    "title": "Final guide review and screen icons",
    "items": [
@@ -237,7 +243,7 @@ window.FLEX_GUIDE_EN={
      [
       [
        "Menu button (☰)",
-       "Opens the side menu on mobile and small screens; the group you are in opens automatically."
+       "Opens the side menu. The menu remembers your place: the group you had open and the scroll position inside it, and it returns to the same place when you open it again, even after refreshing the page."
       ],
       [
        "Back / forward buttons",
