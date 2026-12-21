@@ -17176,9 +17176,9 @@ function jdKpiParse(t){
   return {n:t,tg:'',w:'',fq:'',ty:'',df:'',fm:''}}
 function jdKpiTg(t,en){t=String(t||'');var m=t.match(/^(.*?)(?: \((?:\u0645\u0642\u062a\u0631\u062d|Proposed)\))?$/),tag=t.length>m[1].length?t.slice(m[1].length).trim():'';return '<bdi dir="ltr">'+esc(m[1])+'</bdi>'+(tag?' <span style="color:#8a6d00;font-size:.9em">'+esc(tag)+'</span>':'')}
 function jdsKpiTable(list,en,cc){
-  var H=en?['No.','Indicator']:['م','المؤشر'],al=en?'left':'right',th='padding:5px 6px;background:'+cc[0]+';color:'+cc[1]+';border:1px solid #cfd8d3;text-align:'+al+';font-size:12px',td='padding:5px 6px;border:1px solid #dfe9e4;vertical-align:top;text-align:'+al;
+  var H=en?['No.','Indicator']:['م','المؤشر'],al='center',th='padding:5px 6px;background:'+cc[0]+';color:'+cc[1]+';border:1px solid #cfd8d3;text-align:'+al+';font-size:12px',td='padding:5px 6px;border:1px solid #dfe9e4;vertical-align:top;text-align:'+al;
   return '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr>'+H.map(function(x){return '<th style="'+th+'">'+x+'</th>'}).join('')+'</tr></thead><tbody>'+list.map(function(x){var k=jdKpiParse(en?(x.en||x.ar):(x.ar||x.en));
-    return '<tr><td style="'+td+';white-space:nowrap">'+jdsNumChip(x)+'</td><td style="'+td+'"><b>'+esc(k.n)+'</b>'+(k.df?'<div style="font-size:12px;color:#556;margin-top:2px">'+esc(k.df)+'</div>':'')+(k.fm?'<div dir="'+(en?'ltr':'rtl')+'" style="font-size:11px;color:#6a7a73;margin-top:2px;text-align:'+(en?'left':'right')+'">'+esc(k.fm)+'</div>':'')+'</td></tr>'}).join('')+'</tbody></table></div>'}
+    return '<tr><td style="'+td+';white-space:nowrap">'+jdsNumChip(x)+'</td><td style="'+td+'"><b>'+esc(k.n)+'</b>'+(k.df?'<div style="font-size:12px;color:#556;margin-top:2px">'+esc(k.df)+'</div>':'')+(k.fm?'<div dir="'+(en?'ltr':'rtl')+'" style="font-size:11px;color:#6a7a73;margin-top:2px;text-align:center">'+esc(k.fm)+'</div>':'')+'</td></tr>'}).join('')+'</tbody></table></div>'}
 function jdsDocHtml(meta,c,lang){
   var en=lang==='en',items=jdsNum((c.items||[]).slice()),pk=function(o){o=o||{};return en?(o.en||o.ar||''):(o.ar||o.en||'')};
   var T=en?{pu:'Job purpose',rp:'Reports to',sp:'Supervises'}:{pu:'الغرض من الوظيفة',rp:'تتبع (المسؤول المباشر)',sp:'يشرف على'};
