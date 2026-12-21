@@ -17417,6 +17417,8 @@ function kpsPer(y,i,fq){return y+(fq==='Y'?'-Y':fq==='Q'?'-Q'+i:'-M'+(i<10?'0':'
 function kpsPeriod(d){return kpsPer(KPS.py,KPS.pi,d.Freq)}
 function kpsPerLbl(p){if(/-Y$/.test(p))return L('سنة '+p.slice(0,4),'Year '+p.slice(0,4));var q=/-Q(\d)$/.exec(p);return q?L('الربع '+q[1]+' / '+p.slice(0,4),'Q'+q[1]+' '+p.slice(0,4)):L('شهر '+(+p.slice(6))+' / '+p.slice(0,4),'Month '+(+p.slice(6))+' '+p.slice(0,4))}
 function kpsChip(p){if(p==null)return '<span style="color:#889">-</span>';var c=p>=100?['#E8F5E9','#1B5E20']:p>=80?['#FFF8E1','#8a6a22']:['#FDECEA','#B71C1C'];return '<span style="background:'+c[0]+';color:'+c[1]+';padding:2px 9px;border-radius:10px;font-size:12px;font-weight:700">'+p+'%</span>'}
+function kpsPn(o){return esc(LANG==='en'?(o.Position||o.PositionAr||''):(o.PositionAr||o.Position||''))}
+function kpsDn(o){return esc(LANG==='en'?(o.Dept||o.DeptAr||''):(o.DeptAr||o.Dept||''))}
 function kpsName(d){return LANG==='en'?(d.NameEn||d.NameAr):(d.NameAr||d.NameEn)}
 function kpsV(id){var e=document.getElementById(id);return e?String(e.value==null?'':e.value):''}
 function kpsCopy(){var f=KPS.form;if(!f||!document.getElementById('kp_nar'))return;f.nameAr=kpsV('kp_nar');f.nameEn=kpsV('kp_nen');f.unit=kpsV('kp_un');f.dir=kpsV('kp_dir');f.weight=kpsV('kp_w');if(document.getElementById('kp_sel'))f.sel=kpsV('kp_sel');f.freq=kpsV('kp_fq');f.from=kpsV('kp_fr');f.to=kpsV('kp_to');if(document.getElementById('kp_st'))f.status=kpsV('kp_st')}
@@ -17432,7 +17434,7 @@ function kpsPosSummary(key){var c=kpsCnt(key,'',0,'Stopped'),ok=c.n>=KPS_MIN&&c.
   return '<div style="margin:0 0 10px;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:600;background:'+bg+';color:'+col+'">'+L('المؤشرات الشغالة: '+c.n+' من '+KPS_MAX+' (من '+KPS_MIN+' إلى '+KPS_MAX+')','Active indicators: '+c.n+' of '+KPS_MAX+' ('+KPS_MIN+' to '+KPS_MAX+')')+' · '+L('الأوزان: '+c.tot+' من 100','Weights: '+c.tot+' of 100')+(ok?' ✓':c.n<KPS_MIN?' · '+L('ناقص '+(KPS_MIN-c.n)+' على الأقل','at least '+(KPS_MIN-c.n)+' more needed'):c.tot!==100?' · '+L('المتبقي '+Math.round((100-c.tot)*100)/100,Math.round((100-c.tot)*100)/100+' left'):'')+'</div>'}
 function kpsFormHtml(){
   var f=KPS.form,p=f.pos,dis=KPS.busy?' disabled':'',sel=function(v,a){return v===a?' selected':''};
-  return '<div id="kpForm" style="border:2px solid #1d6b52;border-radius:12px;padding:12px;margin:0 0 12px;background:#f7fbf9"><div style="font-weight:700;margin-bottom:8px">'+(f.id?L('تعديل مؤشر','Edit KPI'):L('مؤشر جديد','New KPI'))+' · '+esc(p.PositionAr||p.Position)+'</div>'+
+  return '<div id="kpForm" style="border:2px solid #1d6b52;border-radius:12px;padding:12px;margin:0 0 12px;background:#f7fbf9"><div style="font-weight:700;margin-bottom:8px">'+(f.id?L('تعديل مؤشر','Edit KPI'):L('مؤشر جديد','New KPI'))+' · '+kpsPn(p)+'</div>'+
    '<div style="font-size:12px;color:#667;margin-bottom:8px">'+L('المؤشر بيتطبق على كل اللي شاغلين الوظيفة دي.','The KPI applies to everyone who holds this position.')+(f.hint?' · '+L('المستهدف المقترح في المكتبة: ','Suggested target in the library: ')+'<bdi dir="ltr">'+esc(f.hint)+'</bdi> ('+L('سجّله من "الأهداف والقراءات" بعد الحفظ','set it from "Targets & readings" after saving')+')':'')+'</div>'+
    '<div id="kp_cnt">'+kpsCntHtml(p.key,f.id,f.weight,f.status)+'</div>'+
    '<div class="frm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">'+
@@ -17547,14 +17549,14 @@ function vHrKpi(){
   h+=kpsBox()+kpsImportCard();
   if(KPS.form)h+=kpsFormHtml();
   var pos=(JDS.d||[]).slice().sort(function(a,b){return (a.Dept+'|'+a.Position)<(b.Dept+'|'+b.Position)?-1:1});
-  h+='<div class="frm" style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px"><label style="flex:1;min-width:220px">'+L('إضافة مؤشر لوظيفة','Add a KPI to a position')+'<select id="kp_np"><option value="">'+L('اختار الوظيفة…','Choose a position…')+'</option>'+pos.map(function(r){return '<option value="'+esc(r.key)+'"'+(KPS.np===r.key?' selected':'')+'>'+esc((r.DeptAr||r.Dept)+' - '+(r.PositionAr||r.Position))+'</option>'}).join('')+'</select></label><button class="btn" data-kp="add"'+dis+'>'+L('إضافة','Add')+'</button>'+
+  h+='<div class="frm" style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px"><label style="flex:1;min-width:220px">'+L('إضافة مؤشر لوظيفة','Add a KPI to a position')+'<select id="kp_np"><option value="">'+L('اختار الوظيفة…','Choose a position…')+'</option>'+pos.map(function(r){return '<option value="'+esc(r.key)+'"'+(KPS.np===r.key?' selected':'')+'>'+esc(kpsDn(r)+' - '+kpsPn(r))+'</option>'}).join('')+'</select></label><button class="btn" data-kp="add"'+dis+'>'+L('إضافة','Add')+'</button>'+
    '<label style="min-width:180px">'+L('بحث','Search')+'<input id="kp_q" type="text" value="'+esc(KPS.q)+'"></label></div>';
   var q=KPS.q.toLowerCase().trim(),groups={},order=[];
   KPS.d.forEach(function(d){var s=(d.Position+' '+d.PositionAr+' '+d.Dept+' '+d.DeptAr+' '+d.NameAr+' '+d.NameEn).toLowerCase();if(q&&s.indexOf(q)<0)return;if(!groups[d.JdKey]){groups[d.JdKey]=[];order.push(d.JdKey)}groups[d.JdKey].push(d)});
   if(!order.length)return h+card(L('المؤشرات','KPIs'),'<div class="empty">'+L('لسه ما فيش مؤشرات.','No KPIs yet.')+'</div>');
   order.sort(function(a,b){var x=groups[a][0],y=groups[b][0];return (x.Dept+x.Position)<(y.Dept+y.Position)?-1:1});
   var lim=(KPS.all||q)?order.length:15;
-  order.slice(0,lim).forEach(function(k){var x=groups[k][0];h+=card((x.PositionAr||x.Position)+' · '+(x.DeptAr||x.Dept),kpsTable(groups[k]))});
+  order.slice(0,lim).forEach(function(k){var x=groups[k][0];h+=card(kpsPn(x)+' · '+kpsDn(x),kpsTable(groups[k]))});
   if(order.length>lim)h+='<div style="margin:10px 0"><button class="btn secondary" data-kp="all">'+L('عرض كل الوظايف ('+order.length+')','Show all positions ('+order.length+')')+'</button></div>';
   return h}
 function kpsReadingsView(){
@@ -17563,7 +17565,7 @@ function kpsReadingsView(){
   h+=kpsBox()+'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button class="btn secondary" data-kp="back"'+dis+'>'+L('رجوع للمؤشرات','Back to KPIs')+'</button></div>';
   var yrs='';for(var y=new Date().getFullYear()+1;y>=2024;y--)yrs+='<option value="'+y+'"'+(y===KPS.py?' selected':'')+'>'+y+'</option>';
   var ps='';if(d.Freq!=='Y')for(var i=1;i<=(d.Freq==='Q'?4:12);i++)ps+='<option value="'+i+'"'+(i===KPS.pi?' selected':'')+'>'+(d.Freq==='Q'?L('الربع '+i,'Q'+i):L('شهر '+i,'Month '+i))+'</option>';
-  var top='<div style="margin-bottom:8px"><b>'+esc(kpsName(d))+'</b> · '+esc(d.PositionAr||d.Position)+(d.Unit?' · '+esc(d.Unit):'')+' · '+L('الوزن','Weight')+' '+esc(d.Weight)+'</div>'+
+  var top='<div style="margin-bottom:8px"><b>'+esc(kpsName(d))+'</b> · '+kpsPn(d)+(d.Unit?' · '+esc(d.Unit):'')+' · '+L('الوزن','Weight')+' '+esc(d.Weight)+'</div>'+
    '<div class="frm" style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end"><label>'+L('السنة','Year')+'<select data-kpc="py">'+yrs+'</select></label>'+(d.Freq==='Y'?'':'<label>'+(d.Freq==='Q'?L('الربع','Quarter'):L('الشهر','Month'))+'<select data-kpc="pi">'+ps+'</select></label>')+'</div>';
   h+=card(L('الفترة','Period'),top);
   if(!rd)return h+(KPS.busy?'<div class="empty">'+L('جاري التحميل…','Loading…')+'</div>':'');
@@ -17610,7 +17612,7 @@ function grnOpts(D,sel){if(GRN_OPT&&GRN_OPT.p===D.people&&GRN_OPT.s===(sel||''))
   var h=D.people.slice().sort(function(a,b){return a.code<b.code?-1:1}).map(function(p){return '<option value="'+esc(p.code)+'"'+(sel===p.code?' selected':'')+'>'+esc(p.code+' - '+p.name)+'</option>'}).join('');
   GRN_OPT={p:D.people,s:sel||'',h:h};return h}
 function vGarn(){
-  var h='<h2>'+L('استقطاعات قضائية وديون','Alimony and debts')+'</h2><div class="sub-note" style="color:var(--muted);margin:-4px 0 12px">'+L('النفقة والديون بتتخصم أوتوماتيك من مرتب الشهر في محرك الرواتب. الترتيب: النفقة الأول ثم الديون، وكل نوع له حد أقصى من الأجر، وأي زيادة بتتقص ومش بتتأجل. النسب من الإعدادات تحت، وراجعها قانونيًا.','Alimony and debts are deducted automatically by the payroll engine. Alimony comes first, then debts; each type has a cap as a share of the wage, and any excess is cut, not carried forward. Percentages are in the settings below; verify them legally.')+'</div>';
+  var h='<h2>'+L('استقطاعات قضائية وديون','Alimony and debts')+'</h2><div class="sub-note" style="color:var(--muted);margin:-4px 0 12px">'+L('النفقة والديون بتتخصم أوتوماتيك من مرتب الشهر في محرك الرواتب. الترتيب: النفقة الأول ثم الديون، وكل نوع له حد أقصى من الأجر، وأي زيادة بتتقص ومش بتتأجل. النسب من الإعدادات تحت، وراجعها قانونيًا.','Alimony and debts are deducted automatically by the payroll engine. Alimony comes first, ونيًا.','Alimony and debts are deducted automatically by the payroll engine. Alimony comes first, then debts; each type has a cap as a share of the wage, and any excess is cut, not carried forward. Percentages are in the settings below; verify them legally.')+'</div>';
   if(!HRA.token)return h+engGate();
   if(!GRN.d&&GRN.failed)return h+'<div style="margin:0 0 10px;padding:10px 14px;border-radius:10px;font-size:13px;background:#FDECEA;color:#B71C1C">'+esc(GRN&&GRN.msg?GRN.msg.t:'')+'</div><button class="btn" data-gn="reload">'+L('إعادة المحاولة','Try again')+'</button>';
   if(!GRN.d){if(!GRN.busy)setTimeout(grnLoad,0);return h+card(L('النفقة والديون','Alimony and debts'),'<div class="empty">'+L('جاري التحميل…','Loading…')+'</div>')}
