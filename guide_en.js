@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226i",
+ "version": "Flex-HRMIS_221226j",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226j": {
+   "title": "Floating Previous / Next fix",
+   "items": [
+    "The article title bar with the Previous and Next buttons now floats just below the top breadcrumb bar instead of hiding behind it."
+   ]
+  },
   "Flex-HRMIS_221226i": {
    "title": "Previous / Next beside the article title",
    "items": [

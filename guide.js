@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226i",
+ "version": "Flex-HRMIS_221226j",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226i",
-  "page": "Flex-HRMIS_221226i",
-  "portal": "Flex-HRMIS_221226i"
+  "code": "Flex-HRMIS_221226j",
+  "page": "Flex-HRMIS_221226j",
+  "portal": "Flex-HRMIS_221226j"
  },
  "guides": [
   {
@@ -3253,6 +3253,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226j",
+   "date": "2026-12-22",
+   "title": "إصلاح عوم السابق والتالي",
+   "items": [
+    "شريط عنوان المقال مع زرارا «السابق» و«التالي» بقى بيفضل عايم تحت شريط المسار العلوي بدل ما يختفي وراه."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226i",
    "date": "2026-12-22",
