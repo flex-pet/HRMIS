@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226f",
+ "version": "Flex-HRMIS_221226g",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226g": {
+   "title": "Unified result messages",
+   "items": [
+    "The result message of any action (save, submit, approve...) in the portal now appears directly under the button you pressed.",
+    "Colours are the same by status in the portal and the HR app: green = done, red = failed, amber = something to choose or complete, blue = information or in progress."
+   ]
+  },
   "Flex-HRMIS_221226f": {
    "title": "Refresh returns to the same tab",
    "items": [

@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226f",
+ "version": "Flex-HRMIS_221226g",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226f",
-  "page": "Flex-HRMIS_221226f",
-  "portal": "Flex-HRMIS_221226f"
+  "code": "Flex-HRMIS_221226g",
+  "page": "Flex-HRMIS_221226g",
+  "portal": "Flex-HRMIS_221226g"
  },
  "guides": [
   {
@@ -3253,6 +3253,15 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226g",
+   "date": "2026-12-22",
+   "title": "توحيد رسائل النتيجة",
+   "items": [
+    "رسالة نتيجة أي إجراء (حفظ، إرسال، اعتماد...) في البوابة بقت بتظهر تحت الزرار اللي ضغطته مباشرة.",
+    "ألوان موحدة حسب الحالة في البوابة وتطبيق HR: أخضر للنجاح، أحمر للفشل، أصفر لما تحتاج تختار أو تكمل بيان، أزرق للمعلومة أو جاري التنفيذ."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226f",
    "date": "2026-12-22",
