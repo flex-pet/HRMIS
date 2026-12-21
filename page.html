@@ -2711,7 +2711,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_211226m';
+var HRA_CODE_EXPECTED='Flex-HRMIS_211226n';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z])$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -18846,7 +18846,7 @@ async function pmxPullRdPlan(year){
   var tracked={};D.kpis.forEach(function(k){tracked[nk(k.code)+'|'+nk(k.kpiId)]=1});
   var idx={},maxRow=1;D.ma.forEach(function(r){idx[nk(r.code)+'|'+nk(r.kpiId)]=r;if(r.row>maxRow)maxRow=r.row});
   var closed=(D.settings.quarters||[]).map(function(q){return q.status==='Closed'});
-  var plan={cells:[],mem:[],write:0,same:0,conflict:0,closed:0,notAssigned:0,newRows:0,other:a.other||0},fresh={};
+  var plan={cells:[],mem:[],write:0,same:0,conflict:0,closed:0,notAssigned:0,newRows:0,other:a.other||0,yearOk:(D.settings.quarters||[]).some(function(q){return String(pmxTxt(q.period)).indexOf(String(year))>=0})},fresh={};
   a.rows.forEach(function(r){
     var key=nk(r.EmpCode)+'|'+nk(r.KpiId),mi=Number(r.Period.slice(6,8))-1,col=String.fromCharCode(67+mi),v=Number(r.Actual);
     if(!tracked[key]){plan.notAssigned++;return}
@@ -18872,6 +18872,7 @@ async function pmxPullRd(){
   PMX.busy='';
   var info=L('هيتكتب: '+plan.write+' قراءة ('+plan.newRows+' صف جديد)\nمطابقة: '+plan.same+'\nمتخطّاة بسبب اختلاف رقم موجود: '+plan.conflict+'\nمتخطّاة لربع مقفول: '+plan.closed+'\nمتخطّاة لأن الموظف مش معيّن على المؤشر في الملف: '+plan.notAssigned+(plan.other?'\nقراءات ربع سنوية/سنوية ما بتتسحبش: '+plan.other:''),'To write: '+plan.write+' readings ('+plan.newRows+' new rows)\nAlready matching: '+plan.same+'\nSkipped, a different number exists: '+plan.conflict+'\nSkipped, closed quarter: '+plan.closed+'\nSkipped, employee not assigned to the KPI in the file: '+plan.notAssigned+(plan.other?'\nQuarterly/yearly readings are not pulled: '+plan.other:''));
   if(!plan.write){PMX.msg=info.replace(/\n/g,' · ');PMX.msgT='ok';render();return}
+  if(!plan.yearOk)info+='\n\n'+L('تنبيه: فترات الأرباع في الملف مش فيها سنة '+y+'. اتأكد إن ده ملف نفس السنة.','Warning: the quarter periods in the file do not mention '+y+'. Make sure this is the file of that year.');
   if(!confirm(info+'\n\n'+L('تكمّل؟','Continue?'))){render();return}
   plan.cells.forEach(function(c){pmxMark('Monthly Actuals',c.ref,c.t,c.v);if(c.tpl)PMX.dirty['Monthly Actuals|'+c.ref].tpl=c.tpl});
   await pmxSave(null,L('اتكتب في Monthly Actuals: '+plan.write+' قراءة. الأرباع بتتحسب في الملف.','Monthly Actuals updated: '+plan.write+' readings. Quarters are calculated in the file.'));
