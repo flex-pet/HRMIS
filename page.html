@@ -7276,7 +7276,7 @@ document.addEventListener('click',function(ev){var el=ev.target.closest&&ev.targ
  if(a==='selfie'){appApi('mpunchSelfie',{id:el.getAttribute('data-id')}).then(function(j){dlgShow(L('صورة البصمة','Punch photo'),'<img alt="" style="max-width:100%;border-radius:10px" src="data:'+esc(j.mime||'image/jpeg')+';base64,'+esc(j.b64)+'">')}).catch(function(e){alert(String(e&&e.message||e))});return}
  if(a==='cfgtoggle'){MPH.cfgOpen=!MPH.cfgOpen;if(MPH.cfgOpen&&!MPH.cfg)mphCfgLoad();return render()}
  if(a==='siteadd'){MPH.cfg=mphCfgRead();MPH.cfg.sites.push({id:'S'+(MPH.cfg.sites.length+1),name:L('المصنع','Plant'),lat:'',lng:'',r:200});return render()}
- if(a==='siterm'){MPH.cfg=mphCfgRead();MPH.cfg.sites.splice(+el.getAttribute('data-i'),1);return render()}
+ if(a==='siterm'){if(!confirm(L('تمسح الموقع ده؟','Delete this site?')))return;MPH.cfg=mphCfgRead();MPH.cfg.sites.splice(+el.getAttribute('data-i'),1);return render()}
  if(a==='here'){var i=+el.getAttribute('data-i');if(!navigator.geolocation){alert(L('المتصفح مش بيدعم تحديد الموقع.','This browser cannot get the location.'));return}el.disabled=true;el.textContent=L('جاري…','Locating…');
   navigator.geolocation.getCurrentPosition(function(p){MPH.cfg=mphCfgRead();var s=MPH.cfg.sites[i];if(s){s.lat=Math.round(p.coords.latitude*1e6)/1e6;s.lng=Math.round(p.coords.longitude*1e6)/1e6}render();if(p.coords.accuracy>50)alert(L('دقة الموقع ','The location accuracy is ')+Math.round(p.coords.accuracy)+L(' متر. الأفضل تاخده وإنت برّه في الهوا الطلق أو تكتب الإحداثيات بإيدك.',' m. Better take it outdoors or type the coordinates.'))},function(){el.disabled=false;el.textContent=L('موقعي الحالي','My location');alert(L('مقدرتش أحدد موقعك. اسمح للمتصفح بالموقع أو اكتب الإحداثيات.','Could not get your location. Allow it in the browser or type the coordinates.'))},{enableHighAccuracy:true,timeout:15000,maximumAge:0});return}
  if(a==='cfgsave'){var c=mphCfgRead();appApi('mpunchCfgSave',{cfg:c}).then(function(j){MPH.cfg=j.cfg;MPH.eligible=j.eligible;var bad=[];if(!!j.cfg.on!==!!c.on)bad.push(L('التشغيل','On/off'));if(!!j.cfg.selfie!==!!c.selfie)bad.push(L('السيلفي','Selfie'));if(!!j.cfg.device!==!!c.device)bad.push(L('الموبايل','Phone'));MPH.msg=bad.length?'':L('اتحفظت إعدادات البصمة من الموبايل.','The mobile clock-in settings were saved.');MPH.err=bad.length?L('السيرفر رجّع قيمة مختلفة عن اللي اخترتها في: ','The server returned a different value for: ')+bad.join('، ')+L('. اتأكد إن Code.gs المنشور هو آخر نسخة (2026-12-10i).','. Make sure the deployed Code.gs is the latest (2026-12-10i).'):'';render()}).catch(function(e){alert(String(e&&e.message||e))});return}
@@ -17398,7 +17398,7 @@ document.addEventListener('click',function(e){
   else if(a==='print'){if(JDS.edit){jdsCopyIn();jdsPrintNow(JDS.edit.row,JDS.edit.c,el.getAttribute('data-l'))}}
   else if(a==='regen'){if(confirm(L('هيتم استبدال كل البنود بمحتوى جديد متولّد. تكمل؟','All items will be replaced by newly generated content. Continue?'))){JDS.edit.c=jdsBuildFor(JDS.edit.row);render()}}
   else{jdsCopyIn();var c=JDS.edit.c,i=+el.getAttribute('data-i');
-    if(a==='del'){c.items.splice(i,1)}
+    if(a==='del'){if(!confirm(L('تمسح البند ده؟','Delete this item?'))){return}c.items.splice(i,1)}
     else if(a==='up'||a==='down'){var x=c.items[i],s=x.s,j=i+(a==='up'?-1:1);if(c.items[j]&&c.items[j].s===s){c.items[i]=c.items[j];c.items[j]=x}}
     else if(a==='add'){var s2=el.getAttribute('data-s'),last=-1;c.items.forEach(function(y,k){if(y.s===s2)last=k});c.items.splice(last+1,0,{s:s2,ar:'',en:''})}
     render()}
@@ -20420,7 +20420,7 @@ function engAct(a,el){if(ENG.busy)return;var id=el.getAttribute('data-id');
   else if(a==='eng-sv-edit'||a==='eng-sv-copy'){var r=ENG.sv.rows.filter(function(x){return x.SurveyID===id})[0];if(r){ENG.svEdit=svFromSaved(r,a==='eng-sv-copy');engSay('');render()}}
   else if(a==='eng-sv-cancel'){ENG.svEdit=null;engSay('');render()}
   else if(a==='eng-q-add'){ENG.svEdit.questions.push({type:'single',text:'',required:true,optsText:''});render()}
-  else if(a==='eng-q-del'){ENG.svEdit.questions.splice(+el.getAttribute('data-i'),1);render()}
+  else if(a==='eng-q-del'){if(!confirm(L('تمسح السؤال ده؟','Delete this question?')))return;ENG.svEdit.questions.splice(+el.getAttribute('data-i'),1);render()}
   else if(a==='eng-q-up'||a==='eng-q-down'){var i=+el.getAttribute('data-i'),j=a==='eng-q-up'?i-1:i+1,Q=ENG.svEdit.questions;if(j>=0&&j<Q.length){var t=Q[i];Q[i]=Q[j];Q[j]=t}render()}
   else if(a==='eng-sv-save'){var E=ENG.svEdit;engRun(hraCall('svSave',{request:svPayload(E)}),E.id?L('اتحفظ التعديل.','Changes saved.'):L('اتحفظ واتنشر. الموظفين هيوصلهم إشعار وقت البداية.','Saved and published. Employees get a notification at the start time.'),function(j){ENG.sv=j;ENG.svEdit=null})}
   else if(a==='eng-sv-toggle'){engRun(hraCall('svToggle',{request:{id:id,active:el.getAttribute('data-on')==='1'}}),'',function(j){ENG.sv=j})}
@@ -20433,7 +20433,7 @@ function engAct(a,el){if(ENG.busy)return;var id=el.getAttribute('data-id');
   else if(a==='eng-gr-new'){ENG.grCaret=null;ENG.grEdit=grBlank(el.getAttribute('data-k'));if(ENG.grEdit.kind==='Birthday'){var bp=GR_PRESETS.filter(function(p){return p[0]==='bday'})[0];ENG.grEdit.title=bp[3];ENG.grEdit.body=bp[4]}if(ENG.grEdit.kind==='Wish'){ENG.grEdit.title='عيد ميلاد سعيد | Happy birthday';ENG.grEdit.body='كل سنة وانت طيب يا {name} 🎂🎉\nزميلك {from} بيهنيك بعيد ميلادك، وبنتمنالك سنة حلوة مليانة صحة ونجاح.';ENG.grEdit.bodyEn='Happy birthday, {name}! 🎂🎉\nYour colleague {from} wishes you a wonderful year full of health and success.'}engSay('');render()}
   else if(a==='eng-gr-preset'){var pr=GR_PRESETS.filter(function(p){return p[0]===engVal('gr_preset')})[0];if(pr){ENG.grEdit.title=pr[3];ENG.grEdit.body=pr[4];ENG.grCaret=null}render()}
   else if(a==='eng-gr-emoji'){var ta=document.getElementById('gr_body'),e=el.getAttribute('data-e'),E2=ENG.grEdit;var s=ENG.grCaret==null||ENG.grCaret>E2.body.length?E2.body.length:ENG.grCaret;E2.body=E2.body.slice(0,s)+e+E2.body.slice(s);ENG.grCaret=s+e.length;render();var t2=document.getElementById('gr_body');if(t2){t2.focus();try{t2.selectionStart=t2.selectionEnd=s+e.length}catch(_){}}}
-  else if(a==='eng-gr-img-del'){ENG.grEdit.images.splice(+el.getAttribute('data-i'),1);render()}
+  else if(a==='eng-gr-img-del'){if(!confirm(L('تمسح الصورة دي؟','Delete this image?')))return;ENG.grEdit.images.splice(+el.getAttribute('data-i'),1);render()}
   else if(a==='eng-gr-pv')render();
   else if(a==='eng-gr-cancel'){ENG.grEdit=null;engSay('');render()}
   else if(a==='eng-gr-edit'){var g=ENG.gr.rows.filter(function(x){return x.GreetID===id})[0];if(g){ENG.grEdit={id:g.GreetID,kind:g.Kind,title:g.Title,body:g.Body,bodyEn:g.BodyEn||'',images:g.Images.map(function(x){return {id:x.id,name:x.name,mime:x.mime}}),showAt:g.ShowAt,endAt:g.Kind==='Birthday'?'':g.EndAt,target:g.Target||{mode:'all',list:[]}};engSay('');render()}}
