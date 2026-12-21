@@ -17446,14 +17446,15 @@ function kpsFormHtml(){
    (f.src?'<input type="hidden" id="kp_nar" value="'+esc(f.nameAr)+'"><input type="hidden" id="kp_nen" value="'+esc(f.nameEn)+'">':'<label>'+L('اسم المؤشر (عربي)','KPI name (Arabic)')+'<input id="kp_nar" type="text" maxlength="200" value="'+esc(f.nameAr)+'"></label>'+
    '<label dir="ltr" style="text-align:left">'+L('اسم المؤشر (إنجليزي)','KPI name (English)')+'<input id="kp_nen" type="text" maxlength="200" value="'+esc(f.nameEn)+'"></label>')+
    '<label>'+L('وحدة القياس','Unit')+'<input id="kp_un" type="text" maxlength="20" placeholder="% / '+L('يوم','days')+'" value="'+esc(f.unit)+'"></label>'+
-   '<label>'+L('الأفضل','Better is')+'<select id="kp_dir"><option value="up"'+sel(f.dir,'up')+'>'+L('الأعلى أفضل','Higher is better')+'</option><option value="down"'+sel(f.dir,'down')+'>'+L('الأقل أفضل','Lower is better')+'</option></select></label>'+
    '<label>'+L('الوزن (من 100)','Weight (of 100)')+'<input id="kp_w" type="number" min="0" max="100" step="0.5" value="'+esc(f.weight)+'"></label>'+
    '<label>'+L('المستهدف (رقم)','Target (number)')+'<input id="kp_tg0" type="number" step="any" value="'+esc(f.tg==null?'':f.tg)+'" placeholder="'+(f.id?L('سيبه فاضي للإبقاء على الحالي','Leave empty to keep the current'):'')+'"></label>'+
-   '<label>'+L('النوع','Type')+'<select id="kp_sel"><option value="Mandatory"'+sel(f.sel,'Mandatory')+'>'+L('إلزامي','Mandatory')+'</option><option value="Optional"'+sel(f.sel,'Optional')+'>'+L('اختياري','Optional')+'</option></select></label>'+
-   '<label>'+L('تكرار القياس','Frequency')+'<select id="kp_fq"><option value="M"'+sel(f.freq,'M')+'>'+L('شهري','Monthly')+'</option><option value="Q"'+sel(f.freq,'Q')+'>'+L('ربع سنوي','Quarterly')+'</option><option value="Y"'+sel(f.freq,'Y')+'>'+L('سنوي','Yearly')+'</option></select></label>'+
    '<label>'+L('يسري من','Valid from')+'<input id="kp_fr" type="date" value="'+esc(f.from)+'"></label>'+
    '<label>'+L('حتى (اختياري)','Until (optional)')+'<input id="kp_to" type="date" value="'+esc(f.to)+'"></label>'+
    (f.id?'<label>'+L('الحالة','Status')+'<select id="kp_st"><option value="Active"'+sel(f.status,'Active')+'>'+L('شغال','Active')+'</option><option value="Stopped"'+sel(f.status,'Stopped')+'>'+L('موقوف','Stopped')+'</option></select></label>':'')+
+   '</div><div class="frm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px">'+
+   '<label>'+L('النوع','Type')+'<select id="kp_sel"><option value="Mandatory"'+sel(f.sel,'Mandatory')+'>'+L('إلزامي','Mandatory')+'</option><option value="Optional"'+sel(f.sel,'Optional')+'>'+L('اختياري','Optional')+'</option></select></label>'+
+   '<label>'+L('الأفضل','Better is')+'<select id="kp_dir"><option value="up"'+sel(f.dir,'up')+'>'+L('الأعلى أفضل','Higher is better')+'</option><option value="down"'+sel(f.dir,'down')+'>'+L('الأقل أفضل','Lower is better')+'</option></select></label>'+
+   '<label>'+L('تكرار القياس','Frequency')+'<select id="kp_fq"><option value="M"'+sel(f.freq,'M')+'>'+L('شهري','Monthly')+'</option><option value="Q"'+sel(f.freq,'Q')+'>'+L('ربع سنوي','Quarterly')+'</option><option value="Y"'+sel(f.freq,'Y')+'>'+L('سنوي','Yearly')+'</option></select></label>'+
    '</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn" data-kp="savedef"'+dis+'>'+L('حفظ المؤشر','Save KPI')+'</button><button class="btn secondary" data-kp="cancel"'+dis+'>'+L('إلغاء','Cancel')+'</button></div></div>'}
 function kpsSaveDef(){
   kpsCopy();var f=KPS.form;if(!f)return;
