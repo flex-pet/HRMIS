@@ -5163,7 +5163,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   /* edit one of my own requests (only while nobody has acted on it): the form is filled with it and saving updates the same request */
   function startEdit(r) {
     if (r.Type === 'MissionExp') { mxOpen(r.Mx && r.Mx.Ref, r); return; }
-    if (r.Type === 'JobDescEdit') { selectTab('home'); selectPTab('j', true); var jn = (r.Jd && r.Jd.Item) || 0, jgo = function () { if (JD.j && JD.j.jd) jdOpenForm(jn, r); else setTimeout(jgo, 300); }; setTimeout(jgo, 300); return; }
+    if (r.Type === 'JobDescEdit') { selectTab('home'); selectPTab('j', true); var jn = (r.Jd && r.Jd.Item) || 0, jgo = function () { if (JD.j && JD.j.jd) { if (r.Jd && r.Jd.Add) jdOpenAdd(r.Jd.Sec, r); else jdOpenForm(jn, r); } else setTimeout(jgo, 300); }; setTimeout(jgo, 300); return; }
     if (r.Type === 'Profile') { pfFromReq(r); selectTab('home'); selectPTab('p', true); renderProf(); var pfm = $('pfForm'); if (pfm) setTimeout(function () { pfm.scrollIntoView({ block: 'start' }); }, 50); return; }
     if (r.Type === 'Experience') { var ex = r.Exp || {}; expFromReq(r.ReqID, { SubType: r.SubType, Old: ex.Old, Employer: ex.Employer, Position: ex.Position, From: r.From, To: r.To, Notes: r.Reason }, r.Attachments || []); return; }
     state.editing = { source: 'Requests', reqId: r.ReqID, att: r.Attachments || [], cover: r.CoverCode || '', deleg: r.Deleg || null };
@@ -5273,6 +5273,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (r.Type === 'Letter') return String(r.SubmittedAt || '').slice(0, 10);
     if (r.Type === 'Profile') return ((r.Prof && r.Prof.Changes) || []).map(function (c) { return L(c.ar, c.en) + ': ' + (c.nu || '—'); }).join(' · ');
     if (r.Type === 'Experience') { var ex = r.Exp || {}; return ex.Employer + ' · ' + ex.Position + ' · ' + r.From + ' → ' + r.To + (ex.Old ? ' (' + L('بدل: ', 'instead of: ') + ex.Old.Employer + ' ' + ex.Old.From + ' → ' + ex.Old.To + ')' : ''); }
+    if (r.Type === 'JobDescEdit' && r.Jd && r.Jd.Add) return L('اقتراح إضافة مادة جديدة', 'New item suggestion');
     if (r.Type === 'JobDescEdit') return L('المادة رقم ', 'Item no. ') + ((r.Jd && ((r.Jd.Old && r.Jd.Old.lbl) || r.Jd.Item)) || '');
     if (r.Type === 'MissionExp') { var mx = r.Mx || {}, mm = mx.Mission || {}; return dmy(mm.From) + (mm.To && mm.To !== mm.From ? ' → ' + dmy(mm.To) : '') + ' · ' + mxMoney(mx.Total) + ' ' + L('جنيه', 'EGP'); }
     if (r.Type === 'MissingPunch') return r.From + ' · ' + L('حضور ', 'IN ') + (r.PunchIn || '—') + ' · ' + L('انصراف ', 'OUT ') + (r.PunchOut || '—');
@@ -5373,6 +5374,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function jdChip(lb) { var c = JD_COL[lb.s]; return '<span class="jdn" style="background:' + c[0] + ';color:' + c[1] + '">' + lb.l + '</span>'; }
   function jdCan() { return !state.viewCode && !isOff('JobDescEdit'); }
   function jdPend(n) { return ((JD.j && JD.j.pending) || []).filter(function (p) { return p.Item === n; })[0] || null; }
+  function jdAddPend(sec) { var n = ((JD.j && JD.j.pending) || []).filter(function (p) { return p.Add && p.Sec === sec; }).length; return n ? ' <span class="badge b-Pending">' + bi(n + ' اقتراح قيد المراجعة', n + ' suggestion(s) under review') + '</span>' : ''; }
   function jdItem(n) { return (((JD.j && JD.j.jd && JD.j.jd.content.items) || []).filter(function (x) { return x.n === n; })[0]) || null; }
   function loadJd() {
     var b = $('jdBox'); if (!b) return;
@@ -5439,7 +5441,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         return hd + '<div class="jdi' + (f && f.n === x.n ? ' sel' : '') + '" id="jdi' + x.n + '">' + jdChip(LB[x.n]) + '<div class="jdx"><div class="jda">' + esc(jdPk(x)) + '</div>' +
           (p ? '<span class="badge b-Pending">' + bi('طلب قيد المراجعة', 'Request under review') + '</span>' : '') + '</div>' +
           (mark ? '<div class="jdmk"><button type="button" class="jdm jdm-e" data-jde="' + x.n + '" title="' + esc(L('طلب تعديل نص المادة', 'Request an edit of this item')) + '" aria-label="' + esc(L('تعديل', 'Edit')) + '">&#8943;</button><button type="button" class="jdm jdm-x" data-jddel="' + x.n + '" title="' + esc(L('طلب إلغاء المادة', 'Request removal of this item')) + '" aria-label="' + esc(L('إلغاء', 'Remove')) + '">&#10005;</button></div>' : '') + '</div>';
-      }).join('') + (can ? '<div class="jdsecbar"><button type="button" class="sec jdb" data-jdsec="' + s + '">' + (JD.sec === s ? bi('إغلاق', 'Close') : bi('طلب تعديل', 'Request edit')) + '</button></div>' + (JD.sec === s ? '<p class="small jdhint">' + biText('✕ لطلب إلغاء المادة، و ⋯ لطلب تعديل نصها. | ✕ requests removal of the item, ⋯ requests an edit of its text.') + '</p>' : '') : '');
+      }).join('') + (can ? '<div class="jdsecbar"><button type="button" class="sec jdb" data-jdsec="' + s + '">' + (JD.sec === s ? bi('إغلاق', 'Close') : bi('طلب تعديل', 'Request edit')) + '</button> <button type="button" class="sec jdb" data-jdadd="' + s + '">&#10133; ' + bi('اقتراح إضافة', 'Suggest an addition') + '</button>' + jdAddPend(s) + '</div>' + (JD.sec === s ? '<p class="small jdhint">' + biText('✕ لطلب إلغاء المادة، و ⋯ لطلب تعديل نصها. | ✕ requests removal of the item, ⋯ requests an edit of its text.') + '</p>' : '') : '');
     });
     h += '<div id="jdTop"></div><div class="jdtools"><button type="button" class="sec" data-jdprint="ar">&#128424; طباعة بالعربي</button><button type="button" class="sec" data-jdprint="en">&#128424; Print in English</button></div>';
     if (can) h += '<div class="jdfind"><label>' + bi('رقم المادة', 'Item number') + '<input type="text" id="jdNum" inputmode="decimal" maxlength="6" placeholder="' + esc(L('مثال: 2.3', 'e.g. 2.3')) + '"></label><button type="button" data-jdgo="1">' + bi('عرض المادة وطلب تعديل', 'View item / request edit') + '</button></div>';
@@ -5449,16 +5451,24 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (JD.flash) { msg($('jdTop'), JD.flash, 'ok'); JD.flash = ''; }
   }
   function jdFormHtml(f) {
+    if (f.add) {
+      var gs = f.groups || [], gsel = gs.length ? '<label>' + bi('المجموعة', 'Group') + '<select id="jdAddGrp"><option value="">' + esc(L('بدون مجموعة', 'No group')) + '</option>' + gs.map(function (g, i) { return '<option value="' + i + '"' + (f.gi === String(i) ? ' selected' : '') + '>' + esc(LANG === 'en' ? (g.e || g.a) : (g.a || g.e)) + '</option>'; }).join('') + '</select></label>' : '';
+      return '<div class="jdform" id="jdForm"><div class="jdbox"><b>' + bi('اقتراح مادة جديدة في القسم', 'Suggest a new item in the section') + ': ' + bi(JD_SECS[f.sec][0], JD_SECS[f.sec][1]) + '</b></div>' + gsel +
+        '<label>' + bi('النص المقترح بالعربي', 'Proposed text (Arabic)') + '<textarea id="jdNewAr" rows="3" maxlength="600">' + esc(f.ar) + '</textarea></label>' +
+        '<label>' + bi('النص المقترح بالإنجليزي', 'Proposed text (English)') + '<textarea id="jdNewEn" dir="ltr" rows="3" maxlength="600" style="text-align:left">' + esc(f.en) + '</textarea></label>' +
+        '<label>' + bi('سبب الإضافة', 'Reason for the addition') + '<textarea id="jdWhy" rows="2" maxlength="300">' + esc(f.why) + '</textarea></label>' +
+        '<div id="jdMsg"></div><div class="req-acts"><button type="button" data-jdsend="1">' + bi(f.edit ? 'حفظ التعديل' : 'إرسال الاقتراح', f.edit ? 'Save changes' : 'Send suggestion') + '</button> <button type="button" class="sec" data-jdclose="1">' + bi('إلغاء', 'Cancel') + '</button></div></div>';
+    }
     var x = jdItem(f.n); if (!x) return '';
     var lb = jdLabels()[f.n], cur = '<div class="jdbox"><b>' + (lb ? jdChip(lb) + ' ' : '') + bi('النص الحالي', 'Current text') + '</b><div class="jda">' + esc(jdPk(x)) + '</div></div>';
     if (f.del) return '<div class="jdform jdform-del" id="jdForm">' + cur +
       '<label>' + bi('سبب الإلغاء', 'Reason for removal') + '<textarea id="jdWhy" rows="2" maxlength="300">' + esc(f.why) + '</textarea></label>' +
-      '<div id="jdMsg"></div><div class="req-acts"><button type="button" class="jdbtn-del" data-jdsend="1">' + bi('إرسال طلب الإلغاء إلى HR', 'Send removal request to HR') + '</button> <button type="button" class="sec" data-jdclose="1">' + bi('إلغاء', 'Cancel') + '</button></div></div>';
+      '<div id="jdMsg"></div><div class="req-acts"><button type="button" class="jdbtn-del" data-jdsend="1">' + bi('إرسال طلب الإلغاء', 'Send removal request') + '</button> <button type="button" class="sec" data-jdclose="1">' + bi('إلغاء', 'Cancel') + '</button></div></div>';
     return '<div class="jdform" id="jdForm">' + cur +
       '<label>' + bi('النص المقترح بالعربي', 'Proposed text (Arabic)') + '<textarea id="jdNewAr" rows="3" maxlength="600">' + esc(f.ar) + '</textarea></label>' +
       '<label>' + bi('النص المقترح بالإنجليزي', 'Proposed text (English)') + '<textarea id="jdNewEn" dir="ltr" rows="3" maxlength="600" style="text-align:left">' + esc(f.en) + '</textarea></label>' +
       '<label>' + bi('سبب التعديل', 'Reason for the change') + '<textarea id="jdWhy" rows="2" maxlength="300">' + esc(f.why) + '</textarea></label>' +
-      '<div id="jdMsg"></div><div class="req-acts"><button type="button" data-jdsend="1">' + bi(f.edit ? 'حفظ التعديل' : 'إرسال الطلب إلى HR', f.edit ? 'Save changes' : 'Send to HR') + '</button> <button type="button" class="sec" data-jdclose="1">' + bi('إلغاء', 'Cancel') + '</button></div></div>';
+      '<div id="jdMsg"></div><div class="req-acts"><button type="button" data-jdsend="1">' + bi(f.edit ? 'حفظ التعديل' : 'إرسال الطلب', f.edit ? 'Save changes' : 'Send request') + '</button> <button type="button" class="sec" data-jdclose="1">' + bi('إلغاء', 'Cancel') + '</button></div></div>';
   }
   function jdOpenForm(n, ed, del) {
     var x = jdItem(n); if (!x) return;
@@ -5469,9 +5479,24 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     renderJd();
     var fm = $('jdForm'); if (fm && fm.scrollIntoView) fm.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
+  function jdOpenAdd(sec, ed) {
+    var gs = [], seen = {};
+    ((JD.j && JD.j.jd && JD.j.jd.content.items) || []).forEach(function (x) { if (x.s !== sec) return; var a = jdGrp(x.ar).g, e = jdGrp(x.en).g; if ((a || e) && !seen[a + '|' + e]) { seen[a + '|' + e] = 1; gs.push({ a: a, e: e }); } });
+    var nw = ed && ed.Jd ? ed.Jd.New || {} : {}, ta = jdGrp(nw.ar || ''), te = jdGrp(nw.en || ''), gi = '';
+    gs.forEach(function (g, i) { if (ta.g && g.a === ta.g) gi = String(i); });
+    JD.sec = '';
+    JD.form = { add: true, sec: sec, n: 0, groups: gs, gi: gi, ar: ta.t, en: te.t, why: ed ? (ed.Reason || '') : '', edit: ed || null };
+    renderJd();
+    var fm = $('jdForm'); if (fm && fm.scrollIntoView) fm.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
   function jdDetail(r) {
     var o = r.Jd; if (!o) return '';
     var ot = jdPk(o.Old), nt = jdPk(o.New);
+    if (o.Add) {
+      var sc = JD_SECS[o.Sec] || ['', ''];
+      return '<div class="jdreq"><div class="meta"><b>' + esc(L('إضافة مادة جديدة في: ', 'New item in: ') + L(sc[0], sc[1])) + (o.Position || o.PositionAr ? ' · ' + esc(LANG === 'en' ? (o.Position || o.PositionAr) : (o.PositionAr || o.Position)) : '') + '</b></div><div class="jdnew"><span>' + esc(L('المقترح', 'Proposed')) + '</span>' + esc(nt) + '</div>' +
+        (r.Stage === 'approved' ? '<div class="meta">' + esc(o.Applied === 'Yes' ? L('اتضافت للتوصيف.', 'Added to the description.') : o.Applied === 'Stale' ? L('اتوافق عليه لكن مقدرناش نضيفه، راجع HR.', 'Approved, but it could not be added; HR will review.') : L('جاري التطبيق.', 'Being applied.')) + '</div>' : '') + '</div>';
+    }
     var h = '<div class="jdreq"><div class="meta"><b>' + esc(L('المادة رقم ', 'Item no. ') + ((o.Old && o.Old.lbl) || o.Item)) + (o.Position || o.PositionAr ? ' · ' + esc(LANG === 'en' ? (o.Position || o.PositionAr) : (o.PositionAr || o.Position)) : '') + '</b></div>' +
       '<div class="jdold"><span>' + esc(L('الحالي', 'Current')) + '</span>' + esc(ot) + '</div>' + (o.Del ? '<div class="jdnew jdgone"><span>' + esc(L('المطلوب', 'Requested')) + '</span>' + esc(L('إلغاء هذه المادة', 'Remove this item')) + '</div>' : '<div class="jdnew"><span>' + esc(L('المقترح', 'Proposed')) + '</span>' + esc(nt) + '</div>');
     if (r.Stage === 'approved') h += '<div class="meta">' + esc(o.Applied === 'Yes' ? L('اتطبّق على التوصيف.', 'Applied to the description.') : o.Applied === 'Stale' ? L('اتوافق عليه لكن البند اتغيّر قبل كده، راجع HR.', 'Approved, but the item had changed meanwhile; HR will review.') : L('جاري التطبيق.', 'Being applied.')) + '</div>';
@@ -5485,7 +5510,13 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function jdSend() {
     var f = JD.form; if (!f) return;
     var why = String($('jdWhy').value || '').trim(), x = jdItem(f.n), payload;
-    if (f.del) {
+    if (f.add) {
+      var aa = String($('jdNewAr').value || '').trim(), ae = String($('jdNewEn').value || '').trim(), ge = $('jdAddGrp'), gg = ge && ge.value !== '' ? f.groups[Number(ge.value)] : null;
+      if (!aa && !ae) { msg($('jdMsg'), 'اكتب النص المقترح | Write the proposed text', 'err'); return; }
+      if (why.length < 3) { msg($('jdMsg'), 'اكتب سبب الإضافة | Write the reason for the addition', 'err'); return; }
+      if (gg) { if (gg.a && aa) aa = gg.a + '\u00a6' + aa; if (gg.e && ae) ae = gg.e + '\u00a6' + ae; }
+      payload = { type: 'JobDescEdit', mode: 'add', sec: f.sec, newAr: aa, newEn: ae, reason: why };
+    } else if (f.del) {
       if (why.length < 3) { msg($('jdMsg'), 'اكتب سبب الإلغاء | Write the reason for removal', 'err'); return; }
       payload = { type: 'JobDescEdit', item: f.n, mode: 'delete', reason: why };
     } else {
@@ -5499,7 +5530,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     document.querySelectorAll('.jdform button').forEach(function (z) { z.disabled = true; });
     msg($('jdMsg'), 'جاري الإرسال... | Sending...', 'info');
     (f.edit ? api('reqEdit', { source: 'Requests', reqId: f.edit.ReqID, request: payload }) : api('submit', { request: payload })).then(function () {
-      JD.flash = (f.del ? 'اتبعت طلب إلغاء المادة رقم ' + f.n + ' إلى HR | The removal request for item ' + f.n + ' was sent to HR' : 'اتبعت طلب تعديل المادة رقم ' + f.n + ' إلى HR | The edit request for item ' + f.n + ' was sent to HR');
+      JD.flash = (f.add ? 'اتبعت اقتراح الإضافة لمديرك، وبعده HR | Your suggestion was sent to your manager, then HR' : f.del ? 'اتبعت طلب إلغاء المادة رقم ' + f.n + ' لمديرك، وبعده HR | The removal request for item ' + f.n + ' was sent to your manager, then HR' : 'اتبعت طلب تعديل المادة رقم ' + f.n + ' لمديرك، وبعده HR | The edit request for item ' + f.n + ' was sent to your manager, then HR');
       try { loadRequests(); } catch (e) {}
       loadJd();
     }).catch(function (e) {
@@ -5509,7 +5540,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   }
   $('jdBox').addEventListener('click', function (ev) {
     var t = ev.target && ev.target.closest ? ev.target.closest('button') : null; if (!t) return;
-    if (t.hasAttribute('data-jde')) jdOpenForm(Number(t.getAttribute('data-jde')));
+    if (t.hasAttribute('data-jdadd')) jdOpenAdd(t.getAttribute('data-jdadd'));
+    else if (t.hasAttribute('data-jde')) jdOpenForm(Number(t.getAttribute('data-jde')));
     else if (t.hasAttribute('data-jddel')) jdOpenForm(Number(t.getAttribute('data-jddel')), null, true);
     else if (t.hasAttribute('data-jdsec')) { var sc = t.getAttribute('data-jdsec'); JD.sec = JD.sec === sc ? '' : sc; JD.form = null; renderJd(); }
     else if (t.hasAttribute('data-jdgo')) {
