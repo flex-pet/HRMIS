@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226b",
+ "version": "Flex-HRMIS_221226c",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226c": {
+   "title": "Old lock system cleanup",
+   "items": [
+    "Removed the code of the old lock system (tab and group passwords stored in the browser) because it was switched off; sign-in and permissions work with accounts, temporary codes and permission levels.",
+    "Blocking edits on screens whose permission is \"Read\" still works as before."
+   ]
+  },
   "Flex-HRMIS_221226b": {
    "title": "English user guide",
    "items": [

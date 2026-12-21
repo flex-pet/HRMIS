@@ -1093,7 +1093,6 @@ tbody tr{transition:background-color .1s ease}
 /* system files from Google Drive only: the old "choose a folder / file on this computer" buttons are hidden */
 [data-act="hr-choose-folder"],[data-act="hr-refresh-all"],[data-act="hr-reconnect"],[data-act="hr-cloud-off"],[data-act="pickone"],[data-act="doc-root"],[data-act="doc-change-folders"],[data-act="export-root-pick"],[data-act="ef-root"],[data-act="tmx-choose-dir"],[data-act="tmx-folder"],[data-act="tmx-pick-wb"],[data-act="tss-pick-wb"],[data-act="tmx-reopen"],[data-act="pmx-pick"],[data-act="pmx-reopen"],[data-act="mp-lists"],[data-act="cv-pick-folder"],[data-act="cv-relink"],[data-act="cv-folder"],[data-act="pin-allow"],[data-act="pin-dismiss"],[data-act="hr-backup-keep"],[data-act="hr-backup-prune"],#pinBoot{display:none!important}</style>
 <style id="tabRed">
-#bLock{display:none!important}
 html.nav-top #side .nav-group.grp-active>.nav-group-toggle{border:1px solid rgba(190,210,235,.4)!important;border-bottom:3px solid #E5484D!important;background:rgba(255,255,255,.08)!important;box-shadow:none!important;color:#fff!important;font-weight:700}
 .grp-bar .grp-sc.on{border:1px solid #2e5176!important;border-bottom:3px solid #E5484D!important;background:#2e5176!important;box-shadow:none!important;color:#fff!important}
 </style>
@@ -2734,7 +2733,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_221226b';
+var HRA_CODE_EXPECTED='Flex-HRMIS_221226c';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z])$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -4505,7 +4504,6 @@ window.addEventListener('focus',function(){setTimeout(hrTick,800)});
 document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closest?ev.target.closest('[data-act^="hr-"]'):null;if(!t)return;var a=t.getAttribute('data-act');
   if(a==='hr-reconnect')hrReconnect();else if(a==='hr-choose-folder')hrChooseFolder();else if(a==='hr-refresh-all')hrRefreshAll()});
 /* ---------- the lock settings (on/off, passwords) and the device number are kept in three places, so closing the browser or clearing its data does not bring the lock back ---------- */
-var HR_SET_FILE='Flex_PET_Suite_Settings.json',HR_ACC_T=null,HR_ACC_LM=0;
 /* ---------- records kept in the page (requests, payroll engine, review notes, alerts and actions) are shared through one file in the shared folder ---------- */
 var SH={file:'Flex_PET_Suite_Shared.json',baseVal:{},baseSig:{},dirty:{},busy:false,timer:null,inApply:false,lastSync:'',lm:0,needRender:false,loaded:false,retry:0};
 (function(){var o=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){var r=o.apply(this,arguments);try{if(this===window.localStorage&&shKey(k)&&!SH.inApply){SH.dirty[k]=1;shSchedule()}}catch(e){}return r}})();
@@ -4623,52 +4621,9 @@ var LOAD_TRY={};
 function loadGuard(key,fn){var t=LOAD_TRY[key]||0;if(Date.now()-t<20000)return false;LOAD_TRY[key]=Date.now();setTimeout(fn,0);return true}
 var NAV_ICON_TSS='<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
 document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closest?ev.target.closest('[data-act^="tss-"]'):null;if(!t)return;var a=t.getAttribute('data-act');if(a==='tss-save')tssSave();else if(a==='tss-reload'){TSS.data=null;TSS.err='';TSS.msg='';tssLoad(true)}else if(a==='tss-pick-wb'){tmxPickFile()}});
-/* ======================================================================================
-   ACCESS CONTROL: everyone can browse every page. Changing data needs a password:
-   - the ADMIN password opens everything and is the only one that can manage passwords (Settings & Sources page);
-   - a TAB password (one per menu item, set by the admin) opens that tab only; whoever opens it can do anything in it.
-   A tab with no password of its own can be edited by the admin only.
-   Passwords are never stored: only a salted SHA-256 hash, in this browser (and in the access file the admin can export).
-   ====================================================================================== */
-var LOCK={admin:false,views:{},seen:{},pending:null};
-var ACC_ADMIN_ACTS=['acc-admin','acc-admin-pwd','acc-set','acc-clear','acc-view-set','acc-view-clear','acc-gset','acc-gclear','acc-export','acc-import','acc-toggle'];
-var ACC_ALIAS={setlists:'emps',emp:'emps',empnew:'emps',empdq:'emps',life:'emps',efile:'emps',docs:'emps',req:'emps',separate:'clearance',probationSuccess:'emps',reqCands:'rec',recEval:'rec',att:'tmx'};
+/* the screen actions that change data: used to keep a screen that is view-only for the user from saving */
 var LOCK_WRITE_EXACT=['clear-data','e-add','e-save','e-save-keep','e-del','e-clear','de-save','rec-save','sl-add-dept','sl-add-sec','sl-add-unit','sl-add-pos','tss-save','sl-add-item','de-clear','emp-create','emp-save','emp-edit','emp-photo-upload','emp-photo-remove','mp-add','mp-save','mp-del','wx-save','wx-del','mp-clear','mp-edit','mp-apply','mp-config-save','mp-emp-save','mp-alloc-save','mp-alloc-add','mp-source-migrate','payengine-add','payengine-calc','payengine-import','payengine-save','payexc-add','payexc-import','payexc-save','payclose-save','payclose-final-check','payreview-apply','req-ok','req-parse','req-copy','req-del','rec-stage','rc-save','rc-edit-save','lb-write','cmp-write','review-set','setup-save','suite-restore','suite-photos-restore','hr-backup-toggle','hr-backup-keep','hr-backup-prune','sync-now','sync-save','sync-off','capa-add','capa-save','capa-delete','capa-from-category','unified-task-add','unified-task-save','unified-task-sync','sep-save','probation-success-save','att-bio-import','att-bio-clear-logs','tmx-write-build','tmx-emp-refresh','tmx-write-import','tmx-import','tmx-pen-save','tmx-pen-write','tmx-pen-del','tmx-pen-clear','tmx-lv-save','tmx-holiday-add','tmx-holiday-seed-2026','tmx-lv-del','tmx-lv-edit','tmx-lv-stop','md-add','md-delete','md-edit','md-toggle','hra-exp','hra-prof','clr-toggle','clearance-save','doc-make','ef-print-sel'];
 var LOCK_WRITE_RE=/^(hr-alert-(?!.*(export|filter|open|cancel|reset|dashboard)).+|hr-alert-.*-(add|save|delete|done|edit|reopen|toggle))$/;
-/* the lock icon in the header: a closed lock = editing is locked on this tab, an open lock = editing is open on this tab */
-var LOCK_SVG={closed:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',open:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>'};
-/* ---------- the guard: runs before the page's own click handlers ---------- */
-document.addEventListener('click',function(ev){
-  var el=ev.target&&ev.target.closest?ev.target.closest('[data-act]'):null;if(!el)return;
-  var act=el.getAttribute('data-act');
-  if(act==='lock-now'){ev.preventDefault();ev.stopImmediatePropagation();
-    if(!lockEnabled()){alert(L('القفل متوقف، فالتعديل مفتوح للكل. شغّله من الإعدادات والمصادر (للمدير).','The lock is switched off, so editing is open to everyone. Switch it on in Settings & Sources (Admin).'));return}
-    if(lockIsOpenNow()){LOCK.admin=false;LOCK.views={};LOCK.seen={};lockShowBtn()}
-    else{var k0=accKey(STATE.view);LOCK.pending=null;accPrompt(k0==='files'?'admin':k0)}
-    return}
-  var isAdminAct=ACC_ADMIN_ACTS.indexOf(act)>=0;
-  if(!isAdminAct&&!lockIsWrite(act))return;
-  if(!isAdminAct&&!lockEnabled())return;   /* the lock is switched off: edits go through (the passwords stay saved) */
-  if(act==='acc-import'&&!accLoad().admin)return;      /* a new PC with no Admin password can import the access file */
-  var key=accKey(STATE.view),need=(isAdminAct||key==='files')?'admin':key;
-  if(LOCK.admin||(need!=='admin'&&(LOCK.views[need]||(!isAdminAct&&key!=='files'&&accIsOpenTab(key)))))return;
-  ev.preventDefault();ev.stopImmediatePropagation();
-  LOCK.pending=el;accPrompt(need)},true);
-document.addEventListener('click',function(ev){
-  var t=ev.target&&ev.target.closest?ev.target.closest('[data-act="lock-view-open"]'):null;if(!t)return;
-  ev.preventDefault();lockViewPrompt(t.getAttribute('data-v')||'');
-},false);
-document.addEventListener('change',function(ev){
-  var t=ev.target;if(!t||t.id!=='accFile'||!t.files||!t.files[0])return;
-  var rd=new FileReader();rd.onload=function(){
-    try{var j=JSON.parse(rd.result),ok=/^[0-9a-f]+:[0-9a-f]{64}$/;
-      if(!j||!ok.test(String(j.admin||'')))throw new Error('admin');
-      var tabs={};Object.keys(j.tabs||{}).forEach(function(k){if(!ok.test(String(j.tabs[k])))throw new Error('tab '+k);tabs[k]=j.tabs[k]});
-      if(!confirm(L('هيتبدل ملف الصلاحيات الحالي (كلمة سر المدير وكلمات سر التبويبات) بالملف هذا. تكمّل؟','This replaces the current access settings (Admin password and tab passwords) with this file. Continue?')))return;
-      accSave({admin:j.admin,tabs:tabs,enabled:j.enabled!==false});LOCK.admin=false;LOCK.views={};LOCK.seen={};lockShowBtn();render()}
-    catch(e){alert(L('الملف غير ملف صلاحيات صالح.','This is not a valid access file.'))}};
-  rd.readAsText(t.files[0]);t.value=''});
-setTimeout(function(){try{lockShowBtn()}catch(e){}},0);
 var NAV_ICON_ATT_DEVICE=HOME_ICONS.fingerprint;
 var NAV_ICON_OVERRIDE={sysaudit:'<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>',paytrend:'<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>'};
 var render0=render;
@@ -4925,13 +4880,6 @@ document.addEventListener('click',function(ev){
    else if(a==='plv-toggle'){plvToggle()}
    else if(a==='xt-tab'){XT.tab[el.getAttribute('data-h')]=el.getAttribute('data-t')||'';render()}
    else if(a==='lv-tab'){STATE.lvTab=el.getAttribute('data-t')||'lv';render()}
-  else if(a==='acc-admin'){render()}
-  else if(a==='acc-admin-pwd'){accChangeAdmin()}
-  else if(a==='acc-toggle'){accToggle()}
-  else if(a==='acc-set'){accSetTab(el.getAttribute('data-v')||'')}
-  else if(a==='acc-clear'){accClearTab(el.getAttribute('data-v')||'')}else if(a==='acc-view-set'){accSetView(el.getAttribute('data-v')||'')}else if(a==='acc-view-clear'){accClearView(el.getAttribute('data-v')||'')}else if(a==='acc-gset'){accGroupSet(el.getAttribute('data-v')||'',el.getAttribute('data-m')||'edit')}else if(a==='acc-gclear'){accGroupClear(el.getAttribute('data-v')||'',el.getAttribute('data-m')||'edit')}
-  else if(a==='acc-export'){accExport()}
-  else if(a==='acc-import'){var af=document.getElementById('accFile');if(af)af.click()}
   else if(a==='lb-calc'){lbCalcClick()}
   else if(a==='lb-write'){lbWriteFile()}
   else if(a==='cmp-calc'){cmpCalcClick()}
@@ -6725,8 +6673,6 @@ function cloudTokenRestore(){try{if(!HRA.token){var t=appTokGet();if(t){HRA.toke
 function cloudForm(msg,isErr){if(!HRA.token)setTimeout(function(){appSignedOut(msg||'')},0);return msg?'<span'+(isErr?' style="color:#B71C1C"':'')+'>'+esc(appMsg(msg))+'</span>':''}
 async function cloudLogin(){appSignedOut('')}
 async function cloudBoot(){cloudTokenRestore();if(!HRA.token){appSignedOut('');return}await cloudOpen()}
-function lockEnabled(){return false}
-function lockShowBtn(){var b=document.getElementById('bLock');if(b)b.remove()}
 /* ---- what this account may do ---- */
 function appIsSuper(){return !!(APP.me&&APP.me.super)}
 function appScreenOf(v){var k=v;try{k=navCurOf(v)||v}catch(e){}return k}
@@ -7558,7 +7504,7 @@ function flexCapModelRows(value,depth,seen){
   Object.keys(value).forEach(function(k){value[k]=flexCapModelRows(value[k],(depth||0)+1,seen)});
   return value;
 }
-function render(){try{if(STATE.view!==SUITE_LAST_VIEW){SUITE_LAST_VIEW=STATE.view;suiteStep('page: '+STATE.view)}}catch(_sv){}try{var _nowR=new Date();TODAY=Math.floor(Date.UTC(_nowR.getFullYear(),_nowR.getMonth(),_nowR.getDate())/MS)}catch(_eToday){}try{wfRefreshDateStatuses()}catch(_wfDateErr){}try{hrAlertSyncIfNeeded()}catch(syncErr){}entBar();var bsEl=$('#bSet');if(bsEl){bsEl.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></svg>';bsEl.title=L('الإعدادات والمصادر','Settings & Sources');bsEl.setAttribute('aria-label',bsEl.title)}try{lockShowBtn()}catch(lkErr){}
+function render(){try{if(STATE.view!==SUITE_LAST_VIEW){SUITE_LAST_VIEW=STATE.view;suiteStep('page: '+STATE.view)}}catch(_sv){}try{var _nowR=new Date();TODAY=Math.floor(Date.UTC(_nowR.getFullYear(),_nowR.getMonth(),_nowR.getDate())/MS)}catch(_eToday){}try{wfRefreshDateStatuses()}catch(_wfDateErr){}try{hrAlertSyncIfNeeded()}catch(syncErr){}entBar();var bsEl=$('#bSet');if(bsEl){bsEl.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /><circle cx="12" cy="12" r="3" /></svg>';bsEl.title=L('الإعدادات والمصادر','Settings & Sources');bsEl.setAttribute('aria-label',bsEl.title)}
   document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
   var _backNav=document.getElementById('bViewBack'),_forwardNav=document.getElementById('bViewForward');if(_backNav){_backNav.title=LANG==='ar'?'العودة إلى الصفحة السابقة':'Back to previous page';_backNav.setAttribute('aria-label',_backNav.title)}if(_forwardNav){_forwardNav.title=LANG==='ar'?'الانتقال إلى الصفحة التالية':'Forward to next page';_forwardNav.setAttribute('aria-label',_forwardNav.title)}
   if(THEME)document.documentElement.setAttribute('data-theme',THEME);else document.documentElement.removeAttribute('data-theme');
@@ -7569,7 +7515,7 @@ function render(){try{if(STATE.view!==SUITE_LAST_VIEW){SUITE_LAST_VIEW=STATE.vie
   $('#bPrint').textContent=L('\u0637\u0628\u0627\u0639\u0629','Print');
   $('#side').innerHTML=navDrawerHead()+navHtml();try{flexNavPlace()}catch(_np){}try{flexNavPaint()}catch(_navPaint){}var __al=(STATE.model&&STATE.model.dq)||[],__cr=__al.filter(function(i){return i.sev==='crit'}).length,__ba=document.getElementById('bAlerts');if(__ba){__ba.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="nbd">'+__cr+'</span>';__ba.title=(LANG==='ar'?'تنبيهات عاجلة':'Critical alerts');__ba.style.display=__cr?'inline-flex':'none';__ba.onclick=function(){STATE.view='dq';render()}}
   EXPORTS={};TID=0;
-  try{if(!VIEWS[STATE.view])STATE.view='dash';$('#main').innerHTML=(lockTabBlocked(accKey(STATE.view))?'':crumbHtml())+(lockTabBlocked(accKey(STATE.view))?lockedPanelHtml(accKey(STATE.view)):VIEWS[STATE.view]());try{mpPlantFieldsFirst($('#main'))}catch(_plantOrderErr){}dateNorm($('#main'));empEditLock();hrStatusBarUpdate()}catch(e){console.error(e);$('#main').innerHTML='<div class="banner crit"><b>'+L('\u062a\u0639\u0630\u0651\u0631 \u0639\u0631\u0636 \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062d\u0629','This page could not be shown')+':</b> '+esc(e&&e.message||e)+' ['+esc(STATE.view)+']<br>'+L('\u0627\u062e\u062a\u0631 \u0627\u0644\u0645\u0644\u0641\u0627\u062a \u0645\u0646 \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0645\u0631\u0629 \u062a\u0627\u0646\u064a\u0629.','Choose the files again in Settings.')+'</div>'}
+  try{if(!VIEWS[STATE.view])STATE.view='dash';$('#main').innerHTML=crumbHtml()+VIEWS[STATE.view]();try{mpPlantFieldsFirst($('#main'))}catch(_plantOrderErr){}dateNorm($('#main'));empEditLock();hrStatusBarUpdate()}catch(e){console.error(e);$('#main').innerHTML='<div class="banner crit"><b>'+L('\u062a\u0639\u0630\u0651\u0631 \u0639\u0631\u0636 \u0647\u0630\u0647 \u0627\u0644\u0635\u0641\u062d\u0629','This page could not be shown')+':</b> '+esc(e&&e.message||e)+' ['+esc(STATE.view)+']<br>'+L('\u0627\u062e\u062a\u0631 \u0627\u0644\u0645\u0644\u0641\u0627\u062a \u0645\u0646 \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0645\u0631\u0629 \u062a\u0627\u0646\u064a\u0629.','Choose the files again in Settings.')+'</div>'}
 if(STATE.view==='emp'&&!STATE.emp.edit&&STATE.emp.code){empPhotoLoadFor(STATE.emp.code)}if(STATE.view==='exec'){var execFooterNotes=document.querySelectorAll('#main .note');execFooterNotes.forEach(function(n){n.remove()})}}
 function flexViewButtons(){var b=document.getElementById('bViewBack'),f=document.getElementById('bViewForward');if(b)b.disabled=FLEX_VIEW_HISTORY.length===0;if(f)f.disabled=FLEX_VIEW_FUTURE.length===0;}
 function flexViewChange(next){if(!next||next===STATE.view)return;if(!FLEX_VIEW_REPLAY){FLEX_VIEW_HISTORY.push(STATE.view);if(FLEX_VIEW_HISTORY.length>100)FLEX_VIEW_HISTORY.shift();FLEX_VIEW_FUTURE=[];}STATE.view=next;render();window.scrollTo(0,0);flexViewButtons();}
@@ -9042,133 +8988,6 @@ function setupTab(){
   return h}
 function setupUndo(){SETUPE={};TMX.msg='';render()}
 function lockIsWrite(act){if(!act)return false;if(LOCK_WRITE_EXACT.indexOf(act)>=0)return true;return LOCK_WRITE_RE.test(act)}
-function accKey(view){return ACC_ALIAS[view]||view}
-function lockHashHex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return ('0'+b.toString(16)).slice(-2)}).join('')}
-async function lockDigest(salt,pwd){return lockHashHex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+pwd)))}
-/* V270: new passwords use PBKDF2-SHA256 (600,000 rounds). The stored shape is unchanged (salt:64 hex); a 32-character salt marks the new kind,
-   the older 24-character salt is still checked the old way, so existing passwords keep working until they are changed. */
-function lockHexBytes(h){var a=new Uint8Array(h.length>>1);for(var i=0;i<a.length;i++)a[i]=parseInt(h.substr(i*2,2),16);return a}
-async function lockPbkdf2(salt,pwd){var key=await crypto.subtle.importKey('raw',new TextEncoder().encode(pwd),'PBKDF2',false,['deriveBits']);return lockHashHex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:lockHexBytes(salt),iterations:600000},key,256))}
-async function accMake(pwd){var salt=lockHashHex(crypto.getRandomValues(new Uint8Array(16)).buffer);return salt+':'+await lockPbkdf2(salt,pwd)}
-async function accCheck(entry,pwd){var i=String(entry||'').indexOf(':');if(i<0)return false;var salt=entry.slice(0,i),want=entry.slice(i+1);var got=salt.length===32?await lockPbkdf2(salt,pwd):await lockDigest(salt,pwd);return got===want}
-function accSave(c){c.at=Date.now();var ok=false;try{localStorage.setItem('suite_access',JSON.stringify(c));ok=true}catch(e){ok=false}try{hrAccPersist(c)}catch(e){}return ok}
-function accLoad(){
-  var c=null;try{var raw=localStorage.getItem('suite_access');c=raw?JSON.parse(raw):null}catch(e){c=null}
-  if(!c||typeof c!=='object')c={admin:'',tabs:{}};if(!c.tabs)c.tabs={};if(c.enabled===undefined)c.enabled=true;
-  if(!c.admin){var old='';try{old=localStorage.getItem('suite_edit_lock')||''}catch(e){}if(old){c.admin=old;accSave(c)}}   /* the single password of the earlier version becomes the admin password */
-  return c}
-function accTabLabel(key){var b=document.querySelector('#side .nav[data-v="'+key+'"]');return b?b.textContent.trim():key}
-/* the menu items that can get a password, by group */
-/* ---------- dialogs ---------- */
-function lockShowModal(title,fields,buttons,note){
-  var old=document.getElementById('lockModal');if(old)old.remove();
-  var box=document.createElement('div');box.id='lockModal';
-  box.setAttribute('style','position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:99998;display:flex;align-items:center;justify-content:center');
-  var card=document.createElement('div');
-  card.setAttribute('style','background:var(--surface,#fff);color:var(--text,#111);border-radius:14px;padding:18px 20px;min-width:300px;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.3)');
-  card.innerHTML='<h3 style="margin:0 0 8px">'+String(title).replace(/</g,'&lt;')+'</h3>'+(note?'<p style="margin:0 0 8px;font-size:13px;opacity:.85">'+String(note).replace(/</g,'&lt;')+'</p>':'')+'<div id="lockMsg" style="color:#B71C1C;min-height:18px;font-size:13px;margin-bottom:6px"></div>';
-  fields.forEach(function(f){var l=document.createElement('label');l.style.display='block';l.style.margin='6px 0';l.innerHTML='<span style="font-size:13px">'+String(f.label).replace(/</g,'&lt;')+'</span><br>';var i=document.createElement('input');i.type='password';i.id=f.id;i.autocomplete='new-password';i.style.cssText='width:100%;padding:6px 8px;margin-top:4px;box-sizing:border-box';l.appendChild(i);card.appendChild(l)});
-  var row=document.createElement('div');row.style.cssText='display:flex;gap:8px;justify-content:flex-end;margin-top:12px';
-  buttons.forEach(function(b){var btn=document.createElement('button');btn.textContent=b.label;btn.className='mini'+(b.primary?' ebtn':'');btn.onclick=b.onClick;row.appendChild(btn)});
-  card.appendChild(row);box.appendChild(card);document.body.appendChild(box);
-  var first=card.querySelector('input');if(first)setTimeout(function(){first.focus()},30);
-  box.addEventListener('keydown',function(e){if(e.key==='Escape')lockClose();if(e.key==='Enter'){var p=buttons.filter(function(b){return b.primary})[0];if(p)p.onClick()}});
-  return card}
-function lockClose(){var m=document.getElementById('lockModal');if(m)m.remove();LOCK.pending=null}
-function lockMsg(t){var m=document.getElementById('lockMsg');if(m)m.textContent=t}
-function accResume(){var p=LOCK.pending;LOCK.pending=null;var m=document.getElementById('lockModal');if(m)m.remove();lockShowBtn();if(p&&document.body.contains(p))p.click()}
-function accNewPwdDialog(title,note,onDone){
-  lockShowModal(title,[{id:'lk1',label:L('كلمة السر الجديدة (6 حروف على الأقل)','New password (at least 6 characters)')},{id:'lk2',label:L('أكد كلمة السر','Confirm the password')}],
-    [{label:L('إلغاء','Cancel'),onClick:lockClose},{label:L('حفظ','Save'),primary:true,onClick:async function(){
-      var p1=document.getElementById('lk1').value,p2=document.getElementById('lk2').value;
-      if(p1.length<6){lockMsg(L('كلمة السر يجب تكون 6 حروف على الأقل.','The password must be at least 6 characters.'));return}
-      if(p1!==p2){lockMsg(L('الكلمتين غير متطابقين.','The two passwords do not match.'));return}
-      var h=await accMake(p1);await onDone(h)}}],note)}
-/* what the guard asks for when a locked action is pressed */
-async function accPrompt(need){
-  var c=accLoad();
-  if(!c.admin){
-    accNewPwdDialog(L('عيّن كلمة سر المدير (Admin)','Set the Admin password'),L('لا يوجد كلمة سر مدير لا يزال. هذه الكلمة الذي هتفتح كل حاجة، وهي الوحيدة الذي تقدر تعيّن كلمات سر التبويبات من «الإعدادات والمصادر».','There is no Admin password yet. It opens everything and is the only one that can set the tab passwords in Settings & Sources.'),async function(h){
-      var c2=accLoad();c2.admin=h;if(!accSave(c2)){lockMsg(L('المتصفح غير بيحفظ البيانات.','The browser cannot store data.'));return}
-      LOCK.admin=true;accResume()});
-    return}
-  var adminOnly=need==='admin'||!accEditEntry(need);
-  var title=need==='admin'?L('كلمة سر المدير','Admin password'):L('كلمة سر التبويب: ','Tab password: ')+accTabLabel(need);
-  var note=need==='admin'?L('الصفحة هذه للمدير لكن.','This is for the Admin only.'):(adminOnly?L('التبويب ده مقفول بكلمة سر عرض بس، والتعديل فيه للمدير أو بكلمة سر التعديل.','This tab has no password of its own, so only the Admin can edit it.'):L('أدخل كلمة سر التبويب (أو كلمة سر المدير).','Enter the tab password (or the Admin password).'));
-  lockShowModal(title,[{id:'lk3',label:L('كلمة السر','Password')}],[{label:L('إلغاء','Cancel'),onClick:lockClose},{label:L('فتح','Unlock'),primary:true,onClick:async function(){
-    var p=document.getElementById('lk3').value;
-    if(await accCheck(c.admin,p)){LOCK.admin=true;accResume();return}
-    if(!adminOnly&&await accCheck(accEditEntry(need),p)){accUnlockEdit(need);accResume();return}
-    lockMsg(L('كلمة السر غلط.','Wrong password.'))}}],note)}
-/* removed: old lockEnabled */
-/* a tab with no password of its own, and no group password, is open to everyone */
-function accIsOpenTab(key){return !accEditEntry(key)&&!accViewEntry(key)}
-function lockIsOpenNow(){if(!lockEnabled())return true;var k=accKey(STATE.view);return !!(LOCK.admin||(k!=='files'&&(LOCK.views[k]||accIsOpenTab(k))))}
-/* removed: old lockShowBtn */
-/* ---------- groups: one password can cover every tab in a menu group (the group is identified by its first tab) ---------- */
-function accGroupOf(key){var g=null;document.querySelectorAll('#side .nav-group').forEach(function(x){if(!g&&x.querySelector('.nav[data-v="'+key+'"]'))g=x});if(!g)return null;var f=g.querySelector('.nav[data-v]');return f?f.getAttribute('data-v'):null}
-function accGroupItems(gid){var out=[];document.querySelectorAll('#side .nav-group').forEach(function(x){var f=x.querySelector('.nav[data-v]');if(f&&f.getAttribute('data-v')===gid){x.querySelectorAll('.nav[data-v]').forEach(function(b){var k=b.getAttribute('data-v');if(k!=='files')out.push(k)})}});return out}
-function accGroups(){var out=[];document.querySelectorAll('#side .nav-group').forEach(function(x){var f=x.querySelector('.nav[data-v]');if(!f)return;var t=x.querySelector('.nav-group-toggle');out.push({gid:f.getAttribute('data-v'),label:t?t.textContent.trim().replace(/\s*›\s*$/,''):f.getAttribute('data-v'),count:x.querySelectorAll('.nav[data-v]').length})});return out}
-/* the tab's own edit password wins; otherwise its group's edit password */
-function accEditEntry(key){var c=accLoad();if(c.tabs&&c.tabs[key])return c.tabs[key];var g=accGroupOf(key);return (g&&c.gtabs&&c.gtabs[g])||''}
-function accViewEntry(key){var c=accLoad();if(c.views&&c.views[key])return c.views[key];var g=accGroupOf(key);return (g&&c.gviews&&c.gviews[g])||''}
-/* unlocking with a group password opens every tab of that group that has no password of its own */
-function accUnlockEdit(key){var c=accLoad(),g=accGroupOf(key);LOCK.views[key]=true;LOCK.seen[key]=true;if(g&&!(c.tabs&&c.tabs[key])){accGroupItems(g).forEach(function(k){if(!(c.tabs&&c.tabs[k])){LOCK.views[k]=true;LOCK.seen[k]=true}})}}
-function accUnlockView(key){var c=accLoad(),g=accGroupOf(key);LOCK.seen[key]=true;if(g&&!(c.views&&c.views[key])){accGroupItems(g).forEach(function(k){if(!(c.views&&c.views[k]))LOCK.seen[k]=true})}}
-function accGroupSet(gid,mode){
-  var t=L('كلمة سر المجموعة: ','Module password: ')+(accGroups().filter(function(x){return x.gid===gid})[0]||{label:gid}).label;
-  accNewPwdDialog(t+(mode==='edit'?L(' (تعديل)',' (edit)'):L(' (عرض)',' (view)')),
-    mode==='edit'?L('الذي يعرف الكلمة دي يقدر يعدّل في كل تبويبات المجموعة اللي مالهاش كلمة سر خاصة.','Whoever knows this password can edit every tab of this group that has no password of its own.'):L('الذي يعرف الكلمة دي يفتح كل تبويبات المجموعة ويستعرضها من غير تعديل.','Whoever knows this password can open and view every tab of this group, without editing.'),
-    async function(h){var c=accLoad();if(mode==='edit'){c.gtabs=c.gtabs||{};c.gtabs[gid]=h}else{c.gviews=c.gviews||{};c.gviews[gid]=h}
-      if(!accSave(c)){lockMsg(L('المتصفح غير بيحفظ البيانات.','The browser cannot store data.'));return}
-      lockClose();render()});
-}
-function accGroupClear(gid,mode){var c=accLoad();if(mode==='edit'&&c.gtabs)delete c.gtabs[gid];if(mode==='view'&&c.gviews)delete c.gviews[gid];accSave(c);render()}
-/* ---------- three levels per tab: locked (no password), viewer (view password), editor (edit password) ---------- */
-function lockTabBlocked(key){
-  if(!lockEnabled()||LOCK.admin)return false;
-  if(LOCK.seen[key]||LOCK.views[key])return false;
-  return !!accViewEntry(key);
-}
-/* the name shown on a closed screen: the group's name when the group is closed, otherwise the tab's name */
-function lockNameOf(key){
-  var c=accLoad(),own=!!(c.views&&c.views[key]),g=own?null:accGroupOf(key);
-  if(g){var gr=accGroups().filter(function(x){return x.gid===g})[0];if(gr&&gr.label)return {name:gr.label,group:true}}
-  return {name:accTabLabel(key),group:false};
-}
-function lockedPanelHtml(key){
-  var nm=lockNameOf(key),msg=nm.group?L('هذه المجموعة مغلقة بالكامل، وتُفتح جميع تبويباتها بكلمة المرور. يُرجى إدخال كلمة المرور لفتحها.','This group is closed. All its tabs open with the password. Please enter the password to open it.'):L('هذا التبويب مغلق بالكامل. يُرجى إدخال كلمة المرور لفتحه.','This tab is closed. Please enter the password to open it.');
-  return '<section class="card" style="margin-top:14px;text-align:center;padding:30px 20px"><h2>'+esc(nm.name)+'</h2><p class="tmx-t">'+esc(msg)+'</p><button class="btn" data-act="lock-view-open" data-v="'+esc(key)+'">'+esc(L('فتح ','Open ')+nm.name)+'</button></section>';
-}
-function lockViewPrompt(key){
-  lockShowModal(L(lockNameOf(key).group?'كلمة سر المجموعة: ':'كلمة سر التبويب: ',lockNameOf(key).group?'Module password: ':'Tab password: ')+lockNameOf(key).name,[{id:'lkv',label:L('كلمة السر','Password')}],[{label:L('إلغاء','Cancel'),onClick:lockClose},{label:L('فتح','Unlock'),primary:true,onClick:async function(){
-    var p=document.getElementById('lkv').value,c=accLoad();
-    if(c.admin&&await accCheck(c.admin,p)){LOCK.admin=true;LOCK.seen[key]=true;lockClose();lockShowBtn();render();return}
-    var ed=accEditEntry(key);
-    if(ed&&await accCheck(ed,p)){accUnlockEdit(key);lockClose();lockShowBtn();render();return}
-    var vw=accViewEntry(key);
-    if(vw&&await accCheck(vw,p)){accUnlockView(key);lockClose();lockShowBtn();render();return}
-    lockMsg(L('كلمة السر غلط.','Wrong password.'));
-  }}]);
-}
-function accSetView(key){
-  accNewPwdDialog(L('كلمة سر العرض: ','View password: ')+accTabLabel(key),L('الذي يعرف الكلمة دي يقدر يفتح التبويب ويستعرضه، ومايقدرش يعدّل إلا بكلمة سر التعديل.','Whoever knows this password can open and view this tab. Editing still needs the edit password.'),async function(h){
-    var c=accLoad();c.views=c.views||{};c.views[key]=h;if(!accSave(c)){lockMsg(L('المتصفح غير بيحفظ البيانات.','The browser cannot store data.'));return}
-    lockClose();render()});
-}
-function accClearView(key){var c=accLoad();if(c.views)delete c.views[key];accSave(c);render()}
-/* ---------- the Settings & Sources section: passwords per tab ---------- */
-function accSetTab(key){
-  accNewPwdDialog(L('كلمة سر التبويب: ','Tab password: ')+accTabLabel(key),L('الذي يعرف الكلمة هذه يقدر يعدّل في التبويب هذا لكن.','Whoever knows this password can edit this tab only.'),async function(h){
-    var c=accLoad();c.tabs[key]=h;if(!accSave(c)){lockMsg(L('المتصفح غير بيحفظ البيانات.','The browser cannot store data.'));return}
-    lockClose();render()})}
-function accClearTab(key){var c=accLoad();delete c.tabs[key];accSave(c);render()}
-function accChangeAdmin(){
-  accNewPwdDialog(L('تغيير كلمة سر المدير','Change the Admin password'),'',async function(h){var c=accLoad();c.admin=h;if(!accSave(c)){lockMsg(L('المتصفح غير بيحفظ البيانات.','The browser cannot store data.'));return}lockClose();render()})}
-function accExport(){
-  var c=accLoad(),blob=new Blob([JSON.stringify({version:1,admin:c.admin,tabs:c.tabs,enabled:c.enabled!==false},null,1)],{type:'application/json'}),a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);a.download='Flex_PET_access.json';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
-function accToggle(){var c=accLoad();c.enabled=!(c.enabled!==false);accSave(c);if(!c.enabled){LOCK.admin=false;LOCK.views={}}lockShowBtn();render()}
 
 /* ====================================================================================================
    6) الموظفين وإدخال البيانات والعقود والخبرات | Employees, data entry, contracts and experience
@@ -22409,7 +22228,7 @@ async function hrLoadFromFolder(dir){
     Object.keys(best).forEach(function(k){var kk=k==='wf'?'wf':k;STATE.fh[kk]=best[k].h;try{IDB.set('f_'+kk,best[k].h)}catch(e){}});
     var rw=await hrPerm(dir,'readwrite');
     if(rw==='granted'){try{MPE.dir=dir}catch(e){}try{TMXW.dir=dir}catch(e){}}
-    hrBanner('');hrHint('');HR_PENDING=null;try{await pinAutoFromSystem()}catch(e){}try{await hrAccFromFolder(dir)}catch(e){}try{await shSync()}catch(e){}return true}
+    hrBanner('');hrHint('');HR_PENDING=null;try{await pinAutoFromSystem()}catch(e){}try{await shSync()}catch(e){}return true}
   catch(e){console.error(e);hrBanner('<span style="color:#B71C1C">'+esc(String(e&&e.message||e))+'</span>');return false}
   finally{HR_BUSY=false;try{await cvRefreshSet()}catch(e){}render()}}
 async function hrChooseFolder(){
@@ -22437,7 +22256,7 @@ async function hrBootRestore(){if(HR_BOOTED)return;HR_BOOTED=true;suiteStep('sta
   /* the system files live in Google Drive only. At startup the page shows the last data loaded and works on it;
      it is refreshed (and saving to the files is possible) after opening Google Drive from Settings > Files. */
   try{EXPORT_ROOT=null}catch(e){}
-  try{await hrAccRestoreIdb();await shLoadBase()}catch(e){}
+  try{await hrDeviceRestoreIdb();await shLoadBase()}catch(e){}
   try{if(!(STATE.model&&(STATE.model.wf||STATE.model.att||STATE.model.pms||STATE.model.pay))){var m=await IDB.get('model_v2');if(m&&(m.wf||m.att||m.pms||m.pay)){STATE.model=flexCapModelRows(m);render()}}}catch(e){}
   /* the old folder and file permissions of the browser are not used any more: they are forgotten */
   try{['dir','hrroot','wfdir','tmdir','docsroot','pin_templates','pin_cvs','docsout_user','efroot','cvdir','cvdir_direct'].concat(HR_FILE_KEYS.map(function(k){return 'f_'+k})).forEach(function(k){try{IDB.set(k,null).catch(function(){})}catch(e){}})}catch(e){}
@@ -22453,7 +22272,6 @@ async function hrTick(){
   try{await shSync()}catch(e){}
   try{await phSync()}catch(e){}
   if(SH.needRender&&!hrUserTyping()){SH.needRender=false;try{render()}catch(e){}}
-  try{var sd=STATE.handle||(typeof MPE!=='undefined'&&MPE.dir);if(sd&&(await hrPerm(sd,'read'))==='granted'){var sfh=null;try{sfh=await sd.getFileHandle(HR_SET_FILE)}catch(e){}if(sfh){var sf=await sfh.getFile();if(sf.lastModified!==HR_ACC_LM){await hrAccFromFolder(sd)}}}}catch(e){}
   if(typeof ENT!=='undefined'&&ENT.list&&ENT.list.length){hrStatusBarUpdate();return}
   var dlg=document.getElementById('dlg');if(dlg&&dlg.style.display==='flex'){hrStatusBarUpdate();return}
   /* never redraw the page while somebody is typing or editing a record on the page */
@@ -22511,37 +22329,11 @@ async function docOutRoot(){
     try{await tmxIdbPut('docsout',o)}catch(e){}
     if(!(await usable(o)))return null}
   DOC.out=o;return o}
-function hrAccValid(c){return c&&typeof c==='object'&&c.tabs&&typeof c.tabs==='object'&&typeof c.admin==='string'}
-function hrAccLocal(){try{return JSON.parse(localStorage.getItem('suite_access')||'null')}catch(e){return null}}
-/* write the settings to the browser database and to the shared folder (when it can be written) */
-function hrAccPersist(c){
-  try{if(window.indexedDB&&typeof IDB!=='undefined')IDB.set('suite_access',c).catch(function(){})}catch(e){}
-  clearTimeout(HR_ACC_T);
-  HR_ACC_T=setTimeout(async function(){
-    try{var dir=await filesFolderHandle();if(!dir)return;if((await hrPerm(dir,'readwrite'))!=='granted')return;
-      var fh=await dir.getFileHandle(HR_SET_FILE,{create:true}),w=await fh.createWritable();
-      await w.write(JSON.stringify({app:'Flex PET HR Suite',version:1,savedAt:new Date().toISOString(),access:c},null,1));await w.close();
-      try{HR_ACC_LM=(await fh.getFile()).lastModified}catch(e){}}catch(e){}},700)}
-/* take settings from the database or from the folder when they are newer than the local copy */
-function hrAccApply(c){
-  if(!hrAccValid(c))return false;
-  var cur=hrAccLocal();if(cur&&hrAccValid(cur)&&(cur.at||0)>=(c.at||0))return false;
-  try{localStorage.setItem('suite_access',JSON.stringify(c))}catch(e){return false}
-  try{lockShowBtn()}catch(e){}try{render()}catch(e){}return true}
-async function hrAccRestoreIdb(){
+/* the device id is kept in the browser database as well as local storage, so it survives clearing site data */
+async function hrDeviceRestoreIdb(){
   try{if(!window.indexedDB)return;
-    var c=await IDB.get('suite_access');if(c)hrAccApply(c);
-    var loc=hrAccLocal();if(loc&&hrAccValid(loc)&&(!c||(c.at||0)<(loc.at||0)))IDB.set('suite_access',loc).catch(function(){});
     var dv=await IDB.get('hr_device'),cur='';try{cur=localStorage.getItem('hr_device')||''}catch(e){}
     if(!cur&&dv){try{localStorage.setItem('hr_device',dv)}catch(e){}}else if(cur&&dv!==cur){IDB.set('hr_device',cur).catch(function(){})}}
-  catch(e){}}
-async function hrAccFromFolder(dir){
-  try{if(!dir)return;var fh=null;
-    try{fh=await dir.getFileHandle(HR_SET_FILE)}catch(e){fh=null}
-    if(fh){var f=await fh.getFile();HR_ACC_LM=f.lastModified;var j=JSON.parse(await f.text());
-      if(j&&hrAccValid(j.access)){if(hrAccApply(j.access))return}}
-    /* the folder has no settings yet, or ours are newer: put ours there */
-    var loc=hrAccLocal();if(loc&&hrAccValid(loc))hrAccPersist(loc)}
   catch(e){}}
 function hrUserTyping(){
   var ae=document.activeElement,m=document.getElementById('main');
