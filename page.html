@@ -12531,8 +12531,8 @@ function orgModel(emps,mp,plantSel){
   var ceo=orgLeaderFrom(ceoEmp,'MR. SANJAY TIKU','Country CEO');
   ceo.title='Country CEO';
   ceo.photoKey=String(ceoEmp&&ceoEmp.code||ceo.code||ORG_CEO_PHOTO_KEY);
-  var sharma=orgLeaderFrom(sharmaEmp,'MR. SANJAY SHARMA','Site Head');
-  sharma.title='Site Head';
+  var sharma=orgLeaderFrom(sharmaEmp,'MR. SANJAY SHARMA','Vice President - Flex PET (Egypt)');
+  sharma.title='Vice President - Flex PET (Egypt)';
   var vipul=orgLeaderFrom(vipulEmp,'MR. VIPUL','CP-02');
   vipul.title='CP-02 & SSP';
   var mpRows=(mp||[]).map(function(r,i){return {r:r,i:i}});
@@ -12689,12 +12689,12 @@ function orgDeckBuild(pres,model,asOf,logo,plantScope,directoryEmployees){
       if(!list.length)s.addText('No positions or employees currently assigned',{x:g.x+0.12,y:groupY+0.52,w:g.w-0.24,h:0.7,fontFace:F,fontSize:12,color:'777777',align:'center',valign:'middle'});
     });
   } else {
-    var parent=selectedPlant==='CP-02'?(model.vipul||{name:'MR. VIPUL',title:'CP-02 & SSP'}):(model.sharma||model.vp||{name:'MR. SANJAY SHARMA',title:'Site Head'});
+    var parent=selectedPlant==='CP-02'?(model.vipul||{name:'MR. VIPUL',title:'CP-02 & SSP'}):(model.sharma||model.vp||{name:'MR. SANJAY SHARMA',title:'Vice President - Flex PET (Egypt)'});
     var leaderFill=selectedPlant==='CP-02'?'4472C4':'602826',centerX=ORG_W/2,leaderX=(ORG_W-4.3)/2;
     var outerX=sharmaTwo?2.30:7.38,outerW=sharmaTwo?18.00:7.84;
     s.addShape(pres.ShapeType.roundRect,{x:outerX,y:groupY,w:outerW,h:12.55,rectRadius:0.16,fill:{color:'F7FAFD'},line:{color:'C9D5E2',width:1.35}});
     s.addShape(pres.ShapeType.line,{x:centerX,y:ceoY+ceoH,w:0,h:leaderY-(ceoY+ceoH),line:{color:'7B8794',width:1.5,endArrowType:'triangle'}});
-    addPptLeaderCard(s,parent,leaderX,leaderY,4.3,leaderH,leaderFill,parent.title||(selectedPlant==='CP-02'?'CP-02 & SSP':'Site Head'));
+    addPptLeaderCard(s,parent,leaderX,leaderY,4.3,leaderH,leaderFill,parent.title||(selectedPlant==='CP-02'?'CP-02 & SSP':'Vice President - Flex PET (Egypt)'));
     s.addShape(pres.ShapeType.line,{x:centerX,y:leaderY+leaderH,w:0,h:groupY-(leaderY+leaderH),line:{color:leaderFill,width:1.7,endArrowType:'triangle'}});
     groupSpecs.forEach(function(g){
       var list=deckDepts.filter(function(d){return d.scope===g.scope});
@@ -12709,7 +12709,7 @@ function orgDeckBuild(pres,model,asOf,logo,plantScope,directoryEmployees){
     orgHeader(pres,s,d.scopeLabel+' — '+d.name,'Reports to '+(d.reportTo&&d.reportTo.name||'MR. SANJAY SHARMA')+'  |  Org Chart — as on '+asOf,3+di,total,logo);
     var top=0.96;
     addPptLeaderCard(s,ceo,(ORG_W-4.6)/2,0.92,4.6,0.48,'1F3864','COUNTRY CEO');
-    var manager=d.reportTo||model.sharma||model.vp||{name:'MR. SANJAY SHARMA',title:'Site Head'};
+    var manager=d.reportTo||model.sharma||model.vp||{name:'MR. SANJAY SHARMA',title:'Vice President - Flex PET (Egypt)'};
     addPptLeaderCard(s,manager,(ORG_W-4.6)/2,1.48,4.6,0.54,d.scope==='CP-02'?'4472C4':'602826',manager.title||'');
     top=2.12;var y=top;
     d.layout.forEach(function(row){
@@ -13705,7 +13705,7 @@ function vOrgChart(){
   h+='<div class="org-hierarchy">'+orgCeoPageCard(M.ceo);
   var _opl=mpPlantList(plant),_oh=function(x){return !_opl.length||_opl.indexOf(x)>=0},_oS=_oh('CORPORATE')||_oh('CP-01'),_oV=_oh('CP-02');
   h+='<div class="org-branches'+(_oS&&_oV?'':' single')+'">';
-  if(_oS){h+='<section class="org-branch">'+orgLeaderCard(M.sharma,L('رئيس الموقع','Site Head'),'sharma');
+  if(_oS){h+='<section class="org-branch">'+orgLeaderCard(M.sharma,L('الرئيس التنفيذي - فليكس بي إي تي (مصر)','Vice President - Flex PET (Egypt)'),'sharma');
     if(_oh('CORPORATE'))h+='<div class="org-subgroup"><h4>'+L('الإدارات المركزية','Corporate')+'</h4><div class="org-group-grid">'+central.map(orgDeptCard).join('')+'</div></div>';
     if(_oh('CP-01'))h+='<div class="org-subgroup"><h4>CP-01</h4><div class="org-group-grid">'+cp01.map(orgDeptCard).join('')+'</div></div>';
     h+='</section>'}
