@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226g",
+ "version": "Flex-HRMIS_221226h",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226h": {
+   "title": "Floating Previous / Next in the guide",
+   "items": [
+    "The Previous and Next buttons of each guide article now float at the bottom of the screen and show the name of the previous and next article, so you do not need to scroll to the end."
+   ]
+  },
   "Flex-HRMIS_221226g": {
    "title": "Unified result messages",
    "items": [
