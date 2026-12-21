@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226h",
+ "version": "Flex-HRMIS_221226i",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226h",
-  "page": "Flex-HRMIS_221226h",
-  "portal": "Flex-HRMIS_221226h"
+  "code": "Flex-HRMIS_221226i",
+  "page": "Flex-HRMIS_221226i",
+  "portal": "Flex-HRMIS_221226i"
  },
  "guides": [
   {
@@ -3253,6 +3253,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226i",
+   "date": "2026-12-22",
+   "title": "السابق والتالي جنب عنوان المقال",
+   "items": [
+    "زرارا «السابق» و«التالي» في الدليل بقوا جنب عنوان المقال في الأعلى، وبيفضلوا عايمين فوق الشاشة لو المقال طويل، وعليهم اسم المقال السابق والتالي."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226h",
    "date": "2026-12-22",
