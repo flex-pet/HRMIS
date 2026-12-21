@@ -17229,7 +17229,7 @@ function jdsLibRead(f){
     if(!j||j.type!=='FlexPET_JD_Library'||!j.positions)throw new Error(L('الملف ده مش مكتبة توصيف وظيفي صالحة.','This is not a valid job description library.'));
     var codes=Object.keys(j.positions),idx=jdsLibIdx();
     var miss=codes.filter(function(c){return !jdsLibRows(c,idx).length});
-    JDS.lib={name:f.name,data:j.positions,n:codes.length,miss:miss};jdsSay('')
+    JDS.lib={name:f.name,data:j.positions,rel:j.reporting||{},n:codes.length,miss:miss};jdsSay('')
   }).catch(function(e){jdsSay((e&&e.message)||String(e),'bad')}).then(function(){JDS.busy=false;render()})}
 function jdsLibContent(r,lp){
   var c=jdsBuildFor(r),pa=r.PositionAr||r.Position||'',pe=r.Position||r.PositionAr||'',da=r.DeptAr||r.Dept||'',de=r.Dept||r.DeptAr||'';
@@ -17239,7 +17239,11 @@ function jdsLibContent(r,lp){
   var rs=(lp.resp||[]).map(function(x){return /^أي مهام أخرى/.test(x.ar)?tag('other',x):tag('kra',x)});
   var rank=function(x){var g=JDG.grpOf(x.ar).g,k=0;JDG.GRN.forEach(function(n,i){if(JDG.GR[n][0]===g)k=i});return k};
   var all=eng.concat(rs).map(function(x,i){return {x:x,i:i,r:rank(x)}}).sort(function(a,b){return a.r-b.r||a.i-b.i}).map(function(o){return o.x});
-  c.items=JDG.dedupe(all.concat(keep,ks));return c}
+  c.items=JDG.dedupe(all.concat(keep,ks));
+  /* reports to / supervises: the live data wins; the library fills in only when the system has no manager or team for the position */
+  var rl=((JDS.lib&&JDS.lib.rel)||{})[String(r.Code||'').trim().toUpperCase()];
+  if(rl){if(rl.rep&&!r.Reports)c.reports={ar:rl.rep.ar,en:rl.rep.en};if(rl.sup&&!(r.Supervises||[]).length)c.supervises={ar:rl.sup.ar,en:rl.sup.en}}
+  return c}
 async function jdsLibApply(){
   var lib=JDS.lib;if(!lib)return;var idx=jdsLibIdx();
   var todo=[],skipped=0;
