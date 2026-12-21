@@ -265,6 +265,12 @@ button.xbtn{padding:4px 12px;font-size:12px;white-space:nowrap;margin-top:6px}
 .steps .ar{color:#94a3b8}
 .req .linkbtn{color:var(--navy);text-decoration:none;background:#eef2ff;border-radius:6px;padding:4px 8px;margin:2px 0}
 .behalf{display:inline-block;margin-top:6px;padding:3px 8px;border-radius:6px;background:#eef2ff;color:#3730a3;font-size:12px}
+.kpp-pos{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.kpp-pos b{display:block}
+.kpp-it{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fff}.kpp-h{display:flex;gap:8px;justify-content:space-between;align-items:flex-start}.kpp-h button{padding:4px 10px;background:#fee2e2;color:#991b1b;flex:0 0 auto}
+.kpp-tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:9px;background:#e0f2f1;color:#0f766e;margin-inline-start:6px;font-weight:700}.kpp-tag.n{background:#fef3c7;color:#92400e}
+.kpp-cnt{position:sticky;top:0;z-index:3;padding:8px 12px;border-radius:8px;margin:8px 0;font-weight:700;font-size:14px}.kpp-cnt.ok{background:#dcfce7;color:#166534}.kpp-cnt.bad{background:#fef3c7;color:#92400e}
+.kpp-pool{border:1px dashed var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px;display:flex;gap:8px;justify-content:space-between;align-items:center}.kpp-pool button{padding:5px 12px;flex:0 0 auto}
+.kmt{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 12px}.kmt th{padding:6px;background:#eef3f0;border:1px solid #cfd8d3;text-align:center;font-size:12px}.kmt td{padding:6px;border:1px solid #dfe9e4;vertical-align:top;text-align:center}.kmt .kd{font-size:12px;color:#556;margin-top:2px}.kmt .kf{font-size:11px;color:#6a7a73;margin-top:2px}
 .deleg-row{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px;font-size:13px}
 .deleg-types{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0}
 .deleg-types label{display:flex;gap:6px;align-items:center;margin:0;color:var(--ink)}
@@ -1258,7 +1264,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <p class="small bi" style="margin-top:14px"><span class="a">مستنداتك الأصلية (العقد، الشهادات...) محفوظة عند HR، اطلبها منهم لو احتجت نسخة.</span><span class="e">Your original documents (contract, certificates...) are kept by HR. Ask them if you need a copy.</span></p>
       </div>
       <div class="card hidden" data-ppane="x"><div id="expBox"><p class="small">جاري التحميل... | Loading...</p></div></div>
-      <div class="card hidden" data-ppane="j"><div id="jdBox"><p class="small">جاري التحميل... | Loading...</p></div></div>
+      <div class="card hidden" data-ppane="j"><div id="kmBox"></div><div id="jdBox"><p class="small">جاري التحميل... | Loading...</p></div></div>
       <div class="card hidden" data-ppane="a"><div id="asBox"><p class="small">جاري التحميل... | Loading...</p></div></div>
       <div class="card hidden" data-ppane="l" data-att="1">
         <div class="fg" id="fgL" style="margin-bottom:14px"></div>
@@ -1679,6 +1685,11 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
           <button class="btn-block" id="dlSave"><span class="bi"><span class="a">حفظ التفويض</span><span class="e">Save delegation</span></span></button>
         </div>
         <div id="delegMsg"></div>
+      </div>
+      <div class="card rq-off" id="kppCard">
+        <h2><span class="bi line"><span class="a">مؤشرات أداء الفريق</span><span class="e">Team performance indicators</span></span></h2>
+        <div id="kppMsg"></div>
+        <div id="kppBody"><p class="small">جاري التحميل... | Loading...</p></div>
       </div>
     </div>
 
@@ -2514,7 +2525,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     rqmy:   { ar: 'طلباتي', en: 'My requests', ico: 'mine', panes: ['new', 'mine'], subs: [
       { p: 'new', v: '', ar: 'طلب جديد', en: 'New request' }, { p: 'mine', v: '', ar: 'حالة طلباتي', en: 'My requests status' }] },
     rqteam: { ar: 'فريقي', en: 'My team', ico: 'staff', panes: ['staff', 'team'], subs: [
-      { p: 'staff', v: '', ar: 'بيانات فريقي', en: 'My team' }, { p: 'team', v: 'pending', ar: 'طلبات فريقي', en: 'Team requests' }, { p: 'team', v: 'done', ar: 'حالة طلبات فريقي', en: 'Team requests status' }, { p: 'team', v: 'deleg', ar: 'التفويض', en: 'Delegation' }] },
+      { p: 'staff', v: '', ar: 'بيانات فريقي', en: 'My team' }, { p: 'team', v: 'pending', ar: 'طلبات فريقي', en: 'Team requests' }, { p: 'team', v: 'done', ar: 'حالة طلبات فريقي', en: 'Team requests status' }, { p: 'team', v: 'kpp', ar: 'مؤشرات الأداء', en: 'Performance indicators' }, { p: 'team', v: 'deleg', ar: 'التفويض', en: 'Delegation' }] },
     rqmgr:  { ar: 'طلبات الإدارة', en: 'Management requests', ico: 'mgr', panes: ['mgr'], subs: [
       { p: 'mgr', v: 'new', ar: 'طلب جديد', en: 'New request' }, { p: 'ros', v: '', ar: 'جدول المناوبات', en: 'Roster' }, { p: 'mgr', v: 'status', ar: 'حالة طلبات الإدارة', en: 'Management requests status' }] },
     rqhr:   { ar: 'موافقات HR', en: 'HR approvals', ico: 'hr', panes: ['hr', 'perm'], subs: [
@@ -2525,6 +2536,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function rqSubVisible(s) {
     var b = rqOldBtn(s.p); if (!b || b.classList.contains('hidden')) return false;
     if (s.p === 'ros') { var m = state.manager; return !!(m && m.isManager); }
+    if (s.v === 'kpp') { var mk = state.manager; return !!(mk && mk.isManager); }
     if (s.v === 'deleg') { var md = state.manager; return !!(md && (md.canDelegate || md.actingFor)); }
     return true;
   }
@@ -2563,7 +2575,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   }
   function rqTeamFilter() {
     var v = state.rqView.team, rows = {}, list = $('teamList'), shown = 0;
-    if (v === 'deleg') { var em0 = $('rqTeamEmpty'); if (em0) em0.innerHTML = ''; return; }
+    if (v === 'deleg' || v === 'kpp') { var em0 = $('rqTeamEmpty'); if (em0) em0.innerHTML = ''; return; }
     (state.teamRows || []).forEach(function (r) { rows[r.ReqID] = r; });
     var reqs = list.querySelectorAll('.req[data-rid]');
     Array.prototype.forEach.call(reqs, function (el) {
@@ -2576,7 +2588,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function rqApplyView(p) {
     var v = state.rqView[p];
     if (p === 'team') {
-      rqTeamFilter(); var dvw = v === 'deleg'; $('delegCard').classList.toggle('rq-off', !dvw); var tp = document.querySelector('[data-pane="team"]'), tc = tp && tp.querySelector(':scope > .card'); if (tc) tc.classList.toggle('rq-off', dvw); $('mInboxCard').classList.toggle('rq-off', dvw);
+      rqTeamFilter(); var dvw = v === 'deleg', kvw = v === 'kpp'; $('delegCard').classList.toggle('rq-off', !dvw); $('kppCard').classList.toggle('rq-off', !kvw); var tp = document.querySelector('[data-pane="team"]'), tc = tp && tp.querySelector(':scope > .card'); if (tc) tc.classList.toggle('rq-off', dvw || kvw); $('mInboxCard').classList.toggle('rq-off', dvw || kvw); if (kvw && !KPPS.loaded && !KPPS.busy) kppLoad();
       var th = $('teamH'); if (th) { var hl = v === 'pending' ? bi('طلبات الفريق', 'Team requests') : bi('حالة طلبات الفريق', 'Team requests status'); if (th.getAttribute('data-hl') !== hl) { th.setAttribute('data-hl', hl); th.innerHTML = hl.replace('<span class="bi">', '<span class="bi line">'); } }
     }
     if (p === 'mgr') {
@@ -5365,6 +5377,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function loadJd() {
     var b = $('jdBox'); if (!b) return;
     b.innerHTML = loadingHtml();
+    try { kmLoad(); } catch (_k) {}
     api('jdMine').then(function (j) { try { if (j && j.jd && j.jd.content) jdFixContent(j.jd.content); } catch (_e) {} JD.j = j; JD.form = null; renderJd(); }).catch(function (e) { if (!handleError(e)) b.innerHTML = errHtml(e); });
   }
   /* a responsibility may carry its group as "group name¦text"; KPI items have several ¦ and are left alone */
@@ -5782,6 +5795,129 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     }).catch(function (e) {
       if (!handleError(e)) $('teamList').innerHTML = errHtml(e);
     });
+  }
+
+  /* ----- team KPIs: the manager picks, weights and sets targets for the positions of his team, then sends them to HR ----- */
+  var KPPS = { d: null, key: '', items: [], busy: false, loaded: false };
+  var KPP_ST = { Draft: ['مسودة', 'Draft', 'Pending'], Submitted: ['عند HR', 'With HR', 'Pending'], Returned: ['مرتجع للتعديل', 'Returned', 'Rejected'], Approved: ['معتمد', 'Approved', 'Approved'] };
+  function kppNm(o) { return LANG === 'en' ? (o.NameEn || o.NameAr || '') : (o.NameAr || o.NameEn || ''); }
+  function kppDf(o) { return LANG === 'en' ? (o.DefEn || o.DefAr || '') : (o.DefAr || o.DefEn || ''); }
+  function kppFm(o) { return LANG === 'en' ? (o.FmEn || o.FmAr || '') : (o.FmAr || o.FmEn || ''); }
+  function kppPos(r) { return LANG === 'en' ? (r.Position || r.PositionAr || '') : (r.PositionAr || r.Position || ''); }
+  function kppKey(o) { return String(o.NameAr || o.NameEn || '').toLowerCase().replace(/[^a-z0-9\u0600-\u06FF]+/g, ''); }
+  function kppRow() { return ((KPPS.d && KPPS.d.rows) || []).filter(function (r) { return r.key === KPPS.key; })[0] || null; }
+  function kppFq(f) { return f === 'Y' ? bi('سنوي', 'Yearly') : f === 'Q' ? bi('ربع سنوي', 'Quarterly') : bi('شهري', 'Monthly'); }
+  function kppLoad() {
+    KPPS.busy = true; $('kppBody').innerHTML = loadingHtml();
+    api('kpPropMine', { request: {} }).then(function (j) { KPPS.d = j; KPPS.loaded = true; if (KPPS.key && !kppRow()) KPPS.key = ''; })
+      .catch(function (e) { if (!handleError(e)) msg($('kppMsg'), e.message, 'err'); })
+      .then(function () { KPPS.busy = false; kppRender(); });
+  }
+  function kppOpenPos(key) {
+    KPPS.key = key; var r = kppRow(); KPPS.items = [];
+    if (r) {
+      var src = r.prop && !r.prop.Other ? r.prop.Items : r.active;
+      KPPS.items = JSON.parse(JSON.stringify(src || []));
+      if (!(r.prop && !r.prop.Other)) { var have = {}; KPPS.items.forEach(function (i) { have[kppKey(i)] = 1; }); r.pool.forEach(function (p) { if (p.Selection === 'Mandatory' && !have[kppKey(p)]) KPPS.items.push(kppFromPool(p)); }); }
+    }
+    msg($('kppMsg'), '', ''); kppRender();
+  }
+  function kppFromPool(p) { return { KpiId: '', NameAr: p.NameAr, NameEn: p.NameEn, DefAr: p.DefAr, DefEn: p.DefEn, FmAr: p.FmAr, FmEn: p.FmEn, Unit: p.Unit, Dir: p.Dir, Freq: p.Freq, Weight: '', Target: p.Target === '' ? '' : Number(p.Target), Selection: p.Selection }; }
+  function kppTot() { var n = KPPS.items.length, t = 0; KPPS.items.forEach(function (i) { t += Number(i.Weight) || 0; }); return { n: n, t: Math.round(t * 100) / 100 }; }
+  function kppCntHtml() {
+    var c = kppTot(), mn = (KPPS.d && KPPS.d.min) || 4, mx = (KPPS.d && KPPS.d.max) || 7, ok = c.n >= mn && c.n <= mx && Math.abs(c.t - 100) < 0.01;
+    return '<div id="kppCnt" class="kpp-cnt ' + (ok ? 'ok' : 'bad') + '">' + esc(L('المؤشرات: ' + c.n + ' (من ' + mn + ' لـ ' + mx + ') · مجموع الأوزان: ' + c.t + ' من 100', 'KPIs: ' + c.n + ' (' + mn + ' to ' + mx + ') · weights total: ' + c.t + ' of 100')) + '</div>';
+  }
+  function kppRender() {
+    var b = $('kppBody'); if (!b) return; var d = KPPS.d;
+    if (!d) { b.innerHTML = KPPS.busy ? loadingHtml() : ''; return; }
+    var yr = '<p class="small">' + esc(L('سنة الخطة: ', 'Plan year: ')) + '<b>' + d.year + '</b></p>';
+    if (!KPPS.key) {
+      b.innerHTML = yr + (d.rows.length ? d.rows.map(function (r) {
+        var st = r.prop ? KPP_ST[r.prop.Status] : (r.active.length ? KPP_ST.Approved : null), other = r.prop && r.prop.Other;
+        return '<div class="kpp-pos"><div><b>' + esc(kppPos(r)) + '</b><span class="small">' + esc(L('عدد الموظفين: ', 'Employees: ') + r.Holders + (r.active.length ? ' · ' + L('مؤشرات شغالة: ', 'active KPIs: ') + r.active.length : '')) + '</span></div><div>' +
+          (other ? '<span class="badge b-Pending">' + bi('مقترح مدير تاني', 'Another manager') + '</span> ' : (st ? '<span class="badge b-' + st[2] + '">' + bi(st[0], st[1]) + '</span> ' : '<span class="small">' + esc(L('لسه ما اتحددتش', 'Not set yet')) + '</span> ')) +
+          '<button class="xbtn" data-kpp="open" data-k="' + esc(r.key) + '">' + bi('فتح', 'Open') + '</button></div></div>';
+      }).join('') : '<p class="small">' + esc(L('مفيش وظايف في فريقك.', 'No positions in your team.')) + '</p>');
+      return;
+    }
+    var r = kppRow(); if (!r) { KPPS.key = ''; return kppRender(); }
+    var p = r.prop, other = p && p.Other, locked = !!(other || (p && p.Status === 'Submitted')), h = yr + '<button class="sec xbtn" data-kpp="back">' + bi('رجوع للوظايف', 'Back to positions') + '</button><h3 style="margin:10px 0 4px;font-size:16px">' + esc(kppPos(r)) + '</h3>';
+    if (other) { h += '<div class="msg info">' + esc(L('فيه مقترح مفتوح من ' + (p.Other.ar || p.Other.code) + ' لنفس الوظيفة. استنى لحد ما يخلص.', 'Another manager (' + (p.Other.en || p.Other.code) + ') has an open proposal for this position.')) + '</div>'; b.innerHTML = h; return; }
+    if (p && p.Status === 'Returned') h += '<div class="msg err">' + esc(L('HR رجّعه للتعديل: ', 'HR returned it: ') + (p.HrNote || '')) + '</div>';
+    if (p && p.Status === 'Submitted') h += '<div class="msg info">' + esc(L('المقترح عند HR. تقدر تسحبه لو عايز تعدّل.', 'The proposal is with HR. You can withdraw it to edit.')) + '</div>';
+    if (!p && r.active.length) h += '<p class="small">' + esc(L('دي المؤشرات المعتمدة حاليًا. أي تعديل بيتبعت لـ HR للاعتماد.', 'These are the currently approved KPIs. Any change goes to HR for approval.')) + '</p>';
+    h += kppCntHtml();
+    KPPS.items.forEach(function (it, i) {
+      var man = it.Selection === 'Mandatory';
+      h += '<div class="kpp-it"><div class="kpp-h"><div><b>' + esc(kppNm(it)) + '</b>' + (man ? '<span class="kpp-tag">' + esc(L('إلزامي', 'Mandatory')) + '</span>' : '') + (it.New ? '<span class="kpp-tag n">' + esc(L('جديد', 'New')) + '</span>' : '') + '</div>' +
+        (locked || man ? '' : '<button type="button" data-kpp="rm" data-i="' + i + '" aria-label="' + esc(L('شيل', 'Remove')) + '">&#10005;</button>') + '</div>' +
+        (kppDf(it) ? '<div class="small">' + esc(kppDf(it)) + '</div>' : '') + (kppFm(it) ? '<div class="small" dir="' + (LANG === 'en' ? 'ltr' : 'rtl') + '">' + esc(kppFm(it)) + '</div>' : '') +
+        '<div class="row2"><div><label>' + bi('الوزن %', 'Weight %') + '</label><input type="number" inputmode="decimal" step="any" min="0" max="100" data-kpw="' + i + '" value="' + esc(it.Weight) + '"' + (locked ? ' disabled' : '') + '></div>' +
+        '<div><label>' + bi('المستهدف', 'Target') + ' (' + kppFq(it.Freq) + (it.Unit ? ' · ' + esc(it.Unit) : '') + ')</label><input type="number" inputmode="decimal" step="any" min="0" data-kpt="' + i + '" value="' + esc(it.Target) + '"' + (locked ? ' disabled' : '') + '></div></div></div>';
+    });
+    if (!KPPS.items.length) h += '<p class="small">' + esc(L('لسه ما اخترتش مؤشرات. اختار من القائمة تحت أو أضف مؤشر جديد.', 'No KPIs yet. Pick from the list below or add a new one.')) + '</p>';
+    if (locked) { h += '<button class="sec" data-kpp="withdraw">' + bi('سحب المقترح للتعديل', 'Withdraw to edit') + '</button>'; b.innerHTML = h; return; }
+    var have = {}; KPPS.items.forEach(function (i) { have[kppKey(i)] = 1; });
+    var avail = r.pool.filter(function (q) { return !have[kppKey(q)]; });
+    h += '<h3 style="margin:14px 0 6px;font-size:15px">' + bi('مؤشرات متاحة للإضافة', 'Available indicators') + '</h3>' + (avail.length ? avail.map(function (q) {
+      return '<div class="kpp-pool"><div><b>' + esc(kppNm(q)) + '</b>' + (q.Selection === 'Mandatory' ? '<span class="kpp-tag">' + esc(L('إلزامي', 'Mandatory')) + '</span>' : '') + (kppDf(q) ? '<div class="small">' + esc(kppDf(q)) + '</div>' : '') + '</div><button type="button" data-kpp="addpool" data-q="' + r.pool.indexOf(q) + '">' + bi('إضافة', 'Add') + '</button></div>';
+    }).join('') : '<p class="small">' + esc(L('كل المؤشرات المتاحة مضافة.', 'All available indicators are added.')) + '</p>');
+    h += '<details style="margin:10px 0"><summary><b>' + bi('إضافة مؤشر جديد مش موجود', 'Add a new indicator') + '</b></summary>' +
+      '<label>' + bi('اسم المؤشر (عربي)', 'Indicator name (Arabic)') + '</label><input type="text" id="kpnAr" maxlength="200"><label>' + bi('اسم المؤشر (إنجليزي)', 'Indicator name (English)') + '</label><input type="text" id="kpnEn" maxlength="200" dir="ltr">' +
+      '<label>' + bi('التعريف', 'Definition') + '</label><textarea id="kpnDf" maxlength="500"></textarea><label>' + bi('المعادلة', 'Formula') + '</label><textarea id="kpnFm" maxlength="400"></textarea>' +
+      '<div class="row2"><div><label>' + bi('الوحدة (مثال: %)', 'Unit (e.g. %)') + '</label><input type="text" id="kpnUn" maxlength="20"></div><div><label>' + bi('التكرار', 'Frequency') + '</label><select id="kpnFq"><option value="M">' + esc(L('شهري', 'Monthly')) + '</option><option value="Q">' + esc(L('ربع سنوي', 'Quarterly')) + '</option><option value="Y">' + esc(L('سنوي', 'Yearly')) + '</option></select></div></div>' +
+      '<label>' + bi('الأفضل', 'Better is') + '</label><select id="kpnDr"><option value="up">' + esc(L('الأعلى أفضل', 'Higher is better')) + '</option><option value="down">' + esc(L('الأقل أفضل', 'Lower is better')) + '</option></select>' +
+      '<button type="button" class="sec" style="margin-top:8px" data-kpp="addnew">' + bi('أضف المؤشر', 'Add indicator') + '</button></details>';
+    h += '<div class="row2" style="margin-top:12px"><button data-kpp="save"' + (KPPS.busy ? ' disabled' : '') + '>' + bi('حفظ كمسودة', 'Save draft') + '</button><button data-kpp="submit"' + (KPPS.busy ? ' disabled' : '') + '>' + bi('إرسال لـ HR', 'Send to HR') + '</button></div>';
+    b.innerHTML = h;
+  }
+  function kppSave(submit) {
+    var r = kppRow(); if (!r || KPPS.busy) return;
+    if (submit && !confirm(L('هتبعت المقترح لـ HR للاعتماد. تكمل؟', 'Send the proposal to HR for approval?'))) return;
+    KPPS.busy = true; kppRender();
+    api(submit ? 'kpPropSubmit' : 'kpPropSave', { request: { jdKey: r.key, year: KPPS.d.year, items: KPPS.items } })
+      .then(function () { msg($('kppMsg'), submit ? 'اتبعت لـ HR | Sent to HR' : 'اتحفظت المسودة | Draft saved', 'ok'); KPPS.busy = false; return api('kpPropMine', { request: {} }).then(function (j) { KPPS.d = j; var k = KPPS.key; if (submit) KPPS.key = ''; else kppOpenPos(k); }); })
+      .catch(function (e) { if (!handleError(e)) msg($('kppMsg'), e.message, 'err'); })
+      .then(function () { KPPS.busy = false; kppRender(); try { $('kppCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_e) {} });
+  }
+  $('kppBody').addEventListener('click', function (ev) {
+    var t = ev.target.closest && ev.target.closest('[data-kpp]'); if (!t) return;
+    var a = t.getAttribute('data-kpp'), r = kppRow();
+    if (a === 'open') kppOpenPos(t.getAttribute('data-k'));
+    else if (a === 'back') { KPPS.key = ''; msg($('kppMsg'), '', ''); kppRender(); }
+    else if (a === 'rm') { var it = KPPS.items[+t.getAttribute('data-i')]; if (it && it.Selection !== 'Mandatory' && confirm(L('تشيل المؤشر ده؟', 'Remove this indicator?'))) { KPPS.items.splice(+t.getAttribute('data-i'), 1); kppRender(); } }
+    else if (a === 'addpool' && r) { var q = r.pool[+t.getAttribute('data-q')]; if (q) { if (KPPS.items.length >= ((KPPS.d && KPPS.d.max) || 7)) { msg($('kppMsg'), 'الحد الأقصى ' + ((KPPS.d && KPPS.d.max) || 7) + ' مؤشرات | At most ' + ((KPPS.d && KPPS.d.max) || 7) + ' indicators', 'err'); return; } msg($('kppMsg'), '', ''); KPPS.items.push(kppFromPool(q)); kppRender(); } }
+    else if (a === 'addnew') {
+      var v = function (id) { return ($(id).value || '').trim(); }, na = v('kpnAr'), ne = v('kpnEn');
+      if (!na && !ne) { msg($('kppMsg'), 'اكتب اسم المؤشر | Enter the indicator name', 'err'); return; }
+      if (KPPS.items.length >= ((KPPS.d && KPPS.d.max) || 7)) { msg($('kppMsg'), 'الحد الأقصى ' + ((KPPS.d && KPPS.d.max) || 7) + ' مؤشرات | At most ' + ((KPPS.d && KPPS.d.max) || 7) + ' indicators', 'err'); return; }
+      var nk = kppKey({ NameAr: na, NameEn: ne }); if (KPPS.items.some(function (i) { return kppKey(i) === nk; })) { msg($('kppMsg'), 'المؤشر ده مضاف قبل كده | This indicator is already added', 'err'); return; }
+      msg($('kppMsg'), '', ''); KPPS.items.push({ KpiId: '', NameAr: na || ne, NameEn: ne || na, DefAr: v('kpnDf'), DefEn: v('kpnDf'), FmAr: v('kpnFm'), FmEn: v('kpnFm'), Unit: v('kpnUn'), Dir: v('kpnDr') === 'down' ? 'down' : 'up', Freq: v('kpnFq') || 'M', Weight: '', Target: '', Selection: 'Optional', New: true }); kppRender();
+    }
+    else if (a === 'save') kppSave(false);
+    else if (a === 'submit') kppSave(true);
+    else if (a === 'withdraw' && r) { KPPS.busy = true; api('kpPropWithdraw', { request: { jdKey: r.key, year: KPPS.d.year } }).then(function () { return api('kpPropMine', { request: {} }); }).then(function (j) { KPPS.d = j; kppOpenPos(r.key); }).catch(function (e) { if (!handleError(e)) msg($('kppMsg'), e.message, 'err'); }).then(function () { KPPS.busy = false; kppRender(); }); }
+  });
+  $('kppBody').addEventListener('input', function (ev) {
+    var t = ev.target, w = t.getAttribute && t.getAttribute('data-kpw'), g = t.getAttribute && t.getAttribute('data-kpt'), it;
+    if (w !== null && w !== undefined) { it = KPPS.items[+w]; if (it) it.Weight = t.value === '' ? '' : Number(t.value); }
+    else if (g !== null && g !== undefined) { it = KPPS.items[+g]; if (it) it.Target = t.value === '' ? '' : Number(t.value); }
+    else return;
+    var c = $('kppCnt'); if (c) { var h = document.createElement('div'); h.innerHTML = kppCntHtml(); c.className = h.firstChild.className; c.textContent = h.firstChild.textContent; }
+  });
+  /* the employee's own approved KPIs, shown above the job description */
+  function kmLoad() {
+    var b = $('kmBox'); if (!b) return; b.innerHTML = '';
+    api('kpiMine').then(function (j) {
+      var rows = (j && j.rows) || []; if (!rows.length) return;
+      var tot = 0; rows.forEach(function (r) { tot += Number(r.Weight) || 0; });
+      b.innerHTML = '<div class="jdhead"><div class="jdt">' + esc(L('مؤشرات أدائي المعتمدة', 'My approved performance indicators')) + '</div></div><div style="overflow-x:auto"><table class="kmt"><thead><tr><th>' + esc(L('م', 'No.')) + '</th><th>' + esc(L('المؤشر', 'Indicator')) + '</th><th>' + esc(L('الوزن', 'Weight')) + '</th><th>' + esc(L('المستهدف', 'Target')) + '</th></tr></thead><tbody>' +
+        rows.map(function (r, i) {
+          var nm = LANG === 'en' ? (r.NameEn || r.NameAr) : (r.NameAr || r.NameEn), df = LANG === 'en' ? (r.DefEn || r.DefAr) : (r.DefAr || r.DefEn), fm = LANG === 'en' ? (r.FmEn || r.FmAr) : (r.FmAr || r.FmEn);
+          return '<tr><td>' + (i + 1) + '</td><td><b>' + esc(nm) + '</b>' + (df ? '<div class="kd">' + esc(df) + '</div>' : '') + (fm ? '<div class="kf" dir="' + (LANG === 'en' ? 'ltr' : 'rtl') + '">' + esc(fm) + '</div>' : '') + '</td><td>' + esc(r.Weight) + '%</td><td>' + (r.Target == null ? '—' : esc(r.Target) + (r.Unit ? ' ' + esc(r.Unit) : '')) + (r.Upcoming ? '<div class="kd">' + esc(L('من ', 'From ') + r.From) + '</div>' : '') + '</td></tr>';
+        }).join('') + '</tbody></table></div><p class="small" style="margin-top:-6px">' + esc(L('مجموع الأوزان: ', 'Total weight: ') + Math.round(tot * 100) / 100 + '%') + '</p>';
+    }).catch(function () { b.innerHTML = ''; });
   }
 
   /* ----- delegation: someone approves on your behalf for some request types and dates ----- */
