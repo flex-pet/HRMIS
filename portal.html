@@ -5803,7 +5803,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function kppNm(o) { return LANG === 'en' ? (o.NameEn || o.NameAr || '') : (o.NameAr || o.NameEn || ''); }
   function kppDf(o) { return LANG === 'en' ? (o.DefEn || o.DefAr || '') : (o.DefAr || o.DefEn || ''); }
   function kppFm(o) { return LANG === 'en' ? (o.FmEn || o.FmAr || '') : (o.FmAr || o.FmEn || ''); }
-  function kppPos(r) { return LANG === 'en' ? (r.Position || r.PositionAr || '') : (r.PositionAr || r.Position || ''); }
+  function kppPos(r) { var sc = LANG === 'en' ? (r.ScopeEn || r.ScopeAr || '') : (r.ScopeAr || r.ScopeEn || ''); return (LANG === 'en' ? (r.Position || r.PositionAr || '') : (r.PositionAr || r.Position || '')) + (sc ? ' — ' + sc : ''); }
   function kppKey(o) { return String(o.NameAr || o.NameEn || '').toLowerCase().replace(/[^a-z0-9\u0600-\u06FF]+/g, ''); }
   function kppRow() { return ((KPPS.d && KPPS.d.rows) || []).filter(function (r) { return r.key === KPPS.key; })[0] || null; }
   function kppFq(f) { return f === 'Y' ? bi('سنوي', 'Yearly') : f === 'Q' ? bi('ربع سنوي', 'Quarterly') : bi('شهري', 'Monthly'); }
@@ -5846,7 +5846,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (other) { h += '<div class="msg info">' + esc(L('فيه مقترح مفتوح من ' + (p.Other.ar || p.Other.code) + ' لنفس الوظيفة. استنى لحد ما يخلص.', 'Another manager (' + (p.Other.en || p.Other.code) + ') has an open proposal for this position.')) + '</div>'; b.innerHTML = h; return; }
     if (p && p.Status === 'Returned') h += '<div class="msg err">' + esc(L('HR رجّعه للتعديل: ', 'HR returned it: ') + (p.HrNote || '')) + '</div>';
     if (p && p.Status === 'Submitted') h += '<div class="msg info">' + esc(L('المقترح عند HR. تقدر تسحبه لو عايز تعدّل.', 'The proposal is with HR. You can withdraw it to edit.')) + '</div>';
-    if (!p && r.active.length) h += '<p class="small">' + esc(L('دي المؤشرات المعتمدة حاليًا. أي تعديل بيتبعت لـ HR للاعتماد.', 'These are the currently approved KPIs. Any change goes to HR for approval.')) + '</p>';
+    if (!p && r.active.length) h += '<p class="small">' + esc(r.fromGeneral ? L('دي المؤشرات العامة للوظيفة، لسه مفيش مؤشرات خاصة بـ ' + (r.ScopeAr || r.ScopeEn) + '. لما تبعت، هتبقى مؤشرات القسم الفرعي والوحدة دول بس، بعد اعتماد HR.', 'These are the general KPIs of the position; this section/unit has none of its own yet. What you send becomes this section/unit\'s KPIs once HR approves.') : L('دي المؤشرات المعتمدة حاليًا. أي تعديل بيتبعت لـ HR للاعتماد.', 'These are the currently approved KPIs. Any change goes to HR for approval.')) + '</p>';
     h += kppCntHtml();
     KPPS.items.forEach(function (it, i) {
       var man = it.Selection === 'Mandatory';
