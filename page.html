@@ -17079,7 +17079,7 @@ JDG.build = function (p) {
 /* ---- Job descriptions (HR screen): numbered bilingual items, drafts, publish ---- */
 var JDS_SEC={resp:['المهام والمسؤوليات','Duties and responsibilities'],auth:['الصلاحيات','Authorities'],qual:['المؤهلات والخبرات','Qualifications and experience'],skills:['المهارات والكفاءات','Skills and competencies'],cond:['ظروف العمل','Working conditions'],qhse:['الجودة وسلامة الغذاء والسلامة والبيئة','Quality, food safety, health, safety and environment'],kpi:['مؤشرات الأداء','Performance indicators'],rel:['علاقات العمل','Working relationships']};
 var JDS_ORDER=['resp','auth','qual','skills','cond','qhse','kpi','rel'];
-var JDS={d:null,busy:false,msg:null,q:'',st:'',dept:'',edit:null,prog:'',failed:false};
+var JDS={d:null,busy:false,msg:null,q:'',st:'',dept:'',edit:null,prog:'',failed:false,lib:null,libRep:false};
 function jdsSay(t,k){JDS.msg=t?{t:t,k:k||'info'}:null}
 function jdsLoad(){JDS.busy=true;render();return hraCall('jdPositions').then(function(j){JDS.d=j.rows||[]}).catch(function(e){jdsSay((e&&e.message)||String(e),'bad');if(!JDS.d)JDS.failed=true}).then(function(){JDS.busy=false;render()})}
 function jdsRow(key){return (JDS.d||[]).filter(function(r){return r.key===key})[0]||null}
@@ -17141,6 +17141,41 @@ async function jdsGenerate(rows){
     jdsSay(L('اتعملت '+done+' مسودة. راجعها وانشرها.','Created '+done+' drafts. Review and publish them.'),'ok')}
   catch(e){jdsSay((e&&e.message)||String(e),'bad')}
   JDS.busy=false;JDS.prog='';await jdsLoad()}
+/* ---- import a prepared job-description library (JSON file read in the browser, never uploaded to GitHub) ---- */
+function jdsLibRead(f){
+  JDS.lib=null;JDS.busy=true;jdsSay(L('بقرا الملف…','Reading the file…'),'info');render();
+  return f.text().then(function(t){var j=JSON.parse(t);
+    if(!j||j.type!=='FlexPET_JD_Library'||!j.positions)throw new Error(L('الملف ده مش مكتبة توصيف وظيفي صالحة.','This is not a valid job description library.'));
+    var codes=Object.keys(j.positions),have={};(JDS.d||[]).forEach(function(r){if(r.Code)have[String(r.Code).trim().toUpperCase()]=1});
+    var miss=codes.filter(function(c){return !have[c.toUpperCase()]});
+    JDS.lib={name:f.name,data:j.positions,n:codes.length,miss:miss};jdsSay('')
+  }).catch(function(e){jdsSay((e&&e.message)||String(e),'bad')}).then(function(){JDS.busy=false;render()})}
+function jdsLibContent(r,lp){
+  var c=jdsBuildFor(r),pa=r.PositionAr||r.Position||'',pe=r.Position||r.PositionAr||'',da=r.DeptAr||r.Dept||'',de=r.Dept||r.DeptAr||'';
+  c.purpose={ar:String(lp.purpose.ar).split('{P}').join(pa).split('{D}').join(da),en:String(lp.purpose.en).split('{P}').join(pe).split('{D}').join(de)};
+  var keep=c.items.filter(function(x){return x.s!=='resp'&&x.s!=='kpi'});
+  var rs=(lp.resp||[]).map(function(x){return {s:'resp',ar:x.ar,en:x.en}}),ks=(lp.kpi||[]).map(function(x){return {s:'kpi',ar:x.ar,en:x.en}});
+  c.items=rs.concat(keep,ks);return c}
+async function jdsLibApply(){
+  var lib=JDS.lib;if(!lib)return;var idx={};(JDS.d||[]).forEach(function(r){if(r.Code){var k=String(r.Code).trim().toUpperCase();(idx[k]=idx[k]||[]).push(r)}});
+  var todo=[],skipped=0;
+  Object.keys(lib.data).forEach(function(code){(idx[code.toUpperCase()]||[]).forEach(function(r){if(r.Status&&!JDS.libRep){skipped++;return}todo.push({r:r,lp:lib.data[code]})})});
+  if(!todo.length){jdsSay(L('مفيش حاجة تتستورد'+(skipped?' ('+skipped+' وظيفة ليها توصيف بالفعل — علّم "استبدال الموجود" لو عايز تستبدلها).':'.'),'Nothing to import'+(skipped?' ('+skipped+' already have a description — tick "Replace existing" to overwrite).':'.')),'info');render();return}
+  JDS.busy=true;var done=0;
+  try{for(var i=0;i<todo.length;i+=10){var part=todo.slice(i,i+10);JDS.prog=L('بيتستورد '+Math.min(i+10,todo.length)+' من '+todo.length,'Importing '+Math.min(i+10,todo.length)+' of '+todo.length);render();
+    var j=await hraCall('jdSave',{request:{items:part.map(function(t){return jdsItem(t.r,jdsLibContent(t.r,t.lp),'Draft')})}});
+    (j.saved||[]).forEach(function(s){var r=jdsRow(s.key);if(r){r.Status=s.Status;r.Version=s.Version}});done+=part.length}
+    jdsSay(L('اتستورد '+done+' توصيف كمسودات'+(skipped?'، وتخطّيت '+skipped+' ليهم توصيف.':'.')+' راجعهم وانشرهم.','Imported '+done+' drafts'+(skipped?'; skipped '+skipped+' that already have one.':'.')+' Review and publish them.'),'ok')}
+  catch(e){jdsSay((e&&e.message)||String(e),'bad')}
+  JDS.busy=false;JDS.prog='';JDS.lib=null;await jdsLoad()}
+function jdsLibCard(){
+  var dis=JDS.busy?' disabled':'',b='<div style="font-size:13px;color:#667;margin-bottom:8px">'+L('اختار ملف مكتبة التوصيف (Flex_PET_JD_Library.json). الملف بيتقري على جهازك وما بيترفعش على الإنترنت، والتوصيفات بتتحفظ مسودات تراجعها وتنشرها.','Choose the library file (Flex_PET_JD_Library.json). It is read on your device and never uploaded to the internet; descriptions are saved as drafts for you to review and publish.')+'</div>';
+  b+='<input type="file" id="jd_lib" accept=".json,application/json"'+dis+'>';
+  if(JDS.lib){var l=JDS.lib,nm=l.n-l.miss.length;
+    b+='<div style="margin:10px 0;font-size:13px">'+L('الملف: '+esc(l.name)+' — '+l.n+' وظيفة، المطابق للنظام: '+nm,'File: '+esc(l.name)+' — '+l.n+' positions, matching the system: '+nm)+(l.miss.length?'<div style="color:#8a6d00;margin-top:4px">'+L('أكواد مش لاقيها في النظام ('+l.miss.length+'): ','Codes not found in the system ('+l.miss.length+'): ')+'<span dir="ltr">'+esc(l.miss.slice(0,12).join(', ')+(l.miss.length>12?' …':''))+'</span></div>':'')+'</div>';
+    b+='<label style="display:flex;gap:6px;align-items:center;margin:6px 0"><input type="checkbox" id="jd_lib_rep"'+(JDS.libRep?' checked':'')+'> '+L('استبدال التوصيفات الموجودة','Replace existing descriptions')+'</label>';
+    b+='<button class="btn" data-jd="libgo"'+dis+(nm?'':' disabled')+'>'+L('استيراد كمسودات','Import as drafts')+'</button>'}
+  return card(L('استيراد مكتبة توصيف جاهزة','Import a ready job-description library'),b)}
 async function jdsPublishAll(rows){
   JDS.busy=true;var done=0;
   try{for(var i=0;i<rows.length;i+=20){var part=rows.slice(i,i+20);JDS.prog=L('بيتنشر '+Math.min(i+20,rows.length)+' من '+rows.length,'Publishing '+Math.min(i+20,rows.length)+' of '+rows.length);render();
@@ -17163,6 +17198,7 @@ function vHrJd(){
   if(JDS.prog)h+='<div style="margin:0 0 10px;padding:10px 14px;border-radius:10px;font-size:13px;background:#EEF2F7;color:#334">'+esc(JDS.prog)+'</div>';
   var all=JDS.d,nNone=all.filter(function(r){return !r.Status}).length,nD=all.filter(function(r){return r.Status==='Draft'}).length,nP=all.filter(function(r){return r.Status==='Published'}).length;
   h+='<div class="kpis">'+kpi(L('الوظائف','Positions'),all.length)+kpi(L('بدون توصيف','No description'),nNone,'',nNone?'warn':'')+kpi(L('مسودات','Drafts'),nD)+kpi(L('منشورة','Published'),nP,'','good')+'</div>';
+  h+=jdsLibCard();
   var depts={};all.forEach(function(r){var d=r.Dept||r.DeptAr;if(d)depts[d]=r.DeptAr||r.Dept});
   var rows=jdsFiltered();
   var bar='<div class="frm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:10px"><label>'+L('بحث','Search')+'<input type="text" id="jd_q" value="'+esc(JDS.q)+'" placeholder="'+L('اسم الوظيفة أو الإدارة','Position or department')+'"></label><label>'+L('الإدارة','Department')+'<select id="jd_dept"><option value="">'+L('الكل','All')+'</option>'+Object.keys(depts).sort().map(function(k){return '<option value="'+esc(k)+'"'+(JDS.dept===k?' selected':'')+'>'+esc(depts[k]===k?k:depts[k]+' - '+k)+'</option>'}).join('')+'</select></label><label>'+L('الحالة','Status')+'<select id="jd_st"><option value="">'+L('الكل','All')+'</option><option value="none"'+(JDS.st==='none'?' selected':'')+'>'+L('بدون توصيف','No description')+'</option><option value="Draft"'+(JDS.st==='Draft'?' selected':'')+'>'+L('مسودات','Drafts')+'</option><option value="Published"'+(JDS.st==='Published'?' selected':'')+'>'+L('منشورة','Published')+'</option></select></label></div>';
@@ -17194,12 +17230,13 @@ async function jdsSaveEdit(status){
   catch(e){jdsSay((e&&e.message)||String(e),'bad')}
   JDS.busy=false;render()}
 document.addEventListener('input',function(e){var t=e.target;if(!t||!t.closest)return;if(t.id==='jd_q'){JDS.q=t.value;clearTimeout(JDS._t);JDS._t=setTimeout(function(){var p=t.selectionStart;render();var n=document.getElementById('jd_q');if(n){n.focus();try{n.setSelectionRange(p,p)}catch(_e){}}},250)}});
-document.addEventListener('change',function(e){var t=e.target;if(!t)return;if(t.id==='jd_dept'){JDS.dept=t.value;render()}else if(t.id==='jd_st'){JDS.st=t.value;render()}});
+document.addEventListener('change',function(e){var t=e.target;if(!t)return;if(t.id==='jd_lib'){if(t.files&&t.files[0])jdsLibRead(t.files[0])}else if(t.id==='jd_lib_rep'){JDS.libRep=!!t.checked}else if(t.id==='jd_dept'){JDS.dept=t.value;render()}else if(t.id==='jd_st'){JDS.st=t.value;render()}});
 document.addEventListener('click',function(e){
   var el=e.target&&e.target.closest?e.target.closest('[data-jd]'):null;if(!el)return;e.preventDefault();e.stopPropagation();
   var a=el.getAttribute('data-jd');if(JDS.busy&&a!=='preview'&&a!=='pv'&&a!=='print')return;jdsSay('');
   if(a==='reload'){JDS.failed=false;JDS.d=null;render()}
   else if(a==='all'){JDS.all=!JDS.all;render()}
+  else if(a==='libgo'){jdsLibApply()}
   else if(a==='genall'){jdsGenerate(jdsFiltered().filter(function(r){return !r.Status}))}
   else if(a==='puball'){var rs=jdsFiltered().filter(function(r){return r.Status==='Draft'});if(rs.length&&confirm(L('هتنشر '+rs.length+' توصيف ويظهروا للموظفين. راجعتهم؟','This publishes '+rs.length+' descriptions to employees. Have you reviewed them?')))jdsPublishAll(rs)}
   else if(a==='edit'){var r=jdsRow(el.getAttribute('data-k'));if(!r)return;
