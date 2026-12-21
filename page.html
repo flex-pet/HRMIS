@@ -17105,8 +17105,12 @@ JDG.build = function (p) {
   /* skills */
   pick(k.skills, hi ? 3 : 2).concat(JDG.SOFT[lv] || []).forEach(function (x) { add('skills', x); });
   /* conditions */
-  var plants = (p.Plants || []).filter(Boolean);
-  if (plants.length) items.push({ s: 'cond', ar: 'مكان العمل: ' + plants.join('، '), en: 'Work location: ' + plants.join(', ') });
+  var plants = (p.Plants || []).filter(Boolean), plAr = [], plEn = [];
+  plants.forEach(function (x) {
+    var u = String(x).trim().toUpperCase(), L3 = u === 'CORPORATE' || u === 'CENTRAL' ? ['المبنى الإداري§Administration Building', 'CP-01§CP-01', 'CP-02§CP-02'] : [x + '§' + x];
+    L3.forEach(function (z) { var q = z.split('§'), a1 = (q[0] === x ? q[0] : 'مصنع فليكس بي إي تي مصر - ' + q[0]), e1 = (q[1] === x ? q[1] : 'Flex PET Egypt Plant - ' + q[1]); if (plAr.indexOf(a1) < 0) { plAr.push(a1); plEn.push(e1); } });
+  });
+  if (plants.length) items.push({ s: 'cond', ar: 'مكان العمل: ' + plAr.join(' - '), en: 'Work location: ' + plEn.join(' - ') });
   var cond = JDG.COND[k.site] || JDG.COND.office;
   cond.forEach(function (x) { add('cond', x); });
   if (lv === 'exec' || lv === 'mgr') add('cond', 'قد يتطلب العمل تجاوز ساعات العمل الرسمية والسفر داخل الدولة أو خارجها عند الحاجة§May require work beyond official hours and travel inside or outside the country when needed');
