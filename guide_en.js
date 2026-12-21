@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226j",
+ "version": "Flex-HRMIS_221226k",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,15 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226k": {
+   "title": "Final guide review and screen icons",
+   "items": [
+    "Every screen and article in the guide now carries the screen's own menu icon, and a \"📍\" line saying where it is (Menu › Group › Screen) or which tab in the portal.",
+    "Three portal articles added: Daily attendance, Leaves and permissions, Missions.",
+    "The Alerts and deadlines article corrected to the real screen (alerts summary, alert register, system alerts).",
+    "The \"Detailed attendance reports\" article was removed because its screen is not shown in the menu, and the Performance KPIs article now notes that its standalone screen has no menu shortcut."
+   ]
+  },
   "Flex-HRMIS_221226j": {
    "title": "Floating Previous / Next fix",
    "items": [
@@ -212,7 +221,8 @@ window.FLEX_GUIDE_EN={
      "note",
      "Everything you do is logged under your name. Do not share your password with anyone."
     ]
-   ]
+   ],
+   "where": ""
   },
   "navigation": {
    "title": "Navigating the program",
@@ -259,7 +269,8 @@ window.FLEX_GUIDE_EN={
      "p",
      "The groups and screens you see depend on your permissions; a screen you have no permission for is not shown at all."
     ]
-   ]
+   ],
+   "where": ""
   },
   "search": {
    "title": "Global search (Ctrl+K)",
@@ -294,7 +305,8 @@ window.FLEX_GUIDE_EN={
      "note",
      "Search ignores diacritics and the difference between alef forms, teh marbuta and heh. Employee and candidate results appear once their files are loaded."
     ]
-   ]
+   ],
+   "where": ""
   },
   "cards-filter": {
    "title": "Cards that filter tables",
@@ -322,7 +334,8 @@ window.FLEX_GUIDE_EN={
      "note",
      "Cards that hold financial figures or totals (net pay, taxes, averages) do not filter because they are not statuses."
     ]
-   ]
+   ],
+   "where": ""
   },
   "permissions": {
    "title": "Permission levels",
@@ -382,7 +395,8 @@ window.FLEX_GUIDE_EN={
       ]
      ]
     ]
-   ]
+   ],
+   "where": ""
   },
   "versions": {
    "title": "Version number and updating",
@@ -404,7 +418,8 @@ window.FLEX_GUIDE_EN={
      "warn",
      "When you publish Code.gs in Apps Script use Deploy → Manage deployments → Edit → New version → Deploy, and do not use \"New deployment\" so that the service link does not change."
     ]
-   ]
+   ],
+   "where": ""
   },
   "sources": {
    "title": "Source files and data",
@@ -426,7 +441,8 @@ window.FLEX_GUIDE_EN={
      "warn",
      "Never put employee files (Excel or CSV) or the Firebase key file on GitHub. The repository is public."
     ]
-   ]
+   ],
+   "where": "Menu › System & Data › Settings & Sources"
   },
   "dash": {
    "title": "Executive overview",
@@ -465,7 +481,8 @@ window.FLEX_GUIDE_EN={
      "p",
      "The scope shown (the whole company or a specific plant) is written above the dashboard."
     ]
-   ]
+   ],
+   "where": "Menu › Dashboards › Executive Overview"
   },
   "exec": {
    "title": "HR overview",
@@ -504,7 +521,8 @@ window.FLEX_GUIDE_EN={
      "note",
      "The counts represent the records available after applying the employee's Home Plant to the codes, and may differ from the raw count in the file."
     ]
-   ]
+   ],
+   "where": "Menu › Dashboards › HR Overview"
   },
   "multiplant": {
    "title": "Company and plants",
@@ -551,7 +569,8 @@ window.FLEX_GUIDE_EN={
      "warn",
      "Change assignments carefully: every dashboard filtered by plant is affected immediately."
     ]
-   ]
+   ],
+   "where": "Menu › Organization › Company & Plants"
   },
   "org": {
    "title": "Organization chart",
@@ -569,7 +588,8 @@ window.FLEX_GUIDE_EN={
       "You can export the chart as a PowerPoint file with images; the export may take a minute and a notice appears while it is prepared."
      ]
     ]
-   ]
+   ],
+   "where": "Menu › Organization › Org Chart"
   },
   "mpplan": {
    "title": "Manpower plan",
@@ -616,7 +636,8 @@ window.FLEX_GUIDE_EN={
      "note",
      "The data is read from the Manpower Plan sheet in the Workforce file, and edits made here are written to the file."
     ]
-   ]
+   ],
+   "where": "Menu › Organization › Manpower Planning"
   },
   "emps": {
    "title": "Employee directory",
@@ -675,7 +696,8 @@ window.FLEX_GUIDE_EN={
      "p",
      "You can change the displayed columns from the \"Columns\" button."
     ]
-   ]
+   ],
+   "where": "Menu › Employees › Employee Directory"
   },
   "emp": {
    "title": "Employee file",
@@ -722,7 +744,8 @@ window.FLEX_GUIDE_EN={
      "note",
      "Editing and saving need write permission on the screen."
     ]
-   ]
+   ],
+   "where": "Menu › Employees › Employee Directory"
   },
   "empnew": {
    "title": "Adding a new employee",
@@ -740,7 +763,8 @@ window.FLEX_GUIDE_EN={
       "Click \"Save\". If the lists did not load, \"Could not load the lists\" appears; refresh the page."
      ]
     ]
-   ]
+   ],
+   "where": "Menu › Employees › Employee Directory"
   },
   "orientation": {
    "title": "New hire orientation",
@@ -759,7 +783,8 @@ window.FLEX_GUIDE_EN={
       "You can edit the program itself: departments, topics, order, dates and owners, and go back to the defaults."
      ]
     ]
-   ]
+   ],
+   "where": "Menu › Employees › New Employee Orientation"
   },
   "contracts": {
    "title": "Contracts",
@@ -798,7 +823,8 @@ window.FLEX_GUIDE_EN={
       ]
      ]
     ]
-   ]
+   ],
+   "where": "Menu › Employees › Contracts"
   },
   "separation": {
    "title": "Separation and probation",
@@ -820,7 +846,8 @@ window.FLEX_GUIDE_EN={
      "p",
      "And confirming probation passed (a separate screen): \"Save and confirm Active\" turns the employee to active after passing the probation."
     ]
-   ]
+   ],
+   "where": "Menu › Employees › Employee Directory"
   },
   "life": {
    "title": "Employee lifecycle",
@@ -839,7 +866,8 @@ window.FLEX_GUIDE_EN={
       "Below the table are the exit interview statistics."
      ]
     ]
-   ]
+   ],
+   "where": "Menu › Employees › Employee Directory"
   },
   "clearance": {
    "title": "Clearance",
@@ -858,7 +886,8 @@ window.FLEX_GUIDE_EN={
       "\"Export clearance log\" produces an Excel file."
      ]
     ]
-   ]
+   ],
+   "where": "Menu › Employees › Offboarding"
   },
   "clrdash": {
    "title": "Clearance follow-up",
@@ -897,7 +926,8 @@ window.FLEX_GUIDE_EN={
      "p",
      "Each card changes the \"Show\" filter of the employees, and you can export the follow-up list or open the clearance actions."
     ]
-   ]
+   ],
+   "where": "Menu › Employees › Offboarding Tracker"
   },
   "unified": {
    "title": "Unified tasks and actions log",
@@ -932,7 +962,8 @@ window.FLEX_GUIDE_EN={
      "note",
      "If the source is already linked to an old task no new task is created; references are added to the existing task."
     ]
-   ]
+   ],
+   "where": "Menu › Employees › Action Register"
   },
   "hcac": {
    "title": "Corrective actions and effectiveness",
@@ -963,7 +994,8 @@ window.FLEX_GUIDE_EN={
      "p",
      "Cards: within 7 days, effectiveness unconfirmed, ineffective result, effective result and completed actions, filter the follow-up list. It also has \"Export executive report\"."
     ]
-   ]
+   ],
+   "where": "Menu › Employees › Corrective Actions"
   },
   "review": {
    "title": "Data change requests and review",
@@ -1002,7 +1034,8 @@ window.FLEX_GUIDE_EN={
      "p",
      "It also has an \"Employee change log\" screen showing the number of edit operations, the fields changed and the employees affected."
     ]
-   ]
+   ],
+   "where": "Menu › Employees › Change Requests"
   },
   "empdq": {
    "title": "Employee data quality check",
@@ -1019,7 +1052,8 @@ window.FLEX_GUIDE_EN={
       "\"Back to employees\" returns you to the directory."
      ]
     ]
-   ]
+   ],
+   "where": "Menu › Employees › Employee Directory"
   },
   "efile": {
    "title": "Employee documents and e-file",
@@ -1037,7 +1071,8 @@ window.FLEX_GUIDE_EN={
       "In documents: the letter type, the addressee, and refresh from the Workforce file."
      ]
     ]
-   ]
+   ],
+   "where": "Menu › Employees › Employee Directory"
   },
   "rec": {
    "title": "Manpower requests and vacancies",
@@ -1055,7 +1090,8 @@ window.FLEX_GUIDE_EN={
       "Data comes from the Recruitment file and the manpower plan."
      ]
     ]
-   ]
+   ],
+   "where": "Menu › Talent Acquisition › Manpower Requisition"
   },
   "cand": {
    "title": "Candidates and hiring",
@@ -1103,7 +1139,8 @@ window.FLEX_GUIDE_EN={
      "note",
      "Data is written to the Recruitment file; close it in Excel before saving."
     ]
-   ]
+   ],
+   "where": "Menu › Talent Acquisition › Recruitment"
   },
   "tmx": {
    "title": "Attendance (Time Management engine)",
@@ -1167,7 +1204,8 @@ window.FLEX_GUIDE_EN={
      "warn",
      "The import writes to the attendance file. Close the file in Excel before \"Import and save\"."
     ]
-   ]
+   ],
+   "where": "Menu › Attendance & Leave › Attendance"
   },
   "shift": {
    "title": "Shifts",
@@ -1206,7 +1244,8 @@ window.FLEX_GUIDE_EN={
      "note",
      "If employees show under \"Needs review\", correct their schedule type in Employee Setup and refresh the screen."
     ]
-   ]
+   ],
+   "where": "Menu › Attendance & Leave › Attendance"
   },
   "leave": {
    "title": "Leave and missions",
@@ -1245,7 +1284,8 @@ window.FLEX_GUIDE_EN={
       "\"Refresh control panel\" updates the attendance file after an edit."
      ]
     ]
-   ]
+   ],
+   "where": "Menu › Attendance & Leave › Leaves & Missions"
   },
   "lvrecon": {
    "title": "Leave request reconciliation",
@@ -1280,7 +1320,8 @@ window.FLEX_GUIDE_EN={
      "p",
      "\"Load / refresh from the portal\" fetches the requests, and \"Export reconciliation and leave balance\" produces an Excel file. Balances are shown as they are in the report extracted from the file and no new balance is calculated."
     ]
-   ]
+   ],
+   "where": "Menu › Attendance & Leave › Leave reconciliation"
   },
   "tmsettings": {
    "title": "Attendance settings",
@@ -1310,7 +1351,8 @@ window.FLEX_GUIDE_EN={
      "warn",
      "Close the file in Excel before saving, because saving writes into it directly."
     ]
-   ]
+   ],
+   "where": "Menu › Attendance & Leave › Attendance settings"
   },
   "tmmonthly": {
    "title": "Monthly attendance report",
@@ -1333,7 +1375,8 @@ window.FLEX_GUIDE_EN={
      "note",
      "The table is calculated from the same Daily Attendance records, so any change to attendance appears here after it is rebuilt."
     ]
-   ]
+   ],
+   "where": "Menu › Reports & Alerts › Monthly attendance report"
   },
   "tmleaves": {
    "title": "Leaves report",
@@ -1351,50 +1394,8 @@ window.FLEX_GUIDE_EN={
       "Review the table and click \"Export Excel\" if you need a copy."
      ]
     ]
-   ]
-  },
-  "tmreports": {
-   "title": "Detailed attendance reports",
-   "tags": "detailed attendance reports monthly leaves shifts department balance compensatory penalties",
-   "blocks": [
-    [
-     "p",
-     "A library of attendance reports that export print-ready Excel files: a title, coloured summary boxes, a table with status colours (red: needs attention, green: all clear) and breakdown sheets."
-    ],
-    [
-     "kv",
-     [
-      [
-       "Monthly Attendance",
-       "A code for each employee on each day with the payroll period totals."
-      ],
-      [
-       "Leaves report",
-       "Leaves by type, department and payroll month, and who is on leave now."
-      ],
-      [
-       "Shifts report",
-       "Employees by schedule type per department."
-      ],
-      [
-       "Department report",
-       "A file per department with punch problems and absences over a chosen period."
-      ],
-      [
-       "Leave balance, compensatory leave and proposed penalties",
-       "At company level."
-      ]
-     ]
-    ],
-    [
-     "steps",
-     [
-      "Load the Time Management file from \"Settings & Sources\".",
-      "Choose the plant, the departments (empty = all) and the period.",
-      "Run the report you want and it exports as Excel."
-     ]
-    ]
-   ]
+   ],
+   "where": "Menu › Reports & Alerts › Leaves report"
   },
   "payengine": {
    "title": "Payroll calculation",
@@ -1430,7 +1431,8 @@ window.FLEX_GUIDE_EN={
      "note",
      "Rates are entered as decimals: 11% is written 0.11. Tax brackets come from Settings in the Excel file."
     ]
-   ]
+   ],
+   "where": "Menu › Payroll › Payroll Calculation"
   },
   "payslip": {
    "title": "Payslip",
@@ -1477,7 +1479,8 @@ window.FLEX_GUIDE_EN={
      "note",
      "The payslip is for viewing and printing only; the calculation itself happens in \"Payroll calculation\"."
     ]
-   ]
+   ],
+   "where": "Menu › Payroll › Payslip"
   },
   "pay": {
    "title": "Payroll checks",
@@ -1508,7 +1511,8 @@ window.FLEX_GUIDE_EN={
      "note",
      "The checks are for review before closing; corrections are made in the payroll file or in \"Payroll calculation\", then reopen the screen."
     ]
-   ]
+   ],
+   "where": "Menu › Payroll › Payroll Checks"
   },
   "payreview": {
    "title": "Pre-close payroll review",
@@ -1543,7 +1547,8 @@ window.FLEX_GUIDE_EN={
      "warn",
      "Records not linked to an approved request are not necessarily errors; they may be historical or entered manually. Review them before closing."
     ]
-   ]
+   ],
+   "where": "Menu › Payroll › Pre-close Review"
   },
   "payexc": {
    "title": "Payroll exceptions",
@@ -1570,7 +1575,8 @@ window.FLEX_GUIDE_EN={
       ]
      ]
     ]
-   ]
+   ],
+   "where": "Menu › Payroll › Exceptions"
   },
   "payactions": {
    "title": "Payroll corrective actions",
@@ -1617,7 +1623,8 @@ window.FLEX_GUIDE_EN={
       "Document the corrective action in the exceptions log, then re-check close readiness."
      ]
     ]
-   ]
+   ],
+   "where": "Menu › Payroll › Payroll Corrective Actions"
   },
   "paytrend": {
    "title": "Exception trends",
@@ -1656,7 +1663,8 @@ window.FLEX_GUIDE_EN={
      "note",
      "Classification is automatic by words in the title, details and source, and may group different cases into one category. The screen does not delete records, change the original data or approve payroll."
     ]
-   ]
+   ],
+   "where": "Menu › Payroll › Exception Trends"
   },
   "paycapa": {
    "title": "CAPA plan",
@@ -1687,7 +1695,8 @@ window.FLEX_GUIDE_EN={
      "note",
      "Create a CAPA after reviewing the facts and investigating the root cause, not merely because a recurring category appeared."
     ]
-   ]
+   ],
+   "where": "Menu › Payroll › CAPA plan"
   },
   "pmx-cycle": {
    "title": "The appraisal cycle from start to finish",
@@ -1713,7 +1722,8 @@ window.FLEX_GUIDE_EN={
      "note",
      "Try the cycle on one employee first before running it on everyone."
     ]
-   ]
+   ],
+   "where": "Menu › Performance & Development › Performance Center"
   },
   "pmx": {
    "title": "Performance Center",
@@ -1752,7 +1762,8 @@ window.FLEX_GUIDE_EN={
      "warn",
      "Close the performance file in Excel before any save or sync, and after you open it again from the program pull the readings again."
     ]
-   ]
+   ],
+   "where": "Menu › Performance & Development › Performance Center"
   },
   "pmx-sync": {
    "title": "Employee sync from the Workforce file",
@@ -1799,7 +1810,8 @@ window.FLEX_GUIDE_EN={
      "warn",
      "Running it writes to the performance file directly and asks for your confirmation before it starts."
     ]
-   ]
+   ],
+   "where": "Menu › Performance & Development › Performance Center"
   },
   "pmx-pull": {
    "title": "Pulling KPIs and readings into the file",
@@ -1835,7 +1847,8 @@ window.FLEX_GUIDE_EN={
      "note",
      "You see a preview and the number to be written and confirm before writing. After pulling, run Refresh Targets in Excel so it reaches KPI Tracking."
     ]
-   ]
+   ],
+   "where": "Menu › Performance & Development › Performance Center"
   },
   "pms": {
    "title": "Performance appraisal (overview)",
@@ -1878,7 +1891,8 @@ window.FLEX_GUIDE_EN={
      "note",
      "If there are no final scores yet the average stays empty; it appears after recording goal results, closing the quarters and assessing competencies."
     ]
-   ]
+   ],
+   "where": "Menu › Performance & Development › Appraisals"
   },
   "train": {
    "title": "Training and development",
@@ -1913,7 +1927,8 @@ window.FLEX_GUIDE_EN={
      "note",
      "Scheduled sessions show at company level because the sessions table has no plant assignment, while needs, attendance and hours follow the plant filter."
     ]
-   ]
+   ],
+   "where": "Menu › Performance & Development › Training"
   },
   "alerts": {
    "title": "Alerts and deadlines",
@@ -1926,17 +1941,18 @@ window.FLEX_GUIDE_EN={
     [
      "list",
      [
-      "Alerts that are open, overdue, due today and within 7 days, and completed.",
-      "You can record the reason for delay, a corrective action and a review of its effectiveness.",
-      "Filters by type, employee, owner and status.",
-      "A separate dashboard for expired documents with a band filter (expired, 0–30, 31–60, 61–90 days)."
+      "\"Alerts summary\" at the top of the page: a row for each state (overdue, due in 7 days, all open, and each alert type) and a row for each level of system alerts. Clicking a row that has cases downloads an Excel report of them, and there is a \"Detailed report by employee\" button.",
+      "The \"Due dates & HR alerts\" section: a form to add a new alert or edit an existing one (title, employee/reference, type, owner, due date, priority, notes).",
+      "The \"Alert register\" has a search and filters, including employee/reference, and under it the \"Change history\" with the last 20 actions recorded on this device only.",
+      "Overdue and due-in-7-days alerts are listed first, ordered by state and then by due date."
      ]
     ],
     [
      "p",
-     "There is also a \"Data alerts\" page (data quality): urgent, warning and informational cards, and clicking a card filters the level."
+     "The \"System alerts\" section shows the data-quality checks at urgent, warning and info levels, with the number of urgent checks beside it."
     ]
-   ]
+   ],
+   "where": "Menu › Reports & Alerts › Alerts & Due Dates"
   },
   "tasks": {
    "title": "My tasks",
@@ -1954,7 +1970,8 @@ window.FLEX_GUIDE_EN={
       "\"Done\" closes the task, \"Reopen\" brings it back, \"Delete\" removes it."
      ]
     ]
-   ]
+   ],
+   "where": "Menu › Reports & Alerts › My tasks"
   },
   "wfrep": {
    "title": "Workforce reports",
@@ -2010,7 +2027,8 @@ window.FLEX_GUIDE_EN={
       "Open the exported Excel file."
      ]
     ]
-   ]
+   ],
+   "where": "Menu › Reports & Alerts › Workforce reports"
   },
   "hrappr": {
    "title": "HR approvals",
@@ -2029,7 +2047,8 @@ window.FLEX_GUIDE_EN={
       "\"Export approved punches\" and \"Add to the Workforce file\" for approved clock-in requests."
      ]
     ]
-   ]
+   ],
+   "where": "Menu › Employees › HR Approvals"
   },
   "hrrep": {
    "title": "Portal reports",
@@ -2060,7 +2079,8 @@ window.FLEX_GUIDE_EN={
      "p",
      "Complaints and suggestions have a reply and a status: new, under review, answered, closed."
     ]
-   ]
+   ],
+   "where": ""
   },
   "hrsync": {
    "title": "Push portal data",
@@ -2095,7 +2115,8 @@ window.FLEX_GUIDE_EN={
      "warn",
      "The direct push is for the admin only."
     ]
-   ]
+   ],
+   "where": "Menu › System & Data › Push Portal Data"
   },
   "hrros": {
    "title": "Monthly work schedules",
@@ -2118,7 +2139,8 @@ window.FLEX_GUIDE_EN={
      "note",
      "Shifts must be uploaded to the portal (from \"Push portal data\") so the manager can choose from them."
     ]
-   ]
+   ],
+   "where": ""
   },
   "hrsv": {
    "title": "Surveys and tests",
@@ -2140,7 +2162,8 @@ window.FLEX_GUIDE_EN={
      "p",
      "You can edit, copy and delete."
     ]
-   ]
+   ],
+   "where": "Menu › Performance & Development › Surveys & Quizzes"
   },
   "hrgr": {
    "title": "Greetings and occasions",
@@ -2171,7 +2194,8 @@ window.FLEX_GUIDE_EN={
      "note",
      "A message can be in Arabic with an English version if the employee's portal is in English."
     ]
-   ]
+   ],
+   "where": "Menu › Employees › Greetings & Occasions"
   },
   "hras": {
    "title": "Assets",
@@ -2194,7 +2218,7 @@ window.FLEX_GUIDE_EN={
       ],
       [
        "Import from Excel",
-       "With \"Download Excel template with employee names\", and an option to notify employees of the new assets."
+       "With \"Download Excel template (with employee names)\", and an option to notify employees of the new assets."
       ],
       [
        "Confirm receipt",
@@ -2202,7 +2226,8 @@ window.FLEX_GUIDE_EN={
       ]
      ]
     ]
-   ]
+   ],
+   "where": "Menu › Employees › Custody & Assets"
   },
   "hrloan": {
    "title": "Loans",
@@ -2221,7 +2246,8 @@ window.FLEX_GUIDE_EN={
       "\"Print form\" and Excel export, and save the loan settings."
      ]
     ]
-   ]
+   ],
+   "where": "Menu › Payroll › Loans"
   },
   "hrgarn": {
    "title": "Judicial deductions and debts",
@@ -2264,7 +2290,8 @@ window.FLEX_GUIDE_EN={
      "note",
      "The maximum limits are saved with \"Save limits\" and applied to the records."
     ]
-   ]
+   ],
+   "where": "Menu › Payroll › Alimony & debts"
   },
   "hrohs": {
    "title": "Disciplinary actions (OHS)",
@@ -2286,7 +2313,8 @@ window.FLEX_GUIDE_EN={
      "p",
      "The screen opens from \"Users & permissions\", not from the side menu."
     ]
-   ]
+   ],
+   "where": ""
   },
   "hrjd": {
    "title": "Job descriptions",
@@ -2321,7 +2349,8 @@ window.FLEX_GUIDE_EN={
      "p",
      "The published description appears to the employee in \"My profile → Job description\" in the portal."
     ]
-   ]
+   ],
+   "where": "Menu › Employees › Job descriptions"
   },
   "hrkpp": {
    "title": "KPI proposals",
@@ -2340,7 +2369,8 @@ window.FLEX_GUIDE_EN={
       "You can start a proposal yourself and save it as a draft in the manager's name."
      ]
     ]
-   ]
+   ],
+   "where": "Menu › Performance & Development › KPI proposals"
   },
   "hrkpi": {
    "title": "Performance KPIs",
@@ -2361,9 +2391,10 @@ window.FLEX_GUIDE_EN={
     ],
     [
      "note",
-     "The minimum of 4 KPIs and a total of exactly 100 are checked in goal-setting completeness, not at every single save."
+     "The minimum of 4 KPIs and a total of exactly 100 are checked in goal-setting completeness, not at every single save. Note: this standalone screen has no shortcut in the side menu at the moment (it exists and is tied to permissions); a position's KPIs can also be defined from \"Job descriptions\" in the position's \"Performance Measures\" card."
     ]
-   ]
+   ],
+   "where": "No side-menu shortcut at the moment — position KPIs are also under \"Job descriptions\""
   },
   "pset": {
    "title": "Portal settings",
@@ -2398,7 +2429,8 @@ window.FLEX_GUIDE_EN={
       ]
      ]
     ]
-   ]
+   ],
+   "where": "Menu › System & Data › Portal Setup & Settings"
   },
   "mphone": {
    "title": "Mobile clock-in",
@@ -2429,7 +2461,8 @@ window.FLEX_GUIDE_EN={
       ]
      ]
     ]
-   ]
+   ],
+   "where": "Menu › Attendance & Leave › Mobile clock-in"
   },
   "masterdata": {
    "title": "Master data",
@@ -2458,7 +2491,8 @@ window.FLEX_GUIDE_EN={
      "warn",
      "Changing an existing value can affect the screens that depend on it."
     ]
-   ]
+   ],
+   "where": "Menu › System & Data › Master Data"
   },
   "setlists": {
    "title": "Settings lists",
@@ -2476,7 +2510,8 @@ window.FLEX_GUIDE_EN={
       "Deleting requires the delete permission and the program prevents it if the item is in use."
      ]
     ]
-   ]
+   ],
+   "where": "Menu › System & Data › Lists Setting"
   },
   "linkaudit": {
    "title": "Code reconciliation between systems",
@@ -2490,7 +2525,8 @@ window.FLEX_GUIDE_EN={
      "p",
      "Cards: Workforce codes, attendance codes, performance codes, and reconciliation results. \"Export reconciliation results\" produces an Excel file."
     ]
-   ]
+   ],
+   "where": "Menu › System & Data › Data Reconciliation"
   },
   "sysaudit": {
    "title": "System audit",
@@ -2529,7 +2565,8 @@ window.FLEX_GUIDE_EN={
      "note",
      "Results show as pass / warning / fail."
     ]
-   ]
+   ],
+   "where": "Menu › System & Data › Audit"
   },
   "files": {
    "title": "Settings and sources",
@@ -2551,7 +2588,8 @@ window.FLEX_GUIDE_EN={
      "note",
      "You must choose again if the browser was closed or the page was reloaded."
     ]
-   ]
+   ],
+   "where": "Menu › System & Data › Settings & Sources"
   },
   "users": {
    "title": "Users & permissions",
@@ -2598,7 +2636,8 @@ window.FLEX_GUIDE_EN={
      "warn",
      "Never delete the super admin account (31231)."
     ]
-   ]
+   ],
+   "where": ""
   },
   "trash": {
    "title": "Recycle bin",
@@ -2633,7 +2672,8 @@ window.FLEX_GUIDE_EN={
      "warn",
      "Permanent deletion cannot be undone."
     ]
-   ]
+   ],
+   "where": "Menu › System & Data › Recycle bin"
   },
   "p-login": {
    "title": "Signing in to the portal",
@@ -2655,7 +2695,8 @@ window.FLEX_GUIDE_EN={
      "warn",
      "The PIN is personal; do not share it with anyone. If you forget it, ask HR for a new temporary code."
     ]
-   ]
+   ],
+   "where": ""
   },
   "p-menu": {
    "title": "Menu and navigation",
@@ -2669,7 +2710,8 @@ window.FLEX_GUIDE_EN={
      "p",
      "At the top of the page you can change the language between Arabic and English, and see notifications."
     ]
-   ]
+   ],
+   "where": ""
   },
   "p-dash": {
    "title": "Home page",
@@ -2687,7 +2729,8 @@ window.FLEX_GUIDE_EN={
       "You can switch the language between Arabic and English from the top of the page."
      ]
     ]
-   ]
+   ],
+   "where": "\"Home\" tab in the portal"
   },
   "p-profile": {
    "title": "My profile",
@@ -2742,7 +2785,8 @@ window.FLEX_GUIDE_EN={
      "p",
      "You can change your profile picture with the change picture button."
     ]
-   ]
+   ],
+   "where": "\"My profile\" tab in the portal"
   },
   "p-new": {
    "title": "Submitting a new request",
@@ -2784,7 +2828,8 @@ window.FLEX_GUIDE_EN={
       "You can edit a request that is still waiting and has no decision; its type stays fixed, or you can cancel the edit."
      ]
     ]
-   ]
+   ],
+   "where": "\"New request\" tab in the portal"
   },
   "p-mine": {
    "title": "My requests",
@@ -2815,7 +2860,121 @@ window.FLEX_GUIDE_EN={
      "note",
      "You receive a notification when someone decides on your request."
     ]
-   ]
+   ],
+   "where": "\"My requests\" tab in the portal"
+  },
+  "p-att": {
+   "title": "Daily attendance",
+   "tags": "attendance monthly sheet punch late early leave hours calendar shift roster period 26 in out",
+   "blocks": [
+    [
+     "p",
+     "The \"Daily attendance\" tab shows your attendance day by day over the month period (from the 26th to the 25th). If you have an approved roster, \"My roster\" appears on the same screen."
+    ],
+    [
+     "steps",
+     [
+      "Open \"Daily attendance\" from the menu.",
+      "Pick the month from the list (the period is written beside each month) or set \"From\" and \"To\" and press \"Apply\"; \"Clear\" resets the filter.",
+      "Read the cards at the top: number of days, days with punches, total hours, total late minutes.",
+      "Switch between \"Calendar\" and \"Table\" (the calendar is available for periods up to 62 days)."
+     ]
+    ],
+    [
+     "kv",
+     [
+      [
+       "Table columns",
+       "Day, Shift, First IN, Last OUT, Hours, Late (L), Early leave (EL), Status."
+      ],
+      [
+       "Calendar",
+       "Each day is coloured by its status and shows the status code, with the IN and OUT times under it. Absence, lateness and a missing punch use different colours."
+      ],
+      [
+       "Totals tiles",
+       "Attended, Absent, Rest, Holiday, Annual, Casual, Sick, Other paid, Unpaid leave, Mission, Late days, Early days, Missing punch and more. Tapping a tile highlights its days in the calendar."
+      ],
+      [
+       "No daily data",
+       "The monthly sheet recorded by HR is shown when there is one; otherwise \"No monthly attendance recorded yet\" appears."
+      ]
+     ]
+    ],
+    [
+     "note",
+     "Missing a punch? From \"New request\" choose \"Missing punch\", then pick the day and the IN and OUT times."
+    ]
+   ],
+   "where": "\"Daily attendance\" tab in the portal"
+  },
+  "p-lv": {
+   "title": "Leaves and permissions",
+   "tags": "annual leave casual permissions hours compensatory days balance leave history status",
+   "blocks": [
+    [
+     "p",
+     "The \"Leaves & permissions\" tab brings your balance and the history of all your leaves and permissions into one place."
+    ],
+    [
+     "kv",
+     [
+      [
+       "Annual leave balance",
+       "Entitled, Used, Available to request, Casual left (of 7), Pending days, and the permission hours used this month against the maximum."
+      ],
+      [
+       "Compensatory days",
+       "A separate card that appears when you have a compensatory balance: Calculated balance, Taken after the calculation, Pending days, Available to request."
+      ],
+      [
+       "Leave history",
+       "What you submitted from the portal and what HR recorded. Each item shows its status (Approved, Pending, Rejected, Withdrawn), its dates, its days or hours and a note saying who recorded it."
+      ]
+     ]
+    ],
+    [
+     "list",
+     [
+      "History filters: type, from, to, status, source (recorded by HR or by the employee).",
+      "Casual leave is deducted from the annual balance: at most two days at a time and 7 days a year.",
+      "When the balance is calculated from the attendance file, a line shows the date it is up to, with the leaves approved on the portal after it deducted."
+     ]
+    ],
+    [
+     "note",
+     "To apply for a leave or permission use \"New request\", and follow the status from \"My requests\"."
+    ]
+   ],
+   "where": "\"Leaves & permissions\" tab in the portal"
+  },
+  "p-mis": {
+   "title": "Missions",
+   "tags": "missions training mission history status filter",
+   "blocks": [
+    [
+     "p",
+     "The \"Missions\" tab lists all your missions: the ones you submitted from the portal and the ones HR recorded."
+    ],
+    [
+     "kv",
+     [
+      [
+       "Filters",
+       "From, To, Status, Source (recorded by HR or by the employee)."
+      ],
+      [
+       "Each item",
+       "Its type \"Mission\", dates and number of days, its status (Approved, Pending, Rejected, Withdrawn) and a note saying who recorded it."
+      ]
+     ]
+    ],
+    [
+     "note",
+     "To apply for a mission or training use \"New request\" and choose \"Mission / Training\"."
+    ]
+   ],
+   "where": "\"Missions\" tab in the portal"
   },
   "p-salary": {
    "title": "Payslip",
@@ -2837,7 +2996,8 @@ window.FLEX_GUIDE_EN={
      "note",
      "If the list is empty no pay has been recorded for you yet; contact HR."
     ]
-   ]
+   ],
+   "where": "\"Payslip\" tab in the portal"
   },
   "p-loan": {
    "title": "Loans",
@@ -2876,7 +3036,8 @@ window.FLEX_GUIDE_EN={
      "note",
      "If you have no loans yet it shows \"No loans yet\"."
     ]
-   ]
+   ],
+   "where": "\"Loans\" tab in the portal"
   },
   "p-docs": {
    "title": "My documents",
@@ -2893,7 +3054,8 @@ window.FLEX_GUIDE_EN={
       "Documents are view-only; they are not edited from the portal."
      ]
     ]
-   ]
+   ],
+   "where": "\"My documents\" tab in the portal"
   },
   "p-cal": {
    "title": "Calendar",
@@ -2911,7 +3073,8 @@ window.FLEX_GUIDE_EN={
       "The calendar is shown to its owner only."
      ]
     ]
-   ]
+   ],
+   "where": "\"Calendar\" tab in the portal"
   },
   "p-perf": {
    "title": "My performance and KPIs",
@@ -2925,7 +3088,8 @@ window.FLEX_GUIDE_EN={
      "note",
      "The result is updated when HR pushes the portal data, and \"Last update of this data\" appears below it."
     ]
-   ]
+   ],
+   "where": "My profile → Performance"
   },
   "p-sv": {
    "title": "Surveys and tests",
@@ -2942,7 +3106,8 @@ window.FLEX_GUIDE_EN={
       "HR creates and manages surveys from the program."
      ]
     ]
-   ]
+   ],
+   "where": "\"Surveys & quizzes\" tab in the portal"
   },
   "p-fb": {
    "title": "Complaints and suggestions",
@@ -2959,7 +3124,8 @@ window.FLEX_GUIDE_EN={
       "\"My correspondence\": follow HR's replies to your complaints."
      ]
     ]
-   ]
+   ],
+   "where": "\"Complaints & suggestions\" tab in the portal"
   },
   "p-links": {
    "title": "Useful links and important numbers",
@@ -2977,7 +3143,8 @@ window.FLEX_GUIDE_EN={
      "note",
      "If a link or number does not work tell HR."
     ]
-   ]
+   ],
+   "where": "\"Useful links\" tab in the portal"
   },
   "p-bio": {
    "title": "Fingerprint / Face ID and connection settings",
@@ -2994,7 +3161,8 @@ window.FLEX_GUIDE_EN={
       "Enabling is per device."
      ]
     ]
-   ]
+   ],
+   "where": "\"Fingerprint / Face ID\" tab in the portal"
   },
   "p-team": {
    "title": "Team requests and approval",
@@ -3025,7 +3193,8 @@ window.FLEX_GUIDE_EN={
       ]
      ]
     ]
-   ]
+   ],
+   "where": "\"Team requests\" tab in the portal"
   },
   "p-delegate": {
    "title": "Delegation",
@@ -3039,7 +3208,8 @@ window.FLEX_GUIDE_EN={
      "note",
      "The delegate sees and approves on your behalf only within the scope and period you set."
     ]
-   ]
+   ],
+   "where": "Team requests → Delegation"
   },
   "p-staff": {
    "title": "My team",
@@ -3066,7 +3236,8 @@ window.FLEX_GUIDE_EN={
      "note",
      "Viewing is read-only and you cannot edit an employee's data."
     ]
-   ]
+   ],
+   "where": "\"My team\" tab in the portal"
   },
   "p-kpis": {
    "title": "Team KPIs and readings",
@@ -3096,7 +3267,8 @@ window.FLEX_GUIDE_EN={
      "warn",
      "The period must fall within the KPI effective dates, and the KPI must be active and apply to the employee."
     ]
-   ]
+   ],
+   "where": "Team requests → KPIs / KPI readings"
   },
   "p-mgrreq": {
    "title": "Management requests",
@@ -3127,7 +3299,8 @@ window.FLEX_GUIDE_EN={
      "p",
      "You follow \"Management requests status\", and can attach images or PDF up to 3 files."
     ]
-   ]
+   ],
+   "where": "\"Management requests\" tab in the portal"
   },
   "p-roster": {
    "title": "Shift schedule and daily attendance",
@@ -3171,7 +3344,8 @@ window.FLEX_GUIDE_EN={
      "p",
      "The \"Daily attendance\" tab shows your team's attendance."
     ]
-   ]
+   ],
+   "where": "\"Roster\" tab in the portal"
   },
   "p-hrappr": {
    "title": "HR approvals in the portal",
@@ -3194,7 +3368,8 @@ window.FLEX_GUIDE_EN={
      "warn",
      "Use \"Login as employee\" only for support or follow-up purposes."
     ]
-   ]
+   ],
+   "where": "\"HR approvals\" tab in the portal"
   },
   "p-perm": {
    "title": "Approval permissions",
@@ -3216,7 +3391,8 @@ window.FLEX_GUIDE_EN={
      "note",
      "That person sees in \"HR approvals\" only the requests within his permission scope."
     ]
-   ]
+   ],
+   "where": "\"Approval permissions\" tab in the portal"
   }
  }
 };
