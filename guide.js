@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226a",
+ "version": "Flex-HRMIS_221226b",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226a",
-  "page": "Flex-HRMIS_221226a",
+  "code": "Flex-HRMIS_221226b",
+  "page": "Flex-HRMIS_221226b",
   "portal": "Flex-HRMIS_211226n"
  },
  "guides": [
@@ -2522,6 +2522,15 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226b",
+   "date": "2026-12-22",
+   "title": "دليل المستخدم بالإنجليزي",
+   "items": [
+    "الدليل بقى متاح بالإنجليزي كمان: الدليل والبحث وقسم «الجديد» بيظهروا بلغة الواجهة اللي مختارها (عربي أو English).",
+    "البحث بيشتغل باللغتين."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226a",
    "date": "2026-12-22",
