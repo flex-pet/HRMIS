@@ -17082,10 +17082,10 @@ JDG.subFor = function (p, fn, lv) {
 JDG.locTxt = function (body, en) {
   var s = String(body || ''), adm = /corporate|central|المبنى الإداري|Administration Building/i.test(s), c1 = /CP-01|CB1/.test(s), c2 = /CP-02|CB2/.test(s), set = [];
   if (!(adm || c1 || c2)) return null;
-  if (adm) { set.push(en ? 'Administration Building' : 'المبنى الإداري'); c1 = c2 = false; }
+  if (adm) { c1 = c2 = false; }
   if (c1) set.push('CP-01'); if (c2) set.push('CP-02');
   var pre = en ? 'Flex PET Egypt - Ain Sokhna - ' : 'فليكس بي إي تي مصر - العين السخنة - ';
-  return pre + set.join(en ? ', ' : '، ');
+  return set.length ? pre + set.join(en ? ', ' : '، ') : pre.replace(/\s*-\s*$/, '');
 };
 JDG.fixContent = function (c) {
   if (!c || typeof c !== 'object') return c;
