@@ -17209,12 +17209,21 @@ async function jdsGenerate(rows){
   catch(e){jdsSay((e&&e.message)||String(e),'bad')}
   JDS.busy=false;JDS.prog='';await jdsLoad()}
 /* ---- import a prepared job-description library (JSON file read in the browser, never uploaded to GitHub) ---- */
+/* graduate-trainee codes are written GTE in the performance file and GET in the manpower plan */
+var JDS_ALIAS={'PRD-14-GTE-01':['PRD-14-GET-01'],'QC-14-GTE-01':['QC-14-GET-01'],'MUM-14-GTE-01':['MUM-14-GET-01','MUM-14-GET-02'],'ELE-14-GTE-01':['ELE-14-GET-01'],'INS-14-GTE-01':['INS-14-GET-01']};
+function jdsLibRows(code,idx){var k=String(code).trim().toUpperCase(),o=(idx[k]||[]).slice();(JDS_ALIAS[k]||[]).forEach(function(a){(idx[a]||[]).forEach(function(r){o.push(r)})});return o}
+function jdsLibIdx(){var idx={};(JDS.d||[]).forEach(function(r){if(r.Code){var k=String(r.Code).trim().toUpperCase();(idx[k]=idx[k]||[]).push(r)}});return idx}
+function jdsLibExport(){
+  var l=JDS.lib;if(!l)return;var idx=jdsLibIdx(),used={},q=function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'},lines=[['النوع','الكود','الوظيفة','الإدارة','الدرجة','الحالة'].map(q).join(',')];
+  Object.keys(l.data).forEach(function(c){var rs=jdsLibRows(c,idx);if(rs.length){rs.forEach(function(r){used[String(r.Code).trim().toUpperCase()]=1});return}var d=l.data[c]||{};lines.push(['كود في المكتبة مش موجود في النظام',c,d.pos||'',d.dept||'',d.grade||'',''].map(q).join(','))});
+  (JDS.d||[]).forEach(function(r){var k=String(r.Code||'').trim().toUpperCase();if(!used[k])lines.push(['وظيفة في النظام مالهاش توصيف في المكتبة',r.Code||'',r.Position||r.PositionAr||'',r.Dept||r.DeptAr||'',r.Grade||'',r.Status||''].map(q).join(','))});
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='JD_Code_Comparison.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}
 function jdsLibRead(f){
   JDS.lib=null;JDS.busy=true;jdsSay(L('بقرا الملف…','Reading the file…'),'info');render();
   return f.text().then(function(t){var j=JSON.parse(t);
     if(!j||j.type!=='FlexPET_JD_Library'||!j.positions)throw new Error(L('الملف ده مش مكتبة توصيف وظيفي صالحة.','This is not a valid job description library.'));
-    var codes=Object.keys(j.positions),have={};(JDS.d||[]).forEach(function(r){if(r.Code)have[String(r.Code).trim().toUpperCase()]=1});
-    var miss=codes.filter(function(c){return !have[c.toUpperCase()]});
+    var codes=Object.keys(j.positions),idx=jdsLibIdx();
+    var miss=codes.filter(function(c){return !jdsLibRows(c,idx).length});
     JDS.lib={name:f.name,data:j.positions,n:codes.length,miss:miss};jdsSay('')
   }).catch(function(e){jdsSay((e&&e.message)||String(e),'bad')}).then(function(){JDS.busy=false;render()})}
 function jdsLibContent(r,lp){
@@ -17227,9 +17236,9 @@ function jdsLibContent(r,lp){
   var all=eng.concat(rs).map(function(x,i){return {x:x,i:i,r:rank(x)}}).sort(function(a,b){return a.r-b.r||a.i-b.i}).map(function(o){return o.x});
   c.items=JDG.dedupe(all.concat(keep,ks));return c}
 async function jdsLibApply(){
-  var lib=JDS.lib;if(!lib)return;var idx={};(JDS.d||[]).forEach(function(r){if(r.Code){var k=String(r.Code).trim().toUpperCase();(idx[k]=idx[k]||[]).push(r)}});
+  var lib=JDS.lib;if(!lib)return;var idx=jdsLibIdx();
   var todo=[],skipped=0;
-  Object.keys(lib.data).forEach(function(code){(idx[code.toUpperCase()]||[]).forEach(function(r){if(r.Status&&!JDS.libRep){skipped++;return}todo.push({r:r,lp:lib.data[code]})})});
+  Object.keys(lib.data).forEach(function(code){jdsLibRows(code,idx).forEach(function(r){if(r.Status&&!JDS.libRep){skipped++;return}todo.push({r:r,lp:lib.data[code]})})});
   if(!todo.length){jdsSay(L('مفيش حاجة تتستورد'+(skipped?' ('+skipped+' وظيفة ليها توصيف بالفعل — علّم "استبدال الموجود" لو عايز تستبدلها).':'.'),'Nothing to import'+(skipped?' ('+skipped+' already have a description — tick "Replace existing" to overwrite).':'.')),'info');render();return}
   JDS.busy=true;var done=0;
   try{for(var i=0;i<todo.length;i+=10){var part=todo.slice(i,i+10);JDS.prog=L('بيتستورد '+Math.min(i+10,todo.length)+' من '+todo.length,'Importing '+Math.min(i+10,todo.length)+' of '+todo.length);render();
@@ -17244,7 +17253,7 @@ function jdsLibCard(){
   if(JDS.lib){var l=JDS.lib,nm=l.n-l.miss.length;
     b+='<div style="margin:10px 0;font-size:13px">'+L('الملف: '+esc(l.name)+' — '+l.n+' وظيفة، المطابق للنظام: '+nm,'File: '+esc(l.name)+' — '+l.n+' positions, matching the system: '+nm)+(l.miss.length?'<div style="color:#8a6d00;margin-top:4px">'+L('أكواد مش لاقيها في النظام ('+l.miss.length+'): ','Codes not found in the system ('+l.miss.length+'): ')+'<span dir="ltr">'+esc(l.miss.slice(0,12).join(', ')+(l.miss.length>12?' …':''))+'</span></div>':'')+'</div>';
     b+='<label style="display:flex;gap:6px;align-items:center;margin:6px 0"><input type="checkbox" id="jd_lib_rep"'+(JDS.libRep?' checked':'')+'> '+L('استبدال التوصيفات الموجودة','Replace existing descriptions')+'</label>';
-    b+='<button class="btn" data-jd="libgo"'+dis+(nm?'':' disabled')+'>'+L('استيراد كمسودات','Import as drafts')+'</button>'}
+    b+='<button class="btn" data-jd="libgo"'+dis+(nm?'':' disabled')+'>'+L('استيراد كمسودات','Import as drafts')+'</button> <button class="btn secondary" data-jd="libexp">'+L('تصدير مقارنة الأكواد (CSV)','Export code comparison (CSV)')+'</button>'}
   return card(L('استيراد مكتبة توصيف جاهزة','Import a ready job-description library'),b)}
 async function jdsPrintAll(rows,lang,w){
   JDS.busy=true;var docs=[],css='',miss=0;
@@ -17321,6 +17330,7 @@ document.addEventListener('click',function(e){
   if(a==='reload'){JDS.failed=false;JDS.d=null;render()}
   else if(a==='all'){JDS.all=!JDS.all;render()}
   else if(a==='libgo'){jdsLibApply()}
+  else if(a==='libexp'){jdsLibExport()}
   else if(a==='printall'){var pr=jdsFiltered().filter(function(r){return r.Status==='Draft'});if(!pr.length)return;var pw=window.open('','_blank');if(!pw){jdsSay(L('المتصفح منع نافذة الطباعة.','The browser blocked the print window.'),'bad');render();return}
     try{pw.document.write('<p style="font:16px sans-serif;padding:20px">'+L('جاري التجهيز…','Preparing…')+'</p>')}catch(_e){}
     jdsPrintAll(pr,JDS.pl==='en'?'en':'ar',pw)}
