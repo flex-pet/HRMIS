@@ -5378,10 +5378,6 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (!d) { b.innerHTML = '<div class="jdhead"><div class="jdt">' + esc(ttl) + '</div></div><p class="small">' + biText('التوصيف الوظيفي لوظيفتك لسه ما اتنشرش من HR. | The job description for your position has not been published by HR yet.') + '</p>'; return; }
     var c = d.content, items = c.items || [], can = jdCan(), f = JD.form;
     var h = '<div class="jdhead"><div class="jdt">' + esc(ttl) + '<div class="jdt2">' + esc(dep) + (j.Grade ? ' · ' + esc(j.Grade) : '') + (j.Code ? ' · ' + esc(j.Code) : '') + '</div></div><div class="jdmeta"><span>' + bi('الإصدار', 'Version') + '</span> <b>' + esc(d.Version) + '</b></div></div>';
-    h += '<div id="jdTop"></div><div class="jdtools"><button type="button" class="sec" data-jdprint="ar">&#128424; طباعة بالعربي</button><button type="button" class="sec" data-jdprint="en">&#128424; Print in English</button></div>';
-    if (can) h += '<div class="jdfind"><label>' + bi('رقم المادة', 'Item number') + '<input type="text" id="jdNum" inputmode="decimal" maxlength="6" placeholder="' + esc(L('مثال: 2.3', 'e.g. 2.3')) + '"></label><button type="button" data-jdgo="1">' + bi('عرض المادة وطلب تعديل', 'View item / request edit') + '</button></div>';
-    else if (!state.viewCode) h += '<p class="small">' + biText('طلبات تعديل التوصيف الوظيفي موقوفة حاليًا من HR. | Job description edit requests are currently switched off by HR.') + '</p>';
-    if (f) h += jdFormHtml(f);
     h += jdBlock(['الغرض من الوظيفة', 'Job purpose'], c.purpose) + jdBlock(['تتبع (المسؤول المباشر)', 'Reports to'], c.reports) + jdBlock(['يشرف على', 'Supervises'], c.supervises);
     var LB = jdLabels();
     JD_ORDER.forEach(function (s) {
@@ -5403,6 +5399,10 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
           (mark ? '<div class="jdmk"><button type="button" class="jdm jdm-e" data-jde="' + x.n + '" title="' + esc(L('طلب تعديل نص المادة', 'Request an edit of this item')) + '" aria-label="' + esc(L('تعديل', 'Edit')) + '">&#8943;</button><button type="button" class="jdm jdm-x" data-jddel="' + x.n + '" title="' + esc(L('طلب إلغاء المادة', 'Request removal of this item')) + '" aria-label="' + esc(L('إلغاء', 'Remove')) + '">&#10005;</button></div>' : '') + '</div>';
       }).join('') + (can ? '<div class="jdsecbar"><button type="button" class="sec jdb" data-jdsec="' + s + '">' + (JD.sec === s ? bi('إغلاق', 'Close') : bi('طلب تعديل', 'Request edit')) + '</button></div>' + (JD.sec === s ? '<p class="small jdhint">' + biText('✕ لطلب إلغاء المادة، و ⋯ لطلب تعديل نصها. | ✕ requests removal of the item, ⋯ requests an edit of its text.') + '</p>' : '') : '');
     });
+    h += '<div id="jdTop"></div><div class="jdtools"><button type="button" class="sec" data-jdprint="ar">&#128424; طباعة بالعربي</button><button type="button" class="sec" data-jdprint="en">&#128424; Print in English</button></div>';
+    if (can) h += '<div class="jdfind"><label>' + bi('رقم المادة', 'Item number') + '<input type="text" id="jdNum" inputmode="decimal" maxlength="6" placeholder="' + esc(L('مثال: 2.3', 'e.g. 2.3')) + '"></label><button type="button" data-jdgo="1">' + bi('عرض المادة وطلب تعديل', 'View item / request edit') + '</button></div>';
+    else if (!state.viewCode) h += '<p class="small">' + biText('طلبات تعديل التوصيف الوظيفي موقوفة حاليًا من HR. | Job description edit requests are currently switched off by HR.') + '</p>';
+    if (f) h += jdFormHtml(f);
     b.innerHTML = h;
     if (JD.flash) { msg($('jdTop'), JD.flash, 'ok'); JD.flash = ''; }
   }
