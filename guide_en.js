@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226c",
+ "version": "Flex-HRMIS_221226d",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,14 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226d": {
+   "title": "Fuller screen explanations",
+   "items": [
+    "Rewrote 30 guide articles after reviewing each screen in the code: Shifts, Attendance settings, Payslip, Payroll checks, Payroll corrective actions and exception trends, Training, Workforce reports, Push portal data, Work schedules, Greetings, Judicial deductions, Master data, System audit, Recycle bin, and the portal screens (Home, My requests, Loans, Calendar, Shifts…).",
+    "Corrected the attendance reports article: the monthly report and the leaves report are now separate articles, and the detailed attendance reports have their own article.",
+    "Corrected the global search explanation: Ctrl+K and the top search box."
+   ]
+  },
   "Flex-HRMIS_221226c": {
    "title": "Old lock system cleanup",
    "items": [
@@ -218,11 +226,36 @@ window.FLEX_GUIDE_EN={
   },
   "search": {
    "title": "Global search (Ctrl+K)",
-   "tags": "global search keyboard shortcut employee screen",
+   "tags": "global search keyboard shortcut employee screen candidate requisition search box",
    "blocks": [
     [
      "p",
-     "From anywhere in the program press Ctrl+K (or Cmd+K) to open global search. Type an employee code, a name or a screen name, then click a result to open it directly."
+     "There are two quick searches in the program."
+    ],
+    [
+     "kv",
+     [
+      [
+       "Ctrl+K (or Cmd+K)",
+       "Opens a search window from any screen. Type an employee name or code, a requisition number, a candidate name or a screen name; each result carries a label for its kind (screen, employee…). Use ↑ ↓ to move, Enter to open the result and Esc to close."
+      ],
+      [
+       "The search box in the top bar",
+       "Type an employee code or name (or department or position) and press Enter. With one match it opens the employee file straight away; with several it opens the employee directory filtered by your search. It also understands words such as leave, payroll, shift, attendance and report and opens the matching screen."
+      ]
+     ]
+    ],
+    [
+     "steps",
+     [
+      "Press Ctrl+K from any screen.",
+      "Type part of the name, code or screen name.",
+      "Move with the arrows and press Enter to open the result."
+     ]
+    ],
+    [
+     "note",
+     "Search ignores diacritics and the difference between alef forms, teh marbuta and heh. Employee and candidate results appear once their files are loaded."
     ]
    ]
   },
@@ -1101,11 +1134,40 @@ window.FLEX_GUIDE_EN={
   },
   "shift": {
    "title": "Shifts",
-   "tags": "shifts schedule Employee Setup schedule type",
+   "tags": "shifts schedule Employee Setup schedule type general rotating flexible exempt",
    "blocks": [
     [
      "p",
-     "Current employees by schedule type in \"Employee Setup\" of the attendance file. It has a current employees card and Excel export."
+     "Shows current employees split by the schedule type recorded for them in the Employee Setup sheet of the attendance file. You need to load the Time Management file first; if it was loaded from an old copy it asks you to choose it again in Settings."
+    ],
+    [
+     "kv",
+     [
+      [
+       "Cards",
+       "Current employees, then the count and share of each type: General, Rotating, General Flexible, Exempt from punching, and Needs review (unknown or empty schedule type)."
+      ],
+      [
+       "Distribution / By schedule type",
+       "Two charts for the overall distribution and the detail of each schedule type."
+      ],
+      [
+       "By department",
+       "A table per department with the count of each type and the total, with an export button."
+      ],
+      [
+       "Employees whose schedule type needs setting",
+       "A list with the code, name, department and schedule type of each employee whose type is unknown, with an export button."
+      ],
+      [
+       "Enter / update employee schedule",
+       "A button at the top that opens a form for entering an employee's schedule."
+      ]
+     ]
+    ],
+    [
+     "note",
+     "If employees show under \"Needs review\", correct their schedule type in Employee Setup and refresh the screen."
     ]
    ]
   },
@@ -1185,21 +1247,115 @@ window.FLEX_GUIDE_EN={
   },
   "tmsettings": {
    "title": "Attendance settings",
-   "tags": "attendance settings link Time Management file save Excel",
+   "tags": "attendance settings link Time Management file edit Excel Settings yellow cells",
    "blocks": [
     [
      "p",
-     "Settings of the attendance file. \"Choose / link Time Management file\" links the file, and after editing use \"Save changes to Excel\"."
+     "All the yellow cells of the Settings sheet in the Time Management file are edited here instead of opening Excel. Saving writes into the file and recalculates attendance with the new settings."
+    ],
+    [
+     "steps",
+     [
+      "If an error message appears click \"Choose / connect Time Management file\" and choose the file.",
+      "Edit the values in the groups (each group is a card) and the tables (their calculated columns update by themselves).",
+      "Click \"Save changes to Excel\"."
+     ]
+    ],
+    [
+     "list",
+     [
+      "The \"Reload\" button re-reads the settings from the file.",
+      "Tables show the filled rows and just two empty rows.",
+      "Numeric cells accept numbers; the rest are text."
+     ]
+    ],
+    [
+     "warn",
+     "Close the file in Excel before saving, because saving writes into it directly."
+    ]
+   ]
+  },
+  "tmmonthly": {
+   "title": "Monthly attendance report",
+   "tags": "monthly attendance report Monthly Attendance Sheet payroll period code day export",
+   "blocks": [
+    [
+     "p",
+     "The same layout as the Monthly Attendance Sheet in Excel, but calculated inside the program from the punches of the current payroll period."
+    ],
+    [
+     "steps",
+     [
+      "Load the Time Management file from \"Settings & Sources\" if it is not loaded.",
+      "Choose the payroll month from the list above the table.",
+      "Read the table: a row per employee, the status code for each day and the period totals.",
+      "Click \"Export Excel\" if you need a copy."
+     ]
+    ],
+    [
+     "note",
+     "The table is calculated from the same Daily Attendance records, so any change to attendance appears here after it is rebuilt."
+    ]
+   ]
+  },
+  "tmleaves": {
+   "title": "Leaves report",
+   "tags": "leaves report Leaves Report missions payroll period export",
+   "blocks": [
+    [
+     "p",
+     "The same layout as the Leaves Report sheet in Excel, calculated from the leaves and missions recorded in the current payroll period."
+    ],
+    [
+     "steps",
+     [
+      "Load the Time Management file first.",
+      "Choose the payroll month.",
+      "Review the table and click \"Export Excel\" if you need a copy."
+     ]
     ]
    ]
   },
   "tmreports": {
-   "title": "Attendance and leave reports",
-   "tags": "monthly attendance report leave report chart",
+   "title": "Detailed attendance reports",
+   "tags": "detailed attendance reports monthly leaves shifts department balance compensatory penalties",
    "blocks": [
     [
      "p",
-     "The monthly attendance report and the leave report: tables and charts, with an Excel export button on each."
+     "A library of attendance reports that export print-ready Excel files: a title, coloured summary boxes, a table with status colours (red: needs attention, green: all clear) and breakdown sheets."
+    ],
+    [
+     "kv",
+     [
+      [
+       "Monthly Attendance",
+       "A code for each employee on each day with the payroll period totals."
+      ],
+      [
+       "Leaves report",
+       "Leaves by type, department and payroll month, and who is on leave now."
+      ],
+      [
+       "Shifts report",
+       "Employees by schedule type per department."
+      ],
+      [
+       "Department report",
+       "A file per department with punch problems and absences over a chosen period."
+      ],
+      [
+       "Leave balance, compensatory leave and proposed penalties",
+       "At company level."
+      ]
+     ]
+    ],
+    [
+     "steps",
+     [
+      "Load the Time Management file from \"Settings & Sources\".",
+      "Choose the plant, the departments (empty = all) and the period.",
+      "Run the report you want and it exports as Excel."
+     ]
     ]
    ]
   },
@@ -1241,21 +1397,79 @@ window.FLEX_GUIDE_EN={
   },
   "payslip": {
    "title": "Payslip",
-   "tags": "payslip print PDF",
+   "tags": "payslip print PDF entitlements net gross insurance tax loan",
    "blocks": [
     [
      "p",
-     "The same layout as the Payslip sheet in the Local Payroll file for each employee imported into the payroll engine. Choose the month and the employee, then \"Print / save PDF\". If no file is imported it asks you to import the payroll file first."
+     "Uses the same layout as the Payslip sheet in Flex PET Local Payroll.xlsx, for each employee imported into \"Payroll calculation\". If no file is imported a message says \"Import the payroll file first\" with a button to choose the file."
+    ],
+    [
+     "steps",
+     [
+      "Choose the month (the current month or a month saved in the history).",
+      "Choose the employee from the list.",
+      "Review the payslip and click \"Print / save PDF\"."
+     ]
+    ],
+    [
+     "kv",
+     [
+      [
+       "Top of the payslip",
+       "Employee code, name, department, position, working days and payment method."
+      ],
+      [
+       "Month entitlements (on a net basis)",
+       "Monthly net pay, allowances (transport, housing, uniform, meal), overtime and other additions or penalties, down to the target net."
+      ],
+      [
+       "From gross to net",
+       "Gross pay, employee social insurance, income tax, SSC provision, then net pay."
+      ],
+      [
+       "Deductions and loans",
+       "Medical, loan installment, alimony, judicial deductions and debts, and profit-share, monthly and sick-leave advances, down to \"Net payable\"."
+      ],
+      [
+       "For information (employer)",
+       "The insurable wage and the employer insurance, and the employee signature box."
+      ]
+     ]
+    ],
+    [
+     "note",
+     "The payslip is for viewing and printing only; the calculation itself happens in \"Payroll calculation\"."
     ]
    ]
   },
   "pay": {
    "title": "Payroll checks",
-   "tags": "payroll checks CHECK payroll file healthy needs action",
+   "tags": "payroll checks payroll file healthy needs action informational bank account",
    "blocks": [
     [
      "p",
-     "Shows the checks of the payroll file: the number of checks, healthy, needing action, and informational, with notes such as employees without an account number or leaving soon."
+     "The \"Payroll\" screen shows the state of the ready checks in the payroll file: if the file was loaded from an old copy it asks you to choose it again in Settings. It shows the status of the checks only, without any amounts."
+    ],
+    [
+     "kv",
+     [
+      [
+       "Cards",
+       "The number of checks, healthy, needing action, and informational."
+      ],
+      [
+       "Notes",
+       "Examples: local employees missing from the sheet, employees without a bank account number, and employees leaving within the period."
+      ],
+      [
+       "Setup buttons",
+       "\"+ Set up employee payroll data\" and \"+ Payroll month inputs\" open the entry forms."
+      ]
+     ]
+    ],
+    [
+     "note",
+     "The checks are for review before closing; corrections are made in the payroll file or in \"Payroll calculation\", then reopen the screen."
     ]
    ]
   },
@@ -1323,21 +1537,87 @@ window.FLEX_GUIDE_EN={
   },
   "payactions": {
    "title": "Payroll corrective actions",
-   "tags": "follow-up weekly actions due overdue no owner",
+   "tags": "weekly follow-up actions due overdue no owner exceptions",
    "blocks": [
     [
      "p",
-     "The weekly follow-up list: open actions, overdue, due within 7 days, and without an owner, with a summary by owner and follow-up guidance. \"Export weekly report\" produces an Excel file."
+     "A weekly follow-up list for the open exceptions in the local payroll exceptions log, by the due dates recorded in it. It sends no automatic notifications, does not approve payroll and does not change the payroll file."
+    ],
+    [
+     "kv",
+     [
+      [
+       "Follow-up period",
+       "From date to date (the current week by default) that you can change and apply."
+      ],
+      [
+       "Cards",
+       "Open actions, overdue, due within 7 days, and without an owner."
+      ],
+      [
+       "Follow-up list",
+       "Filters: all open, overdue, due soon, no owner, closed, all. Each row has the exception and source, priority (critical/high/medium/low), status, owner, due date and the required follow-up."
+      ],
+      [
+       "Summary by owner",
+       "The number of open, overdue and soon-due items for each owner."
+      ],
+      [
+       "Export weekly report",
+       "Produces an Excel file with the list."
+      ],
+      [
+       "Exceptions dashboard",
+       "A button that takes you back to the payroll exceptions screen."
+      ]
+     ]
+    ],
+    [
+     "list",
+     [
+      "Give priority to critical and overdue items.",
+      "Assign an owner and a due date to every open exception.",
+      "Document the corrective action in the exceptions log, then re-check close readiness."
+     ]
     ]
    ]
   },
   "paytrend": {
    "title": "Exception trends",
-   "tags": "trends recurring categories compare periods",
+   "tags": "trends recurring categories compare periods exceptions payroll CAPA",
    "blocks": [
     [
      "p",
-     "Compares the records saved for each payroll period and groups exceptions into indicative categories. A category counts as recurring if it appears in at least two different periods. Classification is automatic and needs human review."
+     "Compares the exception records saved for each payroll period and groups their titles into indicative categories. It does not prove a root cause is recurring automatically; review the classification and details before any action."
+    ],
+    [
+     "kv",
+     [
+      [
+       "Cards",
+       "Saved periods, total records, categories recurring in two or more periods, and currently open exceptions."
+      ],
+      [
+       "Period comparison",
+       "A table per period with start and end date, total, open, overdue, critical open and resolved."
+      ],
+      [
+       "Possible recurring categories",
+       "The suggested category, the number of periods, total cases and the periods."
+      ],
+      [
+       "Buttons",
+       "Export trend analysis, and go to the exceptions dashboard or the CAPA plan."
+      ]
+     ]
+    ],
+    [
+     "warn",
+     "The comparison relies only on periods whose exceptions were saved in this browser; there is no central sync."
+    ],
+    [
+     "note",
+     "Classification is automatic by words in the title, details and source, and may group different cases into one category. The screen does not delete records, change the original data or approve payroll."
     ]
    ]
   },
@@ -1521,22 +1801,80 @@ window.FLEX_GUIDE_EN={
    ]
   },
   "pms": {
-   "title": "Appraisals (PMS)",
-   "tags": "appraisals performance competencies approved goals",
+   "title": "Performance appraisal (overview)",
+   "tags": "appraisal performance PMS cards goal setting quarter results approved competencies training needs plant monthly KPI result",
    "blocks": [
     [
      "p",
-     "A read-only dashboard that summarizes the performance file results: employees, goal setting, approved appraisals, competency assessment and open training needs. Entry itself is from the Performance Center."
+     "A performance dashboard that summarizes the performance file, filtered by the selected plant. Actual entry is done from the \"Performance Center\"."
+    ],
+    [
+     "kv",
+     [
+      [
+       "Cards",
+       "Employees, goal setting, quarter results, approved appraisals, competency assessment and open training needs, each with its completion share."
+      ],
+      [
+       "Next steps",
+       "Follow-up items for the cycle."
+      ],
+      [
+       "Review quarters",
+       "The state of each quarter in the file."
+      ],
+      [
+       "By department",
+       "A table with the total and progress per department, and the average final score by department."
+      ],
+      [
+       "Rating distribution",
+       "The number of employees in each rating."
+      ],
+      [
+       "+ Record monthly KPI result",
+       "A button to record a monthly result."
+      ]
+     ]
+    ],
+    [
+     "note",
+     "If there are no final scores yet the average stays empty; it appears after recording goal results, closing the quarters and assessing competencies."
     ]
    ]
   },
   "train": {
    "title": "Training and development",
-   "tags": "training needs sessions attendance hours completed",
+   "tags": "training needs sessions attendance hours completed program record attendance training need",
    "blocks": [
     [
      "p",
-     "Training needs, sessions and the attendance log from the performance file: employees by plant, training needs (open/completed), scheduled company-level sessions, attendance records and training hours. Excel export is available."
+     "Shows training needs, sessions and the attendance log from the performance file, and entries are saved directly in the target worksheet."
+    ],
+    [
+     "kv",
+     [
+      [
+       "Entry buttons",
+       "\"+ Program / session\", \"+ Record attendance / training result\" and \"+ Training need\"."
+      ],
+      [
+       "Cards",
+       "Employees in the plant, training needs (open / completed), scheduled sessions, attendance records and training hours."
+      ],
+      [
+       "Charts",
+       "Most needed programs, needs by status, by priority and by planned quarter."
+      ],
+      [
+       "Sessions",
+       "The list of sessions, with a \"+ Attendance\" button on each."
+      ]
+     ]
+    ],
+    [
+     "note",
+     "Scheduled sessions show at company level because the sessions table has no plant assignment, while needs, attendance and hours follow the plant filter."
     ]
    ]
   },
@@ -1583,11 +1921,57 @@ window.FLEX_GUIDE_EN={
   },
   "wfrep": {
    "title": "Workforce reports",
-   "tags": "workforce reports structure headcount",
+   "tags": "workforce reports structure headcount hires leavers service age retirement candidates offers",
    "blocks": [
     [
      "p",
-     "A set of ready reports on workforce data that you export to Excel."
+     "A library of reports that export print-ready Excel files: a title, coloured summary boxes, a table with status colours and breakdown sheets. You must load the Workforce file first."
+    ],
+    [
+     "kv",
+     [
+      [
+       "Employees",
+       "New hires, leavers, headcount on a date, length of service, age and retirement, qualifications, and each employee's direct manager."
+      ],
+      [
+       "Recruitment",
+       "Open requisitions, candidate pipeline, recruitment funnel and offers."
+      ],
+      [
+       "Onboarding",
+       "Upcoming joiners and the Orientation status."
+      ]
+     ]
+    ],
+    [
+     "kv",
+     [
+      [
+       "Plant and departments",
+       "All plants or one plant, and chosen departments (empty = all)."
+      ],
+      [
+       "Contract / probation / joining days",
+       "The number of days for contract, probation and joiner alerts."
+      ],
+      [
+       "Orientation and papers months",
+       "Settings specific to the orientation and papers reports (0 = all)."
+      ],
+      [
+       "Period",
+       "This month, last month, this year, last year, or specific dates, plus \"count on a date\"."
+      ]
+     ]
+    ],
+    [
+     "steps",
+     [
+      "Choose the plant, the departments and the period.",
+      "Run the report you want.",
+      "Open the exported Excel file."
+     ]
     ]
    ]
   },
@@ -1643,21 +2027,59 @@ window.FLEX_GUIDE_EN={
   },
   "hrsync": {
    "title": "Push portal data",
-   "tags": "push portal data Push Portal Data sync sheet employees leave attendance payroll performance",
+   "tags": "push portal data Push Portal Data sync sheet employees leave attendance payroll performance Excel package",
    "blocks": [
     [
      "p",
-     "Updates the employee portal data (employees, leaves, attendance, payroll, performance…) from the program files that are loaded. After HR pushes the month the employee sees his payslip, and performance appears with the \"Last data update\"."
+     "Updates the employee portal data (employees, leaves, attendance, payroll, performance…) from the program files. After HR pushes the month the employee sees his payslip, and performance shows with the \"Last update\"."
+    ],
+    [
+     "kv",
+     [
+      [
+       "Export portal package (Excel)",
+       "A file with the same data for manual import into the sheet or for review."
+      ],
+      [
+       "Direct push",
+       "For the admin only, and it uses the same sign-in as the \"HR approvals\" page. If you are not signed in click \"Go to HR approvals\", sign in and come back."
+      ]
+     ]
+    ],
+    [
+     "steps",
+     [
+      "Load the required files (Workforce, attendance, payroll and performance).",
+      "Sign in from \"HR approvals\" if the direct push is needed.",
+      "Push the data or export the package."
+     ]
+    ],
+    [
+     "warn",
+     "The direct push is for the admin only."
     ]
    ]
   },
   "hrros": {
    "title": "Monthly work schedules",
-   "tags": "monthly shift schedules approval apply",
+   "tags": "monthly shift schedules approval apply rejection note period plan adjust",
    "blocks": [
     [
      "p",
-     "The shift schedules managers send from the portal. You can open a schedule and approve or reject (rejection requires a note), and \"Load approved schedules and apply them\" to attendance, or \"Cancel apply\"."
+     "The shift schedules managers send from the portal for their team. The manager plans the period schedule for his team (planning) or adjusts days in the approved schedule until the period close date, and both go to HR."
+    ],
+    [
+     "list",
+     [
+      "Open the schedule and review it.",
+      "Approve or reject; rejection requires a note.",
+      "\"Load approved schedules and apply them\" applies them to attendance, and \"Cancel apply\" reverts them.",
+      "If an adjustment is rejected the approved schedule stays as it was."
+     ]
+    ],
+    [
+     "note",
+     "Shifts must be uploaded to the portal (from \"Push portal data\") so the manager can choose from them."
     ]
    ]
   },
@@ -1685,11 +2107,32 @@ window.FLEX_GUIDE_EN={
   },
   "hrgr": {
    "title": "Greetings and occasions",
-   "tags": "greetings birthdays occasions card message",
+   "tags": "greetings birthdays occasions card message preview image seen",
    "blocks": [
     [
      "p",
-     "Occasion and greeting messages shown to employees in the portal: a message/occasion, birthday greetings and a colleague greeting card. It has a preview, an image and an English version of the message if the employee's portal is in English."
+     "Greeting messages shown to the employee as a full-screen message when he first opens the portal, once only: for an occasion on a day and time you choose, or for each employee's birthday automatically."
+    ],
+    [
+     "kv",
+     [
+      [
+       "Create buttons",
+       "\"+ Message / occasion\", \"+ Birthday greeting\" (every year at a set hour for all employees) and \"+ Colleague greeting card\" (a fixed card that employees send to each other)."
+      ],
+      [
+       "The table",
+       "The message, type (message / birthday / colleague card), status, schedule, audience and how many employees saw it. Each row has edit, pause or resume, and delete."
+      ],
+      [
+       "Upcoming birthdays",
+       "A list of those coming up with code and department, and a warning for employees with no birth date (missing or wrong national ID) who will not get the greeting."
+      ]
+     ]
+    ],
+    [
+     "note",
+     "A message can be in Arabic with an English version if the employee's portal is in English."
     ]
    ]
   },
@@ -1745,11 +2188,44 @@ window.FLEX_GUIDE_EN={
   },
   "hrgarn": {
    "title": "Judicial deductions and debts",
-   "tags": "judicial deductions garnishment alimony debt deduction",
+   "tags": "judicial deductions garnishment alimony debt deduction court case percentage amount limits",
    "blocks": [
     [
      "p",
-     "Record judicial deductions and debts: the employee, type, deduction method, value (amount or percentage), from month to month (optional), and save the limits."
+     "Record the alimony and debts deducted from an employee's pay."
+    ],
+    [
+     "kv",
+     [
+      [
+       "Fields",
+       "The employee, type (alimony or debt), deduction method (fixed monthly amount or % of pay), value, from month, to month (optional), total amount (optional for a fixed amount), judgment or case number, beneficiary and a note."
+      ],
+      [
+       "The table",
+       "Code, name, type, value, period, total, remaining, current month, reference and status (active / closed)."
+      ],
+      [
+       "Actions on a record",
+       "Edit, close, and reopen."
+      ],
+      [
+       "Maximum limits",
+       "The maximum share of pay for alimony, for debts and for both together, then \"Save limits\"."
+      ]
+     ]
+    ],
+    [
+     "steps",
+     [
+      "Click add alimony or debt, and choose the employee.",
+      "Choose the type and deduction method and enter the value, period and reference.",
+      "Save, and review the record in the table."
+     ]
+    ],
+    [
+     "note",
+     "The maximum limits are saved with \"Save limits\" and applied to the records."
     ]
    ]
   },
@@ -1920,11 +2396,30 @@ window.FLEX_GUIDE_EN={
   },
   "masterdata": {
    "title": "Master data",
-   "tags": "master data lists departments positions",
+   "tags": "master data lists values add edit delete export reload",
    "blocks": [
     [
      "p",
-     "Manage the master data on which the rest of the screens are built."
+     "One place to manage the value lists that appear in the dropdowns on the other screens. Each list has a name and holds its items."
+    ],
+    [
+     "list",
+     [
+      "The lists include: departments, sections, units, positions, grades, employee status and classification, contract type, plants, cost centers, shifts, leave types, separation reasons, recruitment sources, candidate statuses, qualifications, majors, universities, training (type, category, method, status, priority), performance rating, competencies, KPIs, payment methods, nationality, absence type, disciplinary action and more.",
+      "Each list has buttons: add an item, edit, delete, toggle an item, export, and reload from the source."
+     ]
+    ],
+    [
+     "steps",
+     [
+      "Open the list you need.",
+      "Add a new item or edit an existing name.",
+      "If you delete an item make sure it is not used in records."
+     ]
+    ],
+    [
+     "warn",
+     "Changing an existing value can affect the screens that depend on it."
     ]
    ]
   },
@@ -1962,21 +2457,62 @@ window.FLEX_GUIDE_EN={
   },
   "sysaudit": {
    "title": "System audit",
-   "tags": "audit check storage source files data model",
+   "tags": "audit check storage source files data model backup export report",
    "blocks": [
     [
      "p",
-     "Safe local checks: \"Run local checks\" tests writing, reading and deleting a temporary key and compares the loaded model with the saved one, without changing your data. It has the status of source files, required manual tests and an export of the audit report."
+     "Checks the state of local storage and the basic data sources. It does not change Excel files, and it does not test every button in the system; testing Excel writing remains manual on a test copy."
+    ],
+    [
+     "kv",
+     [
+      [
+       "Source files status",
+       "For each module (Workforce, Attendance, Payroll, Performance Management) whether it is loaded, the file name, and whether the model exists."
+      ],
+      [
+       "Data model",
+       "Whether a saved model exists, the storage keys found, their approximate size, and employee photos."
+      ],
+      [
+       "Run local checks",
+       "Tests writing, reading and deleting a temporary key and compares the loaded model with the saved one, the backup state before saving to Excel, and the backup folder."
+      ],
+      [
+       "Export audit report",
+       "Produces the result of the last check with the file status."
+      ],
+      [
+       "Required manual tests",
+       "A list of tests you do yourself: confirming the data persists after reopening the page, that loading a file does not wipe other sections, testing the Excel write on a test copy, and restoring the backup."
+      ]
+     ]
+    ],
+    [
+     "note",
+     "Results show as pass / warning / fail."
     ]
    ]
   },
   "files": {
    "title": "Settings and sources",
-   "tags": "settings sources files Workforce Time Management Performance Payroll choose file Service version",
+   "tags": "settings sources files Workforce Time Management Performance Payroll choose file Service version system",
    "blocks": [
     [
      "p",
-     "Here you choose the source files and see the status of each file, and the service link settings. The \"Service version\" number shows the version of the backend the page is connected to."
+     "Here you choose the source files, see the state of each one and the service link settings. The \"Service version\" number shows the version of the backend (Code.gs) the page is connected to, compared with the expected version."
+    ],
+    [
+     "steps",
+     [
+      "Choose each file from its button (Workforce, Attendance, Performance, Payroll).",
+      "Review the load state next to each file.",
+      "If a message says the backend is out of date, publish the new Code.gs."
+     ]
+    ],
+    [
+     "note",
+     "You must choose again if the browser was closed or the page was reloaded."
     ]
    ]
   },
@@ -2029,11 +2565,36 @@ window.FLEX_GUIDE_EN={
   },
   "trash": {
    "title": "Recycle bin",
-   "tags": "recycle bin restore permanent delete",
+   "tags": "recycle bin restore permanent delete empty search type",
    "blocks": [
     [
      "p",
-     "Anything deleted from the program goes to the bin. \"Restore\" brings it back, and \"Delete permanently\" or \"Empty bin\" removes it for good (both need the delete permission)."
+     "Anything deleted from the program goes here and stays until you restore it or delete it for good."
+    ],
+    [
+     "kv",
+     [
+      [
+       "Search and type",
+       "Type a word and choose the item type (all or a specific type)."
+      ],
+      [
+       "The table",
+       "The item and the date and time it was deleted."
+      ],
+      [
+       "Restore",
+       "Puts the item back in its place."
+      ],
+      [
+       "Delete permanently / Empty bin",
+       "Removes the item or the whole bin for good, and needs the delete permission."
+      ]
+     ]
+    ],
+    [
+     "warn",
+     "Permanent deletion cannot be undone."
     ]
    ]
   },
@@ -2079,7 +2640,15 @@ window.FLEX_GUIDE_EN={
    "blocks": [
     [
      "p",
-     "The start page has a welcome with your name, shortcuts to services, your day, the calendar, and the clock-in/clock-out button from your phone (if enabled for you)."
+     "The first page you see after signing in. It has shortcuts to the services you have permission for, and takes you to any tab in the menu with one click."
+    ],
+    [
+     "list",
+     [
+      "If mobile clock-in is enabled for you, the clock-in and clock-out button appears.",
+      "Notifications appear from the notifications icon at the top of the page.",
+      "You can switch the language between Arabic and English from the top of the page."
+     ]
     ]
    ]
   },
@@ -2182,51 +2751,128 @@ window.FLEX_GUIDE_EN={
   },
   "p-mine": {
    "title": "My requests",
-   "tags": "my requests follow status withdraw reply decision",
+   "tags": "my requests follow status withdraw reply decision stages note edit",
    "blocks": [
     [
      "p",
-     "All your requests and the status of each: with the manager, with HR, approved, rejected, or withdrawn. You receive a notification of the decision. A request that has no decision yet can be edited or withdrawn."
+     "All the requests you submitted, and each request has a stages bar that shows where it is: with the manager, with HR, then approved, rejected or withdrawn."
+    ],
+    [
+     "kv",
+     [
+      [
+       "Stages bar",
+       "The current stage is highlighted, and stages already passed show as complete."
+      ],
+      [
+       "Request history",
+       "The sequence of events: submitted, approved, rejected, edited, withdrawn, asked to withdraw, and notes written on it, with the name of who did the action."
+      ],
+      [
+       "Available actions",
+       "Edit or withdraw the request if there is no decision yet."
+      ]
+     ]
+    ],
+    [
+     "note",
+     "You receive a notification when someone decides on your request."
     ]
    ]
   },
   "p-salary": {
    "title": "Payslip",
-   "tags": "payslip salary month",
+   "tags": "payslip salary pay month print",
    "blocks": [
     [
      "p",
-     "You see the month's payslip once HR uploads it. Only you can see your pay."
+     "Shows every pay month HR uploaded for you. A month appears once HR uploads it, and only you can see your pay."
+    ],
+    [
+     "steps",
+     [
+      "Open the \"Payslip\" tab.",
+      "Choose the month from the list and the payslip appears with its details.",
+      "Print it if needed."
+     ]
+    ],
+    [
+     "note",
+     "If the list is empty no pay has been recorded for you yet; contact HR."
     ]
    ]
   },
   "p-loan": {
    "title": "Loans",
-   "tags": "loans installment loan request",
+   "tags": "loans loan installment request limits maximum schedule withdraw",
    "blocks": [
     [
      "p",
-     "The Loans tab appears if the service is enabled for you. You submit a loan request and follow its status and installments."
+     "The Loans tab appears only if the service is enabled for you. If it is not available the message \"Loans are not available at the moment\" appears."
+    ],
+    [
+     "steps",
+     [
+      "Read the limits shown: the maximum amount and the maximum number of installments, and that the installment must not exceed a share of your pay if one is set.",
+      "Enter the loan amount and the number of monthly installments (the approximate installment shows, with a warning if the amount is above the limit).",
+      "Write the reason and click \"Submit request\"."
+     ]
+    ],
+    [
+     "kv",
+     [
+      [
+       "Loan list",
+       "For each loan the amount, number of installments and status."
+      ],
+      [
+       "Approved loans",
+       "Show the paid and remaining amounts and the month-by-month installment schedule (and the settlement if it happened)."
+      ],
+      [
+       "Withdraw",
+       "You can withdraw a request that has no decision yet."
+      ]
+     ]
+    ],
+    [
+     "note",
+     "If you have no loans yet it shows \"No loans yet\"."
     ]
    ]
   },
   "p-docs": {
    "title": "My documents",
-   "tags": "documents your file with HR",
+   "tags": "documents your file with HR images missing",
    "blocks": [
     [
      "p",
-     "These documents come from your file with HR. If a document is missing or wrong, contact HR."
+     "The documents kept in your file with HR, and only you can see them. If there are no documents a message says your file on the system is still empty."
+    ],
+    [
+     "list",
+     [
+      "If a document is missing or wrong, ask HR to correct it.",
+      "Documents are view-only; they are not edited from the portal."
+     ]
     ]
    ]
   },
   "p-cal": {
    "title": "Calendar",
-   "tags": "calendar leave occasions team",
+   "tags": "calendar leave occasions team month",
    "blocks": [
     [
      "p",
-     "Your personal calendar, and for managers \"My team calendar\" which shows team leaves."
+     "Your personal calendar shows your events month by month; move with the previous and next month arrows, and you can switch the view style. If you are a manager you can open your team's calendar."
+    ],
+    [
+     "list",
+     [
+      "The \"My calendar\" tab for your events and the \"My team\" tab for managers.",
+      "If there are no events yet it shows \"Nothing yet\".",
+      "The calendar is shown to its owner only."
+     ]
     ]
    ]
   },
@@ -2246,11 +2892,18 @@ window.FLEX_GUIDE_EN={
   },
   "p-sv": {
    "title": "Surveys and tests",
-   "tags": "surveys poll test results",
+   "tags": "surveys poll test results answer",
    "blocks": [
     [
      "p",
-     "The surveys, polls and tests HR sent you; answer them. Your results are in \"Survey and test results\"."
+     "The surveys, opinion polls and tests HR sent you appear on the page, and you answer them from the same place."
+    ],
+    [
+     "list",
+     [
+      "Under the list is a \"Survey and test results\" section that shows your results.",
+      "HR creates and manages surveys from the program."
+     ]
     ]
    ]
   },
@@ -2308,11 +2961,32 @@ window.FLEX_GUIDE_EN={
   },
   "p-team": {
    "title": "Team requests and approval",
-   "tags": "manager approval team requests approve reject",
+   "tags": "manager approval team requests approve reject team KPIs delegation",
    "blocks": [
     [
      "p",
-     "The \"Team requests\" tab has \"For approval (from my team)\": requests your team submitted that await your decision. Approve or reject; after your approval the request goes to HR."
+     "The \"Team requests\" tab is for the manager and has:"
+    ],
+    [
+     "kv",
+     [
+      [
+       "To approve (from my team)",
+       "Requests your team submitted that await your decision. Approve or reject; after your approval the request goes to HR."
+      ],
+      [
+       "Delegation",
+       "Delegate someone to approve on your behalf (explained in the \"Delegation\" article)."
+      ],
+      [
+       "Team performance indicators",
+       "The indicators, weights and target of each member."
+      ],
+      [
+       "Team KPI readings",
+       "Entering indicator results (explained in the team KPIs and readings article)."
+      ]
+     ]
     ]
    ]
   },
@@ -2332,11 +3006,28 @@ window.FLEX_GUIDE_EN={
   },
   "p-staff": {
    "title": "My team",
-   "tags": "my team message to my team team members",
+   "tags": "my team view employee data no salary message to my team members",
    "blocks": [
     [
      "p",
-     "The list of your direct team. You can open the file of any member (read-only), and send a \"Message to my team\": choose the recipients, write the title and message and press send."
+     "A tab for managers that shows your direct team. Tap an employee's name to see his data for viewing only, without the pay."
+    ],
+    [
+     "kv",
+     [
+      [
+       "Team list",
+       "The names of team members; tapping a name opens his data."
+      ],
+      [
+       "Message to my team",
+       "Choose the recipients, write the title and message, and press send."
+      ]
+     ]
+    ],
+    [
+     "note",
+     "Viewing is read-only and you cannot edit an employee's data."
     ]
    ]
   },
@@ -2403,11 +3094,45 @@ window.FLEX_GUIDE_EN={
   },
   "p-roster": {
    "title": "Shift schedule and daily attendance",
-   "tags": "shift schedule shifts daily attendance team",
+   "tags": "shift schedule shifts planning adjust period approval daily attendance team",
    "blocks": [
     [
      "p",
-     "\"My shift schedule\" and \"My team's monthly shift schedule\", and the \"Daily attendance\" tab to follow your team's attendance."
+     "\"My shift schedule\": your approved work schedule, and if there is no approved schedule a message says so. \"My team's monthly shift schedule\": for the manager to plan and adjust his team's schedule."
+    ],
+    [
+     "steps",
+     [
+      "Choose the period from the list; next to each period it says \"plan until date\", \"changes until date\" or \"view only\".",
+      "Choose the shift and the days (no days chosen = all days), and tick the employees from the box next to the name.",
+      "Click \"Apply to the ticked employees\", or \"Repeat the first week over the period\", or \"Copy the previous period\" (in planning).",
+      "Write a note and send the schedule to HR."
+     ]
+    ],
+    [
+     "kv",
+     [
+      [
+       "Planning",
+       "Make the period schedule and send it to HR before the set date. After HR approves, each employee sees his schedule."
+      ],
+      [
+       "Adjusting",
+       "Change days in the approved schedule per actual operation until the close date. The change goes to HR, and if rejected the approved schedule stays."
+      ],
+      [
+       "View only",
+       "The period is closed."
+      ]
+     ]
+    ],
+    [
+     "warn",
+     "If the shifts do not appear, ask HR to push the portal data with the attendance file."
+    ],
+    [
+     "p",
+     "The \"Daily attendance\" tab shows your team's attendance."
     ]
    ]
   },
@@ -2436,11 +3161,23 @@ window.FLEX_GUIDE_EN={
   },
   "p-perm": {
    "title": "Approval permissions",
-   "tags": "approval permissions request types departments classification",
+   "tags": "approval permissions request types departments classification Local Expat save clear",
    "blocks": [
     [
      "p",
-     "For the admin only: choose who approves HR requests, and on which request types, departments and employee classification (Local / Expat), then \"Save permission\". \"Clear\" removes the permission."
+     "For the admin only: choose who approves HR requests, and on which request types and departments."
+    ],
+    [
+     "steps",
+     [
+      "Type the employee code or name.",
+      "Choose the request types, departments and employee classification (Local / Expat).",
+      "Click \"Save permission\". \"Clear\" removes the permission."
+     ]
+    ],
+    [
+     "note",
+     "That person sees in \"HR approvals\" only the requests within his permission scope."
     ]
    ]
   }
