@@ -333,6 +333,8 @@ h2{margin:0 0 4px;font-size:21px;color:var(--brand)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
 .kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;border-top:4px solid var(--brand2);box-shadow:var(--shadow)}
 .kpi .l{font-size:12px;color:var(--muted)}
+.kpi.kfl{cursor:pointer;transition:box-shadow .15s,transform .15s}.kpi.kfl:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(15,40,80,.15)}.kpi.kfl.on{outline:2px solid var(--brand2);background:#f2f7ff}.kpi .kfb{font-size:12px;font-weight:700;color:var(--brand2);margin-top:3px}
+.kfbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:8px 0;padding:8px 12px;border:1px solid var(--brand2);border-radius:10px;background:#f2f7ff;font-size:13px}
 .kpi .v{font-size:28px;font-weight:700;line-height:1.2;margin-top:2px}
 .kpi .s{font-size:12px;color:var(--muted);margin-top:2px}
 .kpi.crit{border-top-color:var(--crit)}.kpi.crit .v{color:var(--crit)}
@@ -1797,7 +1799,19 @@ var PMX_ENGINE=(function(){
 })();
 /* ================= V225: Performance Center (PMX) - no-KPI employee alerts (built on V224) ================= */
 /* ================= V224: Performance Center (PMX) - the Performance Management workbook inside the page: entries, control, reports + no-KPI alerts ================= */
-var PMX={d:null,out:null,file:null,tab:'overview',sel:'',q:'',dept:'',plant:'',rating:'',appr:'',dirty:{},busy:'',msg:'',msgT:'',err:'',idx:null};
+var PMX={d:null,out:null,file:null,tab:'overview',sel:'',q:'',dept:'',plant:'',rating:'',appr:'',dirty:{},busy:'',msg:'',msgT:'',err:'',idx:null,cf:'',cfm:0,ctl:'',tnaF:''};
+/* status filter of the Performance Center cards: PMX.cf = goal | q0..q3 | comp | appr, PMX.cfm = 1 (complete / yes) or 2 (incomplete / no) */
+function pmxCfClick(k){if(!k){PMX.cf='';PMX.cfm=0;return}if(PMX.cf!==k){PMX.cf=k;PMX.cfm=1}else if(PMX.cfm===1)PMX.cfm=2;else{PMX.cf='';PMX.cfm=0}}
+function pmxCfSt(k){return PMX.cf===k?PMX.cfm:0}
+function pmxEmpQ(code,q){var n=0,t=0;((PMX.idx&&PMX.idx.kpi[code])||[]).forEach(function(i){var k=PMX.d.kpis[i];if(k.select==='Yes'&&k.freq!=='Annual'){t++;if(k.act[q]!==''&&k.act[q]!=null)n++}});return t?(n===t?1:2):0}
+function pmxCfState(e){var k=PMX.cf;if(!k)return 1;
+  if(k==='goal')return e.goal==='OK'?1:2;
+  if(/^q[0-3]$/.test(k))return pmxEmpQ(e.code,+k.charAt(1));
+  if(k==='comp')return e.compTotal>0?(e.compRated>=e.compTotal?1:2):0;
+  if(k==='appr')return e.approval==='Approved'?1:2;return 1}
+function pmxCfOk(e){return !PMX.cf||pmxCfState(e)===PMX.cfm}
+function pmxCfLabel(){var k=PMX.cf;if(!k)return '';var nm={goal:L('تحديد الأهداف','Goal setting'),comp:L('تقييم الكفاءات','Competencies rated'),appr:L('الاعتماد','Approved')}[k]||('Q'+(+k.charAt(1)+1)+' '+L('نتائج','actuals'));
+  var st=k==='appr'?(PMX.cfm===1?L('معتمد','Approved'):L('غير معتمد','Not approved')):(PMX.cfm===1?L('مكتمل','Complete'):L('ناقص','Incomplete'));return nm+' \u2013 '+st}
 /* ---------- screens ---------- */
 var PMX_RATING_TONE={'Outstanding':'blue','Excellent':'green','Very Good':'green','Good':'amber','Acceptable':'orange','Critical':'red'};
 document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closest?ev.target.closest('[data-act^="pmx-"]'):null;if(!t||t.disabled)return;var a=t.getAttribute('data-act');
@@ -1808,7 +1822,11 @@ document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closes
   else if(a==='pmx-approve'){pmxApprove(PMX.sel)}else if(a==='pmx-reopen'){pmxReopen(PMX.sel)}
   else if(a==='pmx-qclose'){pmxQuarter(+t.getAttribute('data-q'),true)}else if(a==='pmx-qopen'){pmxQuarter(+t.getAttribute('data-q'),false)}
   else if(a==='pmx-export'){pmxExport(t.getAttribute('data-k'))}
-  else if(a==='pmx-clearflt'){PMX.q=PMX.dept=PMX.plant=PMX.rating=PMX.appr='';render()}
+  else if(a==='pmx-clearflt'){PMX.q=PMX.dept=PMX.plant=PMX.rating=PMX.appr='';PMX.cf='';PMX.cfm=0;render()}
+  else if(a==='pmx-cf'){pmxCfClick(t.getAttribute('data-k')||'');render()}
+  else if(a==='pmx-t-appr'){PMX.tab='appr';render()}
+  else if(a==='pmx-ctl'){PMX.ctl=PMX.ctl===t.getAttribute('data-k')?'':(t.getAttribute('data-k')||'');render()}
+  else if(a==='pmx-tnaf'){PMX.tnaF=PMX.tnaF===t.getAttribute('data-k')?'':(t.getAttribute('data-k')||'');render()}
   else if(a==='pmx-go-train'){STATE.view='train';render()}
   else if(a==='pmx-sync-pick'){var wfInput=document.getElementById('pmxWfFile');if(wfInput){wfInput.value='';wfInput.click()}}
   else if(a==='pmx-sync-preview'){PMX.sync=pmxSyncPlan();PMX.err='';PMX.msg='';render()}
@@ -2711,7 +2729,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_211226n';
+var HRA_CODE_EXPECTED='Flex-HRMIS_211226o';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z])$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -18995,9 +19013,10 @@ function vPmx(){var h='<h2>'+L('مركز الأداء','Performance Center')+'</
   return h+({overview:pmxOverview,appr:pmxAppraisals,emp:pmxEmployee,control:pmxControl,tna:pmxTna}[PMX.tab]||pmxOverview)()}
 function pmxOverview(){var E=pmxVisibleEmpList(),n=E.length,ok=E.filter(function(e){return e.goal==='OK'}).length,fin=E.filter(function(e){return typeof e.final==='number'}),appr=E.filter(function(e){return e.approval==='Approved'}).length;
   var avg=fin.length?fin.reduce(function(s,e){return s+e.final},0)/fin.length:null,rt=0,rtT=0;E.forEach(function(e){rt+=e.compRated;rtT+=e.compTotal});
-  var h='<div class="kpis">'+kpi(L('الموظفون','Employees'),n.toLocaleString('en-US'))+kpi(L('تحديد الأهداف مكتمل','Goal setting complete'),pmxPct(n?ok/n:null,0),ok+' / '+n,ok<n?'warn':'ok');
-  for(var q=0;q<4;q++){var c=pmxQComplete(q);h+=kpi('Q'+(q+1)+' '+L('نتائج','actuals'),pmxPct(c.t?c.n/c.t:null,0),c.n.toLocaleString('en-US')+' / '+c.t.toLocaleString('en-US')+(pmxQClosed(q)?' \u00b7 '+L('مقفول','closed'):''),pmxQClosed(q)?'ok':'')}
-  h+=kpi(L('تقييم الكفاءات','Competencies rated'),pmxPct(rtT?rt/rtT:null,0),rt.toLocaleString('en-US')+' / '+rtT.toLocaleString('en-US'))+kpi(L('متوسط الدرجة النهائية','Average final score'),pmxPct(avg),fin.length+' '+L('تقييم محسوب','calculated'))+kpi(L('تقييمات معتمدة','Approved'),appr.toLocaleString('en-US'),'/ '+n)+'</div>';
+  var h='<div class="kpis">'+kpi(L('الموظفون','Employees'),n.toLocaleString('en-US'),'','',{act:'pmx-cf',k:'',st:0})+kpi(L('تحديد الأهداف مكتمل','Goal setting complete'),pmxPct(n?ok/n:null,0),ok+' / '+n,ok<n?'warn':'ok',{act:'pmx-cf',k:'goal',st:pmxCfSt('goal')});
+  for(var q=0;q<4;q++){var c=pmxQComplete(q);h+=kpi('Q'+(q+1)+' '+L('نتائج','actuals'),pmxPct(c.t?c.n/c.t:null,0),c.n.toLocaleString('en-US')+' / '+c.t.toLocaleString('en-US')+(pmxQClosed(q)?' \u00b7 '+L('مقفول','closed'):''),pmxQClosed(q)?'ok':'',{act:'pmx-cf',k:'q'+q,st:pmxCfSt('q'+q)})}
+  h+=kpi(L('تقييم الكفاءات','Competencies rated'),pmxPct(rtT?rt/rtT:null,0),rt.toLocaleString('en-US')+' / '+rtT.toLocaleString('en-US'),'','',{act:'pmx-cf',k:'comp',st:pmxCfSt('comp')})+kpi(L('متوسط الدرجة النهائية','Average final score'),pmxPct(avg),fin.length+' '+L('تقييم محسوب','calculated'))+kpi(L('تقييمات معتمدة','Approved'),appr.toLocaleString('en-US'),'/ '+n,'',{act:'pmx-cf',k:'appr',st:pmxCfSt('appr'),lab:[L('معتمد','Approved'),L('غير معتمد','Not approved')]})+'</div>';
+  if(PMX.cf){E=E.filter(pmxCfOk);fin=E.filter(function(e){return typeof e.final==='number'});h+=kfBar(pmxCfLabel()+' \u00b7 '+E.length.toLocaleString('en-US')+' '+L('موظف','employees'),'pmx-cf')+'<div><button class="mini ebtn" data-act="pmx-t-appr">'+L('عرض الموظفين في Appraisals','Show the employees in Appraisals')+'</button></div>'}
   var dist={};E.forEach(function(e){if(e.rating)dist[e.rating]=(dist[e.rating]||0)+1});
   var order=PMX.d.settings.bands.map(function(b){return b.rating}).reverse();
   h+='<div class="row"><section class="card wide"><h3>'+L('توزيع التقديرات','Rating distribution')+'</h3>'+(fin.length?bars(order.filter(function(r){return dist[r]}).map(function(r){return [r,dist[r]]}),{color:'var(--pms)'}):'<div class="sub">'+L('لا توجد درجات نهائية بعد: أدخل نتائج المؤشرات وتقييمات الكفاءات.','No final scores yet: enter the KPI actuals and the competency ratings.')+'</div>')+'</section></div>';
@@ -19005,7 +19024,7 @@ function pmxOverview(){var E=pmxVisibleEmpList(),n=E.length,ok=E.filter(function
   var rows=Object.keys(by).sort().map(function(d){var x=by[d];return [esc(d),x.n,x.ok,x.fin,x.fin?pmxPct(x.sum/x.fin):'\u2014',x.appr]});
   h+='<h3 class="dh">'+L('حسب الإدارة','By department')+'</h3>'+pmxTbl([L('الإدارة','Department'),L('الموظفون','Employees'),L('الأهداف مكتملة','Goals complete'),L('بدرجة نهائية','With final score'),L('متوسط الدرجة','Average score'),L('معتمد','Approved')],rows,[1,2,3,4,5]);
   h+='<div><button class="mini ebtn" data-act="pmx-export" data-k="results">'+L('تصدير نتائج التقييم Excel','Export appraisal results (Excel)')+'</button></div>';return h}
-function pmxFiltered(){var q=PMX.q.toLowerCase();return pmxEmpList().filter(function(e){return (!q||(e.code+' '+e.name+' '+e.dept+' '+e.position).toLowerCase().indexOf(q)>=0)&&(!PMX.dept||e.dept===PMX.dept)&&(!PMX.plant||mpPlantIsCode(e.code,PMX.plant))&&(!PMX.rating||e.rating===PMX.rating)&&(!PMX.appr||e.approval===PMX.appr)})}
+function pmxFiltered(){var q=PMX.q.toLowerCase();return pmxEmpList().filter(function(e){return (!q||(e.code+' '+e.name+' '+e.dept+' '+e.position).toLowerCase().indexOf(q)>=0)&&(!PMX.dept||e.dept===PMX.dept)&&(!PMX.plant||mpPlantIsCode(e.code,PMX.plant))&&(!PMX.rating||e.rating===PMX.rating)&&(!PMX.appr||e.approval===PMX.appr)&&pmxCfOk(e)})}
 function pmxSelect(id,f,val,opts,all){return '<label class="fld"><span>'+esc(all)+'</span><select class="pmx-flt" data-f="'+f+'" id="'+id+'"><option value="">'+esc(L('الكل','All'))+'</option>'+opts.map(function(o){return '<option'+(val===o?' selected':'')+'>'+esc(o)+'</option>'}).join('')+'</select></label>'}
 function pmxPlantOptions(){var c=mpConfig();return (c&&c.plants||[]).map(function(p){return p.id}).filter(Boolean)}
 function pmxPlantBar(){var opts=pmxPlantOptions();return '<div class="frm" style="margin:10px 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b>'+L('تصفية حسب المصنع','Filter by plant')+'</b>'+mpPlantFldHtml('pmxGlobalPlant',PMX.plant||'',{style:'min-width:220px',allValue:'',attrs:' class="pmx-flt" data-f="plant"'})+'</div></div>'}
@@ -19015,6 +19034,7 @@ function pmxTrainingPlantModel(p){var codes={};(p.emps||[]).forEach(function(e){
 function pmxAppraisals(){return pmxFormPanel()+pmxAppraisals0()}
 function pmxAppraisals0(){var all=pmxEmpList(),depts=Object.keys(all.reduce(function(a,e){if(e.dept)a[e.dept]=1;return a},{})).sort(),plantCfg=mpConfig(),plants=(plantCfg.plants||[]).map(function(p){return p.id}).filter(Boolean),list=pmxFiltered();
   var h='<div class="frm"><label class="fld"><span>'+L('بحث (كود، اسم، إدارة، وظيفة)','Search (code, name, department, position)')+'</span><input class="pmx-flt" data-f="q" id="pmxQ" value="'+esc(PMX.q)+'"></label>'+pmxSelect('pmxDept','dept',PMX.dept,depts,L('الإدارة','Department'))+pmxSelect('pmxRating','rating',PMX.rating,PMX.d.settings.bands.map(function(b){return b.rating}).reverse(),L('التقدير','Rating'))+pmxSelect('pmxAppr','appr',PMX.appr,['Draft','Approved','Reopened'],L('الاعتماد','Approval'))+'<button class="mini" data-act="pmx-clearflt" style="align-self:end">'+L('مسح الفلاتر','Clear filters')+'</button></div>';
+  if(PMX.cf)h+=kfBar(pmxCfLabel(),'pmx-cf');
   h+='<div class="tmx-t">'+list.length.toLocaleString('en-US')+' / '+all.length.toLocaleString('en-US')+'</div>';
   var rows=list.map(function(e){return ['<button class="mini" data-act="pmx-open" data-c="'+esc(e.code)+'">'+esc(e.code)+'</button>',esc(e.name),esc(e.dept),esc(e.grade),esc(e.group),e.nSel,pmxChip(e.goal==='OK'?'OK':e.goal,e.goal==='OK'?'green':'red'),pmxPct(e.annual),pmxPct(e.comp),'<b>'+pmxPct(e.final)+'</b>',pmxChip(e.rating,PMX_RATING_TONE[e.rating]||'neutral'),esc(e.outcome),pmxChip(e.approval,e.approval==='Approved'?'green':(e.approval==='Reopened'?'amber':'neutral')),'<button class="mini" data-act="pmx-form" data-c="'+esc(e.code)+'">'+L('النموذج','Form')+'</button>']});
   return h+pmxTbl([L('كود','Code'),L('الاسم','Name'),L('الإدارة','Department'),L('الدرجة','Grade'),L('المجموعة','Group'),'# KPI',L('الأهداف','Goal setting'),L('المؤشرات سنوي','Annual KPI'),L('الكفاءات','Competency'),L('النهائي','Final'),L('التقدير','Rating'),L('النتيجة','Outcome'),L('الاعتماد','Approval'),L('النموذج','Form')],rows,[5,7,8,9])+'<div><button class="mini ebtn" data-act="pmx-export" data-k="results">'+L('تصدير Excel','Export Excel')+'</button> <button class="mini" data-act="pmx-print-list">'+L('طباعة نماذج القايمة','Print the forms of this list')+' ('+list.length+')</button></div>'}
@@ -19041,14 +19061,17 @@ function pmxControl(){var S=PMX.d.settings,h='<h3 class="dh">'+L('أرباع ا�
   var rows=S.quarters.map(function(q,i){var c=pmxQComplete(i),closed=q.status==='Closed';return ['Q'+(i+1),esc(pmxTxt(q.period)),esc(pmxTxt(q.due)),pmxChip(q.status,closed?'gray':'green'),c.n.toLocaleString('en-US')+' / '+c.t.toLocaleString('en-US'),pmxBlanks(i).toLocaleString('en-US'),closed?'<button class="mini" data-act="pmx-qopen" data-q="'+i+'">'+L('إعادة فتح','Reopen')+'</button>':'<button class="mini ebtn" data-act="pmx-qclose" data-q="'+i+'">'+L('إقفال الربع','Close quarter')+'</button>']});
   h+=pmxTbl([L('الربع','Quarter'),L('الفترة','Period'),L('موعد المراجعة','Review due'),L('الحالة','Status'),L('النتائج المدخلة','Actuals entered'),L('بدون نتيجة','Empty'),''],rows,[4,5]);
   var E=pmxVisibleEmpList(),ready=E.filter(function(e){return !pmxApproveCheck(e.code)}),appr=E.filter(function(e){return e.approval==='Approved'});
-  h+='<h3 class="dh">'+L('الاعتماد','Approvals')+'</h3><div class="kpis">'+kpi(L('معتمد','Approved'),appr.length.toLocaleString('en-US'),'/ '+E.length)+kpi(L('جاهز للاعتماد','Ready to approve'),ready.length.toLocaleString('en-US'),L('الأهداف + الكفاءات + درجة نهائية','goals + competencies + final score'),ready.length?'warn':'')+'</div>';
-  if(ready.length)h+=pmxTbl([L('كود','Code'),L('الاسم','Name'),L('النهائي','Final'),L('التقدير','Rating'),''],ready.slice(0,60).map(function(e){return [esc(e.code),esc(e.name),pmxPct(e.final),pmxChip(e.rating,PMX_RATING_TONE[e.rating]||'neutral'),'<button class="mini" data-act="pmx-open" data-c="'+esc(e.code)+'">'+L('فتح','Open')+'</button>']}),[2]);
+  h+='<h3 class="dh">'+L('الاعتماد','Approvals')+'</h3><div class="kpis">'+kpi(L('معتمد','Approved'),appr.length.toLocaleString('en-US'),'/ '+E.length,'',{act:'pmx-ctl',k:'appr',st:PMX.ctl==='appr'?1:0,lab:[L('المعتمد','Approved')]})+kpi(L('جاهز للاعتماد','Ready to approve'),ready.length.toLocaleString('en-US'),L('الأهداف + الكفاءات + درجة نهائية','goals + competencies + final score'),ready.length?'warn':'',{act:'pmx-ctl',k:'ready',st:PMX.ctl==='ready'?1:0,lab:[L('الجاهز','Ready')]})+'</div>';
+  if(PMX.ctl)h+=kfBar(PMX.ctl==='appr'?L('معتمد','Approved'):L('جاهز للاعتماد','Ready to approve'),'pmx-ctl');
+  var shown=PMX.ctl==='appr'?appr:ready;
+  if(shown.length)h+=pmxTbl([L('كود','Code'),L('الاسم','Name'),L('النهائي','Final'),L('التقدير','Rating'),''],shown.slice(0,60).map(function(e){return [esc(e.code),esc(e.name),pmxPct(e.final),pmxChip(e.rating,PMX_RATING_TONE[e.rating]||'neutral'),'<button class="mini" data-act="pmx-open" data-c="'+esc(e.code)+'">'+L('فتح','Open')+'</button>']}),[2]);
   h+=pmxSyncCard()+pmxPullCard()+pmxPrintCard();
   return h+'<div class="note">'+L('إقفال الربع بيقفل نتائجه لكل الموظفين، واعتماد التقييم بيقفل بيانات الموظف. الحفظ بيكتب في الملف مباشرة.','Closing a quarter locks its actuals for everyone; approving locks the employee. Every action is written straight to the file.')+'</div>'}
 function pmxTnaRows(){var D=PMX.d,rows=[];PMX.out.kpiRows.forEach(function(r,i){if(!r.need||!pmxPlantHasCode(r.code))return;var k=D.kpis[i],e=PMX.out.emps[r.code];rows.push({code:r.code,name:e?e.name:k.name,dept:e?e.dept:k.dept,type:'KPI',item:pmxTxt(k.kpi),val:pmxPct(r.annual,0),act:''})});
   PMX.out.compRows.forEach(function(r,j){if(!r.gap||!pmxPlantHasCode(r.code))return;var c=D.comps[j],e=PMX.out.emps[r.code];rows.push({code:r.code,name:e?e.name:c.name,dept:e?e.dept:'',type:L('كفاءة','Competency'),item:pmxTxt(c.comp),val:c.rating+' \u2013 '+r.label,act:pmxTxt(c.devAction)})});return rows}
-function pmxTna(){var R=pmxTnaRows(),kn=R.filter(function(x){return x.type==='KPI'}).length;
-  var h='<div class="kpis">'+kpi(L('احتياجات من المؤشرات','From KPIs'),kn.toLocaleString('en-US'),L('تحقيق سنوي أقل من ','annual achievement below ')+pmxPct(PMX.d.settings.tna,0))+kpi(L('احتياجات من الكفاءات','From competencies'),(R.length-kn).toLocaleString('en-US'),L('تقييم ','rating up to ')+PMX.d.settings.gapRating)+'</div>';
+function pmxTna(){var R0=pmxTnaRows(),kn=R0.filter(function(x){return x.type==='KPI'}).length,R=PMX.tnaF?R0.filter(function(x){return (x.type==='KPI')===(PMX.tnaF==='kpi')}):R0;
+  var h='<div class="kpis">'+kpi(L('احتياجات من المؤشرات','From KPIs'),kn.toLocaleString('en-US'),L('تحقيق سنوي أقل من ','annual achievement below ')+pmxPct(PMX.d.settings.tna,0),'',{act:'pmx-tnaf',k:'kpi',st:PMX.tnaF==='kpi'?1:0,lab:[L('من المؤشرات','From KPIs')]})+kpi(L('احتياجات من الكفاءات','From competencies'),(R0.length-kn).toLocaleString('en-US'),L('تقييم ','rating up to ')+PMX.d.settings.gapRating,'',{act:'pmx-tnaf',k:'comp',st:PMX.tnaF==='comp'?1:0,lab:[L('من الكفاءات','From competencies')]})+'</div>';
+  if(PMX.tnaF)h+=kfBar(PMX.tnaF==='kpi'?L('احتياجات من المؤشرات','From KPIs'):L('احتياجات من الكفاءات','From competencies'),'pmx-tnaf')+'<div class="tmx-t">'+R.length.toLocaleString('en-US')+' / '+R0.length.toLocaleString('en-US')+'</div>';
   h+=pmxTbl([L('كود','Code'),L('الاسم','Name'),L('الإدارة','Department'),L('المصدر','Source'),L('البند','Item'),L('القيمة','Value'),L('إجراء التطوير','Development action')],R.map(function(x){return [esc(x.code),esc(x.name),esc(x.dept),esc(x.type),esc(x.item),esc(x.val),esc(x.act)]}));
   return h+'<div><button class="mini ebtn" data-act="pmx-export" data-k="tna">'+L('تصدير Excel','Export Excel')+'</button> <button class="mini" data-act="pmx-go-train">'+L('جلسات وسجلات التدريب','Training sessions and records')+'</button></div>'}
 function pmxExport(kind){var D=PMX.d,gen=wrNowStr();
@@ -20906,7 +20929,13 @@ function buildDQ(M){
   return items;
 }
 /* ---------- views ---------- */
-function kpi(label,value,sub,tone){label=uiLabel(label);sub=sub?uiLabel(sub):sub;return '<div class="kpi '+(tone||'')+'"><div class="l">'+esc(label)+'</div><div class="v">'+value+'</div>'+(sub?'<div class="s">'+esc(sub)+'</div>':'')+'</div>'}
+/* a card can also be a status filter for the table under it: flt={act:'data-act name',k:'key',st:0 off | 1 first state | 2 second state,lab:[first label,second label]} */
+function kpi(label,value,sub,tone,flt){label=uiLabel(label);sub=sub?uiLabel(sub):sub;var at='',cl='',bd='';
+  if(flt){at=' data-act="'+esc(flt.act)+'" data-k="'+esc(flt.k)+'" role="button" title="'+esc(L('اضغط لتصفية الجدول بالحالة','Click to filter the table by this status'))+'"';cl=' kfl'+(flt.st?' on':'');
+    if(flt.st){var lb=flt.lab||[L('المكتمل','Complete'),L('الناقص','Incomplete')];bd='<div class="kfb">'+(flt.st===2?'\u2716 ':'\u2714 ')+esc(lb[flt.st-1]||lb[0])+'</div>'}}
+  return '<div class="kpi '+(tone||'')+cl+'"'+at+'><div class="l">'+esc(label)+'</div><div class="v">'+value+'</div>'+(sub?'<div class="s">'+esc(sub)+'</div>':'')+bd+'</div>'}
+/* the bar over a table that shows which card filter is on */
+function kfBar(text,act){return '<div class="kfbar"><span>'+esc(L('فلتر شغّال: ','Filter on: '))+'<b>'+esc(text)+'</b></span><button class="mini" data-act="'+esc(act)+'" data-k="">'+esc(L('مسح الفلتر','Clear filter'))+'</button></div>'}
 function bars(items,opt){opt=opt||{};items=items.map(function(i){return [uiLabel(i[0]),i[1]]});var max=opt.max||Math.max.apply(null,items.map(function(i){return i[1]}).concat([1]));
   return items.map(function(i){return '<div class="bar"><span class="lb" title="'+esc(i[0])+'">'+esc(i[0])+'</span><span class="tr"><i style="width:'+Math.max(0,Math.min(100,i[1]/max*100))+'%;background:'+(opt.color||'var(--brand2)')+'"></i></span><b>'+fmt(i[1],0)+'</b></div>'}).join('')||'<div class="empty">'+L('\u0644\u0627 \u062a\u0648\u062c\u062f \u0628\u064a\u0627\u0646\u0627\u062a','No data')+'</div>'}
 function exportBtn(t,name){EXPORTS[t.id]={cols:t.cols,rows:t.all,name:name};return '<button class="mini" data-act="xl" data-id="'+t.id+'">'+L('\u062a\u0635\u062f\u064a\u0631 Excel','Export Excel')+'</button>'}
