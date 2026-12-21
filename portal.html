@@ -2541,7 +2541,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function rqSubVisible(s) {
     var b = rqOldBtn(s.p); if (!b || b.classList.contains('hidden')) return false;
     if (s.p === 'ros') { var m = state.manager; return !!(m && m.isManager); }
-    if (s.v === 'kpp' || s.v === 'krd') { var mk = state.manager; return !!(mk && mk.isManager); }
+    if (s.v === 'kpp') { var mk = state.manager; return !!(mk && mk.isManager); }
+    if (s.v === 'krd') { var mr = state.manager; return !!(mr && (mr.isManager || mr.actingFor)); }
     if (s.v === 'deleg') { var md = state.manager; return !!(md && (md.canDelegate || md.actingFor)); }
     return true;
   }
@@ -5854,7 +5855,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var d = KRD.d;
     if (!d) { b.innerHTML = h + (KRD.busy ? loadingHtml() : ''); return; }
     h += '<p class="small">' + esc(L('المؤشرات الربع سنوية والسنوية بتتسجل قراءتها مرة في الفترة. القراءة اللي HR بيدخلها مبتتغيرش غير منه.', 'Quarterly and yearly KPIs get one reading per period. A reading entered by HR can only be changed by HR.')) + '</p>';
-    if (!d.kpis.length) { b.innerHTML = h + '<p class="small">' + esc(d.reports ? L('مفيش مؤشرات شغالة لفريقك في الفترة دي.', 'No active KPIs for your team in this period.') : L('مفيش موظفين بيتبعوك مباشرة.', 'You have no direct reports.')) + '</p>'; return; }
+    if (!d.kpis.length) { b.innerHTML = h + '<p class="small">' + esc(d.reports ? L('مفيش مؤشرات شغالة لفريقك في الفترة دي.', 'No active KPIs for your team in this period.') : L('مفيش موظفين في فريقك.', 'You have no team members.')) + '</p>'; return; }
     h += d.kpis.map(function (k) {
       var pn = LANG === 'en' ? (k.Position || k.PositionAr) : (k.PositionAr || k.Position), tg = k.Target == null ? '-' : esc(k.Target) + (k.Unit ? ' ' + esc(k.Unit) : '');
       return '<div class="kpp-pool" style="display:block"><div><b>' + esc(kppNm(k)) + '</b> <span class="small">· ' + esc(pn) + ' · ' + krdPer(k.Period) + ' · ' + esc(L('المستهدف: ', 'Target: ')) + tg + (k.Dir === 'down' ? ' · ' + esc(L('الأقل أفضل', 'Lower is better')) : '') + '</span></div>' +

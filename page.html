@@ -1813,6 +1813,7 @@ document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closes
   else if(a==='pmx-sync-pick'){var wfInput=document.getElementById('pmxWfFile');if(wfInput){wfInput.value='';wfInput.click()}}
   else if(a==='pmx-sync-preview'){PMX.sync=pmxSyncPlan();PMX.err='';PMX.msg='';render()}
   else if(a==='pmx-sync-apply'){pmxSyncRun()}
+  else if(a==='pmx-pull'){pmxPull()}
   else if(a==='pmx-print'){pmxPrint([PMX.sel])}
   else if(a==='pmx-print-list'){pmxPrint(pmxFiltered().map(function(e){return e.code}))}
   else if(a==='pmx-print-dept'){var dd=PMX.pdept||'';pmxPrint(pmxEmpList().filter(function(e){return e.status!=='Left'&&(!dd||e.dept===dd)}).map(function(e){return e.code}))}});
@@ -2709,7 +2710,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_211226k';
+var HRA_CODE_EXPECTED='Flex-HRMIS_211226l';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z])$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -18713,7 +18714,7 @@ async function pmxRead(file){
   rows('Appraisal Summary').forEach(function(x,i){if(i===0||x[0]==null||pmxTxt(x[0])==='')return;
     D.sum.push({row:i+1,code:pmxTxt(x[0]),name:x[1],dept:x[2],position:x[3],grade:x[4],nKra:x[7],approval:x[24],by:x[25],on:x[26]})});
   D.lib=[];D.cf=[];D.syncLast=1;
-  if(wb.Sheets['KPI Library'])rows('KPI Library').forEach(function(x,i){if(i===0||x[1]==null||pmxTxt(x[1])==='')return;D.lib.push({id:x[0],job:pmxTxt(x[1]),kraNo:x[2],kra:x[3],kpi:x[4],weight:x[5],selection:x[6],method:x[7],target:x[8],targetMax:x[9],unit:x[10],freq:x[11],tstat:x[12],def:x[13]})});
+  if(wb.Sheets['KPI Library'])rows('KPI Library').forEach(function(x,i){if(i===0||x[1]==null||pmxTxt(x[1])==='')return;D.lib.push({row:i+1,id:x[0],job:pmxTxt(x[1]),kraNo:x[2],kra:x[3],kpi:x[4],weight:x[5],selection:x[6],method:x[7],target:x[8],targetMax:x[9],unit:x[10],freq:x[11],tstat:x[12],def:x[13]})});
   if(wb.Sheets['Competency Framework'])rows('Competency Framework').forEach(function(x,i){if(i===0||x[0]==null||pmxTxt(x[0])==='')return;D.cf.push({id:x[0],name:x[1],type:pmxTxt(x[3]),dev:x[9]})});
   if(wb.Sheets['Sync Log'])rows('Sync Log').forEach(function(x,i){if(x[0]!=null&&pmxTxt(x[0])!=='')D.syncLast=i+1});
   if(!D.sum.length||!D.kpis.length)throw new Error(L('لا توجد بيانات موظفين أو مؤشرات في الملف.','The file has no employees or KPIs.'));
@@ -18783,6 +18784,55 @@ async function pmxSave(extra,okMsg){PMX.msg='';PMX.err='';PMX.busy=L('جاري �
 function pmxSerialNow(){return Math.floor(Date.now()/86400000)+25569+((Date.now()%86400000)/86400000)}
 function pmxUser(){try{return localStorage.getItem('suite_user')||'HR'}catch(e){return 'HR'}}
 /* ---------- control actions (the buttons of the Control Panel) ---------- */
+/* pull the approved KPIs of the HRMIS into the KPI Library sheet of the loaded Performance workbook (new KPIs are added, changed ones updated; Refresh Targets in Excel then moves them to KPI Tracking) */
+function pmxPullCard(){return '<h3 class="dh">'+L('سحب المؤشرات المعتمدة من النظام','Pull the approved KPIs from the system')+'</h3><div class="note" style="margin-bottom:8px">'+L('بيقرا المؤشرات الشغالة من نظام الموارد البشرية ويكتبها في شيت KPI Library في الملف: بيضيف الجديد ويحدّث الوزن والمستهدف والتعريف للموجود. بعدها شغّل Refresh Targets في الإكسل. المؤشرات الخاصة بقسم فرعي أو وحدة ومؤشرات من غير كود وظيفة بتتخطّى.','Reads the active KPIs from the HR system and writes them into the KPI Library sheet: adds new ones and updates weight, target and definition of existing ones. Then run Refresh Targets in Excel. KPIs scoped to a section/unit or without a position code are skipped.')+'</div><button class="mini ebtn" data-act="pmx-pull">'+L('سحب وتحديث KPI Library','Pull into KPI Library')+'</button>'}
+async function pmxPullPlan(){
+  var D=PMX.d;if(!D||!D.lib)throw new Error(L('حمّل ملف الأداء الأول.','Load the Performance file first.'));
+  if(typeof HRA==='undefined'||!HRA.token)throw new Error(L('سجّل دخول HR الأول.','Sign in to HR first.'));
+  if(!D.lib.length)throw new Error(L('شيت KPI Library فاضي أو مش موجود في الملف.','The KPI Library sheet is empty or missing in the file.'));
+  var j=await hraCall('kpiDefs',{request:{}}),defs=(j.defs||[]).filter(function(d){return d.Status==='Active'}),tg=j.targets||{};
+  var nk=function(x){return String(x==null?'':x).toLowerCase().replace(/\s+/g,' ').trim()},num=function(v){var n=Number(v);return v===''||v==null||isNaN(n)?null:n};
+  var byEmp={},posMap={},libById={},maxRow=1;
+  D.sum.forEach(function(s){byEmp[s.code]=s.position});
+  D.kpis.forEach(function(k){var p=byEmp[k.code];if(p&&k.posCode)posMap[nk(p)]=pmxTxt(k.posCode)});
+  D.lib.forEach(function(l){libById[nk(l.id)]=l;if(l.row>maxRow)maxRow=l.row});
+  var plan={add:[],upd:[],cells:[],mem:[],noCode:0,scoped:0,same:0},row=maxRow;
+  defs.forEach(function(d){
+    if(d.Scope){plan.scoped++;return}
+    var ex=libById[nk(d.KpiId)],code=d.SourceCode||(ex&&ex.job)||posMap[nk(d.Position)]||'';
+    if(!code){plan.noCode++;return}
+    var lt=(tg[d.KpiId]||[]).slice(-1)[0],tv=lt&&lt.Target!=null&&lt.Target!==''?Number(lt.Target):null;if(tv!=null&&d.Unit==='%')tv=Math.round(tv*1e4)/1e6;
+    var want={weight:Math.round(Number(d.Weight||0)*100)/10000,selection:d.Selection||'',method:d.Dir==='down'?'Lower':'Higher',target:tv,unit:d.Unit||'',freq:d.Freq==='Q'?'Quarterly':d.Freq==='Y'?'Annual':'Monthly',tstat:d.TargetStatus||'',def:d.DefinitionEn||d.Definition||''};
+    function cell(r,col,t,v,tpl){plan.cells.push({ref:col+r,t:t,v:v,tpl:tpl?col+'2':''})}
+    if(ex){
+      var ch=0,r=ex.row,m={};
+      if(num(ex.weight)==null||Math.abs(num(ex.weight)-want.weight)>1e-9){cell(r,'F','n',want.weight);m.weight=want.weight;ch++}
+      if(want.selection&&pmxTxt(ex.selection)!==want.selection){cell(r,'G','s',want.selection);m.selection=want.selection;ch++}
+      if(pmxTxt(ex.method)!==want.method){cell(r,'H','s',want.method);m.method=want.method;ch++}
+      if(want.target!=null&&Math.abs((num(ex.target)==null?1e18:num(ex.target))-want.target)>1e-9){cell(r,'I','n',want.target);m.target=want.target;ch++}
+      if(want.unit&&pmxTxt(ex.unit)!==want.unit){cell(r,'K','s',want.unit);m.unit=want.unit;ch++}
+      if(pmxTxt(ex.freq)!==want.freq){cell(r,'L','s',want.freq);m.freq=want.freq;ch++}
+      if(want.tstat&&pmxTxt(ex.tstat)!==want.tstat){cell(r,'M','s',want.tstat);m.tstat=want.tstat;ch++}
+      if(want.def&&pmxTxt(ex.def)!==want.def){cell(r,'N','s',want.def);m.def=want.def;ch++}
+      if(ch){plan.upd.push(d.KpiId);plan.mem.push(function(){Object.assign(ex,m)})}else plan.same++;
+    }else{
+      row++;var r2=row;plan.add.push(d.KpiId);
+      cell(r2,'A','s',d.KpiId,1);cell(r2,'B','s',code,1);if(d.KRA)cell(r2,'D','s',d.KRA,1);cell(r2,'E','s',d.NameEn||d.NameAr,1);cell(r2,'F','n',want.weight,1);cell(r2,'G','s',want.selection||'Optional',1);cell(r2,'H','s',want.method,1);
+      if(want.target!=null)cell(r2,'I','n',want.target,1);if(want.unit)cell(r2,'K','s',want.unit,1);cell(r2,'L','s',want.freq,1);if(want.tstat)cell(r2,'M','s',want.tstat,1);if(want.def)cell(r2,'N','s',want.def,1);
+      plan.mem.push(function(){D.lib.push({row:r2,id:d.KpiId,job:code,kraNo:'',kra:d.KRA||'',kpi:d.NameEn||d.NameAr,weight:want.weight,selection:want.selection||'Optional',method:want.method,target:want.target==null?'':want.target,targetMax:'',unit:want.unit,freq:want.freq,tstat:want.tstat,def:want.def})});
+    }
+  });
+  return plan}
+async function pmxPull(){
+  PMX.err='';PMX.msg='';PMX.busy=L('جاري قراءة المؤشرات من النظام ...','Reading the KPIs from the system ...');render();
+  var plan;try{plan=await pmxPullPlan()}catch(e){PMX.err=String(e&&e.message||e);PMX.busy='';render();return}
+  PMX.busy='';
+  var skip=(plan.noCode?L(' · من غير كود وظيفة (اتخطّى): ',' · without a position code (skipped): ')+plan.noCode:'')+(plan.scoped?L(' · خاص بقسم/وحدة (اتخطّى): ',' · scoped (skipped): ')+plan.scoped:'');
+  if(!plan.cells.length){PMX.msg=L('مفيش حاجة تتغيّر: المكتبة مطابقة ('+plan.same+' مؤشر)','Nothing to change: the library already matches ('+plan.same+' KPIs)')+skip;PMX.msgT='ok';render();return}
+  if(!confirm(L('هيتكتب في KPI Library:\n- مؤشرات جديدة: '+plan.add.length+'\n- مؤشرات هتتحدّث: '+plan.upd.length+'\n- مطابقة: '+plan.same+skip+'\nتكمّل؟','Write to the KPI Library:\n- new KPIs: '+plan.add.length+'\n- KPIs to update: '+plan.upd.length+'\n- already matching: '+plan.same+skip+'\nContinue?'))){render();return}
+  plan.cells.forEach(function(c){pmxMark('KPI Library',c.ref,c.t,c.v);if(c.tpl)PMX.dirty['KPI Library|'+c.ref].tpl=c.tpl});
+  await pmxSave(null,L('اتكتب في KPI Library: '+plan.add.length+' جديد و'+plan.upd.length+' تحديث. شغّل Refresh Targets في الإكسل عشان توصل لـ KPI Tracking.','KPI Library updated: '+plan.add.length+' new, '+plan.upd.length+' updated. Run Refresh Targets in Excel to move them to KPI Tracking.'));
+  if(!PMX.err)plan.mem.forEach(function(f){f()})}
 function pmxApproveCheck(code){var o=PMX.out.emps[code];if(!o)return L('الموظف غير موجود.','Employee not found.');
   if(o.approval==='Approved')return L('التقييم معتمد بالفعل.','Already approved.');
   if(o.goal!=='OK')return L('تحديد الأهداف غير مكتمل: ','Goal setting is not complete: ')+o.goal;
@@ -18949,7 +18999,7 @@ function pmxControl(){var S=PMX.d.settings,h='<h3 class="dh">'+L('أرباع ا�
   var E=pmxVisibleEmpList(),ready=E.filter(function(e){return !pmxApproveCheck(e.code)}),appr=E.filter(function(e){return e.approval==='Approved'});
   h+='<h3 class="dh">'+L('الاعتماد','Approvals')+'</h3><div class="kpis">'+kpi(L('معتمد','Approved'),appr.length.toLocaleString('en-US'),'/ '+E.length)+kpi(L('جاهز للاعتماد','Ready to approve'),ready.length.toLocaleString('en-US'),L('الأهداف + الكفاءات + درجة نهائية','goals + competencies + final score'),ready.length?'warn':'')+'</div>';
   if(ready.length)h+=pmxTbl([L('كود','Code'),L('الاسم','Name'),L('النهائي','Final'),L('التقدير','Rating'),''],ready.slice(0,60).map(function(e){return [esc(e.code),esc(e.name),pmxPct(e.final),pmxChip(e.rating,PMX_RATING_TONE[e.rating]||'neutral'),'<button class="mini" data-act="pmx-open" data-c="'+esc(e.code)+'">'+L('فتح','Open')+'</button>']}),[2]);
-  h+=pmxSyncCard()+pmxPrintCard();
+  h+=pmxSyncCard()+pmxPullCard()+pmxPrintCard();
   return h+'<div class="note">'+L('إقفال الربع بيقفل نتائجه لكل الموظفين، واعتماد التقييم بيقفل بيانات الموظف. الحفظ بيكتب في الملف مباشرة.','Closing a quarter locks its actuals for everyone; approving locks the employee. Every action is written straight to the file.')+'</div>'}
 function pmxTnaRows(){var D=PMX.d,rows=[];PMX.out.kpiRows.forEach(function(r,i){if(!r.need||!pmxPlantHasCode(r.code))return;var k=D.kpis[i],e=PMX.out.emps[r.code];rows.push({code:r.code,name:e?e.name:k.name,dept:e?e.dept:k.dept,type:'KPI',item:pmxTxt(k.kpi),val:pmxPct(r.annual,0),act:''})});
   PMX.out.compRows.forEach(function(r,j){if(!r.gap||!pmxPlantHasCode(r.code))return;var c=D.comps[j],e=PMX.out.emps[r.code];rows.push({code:r.code,name:e?e.name:c.name,dept:e?e.dept:'',type:L('كفاءة','Competency'),item:pmxTxt(c.comp),val:c.rating+' \u2013 '+r.label,act:pmxTxt(c.devAction)})});return rows}
