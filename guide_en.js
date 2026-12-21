@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226e",
+ "version": "Flex-HRMIS_221226f",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226f": {
+   "title": "Refresh returns to the same tab",
+   "items": [
+    "Refreshing the portal while on a sub-tab (KPIs, KPI readings, Delegation, requests status, management requests status, HR approvals log) now returns to that same sub-tab instead of the first tab of the group."
+   ]
+  },
   "Flex-HRMIS_221226e": {
    "title": "Floating KPI count bar",
    "items": [

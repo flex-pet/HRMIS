@@ -2051,6 +2051,13 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     applyManagerTab();
     var t = ssGet('flexpet_tab'), pt = ssGet('flexpet_ptab');
     if (!restore || !/^[a-z]+$/.test(t)) t = 'dash';
+    if (restore) { try {
+      var sv = JSON.parse(ssGet('flexpet_rqv') || '{}');
+      ['team', 'mgr', 'hr'].forEach(function (pn) {
+        var v = sv && sv[pn];
+        if (typeof v === 'string' && Object.keys(RQ).some(function (g) { return RQ[g].subs.some(function (x) { return x.p === pn && x.v === v && rqSubVisible(x); }); })) state.rqView[pn] = v;
+      });
+    } catch (e) {} }
     var tb = document.querySelector('#tabs button[data-tab="' + t + '"]');
     if (!tb || tb.classList.contains('hidden')) t = 'dash';
     selectTab(t, true);
@@ -2082,7 +2089,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     $('pPhoto').querySelectorAll('img').forEach(function (i) { i.remove(); });
     $('pInit').style.display = '';
     document.body.classList.remove('viewing'); $('viewBanner').classList.add('hidden');
-    ssSet(SS_TOKEN, ''); ssSet('flexpet_tab', ''); ssSet('flexpet_ptab', ''); ssSet('flexpet_scroll', '');
+    ssSet(SS_TOKEN, ''); ssSet('flexpet_tab', ''); ssSet('flexpet_rqv', ''); ssSet('flexpet_ptab', ''); ssSet('flexpet_scroll', '');
     $('logoutWrap').classList.add('hidden'); $('bellWrap').classList.add('hidden'); $('menuWrap').classList.add('hidden'); closeMenu(); $('notePanel').classList.add('hidden'); stopNotePolling();
     $('who').textContent = '';
     $('secret').value = ''; $('pin1').value = ''; $('pin2').value = '';
@@ -2593,6 +2600,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   }
   function rqApplyView(p) {
     var v = state.rqView[p];
+    if (!state.viewCode && state.token) ssSet('flexpet_rqv', JSON.stringify(state.rqView));   /* a refresh returns to the same sub-tab, not to the first one */
     if (p === 'team') {
       rqTeamFilter(); var dvw = v === 'deleg', rvw = v === 'krd', kvw = v === 'kpp'; $('delegCard').classList.toggle('rq-off', !dvw); $('kppCard').classList.toggle('rq-off', !kvw); $('krdCard').classList.toggle('rq-off', !rvw); kvw = kvw || rvw; if (rvw && !KRD.loaded && !KRD.busy) krdLoad(); var tp = document.querySelector('[data-pane="team"]'), tc = tp && tp.querySelector(':scope > .card'); if (tc) tc.classList.toggle('rq-off', dvw || kvw); $('mInboxCard').classList.toggle('rq-off', dvw || kvw); if (v === 'kpp' && !KPPS.loaded && !KPPS.busy) kppLoad();
       var th = $('teamH'); if (th) { var hl = v === 'pending' ? bi('طلبات الفريق', 'Team requests') : bi('حالة طلبات الفريق', 'Team requests status'); if (th.getAttribute('data-hl') !== hl) { th.setAttribute('data-hl', hl); th.innerHTML = hl.replace('<span class="bi">', '<span class="bi line">'); } }

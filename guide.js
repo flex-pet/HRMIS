@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226e",
+ "version": "Flex-HRMIS_221226f",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226e",
-  "page": "Flex-HRMIS_221226e",
-  "portal": "Flex-HRMIS_221226e"
+  "code": "Flex-HRMIS_221226f",
+  "page": "Flex-HRMIS_221226f",
+  "portal": "Flex-HRMIS_221226f"
  },
  "guides": [
   {
@@ -3253,6 +3253,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226f",
+   "date": "2026-12-22",
+   "title": "الريفريش يرجع لنفس التبويب",
+   "items": [
+    "عمل ريفريش للبوابة وانت في تبويب فرعي (مؤشرات الأداء، قراءات المؤشرات، التفويض، حالة الطلبات، حالة طلبات الإدارة، سجل موافقات HR) بقى بيرجعك لنفس التبويب بدل ما يرجع لأول تبويب في المجموعة."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226e",
    "date": "2026-12-22",
