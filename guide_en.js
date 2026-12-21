@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226d",
+ "version": "Flex-HRMIS_221226e",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226e": {
+   "title": "Floating KPI count bar",
+   "items": [
+    "The \"KPIs: count · weights total\" bar on the team indicators screen in the portal and the KPI proposals now stays visible under the header while you scroll down to the last indicator."
+   ]
+  },
   "Flex-HRMIS_221226d": {
    "title": "Fuller screen explanations",
    "items": [

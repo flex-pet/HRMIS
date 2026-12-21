@@ -2733,7 +2733,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_221226d';
+var HRA_CODE_EXPECTED='Flex-HRMIS_221226e';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z])$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -17499,7 +17499,7 @@ function kprLoad(){
   return Promise.all([hraCall('kpPropList',{request:{}}),JDS.d?null:hraCall('jdPositions')]).then(function(a){var j=a[0];KPR.d=j.rows||[];KPR.min=j.min||4;KPR.max=j.max||7;KPR.failed=false;if(a[1])JDS.d=a[1].rows||[]})
     .catch(function(e){kprSay((e&&e.message)||String(e),'bad');if(!KPR.d)KPR.failed=true}).then(function(){KPR.loading=false;KPR.busy=false;render()})}
 function kprTot(){var t=0;KPR.items.forEach(function(i){t+=Number(i.Weight)||0});return {n:KPR.items.length,t:Math.round(t*100)/100}}
-function kprCntHtml(){var c=kprTot(),ok=c.n>=KPR.min&&c.n<=KPR.max&&Math.abs(c.t-100)<0.01;return '<div id="kpr_cnt" style="margin:8px 0;padding:8px 12px;border-radius:8px;font-weight:700;background:'+(ok?'#E8F5E9;color:#1B5E20':'#FFF4D6;color:#8A5A00')+'">'+esc(L('المؤشرات: '+c.n+' (من '+KPR.min+' لـ '+KPR.max+') · مجموع الأوزان: '+c.t+' من 100','KPIs: '+c.n+' ('+KPR.min+' to '+KPR.max+') · weights total: '+c.t+' of 100'))+'</div>'}
+function kprCntHtml(){var c=kprTot(),ok=c.n>=KPR.min&&c.n<=KPR.max&&Math.abs(c.t-100)<0.01;return '<div id="kpr_cnt" style="position:sticky;top:0;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.12);margin:8px 0;padding:8px 12px;border-radius:8px;font-weight:700;background:'+(ok?'#E8F5E9;color:#1B5E20':'#FFF4D6;color:#8A5A00')+'">'+esc(L('المؤشرات: '+c.n+' (من '+KPR.min+' لـ '+KPR.max+') · مجموع الأوزان: '+c.t+' من 100','KPIs: '+c.n+' ('+KPR.min+' to '+KPR.max+') · weights total: '+c.t+' of 100'))+'</div>'}
 function kprOpen(id){KPR.sel=id;var r=kprRow();KPR.items=r?JSON.parse(JSON.stringify(r.Items||[])):[];KPR.note='';kprSay('');render()}
 function vHrKpp(){
   var h='<h2>'+L('مقترحات مؤشرات الأداء','KPI proposals')+'</h2><div class="sub-note" style="color:var(--muted);margin:-4px 0 12px">'+L('المديرين بيختاروا مؤشرات وظايف فريقهم ويحطّوا الأوزان والمستهدفات من بوابة الموظف. هنا بتراجع وتعدّل وتعتمد أو ترجّع للمدير. المعتمد بيظهر للموظفين.','Managers pick the indicators of their team positions and set weights and targets in the portal. Review, edit, then approve or return. Approved indicators show to the employees.')+'</div>';
@@ -17521,11 +17521,12 @@ function kprReview(){
   var h='<button class="btn secondary" data-kr="back">'+L('رجوع','Back')+'</button><h3 style="margin:12px 0 4px">'+esc(kprPn(r)+' · '+r.Year)+' '+kprSt(r.Status)+'</h3><div style="color:var(--muted);font-size:13px;margin-bottom:8px">'+esc(L('المدير: ','Manager: ')+(mn||r.ManagerCode))+'</div>';
   h+=kprGenNote(r);
   if(r.HrNote)h+='<div style="margin:0 0 8px;padding:8px 12px;border-radius:8px;background:#EEF2F7">'+esc(L('ملاحظة HR: ','HR note: ')+r.HrNote)+'</div>';
+  h+='<div>';
   if(sub){var gone=r.fromGeneral?[]:(r.active||[]).filter(function(a){return !KPR.items.some(function(i){return kprKey(i)===kprKey(a)})});
     h+=kprCntHtml();
     if(gone.length)h+='<div style="margin:0 0 8px;color:#B71C1C;font-size:13px">'+esc(L('هيتوقف: ','Will be stopped: ')+gone.map(kprNm).join('، '))+'</div>'}
   else h+='<div style="margin:6px 0"><b>'+esc(L('المؤشرات','Indicators'))+'</b></div>';
-  h+=kprItemsHtml(act,sub);
+  h+=kprItemsHtml(act,sub)+'</div>';
   if(sub){
     var have={};KPR.items.forEach(function(i){have[kprKey(i)]=1});var av=(r.pool||[]).filter(function(q){return !have[kprKey(q)]});
     if(av.length){h+='<div style="margin:10px 0 4px"><b>'+esc(L('إضافة من مكتبة الوظيفة','Add from the position library'))+'</b></div>'+av.map(function(q,i){return '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;border:1px dashed var(--line);border-radius:8px;padding:6px 10px;margin-bottom:6px"><span>'+esc(kprNm(q))+'</span><button class="btn secondary" data-kr="add" data-q="'+(r.pool||[]).indexOf(q)+'">'+L('إضافة','Add')+'</button></div>'}).join('')}
@@ -17558,7 +17559,7 @@ function kprNewView(){
   var j=KPR.nw,act={};(j.active||[]).forEach(function(a){act[kprKey(a)]=a});
   var h='<button class="btn secondary" data-kr="back">'+L('رجوع','Back')+'</button><h3 style="margin:12px 0 4px">'+esc(kprPn(j)+' · '+j.year)+'</h3><div style="color:var(--muted);font-size:13px;margin-bottom:8px">'+esc(L('عدد الموظفين: ','Employees: ')+j.Holders)+'</div>';
   if(j.open&&j.open.Status==='Returned')h+='<div style="margin:0 0 8px;padding:8px 12px;border-radius:8px;background:#EEF2F7">'+esc(L('فيه مقترح مرتجع من المدير على الوظيفة دي، هيتحل محله.','A returned proposal exists for this position; it will be replaced.'))+'</div>';
-  h+=kprGenNote(j)+kprCntHtml()+kprItemsHtml(act,true);
+  h+=kprGenNote(j)+'<div>'+kprCntHtml()+kprItemsHtml(act,true)+'</div>';
   var have={};KPR.items.forEach(function(i){have[kprKey(i)]=1});var av=(j.pool||[]).filter(function(q){return !have[kprKey(q)]});
   if(av.length)h+='<div style="margin:10px 0 4px"><b>'+esc(L('إضافة من مكتبة الوظيفة','Add from the position library'))+'</b></div>'+av.map(function(q){return '<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;border:1px dashed var(--line);border-radius:8px;padding:6px 10px;margin-bottom:6px"><span>'+esc(kprNm(q))+'</span><button class="btn secondary" data-kr="add" data-q="'+j.pool.indexOf(q)+'">'+L('إضافة','Add')+'</button></div>'}).join('');
   var fld=function(id,lb,ta){return '<label style="display:block;margin-top:6px">'+lb+(ta?'<textarea id="'+id+'" rows="2" maxlength="500" style="width:100%;box-sizing:border-box"></textarea>':'<input id="'+id+'" type="text" maxlength="200" style="width:100%;box-sizing:border-box">')+'</label>'};

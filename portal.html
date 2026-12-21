@@ -268,7 +268,7 @@ button.xbtn{padding:4px 12px;font-size:12px;white-space:nowrap;margin-top:6px}
 .kpp-pos{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.kpp-pos b{display:block}
 .kpp-it{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fff}.kpp-h{display:flex;gap:8px;justify-content:space-between;align-items:flex-start}.kpp-h button{padding:4px 10px;background:#fee2e2;color:#991b1b;flex:0 0 auto}
 .kpp-tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:9px;background:#e0f2f1;color:#0f766e;margin-inline-start:6px;font-weight:700}.kpp-tag.n{background:#fef3c7;color:#92400e}
-.kpp-cnt{position:sticky;top:0;z-index:3;padding:8px 12px;border-radius:8px;margin:8px 0;font-weight:700;font-size:14px}.kpp-cnt.ok{background:#dcfce7;color:#166534}.kpp-cnt.bad{background:#fef3c7;color:#92400e}
+.kpp-cnt{position:sticky;top:var(--hdrH,64px);z-index:40;box-shadow:0 2px 8px rgba(0,0,0,.15);padding:8px 12px;border-radius:8px;margin:8px 0;font-weight:700;font-size:14px}.kpp-cnt.ok{background:#dcfce7;color:#166534}.kpp-cnt.bad{background:#fef3c7;color:#92400e}
 .kpp-pool{border:1px dashed var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px;display:flex;gap:8px;justify-content:space-between;align-items:center}.kpp-pool button{padding:5px 12px;flex:0 0 auto}
 .kmt{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 12px}.kmt th{padding:6px;background:#eef3f0;border:1px solid #cfd8d3;text-align:center;font-size:12px}.kmt td{padding:6px;border:1px solid #dfe9e4;vertical-align:top;text-align:center}.kmt .kd{font-size:12px;color:#556;margin-top:2px}.kmt .kf{font-size:11px;color:#6a7a73;margin-top:2px}
 .deleg-row{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px;font-size:13px}
@@ -7761,6 +7761,12 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
     window.addEventListener('scroll', place, { passive: true }); window.addEventListener('resize', place);
     setInterval(place, 500); setTimeout(place, 0);
   })();
+})();
+
+/* the fixed header's height is kept in --hdrH so sticky bars (the KPI count bar) stay just under it */
+(function () {
+  function setH() { var h = document.getElementById('topHdr'); if (h) document.documentElement.style.setProperty('--hdrH', h.offsetHeight + 'px'); }
+  window.addEventListener('scroll', setH, { passive: true }); window.addEventListener('resize', setH); setInterval(setH, 500); setTimeout(setH, 0);
 })();
 
 /* every date shown on the page is dd/mm/yyyy: ISO dates (yyyy-mm-dd, with or without time) in the page text are rewritten

@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226d",
+ "version": "Flex-HRMIS_221226e",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226d",
-  "page": "Flex-HRMIS_221226d",
-  "portal": "Flex-HRMIS_211226n"
+  "code": "Flex-HRMIS_221226e",
+  "page": "Flex-HRMIS_221226e",
+  "portal": "Flex-HRMIS_221226e"
  },
  "guides": [
   {
@@ -3253,6 +3253,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226e",
+   "date": "2026-12-22",
+   "title": "شريط عدد المؤشرات عائم",
+   "items": [
+    "شريط «المؤشرات: عدد · مجموع الأوزان» في شاشة مؤشرات الفريق بالبوابة ومقترحات المؤشرات بقى بيفضل ظاهر تحت الهيدر وانت بتنزل لحد آخر المؤشرات."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226d",
    "date": "2026-12-22",
