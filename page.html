@@ -17050,6 +17050,29 @@ JDG.VERB = {
   exec: ['يقود§Leads'], mgr: ['يدير ويطوّر§Manages and develops'], sup: ['يشرف على التنفيذ اليومي لـ§Supervises the day-to-day execution of'],
   prof: ['ينفّذ ويتابع ويطوّر§Performs, follows up and improves'], tech: ['ينفّذ§Carries out'], clerk: ['يدعم§Supports'], work: ['ينفّذ المهام المكلف بها في نطاق§Performs the assigned tasks within']
 };
+/* responsibilities are split into logical groups; a group is stored as a prefix "group¦text" so no backend change is needed */
+JDG.GR = { core: ['المهام الأساسية للوظيفة', 'Core job duties'], lead: ['القيادة والإشراف وتطوير الفريق', 'Leadership, supervision and team development'], kra: ['مجالات الأداء والنتائج المطلوبة', 'Performance areas and expected results'], imp: ['الالتزام والتحسين المستمر', 'Compliance and continuous improvement'], other: ['مهام أخرى', 'Other duties'] };
+JDG.GRN = ['core', 'lead', 'kra', 'imp', 'other'];
+JDG.tg = function (g, str) { var x = JDG.sp(str), G = JDG.GR[g]; return { ar: G[0] + '\u00a6' + x.ar, en: G[1] + '\u00a6' + x.en }; };
+JDG.grpOf = function (t) { t = String(t || ''); var i = t.indexOf('\u00a6'); if (i <= 0 || t.indexOf('\u00a6', i + 1) >= 0) return { g: '', t: t }; return { g: t.slice(0, i), t: t.slice(i + 1) }; };
+JDG.tok = function (t) {
+  var st = { 'في': 1, 'من': 1, 'على': 1, 'إلى': 1, 'عن': 1, 'مع': 1, 'أو': 1, 'التي': 1, 'الذي': 1, 'وفق': 1, 'حسب': 1, 'عند': 1, 'أي': 1, 'بأي': 1, 'كل': 1, 'بما': 1, 'ذلك': 1, 'هذا': 1 }, o = {};
+  String(t || '').split(/[^\u0621-\u064Aa-zA-Z0-9]+/).forEach(function (w) { w = w.replace(/^(وال|ال|بال|لل|و|ب|ل)/, ''); if (w.length >= 3 && !st[w]) o[w] = 1; });
+  return o;
+};
+JDG.sim = function (a, b) { var ka = Object.keys(a), kb = Object.keys(b), n = 0; ka.forEach(function (k) { if (b[k]) n++; }); if (!ka.length || !kb.length) return 0; var u = ka.length + kb.length - n; return Math.max(n / u, n / Math.min(ka.length, kb.length) * 0.85); };
+/* drop later items that say the same thing as an earlier item of the same section, and duties repeated in the quality/safety section */
+JDG.dedupe = function (items) {
+  var out = [], keep = [], qh = items.filter(function (x) { return x.s === 'qhse'; }).map(function (x) { return JDG.tok(JDG.grpOf(x.ar).t); });
+  items.forEach(function (x) {
+    if (x.s === 'kpi' || (x.s === 'resp' && JDG.grpOf(x.ar).g === JDG.GR.kra[0])) { out.push(x); return; }
+    var t = JDG.tok(JDG.grpOf(x.ar).t), dup = false;
+    keep.forEach(function (y) { if (!dup && y.s === x.s && JDG.sim(y.t, t) >= 0.5) dup = true; });
+    if (!dup && (x.s === 'resp' || x.s === 'auth')) qh.forEach(function (q) { if (!dup && JDG.sim(q, t) >= 0.6) dup = true; });
+    if (!dup) { keep.push({ s: x.s, t: t }); out.push(x); }
+  });
+  return out;
+};
 JDG.subFor = function (p, fn, lv) {
   if (fn !== 'adm' || lv === 'exec' || lv === 'mgr') return null;
   var t = String(p.Position || '') + ' ' + String(p.PositionAr || ''), r = null;
@@ -17069,7 +17092,8 @@ JDG.build = function (p) {
   else if (lv === 'tech') resp = pick(k.core, 5).concat(pick(k.pro, 1));
   else if (lv === 'clerk') resp = pick(k.core, 4).concat(pick(k.pro, 1));
   else resp = pick(k.core, 4);
-  resp.concat(JDG.LVL[lv] || []).forEach(function (x) { add('resp', x); });
+  resp.forEach(function (x) { var y = JDG.tg('core', x); items.push({ s: 'resp', ar: y.ar, en: y.en }); });
+  (JDG.LVL[lv] || []).forEach(function (x) { var y = JDG.tg(lv === 'exec' || lv === 'mgr' || lv === 'sup' ? 'lead' : 'imp', x); items.push({ s: 'resp', ar: y.ar, en: y.en }); });
   (JDG.AUTH[lv] || []).forEach(function (x) { add('auth', x); });
   /* qualifications */
   var f = sp(k.field);
@@ -17102,7 +17126,7 @@ JDG.build = function (p) {
   };
   var rep = p.Reports ? { ar: p.Reports.ar || p.Reports.en || '', en: p.Reports.en || p.Reports.ar || '' } : { ar: 'حسب الهيكل التنظيمي المعتمد', en: 'As per the approved organization chart' };
   var sup = (p.Supervises || []).length ? { ar: p.Supervises.map(function (x) { return x.ar || x.en; }).join('، '), en: p.Supervises.map(function (x) { return x.en || x.ar; }).join(', ') } : { ar: 'لا يوجد', en: 'None' };
-  return { fn: fn, lv: lv, content: { purpose: purpose, reports: rep, supervises: sup, items: items } };
+  return { fn: fn, lv: lv, content: { purpose: purpose, reports: rep, supervises: sup, items: JDG.dedupe(items) } };
 };
 
 /* ---- Job descriptions (HR screen): numbered bilingual items, drafts, publish ---- */
@@ -17137,7 +17161,9 @@ function jdsDocHtml(meta,c,lang){
   JDS_ORDER.forEach(function(s){var list=items.filter(function(x){return x.s===s});if(!list.length)return;
     var cc=JDS_COL[s];h+='<h4 style="margin:14px 0 6px;padding:4px 10px;background:'+cc[0]+';color:'+cc[1]+';border-'+(en?'left':'right')+':5px solid '+cc[1]+';border-radius:6px;font-size:14px">'+list[0].si+' · '+esc(JDS_SEC[s][en?1:0])+'</h4>';
     if(s==='kpi'){h+=jdsKpiTable(list,en,cc);return}
-    list.forEach(function(x){h+='<div style="display:flex;gap:10px;padding:5px 2px;border-bottom:1px solid #e4ebe8">'+jdsNumChip(x)+'<div style="flex:1;min-width:0">'+esc(pk(x))+'</div></div>'})});
+    var lg='';
+    list.forEach(function(x){var q=s==='resp'?JDG.grpOf(pk(x)):{g:'',t:pk(x)};if(q.g&&q.g!==lg){lg=q.g;h+='<div style="margin:10px 0 2px;padding:3px 10px;font-weight:700;font-size:13px;color:'+cc[1]+';border-bottom:2px solid '+cc[0]+'">'+esc(q.g)+'</div>'}
+      h+='<div style="display:flex;gap:10px;padding:5px 2px;border-bottom:1px solid #e4ebe8">'+jdsNumChip(x)+'<div style="flex:1;min-width:0">'+esc(q.t)+'</div></div>'})});
   return h+'</div>'}
 function jdPrintDoc(m, c, lang, secs) {
   var en = lang === 'en', ord = ['resp', 'auth', 'qual', 'skills', 'cond', 'qhse', 'kpi', 'rel'];
@@ -17153,14 +17179,14 @@ function jdPrintDoc(m, c, lang, secs) {
   ord.forEach(function (s) {
     var list = items.filter(function (x) { return x.s === s; }); if (!list.length || !secs[s]) return;
     var cl = COL[s], si = present.indexOf(s) + 1;
-    body += '<h3 style="background:' + cl[0] + ';color:' + cl[1] + ';border-' + (en ? 'left' : 'right') + ':5px solid ' + cl[1] + '">' + si + ' · ' + esc(secs[s][en ? 1 : 0]) + '</h3>' + (s === 'kpi' ? '<table class="kt"><thead><tr>' + (en ? ['No.', 'Indicator', 'Target', 'Weight', 'Frequency', 'Type'] : ['م', 'المؤشر', 'المستهدف', 'الوزن', 'التكرار', 'النوع']).map(function (q) { return '<th style="background:' + cl[0] + ';color:' + cl[1] + '">' + q + '</th>'; }).join('') + '</tr></thead><tbody>' + list.map(function (x, k) { var q = jdKpiParse(pk(x)); return '<tr><td class="n"><span style="background:' + cl[0] + ';color:' + cl[1] + '">' + si + '.' + (k + 1) + '</span></td><td><b>' + esc(q.n) + '</b>' + (q.df ? '<div class="kd">' + esc(q.df) + '</div>' : '') + (q.fm ? '<div class="kf" dir="ltr">' + esc(q.fm) + '</div>' : '') + '</td><td dir="ltr" class="kc">' + esc(q.tg) + '</td><td class="kc">' + esc(q.w) + '</td><td class="kc">' + esc(q.fq) + '</td><td class="kc">' + esc(q.ty) + '</td></tr>'; }).join('') + '</tbody></table>' : '<table class="it"><tbody>' + list.map(function (x, k) { return '<tr><td class="n"><span style="background:' + cl[0] + ';color:' + cl[1] + '">' + si + '.' + (k + 1) + '</span></td><td>' + esc(pk(x)) + '</td></tr>'; }).join('') + '</tbody></table>') + '';
+    body += '<h3 style="background:' + cl[0] + ';color:' + cl[1] + ';border-' + (en ? 'left' : 'right') + ':5px solid ' + cl[1] + '">' + si + ' · ' + esc(secs[s][en ? 1 : 0]) + '</h3>' + (s === 'kpi' ? '<table class="kt"><thead><tr>' + (en ? ['No.', 'Indicator', 'Target', 'Weight', 'Frequency', 'Type'] : ['م', 'المؤشر', 'المستهدف', 'الوزن', 'التكرار', 'النوع']).map(function (q) { return '<th style="background:' + cl[0] + ';color:' + cl[1] + '">' + q + '</th>'; }).join('') + '</tr></thead><tbody>' + list.map(function (x, k) { var q = jdKpiParse(pk(x)); return '<tr><td class="n"><span style="background:' + cl[0] + ';color:' + cl[1] + '">' + si + '.' + (k + 1) + '</span></td><td><b>' + esc(q.n) + '</b>' + (q.df ? '<div class="kd">' + esc(q.df) + '</div>' : '') + (q.fm ? '<div class="kf" dir="ltr">' + esc(q.fm) + '</div>' : '') + '</td><td dir="ltr" class="kc">' + esc(q.tg) + '</td><td class="kc">' + esc(q.w) + '</td><td class="kc">' + esc(q.fq) + '</td><td class="kc">' + esc(q.ty) + '</td></tr>'; }).join('') + '</tbody></table>' : '<table class="it"><tbody>' + (function () { var lg = ''; return list.map(function (x, k) { var q = s === 'resp' ? JDG.grpOf(pk(x)) : { g: '', t: pk(x) }, gh = ''; if (q.g && q.g !== lg) { lg = q.g; gh = '<tr><td colspan="2" class="gh" style="color:' + cl[1] + ';border-bottom:2px solid ' + cl[0] + '">' + esc(q.g) + '</td></tr>'; } return gh + '<tr><td class="n"><span style="background:' + cl[0] + ';color:' + cl[1] + '">' + si + '.' + (k + 1) + '</span></td><td>' + esc(q.t) + '</td></tr>'; }).join(''); })() + '</tbody></table>') + '';
   });
   var cell = function (k, v) { return '<td><span>' + esc(k) + '</span><b>' + esc(v || '-') + '</b></td>'; };
   var css = '@page{size:A4;margin:14mm 15mm 18mm}*{box-sizing:border-box}body{font-family:' + (en ? '"Segoe UI",Arial,sans-serif' : 'Tahoma,"Segoe UI",Arial,sans-serif') + ';font-size:12px;line-height:1.65;color:#14201b;margin:0 auto;max-width:180mm;overflow-wrap:anywhere;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
     '.top{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:3px solid #1d6b52;padding-bottom:8px;margin-bottom:10px}.co{font-size:12px;color:#1d6b52;font-weight:700}.ti{font-size:21px;font-weight:700;margin-top:2px}.lg{height:17mm;width:auto;display:block;margin-bottom:4px}' +
     '.pt{font-size:16px;font-weight:700;margin:0 0 8px}table.mt{width:100%;border-collapse:collapse;margin:0 0 10px}table.mt td{border:1px solid #cfe0d8;padding:5px 8px;width:33.33%;vertical-align:top}table.mt td span{display:block;font-size:10px;color:#5b6b65}' +
     '.bx{background:#f1f7f4;border-inline-start:4px solid #1d6b52;border-radius:4px;padding:6px 10px;margin:6px 0}.bx b{display:block;color:#1d6b52;font-size:11px}' +
-    'table.kt{width:100%;border-collapse:collapse;font-size:11px}table.kt th{padding:4px 6px;border:1px solid #cfd8d3;text-align:start;font-size:11px}table.kt td{border:1px solid #dfe9e4;padding:4px 6px;vertical-align:top}table.kt tr{page-break-inside:avoid}table.kt td.n{width:34px;white-space:nowrap}table.kt td.n span{display:inline-block;padding:0 6px;border-radius:9px;font-size:10px;font-weight:700}table.kt .kd{font-size:10.5px;color:#4a5a54;margin-top:2px}table.kt .kf{font-size:10px;color:#6a7a73;margin-top:2px;text-align:start}table.kt td.kc{white-space:nowrap;text-align:center}' +
+    'td.gh{font-weight:700;font-size:12px;padding:8px 4px 2px!important;border-left:0!important;border-right:0!important;border-top:0!important}table.kt{width:100%;border-collapse:collapse;font-size:11px}table.kt th{padding:4px 6px;border:1px solid #cfd8d3;text-align:start;font-size:11px}table.kt td{border:1px solid #dfe9e4;padding:4px 6px;vertical-align:top}table.kt tr{page-break-inside:avoid}table.kt td.n{width:34px;white-space:nowrap}table.kt td.n span{display:inline-block;padding:0 6px;border-radius:9px;font-size:10px;font-weight:700}table.kt .kd{font-size:10.5px;color:#4a5a54;margin-top:2px}table.kt .kf{font-size:10px;color:#6a7a73;margin-top:2px;text-align:start}table.kt td.kc{white-space:nowrap;text-align:center}' +
     'h3{margin:14px 0 4px;padding:4px 10px;font-size:13px;border-radius:4px;page-break-after:avoid}table.it{width:100%;border-collapse:collapse}table.it th{height:0;padding:0;border:0}table.it td{border-bottom:1px solid #dfe9e4;padding:5px 6px;vertical-align:top}table.it tr{page-break-inside:avoid}td.n{width:48px;text-align:center}td.n span{display:inline-block;min-width:38px;padding:1px 6px;border-radius:10px;font-weight:700;font-size:11px}' +
     '.sg{margin-top:22px;width:100%;border-collapse:collapse;page-break-inside:avoid}.sg td{border:1px solid #9db8ac;height:64px;width:33.33%;vertical-align:top;padding:5px 8px;font-size:11px}.sg td span{display:block;color:#1d6b52;font-weight:700}' +
     '.ft{margin-top:14px;border-top:1px solid #cfe0d8;padding-top:3px;font-size:9px;color:#6a7a73;display:flex;justify-content:space-between}';
@@ -17195,10 +17221,11 @@ function jdsLibContent(r,lp){
   var c=jdsBuildFor(r),pa=r.PositionAr||r.Position||'',pe=r.Position||r.PositionAr||'',da=r.DeptAr||r.Dept||'',de=r.Dept||r.DeptAr||'';
   c.purpose={ar:String(lp.purpose.ar).split('{P}').join(pa).split('{D}').join(da),en:String(lp.purpose.en).split('{P}').join(pe).split('{D}').join(de)};
   var keep=c.items.filter(function(x){return x.s!=='resp'&&x.s!=='kpi'}),eng=c.items.filter(function(x){return x.s==='resp'});
-  var rs=(lp.resp||[]).map(function(x){return {s:'resp',ar:x.ar,en:x.en}}),ks=(lp.kpi||[]).map(function(x){return {s:'kpi',ar:x.ar,en:x.en}});
-  var last=rs.length&&/^أي مهام أخرى/.test(rs[rs.length-1].ar)?rs.pop():null;
-  rs=rs.concat(eng);if(last)rs.push(last);
-  c.items=rs.concat(keep,ks);return c}
+  var ks=(lp.kpi||[]).map(function(x){return {s:'kpi',ar:x.ar,en:x.en}}),tag=function(g,x){var y=JDG.tg(g,x.ar+'§'+x.en);return {s:'resp',ar:y.ar,en:y.en}};
+  var rs=(lp.resp||[]).map(function(x){return /^أي مهام أخرى/.test(x.ar)?tag('other',x):tag('kra',x)});
+  var rank=function(x){var g=JDG.grpOf(x.ar).g,k=0;JDG.GRN.forEach(function(n,i){if(JDG.GR[n][0]===g)k=i});return k};
+  var all=eng.concat(rs).map(function(x,i){return {x:x,i:i,r:rank(x)}}).sort(function(a,b){return a.r-b.r||a.i-b.i}).map(function(o){return o.x});
+  c.items=JDG.dedupe(all.concat(keep,ks));return c}
 async function jdsLibApply(){
   var lib=JDS.lib;if(!lib)return;var idx={};(JDS.d||[]).forEach(function(r){if(r.Code){var k=String(r.Code).trim().toUpperCase();(idx[k]=idx[k]||[]).push(r)}});
   var todo=[],skipped=0;
@@ -17273,6 +17300,7 @@ function jdsEditor(){
   h+=card(L('بيانات الوظيفة','Position summary'),head);
   JDS_ORDER.forEach(function(s){var list=items.filter(function(x){return x.s===s});
     var body=list.map(function(x){var ix=c.items.indexOf(x);return '<div style="display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed #dde6e2"><span style="margin-top:6px">'+jdsNumChip(x)+'</span><div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px"><textarea data-jdi="'+ix+'" data-l="ar" rows="2" style="width:100%">'+esc(x.ar||'')+'</textarea><textarea dir="ltr" data-jdi="'+ix+'" data-l="en" rows="2" style="width:100%;text-align:left">'+esc(x.en||'')+'</textarea></div><div style="display:flex;flex-direction:column;gap:2px"><button class="mini" data-jd="up" data-i="'+ix+'" title="'+L('لأعلى','Up')+'">▲</button><button class="mini" data-jd="down" data-i="'+ix+'" title="'+L('لأسفل','Down')+'">▼</button><button class="mini" data-jd="del" data-i="'+ix+'" title="'+L('حذف','Delete')+'">✕</button>'+(s==='kpi'?'<button class="mini" data-kp="fromitem" data-i="'+ix+'" title="'+L('اعتمد البند ده كمؤشر أداء KPI','Approve this item as a KPI')+'" style="margin-top:4px;white-space:nowrap;'+(kpsIsApproved(r,x)?'background:#E8F5E9;color:#1B5E20':'')+'">'+(kpsIsApproved(r,x)?'✓ KPI':L('اعتمد KPI','Make KPI'))+'</button>':'')+'</div></div>'}).join('');
+    if(s==='resp')body='<div style="font-size:12px;color:#667;margin-bottom:6px">'+L('كل بند بصيغة «اسم القسم¦نص البند». غيّر اسم القسم لنقل البند لقسم تاني، أو امسحه عشان يبقى بند عادي.','Each item reads "group name¦item text". Change the group name to move an item to another group, or remove it for a plain item.')+'</div>'+body;
     h+=card(L(JDS_SEC[s][0],JDS_SEC[s][1])+' ('+list.length+')',(body||'<div class="empty">'+L('مفيش بنود.','No items.')+'</div>')+'<div style="margin-top:8px"><button class="btn secondary" data-jd="add" data-s="'+s+'">'+L('إضافة بند','Add item')+'</button></div>');if(s==='kpi')h+=kpsEditorCard(r)});
   return h}
 function jdsCopyIn(){kpsCopy();document.querySelectorAll('[data-jdf]').forEach(function(t){var f=t.getAttribute('data-jdf'),l=t.getAttribute('data-l');JDS.edit.c[f]=JDS.edit.c[f]||{ar:'',en:''};JDS.edit.c[f][l]=t.value});document.querySelectorAll('[data-jdi]').forEach(function(t){var x=JDS.edit.c.items[+t.getAttribute('data-jdi')];if(x)x[t.getAttribute('data-l')]=t.value})}

@@ -1001,6 +1001,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 #jdBox .jdt{font-size:20px;font-weight:700}#jdBox .jdt2{color:#667;font-size:13px;font-weight:400;margin-top:2px}#jdBox .jdmeta{font-size:12px;color:#667;text-align:center;white-space:nowrap}
 #jdBox .jdbox{background:#f3f7f5;border-radius:10px;padding:8px 12px;margin:0 0 10px}#jdBox .jde{color:#556;font-size:13px;text-align:left}
 #jdBox .jdh{margin:18px 0 6px;padding:6px 12px;border-radius:8px;font-size:15px}
+#jdBox .jdgh{margin:12px 0 2px;padding:3px 6px;font-weight:700;font-size:13.5px}
 #jdBox table.jdkt{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}#jdBox .jdkt th{padding:6px;background:#eef3f0;border:1px solid #cfd8d3;text-align:start;font-size:12px}#jdBox .jdkt td{padding:6px;border:1px solid #dfe9e4;vertical-align:top}#jdBox .jdkt td.kc{white-space:nowrap;text-align:center}#jdBox .jdkt tr.sel td{background:#fff8e1}#jdBox .jdkt .kd{font-size:12px;color:#556;margin-top:3px}#jdBox .jdkt .kf{font-size:11px;color:#6a7a73;margin-top:3px;text-align:start}
 #jdBox .jdi{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;border-bottom:1px dashed #dde6e2;border-radius:8px}#jdBox .jdi.sel{background:#fff8e1}
 #jdBox .jdn{display:inline-block;min-width:44px;padding:0 8px;height:26px;border-radius:13px;text-align:center;font-size:13px;font-weight:700;line-height:26px;margin-top:2px;flex:none}
@@ -5321,14 +5322,14 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     ord.forEach(function (s) {
       var list = items.filter(function (x) { return x.s === s; }); if (!list.length || !secs[s]) return;
       var cl = COL[s], si = present.indexOf(s) + 1;
-      body += '<h3 style="background:' + cl[0] + ';color:' + cl[1] + ';border-' + (en ? 'left' : 'right') + ':5px solid ' + cl[1] + '">' + si + ' · ' + esc(secs[s][en ? 1 : 0]) + '</h3>' + (s === 'kpi' ? '<table class="kt"><thead><tr>' + (en ? ['No.', 'Indicator', 'Target', 'Weight', 'Frequency', 'Type'] : ['م', 'المؤشر', 'المستهدف', 'الوزن', 'التكرار', 'النوع']).map(function (q) { return '<th style="background:' + cl[0] + ';color:' + cl[1] + '">' + q + '</th>'; }).join('') + '</tr></thead><tbody>' + list.map(function (x, k) { var q = jdKpiParse(pk(x)); return '<tr><td class="n"><span style="background:' + cl[0] + ';color:' + cl[1] + '">' + si + '.' + (k + 1) + '</span></td><td><b>' + esc(q.n) + '</b>' + (q.df ? '<div class="kd">' + esc(q.df) + '</div>' : '') + (q.fm ? '<div class="kf" dir="ltr">' + esc(q.fm) + '</div>' : '') + '</td><td dir="ltr" class="kc">' + esc(q.tg) + '</td><td class="kc">' + esc(q.w) + '</td><td class="kc">' + esc(q.fq) + '</td><td class="kc">' + esc(q.ty) + '</td></tr>'; }).join('') + '</tbody></table>' : '<table class="it"><tbody>' + list.map(function (x, k) { return '<tr><td class="n"><span style="background:' + cl[0] + ';color:' + cl[1] + '">' + si + '.' + (k + 1) + '</span></td><td>' + esc(pk(x)) + '</td></tr>'; }).join('') + '</tbody></table>');
+      body += '<h3 style="background:' + cl[0] + ';color:' + cl[1] + ';border-' + (en ? 'left' : 'right') + ':5px solid ' + cl[1] + '">' + si + ' · ' + esc(secs[s][en ? 1 : 0]) + '</h3>' + (s === 'kpi' ? '<table class="kt"><thead><tr>' + (en ? ['No.', 'Indicator', 'Target', 'Weight', 'Frequency', 'Type'] : ['م', 'المؤشر', 'المستهدف', 'الوزن', 'التكرار', 'النوع']).map(function (q) { return '<th style="background:' + cl[0] + ';color:' + cl[1] + '">' + q + '</th>'; }).join('') + '</tr></thead><tbody>' + list.map(function (x, k) { var q = jdKpiParse(pk(x)); return '<tr><td class="n"><span style="background:' + cl[0] + ';color:' + cl[1] + '">' + si + '.' + (k + 1) + '</span></td><td><b>' + esc(q.n) + '</b>' + (q.df ? '<div class="kd">' + esc(q.df) + '</div>' : '') + (q.fm ? '<div class="kf" dir="ltr">' + esc(q.fm) + '</div>' : '') + '</td><td dir="ltr" class="kc">' + esc(q.tg) + '</td><td class="kc">' + esc(q.w) + '</td><td class="kc">' + esc(q.fq) + '</td><td class="kc">' + esc(q.ty) + '</td></tr>'; }).join('') + '</tbody></table>' : '<table class="it"><tbody>' + (function () { var lg = ''; return list.map(function (x, k) { var q = s === 'resp' ? jdGrp(pk(x)) : { g: '', t: pk(x) }, gh = ''; if (q.g && q.g !== lg) { lg = q.g; gh = '<tr><td colspan="2" class="gh" style="color:' + cl[1] + ';border-bottom:2px solid ' + cl[0] + '">' + esc(q.g) + '</td></tr>'; } return gh + '<tr><td class="n"><span style="background:' + cl[0] + ';color:' + cl[1] + '">' + si + '.' + (k + 1) + '</span></td><td>' + esc(q.t) + '</td></tr>'; }).join(''); })() + '</tbody></table>');
     });
     var cell = function (k, v) { return '<td><span>' + esc(k) + '</span><b>' + esc(v || '-') + '</b></td>'; };
     var css = '@page{size:A4;margin:14mm 15mm 18mm}*{box-sizing:border-box}body{font-family:' + (en ? '"Segoe UI",Arial,sans-serif' : 'Tahoma,"Segoe UI",Arial,sans-serif') + ';font-size:12px;line-height:1.65;color:#14201b;margin:0 auto;max-width:180mm;overflow-wrap:anywhere;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
       '.top{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:3px solid #1d6b52;padding-bottom:8px;margin-bottom:10px}.co{font-size:12px;color:#1d6b52;font-weight:700}.ti{font-size:21px;font-weight:700;margin-top:2px}.lg{height:17mm;width:auto;display:block;margin-bottom:4px}' +
       '.pt{font-size:16px;font-weight:700;margin:0 0 8px}table.mt{width:100%;border-collapse:collapse;margin:0 0 10px}table.mt td{border:1px solid #cfe0d8;padding:5px 8px;width:33.33%;vertical-align:top}table.mt td span{display:block;font-size:10px;color:#5b6b65}' +
       '.bx{background:#f1f7f4;border-inline-start:4px solid #1d6b52;border-radius:4px;padding:6px 10px;margin:6px 0}.bx b{display:block;color:#1d6b52;font-size:11px}' +
-      'table.kt{width:100%;border-collapse:collapse;font-size:11px}table.kt th{padding:4px 6px;border:1px solid #cfd8d3;text-align:start;font-size:11px}table.kt td{border:1px solid #dfe9e4;padding:4px 6px;vertical-align:top}table.kt tr{page-break-inside:avoid}table.kt td.n{width:34px;white-space:nowrap}table.kt td.n span{display:inline-block;padding:0 6px;border-radius:9px;font-size:10px;font-weight:700}table.kt .kd{font-size:10.5px;color:#4a5a54;margin-top:2px}table.kt .kf{font-size:10px;color:#6a7a73;margin-top:2px;text-align:start}table.kt td.kc{white-space:nowrap;text-align:center}' +
+      'td.gh{font-weight:700;font-size:12px;padding:8px 4px 2px!important;border-left:0!important;border-right:0!important;border-top:0!important}table.kt{width:100%;border-collapse:collapse;font-size:11px}table.kt th{padding:4px 6px;border:1px solid #cfd8d3;text-align:start;font-size:11px}table.kt td{border:1px solid #dfe9e4;padding:4px 6px;vertical-align:top}table.kt tr{page-break-inside:avoid}table.kt td.n{width:34px;white-space:nowrap}table.kt td.n span{display:inline-block;padding:0 6px;border-radius:9px;font-size:10px;font-weight:700}table.kt .kd{font-size:10.5px;color:#4a5a54;margin-top:2px}table.kt .kf{font-size:10px;color:#6a7a73;margin-top:2px;text-align:start}table.kt td.kc{white-space:nowrap;text-align:center}' +
       'h3{margin:14px 0 4px;padding:4px 10px;font-size:13px;border-radius:4px;page-break-after:avoid}table.it{width:100%;border-collapse:collapse}table.it th{height:0;padding:0;border:0}table.it td{border-bottom:1px solid #dfe9e4;padding:5px 6px;vertical-align:top}table.it tr{page-break-inside:avoid}td.n{width:48px;text-align:center}td.n span{display:inline-block;min-width:38px;padding:1px 6px;border-radius:10px;font-weight:700;font-size:11px}' +
       '.sg{margin-top:22px;width:100%;border-collapse:collapse;page-break-inside:avoid}.sg td{border:1px solid #9db8ac;height:64px;width:33.33%;vertical-align:top;padding:5px 8px;font-size:11px}.sg td span{display:block;color:#1d6b52;font-weight:700}' +
       '.ft{margin-top:14px;border-top:1px solid #cfe0d8;padding-top:3px;font-size:9px;color:#6a7a73;display:flex;justify-content:space-between}';
@@ -5357,7 +5358,10 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     b.innerHTML = loadingHtml();
     api('jdMine').then(function (j) { JD.j = j; JD.form = null; renderJd(); }).catch(function (e) { if (!handleError(e)) b.innerHTML = errHtml(e); });
   }
-  function jdPk(o) { o = o || {}; return LANG === 'en' ? (o.en || o.ar || '') : (o.ar || o.en || ''); }
+  /* a responsibility may carry its group as "group name¦text"; KPI items have several ¦ and are left alone */
+  function jdGrp(t) { t = String(t == null ? '' : t); var i = t.indexOf('\u00a6'); if (i <= 0 || t.indexOf('\u00a6', i + 1) >= 0) return { g: '', t: t }; return { g: t.slice(0, i), t: t.slice(i + 1) }; }
+  function jdRaw(o) { o = o || {}; return LANG === 'en' ? (o.en || o.ar || '') : (o.ar || o.en || ''); }
+  function jdPk(o) { return jdGrp(jdRaw(o)).t; }
   function jdBlock(ttl, o) {
     var t = jdPk(o); if (!t) return '';
     return '<div class="jdbox"><b>' + bi(ttl[0], ttl[1]) + '</b><div class="jda">' + esc(t) + '</div></div>';
@@ -5385,9 +5389,11 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         }).join('') + '</tbody></table></div>' + (can ? '<div class="jdsecbar"><button type="button" class="sec jdb" data-jdsec="' + s + '">' + (JD.sec === s ? bi('إغلاق', 'Close') : bi('طلب تعديل', 'Request edit')) + '</button></div>' : '');
         return;
       }
+      var lgv = '';
       h += '<h3 class="jdh" style="background:' + JD_COL[s][0] + ';color:' + JD_COL[s][1] + ';border-inline-start:5px solid ' + JD_COL[s][1] + '">' + LB[list[0].n].si + ' · ' + bi(JD_SECS[s][0], JD_SECS[s][1]) + '</h3>' + list.map(function (x) {
-        var p = jdPend(x.n), mark = JD.sec === s && can && !p;
-        return '<div class="jdi' + (f && f.n === x.n ? ' sel' : '') + '" id="jdi' + x.n + '">' + jdChip(LB[x.n]) + '<div class="jdx"><div class="jda">' + esc(jdPk(x)) + '</div>' +
+        var p = jdPend(x.n), mark = JD.sec === s && can && !p, hd = '', q = s === 'resp' ? jdGrp(jdRaw(x)) : { g: '' };
+        if (q.g && q.g !== lgv) { lgv = q.g; hd = '<div class="jdgh" style="color:' + JD_COL[s][1] + ';border-bottom:2px solid ' + JD_COL[s][0] + '">' + esc(q.g) + '</div>'; }
+        return hd + '<div class="jdi' + (f && f.n === x.n ? ' sel' : '') + '" id="jdi' + x.n + '">' + jdChip(LB[x.n]) + '<div class="jdx"><div class="jda">' + esc(jdPk(x)) + '</div>' +
           (p ? '<span class="badge b-Pending">' + bi('طلب قيد المراجعة', 'Request under review') + '</span>' : '') + '</div>' +
           (mark ? '<div class="jdmk"><button type="button" class="jdm jdm-e" data-jde="' + x.n + '" title="' + esc(L('طلب تعديل نص المادة', 'Request an edit of this item')) + '" aria-label="' + esc(L('تعديل', 'Edit')) + '">&#8943;</button><button type="button" class="jdm jdm-x" data-jddel="' + x.n + '" title="' + esc(L('طلب إلغاء المادة', 'Request removal of this item')) + '" aria-label="' + esc(L('إلغاء', 'Remove')) + '">&#10005;</button></div>' : '') + '</div>';
       }).join('') + (can ? '<div class="jdsecbar"><button type="button" class="sec jdb" data-jdsec="' + s + '">' + (JD.sec === s ? bi('إغلاق', 'Close') : bi('طلب تعديل', 'Request edit')) + '</button></div>' + (JD.sec === s ? '<p class="small jdhint">' + biText('✕ لطلب إلغاء المادة، و ⋯ لطلب تعديل نصها. | ✕ requests removal of the item, ⋯ requests an edit of its text.') + '</p>' : '') : '');
@@ -5412,7 +5418,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var nw = ed && ed.Jd ? ed.Jd.New || {} : {};
     if (ed && ed.Jd && ed.Jd.Del) del = true;
     JD.sec = '';
-    JD.form = { n: n, del: !!del, ar: ed && !del ? (nw.ar || '') : x.ar, en: ed && !del ? (nw.en || '') : x.en, why: ed ? (ed.Reason || '') : '', edit: ed || null };
+    JD.form = { n: n, del: !!del, ar: jdGrp(ed && !del ? (nw.ar || '') : x.ar).t, en: jdGrp(ed && !del ? (nw.en || '') : x.en).t, why: ed ? (ed.Reason || '') : '', edit: ed || null };
     renderJd();
     var fm = $('jdForm'); if (fm && fm.scrollIntoView) fm.scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
@@ -5438,6 +5444,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     } else {
       var ar = String($('jdNewAr').value || '').trim(), en = String($('jdNewEn').value || '').trim();
       if (!ar && !en) { msg($('jdMsg'), 'اكتب النص المقترح | Write the proposed text', 'err'); return; }
+      var ga = x ? jdGrp(x.ar).g : '', ge = x ? jdGrp(x.en).g : '';
+      if (ga && ar) ar = ga + '\u00a6' + ar; if (ge && en) en = ge + '\u00a6' + en;
       if (x && ar === x.ar && (!en || en === x.en)) { msg($('jdMsg'), 'النص المقترح زي الحالي | The proposed text is the same as the current one', 'err'); return; }
       payload = { type: 'JobDescEdit', item: f.n, newAr: ar, newEn: en, reason: why };
     }
