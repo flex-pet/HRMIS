@@ -17419,20 +17419,29 @@ function kpsPerLbl(p){if(/-Y$/.test(p))return L('سنة '+p.slice(0,4),'Year '+p
 function kpsChip(p){if(p==null)return '<span style="color:#889">-</span>';var c=p>=100?['#E8F5E9','#1B5E20']:p>=80?['#FFF8E1','#8a6a22']:['#FDECEA','#B71C1C'];return '<span style="background:'+c[0]+';color:'+c[1]+';padding:2px 9px;border-radius:10px;font-size:12px;font-weight:700">'+p+'%</span>'}
 function kpsName(d){return LANG==='en'?(d.NameEn||d.NameAr):(d.NameAr||d.NameEn)}
 function kpsV(id){var e=document.getElementById(id);return e?String(e.value==null?'':e.value):''}
-function kpsCopy(){var f=KPS.form;if(!f||!document.getElementById('kp_nar'))return;f.nameAr=kpsV('kp_nar');f.nameEn=kpsV('kp_nen');f.unit=kpsV('kp_un');f.dir=kpsV('kp_dir');f.weight=kpsV('kp_w');f.freq=kpsV('kp_fq');f.from=kpsV('kp_fr');f.to=kpsV('kp_to');if(document.getElementById('kp_st'))f.status=kpsV('kp_st')}
+function kpsCopy(){var f=KPS.form;if(!f||!document.getElementById('kp_nar'))return;f.nameAr=kpsV('kp_nar');f.nameEn=kpsV('kp_nen');f.unit=kpsV('kp_un');f.dir=kpsV('kp_dir');f.weight=kpsV('kp_w');if(document.getElementById('kp_sel'))f.sel=kpsV('kp_sel');f.freq=kpsV('kp_fq');f.from=kpsV('kp_fr');f.to=kpsV('kp_to');if(document.getElementById('kp_st'))f.status=kpsV('kp_st')}
 function kpsNewForm(pos,nameAr,nameEn,def){
-  KPS.form=def?{id:def.KpiId,pos:{key:def.JdKey,Position:def.Position,PositionAr:def.PositionAr,Dept:def.Dept,DeptAr:def.DeptAr},nameAr:def.NameAr,nameEn:def.NameEn,unit:def.Unit,dir:def.Dir,weight:def.Weight,freq:def.Freq,from:def.FromDate,to:def.ToDate,status:def.Status}
-   :{id:'',pos:{key:pos.key,Position:pos.Position,PositionAr:pos.PositionAr,Dept:pos.Dept,DeptAr:pos.DeptAr},nameAr:nameAr||'',nameEn:nameEn||'',unit:'%',dir:'up',weight:'',freq:'M',from:new Date().toISOString().slice(0,10),to:'',status:'Active'}}
+  KPS.form=def?{id:def.KpiId,pos:{key:def.JdKey,Position:def.Position,PositionAr:def.PositionAr,Dept:def.Dept,DeptAr:def.DeptAr},nameAr:def.NameAr,nameEn:def.NameEn,unit:def.Unit,dir:def.Dir,weight:def.Weight,sel:def.Selection==='Mandatory'?'Mandatory':'Optional',freq:def.Freq,from:def.FromDate,to:def.ToDate,status:def.Status}
+   :{id:'',pos:{key:pos.key,Position:pos.Position,PositionAr:pos.PositionAr,Dept:pos.Dept,DeptAr:pos.DeptAr},nameAr:nameAr||'',nameEn:nameEn||'',unit:'%',dir:'up',weight:'',sel:'Optional',freq:'M',from:new Date().toISOString().slice(0,10),to:'',status:'Active'}}
+var KPS_MIN=4,KPS_MAX=7;
+function kpsCnt(key,exId,w,st){var n=0,tot=0;kpsDefsOf(key).forEach(function(d){if(d.Status==='Active'&&d.KpiId!==exId){n++;tot+=Number(d.Weight)||0}});
+  var adds=(st==null||st==='Active')?1:0,cw=Number(w);if(adds&&!isNaN(cw))tot+=cw;return {n:n+adds,tot:Math.round(tot*100)/100,others:n}}
+function kpsCntHtml(key,exId,w,st){var c=kpsCnt(key,exId,w,st),bad=c.n>KPS_MAX||c.tot>100,low=c.n<KPS_MIN,col=bad?'#B71C1C':(low||c.tot<100)?'#8a6a22':'#1B5E20',bg=bad?'#FDECEA':(low||c.tot<100)?'#FFF8E1':'#E8F5E9';
+  return '<div style="margin:0 0 10px;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:600;background:'+bg+';color:'+col+'">'+L('المؤشر رقم '+c.n+' من '+KPS_MAX+' (الحد الأدنى '+KPS_MIN+')','Indicator '+c.n+' of '+KPS_MAX+' (minimum '+KPS_MIN+')')+' · '+L('الأوزان: '+c.tot+' من 100 · المتبقي '+Math.round((100-c.tot)*100)/100,'Weights: '+c.tot+' of 100 · '+Math.round((100-c.tot)*100)/100+' left')+(c.n>KPS_MAX?' · '+L('عدد أكبر من الحد الأقصى','over the maximum'):'')+(c.tot>100?' · '+L('الأوزان زادت عن 100','weights exceed 100'):'')+'</div>'}
+function kpsPosSummary(key){var c=kpsCnt(key,'',0,'Stopped'),ok=c.n>=KPS_MIN&&c.n<=KPS_MAX&&c.tot===100,col=ok?'#1B5E20':'#8a6a22',bg=ok?'#E8F5E9':'#FFF8E1';
+  return '<div style="margin:0 0 10px;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:600;background:'+bg+';color:'+col+'">'+L('المؤشرات الشغالة: '+c.n+' من '+KPS_MAX+' (من '+KPS_MIN+' إلى '+KPS_MAX+')','Active indicators: '+c.n+' of '+KPS_MAX+' ('+KPS_MIN+' to '+KPS_MAX+')')+' · '+L('الأوزان: '+c.tot+' من 100','Weights: '+c.tot+' of 100')+(ok?' ✓':c.n<KPS_MIN?' · '+L('ناقص '+(KPS_MIN-c.n)+' على الأقل','at least '+(KPS_MIN-c.n)+' more needed'):c.tot!==100?' · '+L('المتبقي '+Math.round((100-c.tot)*100)/100,Math.round((100-c.tot)*100)/100+' left'):'')+'</div>'}
 function kpsFormHtml(){
   var f=KPS.form,p=f.pos,dis=KPS.busy?' disabled':'',sel=function(v,a){return v===a?' selected':''};
   return '<div id="kpForm" style="border:2px solid #1d6b52;border-radius:12px;padding:12px;margin:0 0 12px;background:#f7fbf9"><div style="font-weight:700;margin-bottom:8px">'+(f.id?L('تعديل مؤشر','Edit KPI'):L('مؤشر جديد','New KPI'))+' · '+esc(p.PositionAr||p.Position)+'</div>'+
    '<div style="font-size:12px;color:#667;margin-bottom:8px">'+L('المؤشر بيتطبق على كل اللي شاغلين الوظيفة دي.','The KPI applies to everyone who holds this position.')+(f.hint?' · '+L('المستهدف المقترح في المكتبة: ','Suggested target in the library: ')+'<bdi dir="ltr">'+esc(f.hint)+'</bdi> ('+L('سجّله من "الأهداف والقراءات" بعد الحفظ','set it from "Targets & readings" after saving')+')':'')+'</div>'+
+   '<div id="kp_cnt">'+kpsCntHtml(p.key,f.id,f.weight,f.status)+'</div>'+
    '<div class="frm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">'+
    '<label>'+L('اسم المؤشر (عربي)','KPI name (Arabic)')+'<input id="kp_nar" type="text" maxlength="200" value="'+esc(f.nameAr)+'"></label>'+
    '<label dir="ltr" style="text-align:left">'+L('اسم المؤشر (إنجليزي)','KPI name (English)')+'<input id="kp_nen" type="text" maxlength="200" value="'+esc(f.nameEn)+'"></label>'+
    '<label>'+L('وحدة القياس','Unit')+'<input id="kp_un" type="text" maxlength="20" placeholder="% / '+L('يوم','days')+'" value="'+esc(f.unit)+'"></label>'+
    '<label>'+L('الأفضل','Better is')+'<select id="kp_dir"><option value="up"'+sel(f.dir,'up')+'>'+L('الأعلى أفضل','Higher is better')+'</option><option value="down"'+sel(f.dir,'down')+'>'+L('الأقل أفضل','Lower is better')+'</option></select></label>'+
    '<label>'+L('الوزن (من 100)','Weight (of 100)')+'<input id="kp_w" type="number" min="0" max="100" step="0.5" value="'+esc(f.weight)+'"></label>'+
+   '<label>'+L('النوع','Type')+'<select id="kp_sel"><option value="Mandatory"'+sel(f.sel,'Mandatory')+'>'+L('إلزامي','Mandatory')+'</option><option value="Optional"'+sel(f.sel,'Optional')+'>'+L('اختياري','Optional')+'</option></select></label>'+
    '<label>'+L('تكرار القياس','Frequency')+'<select id="kp_fq"><option value="M"'+sel(f.freq,'M')+'>'+L('شهري','Monthly')+'</option><option value="Q"'+sel(f.freq,'Q')+'>'+L('ربع سنوي','Quarterly')+'</option><option value="Y"'+sel(f.freq,'Y')+'>'+L('سنوي','Yearly')+'</option></select></label>'+
    '<label>'+L('يسري من','Valid from')+'<input id="kp_fr" type="date" value="'+esc(f.from)+'"></label>'+
    '<label>'+L('حتى (اختياري)','Until (optional)')+'<input id="kp_to" type="date" value="'+esc(f.to)+'"></label>'+
@@ -17442,9 +17451,12 @@ function kpsSaveDef(){
   kpsCopy();var f=KPS.form;if(!f)return;
   if(!f.nameAr.trim()&&!f.nameEn.trim()){kpsSay(L('اكتب اسم المؤشر.','Enter the KPI name.'),'bad');render();return}
   var w=Number(f.weight);if(f.weight===''||isNaN(w)||w<0||w>100){kpsSay(L('الوزن لازم يبقى رقم من 0 لـ 100.','The weight must be a number from 0 to 100.'),'bad');render();return}
+  var cc=kpsCnt(f.pos.key,f.id,w,f.status||'Active');
+  if(f.status!=='Stopped'&&cc.n>KPS_MAX){kpsSay(L('الحد الأقصى '+KPS_MAX+' مؤشرات شغالة للوظيفة. أوقف مؤشر أو احذفه الأول.','At most '+KPS_MAX+' active indicators per position. Stop one first.'),'bad');render();return}
+  if(f.status!=='Stopped'&&cc.tot>100){kpsSay(L('مجموع الأوزان بقى '+cc.tot+' وده أكتر من 100. قلّل الوزن.','The weights total '+cc.tot+', over 100. Reduce the weight.'),'bad');render();return}
   if(f.from&&f.to&&f.to<f.from){kpsSay(L('تاريخ النهاية قبل البداية.','The end date is before the start date.'),'bad');render();return}
   KPS.busy=true;render();
-  hraCall('kpiDefSave',{request:{items:[{KpiId:f.id,Position:f.pos.Position,PositionAr:f.pos.PositionAr,Dept:f.pos.Dept,DeptAr:f.pos.DeptAr,NameAr:f.nameAr,NameEn:f.nameEn,Unit:f.unit,Dir:f.dir,Weight:w,Freq:f.freq,FromDate:f.from,ToDate:f.to,Status:f.status}]}})
+  hraCall('kpiDefSave',{request:{items:[{KpiId:f.id,Position:f.pos.Position,PositionAr:f.pos.PositionAr,Dept:f.pos.Dept,DeptAr:f.pos.DeptAr,NameAr:f.nameAr,NameEn:f.nameEn,Unit:f.unit,Dir:f.dir,Weight:w,Selection:f.sel==='Mandatory'?'Mandatory':'Optional',Freq:f.freq,FromDate:f.from,ToDate:f.to,Status:f.status}]}})
    .then(function(){KPS.form=null;kpsSay(L('اتحفظ المؤشر.','KPI saved.'),'ok');KPS.loading=false;return kpsLoad()})
    .catch(function(e){kpsSay((e&&e.message)||String(e),'bad');KPS.busy=false;render()})}
 function kpsReadings(){
@@ -17505,23 +17517,24 @@ function kpsTable(list,noOpen){
 /* inside the job description editor: the KPIs of this position and the "approve as KPI" form */
 function kpsEditorCard(r){
   if(!KPS.d){if(!KPS.loading&&!KPS.failed)setTimeout(kpsLoad,0);return card(L('مؤشرات الأداء والقياس','Performance Measures'),'<div class="empty">'+(KPS.failed?esc(KPS.msg?KPS.msg.t:''):L('جاري التحميل…','Loading…'))+'</div>')}
-  var list=kpsDefsOf(r.key),h=kpsBox();
+  var list=kpsDefsOf(r.key),h=kpsBox()+kpsPosSummary(r.key);
   if(KPS.form&&KPS.form.pos.key===r.key)h+=kpsFormHtml();
   h+=list.length?kpsTable(list,false):'<div class="empty">'+L('لسه ما فيش مؤشرات معتمدة للوظيفة دي. دوس "اعتمد كـ KPI" جنب أي بند في قسم المؤشرات.','No approved KPIs yet. Press "Approve as KPI" next to an item of the KPI section.')+'</div>';
   var nk=(JDS.edit?JDS.edit.c.items:[]).filter(function(x){return x.s==='kpi'&&!kpsIsApproved(r,x)}).length;
   if(nk)h='<div style="margin:0 0 10px"><button class="btn secondary" data-kp="approveall"'+(KPS.busy?' disabled':'')+'>'+L('اعتمد كل المؤشرات ('+nk+')','Approve all indicators ('+nk+')')+'</button></div>'+h;
   return card(L('مؤشرات الأداء والقياس','Performance Measures')+' ('+list.length+')',h)}
 function kpsItemInfo(it){var a=jdKpiParse(it.ar||''),e=jdKpiParse(it.en||''),w=parseFloat(String(a.w||e.w||'').replace(',','.')),fq=String(a.fq||'')+' '+String(e.fq||''),tg=String(a.tg||e.tg||'');
-  return {nameAr:a.n||e.n||'',nameEn:e.n||a.n||'',weight:isNaN(w)?'':w,freq:/سنو|year|annual/i.test(fq)?'Y':/ربع|quarter/i.test(fq)?'Q':'M',unit:/%/.test(tg)?'%':'',dir:/^\s*(≤|<)/.test(tg)?'down':'up',hint:tg.replace(/\s*\((مقترح|Proposed)\)\s*$/,'')}}
-function kpsFromItem(pos,it){var i=kpsItemInfo(it);kpsNewForm(pos,i.nameAr,i.nameEn);var f=KPS.form;f.unit=i.unit;f.dir=i.dir;f.weight=i.weight;f.freq=i.freq;f.hint=i.hint}
+  return {sel:/أساس|إلزام|إجبار|core|mandatory/i.test(String(a.ty||'')+' '+String(e.ty||''))?'Mandatory':'Optional',nameAr:a.n||e.n||'',nameEn:e.n||a.n||'',weight:isNaN(w)?'':w,freq:/سنو|year|annual/i.test(fq)?'Y':/ربع|quarter/i.test(fq)?'Q':'M',unit:/%/.test(tg)?'%':'',dir:/^\s*(≤|<)/.test(tg)?'down':'up',hint:tg.replace(/\s*\((مقترح|Proposed)\)\s*$/,'')}}
+function kpsFromItem(pos,it){var i=kpsItemInfo(it);kpsNewForm(pos,i.nameAr,i.nameEn);var f=KPS.form;f.unit=i.unit;f.dir=i.dir;f.weight=i.weight;f.sel=i.sel;f.freq=i.freq;f.hint=i.hint}
 function kpsIsApproved(r,x){var i=kpsItemInfo(x);return kpsDefsOf(r.key).some(function(d){return (i.nameAr&&d.NameAr===i.nameAr)||(i.nameEn&&d.NameEn===i.nameEn)})}
 function kpsApproveAll(r){
   if(!JDS.edit)return;jdsCopyIn();var its=JDS.edit.c.items.filter(function(x){return x.s==='kpi'&&!kpsIsApproved(r,x)});
   if(!its.length){kpsSay(L('كل المؤشرات معتمدة بالفعل.','All indicators are already approved.'),'ok');render();return}
+  var cur=kpsCnt(r.key,'',0,'Stopped');if(cur.n+its.length>KPS_MAX){kpsSay(L('الوظيفة فيها '+cur.n+' مؤشر شغال والحد الأقصى '+KPS_MAX+'. اعتمد المؤشرات واحد واحد (اختار من '+KPS_MIN+' لـ '+KPS_MAX+') بزر اعتمد KPI جنب كل بند.','The position has '+cur.n+' active indicators; the maximum is '+KPS_MAX+'. Approve them one by one with Make KPI.'),'bad');render();return}
   var list=its.map(function(x){return kpsItemInfo(x)}),tot=0;list.forEach(function(i){tot+=Number(i.weight)||0});
   if(!confirm(L('هيتم اعتماد '+list.length+' مؤشر بأوزانهم الحالية (مجموعها '+tot+'). المستهدف بتسجله بعد كده لكل فترة. تكمل؟','This approves '+list.length+' indicators with their current weights (total '+tot+'). Targets are set per period afterwards. Continue?')))return;
   KPS.busy=true;render();var td=new Date().toISOString().slice(0,10);
-  hraCall('kpiDefSave',{request:{items:list.map(function(i){return {KpiId:'',Position:r.Position,PositionAr:r.PositionAr,Dept:r.Dept,DeptAr:r.DeptAr,NameAr:i.nameAr,NameEn:i.nameEn,Unit:i.unit,Dir:i.dir,Weight:Number(i.weight)||0,Freq:i.freq,FromDate:td,ToDate:'',Status:'Active'}})}})
+  hraCall('kpiDefSave',{request:{items:list.map(function(i){return {KpiId:'',Position:r.Position,PositionAr:r.PositionAr,Dept:r.Dept,DeptAr:r.DeptAr,NameAr:i.nameAr,NameEn:i.nameEn,Unit:i.unit,Dir:i.dir,Weight:Number(i.weight)||0,Selection:i.sel,Freq:i.freq,FromDate:td,ToDate:'',Status:'Active'}})}})
    .then(function(){kpsSay(L('اتعتمد '+list.length+' مؤشر.','Approved '+list.length+' indicators.'),'ok');KPS.loading=false;return kpsLoad()})
    .catch(function(e){kpsSay((e&&e.message)||String(e),'bad');KPS.busy=false;render()})}
 function vHrKpi(){
@@ -17561,6 +17574,8 @@ function kpsReadingsView(){
   var rows=rd.rows.map(function(r){return '<tr><td>'+esc(r.EmpCode)+'</td><td>'+esc(LANG==='en'?(r.NameEn||r.NameAr):(r.NameAr||r.NameEn))+'</td><td><input type="number" step="any" data-kpa="'+esc(r.EmpCode)+'" value="'+esc(r.Actual==null?'':r.Actual)+'" style="width:110px"></td><td>'+kpsChip(r.Pct)+'</td><td><input type="text" maxlength="200" data-kpn="'+esc(r.EmpCode)+'" value="'+esc(r.Note||'')+'" style="width:100%;min-width:140px"></td><td style="font-size:11px;color:#778">'+esc(r.EnteredBy?r.EnteredBy+' · '+String(r.EnteredAt||'').slice(0,10):'')+'</td></tr>'}).join('');
   h+=card(L('قراءات الموظفين','Employee readings')+' ('+rd.rows.length+')',rd.rows.length?'<div class="tablewrap"><table><thead><tr><th>'+L('الكود','Code')+'</th><th>'+L('الاسم','Name')+'</th><th>'+L('الفعلي','Actual')+'</th><th>'+L('الإنجاز','Achievement')+'</th><th>'+L('ملاحظة','Note')+'</th><th>'+L('أدخلها','Entered by')+'</th></tr></thead><tbody>'+rows+'</tbody></table></div><div style="margin-top:10px"><button class="btn" data-kp="saverd"'+dis+'>'+L('حفظ القراءات','Save readings')+'</button></div>':'<div class="empty">'+L('مفيش موظفين شاغلين الوظيفة دي حاليًا.','Nobody holds this position at the moment.')+'</div>');
   return h}
+document.addEventListener('input',function(e){var t=e.target;if(!t||(t.id!=='kp_w'&&t.id!=='kp_st'))return;var f=KPS.form,b=document.getElementById('kp_cnt');if(!f||!b)return;b.innerHTML=kpsCntHtml(f.pos.key,f.id,kpsV('kp_w'),document.getElementById('kp_st')?kpsV('kp_st'):'Active')},true);
+document.addEventListener('change',function(e){var t=e.target;if(t&&t.id==='kp_st'){var f=KPS.form,b=document.getElementById('kp_cnt');if(f&&b)b.innerHTML=kpsCntHtml(f.pos.key,f.id,kpsV('kp_w'),kpsV('kp_st'))}},true);
 document.addEventListener('click',function(e){
   var el=e.target&&e.target.closest?e.target.closest('[data-kp]'):null;if(!el)return;e.preventDefault();e.stopPropagation();
   var a=el.getAttribute('data-kp');if(KPS.busy)return;kpsSay('');
