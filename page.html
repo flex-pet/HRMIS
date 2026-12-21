@@ -17068,7 +17068,7 @@ JDG.build = function (p) {
   /* header */
   var vb = sp(JDG.VERB[lv][0]), pu = sp(k.pur);
   var purpose = {
-    ar: vb.ar + ' ' + pu.ar + ' في ' + (dept.ar ? 'إدارة ' + dept.ar : 'الشركة') + ' في فلكس PET مصر، وذلك بصفته ' + title.ar + '، وفق سياسات الشركة ومتطلبات الجودة وسلامة الغذاء (FSSC 22000 / HACCP) والسلامة والصحة المهنية.',
+    ar: vb.ar + ' ' + pu.ar + ' في ' + (dept.ar ? 'إدارة ' + dept.ar : 'الشركة') + ' في فليكس بي إي تي مصر، وذلك بصفته ' + title.ar + '، وفق سياسات الشركة ومتطلبات الجودة وسلامة الغذاء (FSSC 22000 / HACCP) والسلامة والصحة المهنية.',
     en: 'The ' + title.en + ' ' + vb.en.charAt(0).toLowerCase() + vb.en.slice(1) + ' ' + pu.en + (dept.en ? ' in the ' + dept.en + ' department' : '') + ' at Flex PET Egypt, in line with company policies, quality and food safety requirements (FSSC 22000 / HACCP) and occupational health and safety.'
   };
   var rep = p.Reports ? { ar: p.Reports.ar || p.Reports.en || '', en: p.Reports.en || p.Reports.ar || '' } : { ar: 'حسب الهيكل التنظيمي المعتمد', en: 'As per the approved organization chart' };
@@ -17102,7 +17102,7 @@ function jdsDocHtml(meta,c,lang){
 function jdPrintDoc(m, c, lang, secs) {
   var en = lang === 'en', ord = ['resp', 'auth', 'qual', 'skills', 'cond', 'qhse', 'kpi', 'rel'];
   var T = en ? { co: 'Flex PET Egypt', ti: 'Job Description', pos: 'Position', dep: 'Department', gr: 'Grade', cd: 'Code', ver: 'Version', dt: 'Date', pu: 'Job purpose', rp: 'Reports to', sp: 'Supervises', no: 'No.', emp: 'Employee', mg: 'Direct manager', hr: 'Human Resources', sg: 'Name / signature / date' }
-    : { co: 'فلكس PET مصر', ti: 'التوصيف الوظيفي', pos: 'الوظيفة', dep: 'الإدارة', gr: 'الدرجة', cd: 'الكود', ver: 'الإصدار', dt: 'التاريخ', pu: 'الغرض من الوظيفة', rp: 'تتبع (المسؤول المباشر)', sp: 'يشرف على', no: 'م', emp: 'الموظف', mg: 'المدير المباشر', hr: 'الموارد البشرية', sg: 'الاسم / التوقيع / التاريخ' };
+    : { co: 'فليكس بي إي تي مصر', ti: 'التوصيف الوظيفي', pos: 'الوظيفة', dep: 'الإدارة', gr: 'الدرجة', cd: 'الكود', ver: 'الإصدار', dt: 'التاريخ', pu: 'الغرض من الوظيفة', rp: 'تتبع (المسؤول المباشر)', sp: 'يشرف على', no: 'م', emp: 'الموظف', mg: 'المدير المباشر', hr: 'الموارد البشرية', sg: 'الاسم / التوقيع / التاريخ' };
   var pk = function (o) { o = o || {}; return en ? (o.en || o.ar || '') : (o.ar || o.en || ''); };
   var title = en ? (m.Position || m.PositionAr || '') : (m.PositionAr || m.Position || ''), dept = en ? (m.Dept || m.DeptAr || '') : (m.DeptAr || m.Dept || '');
   var dt = String(m.PublishedAt || '').slice(0, 10) || new Date().toISOString().slice(0, 10);

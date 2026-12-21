@@ -5302,7 +5302,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function jdPrintDoc(m, c, lang, secs) {
     var en = lang === 'en', ord = ['resp', 'auth', 'qual', 'skills', 'cond', 'qhse', 'kpi', 'rel'];
     var T = en ? { co: 'Flex PET Egypt', ti: 'Job Description', pos: 'Position', dep: 'Department', gr: 'Grade', cd: 'Code', ver: 'Version', dt: 'Date', pu: 'Job purpose', rp: 'Reports to', sp: 'Supervises', no: 'No.', emp: 'Employee', mg: 'Direct manager', hr: 'Human Resources', sg: 'Name / signature / date' }
-      : { co: 'فلكس PET مصر', ti: 'التوصيف الوظيفي', pos: 'الوظيفة', dep: 'الإدارة', gr: 'الدرجة', cd: 'الكود', ver: 'الإصدار', dt: 'التاريخ', pu: 'الغرض من الوظيفة', rp: 'تتبع (المسؤول المباشر)', sp: 'يشرف على', no: 'م', emp: 'الموظف', mg: 'المدير المباشر', hr: 'الموارد البشرية', sg: 'الاسم / التوقيع / التاريخ' };
+      : { co: 'فليكس بي إي تي مصر', ti: 'التوصيف الوظيفي', pos: 'الوظيفة', dep: 'الإدارة', gr: 'الدرجة', cd: 'الكود', ver: 'الإصدار', dt: 'التاريخ', pu: 'الغرض من الوظيفة', rp: 'تتبع (المسؤول المباشر)', sp: 'يشرف على', no: 'م', emp: 'الموظف', mg: 'المدير المباشر', hr: 'الموارد البشرية', sg: 'الاسم / التوقيع / التاريخ' };
     var pk = function (o) { o = o || {}; return en ? (o.en || o.ar || '') : (o.ar || o.en || ''); };
     var title = en ? (m.Position || m.PositionAr || '') : (m.PositionAr || m.Position || ''), dept = en ? (m.Dept || m.DeptAr || '') : (m.DeptAr || m.Dept || '');
     var dt = String(m.PublishedAt || '').slice(0, 10) || new Date().toISOString().slice(0, 10);
