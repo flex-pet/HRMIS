@@ -9396,15 +9396,17 @@ async function entSaveFileInbox(keepEntries){
   if(!keepEntries){ENT.list=[];entStore()}else{entStore()}entClose();ENT.flash=keepEntries?L('تم تصدير الملف مع الاحتفاظ بالإدخالات: ','Exported the file and kept the queued entries: ')+name:L('تم حفظ الملف الوسيط: ','The inbox file was saved: ')+name;entBar();setTimeout(function(){ENT.flash=null;entBar()},6000);
 }
 function initials(n){var p=S(n).split(' ').filter(Boolean);return ((p[0]||'?')[0]+((p[1]||'')[0]||'')).toUpperCase()}
-function empFiltered(){var w=wfd();if(!w||!w.emps)return [];var f=STATE.emp,q=nrm(f.q),fc=String(f.fc||'').trim().toLowerCase(),fn=nrm(f.fn||'');
+function empCfPass(e){var c=STATE.emp.cf;if(!c)return true;if(c==='cur')return !!e.active;if(c==='loc')return employeeClassKey(e.cls)==='Local';if(c==='exp')return employeeClassKey(e.cls)==='Expat';return true}
+function empFiltered(base){var w=wfd();if(!w||!w.emps)return [];var f=STATE.emp,q=nrm(f.q),fc=String(f.fc||'').trim().toLowerCase(),fn=nrm(f.fn||'');
   return newestEmployeeRecords(w.emps.filter(function(e){
     if(f.st==='active'&&!e.active)return false;if(f.st==='left'&&wfLiveSt(e)!=='Inactive')return false;if(f.st==='upcoming'&&wfLiveSt(e)!=='Upcoming')return false;
     if(f.dept&&e.dept!==f.dept)return false;if(f.cls&&e.cls!==f.cls)return false;if(f.plant&&!mpPlantIsEmp(e,f.plant))return false;
     if(q&&nrm([e.code,e.name,e.nameAr,e.dept,e.sec,e.pos].join(' ')).indexOf(q)<0)return false;
     if(fc&&String(e.code==null?'':e.code).toLowerCase().indexOf(fc)<0)return false;if(fn&&nrm([e.name,e.nameAr].join(' ')).indexOf(fn)<0)return false;
-    if(!empQfPass(e))return false;return true}));}
-function empKpisHtml(list){list=Array.isArray(list)?list:[];var current=list.filter(function(e){return !!e.active}).length,local=list.filter(function(e){return employeeClassKey(e.cls)==='Local'}).length,expat=list.filter(function(e){return employeeClassKey(e.cls)==='Expat'}).length;return kpi(L('الموظفون الحاليون','Current employees'),fmt(current,0))+kpi(L('إجمالي السجلات','All records'),fmt(list.length,0))+kpi(L('محليون','Local'),fmt(local,0))+kpi(L('وافدون','Expat'),fmt(expat,0))}
-function empRefresh(){var list=empFiltered(),k=document.getElementById('empKpis'),o=document.getElementById('empTbl');if(k)k.innerHTML=empKpisHtml(list);if(o)o.innerHTML=empTbl();setTimeout(empCountUpd,0)}
+    if(!empQfPass(e))return false;if(!base&&!empCfPass(e))return false;return true}));}
+function empKpisHtml(list){list=Array.isArray(list)?list:[];var current=list.filter(function(e){return !!e.active}).length,local=list.filter(function(e){return employeeClassKey(e.cls)==='Local'}).length,expat=list.filter(function(e){return employeeClassKey(e.cls)==='Expat'}).length;var cf=STATE.emp.cf||'',F=function(k){return {act:'emp-cf',k:k,st:cf===k?1:0,lab:[L('معروض','Shown')]}};return kpi(L('الموظفون الحاليون','Current employees'),fmt(current,0),'','',F('cur'))+kpi(L('إجمالي السجلات','All records'),fmt(list.length,0),'','',{act:'emp-cf',k:'',st:0})+kpi(L('محليون','Local'),fmt(local,0),'','',F('loc'))+kpi(L('وافدون','Expat'),fmt(expat,0),'','',F('exp'))}
+document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closest?ev.target.closest('[data-act="emp-cf"]'):null;if(!t)return;var ck=t.getAttribute('data-k')||'';STATE.emp.cf=(STATE.emp.cf===ck)?'':ck;empRefresh()});
+function empRefresh(){var list=empFiltered(),k=document.getElementById('empKpis'),o=document.getElementById('empTbl');if(k)k.innerHTML=empKpisHtml(empFiltered(true));if(o)o.innerHTML=empTbl();setTimeout(empCountUpd,0)}
 function vEmps(){var w=wfd();var h='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>'+L('الموظفون','Employees')+'</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="de-context-open" data-profile="wf_emp">'+L('+ إضافة موظف','+ Add employee')+'</button><button class="mini" data-act="nav" data-v="empdq">'+L('فحص بيانات الموظفين','Employee data quality')+'</button><button class="mini" data-act="nav" data-v="linkaudit">'+L('مطابقة الأنظمة','Cross-system reconciliation')+'</button><button class="mini" data-act="nav" data-v="life">'+L('دورة حياة الموظف','Employee lifecycle')+'</button><button class="mini" data-act="emp-export-master">'+L('تصدير دليل الموظفين','Export employee master')+'</button><button class="mini" data-act="emp-export-portal">'+L('تصدير بيانات بوابة الموظف','Export Employee Portal data')+'</button><button class="mini" data-act="emp-auto-reports">'+L('تعيين المدير المباشر تلقائياً','Auto-assign Reports To')+'</button><button class="mini" data-act="audit-open">'+L('سجل التعديلات','Change log')+'</button><button class="mini" data-act="nav" data-v="review">'+L('مراجعة التغييرات','Review changes')+'</button></div></div>';
   if(!w||!w.emps)return h+'<p class="sub"></p>'+noData('wf');
   var f=STATE.emp;
@@ -9416,7 +9418,7 @@ function vEmps(){var w=wfd();var h='<div style="display:flex;justify-content:spa
     '<label>'+L('الحالة','Status')+'<select id="f_s">'+opt('active',L('القوة الحالية','Current workforce'),f.st==='active')+opt('upcoming',L('قادم للتعيين','Upcoming'),f.st==='upcoming')+opt('left',L('غير نشط / منتهية خدمته','Inactive / separated'),f.st==='left')+opt('all',L('الكل','All'),f.st==='all')+'</select></label>'+
     '<label>'+L('التصنيف','Classification')+'<select id="f_c"><option value="">'+L('الكل','All')+'</option>'+cls.map(function(d){return opt(d,d,d===f.cls)}).join('')+'</select></label></div>';
   h+='<p class="sub">'+L('دليل الموظفين من ملف القوى العاملة. دبل كليك على الصف لفتح ملف الموظف.','Employee directory from the Workforce file. Double-click a row to open the employee profile.')+'</p>'+empToolbarHtml();
-  var filtered=empFiltered();h+='<div class="kpis" id="empKpis">'+empKpisHtml(filtered)+'</div>';
+  var filtered=empFiltered(true);h+='<div class="kpis" id="empKpis">'+empKpisHtml(filtered)+'</div>';
   return h+'<div id="empTbl" data-no-lb>'+empTbl()+'</div>';
 }
 /* ---------- Add employee to the local workforce model ---------- */
