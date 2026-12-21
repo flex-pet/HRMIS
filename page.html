@@ -17522,7 +17522,7 @@ async function kpsRunImport(){
 function kpsExportRows(){
   var rows=[];(KPS.d||[]).forEach(function(d){if(d.Status!=='Active')return;
     var t=(KPS.tg&&KPS.tg[d.KpiId]||[]).slice(-1)[0],tv=t&&t.Target!=null&&t.Target!==''?Number(t.Target):'',pct=d.Unit==='%';
-    rows.push([d.KpiId,d.SourceCode||'',d.Position||d.PositionAr||'',d.KRA||'',d.NameEn||d.NameAr||'',Math.round(Number(d.Weight||0)*100)/10000,d.Selection||'',d.Dir==='down'?'Lower':'Higher',(tv!==''&&pct)?Math.round(tv*1e4)/1e6:tv,d.Unit||'',d.Freq==='Q'?'Quarterly':d.Freq==='Y'?'Annual':'Monthly',d.DefinitionEn||d.Definition||'',d.FormulaEn||d.Formula||'',d.TargetStatus||'',d.Scope?(d.ScopeEn||d.ScopeAr||d.Scope):'']);
+    rows.push([d.KpiId,/^proposal:/.test(d.SourceCode||'')?'':(d.SourceCode||''),d.Position||d.PositionAr||'',d.KRA||'',d.NameEn||d.NameAr||'',Math.round(Number(d.Weight||0)*100)/10000,d.Selection||'',d.Dir==='down'?'Lower':'Higher',(tv!==''&&pct)?Math.round(tv*1e4)/1e6:tv,d.Unit||'',d.Freq==='Q'?'Quarterly':d.Freq==='Y'?'Annual':'Monthly',d.DefinitionEn||d.Definition||'',d.FormulaEn||d.Formula||'',d.TargetStatus||'',d.Scope?(d.ScopeEn||d.ScopeAr||d.Scope):'']);
   });return rows}
 function kpsExport(){
   if(typeof XLSX==='undefined'||!XLSX.utils){kpsSay(L('مكتبة الإكسل ما اتحملتش. اعمل تحديث للصفحة.','The Excel library did not load. Refresh the page.'),'bad');render();return}
@@ -18796,10 +18796,11 @@ async function pmxPullPlan(){
   D.sum.forEach(function(s){byEmp[s.code]=s.position});
   D.kpis.forEach(function(k){var p=byEmp[k.code];if(p&&k.posCode)posMap[nk(p)]=pmxTxt(k.posCode)});
   D.lib.forEach(function(l){libById[nk(l.id)]=l;if(l.row>maxRow)maxRow=l.row});
-  var plan={add:[],upd:[],cells:[],mem:[],noCode:0,scoped:0,same:0},row=maxRow;
+  var plan={add:[],upd:[],cells:[],mem:[],noCode:0,scoped:0,same:0,noKra:0},row=maxRow,kraNew={};
+  function kraNoFor(job,kra){var t=nk(kra);if(!t)return '';var hit=D.lib.filter(function(l){return l.job===job&&nk(l.kra)===t&&l.kraNo!==''&&l.kraNo!=null})[0];if(hit)return hit.kraNo;var m=kraNew[job+'|'+t];if(m)return m;var mx=0;D.lib.forEach(function(l){if(l.job===job&&+l.kraNo>mx)mx=+l.kraNo});Object.keys(kraNew).forEach(function(k){if(k.indexOf(job+'|')===0&&kraNew[k]>mx)mx=kraNew[k]});return kraNew[job+'|'+t]=mx+1}
   defs.forEach(function(d){
     if(d.Scope){plan.scoped++;return}
-    var ex=libById[nk(d.KpiId)],code=d.SourceCode||(ex&&ex.job)||posMap[nk(d.Position)]||'';
+    var ex=libById[nk(d.KpiId)],sc0=/^proposal:/.test(d.SourceCode||'')?'':(d.SourceCode||''),code=sc0||(ex&&ex.job)||posMap[nk(d.Position)]||'';
     if(!code){plan.noCode++;return}
     var lt=(tg[d.KpiId]||[]).slice(-1)[0],tv=lt&&lt.Target!=null&&lt.Target!==''?Number(lt.Target):null;if(tv!=null&&d.Unit==='%')tv=Math.round(tv*1e4)/1e6;
     var want={weight:Math.round(Number(d.Weight||0)*100)/10000,selection:d.Selection||'',method:d.Dir==='down'?'Lower':'Higher',target:tv,unit:d.Unit||'',freq:d.Freq==='Q'?'Quarterly':d.Freq==='Y'?'Annual':'Monthly',tstat:d.TargetStatus||'',def:d.DefinitionEn||d.Definition||''};
@@ -18817,9 +18818,9 @@ async function pmxPullPlan(){
       if(ch){plan.upd.push(d.KpiId);plan.mem.push(function(){Object.assign(ex,m)})}else plan.same++;
     }else{
       row++;var r2=row;plan.add.push(d.KpiId);
-      cell(r2,'A','s',d.KpiId,1);cell(r2,'B','s',code,1);if(d.KRA)cell(r2,'D','s',d.KRA,1);cell(r2,'E','s',d.NameEn||d.NameAr,1);cell(r2,'F','n',want.weight,1);cell(r2,'G','s',want.selection||'Optional',1);cell(r2,'H','s',want.method,1);
+      var kn=kraNoFor(code,d.KRA);if(kn==='')plan.noKra++;cell(r2,'A','s',d.KpiId,1);cell(r2,'B','s',code,1);if(kn!=='')cell(r2,'C','n',kn,1);if(d.KRA)cell(r2,'D','s',d.KRA,1);cell(r2,'E','s',d.NameEn||d.NameAr,1);cell(r2,'F','n',want.weight,1);cell(r2,'G','s',want.selection||'Optional',1);cell(r2,'H','s',want.method,1);
       if(want.target!=null)cell(r2,'I','n',want.target,1);if(want.unit)cell(r2,'K','s',want.unit,1);cell(r2,'L','s',want.freq,1);if(want.tstat)cell(r2,'M','s',want.tstat,1);if(want.def)cell(r2,'N','s',want.def,1);
-      plan.mem.push(function(){D.lib.push({row:r2,id:d.KpiId,job:code,kraNo:'',kra:d.KRA||'',kpi:d.NameEn||d.NameAr,weight:want.weight,selection:want.selection||'Optional',method:want.method,target:want.target==null?'':want.target,targetMax:'',unit:want.unit,freq:want.freq,tstat:want.tstat,def:want.def})});
+      plan.mem.push(function(){D.lib.push({row:r2,id:d.KpiId,job:code,kraNo:kn,kra:d.KRA||'',kpi:d.NameEn||d.NameAr,weight:want.weight,selection:want.selection||'Optional',method:want.method,target:want.target==null?'':want.target,targetMax:'',unit:want.unit,freq:want.freq,tstat:want.tstat,def:want.def})});
     }
   });
   return plan}
@@ -18827,7 +18828,7 @@ async function pmxPull(){
   PMX.err='';PMX.msg='';PMX.busy=L('جاري قراءة المؤشرات من النظام ...','Reading the KPIs from the system ...');render();
   var plan;try{plan=await pmxPullPlan()}catch(e){PMX.err=String(e&&e.message||e);PMX.busy='';render();return}
   PMX.busy='';
-  var skip=(plan.noCode?L(' · من غير كود وظيفة (اتخطّى): ',' · without a position code (skipped): ')+plan.noCode:'')+(plan.scoped?L(' · خاص بقسم/وحدة (اتخطّى): ',' · scoped (skipped): ')+plan.scoped:'');
+  var skip=(plan.noCode?L(' · من غير كود وظيفة (اتخطّى): ',' · without a position code (skipped): ')+plan.noCode:'')+(plan.scoped?L(' · خاص بقسم/وحدة (اتخطّى): ',' · scoped (skipped): ')+plan.scoped:'')+(plan.noKra?L(' · جدد من غير محور KRA (اكتب رقم المحور بإيدك): ',' · new without a KRA (fill the KRA # by hand): ')+plan.noKra:'');
   if(!plan.cells.length){PMX.msg=L('مفيش حاجة تتغيّر: المكتبة مطابقة ('+plan.same+' مؤشر)','Nothing to change: the library already matches ('+plan.same+' KPIs)')+skip;PMX.msgT='ok';render();return}
   if(!confirm(L('هيتكتب في KPI Library:\n- مؤشرات جديدة: '+plan.add.length+'\n- مؤشرات هتتحدّث: '+plan.upd.length+'\n- مطابقة: '+plan.same+skip+'\nتكمّل؟','Write to the KPI Library:\n- new KPIs: '+plan.add.length+'\n- KPIs to update: '+plan.upd.length+'\n- already matching: '+plan.same+skip+'\nContinue?'))){render();return}
   plan.cells.forEach(function(c){pmxMark('KPI Library',c.ref,c.t,c.v);if(c.tpl)PMX.dirty['KPI Library|'+c.ref].tpl=c.tpl});
