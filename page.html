@@ -17214,8 +17214,8 @@ async function jdsGenerate(rows){
 /* graduate-trainee codes are written GTE in the performance file and GET in the manpower plan */
 var JDS_ALIAS={'PRD-14-GTE-01':['PRD-14-GET-01'],'QC-14-GTE-01':['QC-14-GET-01'],'MUM-14-GTE-01':['MUM-14-GET-01','MUM-14-GET-02'],'ELE-14-GTE-01':['ELE-14-GET-01'],'INS-14-GTE-01':['INS-14-GET-01'],
   /* positions that exist in the system under a different code or title; they take the closest library description, to be reviewed */
-  'SITE-01-VP-01':['SITE-02-AVP-01'],'EHS-14-BO-02':['EHS-14-BO-03'],'ADM-14-BO-03':['EHS-14-BO-04','SC-15-BO-01'],'EHS-13-JO-01':['EHS-14-BO-01'],'FIN-08-M-01':['FIN-10-AM-01'],'IT-11-EO-01':['IT-12-O-01'],'INS-04-AGM-01':['INS-08-M-01'],
-  'PRD-11-EO-02':['PRD-11-O-02'],'PRD-04-AGM-01':['PRD-08-M-002'],'SC-11-EO-02':['SC-17-VP-01'],'SC-12-O-01':['SC-16-O-01'],'SC-04-AGM-01':['SC-08-M-03'],'SC-08-M-01':['SC-10-AM-01','SC-09-DM-01'],'ADM-12-O-02':['TEC-12-O-02']};
+  'SITE-01-VP-01':['SITE-02-AVP-01'],'EHS-14-BO-02':['EHS-14-BO-03'],'ADM-14-BO-03':['EHS-14-BO-04','SC-15-BO-01','SC-14-BO-02'],'EHS-13-JO-01':['EHS-14-BO-01'],'FIN-08-M-01':['FIN-10-AM-01'],'IT-11-EO-01':['IT-12-O-01'],'INS-04-AGM-01':['INS-08-M-01'],
+  'PRD-11-EO-02':['PRD-11-O-02','PRD-12-O-03'],'PRD-04-AGM-01':['PRD-08-M-002','PRD-08-M-02'],'SC-11-EO-02':['SC-17-VP-01','SC-11-EO-03'],'SC-12-O-01':['SC-16-O-01','SC-12-O-05'],'SC-04-AGM-01':['SC-08-M-03'],'SC-08-M-01':['SC-10-AM-01','SC-09-DM-01'],'ADM-12-O-02':['TEC-12-O-02'],'ADM-15-BO-01':['ADM-14-BO-04']};
 function jdsLibRows(code,idx){var k=String(code).trim().toUpperCase(),o=(idx[k]||[]).slice();(JDS_ALIAS[k]||[]).forEach(function(a){(idx[a]||[]).forEach(function(r){o.push(r)})});return o}
 function jdsLibIdx(){var idx={};(JDS.d||[]).forEach(function(r){if(r.Code){var k=String(r.Code).trim().toUpperCase();(idx[k]=idx[k]||[]).push(r)}});return idx}
 function jdsLibExport(){
