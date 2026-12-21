@@ -1691,6 +1691,11 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <div id="kppMsg"></div>
         <div id="kppBody"><p class="small">جاري التحميل... | Loading...</p></div>
       </div>
+      <div class="card rq-off" id="krdCard">
+        <h2><span class="bi line"><span class="a">قراءات مؤشرات الفريق</span><span class="e">Team KPI readings</span></span></h2>
+        <div id="krdMsg"></div>
+        <div id="krdBody"><p class="small">جاري التحميل... | Loading...</p></div>
+      </div>
     </div>
 
     <!-- HR APPROVALS -->
@@ -2525,7 +2530,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     rqmy:   { ar: 'طلباتي', en: 'My requests', ico: 'mine', panes: ['new', 'mine'], subs: [
       { p: 'new', v: '', ar: 'طلب جديد', en: 'New request' }, { p: 'mine', v: '', ar: 'حالة طلباتي', en: 'My requests status' }] },
     rqteam: { ar: 'فريقي', en: 'My team', ico: 'staff', panes: ['staff', 'team'], subs: [
-      { p: 'staff', v: '', ar: 'بيانات فريقي', en: 'My team' }, { p: 'team', v: 'pending', ar: 'طلبات فريقي', en: 'Team requests' }, { p: 'team', v: 'done', ar: 'حالة طلبات فريقي', en: 'Team requests status' }, { p: 'team', v: 'kpp', ar: 'مؤشرات الأداء', en: 'Performance indicators' }, { p: 'team', v: 'deleg', ar: 'التفويض', en: 'Delegation' }] },
+      { p: 'staff', v: '', ar: 'بيانات فريقي', en: 'My team' }, { p: 'team', v: 'pending', ar: 'طلبات فريقي', en: 'Team requests' }, { p: 'team', v: 'done', ar: 'حالة طلبات فريقي', en: 'Team requests status' }, { p: 'team', v: 'kpp', ar: 'مؤشرات الأداء', en: 'Performance indicators' }, { p: 'team', v: 'krd', ar: 'قراءات المؤشرات', en: 'KPI readings' }, { p: 'team', v: 'deleg', ar: 'التفويض', en: 'Delegation' }] },
     rqmgr:  { ar: 'طلبات الإدارة', en: 'Management requests', ico: 'mgr', panes: ['mgr'], subs: [
       { p: 'mgr', v: 'new', ar: 'طلب جديد', en: 'New request' }, { p: 'ros', v: '', ar: 'جدول المناوبات', en: 'Roster' }, { p: 'mgr', v: 'status', ar: 'حالة طلبات الإدارة', en: 'Management requests status' }] },
     rqhr:   { ar: 'موافقات HR', en: 'HR approvals', ico: 'hr', panes: ['hr', 'perm'], subs: [
@@ -2536,7 +2541,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function rqSubVisible(s) {
     var b = rqOldBtn(s.p); if (!b || b.classList.contains('hidden')) return false;
     if (s.p === 'ros') { var m = state.manager; return !!(m && m.isManager); }
-    if (s.v === 'kpp') { var mk = state.manager; return !!(mk && mk.isManager); }
+    if (s.v === 'kpp' || s.v === 'krd') { var mk = state.manager; return !!(mk && mk.isManager); }
     if (s.v === 'deleg') { var md = state.manager; return !!(md && (md.canDelegate || md.actingFor)); }
     return true;
   }
@@ -2575,7 +2580,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   }
   function rqTeamFilter() {
     var v = state.rqView.team, rows = {}, list = $('teamList'), shown = 0;
-    if (v === 'deleg' || v === 'kpp') { var em0 = $('rqTeamEmpty'); if (em0) em0.innerHTML = ''; return; }
+    if (v === 'deleg' || v === 'kpp' || v === 'krd') { var em0 = $('rqTeamEmpty'); if (em0) em0.innerHTML = ''; return; }
     (state.teamRows || []).forEach(function (r) { rows[r.ReqID] = r; });
     var reqs = list.querySelectorAll('.req[data-rid]');
     Array.prototype.forEach.call(reqs, function (el) {
@@ -2588,7 +2593,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function rqApplyView(p) {
     var v = state.rqView[p];
     if (p === 'team') {
-      rqTeamFilter(); var dvw = v === 'deleg', kvw = v === 'kpp'; $('delegCard').classList.toggle('rq-off', !dvw); $('kppCard').classList.toggle('rq-off', !kvw); var tp = document.querySelector('[data-pane="team"]'), tc = tp && tp.querySelector(':scope > .card'); if (tc) tc.classList.toggle('rq-off', dvw || kvw); $('mInboxCard').classList.toggle('rq-off', dvw || kvw); if (kvw && !KPPS.loaded && !KPPS.busy) kppLoad();
+      rqTeamFilter(); var dvw = v === 'deleg', rvw = v === 'krd', kvw = v === 'kpp'; $('delegCard').classList.toggle('rq-off', !dvw); $('kppCard').classList.toggle('rq-off', !kvw); $('krdCard').classList.toggle('rq-off', !rvw); kvw = kvw || rvw; if (rvw && !KRD.loaded && !KRD.busy) krdLoad(); var tp = document.querySelector('[data-pane="team"]'), tc = tp && tp.querySelector(':scope > .card'); if (tc) tc.classList.toggle('rq-off', dvw || kvw); $('mInboxCard').classList.toggle('rq-off', dvw || kvw); if (v === 'kpp' && !KPPS.loaded && !KPPS.busy) kppLoad();
       var th = $('teamH'); if (th) { var hl = v === 'pending' ? bi('طلبات الفريق', 'Team requests') : bi('حالة طلبات الفريق', 'Team requests status'); if (th.getAttribute('data-hl') !== hl) { th.setAttribute('data-hl', hl); th.innerHTML = hl.replace('<span class="bi">', '<span class="bi line">'); } }
     }
     if (p === 'mgr') {
@@ -5831,6 +5836,47 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   }
 
   /* ----- team KPIs: the manager picks, weights and sets targets for the positions of his team, then sends them to HR ----- */
+  /* manager: monthly readings of the direct reports' KPIs (HR can change any reading) */
+  var KRD = { d: null, busy: false, loaded: false, y: new Date().getFullYear(), m: new Date().getMonth() + 1 };
+  var KRD_M = ['يناير|Jan', 'فبراير|Feb', 'مارس|Mar', 'أبريل|Apr', 'مايو|May', 'يونيو|Jun', 'يوليو|Jul', 'أغسطس|Aug', 'سبتمبر|Sep', 'أكتوبر|Oct', 'نوفمبر|Nov', 'ديسمبر|Dec'];
+  function krdLoad() {
+    KRD.busy = true; $('krdBody').innerHTML = loadingHtml();
+    api('kpiTeam', { request: { year: KRD.y, month: KRD.m } }).then(function (j) { KRD.d = j; KRD.loaded = true; })
+      .catch(function (e) { if (!handleError(e)) msg($('krdMsg'), e.message, 'err'); })
+      .then(function () { KRD.busy = false; krdRender(); });
+  }
+  function krdPer(p) { var m = /^(\d{4})-(M(\d\d)|Q(\d)|Y)$/.exec(p || ''); if (!m) return esc(p || ''); return m[3] ? esc(L(KRD_M[+m[3] - 1].split('|')[0], KRD_M[+m[3] - 1].split('|')[1]) + ' ' + m[1]) : m[4] ? esc(L('الربع ' + m[4] + ' ' + m[1], 'Q' + m[4] + ' ' + m[1])) : esc(L('سنة ', 'Year ') + m[1]); }
+  function krdRender() {
+    var b = $('krdBody'); if (!b) return;
+    var h = '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px"><div><label>' + bi('الشهر', 'Month') + '</label><select id="krdM">' +
+      KRD_M.map(function (x, i) { return '<option value="' + (i + 1) + '"' + (KRD.m === i + 1 ? ' selected' : '') + '>' + esc(L(x.split('|')[0], x.split('|')[1])) + '</option>'; }).join('') +
+      '</select></div><div><label>' + bi('السنة', 'Year') + '</label><input type="number" id="krdY" min="2000" max="2100" value="' + KRD.y + '" style="width:90px"></div><button class="sec xbtn" data-krd="go">' + bi('عرض', 'Show') + '</button></div>';
+    var d = KRD.d;
+    if (!d) { b.innerHTML = h + (KRD.busy ? loadingHtml() : ''); return; }
+    h += '<p class="small">' + esc(L('المؤشرات الربع سنوية والسنوية بتتسجل قراءتها مرة في الفترة. أي قراءة تدخلها، HR يقدر يعدلها.', 'Quarterly and yearly KPIs get one reading per period. HR can change any reading you enter.')) + '</p>';
+    if (!d.kpis.length) { b.innerHTML = h + '<p class="small">' + esc(d.reports ? L('مفيش مؤشرات شغالة لفريقك في الفترة دي.', 'No active KPIs for your team in this period.') : L('مفيش موظفين بيتبعوك مباشرة.', 'You have no direct reports.')) + '</p>'; return; }
+    h += d.kpis.map(function (k) {
+      var pn = LANG === 'en' ? (k.Position || k.PositionAr) : (k.PositionAr || k.Position), tg = k.Target == null ? '-' : esc(k.Target) + (k.Unit ? ' ' + esc(k.Unit) : '');
+      return '<div class="kpp-pool" style="display:block"><div><b>' + esc(kppNm(k)) + '</b> <span class="small">· ' + esc(pn) + ' · ' + krdPer(k.Period) + ' · ' + esc(L('المستهدف: ', 'Target: ')) + tg + (k.Dir === 'down' ? ' · ' + esc(L('الأقل أفضل', 'Lower is better')) : '') + '</span></div>' +
+        '<table class="kmt"><thead><tr><th>' + bi('الموظف', 'Employee') + '</th><th>' + bi('القراءة', 'Reading') + '</th><th>%</th></tr></thead><tbody>' + k.rows.map(function (r) {
+          return '<tr><td>' + esc(LANG === 'en' ? (r.NameEn || r.NameAr || r.EmpCode) : (r.NameAr || r.NameEn || r.EmpCode)) + ' <span class="small">' + esc(r.EmpCode) + '</span></td><td class="c"><input type="number" inputmode="decimal" step="any" style="width:100px" data-krdk="' + esc(k.KpiId) + '" data-e="' + esc(r.EmpCode) + '" data-o="' + (r.Actual == null ? '' : esc(r.Actual)) + '" value="' + (r.Actual == null ? '' : esc(r.Actual)) + '"></td><td class="c">' + (r.Pct == null ? '-' : esc(Math.round(r.Pct)) + '%') + '</td></tr>';
+        }).join('') + '</tbody></table><button class="xbtn" data-krd="save" data-k="' + esc(k.KpiId) + '" data-p="' + esc(k.Period) + '">' + bi('حفظ القراءات', 'Save readings') + '</button></div>';
+    }).join('');
+    b.innerHTML = h;
+  }
+  document.addEventListener('click', function (ev) {
+    var t = ev.target.closest && ev.target.closest('[data-krd]'); if (!t || KRD.busy) return;
+    var a = t.getAttribute('data-krd');
+    if (a === 'go') { var y = Math.floor(Number(($('krdY') || {}).value)), m = Math.floor(Number(($('krdM') || {}).value)); if (!(y >= 2000 && y <= 2100 && m >= 1 && m <= 12)) { msg($('krdMsg'), L('الفترة غير صحيحة', 'Invalid period'), 'err'); return; } KRD.y = y; KRD.m = m; msg($('krdMsg'), '', ''); krdLoad(); }
+    else if (a === 'save') {
+      var id = t.getAttribute('data-k'), per = t.getAttribute('data-p'), rows = [];
+      document.querySelectorAll('#krdBody input[data-krdk]').forEach(function (i) { if (i.getAttribute('data-krdk') === id && i.value !== i.getAttribute('data-o')) rows.push({ EmpCode: i.getAttribute('data-e'), Actual: i.value }); });
+      if (!rows.length) { msg($('krdMsg'), L('مفيش تغيير يتحفظ.', 'Nothing changed to save.'), 'err'); return; }
+      KRD.busy = true; t.disabled = true;
+      api('kpiTeamSave', { request: { KpiId: id, Period: per, rows: rows } }).then(function (j) { msg($('krdMsg'), L('اتحفظ ' + j.saved + ' قراءة.', 'Saved ' + j.saved + ' readings.'), 'ok'); KRD.busy = false; krdLoad(); })
+        .catch(function (e) { KRD.busy = false; t.disabled = false; if (!handleError(e)) msg($('krdMsg'), e.message, 'err'); });
+    }
+  });
   var KPPS = { d: null, key: '', items: [], busy: false, loaded: false };
   var KPP_ST = { Draft: ['مسودة', 'Draft', 'Pending'], Submitted: ['عند HR', 'With HR', 'Pending'], Returned: ['مرتجع للتعديل', 'Returned', 'Rejected'], Approved: ['معتمد', 'Approved', 'Approved'] };
   function kppNm(o) { return LANG === 'en' ? (o.NameEn || o.NameAr || '') : (o.NameAr || o.NameEn || ''); }
