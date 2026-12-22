@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226t",
+ "version": "Flex-HRMIS_221226u",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226u": {
+   "title": "KPIs only from the KPIs library",
+   "items": [
+    "Removed importing KPIs from the performance system file and exporting them to it, the \"Pull KPIs and readings\" card from Performance Center → Control, and the \"KPI Library\" file profile in the data engine.",
+    "KPIs are now defined only from the \"KPIs library\" and the \"Performance indicators\" section of the job description."
+   ]
+  },
   "Flex-HRMIS_221226t": {
    "title": "Edit all KPI details in its card",
    "items": [
@@ -1811,7 +1818,7 @@ window.FLEX_GUIDE_EN={
       ],
       [
        "Control",
-       "Review quarters (close and reopen), approval, Workforce sync, pull KPIs and readings, and print forms."
+       "Review quarters (close and reopen), approval, Workforce sync, and print forms."
       ],
       [
        "Training needs",
@@ -1821,7 +1828,7 @@ window.FLEX_GUIDE_EN={
     ],
     [
      "warn",
-     "Close the performance file in Excel before any save or sync, and after you open it again from the program pull the readings again."
+     "Close the performance file in Excel before any save or sync."
     ]
    ],
    "where": "Menu › Performance & Development › Performance Center"
@@ -1870,43 +1877,6 @@ window.FLEX_GUIDE_EN={
     [
      "warn",
      "Running it writes to the performance file directly and asks for your confirmation before it starts."
-    ]
-   ],
-   "where": "Menu › Performance & Development › Performance Center"
-  },
-  "pmx-pull": {
-   "title": "Pulling KPIs and readings into the file",
-   "tags": "pull KPI Library Monthly Actuals readings approved KPIs",
-   "blocks": [
-    [
-     "p",
-     "Two cards in \"Control\" connect HRMIS data (the service) to the Excel file:"
-    ],
-    [
-     "kv",
-     [
-      [
-       "Pull approved KPIs",
-       "Writes the active and approved HRMIS KPIs into the KPI Library sheet: it updates the existing ones (weight, selection, target, unit, frequency and definition) and adds the new ones with a KRA number."
-      ],
-      [
-       "Pull monthly readings",
-       "Asks you for the year and writes only the empty monthly readings into Monthly Actuals."
-      ]
-     ]
-    ],
-    [
-     "list",
-     [
-      "Proposed KPIs not yet converted to an approved KPI on a position are ignored.",
-      "A KPI linked to a scope (section/unit) or without a position code is skipped.",
-      "Readings: closed quarters are skipped, cells that already hold a value do not change, and quarterly and yearly readings are not pulled.",
-      "The Monthly Actuals sheet must exist in the file."
-     ]
-    ],
-    [
-     "note",
-     "You see a preview and the number to be written and confirm before writing. After pulling, run Refresh Targets in Excel so it reaches KPI Tracking."
     ]
    ],
    "where": "Menu › Performance & Development › Performance Center"
@@ -2440,7 +2410,7 @@ window.FLEX_GUIDE_EN={
   },
   "hrkpi": {
    "title": "KPIs library",
-   "tags": "KPIs library weight target readings goals import customize department section unit position",
+   "tags": "KPIs library weight target readings goals customize department section unit position",
    "blocks": [
     [
      "p",
@@ -2454,7 +2424,7 @@ window.FLEX_GUIDE_EN={
       "Search filters by position, department or KPI name and opens the matching levels.",
       "Inside each position is its KPI table, with a \"Select and approve KPIs (4 to 7)\" button above it. It opens the position's KPI list with tick boxes (4 to 7, with a counter); the ticked ones go into \"Approved indicators\", where you set the weight and target (total 100) and approve. An approved KPI has \"Targets and readings\" and \"Edit\". \"Refresh from job descriptions\" reloads the descriptions.",
       "The maximum is 7 active KPIs per position (and scope) and the weights total no more than 100; the backend rejects any save that increases the violation.",
-      "The approved KPIs are the ones pulled into the performance file from \"Performance Center → Control\"."
+      "KPIs are defined only from the \"KPIs library\"; there is no import or pull of them from or into any file."
      ]
     ],
     [

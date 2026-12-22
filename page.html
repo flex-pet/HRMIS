@@ -1633,7 +1633,6 @@ var DE_AUTO_ID_CONFIG={
  wf_emp:{field:'code',fallback:'41001'},
  wf_req:{field:'reqNo',fallback:'REC-001'},
  wf_candidate:{field:'applicationRef',fallback:'App-0001'},
- pms_kpi_library:{field:'kpiId',fallback:'KPI-001'},
  pms_comp_framework:{field:'id',fallback:'COMP-001'},
  pms_training_catalog:{field:'programId',fallback:'TRN-001'},
  pms_training_calendar:{field:'sessionId',fallback:'SES-001'},
@@ -1666,10 +1665,6 @@ var DE_PROFILES={
     fields:[deF('code','A','كود الموظف','Employee Code','code',true),deF('compId','E','رمز الكفاءة (C1..)','Competency ID','text',true),
       deF('rating','H','التقييم (1 - 5)','Rating (1–5)','select',true,[deOpt('1','1 - غير مرضي','1 - Unsatisfactory'),deOpt('2','2','2'),deOpt('3','3 - يحقق التوقعات','3 - Meets expectations'),deOpt('4','4','4'),deOpt('5','5 - قدوة','5 - Role model')]),
       deF('devAction','M','إجراء التطوير','Development action','textarea')]},
-  pms_kpi_library:{labelAr:'مكتبة المؤشرات (KPI Library)',labelEn:'KPI Library',sys:'pms',ext:'.xlsm',sheet:'KPI Library',headerRow:1,dataStart:2,keyFields:['kpiId'],keyCols:['A'],
-    fields:[deF('kpiId','A','كود المؤشر','KPI ID','code',true),deF('posCode','B','كود الوظيفة','Position Code','code',true),deF('kra','C','رقم المحور','KRA #','text'),deF('kraName','D','المحور','KRA','text'),deF('kpi','E','المؤشر','KPI','text',true),
-      deF('weight','F','الوزن','KPI Weight','number',true),deF('selection','G','الاختيار','Selection','select',true,[deOpt('Mandatory','إلزامي','Mandatory'),deOpt('Optional','اختياري','Optional')]),
-      deF('scoring','H','طريقة التقييم','Scoring Method','select',true,[deOpt('Higher','أعلى أفضل','Higher'),deOpt('Lower','أقل أفضل','Lower'),deOpt('Zero','صفر','Zero'),deOpt('Range','نطاق','Range')]),deF('target','I','المستهدف','Target','text')]},
   pms_kpi_tracking:{labelAr:'اختيار المؤشرات لموظف (KPI Tracking)',labelEn:'Employee KPI Selection',sys:'pms',ext:'.xlsm',sheet:'KPI Tracking',headerRow:1,dataStart:2,keyFields:['code','kpiId'],keyCols:['A','E'],
     fields:[deF('code','A','كود الموظف','Employee Code','code',true),deF('kpiId','E','كود المؤشر','KPI ID','text',true),
       deF('selection','I','الاختيار','Selection','select',true,[deOpt('Mandatory','إلزامي','Mandatory'),deOpt('Optional','اختياري','Optional')]),
@@ -1837,8 +1832,6 @@ document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closes
   else if(a==='pmx-sync-pick'){var wfInput=document.getElementById('pmxWfFile');if(wfInput){wfInput.value='';wfInput.click()}}
   else if(a==='pmx-sync-preview'){PMX.sync=pmxSyncPlan();PMX.syncF='';PMX.err='';PMX.msg='';render()}
   else if(a==='pmx-sync-apply'){pmxSyncRun()}
-  else if(a==='pmx-pull'){pmxPull()}
-  else if(a==='pmx-pullrd'){pmxPullRd()}
   else if(a==='pmx-print'){pmxPrint([PMX.sel])}
   else if(a==='pmx-print-list'){pmxPrint(pmxFiltered().map(function(e){return e.code}))}
   else if(a==='pmx-print-dept'){var dd=PMX.pdept||'';pmxPrint(pmxEmpList().filter(function(e){return e.status!=='Left'&&(!dd||e.dept===dd)}).map(function(e){return e.code}))}});
@@ -2739,7 +2732,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_221226t';
+var HRA_CODE_EXPECTED='Flex-HRMIS_221226u';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z])$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -10115,7 +10108,7 @@ async function deLoadWfLists0(wb){
  DE.wfLists=Ls;DE.refLists={};return Ls;
 }
 async function deLoadWfLists(wb){DE_EPOCH++;DE_FAST++;try{return await deLoadWfLists0(wb)}finally{DE_FAST--;DE_EPOCH++}}
-function deProfileNeedsWfLists(profileId){return ['wf_emp','wf_req','wf_candidate','wf_orient','tm_setup','tm_leave','pms_competency','pms_kpi_library','pms_kpi_tracking','pms_training_calendar','pms_training_record','pms_training_need','pms_actual','pay_input','pay_employee'].indexOf(profileId)>=0}
+function deProfileNeedsWfLists(profileId){return ['wf_emp','wf_req','wf_candidate','wf_orient','tm_setup','tm_leave','pms_competency','pms_kpi_tracking','pms_training_calendar','pms_training_record','pms_training_need','pms_actual','pay_input','pay_employee'].indexOf(profileId)>=0}
 function deProfileNeedsExternalReferenceWorkbook(profileId){return ['tm_leave','pms_competency','pms_kpi_tracking','pms_actual','pms_training_calendar','pms_training_record','pms_training_need'].indexOf(profileId)>=0}
 function deProfileNeedsWfWorkbook(profileId){return ['wf_emp','wf_req','wf_candidate','wf_orient'].indexOf(profileId)>=0}
 function deListUnique(list){var out=[],seen={};(Array.isArray(list)?list:[]).forEach(function(v){v=String(v==null?'':v).trim();var k=v.toLowerCase();if(v&&!seen[k]){seen[k]=1;out.push(v)}});return out}
@@ -10207,7 +10200,7 @@ function deValidateWfLists(values){
    if(['tm_leave','pms_training_record','pms_training_need'].indexOf(profile)>=0&&values.dept)check('dept','dept','Department',false);
    if(profile==='pms_training_need'&&values.priority)check('priority','priority','Training Priority',false);
    if(profile!=='wf_emp'&&values.code&&DE_PROFILES[profile]&&DE_PROFILES[profile].fields.some(function(f){return f.id==='code'})){var ec=Ls.employeeCodes||[];if(!ec.some(function(x){return String(x).toLowerCase()===String(values.code).trim().toLowerCase()}))throw new Error(L('كود الموظف غير موجود في أحدث سجل Employees Log: ','Employee code is not in the latest Employees Log: ')+values.code)}
-   var dynFields={tm_leave:[['type','type','Leave Type']],pms_competency:[['compId','compId','Competency ID']],pms_kpi_library:[['posCode','posCode','Position Code']],pms_kpi_tracking:[['kpiId','kpiId','KPI ID']],pms_actual:[['kpiId','kpiId','KPI ID']],pms_training_calendar:[['programId','programId','Program ID'],['program','program','Program Name']],pms_training_record:[['sessionId','sessionId','Session ID'],['needId','needId','Need ID'],['programId','programId','Program ID'],['program','program','Program Name']],pms_training_need:[['sessionId','sessionId','Session ID'],['programId','programId','Program ID'],['programName','programName','Program Name']]};
+   var dynFields={tm_leave:[['type','type','Leave Type']],pms_competency:[['compId','compId','Competency ID']],pms_kpi_tracking:[['kpiId','kpiId','KPI ID']],pms_actual:[['kpiId','kpiId','KPI ID']],pms_training_calendar:[['programId','programId','Program ID'],['program','program','Program Name']],pms_training_record:[['sessionId','sessionId','Session ID'],['needId','needId','Need ID'],['programId','programId','Program ID'],['program','program','Program Name']],pms_training_need:[['sessionId','sessionId','Session ID'],['programId','programId','Program ID'],['programName','programName','Program Name']]};
    (dynFields[profile]||[]).forEach(function(x){if(values[x[0]]){var opts=deProfileReferenceOptions(profile,x[1])||[];if(!opts.length)throw new Error(L('قائمة المصدر غير متاحة للحقل: ','Source list is unavailable for: ')+x[2]);if(!opts.some(function(y){return String(y).toLowerCase()===String(values[x[0]]).toLowerCase()}))throw new Error(L('القيمة غير موجودة في بيانات المصدر الحالية: ','Value is not in the current source data: ')+x[2]+' — '+values[x[0]])}});
  }finally{DE.values=saved}
 }
@@ -10258,7 +10251,6 @@ async function deEnsureProfileReferenceLists(profileId){
  if(deProfileNeedsExternalReferenceWorkbook(profileId)&&(!wb||!wb.zip))throw new Error(L('حمّل ملف المصدر الحالي أولًا لقراءة القوائم المرجعية.','Load the current source workbook first to read its reference lists.'));
  if(profileId==='tm_leave')refs.leaveTypes=await deReadTmLeaveTypeOptions(wb);
  if(profileId==='pms_competency')refs.competencyIds=await deReadSheetColumnOptions(wb,'Competency Framework','A',2);
- if(profileId==='pms_kpi_library')refs.positionCodes=(DE.wfLists&&DE.wfLists.positionCodes)||[];
  if(profileId==='pms_kpi_tracking'||profileId==='pms_actual')refs.kpiIds=await deReadSheetColumnOptions(wb,'KPI Library','A',2);
  if(profileId==='pms_training_calendar'){refs.programIds=await deReadSheetColumnOptions(wb,'Training Catalog','A',2);refs.programNames=await deReadSheetColumnOptions(wb,'Training Catalog','B',2)}
  if(profileId==='pms_training_record'){refs.sessionIds=await deReadSheetColumnOptions(wb,'Training Calendar','A',2);refs.needIds=await deReadSheetColumnOptions(wb,'Training Needs','A',2);refs.programIds=await deReadSheetColumnOptions(wb,'Training Catalog','A',2);refs.programNames=await deReadSheetColumnOptions(wb,'Training Catalog','B',2)}
@@ -10269,7 +10261,6 @@ function deProfileReferenceOptions(profileId,fieldId){
  var R=DE.refLists||{};
  if(profileId==='tm_leave'&&fieldId==='type')return R.leaveTypes||[];
  if(profileId==='pms_competency'&&fieldId==='compId')return R.competencyIds||[];
- if(profileId==='pms_kpi_library'&&fieldId==='posCode')return deWfOptions('positionCode');
  if((profileId==='pms_kpi_tracking'||profileId==='pms_actual')&&fieldId==='kpiId')return R.kpiIds||[];
  if(profileId==='pms_training_calendar'&&fieldId==='programId')return R.programIds||[];
  if(profileId==='pms_training_calendar'&&fieldId==='program')return R.programNames||[];
@@ -17322,7 +17313,7 @@ document.addEventListener('click',function(e){
 },true);
 
 /* ---------- KPIs per position (HR): definitions, a target per period, readings per employee ---------- */
-var KPS={d:null,tg:{},busy:false,msg:null,failed:false,loading:false,form:null,sel:null,py:0,pi:0,rd:null,q:'',np:'',imp:null,impRes:null,all:false};
+var KPS={d:null,tg:{},busy:false,msg:null,failed:false,loading:false,form:null,sel:null,py:0,pi:0,rd:null,q:'',np:'',all:false};
 function kpsSay(t,k){KPS.msg=t?{t:t,k:k||'info'}:null}
 function kpsBox(){var m=KPS.msg;return m?'<div style="margin:0 0 10px;padding:10px 14px;border-radius:10px;font-size:13px;background:'+(m.k==='bad'?'#FDECEA;color:#B71C1C':m.k==='ok'?'#E8F5E9;color:#1B5E20':'#EEF2F7;color:#334')+'">'+esc(m.t)+'</div>':''}
 function kpsLoad(){
@@ -17408,57 +17399,6 @@ function kpsSaveRd(){
   if(!rows.length){kpsSay(L('مفيش تغييرات تتحفظ.','No changes to save.'),'info');render();return}
   KPS.busy=true;render();
   hraCall('kpiActualSave',{request:{KpiId:d.KpiId,Period:rd.Period,rows:rows}}).then(function(j){kpsSay(L('اتحفظ '+j.saved+' قراءة.','Saved '+j.saved+' readings.'),'ok');return kpsReadings()}).catch(function(e){kpsSay((e&&e.message)||String(e),'bad');KPS.busy=false;render()})}
-/* import the KPI Library of the Performance Management System (the Excel file is read in the browser, nothing is uploaded to GitHub) */
-function kpsReadFile(f){
-  KPS.imp=null;KPS.impRes=null;KPS.busy=true;kpsSay(L('بقرا الملف…','Reading the file…'),'info');render();
-  return f.arrayBuffer().then(function(buf){
-    if(typeof XLSX==='undefined'||!XLSX.read)throw new Error(L('مكتبة الإكسل ما اتحملتش. اعمل تحديث للصفحة.','The Excel library did not load. Refresh the page.'));
-    var wb=XLSX.read(new Uint8Array(buf),{type:'array',sheets:['KPI Library']}),ws=wb.Sheets['KPI Library'];
-    if(!ws)throw new Error(L('مفيش شيت اسمه KPI Library في الملف ده.','This file has no sheet named KPI Library.'));
-    var rows=XLSX.utils.sheet_to_json(ws,{defval:''}),items=[],bad=0,codes={};
-    rows.forEach(function(r){var id=String(r['KPI ID']||'').trim(),code=String(r['Position Code']||'').trim();if(!id&&!code)return;
-      if(!/^[A-Za-z0-9_-]{1,40}$/.test(id)||!code||!String(r['KPI']||'').trim()){bad++;return}
-      var w=Number(r['KPI Weight']);if(isNaN(w)){bad++;return}
-      var unit=String(r['Unit']||'').trim(),t=r['Target'],tn=(t===''||t==null)?'':Number(t);if(tn!==''&&isNaN(tn))tn='';if(tn!==''&&unit==='%')tn=Math.round(tn*1e6)/1e4;
-      var fq=String(r['Frequency']||'').trim();codes[code]=1;
-      items.push({KpiId:id,Code:code,KRA:String(r['KRA']||'').trim(),NameEn:String(r['KPI']||'').trim(),Weight:Math.round(w*10000)/100,Selection:String(r['Selection']||'').trim(),Dir:String(r['Scoring Method']||'').trim()==='Lower'?'down':'up',Target:tn,Unit:unit,Freq:fq==='Quarterly'?'Q':fq==='Annual'?'Y':'M',Definition:String(r['Definition']||'').trim(),Formula:String(r['Calculation Formula']||'').trim(),TargetStatus:String(r['Target Status']||'').trim()})});
-    if(!items.length)throw new Error(L('ماقدرتش ألاقي مؤشرات في الشيت.','No KPIs were found in the sheet.'));
-    KPS.imp={name:f.name,items:items,pos:Object.keys(codes).length,bad:bad};kpsSay('');
-  }).catch(function(e){kpsSay((e&&e.message)||String(e),'bad')}).then(function(){KPS.busy=false;render()})}
-async function kpsRunImport(){
-  var I=KPS.imp;if(!I||KPS.busy)return;KPS.busy=true;KPS.impRes=null;var tot={imported:0,skipped:0,un:{},codes:{}};
-  try{for(var i=0;i<I.items.length;i+=140){kpsSay(L('بيتستورد '+Math.min(i+140,I.items.length)+' من '+I.items.length+'…','Importing '+Math.min(i+140,I.items.length)+' of '+I.items.length+'…'),'info');render();
-      var j=await hraCall('kpiImport',{request:{items:I.items.slice(i,i+140)}});tot.imported+=j.imported||0;tot.skipped+=j.skipped||0;(j.unmatched||[]).forEach(function(c){tot.un[c]=1});Object.keys(j.codes||{}).forEach(function(c){tot.codes[c]=j.codes[c]})}
-    var byKey={};Object.keys(tot.codes).forEach(function(c){(byKey[tot.codes[c]]=byKey[tot.codes[c]]||[]).push(c)});
-    KPS.impRes={imported:tot.imported,skipped:tot.skipped,un:Object.keys(tot.un),dup:Object.keys(byKey).filter(function(k){return byKey[k].length>1}).map(function(k){return byKey[k].join(' + ')})};
-    KPS.imp=null;kpsSay('');KPS.loading=false;KPS.d=null}
-  catch(e){kpsSay((e&&e.message)||String(e),'bad')}
-  KPS.busy=false;render()}
-/* approved KPIs -> a "KPI Library" sheet in the layout of the Performance workbook, so they are pasted there once instead of being typed twice */
-function kpsExportRows(){
-  var rows=[];(KPS.d||[]).forEach(function(d){if(d.Status!=='Active')return;
-    var t=(KPS.tg&&KPS.tg[d.KpiId]||[]).slice(-1)[0],tv=t&&t.Target!=null&&t.Target!==''?Number(t.Target):'',pct=d.Unit==='%';
-    rows.push([d.KpiId,/^proposal:/.test(d.SourceCode||'')?'':(d.SourceCode||''),d.Position||d.PositionAr||'',d.KRA||'',d.NameEn||d.NameAr||'',Math.round(Number(d.Weight||0)*100)/10000,d.Selection||'',d.Dir==='down'?'Lower':'Higher',(tv!==''&&pct)?Math.round(tv*1e4)/1e6:tv,d.Unit||'',d.Freq==='Q'?'Quarterly':d.Freq==='Y'?'Annual':'Monthly',d.DefinitionEn||d.Definition||'',d.FormulaEn||d.Formula||'',d.TargetStatus||'',d.Scope?(d.ScopeEn||d.ScopeAr||d.Scope):'']);
-  });return rows}
-function kpsExport(){
-  if(typeof XLSX==='undefined'||!XLSX.utils){kpsSay(L('مكتبة الإكسل ما اتحملتش. اعمل تحديث للصفحة.','The Excel library did not load. Refresh the page.'),'bad');render();return}
-  var rows=kpsExportRows();if(!rows.length){kpsSay(L('مفيش مؤشرات شغالة تتصدّر.','There are no active KPIs to export.'),'bad');render();return}
-  var aoa=[['KPI ID','Position Code','Position','KRA','KPI','KPI Weight','Selection','Scoring Method','Target','Unit','Frequency','Definition','Calculation Formula','Target Status','Scope (info only)']].concat(rows);
-  var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(aoa),'KPI Library');
-  XLSX.writeFile(wb,'KPI_Library_from_HRMIS.xlsx');
-  var noCode=rows.filter(function(r){return !r[1]}).length,sc=rows.filter(function(r){return r[14]}).length;
-  kpsSay(L('اتصدّر '+rows.length+' مؤشر.'+(noCode?' '+noCode+' منهم من غير كود وظيفة، اكتب الكود يدوي قبل اللصق.':'')+(sc?' '+sc+' مؤشر خاص بقسم فرعي أو وحدة، والملف مالوش عمود لده فراجعهم.':''),'Exported '+rows.length+' KPIs.'+(noCode?' '+noCode+' have no position code; fill it in before pasting.':'')+(sc?' '+sc+' are scoped to a section/unit, which the workbook cannot hold; review them.':'')),'ok');render()}
-function kpsExportCard(){
-  return card(L('تصدير المؤشرات المعتمدة لملف الأداء','Export approved KPIs to the Performance workbook'),'<div style="font-size:13px;color:#667;margin-bottom:8px">'+L('بينزّل ملف فيه شيت KPI Library بنفس أعمدة ملف الأداء، بالمؤشرات الشغالة بأوزانها وآخر مستهدف متسجل. انسخ الصفوف في شيت KPI Library في ملف الأداء بدل ما تكتبها تاني.','Downloads a KPI Library sheet in the Performance workbook layout with the active KPIs, their weights and the latest target. Paste the rows into the workbook KPI Library sheet instead of typing them twice.')+'</div><button class="btn secondary" data-kp="expkpi"'+(KPS.busy?' disabled':'')+'>'+L('تصدير ملف Excel','Export Excel file')+'</button>')}
-function kpsImportCard(){
-  var I=KPS.imp,R=KPS.impRes,dis=KPS.busy?' disabled':'',b='';
-  if(R){b+='<div style="padding:10px 14px;border-radius:10px;background:#E8F5E9;color:#1B5E20;font-size:13px;margin-bottom:8px">'+L('اتضاف '+R.imported+' مؤشر. اتخطّى '+R.skipped+' لأنهم موجودين.','Added '+R.imported+' KPIs. Skipped '+R.skipped+' that already exist.')+'</div>';
-    if(R.un.length)b+='<div style="padding:10px 14px;border-radius:10px;background:#FFF8E1;color:#8a6a22;font-size:13px;margin-bottom:8px">'+L('أكواد وظايف مالقيتهاش في النظام ('+R.un.length+'): ','Job codes not found in the system ('+R.un.length+'): ')+esc(R.un.join(', '))+'</div>';
-    if(R.dup.length)b+='<div style="padding:10px 14px;border-radius:10px;background:#FFF8E1;color:#8a6a22;font-size:13px;margin-bottom:8px">'+L('أكواد بتشترك في نفس اسم الوظيفة (مؤشراتها اتجمعت): ','Codes sharing one position name (their KPIs are merged): ')+esc(R.dup.join(' ، '))+'</div>';
-    b+='<button class="btn secondary" data-kp="closeimp">'+L('تمام','Close')+'</button>'}
-  else if(I){b+='<div style="font-size:13px;margin-bottom:8px">'+L('الملف: ','File: ')+'<b>'+esc(I.name)+'</b><br>'+L('لقيت '+I.items.length+' مؤشر في '+I.pos+' وظيفة'+(I.bad?' (و'+I.bad+' صف اتخطّى لأن بياناته ناقصة)':'')+'. المؤشرات الموجودة قبل كده مش هتتغيّر.','Found '+I.items.length+' KPIs in '+I.pos+' positions'+(I.bad?' ('+I.bad+' incomplete rows skipped)':'')+'. KPIs that already exist are not changed.')+'</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-kp="runimp"'+dis+'>'+L('ابدأ الاستيراد','Start import')+'</button><button class="btn secondary" data-kp="cancelimp"'+dis+'>'+L('إلغاء','Cancel')+'</button></div>'}
-  else b+='<div style="font-size:13px;color:#667;margin-bottom:8px">'+L('اختار ملف Performance_Management_System.xlsx. الملف بيتقري على جهازك وما بيترفعش على الإنترنت.','Choose Performance_Management_System.xlsx. The file is read on your device and not uploaded anywhere.')+'</div><input type="file" id="kp_file" accept=".xlsx"'+dis+'>';
-  return card(L('استيراد المؤشرات من نظام الأداء','Import KPIs from the Performance system'),b)}
 function kpsDefsOf(key,sc){sc=sc||'';return (KPS.d||[]).filter(function(x){return x.JdKey===key&&(x.Scope||'')===sc})}
 function kpsTable(list,noOpen){
   var dis=KPS.busy?' disabled':'',tot=0;list.forEach(function(d){if(d.Status==='Active')tot+=d.Weight});tot=Math.round(tot*100)/100;
@@ -17776,10 +17716,6 @@ document.addEventListener('click',function(e){
   if(a==='reload'){KPS.failed=false;KPS.loading=false;kpsLoad()}
   else if(a==='cancel'){KPS.form=null;render()}
   else if(a==='all'){KPS.all=true;render()}
-  else if(a==='runimp'){kpsRunImport()}
-  else if(a==='expkpi'){kpsExport()}
-  else if(a==='cancelimp'){KPS.imp=null;kpsSay('');render()}
-  else if(a==='closeimp'){KPS.impRes=null;render()}
   else if(a==='savedef'){kpsSaveDef()}
   else if(a==='edit'){var d=kpsDef(el.getAttribute('data-id'));if(d){kpsNewForm(null,'','',d);KPS.form.src=kpsSrcForDef(d);render();kpsGoForm()}}
   else if(a==='add'){var np=kpsV('kp_np');KPS.np=np;var r=(JDS.d||[]).filter(function(x){return x.key===np})[0];if(!r){kpsSay(L('اختار الوظيفة الأول.','Choose a position first.'),'bad');render();return}kpsNewForm(r,'','');render();kpsGoForm()}
@@ -17790,7 +17726,7 @@ document.addEventListener('click',function(e){
   else if(a==='savetg'){kpsSaveTarget()}
   else if(a==='saverd'){kpsSaveRd()}
 },true);
-document.addEventListener('change',function(e){var t=e.target;if(!t||!t.getAttribute)return;var c=t.getAttribute('data-kpc');if(c==='py'){KPS.py=+t.value;kpsReadings()}else if(c==='pi'){KPS.pi=+t.value;kpsReadings()}else if(t.id==='kp_np'){KPS.np=t.value}else if(t.id==='kp_file'&&t.files&&t.files[0]){var f0=t.files[0];t.value='';kpsReadFile(f0)}});
+document.addEventListener('change',function(e){var t=e.target;if(!t||!t.getAttribute)return;var c=t.getAttribute('data-kpc');if(c==='py'){KPS.py=+t.value;kpsReadings()}else if(c==='pi'){KPS.pi=+t.value;kpsReadings()}else if(t.id==='kp_np'){KPS.np=t.value}});
 document.addEventListener('input',function(e){var t=e.target;if(!t||t.id!=='kp_q')return;KPS.q=t.value;clearTimeout(KPS._t);KPS._t=setTimeout(function(){var p=t.selectionStart;render();var n=document.getElementById('kp_q');if(n){n.focus();try{n.setSelectionRange(p,p)}catch(x){}}},250)});
 
 var GRN={d:null,busy:false,msg:null,edit:null};
@@ -18818,97 +18754,6 @@ async function pmxSave(extra,okMsg){PMX.msg='';PMX.err='';PMX.busy=L('جاري �
 function pmxSerialNow(){return Math.floor(Date.now()/86400000)+25569+((Date.now()%86400000)/86400000)}
 function pmxUser(){try{return localStorage.getItem('suite_user')||'HR'}catch(e){return 'HR'}}
 /* ---------- control actions (the buttons of the Control Panel) ---------- */
-/* pull the approved KPIs of the HRMIS into the KPI Library sheet of the loaded Performance workbook (new KPIs are added, changed ones updated; Refresh Targets in Excel then moves them to KPI Tracking) */
-function pmxPullCard(){return '<h3 class="dh">'+L('سحب المؤشرات المعتمدة من النظام','Pull the approved KPIs from the system')+'</h3><div class="note" style="margin-bottom:8px">'+L('بيقرا المؤشرات الشغالة من نظام الموارد البشرية ويكتبها في شيت KPI Library في الملف: بيضيف الجديد ويحدّث الوزن والمستهدف والتعريف للموجود. بعدها شغّل Refresh Targets في الإكسل. المؤشرات الخاصة بقسم فرعي أو وحدة ومؤشرات من غير كود وظيفة بتتخطّى.','Reads the active KPIs from the HR system and writes them into the KPI Library sheet: adds new ones and updates weight, target and definition of existing ones. Then run Refresh Targets in Excel. KPIs scoped to a section/unit or without a position code are skipped.')+'</div><button class="mini ebtn" data-act="pmx-pull">'+L('سحب وتحديث KPI Library','Pull into KPI Library')+'</button> <button class="mini ebtn" data-act="pmx-pullrd">'+L('سحب القراءات الشهرية','Pull monthly readings')+'</button><div class="note" style="margin-top:8px">'+L('سحب القراءات: بيكتب قراءات المؤشرات الشهرية (اللي دخلها HR والمديرين) في شيت Monthly Actuals. بيكتب في الخانات الفاضية بس، ولا يلمس خانة فيها رقم مختلف ولا ربع اتقفل. القراءات الربع سنوية والسنوية ما بتتسحبش.','Pull readings: writes the monthly KPI readings (entered by HR and managers) into the Monthly Actuals sheet. Only empty cells are written; a cell holding a different number or a closed quarter is never touched. Quarterly and yearly readings are not pulled.')+'</div>'}
-async function pmxPullPlan(){
-  var D=PMX.d;if(!D||!D.lib)throw new Error(L('حمّل ملف الأداء الأول.','Load the Performance file first.'));
-  if(typeof HRA==='undefined'||!HRA.token)throw new Error(L('سجّل دخول HR الأول.','Sign in to HR first.'));
-  if(!D.lib.length)throw new Error(L('شيت KPI Library فاضي أو مش موجود في الملف.','The KPI Library sheet is empty or missing in the file.'));
-  var j=await hraCall('kpiDefs',{request:{}}),defs=(j.defs||[]).filter(function(d){return d.Status==='Active'}),tg=j.targets||{};
-  var nk=function(x){return String(x==null?'':x).toLowerCase().replace(/\s+/g,' ').trim()},num=function(v){var n=Number(v);return v===''||v==null||isNaN(n)?null:n};
-  var byEmp={},posMap={},libById={},maxRow=1;
-  D.sum.forEach(function(s){byEmp[s.code]=s.position});
-  D.kpis.forEach(function(k){var p=byEmp[k.code];if(p&&k.posCode)posMap[nk(p)]=pmxTxt(k.posCode)});
-  D.lib.forEach(function(l){libById[nk(l.id)]=l;if(l.row>maxRow)maxRow=l.row});
-  var plan={add:[],upd:[],cells:[],mem:[],noCode:0,scoped:0,same:0,noKra:0},row=maxRow,kraNew={};
-  function kraNoFor(job,kra){var t=nk(kra);if(!t)return '';var hit=D.lib.filter(function(l){return l.job===job&&nk(l.kra)===t&&l.kraNo!==''&&l.kraNo!=null})[0];if(hit)return hit.kraNo;var m=kraNew[job+'|'+t];if(m)return m;var mx=0;D.lib.forEach(function(l){if(l.job===job&&+l.kraNo>mx)mx=+l.kraNo});Object.keys(kraNew).forEach(function(k){if(k.indexOf(job+'|')===0&&kraNew[k]>mx)mx=kraNew[k]});return kraNew[job+'|'+t]=mx+1}
-  defs.forEach(function(d){
-    if(d.Scope){plan.scoped++;return}
-    var ex=libById[nk(d.KpiId)],sc0=/^proposal:/.test(d.SourceCode||'')?'':(d.SourceCode||''),code=sc0||(ex&&ex.job)||posMap[nk(d.Position)]||'';
-    if(!code){plan.noCode++;return}
-    var lt=(tg[d.KpiId]||[]).slice(-1)[0],tv=lt&&lt.Target!=null&&lt.Target!==''?Number(lt.Target):null;if(tv!=null&&d.Unit==='%')tv=Math.round(tv*1e4)/1e6;
-    var want={weight:Math.round(Number(d.Weight||0)*100)/10000,selection:d.Selection||'',method:d.Dir==='down'?'Lower':'Higher',target:tv,unit:d.Unit||'',freq:d.Freq==='Q'?'Quarterly':d.Freq==='Y'?'Annual':'Monthly',tstat:d.TargetStatus||'',def:d.DefinitionEn||d.Definition||''};
-    function cell(r,col,t,v,tpl){plan.cells.push({ref:col+r,t:t,v:v,tpl:tpl?col+'2':''})}
-    if(ex){
-      var ch=0,r=ex.row,m={};
-      if(num(ex.weight)==null||Math.abs(num(ex.weight)-want.weight)>1e-9){cell(r,'F','n',want.weight);m.weight=want.weight;ch++}
-      if(want.selection&&pmxTxt(ex.selection)!==want.selection){cell(r,'G','s',want.selection);m.selection=want.selection;ch++}
-      if(pmxTxt(ex.method)!==want.method){cell(r,'H','s',want.method);m.method=want.method;ch++}
-      if(want.target!=null&&Math.abs((num(ex.target)==null?1e18:num(ex.target))-want.target)>1e-9){cell(r,'I','n',want.target);m.target=want.target;ch++}
-      if(want.unit&&pmxTxt(ex.unit)!==want.unit){cell(r,'K','s',want.unit);m.unit=want.unit;ch++}
-      if(pmxTxt(ex.freq)!==want.freq){cell(r,'L','s',want.freq);m.freq=want.freq;ch++}
-      if(want.tstat&&pmxTxt(ex.tstat)!==want.tstat){cell(r,'M','s',want.tstat);m.tstat=want.tstat;ch++}
-      if(want.def&&pmxTxt(ex.def)!==want.def){cell(r,'N','s',want.def);m.def=want.def;ch++}
-      if(ch){plan.upd.push(d.KpiId);plan.mem.push(function(){Object.assign(ex,m)})}else plan.same++;
-    }else{
-      row++;var r2=row;plan.add.push(d.KpiId);
-      var kn=kraNoFor(code,d.KRA);if(kn==='')plan.noKra++;cell(r2,'A','s',d.KpiId,1);cell(r2,'B','s',code,1);if(kn!=='')cell(r2,'C','n',kn,1);if(d.KRA)cell(r2,'D','s',d.KRA,1);cell(r2,'E','s',d.NameEn||d.NameAr,1);cell(r2,'F','n',want.weight,1);cell(r2,'G','s',want.selection||'Optional',1);cell(r2,'H','s',want.method,1);
-      if(want.target!=null)cell(r2,'I','n',want.target,1);if(want.unit)cell(r2,'K','s',want.unit,1);cell(r2,'L','s',want.freq,1);if(want.tstat)cell(r2,'M','s',want.tstat,1);if(want.def)cell(r2,'N','s',want.def,1);
-      plan.mem.push(function(){D.lib.push({row:r2,id:d.KpiId,job:code,kraNo:kn,kra:d.KRA||'',kpi:d.NameEn||d.NameAr,weight:want.weight,selection:want.selection||'Optional',method:want.method,target:want.target==null?'':want.target,targetMax:'',unit:want.unit,freq:want.freq,tstat:want.tstat,def:want.def})});
-    }
-  });
-  return plan}
-async function pmxPull(){
-  PMX.err='';PMX.msg='';PMX.busy=L('جاري قراءة المؤشرات من النظام ...','Reading the KPIs from the system ...');render();
-  var plan;try{plan=await pmxPullPlan()}catch(e){PMX.err=String(e&&e.message||e);PMX.busy='';render();return}
-  PMX.busy='';
-  var skip=(plan.noCode?L(' · من غير كود وظيفة (اتخطّى): ',' · without a position code (skipped): ')+plan.noCode:'')+(plan.scoped?L(' · خاص بقسم/وحدة (اتخطّى): ',' · scoped (skipped): ')+plan.scoped:'')+(plan.noKra?L(' · جدد من غير محور KRA (اكتب رقم المحور بإيدك): ',' · new without a KRA (fill the KRA # by hand): ')+plan.noKra:'');
-  if(!plan.cells.length){PMX.msg=L('مفيش حاجة تتغيّر: المكتبة مطابقة ('+plan.same+' مؤشر)','Nothing to change: the library already matches ('+plan.same+' KPIs)')+skip;PMX.msgT='ok';render();return}
-  if(!confirm(L('هيتكتب في KPI Library:\n- مؤشرات جديدة: '+plan.add.length+'\n- مؤشرات هتتحدّث: '+plan.upd.length+'\n- مطابقة: '+plan.same+skip+'\nتكمّل؟','Write to the KPI Library:\n- new KPIs: '+plan.add.length+'\n- KPIs to update: '+plan.upd.length+'\n- already matching: '+plan.same+skip+'\nContinue?'))){render();return}
-  plan.cells.forEach(function(c){pmxMark('KPI Library',c.ref,c.t,c.v);if(c.tpl)PMX.dirty['KPI Library|'+c.ref].tpl=c.tpl});
-  await pmxSave(null,L('اتكتب في KPI Library: '+plan.add.length+' جديد و'+plan.upd.length+' تحديث. شغّل Refresh Targets في الإكسل عشان توصل لـ KPI Tracking.','KPI Library updated: '+plan.add.length+' new, '+plan.upd.length+' updated. Run Refresh Targets in Excel to move them to KPI Tracking.'));
-  if(!PMX.err)plan.mem.forEach(function(f){f()})}
-async function pmxPullRdPlan(year){
-  var D=PMX.d;if(!D)throw new Error(L('حمّل ملف الأداء الأول.','Load the Performance file first.'));
-  if(typeof HRA==='undefined'||!HRA.token)throw new Error(L('سجّل دخول HR الأول.','Sign in to HR first.'));
-  if(!D.ma)throw new Error(L('ورقة Monthly Actuals مش موجودة في الملف، أو الملف اتحمّل قبل التحديث: حمّله تاني.','The Monthly Actuals sheet is missing, or the file was loaded before this update: load it again.'));
-  var a=await hraCall('kpiActualsYear',{request:{year:year}}),dj=await hraCall('kpiDefs',{request:{}});
-  var nk=function(x){return String(x==null?'':x).toLowerCase().replace(/\s+/g,' ').trim()},num=function(v){var n=Number(v);return v===''||v==null||isNaN(n)?null:n};
-  var pct={};(dj.defs||[]).forEach(function(d){pct[d.KpiId]=d.Unit==='%'});
-  var tracked={};D.kpis.forEach(function(k){tracked[nk(k.code)+'|'+nk(k.kpiId)]=1});
-  var idx={},maxRow=1;D.ma.forEach(function(r){idx[nk(r.code)+'|'+nk(r.kpiId)]=r;if(r.row>maxRow)maxRow=r.row});
-  var closed=(D.settings.quarters||[]).map(function(q){return q.status==='Closed'});
-  var plan={cells:[],mem:[],write:0,same:0,conflict:0,closed:0,notAssigned:0,newRows:0,other:a.other||0,yearOk:(D.settings.quarters||[]).some(function(q){return String(pmxTxt(q.period)).indexOf(String(year))>=0})},fresh={};
-  a.rows.forEach(function(r){
-    var key=nk(r.EmpCode)+'|'+nk(r.KpiId),mi=Number(r.Period.slice(6,8))-1,col=String.fromCharCode(67+mi),v=Number(r.Actual);
-    if(!tracked[key]){plan.notAssigned++;return}
-    if(closed[Math.floor(mi/3)]){plan.closed++;return}
-    if(pct[r.KpiId])v=Math.round(v/100*1e8)/1e8;
-    var ex=idx[key],cur=ex?num(ex.m[mi]):null;
-    if(cur!=null){if(Math.abs(cur-v)<1e-9)plan.same++;else plan.conflict++;return}
-    var row;
-    if(ex)row=ex.row;
-    else{row=fresh[key];if(!row){row=fresh[key]=++maxRow;plan.newRows++;
-      var cv=/^\d+$/.test(r.EmpCode)?{t:'n',v:+r.EmpCode}:{t:'s',v:r.EmpCode};
-      plan.cells.push({ref:'A'+row,t:cv.t,v:cv.v,tpl:'A2'});plan.cells.push({ref:'B'+row,t:'s',v:r.KpiId,tpl:'B2'});
-      var nr={row:row,code:String(r.EmpCode),kpiId:r.KpiId,m:['','','','','','','','','','','','']};idx[key]=nr;plan.mem.push(function(){D.ma.push(nr)})}}
-    plan.cells.push({ref:col+row,t:'n',v:v,tpl:col+'2'});plan.write++;
-    (function(k,i,val){plan.mem.push(function(){if(idx[k])idx[k].m[i]=val})})(key,mi,v);
-  });
-  return plan}
-async function pmxPullRd(){
-  var y=prompt(L('سحب قراءات أي سنة؟','Pull the readings of which year?'),String(new Date().getFullYear()));if(y==null)return;y=Math.floor(Number(y));
-  if(!(y>=2000&&y<=2100)){PMX.err=L('السنة غير صحيحة.','Invalid year.');PMX.msg='';render();return}
-  PMX.err='';PMX.msg='';PMX.busy=L('جاري قراءة القراءات من النظام ...','Reading the readings from the system ...');render();
-  var plan;try{plan=await pmxPullRdPlan(y)}catch(e){PMX.err=String(e&&e.message||e);PMX.busy='';render();return}
-  PMX.busy='';
-  var info=L('هيتكتب: '+plan.write+' قراءة ('+plan.newRows+' صف جديد)\nمطابقة: '+plan.same+'\nمتخطّاة بسبب اختلاف رقم موجود: '+plan.conflict+'\nمتخطّاة لربع مقفول: '+plan.closed+'\nمتخطّاة لأن الموظف مش معيّن على المؤشر في الملف: '+plan.notAssigned+(plan.other?'\nقراءات ربع سنوية/سنوية ما بتتسحبش: '+plan.other:''),'To write: '+plan.write+' readings ('+plan.newRows+' new rows)\nAlready matching: '+plan.same+'\nSkipped, a different number exists: '+plan.conflict+'\nSkipped, closed quarter: '+plan.closed+'\nSkipped, employee not assigned to the KPI in the file: '+plan.notAssigned+(plan.other?'\nQuarterly/yearly readings are not pulled: '+plan.other:''));
-  if(!plan.write){PMX.msg=info.replace(/\n/g,' · ');PMX.msgT='ok';render();return}
-  if(!plan.yearOk)info+='\n\n'+L('تنبيه: فترات الأرباع في الملف مش فيها سنة '+y+'. اتأكد إن ده ملف نفس السنة.','Warning: the quarter periods in the file do not mention '+y+'. Make sure this is the file of that year.');
-  if(!confirm(info+'\n\n'+L('تكمّل؟','Continue?'))){render();return}
-  plan.cells.forEach(function(c){pmxMark('Monthly Actuals',c.ref,c.t,c.v);if(c.tpl)PMX.dirty['Monthly Actuals|'+c.ref].tpl=c.tpl});
-  await pmxSave(null,L('اتكتب في Monthly Actuals: '+plan.write+' قراءة. الأرباع بتتحسب في الملف.','Monthly Actuals updated: '+plan.write+' readings. Quarters are calculated in the file.'));
-  if(!PMX.err)plan.mem.forEach(function(f){f()})}
 function pmxApproveCheck(code){var o=PMX.out.emps[code];if(!o)return L('الموظف غير موجود.','Employee not found.');
   if(o.approval==='Approved')return L('التقييم معتمد بالفعل.','Already approved.');
   if(o.goal!=='OK')return L('تحديد الأهداف غير مكتمل: ','Goal setting is not complete: ')+o.goal;
@@ -19079,7 +18924,7 @@ function pmxControl(){var S=PMX.d.settings,h='<h3 class="dh">'+L('أرباع ا�
   if(PMX.ctl)h+=kfBar(PMX.ctl==='appr'?L('معتمد','Approved'):L('جاهز للاعتماد','Ready to approve'),'pmx-ctl');
   var shown=PMX.ctl==='appr'?appr:ready;
   if(shown.length)h+=pmxTbl([L('كود','Code'),L('الاسم','Name'),L('النهائي','Final'),L('التقدير','Rating'),''],shown.slice(0,60).map(function(e){return [esc(e.code),esc(e.name),pmxPct(e.final),pmxChip(e.rating,PMX_RATING_TONE[e.rating]||'neutral'),'<button class="mini" data-act="pmx-open" data-c="'+esc(e.code)+'">'+L('فتح','Open')+'</button>']}),[2]);
-  h+=pmxSyncCard()+pmxPullCard()+pmxPrintCard();
+  h+=pmxSyncCard()+pmxPrintCard();
   return h+'<div class="note">'+L('إقفال الربع بيقفل نتائجه لكل الموظفين، واعتماد التقييم بيقفل بيانات الموظف. الحفظ بيكتب في الملف مباشرة.','Closing a quarter locks its actuals for everyone; approving locks the employee. Every action is written straight to the file.')+'</div>'}
 function pmxTnaRows(){var D=PMX.d,rows=[];PMX.out.kpiRows.forEach(function(r,i){if(!r.need||!pmxPlantHasCode(r.code))return;var k=D.kpis[i],e=PMX.out.emps[r.code];rows.push({code:r.code,name:e?e.name:k.name,dept:e?e.dept:k.dept,type:'KPI',item:pmxTxt(k.kpi),val:pmxPct(r.annual,0),act:''})});
   PMX.out.compRows.forEach(function(r,j){if(!r.gap||!pmxPlantHasCode(r.code))return;var c=D.comps[j],e=PMX.out.emps[r.code];rows.push({code:r.code,name:e?e.name:c.name,dept:e?e.dept:'',type:L('كفاءة','Competency'),item:pmxTxt(c.comp),val:c.rating+' \u2013 '+r.label,act:pmxTxt(c.devAction)})});return rows}
