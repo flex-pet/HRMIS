@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226n",
+ "version": "Flex-HRMIS_221226o",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226o": {
+   "title": "KPIs library from job descriptions",
+   "items": [
+    "The \"KPIs library\" now shows the KPIs of each job description's \"Performance indicators\" section, with each KPI's status (approved with its weight / not approved) and an \"Approve as KPI\" button."
+   ]
+  },
   "Flex-HRMIS_221226n": {
    "title": "KPIs library",
    "items": [
@@ -2397,7 +2403,7 @@ window.FLEX_GUIDE_EN={
    "blocks": [
     [
      "p",
-     "The performance KPIs library for every position, split Department › Section › Unit › Position. You can define a position's KPIs: the name (Arabic and English), unit of measure, weight out of 100, frequency and targets."
+     "The performance KPIs library for every position, split Department › Section › Unit › Position. It shows the KPIs of each job description's \"Performance indicators\" section (name, definition, formula), each marked \"Approved\" with its weight or \"Not approved\". When approving you set the weight (out of 100), frequency and target."
     ],
     [
      "list",
@@ -2405,7 +2411,7 @@ window.FLEX_GUIDE_EN={
       "Press a department, section or unit name to open or close it, and \"Expand all / Collapse all\" at the top. Each level shows its number of positions and KPIs.",
       "\"Customize\" next to a department opens a list of that department's positions only; tick the positions you want shown. \"Select all\", \"Clear all\" and \"Reset (show all)\" are underneath. The choice is kept in this browser and the word \"customized\" appears next to the department.",
       "Search filters by position, department or KPI name and opens the matching levels.",
-      "Inside each position is its KPI table, with \"Targets and readings\" and \"Edit\" for each KPI.",
+      "Inside each position is its KPI table. A not-approved KPI has \"Approve as KPI\", which opens the approval form at the top of the page; an approved one has \"Targets and readings\" and \"Edit\". \"Refresh from job descriptions\" reloads the descriptions.",
       "The maximum is 7 active KPIs per position (and scope) and the weights total no more than 100; the backend rejects any save that increases the violation.",
       "There is a library import from Excel (start the import), and an Excel export. The approved KPIs are the ones pulled into the performance file from \"Performance Center → Control\"."
      ]
