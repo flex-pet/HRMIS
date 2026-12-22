@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zd",
+ "version": "Flex-HRMIS_221226ze",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226ze": {
+   "title": "Leaves and employee schedule on the server",
+   "items": [
+    "Recording, editing and cancelling leaves and missions is now saved on the server instead of the Time Management file.",
+    "A new window for the employee schedule setup (schedule type, days off, entitlement, adjustment, compensatory balance) saved on the server."
+   ]
+  },
   "Flex-HRMIS_221226zd": {
    "title": "Attendance data on the server",
    "items": [
@@ -768,7 +775,7 @@ window.FLEX_GUIDE_EN={
      "The data is read from the Manpower Plan sheet in the Workforce file, and edits made here are written to the file."
     ]
    ],
-   "where": "Menu ›  › تخطيط القوى العاملة"
+   "where": "Menu ›  › Manpower Planning"
   },
   "emps": {
    "title": "Employee directory",
@@ -1279,7 +1286,7 @@ window.FLEX_GUIDE_EN={
    "blocks": [
     [
      "p",
-     "The page calculates Daily Attendance with the same logic as the Excel macro from the Raw Log, and the attendance data is saved on the server (sheet TmState), so you can open it from any device with no file. Only the first time you load the Time Management file; after that everything (import and save) is on the server. A line above the screen shows the save status, and if a \"Conflict\" appears choose the server copy or yours."
+     "The page calculates Daily Attendance with the same logic as the Excel macro from the Raw Log, and the attendance data is saved on the server (sheet TmState), so you can open it from any device with no file. Only the first time you load the Time Management file; after that everything (import and save) is on the server. A line above the screen shows the save status, and if a \"Conflict\" appears choose the server copy or yours. Recording leaves and missions and the employee schedule setup (schedule type, days off, entitlement, adjustment and compensatory balance) are all saved on the server with no file."
     ],
     [
      "kv",

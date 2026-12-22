@@ -2696,7 +2696,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_221226zd';
+var HRA_CODE_EXPECTED='Flex-HRMIS_221226ze';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z])$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -4965,6 +4965,10 @@ document.addEventListener('click',function(ev){
   else if(a==='payengine-import'){payEngineImportClick()}
   else if(a==='payengine-add'){payEngineAddEmployee()}
   else if(a==='payengine-save'){payEngineSaveSelected()}
+  else if(a==='tsu-open'){tsuShow(el.getAttribute('data-code')||'')}
+  else if(a==='tsu-load'){TSU.msg='';var c0=tsuVal('code').trim();TSU.rec=c0?tsuLoad(c0):{code:'',scheduleType:'General'};tsuPaint()}
+  else if(a==='tsu-save'){tsuSave()}
+  else if(a==='tsu-close'){var o1=document.getElementById('tsuBox');if(o1)o1.remove();TSU.open=false}
   else if(a==='tms-pull'){TMS.pulled=false;TMS.dirty=false;TMS.state='';TMS.at='';tmsKick();render()}
   else if(a==='tms-force'){TMS.state='';tmsPushNow(true)}
   else if(a==='paysrv-pull'){PAY_SRV.pulled=false;var _x=payEngineLoad();_x.unsynced=false;_x.srvAt='';payEngineSave(_x,{noserver:true});PAY_SRV.state='';render()}
@@ -10285,7 +10289,7 @@ function deRenderField(f){var value=DE.values[f.id]==null?'':String(DE.values[f.
   else{var t=f.type==='date'?'date':f.type==='number'?'number':'text',autoCfg=deAutoIdConfig(p),autoTitle=autoCfg&&autoCfg.field===f.id?' title="'+esc(L('يُنشأ رقم تلقائيًا ويمكن تعديله بشرط عدم تكراره','A number is generated automatically and can be edited as long as it remains unique'))+'"':'';html='<input id="de_f_'+esc(f.id)+'" type="'+t+'" value="'+esc(value)+'"'+(f.type==='number'?' step="any"':'')+autoTitle+' autocomplete="off">'}
   return '<label class="fld"><span>'+esc(label)+'</span>'+html+'</label>'}
 function deFieldsHTML(fields){return '<div class="fg">'+fields.map(deRenderField).join('')+'</div>'}
-function deContextButton(profile,label,pre){if(profile==='tm_leave')return '<button class="mini ebtn" data-act="tmx-leave-new" data-code="'+esc((pre&&pre.code!=null)?pre.code:'')+'">'+esc(label)+'</button>';var a=' data-act="de-context-open" data-profile="'+esc(profile)+'"';pre=pre||{};if(pre.code!=null)a+=' data-pref-code="'+esc(pre.code)+'"';if(pre.req!=null)a+=' data-pref-req="'+esc(pre.req)+'"';if(pre.sid!=null)a+=' data-pref-sid="'+esc(pre.sid)+'"';if(pre.dept!=null)a+=' data-pref-dept="'+esc(pre.dept)+'"';if(pre.position!=null)a+=' data-pref-position="'+esc(pre.position)+'"';return '<button type="button" class="mini ebtn"'+a+'>'+esc(label)+'</button>'}
+function deContextButton(profile,label,pre){if(profile==='tm_setup'&&TMS.active)return '<button class="mini ebtn" data-act="tsu-open" data-code="'+esc((pre&&pre.code!=null)?pre.code:'')+'">'+esc(label)+'</button>';if(profile==='tm_leave')return '<button class="mini ebtn" data-act="tmx-leave-new" data-code="'+esc((pre&&pre.code!=null)?pre.code:'')+'">'+esc(label)+'</button>';var a=' data-act="de-context-open" data-profile="'+esc(profile)+'"';pre=pre||{};if(pre.code!=null)a+=' data-pref-code="'+esc(pre.code)+'"';if(pre.req!=null)a+=' data-pref-req="'+esc(pre.req)+'"';if(pre.sid!=null)a+=' data-pref-sid="'+esc(pre.sid)+'"';if(pre.dept!=null)a+=' data-pref-dept="'+esc(pre.dept)+'"';if(pre.position!=null)a+=' data-pref-position="'+esc(pre.position)+'"';return '<button type="button" class="mini ebtn"'+a+'>'+esc(label)+'</button>'}
 function deContextModalHTML(){
  var p=deProfile(),wb=DE.workbooks[p.sys],needsLists=deProfileNeedsWfLists(p.id),listsReady=!!(DE.wfLists&&DE.wfLists.__sourceFile),needsExternal=deProfileNeedsExternalReferenceWorkbook(p.id),externalReady=!needsExternal||!!(DE.refLists&&DE.refLists.__profile===p.id&&DE.refLists.__sourceFile),msg=(DE.msg&&(DE.msgType==='crit'||DE.msgType==='warn'))?'<div class="banner '+(DE.msgType==='crit'?'crit':'warn')+'">'+esc(DE.msg)+'</div>':'';
  if(needsLists&&!listsReady)msg+='<div class="banner crit">'+L('لم تُحمّل قوائم المرجع من أحدث ملف Workforce؛ لن يُسمح بالحفظ قبل تحميلها.','Reference lists have not been loaded from the latest Workforce workbook; saving is disabled until they are loaded.')+'</div>';
@@ -14514,6 +14518,40 @@ async function tmxInitSaved(){if(TMX.savedChecked)return;TMX.savedChecked=true;
 function tmxSnapPack(){var w=TMX.wb,c={};Object.keys(w).forEach(function(k){c[k]=w[k]});c.leaves=(w.leaves||[]).filter(function(a){return !a.pv}).map(function(a){return {row:a.row,a:Array.prototype.slice.call(a)}});return {v:1,savedAt:Date.now(),wb:c}}
 function tmxSnapUnpack(o){var w=o.wb||{};['raw','daily','leaves','absExcel','excExcel','leaveTable'].forEach(function(k){if(Array.isArray(w[k])&&w[k].length>FLEX_ROWS_TM)w[k]=w[k].slice(0,FLEX_ROWS_TM)});w.leaves=(w.leaves||[]).map(function(x){var a=(x.a||[]).slice();a.row=x.row;return a});return w}
 function tmxIdbPutStrict(key,val){return tmxIdb().then(function(db){return new Promise(function(res,rej){var tx=db.transaction('h','readwrite');tx.objectStore('h').put(val,key);tx.oncomplete=function(){res(true)};tx.onerror=function(){rej(tx.error)};tx.onabort=function(){rej(tx.error)}})})}
+/* ---- employee schedule setup, edited inside the system (saved on the server with the attendance data) ---- */
+var TSU={open:false,msg:'',rec:null};
+function tsuNum(v){var n=Number(String(v==null?'':v).replace(/,/g,'').trim());return String(v==null?'':v).trim()===''||!isFinite(n)?null:n}
+function tsuLoad(code){var W=TMX.wb,k=TMEngine.keyCode(code),r=W&&W.setupRec&&W.setupRec[k];if(r)return Object.assign({},r);
+  var e=(W&&W.employees&&W.employees[k])||{},lo=(W&&W.lvOver&&W.lvOver[k])||{};
+  return {code:String(code),name:String(e.name||e.n||''),scheduleType:(W&&W.setup&&W.setup[k])||'General',anchorDate:'',daysOff:(W&&W.daysOff&&W.daysOff[k])||'',notes:'',ent:lo.ent==null?'':lo.ent,adj:lo.adj==null?'':lo.adj,comp:(W&&W.cmpOpen&&W.cmpOpen[k]!=null)?W.cmpOpen[k]:''}}
+function tsuHtml(){
+  var r=TSU.rec||{},f=function(id,lb,v,type,ph){return '<label style="display:block;margin-top:8px;font-size:13px">'+lb+'<input id="tsu_'+id+'" type="'+(type||'text')+'" value="'+esc(v==null?'':v)+'"'+(ph?' placeholder="'+esc(ph)+'"':'')+' style="width:100%;box-sizing:border-box"></label>'};
+  var opts=['General','Rotating','General Flexible','Exempt'].map(function(o){return '<option value="'+o+'"'+((r.scheduleType||'General')===o?' selected':'')+'>'+esc(({General:L('عام','General'),Rotating:L('ورديات متناوبة','Rotating'),'General Flexible':L('عام مرن','General Flexible'),Exempt:L('معفى','Exempt')})[o])+'</option>'}).join('');
+  return '<div id="tsuBox" style="position:fixed;inset:0;z-index:2147482000;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;padding:12px"><div style="background:var(--surface,#fff);color:var(--fg,#16202e);border-radius:14px;padding:18px 22px;width:min(520px,96vw);max-height:92vh;overflow:auto">'+
+   '<h3 style="margin:0 0 6px">'+L('إعداد جدول عمل الموظف','Employee schedule setup')+'</h3>'+(TSU.msg?'<div style="margin:6px 0;padding:8px 10px;border-radius:8px;background:#FDECEA;color:#B71C1C;font-size:13px">'+esc(TSU.msg)+'</div>':'')+
+   '<label style="display:block;margin-top:8px;font-size:13px">'+L('كود الموظف','Employee code')+'<input id="tsu_code" type="text" value="'+esc(r.code||'')+'" style="width:100%;box-sizing:border-box"></label><button class="mini" data-act="tsu-load" style="margin-top:6px">'+L('تحميل بيانات الكود','Load this code')+'</button>'+
+   f('name',L('اسم الموظف','Employee name'),r.name)+
+   '<label style="display:block;margin-top:8px;font-size:13px">'+L('نوع الجدول','Schedule type')+'<select id="tsu_scheduleType" style="width:100%;box-sizing:border-box">'+opts+'</select></label>'+
+   f('anchorDate',L('تاريخ مرجع الدورة','Cycle anchor date'),r.anchorDate,'date')+f('daysOff',L('أيام الراحة','Days off'),r.daysOff)+f('ent',L('استحقاق الإجازة السنوية','Annual leave entitlement'),r.ent,'number')+f('adj',L('تسوية رصيد الإجازات','Leave balance adjustment'),r.adj,'number')+f('comp',L('رصيد تعويضي افتتاحي','Compensatory opening balance'),r.comp,'number')+f('notes',L('ملاحظات','Notes'),r.notes)+
+   '<div style="display:flex;gap:8px;margin-top:12px"><button class="btn" data-act="tsu-save">'+L('حفظ','Save')+'</button><button class="btn secondary" data-act="tsu-close">'+L('إغلاق','Close')+'</button></div></div></div>'}
+function tsuShow(code){if(!TMX.wb){alert(L('بيانات الحضور لسه ما اتحمّلتش.','Attendance data is not loaded yet.'));return}TSU.msg='';TSU.rec=code?tsuLoad(code):{code:'',scheduleType:'General'};tsuPaint()}
+function tsuPaint(){var o=document.getElementById('tsuBox');if(o)o.remove();var d=document.createElement('div');d.innerHTML=tsuHtml();document.body.appendChild(d.firstChild);TSU.open=true}
+function tsuVal(id){var e=document.getElementById('tsu_'+id);return e?e.value:''}
+function tsuSave(){
+  var W=TMX.wb,code=tsuVal('code').trim().replace(/\.0+$/,'');TSU.msg='';
+  if(!code){TSU.msg=L('اكتب كود الموظف.','Enter the employee code.');TSU.rec=tsuRead();tsuPaint();return}
+  var k=TMEngine.keyCode(code),ent=tsuNum(tsuVal('ent')),adj=tsuNum(tsuVal('adj')),comp=tsuNum(tsuVal('comp'));
+  if(!(W.employees&&W.employees[k])&&!confirm(L('الكود مش موجود في Employees. تحفظ برضه؟','The code is not in Employees. Save anyway?')))return;
+  var rec={code:code,name:tsuVal('name').trim(),scheduleType:tsuVal('scheduleType'),anchorDate:tsuVal('anchorDate'),daysOff:tsuVal('daysOff').trim(),notes:tsuVal('notes').trim(),ent:ent==null?'':ent,adj:adj==null?'':adj,comp:comp==null?'':comp};
+  W.setup=W.setup||{};W.daysOff=W.daysOff||{};W.lvOver=W.lvOver||{};W.cmpOpen=W.cmpOpen||{};W.setupRec=W.setupRec||{};
+  W.setup[k]=rec.scheduleType;W.daysOff[k]=rec.daysOff;W.lvOver[k]={ent:ent,adj:adj};W.cmpOpen[k]=comp;W.setupRec[k]=rec;
+  try{var A=STATE.model&&STATE.model.att;if(A&&A.shiftEmps){A.shiftEmps.forEach(function(e){if(TMEngine.keyCode(e[0])===k)e[3]=rec.scheduleType});save()}}catch(e){}
+  try{var dash=TMX.dash?Object.assign({},TMX.dash):null;tmxBuild();if(dash)TMX.dash=Object.assign(TMX.dash,dash)}catch(e){TSU.msg=String(e&&e.message||e);TSU.rec=rec;tsuPaint();return}
+  try{tmxSyncSuiteLeaves()}catch(e){}
+  W.at=new Date().toLocaleString('en-GB');TMX.fromSnap=null;TMX.snapPromise=tmxSaveSnapshot();
+  var o=document.getElementById('tsuBox');if(o)o.remove();TSU.open=false;render();
+  try{alert(L('اتحفظ جدول الموظف '+code+' (على السيرفر).','Schedule saved for '+code+' (on the server).'))}catch(e){}}
+function tsuRead(){return {code:tsuVal('code').trim(),name:tsuVal('name'),scheduleType:tsuVal('scheduleType'),anchorDate:tsuVal('anchorDate'),daysOff:tsuVal('daysOff'),notes:tsuVal('notes'),ent:tsuVal('ent'),adj:tsuVal('adj'),comp:tsuVal('comp')}}
 /* ---- attendance data lives on the server (sheet TmState): gzip + base64, the browser keeps a cache ---- */
 var TMS={at:'',busy:false,state:'',err:'',pulled:false,active:false,dirty:false,sig:'',t:null};
 try{TMS.active=localStorage.getItem('tm_srv_active')==='1';TMS.at=localStorage.getItem('tm_srv_at')||''}catch(e){}
@@ -14944,7 +14982,7 @@ function tmxLeaveRecordKey(a){
 }
 function tmxLockUi(text){
   TMX_LOCK.on=true;
-  if(CLOUD.dir)return;   /* Google Drive: saving is quick and quiet, no 'Saving to file' screen */
+  if(CLOUD.dir||TMS.active)return;   /* Google Drive / server: saving is quick and quiet, no 'Saving to file' screen */
   try{
     if(!document.getElementById('tmxSaveLockCss')){var st=document.createElement('style');st.id='tmxSaveLockCss';st.textContent='@keyframes tmxLockSpin{to{transform:rotate(360deg)}}#tmxSaveLock{position:fixed;inset:0;z-index:2147483000;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;cursor:wait}#tmxSaveLock .bx{background:var(--surface,#fff);color:var(--fg,#16202e);border:1px solid var(--line,#d5dbe5);border-radius:14px;padding:22px 28px;min-width:280px;max-width:86vw;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.28);font-size:15px;font-weight:600}#tmxSaveLock .sp{width:34px;height:34px;margin:0 auto 12px;border-radius:50%;border:4px solid rgba(127,127,127,.28);border-top-color:var(--brand2,#2e75b6);animation:tmxLockSpin .8s linear infinite}#tmxSaveLock .sm{margin-top:8px;font-size:12px;font-weight:400;opacity:.75}';document.head.appendChild(st)}
     var o=document.getElementById('tmxSaveLock');
@@ -14975,9 +15013,11 @@ async function tmxLeaveSubmit0(op){
     var originalRow=op.row?TMX.wb.leaves.filter(function(a){return a.row===op.row})[0]:null;
     if(op.row&&!originalRow)throw new Error(L('سجل الإجازة لم يعد موجودًا في البيانات المحمّلة. حدّث الملف وافتح السجل مرة أخرى.','The leave record is no longer in the loaded data. Reload the workbook and open the record again.'));
     TMX.busy=L('جاري التحقق من الملف ...','Checking the workbook ...');tmxLockUi(TMX.busy);await new Promise(function(r){setTimeout(r,30)});
-    var dir=await tmxGetDir(false),fh;
+    var dir,fh,f;
+    if(!TMS.active){
+    dir=await tmxGetDir(false);
     try{fh=await tmxFileHandleIn(dir)}catch(e){throw new Error(L('الملف '+TMX.wb.file+' غير موجود في الفولدر الذي اخترتيه: اختر مجلده.','The file '+TMX.wb.file+' is not in the folder you chose: choose its folder.'))}
-    var f=await fh.getFile();
+    f=await fh.getFile();
     if(TMX.wb.mod&&!(typeof CLOUD!=='undefined'&&CLOUD.dir)&&f.lastModified!==TMX.wb.mod){
       /* the workbook was changed outside the page (saved from Excel): it has to be read again in full first - this is the slow case */
       var __r0=Date.now();TMX.busy=L('الملف اتغيّر خارج الصفحة (اتحفظ من إكسيل) — جاري إعادة قراءته بالكامل، قد يستغرق بعض الوقت ...','The workbook was changed outside the page (saved from Excel) — reading it again in full, this can take a while ...');tmxLockUi(TMX.busy);await new Promise(function(r){setTimeout(r,30)});
@@ -14988,25 +15028,30 @@ async function tmxLeaveSubmit0(op){
       TMX.wb=refreshed;tmxBuild();if(dash)TMX.dash=Object.assign(TMX.dash,dash);
       TMX.fromSnap=null;TMX.snapPromise=tmxSaveSnapshot();tmxSyncSuiteLeaves();__tm.reload=Date.now()-__r0;
     }
+    }
     /* Re-run validation against the latest workbook, not the earlier page snapshot. */
     var chk=tmxLeaveCheck(op);
     if(chk.hard.length){TMXW.msg=chk.hard.map(function(i){return i.detail}).join(' | ');TMXW.msgType='crit';TMX.busy='';tmxLeaveKeepTyped(op);render();return}
     if(chk.warn.length&&!confirm(chk.warn.map(function(i){return '- '+i.detail}).join('\n')+'\n\n'+L('تكمّلي الحفظ؟','Save anyway?'))){TMX.busy='';TMXW.msg=L('تم إلغاء الحفظ، لم يتغير شيء.','Save cancelled, nothing was changed.');TMXW.msgType='warn';tmxLeaveKeepTyped(op);render();return}
     if(op.kind==='cancel'&&!confirm(L('إلغاء الإجازة وتفريغ صفها في ورقة Leaves؟ (بنسخة احتياطية قبلها)','Cancel this leave and clear its row in the Leaves sheet? (a backup is saved first)'))){TMX.busy='';TMXW.msg=L('تم إلغاء العملية، لم يتغير شيء.','Operation cancelled, nothing was changed.');TMXW.msgType='warn';render();return}
     TMX.busy=L('جاري الحفظ في الملف ...','Saving to the workbook ...');tmxLockUi(TMX.busy);await new Promise(function(r){setTimeout(r,30)});
-    var __tA=Date.now();var bytes=new Uint8Array(await f.arrayBuffer()),bak='';
+    var __tA=Date.now(),bak='',res;
+    if(TMS.active){var __mx=0;TMX.wb.leaves.forEach(function(a){if((a.row||0)>__mx)__mx=a.row});res={row:op.kind==='add'?Math.max(__mx,1)+1:op.row};__tm.file=0}
+    else{
+    var bytes=new Uint8Array(await f.arrayBuffer()),bak='';
     if(HR_BACKUP){bak=TMX.wb.file.replace(/(\.[^.]+)$/,'.bak-'+tmxStamp2()+'$1');var bh=await bakHandle(dir,bak),bw=await bh.createWritable();await bw.write(bytes);await bw.close()}
-    var res=await tmxLeaveApply(bytes,op);
+    res=await tmxLeaveApply(bytes,op);
     /* Do not overwrite a newer external edit that happened while the patch was built. */
     var latest=await fh.getFile();
     if(latest.lastModified!==f.lastModified)throw new Error(L('تغير ملف Excel أثناء الحفظ. لم يتم تطبيق التعديل؛ حدّث الملف وحاول مرة أخرى.','The Excel workbook changed while saving. The change was not applied; reload the workbook and try again.'));
     var w=await fh.createWritable();await w.write(res.bytes);await w.close();__tm.file=Date.now()-__tA;
+    }
     /* the page's own copy of the data follows what was written */
     var arr=[op.code,'',null,op.type,op.from,op.to,null,op.note||''];arr.row=res.row;
     if(op.kind==='cancel')TMX.wb.leaves=TMX.wb.leaves.filter(function(a){return a.row!==res.row});
     else if(op.kind==='edit')TMX.wb.leaves=TMX.wb.leaves.map(function(a){return a.row===res.row?arr:a});
     else TMX.wb.leaves.push(arr);
-    var nf=await fh.getFile();TMX.wb.mod=nf.lastModified;TMX.wb.at=new Date().toLocaleString('en-GB');
+    if(!TMS.active){var nf=await fh.getFile();TMX.wb.mod=nf.lastModified}TMX.wb.at=new Date().toLocaleString('en-GB');
     tmxLeaveLog({at:new Date().toISOString().slice(0,19).replace('T',' '),user:(typeof ENT!=='undefined'&&ENT.user)||'',kind:op.kind,row:res.row,code:op.code,type:op.type,from:op.from,to:op.to,note:op.note||'',backup:bak});
     var __b0=Date.now();tmxBuildLeaves();__tm.build=Date.now()-__b0;var __y0=Date.now();tmxSyncSuiteLeaves();__tm.sync=Date.now()-__y0;TMXW.edit=null;TMXW.prefill='';TMXW.draft=null;
     var wA={add:'اتضافت الإجازة في الصف ',edit:'اتعدّلت الإجازة في الصف ',cancel:'اتلغت الإجازة في الصف '},wE={add:'Leave added in row ',edit:'Leave updated in row ',cancel:'Leave cancelled in row '};
