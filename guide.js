@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzg",
+ "version": "Flex-HRMIS_221226zzh",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzg",
-  "page": "Flex-HRMIS_221226zzg",
+  "code": "Flex-HRMIS_221226zzh",
+  "page": "Flex-HRMIS_221226zzh",
   "portal": "Flex-HRMIS_221226z"
  },
  "guides": [
@@ -3481,6 +3481,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzh",
+   "date": "2026-12-22",
+   "title": "إصلاح: تحميل البيانات بعد تسجيل الدخول على جهاز جديد",
+   "items": [
+    "تحميل بيانات القوى العاملة من السيرفر بقى بيحصل في كل طرق الدخول (تسجيل الدخول اليدوي كمان)، مش بس الدخول التلقائي."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzg",
    "date": "2026-12-22",

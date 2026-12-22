@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzg",
+ "version": "Flex-HRMIS_221226zzh",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzh": {
+   "title": "Fix: loading data after signing in on a new device",
+   "items": [
+    "Loading the Workforce data from the server now happens on every way of signing in, including the manual sign-in, not only the automatic one."
+   ]
+  },
   "Flex-HRMIS_221226zzg": {
    "title": "Fix: loading the data on another device",
    "items": [
