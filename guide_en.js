@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zx",
+ "version": "Flex-HRMIS_221226zz",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,23 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zz": {
+   "title": "The Workforce file is no longer read from Drive",
+   "items": [
+    "After the move to the server the program opens the Workforce data from the server alone; it does not download or need the Excel file from Drive.",
+    "Everything saved (employees, Settings, plan, requisitions, candidates, experience) is written to the server only; the Excel file is not written.",
+    "A change made by another admin appears on your screen by itself within about half a minute.",
+    "A change made inside the Excel file itself will not show in the program; make changes in the program."
+   ]
+  },
+  "Flex-HRMIS_221226zy": {
+   "title": "Previous experience and the rest of the Workforce data on the server",
+   "items": [
+    "Previous work experience is saved on the server and stays after a refresh (it used to disappear on refresh).",
+    "The orientation archive and the employee snapshot move to the server as read-only data.",
+    "The Settings editor now reads the latest server data for departments and positions."
+   ]
+  },
   "Flex-HRMIS_221226zx": {
    "title": "Requisitions and candidates on the server",
    "items": [
@@ -2713,11 +2730,15 @@ window.FLEX_GUIDE_EN={
     ],
     [
      "p",
-     "The Manpower Plan, requisitions and candidates move to the server with the migration. If you migrated before, a one-time \"Move the plan, requisitions and candidates to the server\" button appears. After that adding a requisition, adding, editing, evaluating and staging a candidate, adding and editing plan positions and marking CORPORATE are saved on the server, and renames of departments and positions apply to them. The Multi-Plant file migration is not available after the move."
+     "The Manpower Plan, requisitions and candidates move to the server with the migration. If you migrated before, a one-time \"Move the plan, requisitions and candidates to the server\" button appears. After that adding a requisition, adding, editing, evaluating and staging a candidate, adding and editing plan positions and marking CORPORATE are saved on the server, and renames of departments and positions apply to them. Previous work experience is saved on the server and stays after a refresh; the orientation archive and the employee snapshot move over as read-only data. The Multi-Plant file migration is not available after the move. A \"Move the rest of the Workforce data to the server\" button appears when some data is still in the file."
     ],
     [
      "p",
-     "After the move all edits (employees, Settings lists, positions, marking central departments CORPORATE) are saved on the server; previous work experience stays in the file. The \"Server change log\" button opens the last 200 changes with a search by code, field or user."
+     "After the move all edits (employees, Settings lists, positions, marking central departments CORPORATE) are saved on the server; previous work experience too is on the server. The \"Server change log\" button opens the last 200 changes with a search by code, field or user."
+    ],
+    [
+     "p",
+     "After the move the Workforce Excel file is no longer read or written at all: the page opens from the server alone, even if the file is missing from the Drive folder or has changed. Edits made inside Excel will not show in the program, so make changes in the program. Keep the old file only as an archive. Before the move the file must be read so it can be transferred; afterwards it is not needed."
     ],
     [
      "steps",

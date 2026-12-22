@@ -1360,7 +1360,7 @@ var PAT={tm:/time[\s_\-]*management/i,wf:/workforce[\s_\-]*management/i,wfe:/wor
 /* Phone directory import: employee-code keyed; phone values are strings so leading zeroes stay intact. */
 var WF_PHONE_SEED={};
 /* ---------- Attendance model ---------- */
-var SHEETS_OPTIONAL=['Home'];   // the data-only Time Management workbook has no Home sheet
+var SHEETS_OPTIONAL=['Home','Work Experience','Orientation Archive'];   // the data-only Time Management workbook has no Home sheet
 
 /* ---------- Performance model (PMS) ---------- */
 var PMS_SHEETS=['Control Panel','Appraisal Summary','Training Needs','Training Records','Settings','Employees','Training Calendar','Training Catalog'];
@@ -2696,7 +2696,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_221226zx';
+var HRA_CODE_EXPECTED='Flex-HRMIS_221226zz';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -4594,7 +4594,7 @@ var HR_QUOTA_WARNED=false;
 var IDB={open:function(){return new Promise(function(res,rej){var r=indexedDB.open('suite_intel',1);r.onupgradeneeded=function(){r.result.createObjectStore('kv')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})},
   get:function(k){return this.open().then(function(db){return new Promise(function(res,rej){var q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}})})},
   set:function(k,v){return this.open().then(function(db){return new Promise(function(res,rej){var tx=db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=function(){res()};tx.onerror=function(){rej(tx.error)}})})}};
-var JOBS={wf:[['Employees Log','Settings','Candidates Log','Recruitment Tracker','Manpower Plan'],buildWF,'wf']};
+var JOBS={wf:[['Employees Log','Settings','Candidates Log','Recruitment Tracker','Manpower Plan','Work Experience','Orientation Archive'],buildWF,'wf']};
 /* V206: local data kept outside the model. Secrets (access hash, sync token), the device id and edit lock are deliberately left out. */
 var HR_BK_LS=/^(flexpet_(candidate_|payroll_engine_)|suite_(hr_|capa_|payclose_|unified_|exit_|contract_log|emp_refresh_log|emp_write_log|mp_edit_log|newemp_log|rec_log|setup_log|tmsettings_log|tmx_build_log|tmx_leave_log|train_log|dashboard_plant|req_reviewer))/;
 /* V100 navigation history: page-level Back/Forward without browser history. */
@@ -8825,9 +8825,11 @@ async function stWriteBoth(ops){
 function save(){syncDirty();if(STATE.model)STATE.model=flexCapModelRows(STATE.model);try{var _mj=JSON.stringify(STATE.model);if(_mj&&_mj.length>1500000)localStorage.removeItem('suite_model_v2');else localStorage.setItem('suite_model_v2',_mj);localStorage.removeItem('suite_model_v1')}catch(e){try{localStorage.removeItem('suite_model_v2')}catch(_){}}try{mpInvalidateEmployeeIndex()}catch(_mpIxErr){}hrSaveModelIdb()}
 async function loadFiles(list){
   if(typeof recEditInvalidateLists==='function')recEditInvalidateLists();
-  var det=detect(list);var M={v:2,at:Date.now(),files:{},wf:null,att:null,pay:null,pms:null};if(det.wfe&&det.wfr){await loadSplitWF(det,M);det.wf=null}else{if(det.wf&&!det.wfe&&!det.wfr)wfSingleCleanup(M);if(det.wfe)det.wf=det.wfe}
-  var jobs=[['wf',['Employees Log','Settings','Candidates Log','Recruitment Tracker','Manpower Plan'],buildWF,'wf']];
-  if(!det.wf&&!det.wfr&&!det.tm&&!det.pay){alert(L('\u0644\u0645 \u0623\u062c\u062f \u0645\u0644\u0641\u0627\u062a \u0627\u0644\u0623\u0646\u0638\u0645\u0629 (\u0627\u0644\u0627\u0633\u0645 \u064a\u062c\u0628 \u0623\u0646 \u064a\u062d\u062a\u0648\u064a \u0639\u0644\u0649 Time Management \u0623\u0648 Workforce Management \u0623\u0648 Payroll).','No system files found (the name must contain Time Management, Workforce Management or Payroll).'));return}
+  var det=detect(list),srvW=null;try{srvW=await wfsServerModel()}catch(_sw){console.warn('Workforce data on the server',_sw)}
+  if(srvW){det.wf=null;det.wfe=null;det.wfr=null;STATE.splitFiles=null;STATE.mpInWfe=false}   /* the Workforce data is on the server: the Excel file is not read */
+  var M={v:2,at:Date.now(),files:{},wf:null,att:null,pay:null,pms:null};if(srvW){M.wf=srvW;M.files.wf=wfsServerMeta()}if(det.wfe&&det.wfr){await loadSplitWF(det,M);det.wf=null}else{if(det.wf&&!det.wfe&&!det.wfr)wfSingleCleanup(M);if(det.wfe)det.wf=det.wfe}
+  var jobs=[['wf',['Employees Log','Settings','Candidates Log','Recruitment Tracker','Manpower Plan','Work Experience','Orientation Archive'],buildWF,'wf']];
+  if(!srvW&&!det.wf&&!det.wfr&&!det.tm&&!det.pay){alert(L('\u0644\u0645 \u0623\u062c\u062f \u0645\u0644\u0641\u0627\u062a \u0627\u0644\u0623\u0646\u0638\u0645\u0629 (\u0627\u0644\u0627\u0633\u0645 \u064a\u062c\u0628 \u0623\u0646 \u064a\u062d\u062a\u0648\u064a \u0639\u0644\u0649 Time Management \u0623\u0648 Workforce Management \u0623\u0648 Payroll).','No system files found (the name must contain Time Management, Workforce Management or Payroll).'));return}
   for(var i=0;i<jobs.length;i++){var j=jobs[i],f=det[j[0]];if(!f)continue;
     await busy(L('\u062c\u0627\u0631\u064a \u0642\u0631\u0627\u0621\u0629 ','Reading ')+f.name+' \u2026');
     try{var R=await readSheets(f,j[1],j[0]);var out=j[2](R);if(!out||typeof out!=='object')throw new Error('The workbook was read, but its data model could not be built.');if(R.__dash)out.dash=R.__dash;M[j[3]]=out;M.files[j[0]]={name:f.name,mod:new Date(f.lastModified).toLocaleString('en-GB'),lm:f.lastModified,ok:true};hrNoteLoaded(j[0],f)}
@@ -8842,7 +8844,7 @@ async function loadFiles(list){
   render();
   if(fails.length)alert(L('\u062a\u0639\u0630\u0651\u0631\u062a \u0642\u0631\u0627\u0621\u0629: ','Could not read: ')+fails.map(function(k){return M.files[k].name+' ('+M.files[k].mod+')'}).join('\n')+'\n'+L('\u0644\u0648 \u0627\u0644\u0645\u0644\u0641 \u0645\u0641\u062a\u0648\u062d \u0641\u064a \u0625\u0643\u0633\u064a\u0644\u060c \u0627\u0646\u0633\u062e\u0647 \u0648\u0627\u062e\u062a\u0631 \u0627\u0644\u0646\u0633\u062e\u0629.','If the file is open, copy it and choose the copy.'));
 }
-async function loadOne(k,f){if((k==='wf'||k==='wfe'||k==='wfr')&&typeof recEditInvalidateLists==='function')recEditInvalidateLists();try{suiteStep('reading '+f.name+' ('+Math.round(f.size/104857.6)/10+' MB)')}catch(e){} if(k==='wf'&&PAT.wfr.test(f.name))k='wfr';else if(k==='wf'&&PAT.wfe.test(f.name))k='wfe';if(k==='wfe'||k==='wfr')return loadSplitOne(k,f);
+async function loadOne(k,f){if((k==='wf'||k==='wfe'||k==='wfr')&&WFS.active&&WFS.data){await wfsReloadModel();return}if((k==='wf'||k==='wfe'||k==='wfr')&&typeof recEditInvalidateLists==='function')recEditInvalidateLists();try{suiteStep('reading '+f.name+' ('+Math.round(f.size/104857.6)/10+' MB)')}catch(e){} if(k==='wf'&&PAT.wfr.test(f.name))k='wfr';else if(k==='wf'&&PAT.wfe.test(f.name))k='wfe';if(k==='wfe'||k==='wfr')return loadSplitOne(k,f);
   if(/^~\$/.test(f.name)||!/\.(xlsx|xlsm)$/i.test(f.name)){alert(L('\u0627\u062e\u062a\u0631 \u0645\u0644\u0641 Excel (xlsx \u0623\u0648 xlsm).','Choose an Excel file (xlsx or xlsm).'));return}
   if(!nameOK(k,f)&&!confirm(L('\u0627\u0633\u0645 \u0627\u0644\u0645\u0644\u0641 \u00ab'+f.name+'\u00bb \u0645\u0634 \u0634\u0628\u0647 \u0645\u0644\u0641 \u0646\u0638\u0627\u0645 '+sysName(k)+'. \u062a\u0643\u0645\u0644\u061f','The file name \u201c'+f.name+'\u201d does not look like the '+sysName(k)+' file. Continue?')))return;
   var M=STATE.model||{v:2,at:Date.now(),files:{},wf:null,att:null,pay:null,pms:null};M.v=2;M.files=M.files||{};
@@ -10716,6 +10718,19 @@ async function wxSubmit(op){
     if(op.kind!=='delete'){var bad=wxCheck(op.nu);if(bad)throw new Error(bad)}
     var who=(op.nu||op.old).code+' · '+(op.nu||op.old).employer,what=op.kind==='add'?L('إضافة خبرة: ','Add experience: ')+who:op.kind==='delete'?L('حذف خبرة: ','Delete experience: ')+who:L('تعديل خبرة: ','Edit experience: ')+who;
     if(!confirm(what+'\n\n'+L('في ملف القوى العاملة؟ (بنسخة احتياطية قبلها)','in the Workforce file? (a backup is saved first)')))return;
+    if(WFS.active&&WFS.data){
+      WX.busy=true;render();
+      var lastRows=null;
+      await wfsMutate(function(D){
+        var rows=(D.wx&&D.wx.length?D.wx:[WX_HEAD.slice()]).map(function(r){return r.slice()});
+        if(rows[0]==null||String(rows[0][0]||'')!==WX_HEAD[0])rows.unshift(WX_HEAD.slice());
+        var idx=-1;if(op.kind!=='add'){idx=op.row-1;var cr=rows[idx];
+          if(!cr||String(cr[0]==null?'':cr[0]).replace(/\.0+$/,'')!==String(op.old.code)||mpeNorm(cr[1])!==mpeNorm(op.old.employer))throw new Error(L('الصف على السيرفر غير الذي في الصفحة: حدّث الصفحة.','The row on the server differs from the page: refresh the page.'))}
+        var nr=op.nu?[op.nu.code,op.nu.employer,op.nu.pos,op.nu.from,op.nu.to||null,op.nu.notes||null]:null;
+        if(op.kind==='add')rows.push(nr);else if(op.kind==='edit')rows[idx]=nr;else rows.splice(idx,1);
+        D.wx=rows;lastRows=rows;wfsAudit({sheet:'Work Experience',code:String((op.nu||op.old).code),note:op.kind+': '+(op.nu||op.old).employer})});
+      w.wx=lastRows.slice(1).map(function(r,i){return {code:String(r[0]==null?'':r[0]).replace(/\.0+$/,''),employer:r[1]||'',pos:r[2]||'',from:D(wxIso(r[3])),to:D(wxIso(r[4])),notes:r[5]||'',row:i+2}}).filter(function(x){return x.code});
+      WX.edit=null;WX.form=null;WX.msg=op.kind==='add'?L('اتضافت الخبرة.','Experience added.'):op.kind==='delete'?L('اتحذفت الخبرة.','Experience deleted.'):L('اتحفظ التعديل.','Changes saved.');WX.msgType='ok';WX.busy=false;render();return true}
     WX.busy=true;render();await new Promise(function(r){setTimeout(r,30)});
     var dir=await mpeGetDir(false),fh;
     try{fh=await wfFileHandle(mpKey(),fi)}catch(e){throw new Error(L('الملف '+fi.name+' غير موجود في الفولدر الذي اخترته: اختر فولدره.','The file '+fi.name+' is not in the folder you chose: choose its folder.'))}
@@ -11143,9 +11158,10 @@ async function empwAuditAppend(zip,plan,sheetName){
   xml=xml.replace('</sheetData>',rowsXml+'</sheetData>').replace(/<dimension ref="A1:K\d+"\/>/,'<dimension ref="A1:K'+lastRow+'"/>');
   zip.file(path,xml,{createFolders:false})}
 async function recWriteBack(dir,fh,fi,bytes,zip,wbxIn){
-  var bak='';if(HR_BACKUP){bak=fi.name.replace(/(\.[^.]+)$/,'.bak-'+tmxStamp2()+'$1');var bh=await bakHandle(dir,bak),bw=await bh.createWritable();await bw.write(bytes);await bw.close()}
+  var bak='';if(HR_BACKUP&&fh){bak=fi.name.replace(/(\.[^.]+)$/,'.bak-'+tmxStamp2()+'$1');var bh=await bakHandle(dir,bak),bw=await bh.createWritable();await bw.write(bytes);await bw.close()}
   var wbx=wbxIn||await zip.file('xl/workbook.xml').async('string');
   if(zip.__wfs){var wbo=await wfsHarvest(zip,wbx);if(wbo)wbx=wbo}
+  if(!fh)return bak;   /* the data lives on the server: there is no file to write */
   wbx=wbx.replace(/<calcPr\b([^>]*?)\/>/,function(mm,a){return /fullCalcOnLoad/.test(a)?mm:'<calcPr'+a+' fullCalcOnLoad="1"/>'});zip.file('xl/workbook.xml',wbx,{createFolders:false});
   var out=await zip.generateAsync({type:'uint8array',compression:'DEFLATE',compressionOptions:{level:6}});
   var wr=await fh.createWritable();await wr.write(await wfFinalizeBytes(out));await wr.close();
@@ -11154,6 +11170,7 @@ async function recWriteBack(dir,fh,fi,bytes,zip,wbxIn){
 async function recOpenWF(which,readOnly){
   which=which||'wfr';
   var M=STATE.model,fi=M&&M.files&&(which==='wfe'?M.files.wf:(wfIsSplit()?(M.files.wfr||M.files.wf):M.files.wf));
+  if(WFS.active&&WFS.data)return wfsSynthOpen(fi);
   if(!fi)throw new Error(L('حمّل ملف القوى العاملة الأول.','Load the Workforce file first.'));
   var sk=which==='wfe'?'wfe':'wfr',sf=STATE.splitFiles&&STATE.splitFiles[sk],fh=null,f=null,dir=null,dirErr=null;
   function handles(){var out=[],all=STATE.fh||{},keys=[sk,which,'wf','wfe','wfr'];keys.forEach(function(k){var h=all[k];if(h&&h.name===fi.name&&!out.includes(h))out.push(h)});return out}
@@ -11175,7 +11192,7 @@ async function recOpenWF(which,readOnly){
   if(WFS.active&&WFS.data)wbx=await wfsVirtualize(zip,wbx);
   return {fi:fi,dir:dir,fh:fh,bytes:bytes,zip:zip,wbx:wbx,file:f};
 }
-function recReloadWF(fh){return fh.getFile().then(function(nf){if(typeof loadOne==='function')return loadOne('wf',nf)}).catch(function(){})}
+function recReloadWF(fh){if(!fh||WFS.active)return wfsReloadModel().catch(function(){});return fh.getFile().then(function(nf){if(typeof loadOne==='function')return loadOne('wf',nf)}).catch(function(){})}
 /* ---------- the page: the evaluation and requisitions view ---------- */
 function recSel(id,opts){return '<select id="'+id+'"><option value=""></option>'+opts.map(function(o){return '<option>'+esc(o)+'</option>'}).join('')+'</select>'}
 function recStageHtml(stage,title,dateCols,resultCols,scoreCols){
@@ -12337,6 +12354,7 @@ async function pptExport(keys){
   catch(e){console.error(e);alert(L('تعذّر إنشاء ملف PowerPoint: ','Could not build the PowerPoint: ')+(e&&e.message||e))}
   busy(null)}
 async function wfReloadIfChanged(){
+  if(WFS.active)return false;
   if(WF_AUTO.busy||HR_BUSY||Date.now()-WF_AUTO.at<3000)return false;WF_AUTO.at=Date.now();
   var M=STATE.model;if(!M||!M.wf||!STATE.fh)return false;
   var keys=(STATE.fh.wf&&!wfIsSplit())?['wf']:['wfe','wfr'],changed=false;
@@ -13225,17 +13243,19 @@ async function mpeSubmit(op){
       MPE.mode=null;MPE.msg=L('ما فيش تغيير: القيم اللي في الفورم هي نفس القيم المحفوظة.','No change: the values in the form are the same as the saved ones.');MPE.msgType='crit';render();return}
     if(!confirm(what+'\n\n'+L('في ملف القوى العاملة؟ (بنسخة احتياطية قبلها)','in the Workforce file? (a backup is saved first)')))return;
     MPE.busy=true;render();await new Promise(function(r){setTimeout(r,30)});
-    var dir=await mpeGetDir(false),fh;
+    var SRV=!!(WFS.active&&WFS.data),dir=SRV?null:await mpeGetDir(false),fh=null,f=null,nf=null,bytes=null,bak='';
+    if(SRV){bytes=(await recOpenWF('wfe',true)).bytes}else{
     try{fh=await wfFileHandle(mpKey(),fi)}catch(e){throw new Error(L('الملف '+fi.name+' غير موجود في الفولدر الذي اخترته: اختر فولدره.','The file '+fi.name+' is not in the folder you chose: choose its folder.'))}
-    var f=await fh.getFile();
+    f=await fh.getFile();
     if(fi.lm&&!(typeof CLOUD!=='undefined'&&CLOUD.dir)&&f.lastModified!==fi.lm)throw new Error(L('الملف اتغيّر على الجهاز بعد ما تم تحميل: حمّله تاني من الإعدادات وحاول تاني.','The file changed on disk after it was loaded: load it again from Settings and retry.'));
-    var bytes=new Uint8Array(await f.arrayBuffer()),bak='';if(HR_BACKUP){bak=fi.name.replace(/(\.[^.]+)$/,'.bak-'+tmxStamp2()+'$1');var bh=await bakHandle(dir,bak),bw=await bh.createWritable();await bw.write(bytes);await bw.close()}
-    var res=await mpsApply(bytes,{kind:op.kind,old:op.old,nu:op.nu}),wr=await fh.createWritable();await wr.write(await wfFinalizeBytes(res.bytes));await wr.close();
-    var nf=await fh.getFile();
+    bytes=new Uint8Array(await f.arrayBuffer());if(HR_BACKUP){bak=fi.name.replace(/(\.[^.]+)$/,'.bak-'+tmxStamp2()+'$1');var bh=await bakHandle(dir,bak),bw=await bh.createWritable();await bw.write(bytes);await bw.close()}
+    }
+    var res=await mpsApply(bytes,{kind:op.kind,old:op.old,nu:op.nu});
+    if(!SRV){var wr=await fh.createWritable();await wr.write(await wfFinalizeBytes(res.bytes));await wr.close();nf=await fh.getFile()}
     /* check the file on disk really holds the grade/code that was saved; if not, say so instead of silently reverting */
-    if(op.nu&&op.nu.grade&&op.nu.code){var zv=await JSZip.loadAsync(new Uint8Array(await nf.arrayBuffer())),lv=(WFS.active?wfsLists():await mpsLists(zv)),pmv=lv.posMap[mpeNorm(op.nu.pos||(op.ref&&op.ref.pos)||'')];
+    if(op.nu&&op.nu.grade&&op.nu.code){var lv=(SRV?wfsLists():await mpsLists(await JSZip.loadAsync(new Uint8Array(await nf.arrayBuffer())))),pmv=lv.posMap[mpeNorm(op.nu.pos||(op.ref&&op.ref.pos)||'')];
       if(!pmv||mpeNorm(pmv.grade)!==mpeNorm(op.nu.grade)||mpeNorm(pmv.code)!==mpeNorm(op.nu.code))throw new Error(L('الحفظ ما اتثبتش في الملف «'+fi.name+'»: اقفل الملف في إكسيل، ولو الاسم اتغير اختار الفولدر تاني من تغيير الفولدر.','The save did not persist in file "'+fi.name+'": close it in Excel, or choose the folder again if the name changed.'))}
-    fi.lm=nf.lastModified;fi.mod=new Date(nf.lastModified).toLocaleString('en-GB');MPE.listsLm=fi.lm;
+    if(!SRV){fi.lm=nf.lastModified;fi.mod=new Date(nf.lastModified).toLocaleString('en-GB');MPE.listsLm=fi.lm}
     /* the page's own copy follows what was written */
     if(op.kind==='delete'){w.mp=w.mp.filter(function(x){return x!==op.ref})}
     else{var c=res.nu,r=op.kind==='edit'?op.ref:{row:res.row||1+w.mp.reduce(function(a,x){return Math.max(a,x.row||0)},0),month:'',status:'',pri:''};
@@ -13262,11 +13282,13 @@ async function mpCentralWriteFile(){
   var reqDept={};(w.reqs||[]).forEach(function(q){if(q&&q.no)reqDept[String(q.no).trim()]=q.dept||''});
   try{
     MPE.busy=true;MPE.msg=L('جاري تجهيز ملف القوى العاملة …','Preparing the Workforce file …');MPE.msgType='';render();
-    var dir=await mpeGetDir(false),fh;
+    var SRV=!!(WFS.active&&WFS.data),dir=null,fh=null,file=null,bytes=null,zip=null,wb=null;
+    if(SRV){wb={zip:null,name:fi&&fi.name||'Workforce',sheets:{}}}else{
+    dir=await mpeGetDir(false);
     try{fh=await wfFileHandle(mpKey(),fi)}catch(e){throw new Error(L('الملف '+fi.name+' غير موجود في الفولدر الذي اخترته: اختر فولدره.','The file '+fi.name+' is not in the folder you chose: choose its folder.'))}
-    var file=await fh.getFile();
+    file=await fh.getFile();
     if(fi.lm&&!(typeof CLOUD!=='undefined'&&CLOUD.dir)&&file.lastModified!==fi.lm)throw new Error(L('الملف اتغيّر بعد ما اتحمّل: حمّله تاني وحاول تاني.','The file changed after it was loaded: load it again and retry.'));
-    var bytes=new Uint8Array(await file.arrayBuffer()),zip=await JSZip.loadAsync(bytes),wb={zip:zip,name:file.name,sheets:null};await deWorkbookInfo(wb);
+    bytes=new Uint8Array(await file.arrayBuffer());zip=await JSZip.loadAsync(bytes);wb={zip:zip,name:file.name,sheets:null};await deWorkbookInfo(wb)}
     var changed={employees:0,manpower:0,requisitions:0,candidates:0,back:0},touched=[];
     var setP=function(sh,r,col,want){var cur=String(deCellText(sh,r,col).value||'').trim();if(cur.toUpperCase()===want)return false;deWriteCell(sh,r,col,want,'text',true);return true};
     var srvEdits=[];
@@ -13308,17 +13330,17 @@ async function mpCentralWriteFile(){
     if(!confirm(L('هيتكتب CORPORATE في عمود Plant ID لـ:','CORPORATE will be written in the Plant ID column for:')+'\n• '+L('موظفين: ','Employees: ')+changed.employees+'\n• '+L('وظائف خطة القوى العاملة: ','Manpower Plan rows: ')+changed.manpower+'\n• '+L('طلبات توظيف: ','Requisitions: ')+changed.requisitions+'\n• '+L('مرشحين: ','Candidates: ')+changed.candidates+(changed.back?'\n• '+L('صفوف إدارات مش مركزية كان مكتوب فيها CORPORATE وهترجع CP-01: ','Rows of non-corporate departments marked CORPORATE, back to CP-01: ')+changed.back:'')+'\n\n'+L('في ملف ','In the file ')+fi.name+L(' (بنسخة احتياطية قبلها)؟',' (a backup is saved first)?'))){render();return}
     MPE.busy=true;MPE.msg=L('جاري الحفظ …','Saving …');render();
     if(srvEdits.length)await wfsMutate(function(D){srvEdits.forEach(function(e){var A=D[e[0]];A[e[1]]=A[e[1]]||[];while(A[e[1]].length<=e[2])A[e[1]].push(null);A[e[1]][e[2]]=e[3]});wfsAudit({sheet:'Employees Log',cell:'Plant ID',note:'CORPORATE / CP-01 ×'+srvEdits.length})});
-    touched.forEach(function(sh){wb.zip.file(wb.sheets[sh.name].path,new XMLSerializer().serializeToString(sh.doc),{createFolders:false})});
-    var bak='';if(!WFS.active||HR_BACKUP){bak=fi.name.replace(/(\.[^.]+)$/,'.bak-'+tmxStamp2()+'$1');var bh=await bakHandle(dir,bak),bw=await bh.createWritable();await bw.write(bytes);await bw.close()}
-    var out=await zip.generateAsync({type:'uint8array',compression:'DEFLATE',compressionOptions:{level:6}}),wr=await fh.createWritable();await wr.write(await wfFinalizeBytes(out));await wr.close();
-    var nf=await fh.getFile();fi.lm=nf.lastModified;
+    if(!SRV)touched.forEach(function(sh){wb.zip.file(wb.sheets[sh.name].path,new XMLSerializer().serializeToString(sh.doc),{createFolders:false})});
+    var bak='';if(!SRV&&(!WFS.active||HR_BACKUP)){bak=fi.name.replace(/(\.[^.]+)$/,'.bak-'+tmxStamp2()+'$1');var bh=await bakHandle(dir,bak),bw=await bh.createWritable();await bw.write(bytes);await bw.close()}
+    if(!SRV){var out=await zip.generateAsync({type:'uint8array',compression:'DEFLATE',compressionOptions:{level:6}}),wr=await fh.createWritable();await wr.write(await wfFinalizeBytes(out));await wr.close();
+    var nf=await fh.getFile();fi.lm=nf.lastModified}
     (w.emps||[]).forEach(function(e){if(mpIsCentralDept(e.dept))e.plantId='CORPORATE'});(w.mp||[]).forEach(function(r){if(mpIsCentralDept(r.dept))r.plantId='CORPORATE'});(w.reqs||[]).forEach(function(q){if(mpIsCentralDept(q.dept))q.plantId='CORPORATE'});
     MPE.busy=false;MPE.msg=L('اتكتب CORPORATE في الملف: ','CORPORATE written in the file: ')+changed.employees+L(' موظف، ',' employees, ')+changed.manpower+L(' وظيفة، ',' positions, ')+changed.requisitions+L(' طلب توظيف، ',' requisitions, ')+changed.candidates+L(' مرشح. النسخة الاحتياطية: ',' candidates. Backup: ')+bak;MPE.msgType='ok';
     try{EMP_VAC_N=-1;mpLiveCompute(w)}catch(_lc){}try{save()}catch(_sv){}render();
   }catch(e){MPE.busy=false;MPE.msg=L('ما اتكتبش في الملف: ','The file was not changed: ')+(e&&e.message||e);MPE.msgType='crit';render()}
 }
 async function mpReload(){
-  try{var h=STATE.fh&&STATE.fh.wf;if(!h){STATE.view='files';render();return}
+  try{if(WFS.active&&WFS.data){MPE.msg='';MPE.lists=null;await wfsEnsure();await wfsReloadModel();return}var h=STATE.fh&&STATE.fh.wf;if(!h){STATE.view='files';render();return}
     var q=await h.queryPermission({mode:'read'});if(q!=='granted')q=await h.requestPermission({mode:'read'});
     if(q!=='granted')throw new Error(L('المتصفح ما أعطاش صلاحية قراءة الملف.','The browser did not grant read access to the file.'));
     MPE.msg='';MPE.lists=null;await loadOne('wf',await h.getFile())}
@@ -14703,13 +14725,13 @@ var WFS={active:false,at:'',state:'',err:'',busy:false,diag:'',data:null,raw:nul
 var WFS_VIRT=false;var WFS_WRITES_READY=true; /* flipped on only when every write path of the employees works on the server */
 var WFS_SHEETS=[['Employees Log','emp'],['Settings','set']];
 var WFS_PAD={rt:600,cl:3000};
-var WFS_EXTRA=[['Manpower Plan','mp'],['Recruitment Tracker','rt'],['Candidates Log','cl']];
+var WFS_EXTRA=[['Manpower Plan','mp'],['Recruitment Tracker','rt'],['Candidates Log','cl'],['Work Experience','wx'],['Orientation Archive','oa'],['EmpSnapshot','es'],['Orientation','or']];
 function wfsTrim(a){var n=a.length;while(n>0){var r=a[n-1],e=true;if(r)for(var i=0;i<r.length;i++)if(r[i]!=null&&r[i]!==''){e=false;break}if(!e)break;n--}a=a.slice(0,n);a.forEach(function(r,i){var m=r.length;while(m>0&&(r[m-1]==null||r[m-1]===''))m--;if(m!==r.length)a[i]=r.slice(0,m)});return a}
 function wfsCapture(wb,name){try{var raw={at:Date.now(),name:name||'',names:{},namesRaw:{}};try{((wb.Workbook&&wb.Workbook.Names)||[]).forEach(function(n){if(n&&n.Name&&n.Ref&&/^SET_/i.test(n.Name)){raw.names[String(n.Name).toUpperCase()]=String(n.Ref);raw.namesRaw[String(n.Name)]=String(n.Ref)}})}catch(_n){}WFS_SHEETS.forEach(function(x){var ws=wb.Sheets[x[0]];if(!ws)throw new Error('no '+x[0]);raw[x[1]]=wfsTrim(XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:null,blankrows:true}))});WFS.raw=raw}catch(e){WFS.raw=null}}
 function wfsCaptureMp(wb){WFS.rawX=WFS.rawX||{};WFS_EXTRA.forEach(function(x){try{var ws=wb.Sheets[x[0]];if(ws)WFS.rawX[x[1]]=wfsTrim(XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:null,blankrows:true}))}catch(e){}})}
 function wfsHasExtra(wb){return WFS_EXTRA.some(function(x){return !!wb.Sheets[x[0]]})}
 function wfsOverlay(wb){if(!WFS.active||!WFS.data)return;WFS_SHEETS.forEach(function(x){var rows=WFS.data[x[1]];if(!rows)return;wb.Sheets[x[0]]=XLSX.utils.aoa_to_sheet(rows,{dense:true});if(wb.SheetNames&&wb.SheetNames.indexOf(x[0])<0)wb.SheetNames.push(x[0])});
-  WFS_EXTRA.forEach(function(x){if(WFS.data[x[1]]&&wb.Sheets[x[0]])wb.Sheets[x[0]]=XLSX.utils.aoa_to_sheet(WFS.data[x[1]],{dense:true})})}
+  WFS_EXTRA.forEach(function(x){if(WFS.data[x[1]]&&(wb.Sheets[x[0]]||x[1]==='wx')){wb.Sheets[x[0]]=XLSX.utils.aoa_to_sheet(WFS.data[x[1]],{dense:true});if(wb.SheetNames&&wb.SheetNames.indexOf(x[0])<0)wb.SheetNames.push(x[0])}})}
 async function wfsEnsure(){
   if(!HRA||!HRA.token)return;
   try{var j=await hraCall('wfStateGet',{request:{since:WFS.data?WFS.at:''}});
@@ -14718,7 +14740,39 @@ async function wfsEnsure(){
     else if(j&&j.data){var d=JSON.parse(await tmsUngz(j.data));if(!d||!d.emp||!d.set)throw new Error('Workforce data on the server is not valid');WFS.data=d;WFS.at=j.updatedAt;WFS.active=true;WFS.state='ok'}
     WFS.err=''}
   catch(e){WFS.err=(e&&e.message)||String(e);if(!WFS.data)WFS.active=false}}
-function wfsCounts(d){var emp=0;(d.emp||[]).forEach(function(r,i){if(i>=2&&r&&r[0]!=null&&String(r[0]).trim()!=='')emp++});var cells=0;(d.set||[]).forEach(function(r){(r||[]).forEach(function(v){if(v!=null&&v!=='')cells++})});var xc={};WFS_EXTRA.forEach(function(x){var n=0;(d[x[1]]||[]).forEach(function(r){(r||[]).forEach(function(v){if(v!=null&&v!=='')n++})});xc[x[1]]=n});return {emp:emp,cells:cells,mp:xc.mp,rt:xc.rt,cl:xc.cl,empRows:(d.emp||[]).length,setRows:(d.set||[]).length}}
+/* ---- Phase 5: once the Workforce data is on the server the Excel file is never read or written ---- */
+function wfsServerMeta(){var d=WFS.at?new Date(String(WFS.at).replace(/^T/,'')||Date.now()):new Date();if(isNaN(d.getTime()))d=new Date();return {name:'Workforce (server)',mod:new Date().toLocaleString('en-GB'),lm:0,ok:true,server:true}}
+async function wfsPresent(){try{await wfsEnsure()}catch(e){}return !!(WFS.active&&WFS.data)}
+/* the model of the Workforce module built from the server copy alone */
+async function wfsServerModel(){
+  if(!(await wfsPresent()))return null;
+  var D=WFS.data,wb={Sheets:{},SheetNames:[]};
+  WFS_SHEETS.concat(WFS_EXTRA).forEach(function(x){if(D[x[1]]){wb.Sheets[x[0]]=XLSX.utils.aoa_to_sheet(D[x[1]],{dense:true});wb.SheetNames.push(x[0])}});
+  try{wfDerive(wfdBook(wb),TODAY+25569)}catch(e){console.warn('Workforce calculations',e)}
+  var R={};['Employees Log','Settings','Candidates Log','Recruitment Tracker','Manpower Plan','Work Experience','Orientation Archive'].forEach(function(n){var ws=wb.Sheets[n];R[n]=ws?XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:null,blankrows:false}).slice(0,FLEX_MAX_WORKSHEET_ROWS):[]});
+  var w=buildWF(R);if(!w||typeof w!=='object')throw new Error('The Workforce data model could not be built.');return w}
+async function wfsReloadModel(){
+  var w=await wfsServerModel();if(!w)return false;
+  var M=STATE.model||{v:2,at:Date.now(),files:{},wf:null,att:null,pay:null,pms:null};M.v=2;M.files=M.files||{};
+  try{if(typeof recEditInvalidateLists==='function')recEditInvalidateLists()}catch(e){}
+  M.wf=w;M.files.wf=wfsServerMeta();delete M.files.wfr;STATE.splitFiles=null;STATE.mpInWfe=false;M.at=Date.now();M.dq=buildDQ(M);STATE.model=M;
+  try{EMP_VAC_N=-1;recVacRefresh()}catch(e){}
+  try{if(DE&&DE.workbooks)DE.workbooks.wf=null}catch(e){}
+  save();render();return true}
+/* a small empty workbook skeleton that carries the sheets of the server copy: the writers that work on the xlsx package keep working without any file */
+async function wfsSynthOpen(fi){
+  var D=WFS.data,list=WFS_SHEETS.concat(WFS_EXTRA).filter(function(x){return !!D[x[1]]}),z=new JSZip(),NS='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+  var ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>';
+  var sh='',rl='';
+  list.forEach(function(x,i){var n=i+1;ct+='<Override PartName="/xl/worksheets/sheet'+n+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>';sh+='<sheet name="'+x[0]+'" sheetId="'+n+'" r:id="rId'+n+'"/>';rl+='<Relationship Id="rId'+n+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+n+'.xml"/>';z.file('xl/worksheets/sheet'+n+'.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="'+NS+'"><sheetData/></worksheet>')});
+  z.file('[Content_Types].xml',ct+'</Types>');
+  z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>');
+  z.file('xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="'+NS+'" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sh+'</sheets><definedNames></definedNames><calcPr calcId="191029"/></workbook>');
+  z.file('xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+rl+'</Relationships>');
+  var bytes=await z.generateAsync({type:'uint8array'}),zip=await JSZip.loadAsync(bytes),wbx=await zip.file('xl/workbook.xml').async('string');
+  wbx=await wfsVirtualize(zip,wbx);
+  return {fi:fi||wfsServerMeta(),dir:null,fh:null,bytes:bytes,zip:zip,wbx:wbx,file:null,synth:true}}
+function wfsCounts(d){var emp=0;(d.emp||[]).forEach(function(r,i){if(i>=2&&r&&r[0]!=null&&String(r[0]).trim()!=='')emp++});var cells=0;(d.set||[]).forEach(function(r){(r||[]).forEach(function(v){if(v!=null&&v!=='')cells++})});var xc={};WFS_EXTRA.forEach(function(x){var n=0;(d[x[1]]||[]).forEach(function(r){(r||[]).forEach(function(v){if(v!=null&&v!=='')n++})});xc[x[1]]=n});var out={emp:emp,cells:cells,empRows:(d.emp||[]).length,setRows:(d.set||[]).length};Object.keys(xc).forEach(function(k){out[k]=xc[k]});return out}
 function wfsColIdx(l){var n=0;l=String(l).toUpperCase();for(var i=0;i<l.length;i++)n=n*26+l.charCodeAt(i)-64;return n-1}
 function wfsCell(rows,r1,l){var r=rows[r1-1];return r?r[typeof l==='number'?l:wfsColIdx(l)]:null}
 /* the same lists mpsLists() reads from the file (departments, sections, units, positions, grades), read from the server copy of Settings */
@@ -14837,7 +14891,7 @@ async function wfsVirtualize(zip,wbx){
   for(var xi=0;xi<WFS_EXTRA.length;xi++){var xk=WFS_EXTRA[xi][1];if(!D[xk])continue;try{var xp=await mpeSheetPath(zip,WFS_EXTRA[xi][0]),xo=await zip.file(xp).async('string'),xv=wfsAoaToXml(D[xk],WFS_PAD[xk]);zip.file(xp,xv,{createFolders:false});ext[xk]={path:xp,orig:xo,v0:JSON.stringify(wfsXmlToAoa(xv,[]))}}catch(_x){}}
   zip.file(ep,ve,{createFolders:false});zip.file(sp,vs,{createFolders:false});
   zip.__wfs={ext:ext,ep:ep,sp:sp,ex:ex,sx:sx,emp0:JSON.stringify(wfsXmlToAoa(ve,[])),set0:JSON.stringify(wfsXmlToAoa(vs,[])),wbx0:wb0,names0:JSON.stringify(D.namesRaw||{})};
-  return wfsNamesInto(wb0,D.namesRaw||{})}
+  var wbNew=wfsNamesInto(wb0,D.namesRaw||{});zip.file('xl/workbook.xml',wbNew,{createFolders:false});return wbNew}
 /* before a virtual workbook is written to the file: whatever changed in the two server sheets / names goes to the server, and the file gets its own original sheets back */
 /* the calculated columns of the sheets the page just changed get their values now (the page's own engine does what Excel's formulas did), so the next read of the stored rows already sees them */
 function wfsDeriveExtras(emp,set,xnew,chX){
@@ -14861,13 +14915,13 @@ async function wfsMigrate(){
   if(!HRA||!HRA.token){alert(L('سجّل دخول الأول.','Sign in first.'));return}
   if(!WFS.raw){alert(L('حمّل ملف القوى العاملة الأول: اضغط «تحديث البيانات من الدرايف» وبعدين جرّب تاني.','Load the Workforce file first: press Refresh the data from Drive, then try again.'));return}
   if(!WFS_WRITES_READY){alert(L('الترحيل لسه مش متفعّل: كتابة الموظفين على السيرفر مش جاهزة.','Migration is not enabled yet: writing employees to the server is not ready.'));return}
-  var d={v:1,at:Date.now(),src:WFS.raw.name,emp:WFS.raw.emp,set:WFS.raw.set,names:WFS.raw.names||{},namesRaw:WFS.raw.namesRaw||{},mp:(WFS.rawX||{}).mp||null,rt:(WFS.rawX||{}).rt||null,cl:(WFS.rawX||{}).cl||null,aud:[]},c=wfsCounts(d);
+  var d={v:1,at:Date.now(),src:WFS.raw.name,emp:WFS.raw.emp,set:WFS.raw.set,names:WFS.raw.names||{},namesRaw:WFS.raw.namesRaw||{},aud:[]},c=wfsCounts(d);WFS_EXTRA.forEach(function(x){d[x[1]]=(WFS.rawX||{})[x[1]]||null});c=wfsCounts(d);
   if(!confirm(L('هيترحّل للسيرفر:\n- موظفين: '+c.emp+'\n- خلايا الإعدادات: '+c.cells+'\n- خلايا خطة القوى العاملة: '+c.mp+'\n- خلايا طلبات التوظيف: '+c.rt+'\n- خلايا المرشحين: '+c.cl+'\nمن الملف «'+(WFS.raw.name||'')+'». بعد الترحيل السيرفر هو المصدر، وأي تعديل بتعمله على الموظفين والإعدادات جوه ملف إكسيل نفسه مش هيتقري. مش هتشتغل لحد الخطوة الجاية: تعديل قوايم الإعدادات، إضافة وتعديل وظيفة في الإعدادات، تعليم الإدارات المركزية CORPORATE، وخبرات الموظف السابقة. تكمل؟','To be moved to the server:\n- Employees: '+c.emp+'\n- Settings cells: '+c.cells+'\nFrom "'+(WFS.raw.name||'')+'". After the move the server is the source. Continue?')))return;
   WFS.busy=true;try{render()}catch(e){}
   try{var data=await tmsGz(JSON.stringify(d));var j=await hraCall('wfStateSave',{request:{data:data,base:WFS.at||'',force:false}});
     if(j&&j.conflict){if(!confirm(L('فيه بيانات قوى عاملة على السيرفر بالفعل. تستبدلها؟','Workforce data already exists on the server. Replace it?')))throw new Error(L('اتلغى.','Cancelled.'));j=await hraCall('wfStateSave',{request:{data:data,base:j.updatedAt,force:true}})}
     var chk=await hraCall('wfStateGet',{request:{since:''}});var back=JSON.parse(await tmsUngz(chk.data)),c2=wfsCounts(back);
-    if(c2.emp!==c.emp||c2.cells!==c.cells||c2.mp!==c.mp||c2.rt!==c.rt||c2.cl!==c.cl)throw new Error(L('الأعداد بعد الحفظ مش متطابقة (موظفين '+c2.emp+' بدل '+c.emp+'): اتوقف الترحيل.','Counts after saving do not match: migration stopped.'));
+    if(c2.emp!==c.emp||c2.cells!==c.cells||WFS_EXTRA.some(function(x){return c2[x[1]]!==c[x[1]]}))throw new Error(L('الأعداد بعد الحفظ مش متطابقة (موظفين '+c2.emp+' بدل '+c.emp+'): اتوقف الترحيل.','Counts after saving do not match: migration stopped.'));
     WFS.data=back;WFS.at=chk.updatedAt;WFS.active=true;WFS.state='ok';WFS.err='';
     alert(L('تم الترحيل والتحقق: موظفين '+c2.emp+'، خلايا الإعدادات '+c2.cells+'. من دلوقتي السيرفر هو المصدر.','Migrated and verified: employees '+c2.emp+', settings cells '+c2.cells+'. The server is now the source.'))}
   catch(e){WFS.err=(e&&e.message)||String(e);alert(L('فشل الترحيل: ','Migration failed: ')+WFS.err)}
@@ -14876,7 +14930,7 @@ async function wfsMigrateMp(){
   var X=WFS.rawX||{},miss=WFS_EXTRA.filter(function(x){return WFS.data&&!WFS.data[x[1]]&&X[x[1]]});
   if(!WFS.active||!WFS.data||!miss.length){alert(L('حمّل ملف القوى العاملة الأول: «تحديث البيانات من الدرايف».','Load the Workforce file first: Refresh the data from Drive.'));return}
   var cnt={};WFS_EXTRA.forEach(function(x){cnt[x[1]]=wfsCounts((function(o){o[x[1]]=X[x[1]];return o})({}))[x[1]]});
-  var names={mp:L('خطة القوى العاملة','Manpower Plan'),rt:L('طلبات التوظيف','Requisitions'),cl:L('المرشحين','Candidates')};
+  var names={mp:L('خطة القوى العاملة','Manpower Plan'),rt:L('طلبات التوظيف','Requisitions'),cl:L('المرشحين','Candidates'),wx:L('الخبرات السابقة','Previous experience'),oa:L('أرشيف التهيئة','Orientation archive'),es:L('لقطة الموظفين','Employee snapshot'),or:L('التهيئة','Orientation')};
   if(!confirm(L('هيترحّل للسيرفر: ','To be moved to the server: ')+miss.map(function(x){return names[x[1]]+' ('+cnt[x[1]]+')'}).join('، ')+L('. بعدها السيرفر هو المصدر. متابعة؟','. After that the server is the source. Continue?')))return;
   WFS.busy=true;try{render()}catch(e){}
   try{await wfsMutate(function(D){miss.forEach(function(x){D[x[1]]=X[x[1]];wfsAudit({sheet:x[0],note:'migrated '+cnt[x[1]]+' cells'})})});
@@ -19311,12 +19365,14 @@ function reqDecisionsFile(){var dec=decisionsObj();
 async function candWriteFile(entries){
   var M=STATE.model,fi=M&&M.files&&(wfIsSplit()?(M.files.wfr||M.files.wf):M.files.wf);
   if(!fi)throw new Error(L('حمّل ملف القوى العاملة الأول.','Load the Workforce file first.'));
-  var dir=await mpeGetDir(false),fh;
+  var SRV=!!(WFS.active&&WFS.data),dir=null,fh=null,f=null,bytes=null,zip=null;
+  if(SRV){var oS=await recOpenWF('wfr');bytes=oS.bytes;zip=oS.zip}
+  else{
+  dir=await mpeGetDir(false);
   try{fh=await wfFileHandle('wfr',fi)}catch(e){throw new Error(L('الملف غير موجود في الفولدر الذي اخترته.','The file is not in the folder you chose.'))}
-  var f=await fh.getFile();
+  f=await fh.getFile();
   if(fi.lm&&!(typeof CLOUD!=='undefined'&&CLOUD.dir)&&f.lastModified!==fi.lm)throw new Error(L('الملف اتغيّر على الجهاز بعد ما تم تحميل: حمّله تاني من الإعدادات.','The file changed on disk after it was loaded: load it again from Settings.'));
-  var bytes=new Uint8Array(await f.arrayBuffer()),zip=await JSZip.loadAsync(bytes);
-  if(WFS.active&&WFS.data)await wfsVirtualize(zip,null);
+  bytes=new Uint8Array(await f.arrayBuffer());zip=await JSZip.loadAsync(bytes)}
   var pRT=await mpeSheetPath(zip,'Recruitment Tracker'),pCL=await mpeSheetPath(zip,'Candidates Log');
   var xRT=await zip.file(pRT).async('string'),xCL=await zip.file(pCL).async('string'),sst=await mpeSst(zip);
   function rowsOf(x,min,max){var out=[],re=/<row r="(\d+)"/g,m;while((m=re.exec(x))){var n=+m[1];if(n>=min&&n<=max)out.push(n)}return out}
@@ -19346,15 +19402,16 @@ async function candWriteFile(entries){
   var xo=xCL,written=[],guardSkip=[];
   ok.forEach(function(c,idx){var n=free[idx];var mC=wfRowMissing(refC,wfFormulaColsOfRow(xCL,n));if(mC.length){guardSkip.push({id:c.id,why:c.name+': '+L('الصف '+n+' مالوش معادلات ('+mC.join(', ')+').','row '+n+' has no formulas ('+mC.join(', ')+').')});return}maxRef++;var ref='App-'+('0000'+maxRef).slice(-4);
     xo=tmxStrCell(xo,'A',n,c.req);xo=tmxStrCell(xo,'F',n,ref);xo=tmxNumCell(xo,'G',n,String(c.ser));xo=tmxStrCell(xo,'H',n,c.src);xo=tmxStrCell(xo,'I',n,c.name);written.push({id:c.id,ref:ref})});
-  var bak='';if(HR_BACKUP){bak=fi.name.replace(/(\.[^.]+)$/,'.bak-'+tmxStamp2()+'$1');var bh=await bakHandle(dir,bak),bw=await bh.createWritable();await bw.write(bytes);await bw.close()}
+  var bak='';if(HR_BACKUP&&fh){bak=fi.name.replace(/(\.[^.]+)$/,'.bak-'+tmxStamp2()+'$1');var bh=await bakHandle(dir,bak),bw=await bh.createWritable();await bw.write(bytes);await bw.close()}
   zip.file(pCL,xo,{createFolders:false});
   var wbx=await zip.file('xl/workbook.xml').async('string');
   if(zip.__wfs){var wbo9=await wfsHarvest(zip,wbx);if(wbo9)wbx=wbo9}
   wbx=wbx.replace(/<calcPr\b([^>]*?)\/>/,function(mm,a){return /fullCalcOnLoad/.test(a)?mm:'<calcPr'+a+' fullCalcOnLoad="1"/>'});zip.file('xl/workbook.xml',wbx,{createFolders:false});
-  var out=await zip.generateAsync({type:'uint8array',compression:'DEFLATE',compressionOptions:{level:6}});
+  if(!SRV){var out=await zip.generateAsync({type:'uint8array',compression:'DEFLATE',compressionOptions:{level:6}});
   var wr=await fh.createWritable();await wr.write(await wfFinalizeBytes(out));await wr.close();
-  var nf=await fh.getFile();fi.lm=nf.lastModified;fi.mod=new Date(nf.lastModified).toLocaleString('en-GB');
+  var nf=await fh.getFile();fi.lm=nf.lastModified;fi.mod=new Date(nf.lastModified).toLocaleString('en-GB')}
   try{var k2='suite_rec_log',a=JSON.parse(localStorage.getItem(k2)||'[]');ok.forEach(function(c,i){a.push({at:new Date().toISOString().slice(0,19).replace('T',' '),user:(typeof ENT!=='undefined'&&ENT.user)||'',req:c.req,candidate:c.name,ref:written[i].ref,backup:bak})});localStorage.setItem(k2,JSON.stringify(a.slice(-1000)))}catch(e){}
+  if(SRV){try{await wfsReloadModel()}catch(_rl){}}
   return {count:written.length,skipped:skip.concat(guardSkip),written:written.map(function(w){return w.id}),backup:bak,fh:fh,refs:written}}
 /* the Settings lists read straight from the workbook (named ranges SET_DEPARTMENTS, SET_SEC_, SET_UNIT_, SET_POS_) */
 async function reqLists(zip){
@@ -21389,6 +21446,7 @@ function exportPortalPack(capture){
 /* ---------- refresh the two Workforce files (Employees and Recruitment) from the employee page ---------- */
 async function hrRefreshWF(){
   if(HR_BUSY)return;
+  if(WFS.active&&WFS.data){HR_BUSY=true;try{await wfsEnsure();await wfsReloadModel()}catch(e){console.error(e)}finally{HR_BUSY=false}return}
   var miss=[],done=[];HR_BUSY=true;
   try{
     var keys=(STATE.fh&&STATE.fh.wf&&!wfIsSplit())?['wf']:['wfe','wfr'];
@@ -22359,20 +22417,21 @@ async function hrLoadFromFolder(dir){
   HR_BUSY=true;
   try{
     var best={};
-    var ents=[];
+    var ents=[],srvWF=false;try{srvWF=await wfsPresent()}catch(e){}   /* Workforce data on the server: its Excel files are not downloaded */
     for await(var ent of dir.values()){
-      if(ent.kind!=='file')continue;var k=hrKeyOfName(ent.name);if(!k)continue;ents.push({k:k,ent:ent})}
+      if(ent.kind!=='file')continue;var k=hrKeyOfName(ent.name);if(!k)continue;if(srvWF&&(k==='wf'||k==='wfe'||k==='wfr'))continue;ents.push({k:k,ent:ent})}
     /* the system files are fetched together (Google Drive files were downloaded one after the other) */
     var got=await Promise.all(ents.map(function(x){return x.ent.getFile().then(function(f){return {k:x.k,f:f,h:x.ent}},function(){return null})}));
     got.forEach(function(g){if(g&&(!best[g.k]||g.f.lastModified>best[g.k].f.lastModified))best[g.k]={f:g.f,h:g.h}});
     var list=Object.keys(best).map(function(k){return best[k].f});
-    if(!list.length&&dir&&dir.isCloud){cloudNoFiles();return false}
-    if(!list.length){hrBanner('<span>'+esc(L('الفولدر «'+(dir.name||'')+'» مفيهوش ملفات النظام (Workforce_Employees وWorkforce_Recruitment وTime_Management...).','The folder “'+(dir.name||'')+'” has no system files.'))+'</span>'+(dir.isCloud?'<button class="btn" data-act="hr-cloud-upload">'+esc(L('رفع ملفات النظام من الجهاز','Upload the system files from this computer'))+'</button> <button class="mini" data-act="hr-cloud-open">'+esc(L('فتح الفولدر في Google Drive','Open the folder in Google Drive'))+'</button> <button class="mini" data-act="hr-cloud-off">'+esc(L('رجوع لفولدر على الجهاز','Back to a folder on this computer'))+'</button>':'<button class="mini ebtn" data-act="hr-choose-folder">'+esc(L('اختيار فولدر تاني','Choose another folder'))+'</button>'));return false}
+    if(!list.length&&!srvWF&&dir&&dir.isCloud){cloudNoFiles();return false}
+    if(!list.length&&!srvWF){hrBanner('<span>'+esc(L('الفولدر «'+(dir.name||'')+'» مفيهوش ملفات النظام (Workforce_Employees وWorkforce_Recruitment وTime_Management...).','The folder “'+(dir.name||'')+'” has no system files.'))+'</span>'+(dir.isCloud?'<button class="btn" data-act="hr-cloud-upload">'+esc(L('رفع ملفات النظام من الجهاز','Upload the system files from this computer'))+'</button> <button class="mini" data-act="hr-cloud-open">'+esc(L('فتح الفولدر في Google Drive','Open the folder in Google Drive'))+'</button> <button class="mini" data-act="hr-cloud-off">'+esc(L('رجوع لفولدر على الجهاز','Back to a folder on this computer'))+'</button>':'<button class="mini ebtn" data-act="hr-choose-folder">'+esc(L('اختيار فولدر تاني','Choose another folder'))+'</button>'));return false}
     STATE.handle=dir;try{await IDB.set('dir',dir);await IDB.set('hrroot',dir)}catch(e){}
     /* Google Drive at start-up: when every file is the same version as the data already on screen, it is not read again
        (reading the big workbooks again on every opening froze the page with "Updating …" for nothing) */
     var M0=STATE.model,MOD={wf:'wf',wfe:'wf',wfr:'wf',tm:'att',pay:'pay',pms:'pms'},same=!!(dir&&dir.isCloud&&M0&&M0.files)&&Object.keys(best).every(function(k){var mk=k==='wfe'?'wf':k,meta=M0.files[mk];return meta&&meta.ok&&meta.lm===best[k].f.lastModified&&!!M0[MOD[k]]});
     if(same){try{suiteStep('Drive: files unchanged, reading skipped')}catch(e){}
+      if(srvWF){try{await wfsReloadModel()}catch(e){console.warn(e)}}
       /* remember the versions as loaded, or the 30-second check thinks every file changed and reads them all again */
       Object.keys(best).forEach(function(k){try{hrNoteLoaded(k,best[k].f)}catch(e){}})}
     else await loadFiles(list);
@@ -22431,7 +22490,8 @@ async function hrTick(){
   if(CLOUD.dir&&!CLOUD.online){hrStatusBarUpdate();return}
   if(CLOUD.online&&cloudPendingCount())cloudSchedule();
   var changed=[];
-  for(var i=0;i<HR_FILE_KEYS.length;i++){var k=HR_FILE_KEYS[i],h=STATE.fh&&STATE.fh[k];if(!h)continue;
+  try{if(WFS.active){var _at0=WFS.at;await wfsEnsure();if(WFS.at!==_at0)await wfsReloadModel()}}catch(_we){}   /* a change saved by someone else on the server */
+  for(var i=0;i<HR_FILE_KEYS.length;i++){var k=HR_FILE_KEYS[i],h=STATE.fh&&STATE.fh[k];if(!h)continue;if(WFS.active&&/^wf/.test(k))continue;
     try{if((await hrPerm(h,'read'))!=='granted')continue;var f=await h.getFile();if(HR_LM[k]==null||f.lastModified!==HR_LM[k])changed.push([k,f])}catch(e){}}
   if(changed.length){
     HR_BUSY=true;
@@ -22535,7 +22595,7 @@ function vFiles0(){
   var wfSplit=wfIsSplit(); /* one Workforce file normally; the two cards only while the old separate employees + recruitment files are in use */
   h+='<div class="files">'+(wfSplit?['wfe','wfr']:['wf']).map(function(k){var f=(k==='wfr'&&!F.wfr&&F.wf)?F.wf:F[{wfe:'wf',wfr:'wfr'}[k]||k];var st=f&&f.ok?'<span class="sev ok">\u2714 '+L('\u0645\u062d\u0645\u0651\u0644','loaded')+'</span>':'<span class="sev warn">'+L('\u063a\u064a\u0631 \u0645\u062d\u0645\u0651\u0644','not loaded')+'</span>';
     return '<div class="fc" style="border-top-color:'+SYSCOL[k]+'"><div class="nm">'+esc(sysName(k))+'</div><div class="fn">'+(k==='tm'?L('\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u062d\u0636\u0648\u0631 \u0645\u062d\u0641\u0648\u0638\u0629 \u0639\u0644\u0649 \u0627\u0644\u0633\u064a\u0631\u0641\u0631','Attendance data is stored on the server'):f?esc(f.name)+'<br>'+esc(f.mod||''):L('\u0644\u0645 \u064a\u064f\u0639\u062b\u0631 \u0639\u0644\u0649 \u0645\u0644\u0641','No file found'))+'</div><div class="st">'+st+'</div><div class="fb">'+pickBtns(k)+'</div></div>'}).join('')+'</div>';
-  if(HRA&&HRA.token){h+='<section class="card" style="margin:14px 0"><h3>'+L('بيانات القوى العاملة على السيرفر','Workforce data on the server')+'</h3>'+(WFS.active?'<div class="cl-info"><span class="sev ok">'+L('على السيرفر','On the server')+'</span> '+L('الموظفين والإعدادات بيتقروا من السيرفر.','Employees and Settings are read from the server.')+'</div>':'<div class="cl-info"><span class="sev warn">'+L('من الملف','From the file')+'</span> '+L('الموظفين والإعدادات لسه بيتقروا من ملف القوى العاملة.','Employees and Settings are still read from the Workforce file.')+'</div>')+(WFS.err?'<div class="banner crit" style="margin-top:8px">'+esc(WFS.err)+'</div>':'')+(WFS.active&&WFS.data&&WFS_EXTRA.some(function(x){return !WFS.data[x[1]]&&WFS.rawX&&WFS.rawX[x[1]]})?'<div class="actions" style="margin-top:8px"><button class="mini" data-act="wfs-migrate-mp"'+(WFS.busy?' disabled':'')+'>'+L('ترحيل الخطة وطلبات التوظيف والمرشحين للسيرفر','Move the plan, requisitions and candidates to the server')+'</button></div>':'')+(WFS.active&&WFS.data?'<div class="actions" style="margin-top:8px"><button class="mini" data-act="wfs-audit">'+L('سجل التعديلات على السيرفر','Server change log')+' ('+((WFS.data.aud||[]).length)+')</button></div>':'')+(WFS.active?'':'<div class="actions" style="margin-top:8px"><button class="mini" data-act="wfs-migrate"'+(WFS.busy||!WFS_WRITES_READY?' disabled':'')+'>'+L('ترحيل الموظفين والإعدادات للسيرفر','Move employees and Settings to the server')+'</button></div>'+(WFS_WRITES_READY?'':'<div class="note">'+L('بعد الترحيل مش هتشتغل مؤقتًا: تعديل قوايم الإعدادات، إضافة وتعديل وظيفة في الإعدادات، تعليم الإدارات المركزية، وخبرات الموظف السابقة.','After the move these stay unavailable for now: editing the Settings lists, adding or editing a position in Settings, marking central departments, and previous work experience.')+'</div>'))+'</section>'}
+  if(HRA&&HRA.token){h+='<section class="card" style="margin:14px 0"><h3>'+L('بيانات القوى العاملة على السيرفر','Workforce data on the server')+'</h3>'+(WFS.active?'<div class="cl-info"><span class="sev ok">'+L('على السيرفر','On the server')+'</span> '+L('الموظفين والإعدادات بيتقروا من السيرفر.','Employees and Settings are read from the server.')+'</div>':'<div class="cl-info"><span class="sev warn">'+L('من الملف','From the file')+'</span> '+L('الموظفين والإعدادات لسه بيتقروا من ملف القوى العاملة.','Employees and Settings are still read from the Workforce file.')+'</div>')+(WFS.err?'<div class="banner crit" style="margin-top:8px">'+esc(WFS.err)+'</div>':'')+(WFS.active&&WFS.data&&WFS_EXTRA.some(function(x){return !WFS.data[x[1]]&&WFS.rawX&&WFS.rawX[x[1]]})?'<div class="actions" style="margin-top:8px"><button class="mini" data-act="wfs-migrate-mp"'+(WFS.busy?' disabled':'')+'>'+L('ترحيل باقي بيانات القوى العاملة للسيرفر','Move the rest of the Workforce data to the server')+'</button></div>':'')+(WFS.active&&WFS.data?'<div class="actions" style="margin-top:8px"><button class="mini" data-act="wfs-audit">'+L('سجل التعديلات على السيرفر','Server change log')+' ('+((WFS.data.aud||[]).length)+')</button></div>':'')+(WFS.active?'':'<div class="actions" style="margin-top:8px"><button class="mini" data-act="wfs-migrate"'+(WFS.busy||!WFS_WRITES_READY?' disabled':'')+'>'+L('ترحيل الموظفين والإعدادات للسيرفر','Move employees and Settings to the server')+'</button></div>'+(WFS_WRITES_READY?'':'<div class="note">'+L('بعد الترحيل مش هتشتغل مؤقتًا: تعديل قوايم الإعدادات، إضافة وتعديل وظيفة في الإعدادات، تعليم الإدارات المركزية، وخبرات الموظف السابقة.','After the move these stay unavailable for now: editing the Settings lists, adding or editing a position in Settings, marking central departments, and previous work experience.')+'</div>'))+'</section>'}
   if(M.at)h+='<div class="note">'+L('\u0622\u062e\u0631 \u062a\u062d\u0645\u064a\u0644: ','Last load: ')+esc(new Date(M.at).toLocaleString('en-GB'))+'</div>';
   if(M.files&&Object.keys(M.files).some(function(k){return M.files[k]&&/Embedded snapshot/.test(M.files[k].mod||'')}))h+='<div class="note">'+L('تم تحميل بيانات البداية من نسخة محلية مضمنة من ملفات Excel المرفقة بالمشروع. هذه لقطة بيانات وليست اتصالًا مباشرًا بملفات Excel؛ استخدم «اختيار الملف» أو «تحديث» لاستيراد أحدث نسخة. لا يتم إرسال البيانات إلى الإنترنت.','The initial data was loaded from a local embedded snapshot of the project Excel files. This is a snapshot, not a live Excel connection; use Choose file or Refresh to import updated workbooks. Data is not sent to the internet.')+'</div>';
   h+='<section class="card" style="margin-top:18px"><h3>'+L('النسخ الاحتياطي واستعادة البيانات','Backup & Restore')+'</h3>'+
