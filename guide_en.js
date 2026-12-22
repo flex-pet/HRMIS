@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zv",
+ "version": "Flex-HRMIS_221226zw",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,14 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zw": {
+   "title": "Manpower Plan on the server",
+   "items": [
+    "The migration now moves the Manpower Plan too; if you migrated before there is a button for the plan alone.",
+    "Adding and editing positions in the plan, department renames and CORPORATE marking apply to the plan on the server.",
+    "A position added from the plan now also joins the department position list in Settings."
+   ]
+  },
   "Flex-HRMIS_221226zv": {
    "title": "General employee entry screen after the move",
    "items": [
@@ -2694,6 +2702,10 @@ window.FLEX_GUIDE_EN={
     [
      "p",
      "The \"Workforce data on the server\" card shows whether employees and Settings are read from the server or still from the file. The \"Move employees and Settings to the server\" button shows the counts, moves them once and checks them; after that, editing an employee, adding one and extending a contract are written to the server. Changes you make to employees or Settings inside the Excel file itself after the move are not read."
+    ],
+    [
+     "p",
+     "The Manpower Plan moves to the server with the migration. If you migrated before, a one-time \"Move the Manpower Plan to the server\" button appears. After that adding and editing positions in the plan and marking CORPORATE are saved on the server, and the Multi-Plant file migration is not available after the move."
     ],
     [
      "p",
