@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzm",
+ "version": "Flex-HRMIS_221226zzn",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzm",
-  "page": "Flex-HRMIS_221226zzm",
+  "code": "Flex-HRMIS_221226zzn",
+  "page": "Flex-HRMIS_221226zzn",
   "portal": "Flex-HRMIS_221226z"
  },
  "guides": [
@@ -3485,6 +3485,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzn",
+   "date": "2026-12-22",
+   "title": "شاشة المرتبات: شيل سطرين",
+   "items": [
+    "سطر «محفوظة على السيرفر» وبطاقة «تم استيراد الملف» (اسم الملف وعدد الموظفين وشهر المحرك) اتشالوا من أعلى شاشة المرتبات. حالة السيرفر في زرار Payroll. وبيفضل يظهر سطر الحفظ والانتظار والخطأ والتعارض."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzm",
    "date": "2026-12-22",

@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzm",
+ "version": "Flex-HRMIS_221226zzn",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzn": {
+   "title": "Payroll screen: removed two lines",
+   "items": [
+    "The \"Saved on the server\" line and the \"Workbook imported\" card (file name, employee count, engine month) were removed from the top of the Payroll screen. The server status shows in the Payroll button. The saving, waiting, error and conflict lines still appear."
+   ]
+  },
   "Flex-HRMIS_221226zzm": {
    "title": "Attendance screen: removed the \"Refresh from the server\" button",
    "items": [
