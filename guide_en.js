@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzi",
+ "version": "Flex-HRMIS_221226zzj",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzj": {
+   "title": "Server status buttons in the top bar",
+   "items": [
+    "Four buttons in the top bar: Workforce system, TM engine, Performance system and Payroll. The dot colour shows the state: green on the server, orange updating or waiting to save, red conflict or error, grey not on the server.",
+    "Click a button to open that system screen; the ↻ button next to it refreshes its data from the server. A button shows only for the systems your permissions allow."
+   ]
+  },
   "Flex-HRMIS_221226zzi": {
    "title": "Server cards moved to their screens",
    "items": [
@@ -1034,7 +1041,7 @@ window.FLEX_GUIDE_EN={
      "You can change the displayed columns from the \"Columns\" button."
     ]
    ],
-   "where": "Menu ›  › دليل الموظفين"
+   "where": "Menu › Employees › Employee Directory"
   },
   "emp": {
    "title": "Employee file",
@@ -1082,7 +1089,7 @@ window.FLEX_GUIDE_EN={
      "Editing and saving need write permission on the screen."
     ]
    ],
-   "where": "Menu ›  › دليل الموظفين"
+   "where": "Menu › Employees › Employee Directory"
   },
   "empnew": {
    "title": "Adding a new employee",
@@ -1101,7 +1108,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu ›  › دليل الموظفين"
+   "where": "Menu › Employees › Employee Directory"
   },
   "orientation": {
    "title": "New hire orientation",
@@ -1121,7 +1128,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu ›  › New Employee Orientation"
+   "where": "Menu › Employees › New Employee Orientation"
   },
   "contracts": {
    "title": "Contracts",
@@ -1161,7 +1168,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu ›  › Contracts"
+   "where": "Menu › Employees › Contracts"
   },
   "separation": {
    "title": "Separation and probation",
@@ -1184,7 +1191,7 @@ window.FLEX_GUIDE_EN={
      "And confirming probation passed (a separate screen): \"Save and confirm Active\" turns the employee to active after passing the probation."
     ]
    ],
-   "where": "Menu ›  › دليل الموظفين"
+   "where": "Menu › Employees › Employee Directory"
   },
   "life": {
    "title": "Employee lifecycle",
@@ -1204,7 +1211,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu ›  › دليل الموظفين"
+   "where": "Menu › Employees › Employee Directory"
   },
   "clearance": {
    "title": "Clearance",
@@ -1224,7 +1231,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu ›  › Offboarding"
+   "where": "Menu › Employees › Offboarding"
   },
   "clrdash": {
    "title": "Clearance follow-up",
@@ -1264,7 +1271,7 @@ window.FLEX_GUIDE_EN={
      "Each card changes the \"Show\" filter of the employees, and you can export the follow-up list or open the clearance actions."
     ]
    ],
-   "where": "Menu ›  › Offboarding Tracker"
+   "where": "Menu › Employees › Offboarding Tracker"
   },
   "unified": {
    "title": "Unified tasks and actions log",
@@ -1300,7 +1307,7 @@ window.FLEX_GUIDE_EN={
      "If the source is already linked to an old task no new task is created; references are added to the existing task."
     ]
    ],
-   "where": "Menu ›  › Action Register"
+   "where": "Menu › Employees › Action Register"
   },
   "hcac": {
    "title": "Corrective actions and effectiveness",
@@ -1332,7 +1339,7 @@ window.FLEX_GUIDE_EN={
      "Cards: within 7 days, effectiveness unconfirmed, ineffective result, effective result and completed actions, filter the follow-up list. It also has \"Export executive report\"."
     ]
    ],
-   "where": "Menu ›  › Corrective Actions"
+   "where": "Menu › Employees › Corrective Actions"
   },
   "review": {
    "title": "Data change requests and review",
@@ -1372,7 +1379,7 @@ window.FLEX_GUIDE_EN={
      "It also has an \"Employee change log\" screen showing the number of edit operations, the fields changed and the employees affected."
     ]
    ],
-   "where": "Menu ›  › Change Requests"
+   "where": "Menu › Employees › Change Requests"
   },
   "empdq": {
    "title": "Employee data quality check",
@@ -1390,7 +1397,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu ›  › دليل الموظفين"
+   "where": "Menu › Employees › Employee Directory"
   },
   "efile": {
    "title": "Employee documents and e-file",
@@ -1409,7 +1416,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu ›  › دليل الموظفين"
+   "where": "Menu › Employees › Employee Directory"
   },
   "rec": {
    "title": "Manpower requests and vacancies",
@@ -2188,7 +2195,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu ›  › HR Approvals"
+   "where": "Menu › Employees › HR Approvals"
   },
   "hrrep": {
    "title": "Portal reports",
@@ -2335,7 +2342,7 @@ window.FLEX_GUIDE_EN={
      "A message can be in Arabic with an English version if the employee's portal is in English."
     ]
    ],
-   "where": "Menu ›  › Greetings & Occasions"
+   "where": "Menu › Employees › Greetings & Occasions"
   },
   "hras": {
    "title": "Assets",
@@ -2367,7 +2374,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu ›  › Custody & Assets"
+   "where": "Menu › Employees › Custody & Assets"
   },
   "hrloan": {
    "title": "Loans",
@@ -2490,7 +2497,7 @@ window.FLEX_GUIDE_EN={
      "The published description appears to the employee in \"My profile → Job description\" in the portal."
     ]
    ],
-   "where": "Menu ›  › Job descriptions"
+   "where": "Menu › Employees › Job descriptions"
   },
   "hrkpp": {
    "title": "KPI proposals",
@@ -2796,6 +2803,10 @@ window.FLEX_GUIDE_EN={
     [
      "p",
      "\"Performance file on the server\" card (at the top of the Performance screen): the Performance workbook (appraisals, KPIs, training) is moved once with the \"Move the Performance file to the server\" button, and from then on it is read from and saved to the server with no file on Drive. \"Download a copy of the Performance file\" downloads a full Excel copy. If the file was changed from another device after you loaded it, saving is refused and you load it again."
+    ],
+    [
+     "p",
+     "Server status buttons in the top bar: Workforce system, TM engine, Performance system and Payroll. Dot colour: green = on the server, orange = updating or changes waiting to save, red = conflict or error, grey = not on the server. Click a button to open that system screen; the ↻ button next to it refreshes its data from the server. Hover a button to see the last save or the error message."
     ],
     [
      "p",
