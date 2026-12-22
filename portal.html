@@ -5987,7 +5987,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       .then(function () { KPPS.busy = false; kppRender(); });
   }
   function kppOpenPos(key) {
-    KPPS.key = key; var r = kppRow(); KPPS.items = [];
+    KPPS.key = key; KPPS.gone = {}; var r = kppRow(); KPPS.items = [];
     if (r) {
       var src = r.prop && !r.prop.Other ? r.prop.Items : r.active;
       KPPS.items = JSON.parse(JSON.stringify(src || []));
@@ -6065,11 +6065,11 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var a = t.getAttribute('data-kpp'), r = kppRow();
     if (a === 'open') kppOpenPos(t.getAttribute('data-k'));
     else if (a === 'back') { KPPS.key = ''; msg($('kppMsg'), '', ''); kppRender(); }
-    else if (a === 'rm') { var it = KPPS.items[+t.getAttribute('data-i')]; if (it && confirm(L('تشيل المؤشر ده؟', 'Remove this indicator?'))) { KPPS.items.splice(+t.getAttribute('data-i'), 1); kppRender(); } }
+    else if (a === 'rm') { var it = KPPS.items[+t.getAttribute('data-i')]; if (it && confirm(L('تشيل المؤشر ده؟', 'Remove this indicator?'))) { (KPPS.gone = KPPS.gone || {})[kppKey(it)] = { Weight: it.Weight, Target: it.Target }; KPPS.items.splice(+t.getAttribute('data-i'), 1); kppRender(); } }
     else if (a === 'togpool' && r) {
       var q2 = r.pool[+t.getAttribute('data-q')]; if (!q2) return; var k2 = kppKey(q2), ix = -1; KPPS.items.forEach(function (i, n) { if (kppKey(i) === k2) ix = n; });
-      if (ix >= 0) { KPPS.items.splice(ix, 1); msg($('kppMsg'), '', ''); kppRender(); }
-      else { var mx2 = (KPPS.d && KPPS.d.max) || 7; if (KPPS.items.length >= mx2) { msg($('kppMsg'), 'الحد الأقصى ' + mx2 + ' مؤشرات. شيل مؤشر الأول | At most ' + mx2 + ' indicators. Remove one first', 'err'); kppRender(); return; } msg($('kppMsg'), '', ''); KPPS.items.push(kppFromPool(q2)); kppRender(); }
+      if (ix >= 0) { var gx = KPPS.items[ix]; (KPPS.gone = KPPS.gone || {})[k2] = { Weight: gx.Weight, Target: gx.Target }; KPPS.items.splice(ix, 1); msg($('kppMsg'), '', ''); kppRender(); }
+      else { var mx2 = (KPPS.d && KPPS.d.max) || 7; if (KPPS.items.length >= mx2) { msg($('kppMsg'), 'الحد الأقصى ' + mx2 + ' مؤشرات. شيل مؤشر الأول | At most ' + mx2 + ' indicators. Remove one first', 'err'); kppRender(); return; } msg($('kppMsg'), '', ''); var ni = kppFromPool(q2), gn = KPPS.gone && KPPS.gone[k2]; if (gn) { ni.Weight = gn.Weight; ni.Target = gn.Target; } KPPS.items.push(ni); kppRender(); }
     }
     else if (a === 'addpool' && r) { var q = r.pool[+t.getAttribute('data-q')]; if (q) { if (KPPS.items.length >= ((KPPS.d && KPPS.d.max) || 7)) { msg($('kppMsg'), 'الحد الأقصى ' + ((KPPS.d && KPPS.d.max) || 7) + ' مؤشرات | At most ' + ((KPPS.d && KPPS.d.max) || 7) + ' indicators', 'err'); return; } msg($('kppMsg'), '', ''); KPPS.items.push(kppFromPool(q)); kppRender(); } }
     else if (a === 'addnew') {
@@ -7869,7 +7869,7 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
 
 /* the fixed header's height is kept in --hdrH so sticky bars (the KPI count bar) stay just under it */
 (function () {
-  function setH() { var h = document.getElementById('topHdr'); if (h) { document.documentElement.style.setProperty('--hdrH', h.offsetHeight + 'px'); var b = h.getBoundingClientRect().bottom; ['psBar', 'pcMini'].forEach(function (id) { var e = document.getElementById(id); if (e && getComputedStyle(e).display !== 'none' && getComputedStyle(e).visibility !== 'hidden') { var q = e.getBoundingClientRect(); if (q.height > 0 && q.bottom > b) b = q.bottom; } }); document.documentElement.style.setProperty('--stkH', Math.ceil(b) + 4 + 'px'); } }
+  function setH() { var h = document.getElementById('topHdr'); if (h) { document.documentElement.style.setProperty('--hdrH', h.offsetHeight + 'px'); var b = h.getBoundingClientRect().bottom; ['psBar', 'pcMini'].forEach(function (id) { var e = document.getElementById(id); if (e && getComputedStyle(e).display !== 'none' && getComputedStyle(e).visibility !== 'hidden') { var q = e.getBoundingClientRect(); if (q.height > 0 && q.bottom > b) b = q.bottom; } }); var nv = Math.ceil(b) + 4; if (Math.abs(nv - (window.__stkH || 0)) >= 3) { window.__stkH = nv; document.documentElement.style.setProperty('--stkH', nv + 'px'); } } }
   window.addEventListener('scroll', setH, { passive: true }); window.addEventListener('resize', setH); setInterval(setH, 500); setTimeout(setH, 0);
 })();
 
