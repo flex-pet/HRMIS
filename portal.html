@@ -6021,6 +6021,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (!p && r.active.length) h += '<p class="small">' + esc(r.fromGeneral ? L('دي المؤشرات العامة للوظيفة، لسه مفيش مؤشرات خاصة بـ ' + (r.ScopeAr || r.ScopeEn) + '. لما تبعت، هتبقى مؤشرات القسم الفرعي والوحدة دول بس، بعد اعتماد HR.', 'These are the general KPIs of the position; this section/unit has none of its own yet. What you send becomes this section/unit\'s KPIs once HR approves.') : L('دي المؤشرات المعتمدة حاليًا. أي تعديل بيتبعت لـ HR للاعتماد.', 'These are the currently approved KPIs. Any change goes to HR for approval.')) + '</p>';
     var have = {}; KPPS.items.forEach(function (i) { have[kppKey(i)] = 1; });
     var mn0 = (KPPS.d && KPPS.d.min) || 4, mx0 = (KPPS.d && KPPS.d.max) || 7;
+    h += kppCntHtml();
     if (!locked) {
       h += '<h3 style="margin:14px 0 6px;font-size:15px">' + esc(L('مؤشرات الوظيفة (علّم من ' + mn0 + ' لـ ' + mx0 + ')', 'Position indicators (tick ' + mn0 + ' to ' + mx0 + ')')) + '</h3>' + (r.pool.length ? r.pool.map(function (q, qi) {
         var on = !!have[kppKey(q)];
@@ -6028,7 +6029,6 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       }).join('') : '<p class="small">' + esc(L('مفيش مؤشرات في توصيف الوظيفة. أضف مؤشر جديد من تحت وهيروح لـ HR.', 'The position description has no indicators. Add a new one below; it goes to HR.')) + '</p>');
     }
     h += '<h3 style="margin:14px 0 6px;font-size:15px">' + bi('المؤشرات المعتمدة', 'Approved indicators') + '</h3>';
-    h += kppCntHtml();
     KPPS.items.forEach(function (it, i) {
       var man = false;
       h += '<div class="kpp-it"><div class="kpp-h"><div><b>' + esc(kppNm(it)) + '</b>' + (man ? '<span class="kpp-tag">' + esc(L('إلزامي', 'Mandatory')) + '</span>' : '') + (it.New ? '<span class="kpp-tag n">' + esc(L('جديد', 'New')) + '</span>' : '') + '</div>' +
