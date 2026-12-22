@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzh",
+ "version": "Flex-HRMIS_221226zzi",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzi": {
+   "title": "Server cards moved to their screens",
+   "items": [
+    "The \"Workforce data on the server\" card is now at the top of the Employees screen and the \"Performance file on the server\" card at the top of the Performance screen. Both were removed from Settings > Files."
+   ]
+  },
   "Flex-HRMIS_221226zzh": {
    "title": "Fix: loading data after signing in on a new device",
    "items": [
@@ -2777,7 +2783,7 @@ window.FLEX_GUIDE_EN={
     ],
     [
      "p",
-     "The \"Workforce data on the server\" card shows whether employees and Settings are read from the server or still from the file. The \"Move employees and Settings to the server\" button shows the counts, moves them once and checks them; after that, editing an employee, adding one and extending a contract are written to the server. Changes you make to employees or Settings inside the Excel file itself after the move are not read."
+     "The \"Workforce data on the server\" card (at the top of the Employees screen) shows whether employees and Settings are read from the server or still from the file. The \"Move employees and Settings to the server\" button shows the counts, moves them once and checks them; after that, editing an employee, adding one and extending a contract are written to the server. Changes you make to employees or Settings inside the Excel file itself after the move are not read."
     ],
     [
      "p",
@@ -2789,7 +2795,7 @@ window.FLEX_GUIDE_EN={
     ],
     [
      "p",
-     "\"Performance file on the server\" card: the Performance workbook (appraisals, KPIs, training) is moved once with the \"Move the Performance file to the server\" button, and from then on it is read from and saved to the server with no file on Drive. \"Download a copy of the Performance file\" downloads a full Excel copy. If the file was changed from another device after you loaded it, saving is refused and you load it again."
+     "\"Performance file on the server\" card (at the top of the Performance screen): the Performance workbook (appraisals, KPIs, training) is moved once with the \"Move the Performance file to the server\" button, and from then on it is read from and saved to the server with no file on Drive. \"Download a copy of the Performance file\" downloads a full Excel copy. If the file was changed from another device after you loaded it, saving is refused and you load it again."
     ],
     [
      "p",
