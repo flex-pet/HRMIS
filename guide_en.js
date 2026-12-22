@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226m",
+ "version": "Flex-HRMIS_221226n",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226n": {
+   "title": "KPIs library",
+   "items": [
+    "A new \"KPIs library\" screen in the \"Performance & development\" group shows the KPIs of every position split Department, Section, Unit, then Position, with expand/collapse for each level and search.",
+    "A \"Customize\" button next to each department lists that department's positions only so you can choose which ones show; the choice is kept in the browser."
+   ]
+  },
   "Flex-HRMIS_221226m": {
    "title": "The guide index remembers your place",
    "items": [
@@ -2385,28 +2392,30 @@ window.FLEX_GUIDE_EN={
    "where": "Menu › Performance & Development › KPI proposals"
   },
   "hrkpi": {
-   "title": "Performance KPIs",
-   "tags": "KPI indicators weight target readings goals import library",
+   "title": "KPIs library",
+   "tags": "KPIs library weight target readings goals import customize department section unit position",
    "blocks": [
     [
      "p",
-     "Define performance KPIs for each position: the name (Arabic and English), unit of measure, weight out of 100, frequency and targets."
+     "The performance KPIs library for every position, split Department › Section › Unit › Position. You can define a position's KPIs: the name (Arabic and English), unit of measure, weight out of 100, frequency and targets."
     ],
     [
      "list",
      [
+      "Press a department, section or unit name to open or close it, and \"Expand all / Collapse all\" at the top. Each level shows its number of positions and KPIs.",
+      "\"Customize\" next to a department opens a list of that department's positions only; tick the positions you want shown. \"Select all\", \"Clear all\" and \"Reset (show all)\" are underneath. The choice is kept in this browser and the word \"customized\" appears next to the department.",
+      "Search filters by position, department or KPI name and opens the matching levels.",
+      "Inside each position is its KPI table, with \"Targets and readings\" and \"Edit\" for each KPI.",
       "The maximum is 7 active KPIs per position (and scope) and the weights total no more than 100; the backend rejects any save that increases the violation.",
-      "\"Targets and readings\" opens the targets and readings of each KPI.",
-      "There is a library import from Excel (start the import), and an Excel export.",
-      "The approved KPIs are the ones pulled into the performance file from \"Performance Center → Control\"."
+      "There is a library import from Excel (start the import), and an Excel export. The approved KPIs are the ones pulled into the performance file from \"Performance Center → Control\"."
      ]
     ],
     [
      "note",
-     "The minimum of 4 KPIs and a total of exactly 100 are checked in goal-setting completeness, not at every single save. Note: this standalone screen has no shortcut in the side menu at the moment (it exists and is tied to permissions); a position's KPIs can also be defined from \"Job descriptions\" in the position's \"Performance Measures\" card."
+     "A position missing a section or unit appears under \"Unspecified\". The minimum of 4 KPIs and a total of exactly 100 are checked in goal-setting completeness, not at every single save. A position's KPIs can also be defined from \"Job descriptions\" in the position's \"Performance Measures\" card."
     ]
    ],
-   "where": "No side-menu shortcut at the moment — position KPIs are also under \"Job descriptions\""
+   "where": "Menu › Performance & Development › KPIs library"
   },
   "pset": {
    "title": "Portal settings",
