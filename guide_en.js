@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzj",
+ "version": "Flex-HRMIS_221226zzk",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzk": {
+   "title": "Server status buttons at the top of each screen",
+   "items": [
+    "Each system's button now sits at the top right of its own screen: Workforce system on Employees, TM engine on Attendance, Performance system on Performance and Payroll on Payroll. It is no longer in the top bar.",
+    "The colour shows the status; click the button for the details and use the refresh button beside it to reload from the server."
+   ]
+  },
   "Flex-HRMIS_221226zzj": {
    "title": "Server status buttons in the top bar",
    "items": [
@@ -2806,7 +2813,7 @@ window.FLEX_GUIDE_EN={
     ],
     [
      "p",
-     "Server status buttons in the top bar: Workforce system, TM engine, Performance system and Payroll. Dot colour: green = on the server, orange = updating or changes waiting to save, red = conflict or error, grey = not on the server. Click a button to open that system screen; the ↻ button next to it refreshes its data from the server. Hover a button to see the last save or the error message."
+     "Each system has a server status button at the top right of its own screen: \"Workforce system\" on Employees, \"TM engine\" on Attendance, \"Performance system\" on Performance and \"Payroll\" on Payroll. Dot colour: green = on the server, orange = updating or changes waiting to save, red = conflict or error, grey = not on the server. Click the button for the details; the refresh button beside it reloads the data from the server. A button shows only for the systems your permissions allow."
     ],
     [
      "p",
