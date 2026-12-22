@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zz",
+ "version": "Flex-HRMIS_221226zza",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zz",
-  "page": "Flex-HRMIS_221226zz",
+  "code": "Flex-HRMIS_221226zza",
+  "page": "Flex-HRMIS_221226zza",
   "portal": "Flex-HRMIS_221226z"
  },
  "guides": [
@@ -3477,6 +3477,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zza",
+   "date": "2026-12-22",
+   "title": "إخفاء كارت ملف القوى العاملة",
+   "items": [
+    "بعد الترحيل للسيرفر كارت «Workforce Management» اختفى من الإعدادات ← الملفات، وفضل كارت «بيانات القوى العاملة على السيرفر» بس."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zz",
    "date": "2026-12-22",

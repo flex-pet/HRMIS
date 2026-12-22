@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zz",
+ "version": "Flex-HRMIS_221226zza",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zza": {
+   "title": "Workforce file card hidden",
+   "items": [
+    "After the move to the server the \"Workforce Management\" card no longer shows in Settings → Files; only \"Workforce data on the server\" remains."
+   ]
+  },
   "Flex-HRMIS_221226zz": {
    "title": "The Workforce file is no longer read from Drive",
    "items": [
