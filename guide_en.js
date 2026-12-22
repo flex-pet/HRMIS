@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zk",
+ "version": "Flex-HRMIS_221226zl",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zl": {
+   "title": "Empty attendance page fixed",
+   "items": [
+    "The attendance page opened empty when the device held an older copy; it now loads the attendance data from the server automatically."
+   ]
+  },
   "Flex-HRMIS_221226zk": {
    "title": "Attendance card in Settings",
    "items": [

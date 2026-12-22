@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zk",
+ "version": "Flex-HRMIS_221226zl",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zk",
-  "page": "Flex-HRMIS_221226zk",
+  "code": "Flex-HRMIS_221226zl",
+  "page": "Flex-HRMIS_221226zl",
   "portal": "Flex-HRMIS_221226z"
  },
  "guides": [
@@ -3461,6 +3461,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zl",
+   "date": "2026-12-22",
+   "title": "إصلاح صفحة الحضور الفاضية",
+   "items": [
+    "صفحة الحضور كانت بتفتح فاضية لو الجهاز عنده نسخة قديمة؛ دلوقتي بتتحمّل بيانات الحضور من السيرفر تلقائيًا."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zk",
    "date": "2026-12-22",
