@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zza",
+ "version": "Flex-HRMIS_221226zzb",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzb": {
+   "title": "Fix: editing an employee",
+   "items": [
+    "Editing an existing employee was saved on the server but the screen did not refresh, so it looked as if nothing happened. The change now shows at once."
+   ]
+  },
   "Flex-HRMIS_221226zza": {
    "title": "Workforce file card hidden",
    "items": [

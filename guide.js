@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zza",
+ "version": "Flex-HRMIS_221226zzb",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zza",
-  "page": "Flex-HRMIS_221226zza",
+  "code": "Flex-HRMIS_221226zzb",
+  "page": "Flex-HRMIS_221226zzb",
   "portal": "Flex-HRMIS_221226z"
  },
  "guides": [
@@ -3477,6 +3477,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzb",
+   "date": "2026-12-22",
+   "title": "إصلاح: تعديل بيانات الموظف",
+   "items": [
+    "تعديل بيانات موظف موجود كان بيتحفظ على السيرفر لكن الشاشة ماكانتش بتتحدّث، فكان شكله مابيعملش حاجة. دلوقتي بيظهر التعديل فورًا."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zza",
    "date": "2026-12-22",
