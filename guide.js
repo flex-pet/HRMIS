@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zl",
+ "version": "Flex-HRMIS_221226zm",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zl",
-  "page": "Flex-HRMIS_221226zl",
+  "code": "Flex-HRMIS_221226zm",
+  "page": "Flex-HRMIS_221226zm",
   "portal": "Flex-HRMIS_221226z"
  },
  "guides": [
@@ -3461,6 +3461,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zm",
+   "date": "2026-12-22",
+   "title": "شيل كارت الحضور من الإعدادات",
+   "items": [
+    "كارت الحضور اتشال من «الإعدادات ← الملفات» لأن الحضور بقى على السيرفر."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zl",
    "date": "2026-12-22",

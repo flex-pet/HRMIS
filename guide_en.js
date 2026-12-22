@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zl",
+ "version": "Flex-HRMIS_221226zm",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zm": {
+   "title": "Attendance card removed from Settings",
+   "items": [
+    "The attendance card was removed from Settings > Files since attendance now lives on the server."
+   ]
+  },
   "Flex-HRMIS_221226zl": {
    "title": "Empty attendance page fixed",
    "items": [
