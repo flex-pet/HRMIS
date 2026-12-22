@@ -2696,7 +2696,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_221226zzb';
+var HRA_CODE_EXPECTED='Flex-HRMIS_221226zzc';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -10717,7 +10717,7 @@ async function wxSubmit(op){
     var M=STATE.model,w=M&&M.wf,fi=mpFileOf(M);if(!w||!fi)throw new Error(L('حمّل ملف القوى العاملة الأول.','Load the Workforce file first.'));
     if(op.kind!=='delete'){var bad=wxCheck(op.nu);if(bad)throw new Error(bad)}
     var who=(op.nu||op.old).code+' · '+(op.nu||op.old).employer,what=op.kind==='add'?L('إضافة خبرة: ','Add experience: ')+who:op.kind==='delete'?L('حذف خبرة: ','Delete experience: ')+who:L('تعديل خبرة: ','Edit experience: ')+who;
-    if(!confirm(what+'\n\n'+L('في ملف القوى العاملة؟ (بنسخة احتياطية قبلها)','in the Workforce file? (a backup is saved first)')))return;
+    if(!confirm(what+'\n\n'+(WFS.active?L('على السيرفر؟','on the server?'):L('في ملف القوى العاملة؟ (بنسخة احتياطية قبلها)','in the Workforce file? (a backup is saved first)'))))return;
     if(WFS.active&&WFS.data){
       WX.busy=true;render();
       var lastRows=null;
@@ -13224,6 +13224,7 @@ function mpFileOf(M){if(STATE.mpInWfe&&wfIsSplit())return M&&M.files&&M.files.wf
 function mpKey(){return (STATE.mpInWfe&&wfIsSplit())?'wfe':'wfr'}
 async function mpeLoadLists(force){
   try{var M=STATE.model,fi=mpFileOf(M);if(!fi)throw new Error(L('حمّل ملف القوى العاملة الأول.','Load the Workforce file first.'));
+    if(WFS.active&&WFS.data){MPE.lists=wfsLists();MPE.listsLm=fi.lm;MPE.msg='';MPE.busy=false;render();return}   /* the lists come from the server copy */
     if(MPE.lists&&!force&&MPE.listsLm===fi.lm)return;
     var dir=await mpeGetDir(false),fh;try{fh=await wfFileHandle(mpKey(),fi)}catch(e){throw new Error(L('الملف '+fi.name+' غير موجود في الفولدر الذي اخترته: اختر فولدره.','The file '+fi.name+' is not in the folder you chose: choose its folder.'))}
     var f=await fh.getFile();if(fi.lm&&!(typeof CLOUD!=='undefined'&&CLOUD.dir)&&f.lastModified!==fi.lm)throw new Error(L('الملف اتغيّر على الجهاز بعد ما تم تحميل: حمّله تاني من الإعدادات.','The file changed on disk after it was loaded: load it again from Settings.'));
@@ -13241,7 +13242,7 @@ async function mpeSubmit(op){
       var cm=op.ref?mpPlanMixGet(op.ref):null;
       if(op.mix&&op.ref&&cm&&(!cm.saved||cm.loc!==op.mix.loc||cm.exp!==op.mix.exp)){if(mpPlanMixSet(op.ref,op.mix.loc,op.mix.exp)){MPE.mode=null;try{EMP_VAC_N=-1;mpLiveCompute(w)}catch(_lc){}try{save()}catch(_sv){}MPE.msg=L('اتحفظ توزيع Local / Expat المخطط للوظيفة «'+d.pos+'» ('+(op.ref.plantId||'CP-01')+'): Local '+op.mix.loc+'، Expat '+op.mix.exp+'.','Saved the planned Local / Expat of "'+d.pos+'" ('+(op.ref.plantId||'CP-01')+'): Local '+op.mix.loc+', Expat '+op.mix.exp+'.');MPE.msgType='ok';render()}return}
       MPE.mode=null;MPE.msg=L('ما فيش تغيير: القيم اللي في الفورم هي نفس القيم المحفوظة.','No change: the values in the form are the same as the saved ones.');MPE.msgType='crit';render();return}
-    if(!confirm(what+'\n\n'+L('في ملف القوى العاملة؟ (بنسخة احتياطية قبلها)','in the Workforce file? (a backup is saved first)')))return;
+    if(!confirm(what+'\n\n'+(WFS.active?L('على السيرفر؟','on the server?'):L('في ملف القوى العاملة؟ (بنسخة احتياطية قبلها)','in the Workforce file? (a backup is saved first)'))))return;
     MPE.busy=true;render();await new Promise(function(r){setTimeout(r,30)});
     var SRV=!!(WFS.active&&WFS.data),dir=SRV?null:await mpeGetDir(false),fh=null,f=null,nf=null,bytes=null,bak='';
     if(SRV){bytes=(await recOpenWF('wfe',true)).bytes}else{
@@ -13335,9 +13336,9 @@ async function mpCentralWriteFile(){
     if(!SRV){var out=await zip.generateAsync({type:'uint8array',compression:'DEFLATE',compressionOptions:{level:6}}),wr=await fh.createWritable();await wr.write(await wfFinalizeBytes(out));await wr.close();
     var nf=await fh.getFile();fi.lm=nf.lastModified}
     (w.emps||[]).forEach(function(e){if(mpIsCentralDept(e.dept))e.plantId='CORPORATE'});(w.mp||[]).forEach(function(r){if(mpIsCentralDept(r.dept))r.plantId='CORPORATE'});(w.reqs||[]).forEach(function(q){if(mpIsCentralDept(q.dept))q.plantId='CORPORATE'});
-    MPE.busy=false;MPE.msg=L('اتكتب CORPORATE في الملف: ','CORPORATE written in the file: ')+changed.employees+L(' موظف، ',' employees, ')+changed.manpower+L(' وظيفة، ',' positions, ')+changed.requisitions+L(' طلب توظيف، ',' requisitions, ')+changed.candidates+L(' مرشح. النسخة الاحتياطية: ',' candidates. Backup: ')+bak;MPE.msgType='ok';
+    MPE.busy=false;MPE.msg=(WFS.active?L('اتكتب CORPORATE على السيرفر: ','CORPORATE saved on the server: '):L('اتكتب CORPORATE في الملف: ','CORPORATE written in the file: '))+changed.employees+L(' موظف، ',' employees, ')+changed.manpower+L(' وظيفة، ',' positions, ')+changed.requisitions+L(' طلب توظيف، ',' requisitions, ')+changed.candidates+L(' مرشح. النسخة الاحتياطية: ',' candidates. Backup: ')+bak;MPE.msgType='ok';
     try{EMP_VAC_N=-1;mpLiveCompute(w)}catch(_lc){}try{save()}catch(_sv){}render();
-  }catch(e){MPE.busy=false;MPE.msg=L('ما اتكتبش في الملف: ','The file was not changed: ')+(e&&e.message||e);MPE.msgType='crit';render()}
+  }catch(e){MPE.busy=false;MPE.msg=L('ما اتكتبش: ','Not saved: ')+(e&&e.message||e);MPE.msgType='crit';render()}
 }
 async function mpReload(){
   try{if(WFS.active&&WFS.data){MPE.msg='';MPE.lists=null;await wfsEnsure();await wfsReloadModel();return}var h=STATE.fh&&STATE.fh.wf;if(!h){STATE.view='files';render();return}

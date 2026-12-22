@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzb",
+ "version": "Flex-HRMIS_221226zzc",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzc": {
+   "title": "Full review after the move to the server",
+   "items": [
+    "Fix: opening the add / edit position form in the plan tried to read the Settings lists from an Excel file; it now takes them from the server.",
+    "The confirm and save messages for the plan, experience and CORPORATE marking now say \"on the server\" instead of \"in the file\", without the backup wording."
+   ]
+  },
   "Flex-HRMIS_221226zzb": {
    "title": "Fix: editing an employee",
    "items": [

@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzb",
+ "version": "Flex-HRMIS_221226zzc",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzb",
-  "page": "Flex-HRMIS_221226zzb",
+  "code": "Flex-HRMIS_221226zzc",
+  "page": "Flex-HRMIS_221226zzc",
   "portal": "Flex-HRMIS_221226z"
  },
  "guides": [
@@ -3477,6 +3477,15 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzc",
+   "date": "2026-12-22",
+   "title": "مراجعة شاملة بعد النقل للسيرفر",
+   "items": [
+    "إصلاح: فتح فورم إضافة أو تعديل وظيفة في الخطة كان بيحاول يقرا قوايم الإعدادات من ملف إكسيل. دلوقتي بياخدها من السيرفر.",
+    "رسائل التأكيد والحفظ في الخطة والخبرات وتعليم CORPORATE بقت بتقول «على السيرفر» بدل «في الملف» ومن غير كلام عن نسخة احتياطية."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzb",
    "date": "2026-12-22",
