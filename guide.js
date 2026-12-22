@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zj",
+ "version": "Flex-HRMIS_221226zk",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zj",
-  "page": "Flex-HRMIS_221226zj",
+  "code": "Flex-HRMIS_221226zk",
+  "page": "Flex-HRMIS_221226zk",
   "portal": "Flex-HRMIS_221226z"
  },
  "guides": [
@@ -3461,6 +3461,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zk",
+   "date": "2026-12-22",
+   "title": "كارت الحضور في الإعدادات",
+   "items": [
+    "كارت الحضور في «الإعدادات ← الملفات» بقى بيقول إن البيانات على السيرفر بدل اسم ملف Time Management."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zj",
    "date": "2026-12-22",

@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zj",
+ "version": "Flex-HRMIS_221226zk",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zk": {
+   "title": "Attendance card in Settings",
+   "items": [
+    "The attendance card in Settings > Files now says the data is stored on the server instead of showing the Time Management file name."
+   ]
+  },
   "Flex-HRMIS_221226zj": {
    "title": "The attendance file removed from loading",
    "items": [
