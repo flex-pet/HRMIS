@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226p",
+ "version": "Flex-HRMIS_221226q",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226q": {
+   "title": "KPIs library simplified",
+   "items": [
+    "The performance-file import and export cards and the \"Add a KPI to a position\" box were removed from the \"KPIs library\"; search stays. Approval is done with the \"Approve as KPI\" button next to each KPI."
+   ]
+  },
   "Flex-HRMIS_221226p": {
    "title": "Plant locked for central departments",
    "items": [
@@ -2419,7 +2425,7 @@ window.FLEX_GUIDE_EN={
       "Search filters by position, department or KPI name and opens the matching levels.",
       "Inside each position is its KPI table. A not-approved KPI has \"Approve as KPI\", which opens the approval form at the top of the page; an approved one has \"Targets and readings\" and \"Edit\". \"Refresh from job descriptions\" reloads the descriptions.",
       "The maximum is 7 active KPIs per position (and scope) and the weights total no more than 100; the backend rejects any save that increases the violation.",
-      "There is a library import from Excel (start the import), and an Excel export. The approved KPIs are the ones pulled into the performance file from \"Performance Center → Control\"."
+      "The approved KPIs are the ones pulled into the performance file from \"Performance Center → Control\"."
      ]
     ],
     [

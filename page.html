@@ -2739,7 +2739,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_221226p';
+var HRA_CODE_EXPECTED='Flex-HRMIS_221226q';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z])$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -17716,11 +17716,9 @@ function vHrKpi(){
   if(!KPS.d){if(!KPS.busy)setTimeout(kpsLoad,0);return h+card(L('مؤشرات الأداء','KPIs'),'<div class="empty">'+L('جاري التحميل…','Loading…')+'</div>')}
   var dis=KPS.busy?' disabled':'';
   if(KPS.sel)return h+kpsReadingsView();
-  h+=kpsBox()+kpsImportCard()+kpsExportCard();
+  h+=kpsBox();
   if(KPS.form)h+=kpsFormHtml();
-  var pos=(JDS.d||[]).slice().sort(function(a,b){return (a.Dept+'|'+a.Position)<(b.Dept+'|'+b.Position)?-1:1});
-  h+='<div class="frm" style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px"><label style="flex:1;min-width:220px">'+L('إضافة مؤشر لوظيفة','Add a KPI to a position')+'<select id="kp_np"><option value="">'+L('اختار الوظيفة…','Choose a position…')+'</option>'+pos.map(function(r){return '<option value="'+esc(r.key)+'"'+(KPS.np===r.key?' selected':'')+'>'+esc(kpsDn(r)+' - '+kpsPn(r))+'</option>'}).join('')+'</select></label><button class="btn" data-kp="add"'+dis+'>'+L('إضافة','Add')+'</button>'+
-   '<label style="min-width:180px">'+L('بحث','Search')+'<input id="kp_q" type="text" value="'+esc(KPS.q)+'"></label></div>';
+  h+='<div class="frm" style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px"><label style="min-width:220px;flex:1;max-width:420px">'+L('بحث','Search')+'<input id="kp_q" type="text" value="'+esc(KPS.q)+'"></label></div>';
   if(KPL.jdSt==='')setTimeout(kplLoadJd,0);
   return h+kplHtml()}
 function kpsReadingsView(){
