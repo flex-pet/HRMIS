@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zn",
+ "version": "Flex-HRMIS_221226zo",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zn",
-  "page": "Flex-HRMIS_221226zn",
+  "code": "Flex-HRMIS_221226zo",
+  "page": "Flex-HRMIS_221226zo",
   "portal": "Flex-HRMIS_221226z"
  },
  "guides": [
@@ -3461,6 +3461,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zo",
+   "date": "2026-12-22",
+   "title": "استرجاع بيانات الحضور من الملف",
+   "items": [
+    "لو بيانات الحضور على السيرفر ناقصة، صفحة الحضور فيها زرار «استرجاع من ملف Time Management (مرة واحدة)» بيقرا الملف ويحفظه على السيرفر."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zn",
    "date": "2026-12-22",

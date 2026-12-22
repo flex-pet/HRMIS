@@ -2441,7 +2441,7 @@ var TMX_IDB='suite_tmx_handle';
    themselves, only the local IndexedDB snapshot used to restore the view on reload. */
 var TMX_AUTOSAVE_MS=15*60*1000,TMX_AUTOSAVE_TIMER=null;
 document.addEventListener('change',function(ev){var t=ev.target;if(!t||!t.id||!t.files||!t.files[0])return;
-  if(t.id==='tmxDev')tmxPickedDev(t.files[0]);});
+  if(t.id==='tmxDev')tmxPickedDev(t.files[0]);if(t.id==='tmxRecIn')tmxRecover(t.files[0]);});
 /* ---------- Daily Attendance: the status cards filter the rows below them ---------- */
 var TMX_DSTATUS_FILTER={complete:['Complete','Corrected'],missing:['Missing IN','Missing OUT'],unknown:['Unknown Shift']};
 var TMXW={dir:null,msg:'',msgType:'',holMsg:'',holMsgType:'',edit:null,prefill:'',busy:false};
@@ -2696,7 +2696,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_221226zn';
+var HRA_CODE_EXPECTED='Flex-HRMIS_221226zo';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -4853,6 +4853,7 @@ document.addEventListener('click',function(ev){
   else if(a==='tmx-dash-clear'){var dd0=TMX.dashDefault||TMX.dash;TMX.dash.from=dd0.from;TMX.dash.to=dd0.to;TMX.dash.dept='';TMX.dash.plant='ALL';dashSetPlant('ALL');render()}
   else if(a==='tmx-pick-wb'){tmxPickFile()}
   else if(a==='tmx-reopen'){tmxReopen()}
+  else if(a==='tmx-recover'){var ri=document.getElementById('tmxRecIn');if(ri){ri.value='';ri.click()}}
   else if(a==='tmx-pick-dev'){var i2=document.getElementById('tmxDev');if(i2){i2.value='';i2.click()}}
   else if(a==='tmx-exc-type'){var tt=el.getAttribute('data-t');TMX.exc.type=TMX.exc.type===tt?'':tt;render()}
   else if(a==='tmx-exc-apply'){TMX.exc.q=tmxVal('tmxQ');TMX.exc.from=tmxVal('tmxFrom');TMX.exc.to=tmxVal('tmxTo');TMX.empCode=/^[0-9A-Za-z]{3,10}$/.test(TMX.exc.q)&&TMX.built&&TMX.built.rows.some(function(o){return o.code===TMX.exc.q})?TMX.exc.q:'';render()}
@@ -14081,7 +14082,56 @@ function tmxDT(s){return s==null?'\u2014':tmxD(s)+' '+tmxT(s)}
 function tmxNum(v){return typeof v==='number'?v:(v!=null&&v!==''&&isFinite(Number(v))?Number(v):null)}
 function tmxDir(t){t=String(t==null?'':t).toUpperCase();return t.indexOf('OUT')>=0?'OUT':(t.indexOf('IN')>=0?'IN':t.trim())}
 function tmxSheetRows(wb,name,rng){var ws=wb.Sheets[name];if(!ws)return [];return XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:null,blankrows:true,range:rng})}
-async function tmxLoadWorkbook(){throw new Error(L('تحميل ملف Time Management اتشال: بيانات الحضور محفوظة على السيرفر.','Loading the Time Management file was removed: the attendance data is kept on the server.'))}
+async function tmxNames(buf,wb){
+  var names={};
+  ((wb.Workbook&&wb.Workbook.Names)||[]).forEach(function(n){if(n&&n.Name&&n.Ref)names[String(n.Name).toLowerCase()]=n.Ref});
+  if(typeof JSZip!=='undefined'&&!names['set_window']){ /* second way: read workbook.xml directly */
+    try{var z=await JSZip.loadAsync(buf),f=z.file('xl/workbook.xml');if(f){var x=await f.async('string'),re=/<definedName\b([^>]*)>([^<]*)<\/definedName>/g,m;
+      while((m=re.exec(x))){var nm=/\bname="([^"]+)"/.exec(m[1]);if(nm&&!names[nm[1].toLowerCase()])names[nm[1].toLowerCase()]=m[2].replace(/&amp;/g,'&').replace(/&apos;/g,"'").replace(/&quot;/g,'"')}}}catch(e){}}
+  return names}
+/* reading the attendance workbook took many seconds and froze the whole page: it is parsed in a background worker (the same libraries the other workers use) and falls back to the old in-page read if a worker is not possible */
+var TMX_WORKER=null,TMX_WJOBS={},TMX_WSEQ=0;
+function tmxWorkerSrc(){
+  var xl=(typeof LIBTXT!=='undefined'&&LIBTXT.xl)||null,jz=(typeof LIBTXT!=='undefined'&&LIBTXT.jz)||null;if(!xl)return null;
+  var main=String(tmxLoadWorkbook0);if(main.indexOf('leaveRows')<0)return null;
+  var isNumSrc="function isNum(v){return v!==null&&v!==undefined&&v!==''&&typeof v!=='boolean'&&isFinite(Number(v))&&String(v).trim()!==''}";
+  return xl+'\n;\n'+(jz||'')+'\n;var LANG="ar",FLEX_MAX_WORKSHEET_ROWS=5000;function L(a,b){return LANG==="ar"?a:b}\n'+isNumSrc+'\nvar TMEngine={keyCode:'+String(TMEngine.keyCode)+',frac:'+String(TMEngine.frac)+'};\n'
+    +[tmxNum,tmxDir,tmxSheetRows,tmxNames].map(String).join('\n')+'\n'+main+'\n'
+    +'onmessage=async function(e){var d=e.data;try{LANG=d.lang;FLEX_MAX_WORKSHEET_ROWS=d.rows;var r=await tmxLoadWorkbook0(d.file);postMessage({id:d.id,ok:true,res:r})}catch(x){postMessage({id:d.id,ok:false,error:String(x&&x.message||x)})}};'}
+function tmxWorkerRun(file){
+  if(TMX_WORKER===false||typeof Worker==='undefined')return Promise.reject(new Error('no worker'));
+  try{if(!TMX_WORKER){var src=tmxWorkerSrc();if(!src)return Promise.reject(new Error('no worker source yet'))
+      TMX_WORKER=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));
+      TMX_WORKER.onmessage=function(e){var j=TMX_WJOBS[e.data.id];if(!j)return;delete TMX_WJOBS[e.data.id];if(e.data.ok)j.res(e.data.res);else{var er=new Error(e.data.error);er.fromWorkbook=true;j.rej(er)}};
+      TMX_WORKER.onerror=function(e){Object.keys(TMX_WJOBS).forEach(function(k){TMX_WJOBS[k].rej(new Error('worker: '+(e&&e.message||e)))});TMX_WJOBS={};try{TMX_WORKER.terminate()}catch(_e){}TMX_WORKER=false}}
+  }catch(e){TMX_WORKER=false;return Promise.reject(e)}
+  var id=++TMX_WSEQ;return new Promise(function(res,rej){TMX_WJOBS[id]=({res:res,rej:rej});TMX_WORKER.postMessage({id:id,file:file,rows:FLEX_MAX_WORKSHEET_ROWS,lang:LANG})})}
+async function tmxLoadWorkbook(file){return flexWithRows(async function(){
+  try{var r=await tmxWorkerRun(file);(r.leaves||[]).forEach(function(a,i){a.row=(r.leaveRows||[])[i]});try{window.__perfLog&&window.__perfLog('TM file read: background worker OK',0)}catch(_p){}return r}
+  catch(e){if(e&&e.fromWorkbook)throw e;try{console.warn('attendance worker not used, reading in the page',e);window.__perfLog&&window.__perfLog('TM file read: IN PAGE (worker failed: '+String(e&&e.message||e).slice(0,60)+')',0)}catch(_e){}return tmxLoadWorkbook0(file)}})}
+async function tmxLoadWorkbook0(file){
+  var buf=await file.arrayBuffer();
+  var wb=XLSX.read(buf,{type:'array',sheets:['Raw Log','Daily Attendance','Employees','Employee Setup','Settings','Leaves','Absences','Exceptions','Payroll Summary'],sheetRows:FLEX_MAX_WORKSHEET_ROWS,dense:true,cellFormula:false,cellStyles:false,cellNF:false,cellHTML:false,bookVBA:false,cellDates:false});
+  var names=await tmxNames(buf,wb);
+  function cellRef(nm){var ref=names[nm.toLowerCase()];if(!ref)return null;var m=/^'?([^'!]+)'?!\$?([A-Z]+)\$?(\d+)/.exec(ref);if(!m)return null;var ws=wb.Sheets[m[1]];if(!ws)return null;var c=XLSX.utils.decode_cell(m[2]+m[3]);var cell=Array.isArray(ws)?(ws[c.r]||[])[c.c]:(ws['!data']?(ws['!data'][c.r]||[])[c.c]:ws[m[2]+m[3]]);return cell?cell.v:null}
+  function rangeRef(nm){var ref=names[nm.toLowerCase()];if(!ref)return [];var m=/^'?([^'!]+)'?!(.+)$/.exec(ref);if(!m)return [];return tmxSheetRows(wb,m[1],m[2].replace(/\$/g,''))}
+  var S={window:cellRef('set_Window'),dupMin:cellRef('set_DupMin'),maxSession:cellRef('set_MaxSession'),payStart:cellRef('set_PayrollStart'),otMin:cellRef('set_OTMin'),otRound:cellRef('set_OTRound'),noOT:cellRef('set_NoOTGrades')};
+  var miss=Object.keys(S).filter(function(k){return k!=='noOT'&&S[k]==null});
+  if(miss.length){var nn=Object.keys(names),sn=Object.keys(wb.Sheets||{});
+    throw new Error(L('إعدادات ناقصة في ورقة Settings: ','Missing settings in the Settings sheet: ')+miss.join(', ')+' | '+L('أسماء معرّفة في الملف: ','names found in the file: ')+nn.length+(nn.length?' ('+nn.slice(0,6).join(', ')+(nn.length>6?' ...':'')+')':'')+' | '+L('الأوراق الذي اتقرت: ','sheets read: ')+sn.join(', ')+' | '+L('ورقة Settings: ','Settings sheet: ')+(wb.Sheets&&wb.Sheets['Settings']?'yes':'NO')+' | '+L('الملف: ','file: ')+file.name)}
+  var X={grace:cellRef('set_Grace'),genOff:cellRef('set_GenOff'),lastSat:cellRef('set_LastSatWork'),rotRest:cellRef('set_RotRest'),flexRest:cellRef('set_FlexRest'),from:cellRef('rpt_From'),to:cellRef('rpt_To'),graceUses:cellRef('set_GraceUses'),lateAbs:cellRef('set_LateAbsent'),tol:cellRef('set_EarlyTol'),capM:cellRef('set_PenCapMonth'),capOne:cellRef('set_PenCapOne'),absSpell:cellRef('set_AbsSpell'),compCat:cellRef('set_CompCategory'),compDepts:cellRef('set_CompDepts'),compPos:cellRef('set_CompPositions'),otPos:cellRef('set_OTPositions'),rateN:cellRef('set_OTRateNormal'),rateH:cellRef('set_OTRateHoliday'),tLG:rangeRef('tblLateGeneral'),tLS:rangeRef('tblLateShift'),tAbs:rangeRef('tblAbsence'),tEL:rangeRef('tblEarlyLeave'),lvAfter:cellRef('set_LvAfterMonths'),lvY1:cellRef('set_LvY1'),lvY2:cellRef('set_LvY2'),lvY10:cellRef('set_LvY10'),lvYears:cellRef('set_LvYears'),lvAge:cellRef('set_LvAge'),lvDis:cellRef('set_LvDis'),lvLow:cellRef('set_LvLow'),lvHazard:cellRef('set_LvHazard'),lvCasual:cellRef('set_LvCasualDed'),lvBasis:cellRef('set_LvBasis'),lvDisDept:cellRef('set_LvDisDept'),compHours:cellRef('set_CompHours'),compRestMin:cellRef('set_CompRestMin'),compHoliday:cellRef('set_CompHoliday')};
+  var holidays={};(function(){var ref=names['rngholidays'];var m=ref&&/^'?([^'!]+)'?!\$?([A-Z]+)\$?(\d+):\$?([A-Z]+)\$?(\d+)$/.exec(ref);if(m){var c2=XLSX.utils.encode_col(XLSX.utils.decode_col(m[2])+1);tmxSheetRows(wb,m[1],m[2]+m[3]+':'+c2+m[5]).forEach(function(r){var d=tmxNum(r[0]);if(d!=null&&d>1000)holidays[Math.floor(d)]=r[1]==null?'':String(r[1])})}})();
+  var leaveTable=rangeRef('rngLeaveTable'),leaves=[],leaveRows=[];tmxSheetRows(wb,'Leaves','A2:H10001').forEach(function(r,i){if(r[0]!=null&&r[0]!==''){var a=r.slice();a.row=i+2;leaves.push(a);leaveRows.push(i+2)}});
+  var payPrev={};tmxSheetRows(wb,'Payroll Summary','A5:Y30005').forEach(function(r){if(r[1]!=null&&r[1]!==''&&tmxNum(r[0])!=null){payPrev[TMEngine.keyCode(r[1])+'|'+Math.floor(tmxNum(r[0]))]=[r[18]==null||r[18]===''?null:r[18],r[24]==null?'':r[24]]}});
+  var absExcel=tmxSheetRows(wb,'Absences','A2:J300000').filter(function(r){return r[2]!=null&&r[2]!==''}),excExcel=tmxSheetRows(wb,'Exceptions','A2:H300000').filter(function(r){return r[0]!=null&&r[0]!==''});
+  var shifts=rangeRef('rngShifts').map(function(r){return {code:r[0],start:TMEngine.frac(r[3]),end:TMEngine.frac(r[4])}}).filter(function(s){return s.code&&s.start!=null&&s.end!=null});
+  var types={};rangeRef('rngTypes').forEach(function(r){if(r[0]){var a=String(r[1]==null?'':r[1]).replace(/ /g,'').toUpperCase();types[String(r[0]).trim()]=a?(','+a+','):''}});
+  var raw=tmxSheetRows(wb,'Raw Log','A2:H400000').filter(function(r){return r[0]!=null&&r[0]!==''&&tmxNum(r[3])!=null}).map(function(r){return {code:r[0],id:r[1],name:r[2],t:tmxNum(r[3]),dir:tmxDir(r[4]),dev:r[5],label:r[6]==null?'':String(r[6]),imp:tmxNum(r[7])}});
+  var employees={};tmxSheetRows(wb,'Employees','A2:J2000').forEach(function(r){var k=TMEngine.keyCode(r[0]);if(k)employees[k]={name:r[1],dept:r[2],section:r[3],pos:r[4],cat:r[8],hire:tmxNum(r[5]),end:tmxNum(r[6]),birth:tmxNum(r[7]),grade:r[9]}});
+  var setup={},daysOff={};var lvOver={},cmpOpen={};tmxSheetRows(wb,'Employee Setup','A2:K2000').forEach(function(r){var k=TMEngine.keyCode(r[0]);if(k){setup[k]=String(r[2]==null?'':r[2]).trim();daysOff[k]=r[4]==null?'':String(r[4]).trim();lvOver[k]={ent:tmxNum(r[8]),adj:tmxNum(r[9])};cmpOpen[k]=tmxNum(r[10])}});
+  var daily=tmxSheetRows(wb,'Daily Attendance','A2:Y200000').filter(function(r){return r[2]!=null&&r[2]!==''});
+  var overrides={};daily.forEach(function(d){if([d[20],d[21],d[22],d[23]].some(function(x){return x!=null&&String(x).trim()!==''})&&tmxNum(d[0])!=null)overrides[TMEngine.keyCode(d[2])+'|'+Math.round(Number(d[0]))+'|'+String(d[7]==null?'':d[7]).trim()]={shift:d[20],in:d[21],out:d[22],notes:d[23],name:d[3],wd:d[0]}});
+  return {file:file.name,mod:file.lastModified,at:new Date().toLocaleString('en-GB'),settings:S,shifts:shifts,types:types,raw:raw,employees:employees,setup:setup,daysOff:daysOff,daily:daily,overrides:overrides,extra:X,holidays:holidays,leaveTable:leaveTable,leaves:leaves,leaveRows:leaveRows,absExcel:absExcel,excExcel:excExcel,payPrev:payPrev,lvOver:lvOver,cmpOpen:cmpOpen}}
 function tmxInput(wbd,extraRaw){
   var S=wbd.settings;
   return {raw:extraRaw?wbd.raw.concat(extraRaw):wbd.raw,settings:{window:S.window,dupMin:S.dupMin,maxSession:S.maxSession,payStart:S.payStart,otMin:S.otMin,otRound:S.otRound,noOTGrades:String(S.noOT||'').split(',')},
@@ -14309,7 +14359,7 @@ function vTmx(){
   h+='<input type="file" id="tmxDev" accept=".xlsx,.xls,.csv,.txt" style="display:none">';
   if(TMX.err)h+='<div class="banner crit">'+esc(TMX.err)+'</div>';
   if(TMI.msg)h+='<div class="banner '+(TMI.msgType==='ok'?'ok':TMI.msgType==='warn'?'warn':'crit')+'">'+esc(TMI.msg).replace(/\n/g,'<br>')+'</div>';
-  if(!TMX.wb||!TMX.built){if(TMS&&TMS.active&&!TMX.busy)h+='<section class="card" style="margin:12px 0"><b>'+L('مفيش بيانات حضور متحمّلة في الصفحة','No attendance data is loaded in the page')+'</b><div style="margin:8px 0;font-size:13px">'+L('الحالة على السيرفر: ','Server status: ')+esc(TMS.diag||L('لسه ما اتسألش','not queried yet'))+(TMS.err?' \u00b7 '+esc(TMS.err):'')+'</div><button class="mini ebtn" data-act="tms-pull">'+L('تحديث من السيرفر','Refresh from the server')+'</button></section>';return h}
+  if(!TMX.wb||!TMX.built){if(TMS&&TMS.active&&!TMX.busy)h+='<section class="card" style="margin:12px 0"><b>'+L('مفيش بيانات حضور متحمّلة في الصفحة','No attendance data is loaded in the page')+'</b><div style="margin:8px 0;font-size:13px">'+L('الحالة على السيرفر: ','Server status: ')+esc(TMS.diag||L('لسه ما اتسألش','not queried yet'))+(TMS.err?' \u00b7 '+esc(TMS.err):'')+'</div><button class="mini ebtn" data-act="tms-pull">'+L('تحديث من السيرفر','Refresh from the server')+'</button> <button class="mini" data-act="tmx-recover">'+L('استرجاع من ملف Time Management (مرة واحدة)','Restore from the Time Management file (one time)')+'</button><input type="file" id="tmxRecIn" accept=".xlsx,.xlsm" style="display:none"></section>';return h}
   h+=tmxTabs();
   var B=TMX.built;
   if(TMX.tab==='board')h+=tmxBoard();
@@ -14589,6 +14639,11 @@ async function tmxClearRaw(){
   catch(e){TMX.wb.raw=keep;try{tmxBuild()}catch(_e){}TMX.err=String(e&&e.message||e)}
   render()}
 async function tmxPickedWb(){return tmxPickFile()}
+async function tmxRecover(file){
+  if(!file)return;
+  if(!confirm(L('هيتم قراءة ملف «'+file.name+'» ورفعه كبيانات الحضور على السيرفر، وده بيستبدل اللي هناك. تكمل؟','The file "'+file.name+'" will be read and saved as the attendance data on the server, replacing what is there. Continue?')))return;
+  TMX.err='';TMX.busy=L('جاري قراءة الملف وحساب Daily Attendance ...','Reading the file and building Daily Attendance ...');render();await new Promise(function(r){setTimeout(r,40)});
+  try{TMX.wb=await tmxLoadWorkbook(file);tmxBuild();TMX.dev=null;TMX.devRes=null;TMX.fromSnap=null;TMX.busy='';TMX.pen=null;tmxSyncSuiteLeaves();await tmxSaveSnapshot();await tmsPushNow(true)}catch(e){TMX.wb=null;TMX.built=null;TMX.busy='';TMX.err=String(e&&e.message||e)}render()}
 async function tmxPickedDev(file){TMX.err='';TMX.busy=L('جاري فحص ملف الجهاز ...','Checking the device file ...');render();await new Promise(function(r){setTimeout(r,40)});
   try{TMX.dev=await tmxLoadDevice(file);tmxDeviceCheck();TMX.tab='dev';TMX.busy=''}catch(e){TMX.busy='';TMX.err=String(e&&e.message||e)}render()}
 /* ---------- Export TM to PPT: the dashboard as shown (tiles with their state colour + the four charts), native charts ---------- */

@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zn",
+ "version": "Flex-HRMIS_221226zo",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zo": {
+   "title": "Restore attendance data from the file",
+   "items": [
+    "If the attendance data on the server is incomplete, the attendance page has a Restore from the Time Management file (one time) button that reads the file and saves it on the server."
+   ]
+  },
   "Flex-HRMIS_221226zn": {
    "title": "Empty attendance page diagnosis",
    "items": [
@@ -982,7 +988,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu ›  › تهيئة موظف جديد"
+   "where": "Menu ›  › New Employee Orientation"
   },
   "contracts": {
    "title": "Contracts",
