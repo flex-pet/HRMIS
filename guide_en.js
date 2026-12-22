@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226o",
+ "version": "Flex-HRMIS_221226p",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226p": {
+   "title": "Plant locked for central departments",
+   "items": [
+    "In \"Add a position\" in Manpower Planning, the plant field is locked to CORPORATE when you pick a central department and can no longer be changed by hand."
+   ]
+  },
   "Flex-HRMIS_221226o": {
    "title": "KPIs library from job descriptions",
    "items": [
@@ -655,7 +661,7 @@ window.FLEX_GUIDE_EN={
     ],
     [
      "p",
-     "It has filters (department, group, position) and an \"Update from the Workforce file\" button, \"+ Add position\", edit and delete row, defining the central departments and \"Write CORPORATE to the Workforce file\", and Excel export."
+     "It has filters (department, group, position) and an \"Update from the Workforce file\" button, \"+ Add position\" (the plant field locks to CORPORATE when you pick a central department), edit and delete row, defining the central departments and \"Write CORPORATE to the Workforce file\", and Excel export."
     ],
     [
      "note",
