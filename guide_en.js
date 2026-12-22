@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzo",
+ "version": "Flex-HRMIS_221226zzp",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzp": {
+   "title": "Employee portal: Performance management page",
+   "items": [
+    "A new, independent \"Performance management\" tab after \"My team\" in the portal for managers, with \"Performance indicators\", \"KPI readings\" and \"Competency ratings\" one under the other on one page.",
+    "The three tabs were removed from \"My team\"."
+   ]
+  },
   "Flex-HRMIS_221226zzo": {
    "title": "Data size indicators for the server",
    "items": [
@@ -3517,7 +3524,7 @@ window.FLEX_GUIDE_EN={
    "blocks": [
     [
      "p",
-     "In \"Team requests\": \"Team performance KPIs\" (choosing the KPIs, weights and targets) and \"Team KPI readings\" (entering results). To choose a position's KPIs, open it and tick 4 to 7 from the position indicators list; they go into \"Approved indicators\", where you set the weight and target (total 100) and send to HR. You can propose a new KPI that is not in the list and HR decides. Any change after approval goes back to HR."
+     "In \"Performance management\" (its own tab after \"My team\"): \"Team performance KPIs\" (choosing the KPIs, weights and targets) and \"Team KPI readings\" (entering results). To choose a position's KPIs, open it and tick 4 to 7 from the position indicators list; they go into \"Approved indicators\", where you set the weight and target (total 100) and send to HR. You can propose a new KPI that is not in the list and HR decides. Any change after approval goes back to HR."
     ],
     [
      "steps",
@@ -3530,7 +3537,7 @@ window.FLEX_GUIDE_EN={
     [
      "list",
      [
-      "The \"Competency ratings\" tab (next to \"KPI readings\"): choose the year, open a team member and rate each competency from 1 to 5 with a note, then save. A rating HR entered is locked for you, and an approved appraisal is locked for everyone.",
+      "The \"Competency ratings\" section (below \"KPI readings\" on the same Performance management page): choose the year, open a team member and rate each competency from 1 to 5 with a note, then save. A rating HR entered is locked for you, and an approved appraisal is locked for everyone.",
       "A period closed by HR (a quarter or the year) accepts no new readings.",
       "You enter readings for all levels under you in the structure (not only direct reports).",
       "A reading HR entered is locked for you; only HR can change it.",

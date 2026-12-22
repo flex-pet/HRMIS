@@ -2574,7 +2574,9 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     rqmy:   { ar: 'طلباتي', en: 'My requests', ico: 'mine', panes: ['new', 'mine'], subs: [
       { p: 'new', v: '', ar: 'طلب جديد', en: 'New request' }, { p: 'mine', v: '', ar: 'حالة طلباتي', en: 'My requests status' }] },
     rqteam: { ar: 'فريقي', en: 'My team', ico: 'staff', panes: ['staff', 'team'], subs: [
-      { p: 'staff', v: '', ar: 'بيانات فريقي', en: 'My team' }, { p: 'team', v: 'pending', ar: 'طلبات فريقي', en: 'Team requests' }, { p: 'team', v: 'done', ar: 'حالة طلبات فريقي', en: 'Team requests status' }, { p: 'team', v: 'kpp', ar: 'مؤشرات الأداء', en: 'Performance indicators' }, { p: 'team', v: 'krd', ar: 'قراءات المؤشرات', en: 'KPI readings' }, { p: 'team', v: 'cmp', ar: 'تقييم الكفاءات', en: 'Competency ratings' }, { p: 'team', v: 'deleg', ar: 'التفويض', en: 'Delegation' }] },
+      { p: 'staff', v: '', ar: 'بيانات فريقي', en: 'My team' }, { p: 'team', v: 'pending', ar: 'طلبات فريقي', en: 'Team requests' }, { p: 'team', v: 'done', ar: 'حالة طلبات فريقي', en: 'Team requests status' }, { p: 'team', v: 'deleg', ar: 'التفويض', en: 'Delegation' }] },
+    rqperf: { ar: 'إدارة الأداء', en: 'Performance management', ico: 'staff', panes: ['team'], subs: [
+      { p: 'team', v: 'perf', ar: 'إدارة الأداء', en: 'Performance management' }] },
     rqmgr:  { ar: 'طلبات الإدارة', en: 'Management requests', ico: 'mgr', panes: ['mgr'], subs: [
       { p: 'mgr', v: 'new', ar: 'طلب جديد', en: 'New request' }, { p: 'ros', v: '', ar: 'جدول المناوبات', en: 'Roster' }, { p: 'mgr', v: 'status', ar: 'حالة طلبات الإدارة', en: 'Management requests status' }] },
     rqhr:   { ar: 'موافقات HR', en: 'HR approvals', ico: 'hr', panes: ['hr', 'perm'], subs: [
@@ -2585,13 +2587,14 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function rqSubVisible(s) {
     var b = rqOldBtn(s.p); if (!b || b.classList.contains('hidden')) return false;
     if (s.p === 'ros') { var m = state.manager; return !!(m && m.isManager); }
+    if (s.v === 'perf') { var mp = state.manager; return !!(mp && (mp.isManager || mp.actingFor)); }
     if (s.v === 'kpp') { var mk = state.manager; return !!(mk && mk.isManager); }
     if (s.v === 'krd' || s.v === 'cmp') { var mr = state.manager; return !!(mr && (mr.isManager || mr.actingFor)); }
     if (s.v === 'deleg') { var md = state.manager; return !!(md && (md.canDelegate || md.actingFor)); }
     return true;
   }
   function rqFirst(g) { return RQ[g].subs.filter(rqSubVisible)[0] || null; }
-  function rqGroupOfPane(p) { var k = Object.keys(RQ); for (var i = 0; i < k.length; i++) if (RQ[k[i]].panes.indexOf(p) >= 0 && RQ[k[i]].subs.some(rqSubVisible) && !(rqOldBtn(p) || document.body).classList.contains('hidden')) return k[i]; return ''; }
+  function rqGroupOfPane(p) { if (p === 'team' && state.rqView && state.rqView.team === 'perf' && RQ.rqperf.subs.some(rqSubVisible)) return 'rqperf'; var k = Object.keys(RQ); for (var i = 0; i < k.length; i++) if (RQ[k[i]].panes.indexOf(p) >= 0 && RQ[k[i]].subs.some(rqSubVisible) && !(rqOldBtn(p) || document.body).classList.contains('hidden')) return k[i]; return ''; }
   (function () {
     var before = document.getElementById('loanTab') || rqOldBtn('salary');
     Object.keys(RQ).forEach(function (g) {
@@ -2625,7 +2628,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   }
   function rqTeamFilter() {
     var v = state.rqView.team, rows = {}, list = $('teamList'), shown = 0;
-    if (v === 'deleg' || v === 'kpp' || v === 'krd' || v === 'cmp') { var em0 = $('rqTeamEmpty'); if (em0) em0.innerHTML = ''; return; }
+    if (v === 'deleg' || v === 'kpp' || v === 'krd' || v === 'cmp' || v === 'perf') { var em0 = $('rqTeamEmpty'); if (em0) em0.innerHTML = ''; return; }
     (state.teamRows || []).forEach(function (r) { rows[r.ReqID] = r; });
     var reqs = list.querySelectorAll('.req[data-rid]');
     Array.prototype.forEach.call(reqs, function (el) {
@@ -2639,7 +2642,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var v = state.rqView[p];
     if (!state.viewCode && state.token) ssSet('flexpet_rqv', JSON.stringify(state.rqView));   /* a refresh returns to the same sub-tab, not to the first one */
     if (p === 'team') {
-      rqTeamFilter(); var dvw = v === 'deleg', rvw = v === 'krd', kvw = v === 'kpp', cvw = v === 'cmp'; $('cmpCard').classList.toggle('rq-off', !cvw); if (cvw && !CMP.loaded && !CMP.busy) cmpLoad(); rvw = rvw || cvw; $('delegCard').classList.toggle('rq-off', !dvw); $('kppCard').classList.toggle('rq-off', !kvw); $('krdCard').classList.toggle('rq-off', !rvw); kvw = kvw || rvw; if (rvw && !KRD.loaded && !KRD.busy) krdLoad(); var tp = document.querySelector('[data-pane="team"]'), tc = tp && tp.querySelector(':scope > .card'); if (tc) tc.classList.toggle('rq-off', dvw || kvw); $('mInboxCard').classList.toggle('rq-off', dvw || kvw); if (v === 'kpp' && !KPPS.loaded && !KPPS.busy) kppLoad();
+      rqTeamFilter(); var dvw = v === 'deleg', rvw = v === 'krd' || v === 'perf', kvw = v === 'kpp' || v === 'perf', cvw = v === 'cmp' || v === 'perf'; $('cmpCard').classList.toggle('rq-off', !cvw); if (cvw && !CMP.loaded && !CMP.busy) cmpLoad(); rvw = rvw || cvw; $('delegCard').classList.toggle('rq-off', !dvw); $('kppCard').classList.toggle('rq-off', !kvw); $('krdCard').classList.toggle('rq-off', !rvw); kvw = kvw || rvw; if (rvw && !KRD.loaded && !KRD.busy) krdLoad(); var tp = document.querySelector('[data-pane="team"]'), tc = tp && tp.querySelector(':scope > .card'); if (tc) tc.classList.toggle('rq-off', dvw || kvw); $('mInboxCard').classList.toggle('rq-off', dvw || kvw); if ((v === 'kpp' || v === 'perf') && !KPPS.loaded && !KPPS.busy) kppLoad();
       var th = $('teamH'); if (th) { var hl = v === 'pending' ? bi('طلبات الفريق', 'Team requests') : bi('حالة طلبات الفريق', 'Team requests status'); if (th.getAttribute('data-hl') !== hl) { th.setAttribute('data-hl', hl); th.innerHTML = hl.replace('<span class="bi">', '<span class="bi line">'); } }
     }
     if (p === 'mgr') {
