@@ -1356,7 +1356,7 @@ var DASHBOARD_PLANT='CP-01';
 try{var _dsp=localStorage.getItem('suite_dashboard_plant');if(_dsp&&(_dsp==='ALL'||mpPlantList(_dsp).length))DASHBOARD_PLANT=mpPlantSel(_dsp);else localStorage.setItem('suite_dashboard_plant','CP-01')}catch(_dspErr){}
 var SYSNAME={wfe:['القوى العاملة - الموظفين','Workforce - Employees'],wfr:['القوى العاملة - التوظيف','Workforce - Recruitment'],tm:['\u0627\u0644\u062d\u0636\u0648\u0631 \u0648\u0627\u0644\u0627\u0646\u0635\u0631\u0627\u0641','Time Management'],pms:['\u062a\u0642\u064a\u064a\u0645 \u0627\u0644\u0623\u062f\u0627\u0621','Performance Management'],wf:['\u0627\u0644\u0642\u0648\u0649 \u0627\u0644\u0639\u0627\u0645\u0644\u0629','Workforce Management'],pay:['\u0627\u0644\u0645\u0631\u062a\u0628\u0627\u062a','Payroll']};
 var SYSCOL={tm:'var(--tm)',pms:'var(--pms)',wf:'var(--wf)',pay:'var(--pay)',wfe:'var(--wf)',wfr:'var(--wf)'};
-var PAT={tm:/time[\s_\-]*management/i,wf:/workforce[\s_\-]*management/i,wfe:/workforce[\s_\-]*employees/i,wfr:/workforce[\s_\-]*recruitment/i,pay:/payroll/i};
+var PAT={tm:/time[\s_\-]*management/i,wf:/workforce[\s_\-]*management/i,wfe:/workforce[\s_\-]*employees/i,wfr:/workforce[\s_\-]*recruitment/i};
 /* Phone directory import: employee-code keyed; phone values are strings so leading zeroes stay intact. */
 var WF_PHONE_SEED={};
 /* ---------- Attendance model ---------- */
@@ -1392,10 +1392,10 @@ var PAY_ENGINE_HQ='';
 var PAY_SLIP_MONTH='';
 var PAY_ENGINE_DEFAULT_SETTINGS={month:'2026-10-01',source:'Defaults',days:30,otDiv:210,ot1:1,ot2:1,ot3:1,ot4:1,meal:1100,basicShare:.8,empRate:.11,erRate:.1875,insMin:2700,insMax:16700,exemption:20000,ssc:.0005,sickRate:.75,tolerance:.5,brackets:[[0,0,0],[40000,0,.1],[55000,1500,.15],[70000,3750,.2],[200000,29750,.225],[400000,74750,.25],[600000,128750,.25],[700000,156500,.25],[800000,185000,.25],[900000,215000,.25],[1200000,300000,.275]]};
 var PAY_ENGINE_MEM=null,PAY_ENGINE_ERR='',PAY_ENGINE_IDB_TRIED=false;
-var PAY_ENGINE_FILE_SEEN=0,PAY_ENGINE_BACKED=false;
+
 /* ---------- payroll data in the payroll file (shared by every device) ---------- */
 var PAY_FILE_KEY='pay';
-var payEngineSync_busy=false;
+
 /* Import ONE payroll month (the final monthly payroll workbook, e.g. "November-26 Final", or a History sheet) and merge it into the payroll history:
    that month's old rows are replaced, every other month stays. */
 var PAY_MON_NAMES={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
@@ -2701,7 +2701,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_221226z';
+var HRA_CODE_EXPECTED='Flex-HRMIS_221226zb';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z])$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -4449,7 +4449,7 @@ document.addEventListener('change',function(ev){
     return}
   ntApply(enEl,arEl,pr.side)},true);
 /* ---------- opening the program: System Files and CVs are restored automatically, and system files are re-read every minute ---------- */
-var HR_LM={},HR_PENDING=null,HR_BUSY=false,HR_BOOTED=false,HR_LAST_CHECK='',HR_FILE_KEYS=['tm','wf','wfe','wfr','pay'];
+var HR_LM={},HR_PENDING=null,HR_BUSY=false,HR_BOOTED=false,HR_LAST_CHECK='',HR_FILE_KEYS=['tm','wf','wfe','wfr'];
 /* the last data stays in the browser database too (the small local copy can be too small for it) */
 var HR_IDB_T=null;
 window.addEventListener('load',function(){setTimeout(async function(){await hrBootRestore()},900);setInterval(hrTick,30000)});
@@ -4599,7 +4599,7 @@ var HR_QUOTA_WARNED=false;
 var IDB={open:function(){return new Promise(function(res,rej){var r=indexedDB.open('suite_intel',1);r.onupgradeneeded=function(){r.result.createObjectStore('kv')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})},
   get:function(k){return this.open().then(function(db){return new Promise(function(res,rej){var q=db.transaction('kv').objectStore('kv').get(k);q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}})})},
   set:function(k,v){return this.open().then(function(db){return new Promise(function(res,rej){var tx=db.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);tx.oncomplete=function(){res()};tx.onerror=function(){rej(tx.error)}})})}};
-var JOBS={wf:[['Employees Log','Settings','Candidates Log','Recruitment Tracker','Manpower Plan'],buildWF,'wf'],tm:[TM_SHEETS,buildAtt,'att'],pay:[['Checks','Settings'],buildPay,'pay']};
+var JOBS={wf:[['Employees Log','Settings','Candidates Log','Recruitment Tracker','Manpower Plan'],buildWF,'wf'],tm:[TM_SHEETS,buildAtt,'att']};
 /* V206: local data kept outside the model. Secrets (access hash, sync token), the device id and edit lock are deliberately left out. */
 var HR_BK_LS=/^(flexpet_(candidate_|payroll_engine_)|suite_(hr_|capa_|payclose_|unified_|exit_|contract_log|emp_refresh_log|emp_write_log|mp_edit_log|newemp_log|rec_log|setup_log|tmsettings_log|tmx_build_log|tmx_leave_log|train_log|dashboard_plant|req_reviewer))/;
 /* V100 navigation history: page-level Back/Forward without browser history. */
@@ -4971,6 +4971,8 @@ document.addEventListener('click',function(ev){
   else if(a==='payengine-month'){payMonthImportClick()}
   else if(a==='payengine-add'){payEngineAddEmployee()}
   else if(a==='payengine-save'){payEngineSaveSelected()}
+  else if(a==='paysrv-pull'){PAY_SRV.pulled=false;var _x=payEngineLoad();_x.unsynced=false;_x.srvAt='';payEngineSave(_x,{noserver:true});PAY_SRV.state='';render()}
+  else if(a==='paysrv-force'){paySrvPushNow(true)}
   else if(a==='payengine-calc'){var px=payEngineLoad();px.lastCalculatedAt=new Date().toISOString();if(payEngineSave(px)){alert(L('تمت إعادة حساب الرواتب باستخدام البيانات الحالية.','Payroll recalculated using current inputs.'));render()}}
   else if(a==='payengine-export'){payEngineExport()}
   else if(a==='payreview-apply'){var pf=document.getElementById('pr_from'),pt=document.getElementById('pr_to'),f=D(pf&&pf.value),t=D(pt&&pt.value);if(f==null||t==null||f>t){alert(L('أدخل فترة صحيحة.','Enter a valid date range.'));return}STATE.payReviewFrom=f;STATE.payReviewTo=t;STATE.view='payreview';render()}
@@ -5458,7 +5460,26 @@ function ymd(day){var d=new Date(day*MS);return d.getUTCFullYear()+'-'+('0'+(d.g
 function nrm(s){return String(s==null?'':s).replace(/\s+/g,' ').trim().toLowerCase()}
 function val(id){var e=document.getElementById(id);return e?String(e.value).trim():''}
 function setv(id,v){var e=document.getElementById(id);if(e&&v!=null&&v!=='')e.value=v}
-function mdl(){return STATE.model||{}}
+function mdl(){var m=STATE.model||{};try{m.pay=payChecksModel()}catch(e){}return m}
+/* payroll checks computed from the payroll engine data (replaces the Checks sheet of the payroll file) */
+var PAY_CHK_MEMO=null,PAY_VER=0;
+function payChecksModel(){
+  var key=PAY_VER;if(PAY_CHK_MEMO&&PAY_CHK_MEMO.k===key)return PAY_CHK_MEMO.v;
+  var x=payEngineLoad();
+  var emps=x.employees||[],o={ok:true,result:'',items:[],all:[],month:String(x.settings&&x.settings.month||'').slice(0,7),hasCheckResults:true};
+  if(!emps.length){o.result=L('مفيش بيانات مرتبات لسه. استورد الملف مرة واحدة أو ضيف موظفين.','No payroll data yet. Import the file once or add employees.');PAY_CHK_MEMO={k:key,v:o};return o}
+  var inc=emps.filter(function(e){return String(e.include||'Yes').toLowerCase()!=='no'}),add=function(t,n,st,todo){var it={title:t,count:n,status:n?st:'OK',todo:n?todo:''};o.all.push(it);if(n&&(st==='CHECK'||st==='INFO'))o.items.push(it)};
+  var bank=inc.filter(function(e){return !/CASH/i.test(String(e.paymentMode||'By Bank'))}),seen={},dup=0;emps.forEach(function(e){var c=String(e.code||'').trim();if(seen[c])dup++;seen[c]=1});
+  var soon=Date.now()+30*864e5;
+  add('Employees paid by bank without an account number',bank.filter(function(e){return !String(e.accountNumber||'').trim()}).length,'CHECK','Add the account number in the employee payroll data.');
+  add('Included employees without a net salary',inc.filter(function(e){return !(Number(e.netSalary)>0)}).length,'CHECK','Set the net salary or exclude the employee.');
+  add('Included employees without days worked this month',inc.filter(function(e){var d=e.inputs&&e.inputs.daysWorked;return d===''||d==null}).length,'CHECK','Enter the days worked in the monthly inputs.');
+  add('Duplicate employee codes',dup,'CHECK','Remove or correct the duplicated codes.');
+  add('Employees with an unrecognised payment mode',inc.filter(function(e){return !/^(by bank|cash)$/i.test(String(e.paymentMode||'By Bank').trim())}).length,'CHECK','Use By Bank or Cash.');
+  add('Employees leaving within 30 days',inc.filter(function(e){var t=e.serviceEndDate?new Date(e.serviceEndDate).getTime():0;return t&&t>=Date.now()-864e5&&t<=soon}).length,'INFO','Review the final settlement.');
+  add('Excluded employees (include = No)',emps.length-inc.length,'INFO','For information.');
+  var bad=o.all.filter(function(i){return i.status==='CHECK'}).length;o.result=bad?'Review required: '+bad+' check(s)':'All checks passed';
+  PAY_CHK_MEMO={k:key,v:o};return o}
 function fg(items){return '<div class="fg">'+items.map(function(x){var v=x[1];return '<div><span>'+esc(x[0])+'</span><b>'+((v===''||v==null)?'\u2014':esc(v))+'</b></div>'}).join('')+'</div>'}
 function openBtn(code){return '<button class="dbl-hidden mini ebtn" data-act="emp-open" data-code="'+esc(code)+'">'+L('فتح','Open')+'</button>'}
 function uniq(a){var o={},r=[];a.forEach(function(x){if(x&&!o[x]){o[x]=1;r.push(x)}});return r.sort()}
@@ -8803,7 +8824,7 @@ function save(){syncDirty();if(STATE.model)STATE.model=flexCapModelRows(STATE.mo
 async function loadFiles(list){
   if(typeof recEditInvalidateLists==='function')recEditInvalidateLists();
   var det=detect(list);var M={v:2,at:Date.now(),files:{},wf:null,att:null,pay:null,pms:null};if(det.wfe&&det.wfr){await loadSplitWF(det,M);det.wf=null}else{if(det.wf&&!det.wfe&&!det.wfr)wfSingleCleanup(M);if(det.wfe)det.wf=det.wfe}
-  var jobs=[['wf',['Employees Log','Settings','Candidates Log','Recruitment Tracker','Manpower Plan'],buildWF,'wf'],['tm',TM_SHEETS,buildAtt,'att'],['pay',['Checks','Settings'],buildPay,'pay']];
+  var jobs=[['wf',['Employees Log','Settings','Candidates Log','Recruitment Tracker','Manpower Plan'],buildWF,'wf'],['tm',TM_SHEETS,buildAtt,'att']];
   if(!det.wf&&!det.wfr&&!det.tm&&!det.pay){alert(L('\u0644\u0645 \u0623\u062c\u062f \u0645\u0644\u0641\u0627\u062a \u0627\u0644\u0623\u0646\u0638\u0645\u0629 (\u0627\u0644\u0627\u0633\u0645 \u064a\u062c\u0628 \u0623\u0646 \u064a\u062d\u062a\u0648\u064a \u0639\u0644\u0649 Time Management \u0623\u0648 Workforce Management \u0623\u0648 Payroll).','No system files found (the name must contain Time Management, Workforce Management or Payroll).'));return}
   for(var i=0;i<jobs.length;i++){var j=jobs[i],f=det[j[0]];if(!f)continue;
     await busy(L('\u062c\u0627\u0631\u064a \u0642\u0631\u0627\u0621\u0629 ','Reading ')+f.name+' \u2026');
@@ -16512,9 +16533,9 @@ function buildPay(R){
   if(!o.result&&!o.all.length)o.result='Payroll workbook loaded, but no check results were found in the Checks sheet.';
   return o;
 }
-function payEngineRestoreIdb(){if(PAY_ENGINE_IDB_TRIED||!window.indexedDB)return;PAY_ENGINE_IDB_TRIED=true;IDB.get('pay_engine_v1').then(function(x){if(x&&Array.isArray(x.employees)&&!PAY_ENGINE_MEM){PAY_ENGINE_MEM=x;PAY_ALL_MEMO=null;try{render()}catch(e){}}}).catch(function(){})}
+function payEngineRestoreIdb(){if(PAY_ENGINE_IDB_TRIED||!window.indexedDB)return;PAY_ENGINE_IDB_TRIED=true;IDB.get('pay_engine_v1').then(function(x){if(x&&Array.isArray(x.employees)&&!PAY_ENGINE_MEM){PAY_ENGINE_MEM=x;PAY_ALL_MEMO=null;PAY_VER++;try{render()}catch(e){}}}).catch(function(){})}
 function payEngineLoad(){try{var x=JSON.parse(localStorage.getItem(PAY_ENGINE_KEY)||'null');if(x&&Array.isArray(x.employees))return x}catch(e){}if(PAY_ENGINE_MEM)return PAY_ENGINE_MEM;payEngineRestoreIdb();return {employees:[],settings:JSON.parse(JSON.stringify(PAY_ENGINE_DEFAULT_SETTINGS)),importedAt:'',sourceFile:'',lastCalculatedAt:''}}
-function payEngineSave(x,opts){PAY_ALL_MEMO=null;try{try{localStorage.setItem(PAY_ENGINE_KEY,JSON.stringify(x));PAY_ENGINE_MEM=null}catch(qe){PAY_ENGINE_MEM=x;try{localStorage.removeItem(PAY_ENGINE_KEY)}catch(e2){}}try{IDB.set('pay_engine_v1',x).catch(function(){})}catch(e3){}if(!(opts&&opts.nofile))payEngineWriteFile(x).catch(function(err){alert(L('تعذر الكتابة في ملف الرواتب: ','Could not write to the payroll file: ')+(err&&err.message||err))});return true}catch(e){alert(L('تعذر الحفظ المحلي. قلل حجم البيانات أو صدّر نسخة احتياطية.','Could not save locally. Reduce data size or export a backup.'));return false}}
+function payEngineSave(x,opts){PAY_ALL_MEMO=null;PAY_VER++;if(!(opts&&opts.noserver))x.unsynced=true;try{try{localStorage.setItem(PAY_ENGINE_KEY,JSON.stringify(x));PAY_ENGINE_MEM=null}catch(qe){PAY_ENGINE_MEM=x;try{localStorage.removeItem(PAY_ENGINE_KEY)}catch(e2){}}try{IDB.set('pay_engine_v1',x).catch(function(){})}catch(e3){}if(!(opts&&opts.noserver))paySrvPush();return true}catch(e){alert(L('تعذر الحفظ المحلي. قلل حجم البيانات أو صدّر نسخة احتياطية.','Could not save locally. Reduce data size or export a backup.'));return false}}
 function payEngineNum(v,d){if(v==null||String(v).trim()==='')return d==null?0:d;var n=Number(v);return Number.isFinite(n)?n:(d==null?0:d)}
 /* V273: same as the sheet's ROUND(): 15 significant digits first, then half away from zero (1401.4999999999998 -> 1402) */
 function payEngineRound(v,dp){var n=Number(v);if(!isFinite(n))return 0;var f=Math.pow(10,dp||0),x=Number((n*f).toPrecision(15));return (x<0?-Math.round(-x):Math.round(x))/f}
@@ -18125,64 +18146,35 @@ function payEngineCalculateOne(e,s){
 function payEngineAll(){if(PAY_ALL_MEMO&&Date.now()-PAY_ALL_MEMO.t<2500)return PAY_ALL_MEMO.v;var v=payEngineAll0();PAY_ALL_MEMO={t:Date.now(),v:v};return v}
 function payEngineAll0(){var x=payEngineLoad(),s=x.settings||PAY_ENGINE_DEFAULT_SETTINGS;return x.employees.filter(function(e){return String(e.include||'Yes').toLowerCase()!=='no'&&String(e.code||'').trim()!==''}).map(function(e){return payEngineCalculateOne(e,s)})}
 function payEngineDefaultEmployee(){return {code:'',name:'',department:'',section:'',position:'',paymentMode:'By Bank',netSalary:0,conveyance:0,hra:0,uniform:0,profitAdvance:0,meal:'',include:'Yes',customerId:'',accountNumber:'',inputs:{daysWorked:'',conveyanceDays:'',sickLeaveDays:0,otNormal:0,otRest:0,otVacation:0,otOther:0,sickAmount:0,rewards:0,penalty:0,leaveEncashment:0,leavePrevious:0,bonusAdj:0,medicalWife:0,medicalChildren:0,medicalPersonal:0,medicalEmployer:0,advanceDeduction:0,otherDeductions:0,profitAdvanceDeduction:0}}}
-async function payEngineFileHandle(){var h=STATE.fh&&STATE.fh.pay;if(!h){try{h=await IDB.get('f_pay')}catch(e){h=null}}return h||null}
 function payEngineCellIdx(col){var n=0;for(var i=0;i<col.length;i++)n=n*26+(col.charCodeAt(i)-64);return n}
 function payEngineCellXml(ref,val){if(val===''||val==null)return '';if(typeof val==='number'&&isFinite(val))return '<c r="'+ref+'"><v>'+val+'</v></c>';return '<c r="'+ref+'" t="inlineStr"><is><t xml:space="preserve">'+esc(String(val))+'</t></is></c>'}
 /* set one cell in a sheet XML: replaces it, or inserts it in column order (creating the row when needed) */
-function payEngineSetCell(xml,col,row,val){
-  var ref=col+row,newc=payEngineCellXml(ref,val),ci=payEngineCellIdx(col);
-  var cre=new RegExp('<c r="'+ref+'"[^>]*?(?:/>|>[\\s\\S]*?</c>)');
-  if(cre.test(xml))return xml.replace(cre,function(){return newc});
-  var rre=new RegExp('<row r="'+row+'"([^>]*?)(?:/>|>([\\s\\S]*?)</row>)');var rm=rre.exec(xml);
-  if(rm){var inner=rm[2]||'',pos=inner.length,cm,cr=/<c r="([A-Z]+)\d+"[^>]*?(?:\/>|>[\s\S]*?<\/c>)/g;
-    while((cm=cr.exec(inner))){if(payEngineCellIdx(cm[1])>ci){pos=cm.index;break}}
-    var ninner=inner.slice(0,pos)+newc+inner.slice(pos);
-    return xml.slice(0,rm.index)+'<row r="'+row+'"'+rm[1]+'>'+ninner+'</row>'+xml.slice(rm.index+rm[0].length)}
-  var rowXml='<row r="'+row+'">'+newc+'</row>';var sd=xml.indexOf('</sheetData>');
-  var nxt=new RegExp('<row r="(\d+)"').exec(xml.slice(xml.indexOf('<sheetData'))),at=-1,rr=/<row r="(\d+)"/g,mm;
-  while((mm=rr.exec(xml))){if(+mm[1]>row){at=mm.index;break}}
-  if(at<0||at>sd)at=sd;
-  return xml.slice(0,at)+rowXml+xml.slice(at)}
-function payEngineSheetMap(sst,xml){var map={},rr=/<c r="([A-Z]+)(\d+)"([^>]*?)>([\s\S]*?)<\/c>/g,m;while((m=rr.exec(xml))){if(m[1]!=='B')continue;var v=(m[4].match(/<v>([^<]*)<\/v>/)||[])[1];var val=/t="s"/.test(m[3])&&v!=null?sst[+v]:(m[4].match(/<t[^>]*>([^<]*)<\/t>/)||[])[1]||v;if(val!=null)map[String(val).trim()]=+m[2]}return map}
-async function payEngineWriteFile(x){
-  var h=await payEngineFileHandle();if(!h)return false;
-  var f=await h.getFile(),bytes=new Uint8Array(await f.arrayBuffer());
-  var zip=await JSZip.loadAsync(bytes);
-  var wbx=await zip.file('xl/workbook.xml').async('string'),rels=await zip.file('xl/_rels/workbook.xml.rels').async('string');
-  var sst=[];if(zip.file('xl/sharedStrings.xml')){var sx=await zip.file('xl/sharedStrings.xml').async('string');sst=(sx.match(/<si>[\s\S]*?<\/si>/g)||[]).map(function(si){return (si.match(/<t[^>]*>([\s\S]*?)<\/t>/g)||[]).map(function(t){return t.replace(/<[^>]+>/g,'')}).join('')})}
-  async function part(nm){var rid=(wbx.match(new RegExp('<sheet [^>]*name="'+nm+'"[^>]*r:id="([^"]+)"'))||[])[1];if(!rid)throw new Error('Missing worksheet: '+nm);var t=(rels.match(new RegExp('Id="'+rid+'"[^>]*Target="([^"]+)"'))||rels.match(new RegExp('Target="([^"]+)"[^>]*Id="'+rid+'"'))||[])[1];var p=t.replace(/^\//,'');return p.indexOf('xl/')===0?p:'xl/'+p}
-  var set=x.settings||{},ser=function(iso){return iso?ctIsoToSerial(iso):''};
-  // rules (Settings sheet)
-  var sp=await part('Settings'),sxml=await zip.file(sp).async('string');
-  sxml=payEngineSetCell(sxml,'B',5,ser(set.month));sxml=payEngineSetCell(sxml,'B',7,set.source||'');
-  [[10,'days'],[11,'otDiv'],[12,'ot1'],[13,'ot2'],[14,'ot3'],[15,'ot4'],[16,'meal'],[17,'basicShare'],[19,'empRate'],[20,'erRate'],[21,'insMin'],[22,'insMax'],[24,'exemption'],[25,'ssc'],[26,'sickRate'],[27,'tolerance']].forEach(function(r){sxml=payEngineSetCell(sxml,'B',r[0],set[r[1]]==null?'':set[r[1]])});
-  (set.brackets||[]).forEach(function(b,i){var row=31+i;sxml=payEngineSetCell(sxml,'A',row,b[0]);sxml=payEngineSetCell(sxml,'B',row,b[1]);sxml=payEngineSetCell(sxml,'C',row,b[2])});
-  zip.file(sp,sxml,{createFolders:false});
-  // employees values (Employees sheet) and monthly inputs (Inputs sheet), matched by code in column B
-  var ep=await part('Employees'),exml=await zip.file(ep).async('string');
-  var emap=payEngineSheetMap(sst,exml),enext=Object.keys(emap).length?Math.max.apply(null,Object.keys(emap).map(function(k){return emap[k]})):5;
-  var ip=await part('Inputs'),ixml=await zip.file(ip).async('string');
-  var imap=payEngineSheetMap(sst,ixml),inext=Object.keys(imap).length?Math.max.apply(null,Object.keys(imap).map(function(k){return imap[k]})):5;
-  (x.employees||[]).forEach(function(e){
-    var r=emap[e.code];if(!r){r=++enext;emap[e.code]=r}
-    var er=[['B',e.code],['C',e.name],['F',e.department],['G',e.section],['H',e.position],['I',e.paymentMode],['J',e.netSalary],['K',e.conveyance],['L',e.hra],['M',e.uniform],['N',e.profitAdvance],['O',e.include],['P',e.meal],['Q',e.customerId],['R',e.accountNumber],['S',ser(e.serviceEndDate)],['T',e.jobGrade]];
-    er.forEach(function(c){exml=payEngineSetCell(exml,c[0],r,c[1]==null?'':c[1])});
-    var ir=imap[e.code];if(!ir){ir=++inext;imap[e.code]=ir}
-    var inp=e.inputs||{},ic=[['B',e.code],['D',inp.daysWorked],['E',inp.conveyanceDays],['F',inp.sickLeaveDays],['G',inp.otNormal],['H',inp.otRest],['I',inp.otVacation],['J',inp.otOther],['K',inp.sickAmount],['L',inp.rewards],['M',inp.penalty],['N',inp.leaveEncashment],['O',inp.leavePrevious],['P',inp.bonusAdj],['Q',inp.medicalWife],['R',inp.medicalChildren],['S',inp.medicalPersonal],['T',inp.medicalEmployer],['U',inp.advanceDeduction],['V',inp.otherDeductions],['W',inp.profitAdvanceDeduction]];
-    ic.forEach(function(c){ixml=payEngineSetCell(ixml,c[0],ir,c[1]==null?'':c[1])});
-  });
-  zip.file(ep,exml,{createFolders:false});zip.file(ip,ixml,{createFolders:false});
-  /* V273: the page changed inputs only; make Excel recalculate the sheets when it opens the file */
-  if(/<calcPr\b/.test(wbx)&&!/fullCalcOnLoad/.test(wbx))zip.file('xl/workbook.xml',wbx.replace(/<calcPr\b/,'<calcPr fullCalcOnLoad="1"'));
-  var out=await zip.generateAsync({type:'uint8array',compression:'DEFLATE'});
-  // keep the previous version beside it, then write
-  if(!PAY_ENGINE_BACKED){var dir=await mpeGetDir(false);var bak=f.name.replace(/(\.[^.]+)$/,'.bak-'+new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')+'$1');var bh=await dir.getFileHandle(bak,{create:true}),bw=await bh.createWritable();await bw.write(bytes);await bw.close();PAY_ENGINE_BACKED=true}
-  var wr=await h.createWritable();await wr.write(await dataOnlyFinalize(out));await wr.close();
-  PAY_ENGINE_FILE_SEEN=(await h.getFile()).lastModified;return true}
-/* when the page opens the payroll page, take the newer values from the payroll file (once per change) */
-async function payEngineSyncFromFile(){
-  try{var h=await payEngineFileHandle();if(!h)return;var f=await h.getFile();if(f.lastModified===PAY_ENGINE_FILE_SEEN)return;
-    if(payEngineSync_busy)return;payEngineSync_busy=true;try{PAY_ENGINE_FILE_SEEN=f.lastModified;await payEngineImportFile(f,{silent:true});render()}finally{payEngineSync_busy=false}}catch(e){}}
+/* ---- payroll data lives on the server (sheet PayState); the browser keeps a cache ---- */
+var PAY_SRV={busy:false,t:null,at:'',state:'',err:'',pulled:false};
+function paySrvPush(){clearTimeout(PAY_SRV.t);PAY_SRV.state='pending';PAY_SRV.t=setTimeout(paySrvPushNow,1200)}
+function paySrvPushNow(force){
+  if(!HRA.token){PAY_SRV.state='offline';return}
+  if(PAY_SRV.busy){paySrvPush();return}
+  var x=payEngineLoad();if(!x.employees.length)return;PAY_SRV.busy=true;PAY_SRV.state='saving';
+  var snap=JSON.stringify(x);
+  hraCall('payStateSave',{request:{data:snap,base:PAY_SRV.at||x.srvAt||'',force:force===true}}).then(function(j){
+    if(j&&j.conflict){PAY_SRV.state='conflict';PAY_SRV.at=j.updatedAt||PAY_SRV.at;return}
+    var y=payEngineLoad();if(JSON.stringify(y)===snap){y.unsynced=false}y.srvAt=j.updatedAt;PAY_SRV.at=j.updatedAt;PAY_SRV.state='ok';PAY_SRV.err='';payEngineSave(y,{noserver:true});
+    if(y.unsynced)paySrvPush()
+  }).catch(function(e){PAY_SRV.state='error';PAY_SRV.err=(e&&e.message)||String(e)}).then(function(){PAY_SRV.busy=false;try{render()}catch(_e){}})}
+function paySrvSync(){
+  if(!HRA.token||PAY_SRV.pulled||PAY_SRV.busy)return;PAY_SRV.pulled=true;var x=payEngineLoad();
+  hraCall('payStateGet',{request:{since:x.srvAt||''}}).then(function(j){
+    if(!j||j.same){PAY_SRV.state=x.unsynced?'pending':'ok';if(x.unsynced)paySrvPush();return}
+    if(j.empty){if(x.employees.length)paySrvPushNow(true);return}
+    if(x.unsynced&&x.employees.length){PAY_SRV.state='conflict';PAY_SRV.at=j.updatedAt;return}
+    var d=JSON.parse(j.data);d.srvAt=j.updatedAt;d.unsynced=false;PAY_SRV.at=j.updatedAt;PAY_SRV.state='ok';payEngineSave(d,{noserver:true});render()
+  }).catch(function(e){PAY_SRV.pulled=false;PAY_SRV.state='error';PAY_SRV.err=(e&&e.message)||String(e)})}
+function paySrvBanner(){
+  var st=PAY_SRV.state;if(!HRA.token)return '<div class="note">'+L('سجّل الدخول في «طلبات HR» عشان بيانات المرتبات تتحفظ وتتقرا من السيرفر.','Sign in to the HR service so payroll data is saved to and read from the server.')+'</div>';
+  if(st==='conflict')return '<div class="card" style="border-inline-start:4px solid #B71C1C;padding:10px 14px;margin:10px 0"><b>'+L('تعارض: فيه نسخة أحدث على السيرفر','Conflict: a newer copy is on the server')+'</b><div style="margin:6px 0">'+L('اختار نسخة السيرفر (هتضيع تعديلاتك المحلية اللي لسه ما اتبعتتش) أو ارفع نسختك فوق السيرفر.','Use the server copy (your unsent local changes are lost) or overwrite the server with yours.')+'</div><button class="btn" data-act="paysrv-pull">'+L('استخدم نسخة السيرفر','Use the server copy')+'</button> <button class="btn secondary" data-act="paysrv-force">'+L('ارفع نسختي','Overwrite with mine')+'</button></div>';
+  var m={ok:['#1B5E20',L('محفوظة على السيرفر','Saved on the server')],saving:['#8A5A00',L('جاري الحفظ…','Saving…')],pending:['#8A5A00',L('تعديلات في الانتظار للحفظ…','Changes waiting to save…')],error:['#B71C1C',L('تعذر الحفظ على السيرفر: ','Could not save to the server: ')+(PAY_SRV.err||'')]}[st];
+  return m?'<div style="font-size:12px;color:'+m[0]+';margin:4px 0">'+esc(m[1])+'</div>':''}
 function payMonthImportClick(){var f=document.getElementById('payEngineFile');if(!f){alert('File picker not found');return}f.accept='.xlsx,.xlsm,.xls';f.multiple=false;f.onchange=function(){var file=f.files&&f.files[0];f.value='';if(file)payMonthImportFile(file)};f.click()}
 function payMonthParse(wb,fileName){
   var N=function(v){var n=Number(v);return Number.isFinite(n)?n:0},R=function(v){return Math.round(N(v)*100)/100},nm=function(v){return String(v==null?'':v).replace(/\s+/g,' ').trim().toLowerCase()};
@@ -18217,7 +18209,7 @@ async function payMonthImportFile(file){
     if(!confirm(msg))return;
     x.history=old.filter(function(h){return !months[h[1]]}).concat(rows);
     x.monthImports=x.monthImports||{};ml.forEach(function(m){x.monthImports[m]={file:file.name,at:new Date().toISOString(),rows:rows.length}});
-    if(!payEngineSave(x,{nofile:true}))return;
+    if(!payEngineSave(x))return;
     var all={};x.history.forEach(function(h){all[h[1]]=1});
     alert(L('اتحفظ. الشهور المحفوظة دلوقتي: ','Saved. Months now kept: ')+Object.keys(all).sort().join(', ')+'\n'+L('اعمل «رفع بيانات البوابة» عشان الموظفين يشوفوا القسائم.','Run "Push portal data" so employees see the payslips.'));
     try{render()}catch(_r){}
@@ -18233,9 +18225,9 @@ function payEngineSelected(){var x=payEngineLoad();return x.employees.filter(fun
 function payEngineSaveSelected(){var x=payEngineLoad(),e=payEngineSelected();if(!e){alert(L('استورد ملف الرواتب أولًا.','Import a payroll workbook first.'));return}function val(id){var n=document.getElementById('pe_'+id);return n?n.value:''}var ids=['code','name','department','section','position','paymentMode','netSalary','conveyance','hra','uniform','profitAdvance','meal','include','customerId','accountNumber','daysWorked','conveyanceDays','sickLeaveDays','otNormal','otRest','otVacation','otOther','sickAmount','rewards','penalty','leaveEncashment','leavePrevious','bonusAdj','medicalWife','medicalChildren','medicalPersonal','medicalEmployer','advanceDeduction','otherDeductions','profitAdvanceDeduction'];var previousCode=e.code;ids.forEach(function(id){var v=val(id);if(['code','name','department','section','position','paymentMode','include','customerId','accountNumber'].includes(id))e[id]=v;else if(id==='meal')e.meal=v===''?'':payEngineNum(v);else if(['netSalary','conveyance','hra','uniform','profitAdvance'].includes(id))e[id]=payEngineNum(v);else e.inputs[id]=v===''?'':payEngineNum(v)});if(!String(e.code||'').trim()){alert(L('كود الموظف مطلوب.','Employee code is required.'));e.code=previousCode;return}if(x.employees.some(function(z){return z!==e&&String(z.code)===String(e.code)})){alert(L('كود الموظف مستخدم بالفعل.','Employee code already exists.'));e.code=previousCode;return}PAY_ENGINE_SELECTED=e.code;var sv={month:val('set_month'),source:val('set_source'),days:payEngineNum(val('set_days'),30),otDiv:payEngineNum(val('set_otDiv'),210),ot1:payEngineNum(val('set_ot1'),1),ot2:payEngineNum(val('set_ot2'),1),ot3:payEngineNum(val('set_ot3'),1),ot4:payEngineNum(val('set_ot4'),1),meal:payEngineNum(val('set_meal'),1100),basicShare:payEngineNum(val('set_basicShare'),.8),empRate:payEngineNum(val('set_empRate'),.11),erRate:payEngineNum(val('set_erRate'),.1875),insMin:payEngineNum(val('set_insMin'),2700),insMax:payEngineNum(val('set_insMax'),16700),exemption:payEngineNum(val('set_exemption'),20000),ssc:payEngineNum(val('set_ssc'),.0005),sickRate:payEngineNum(val('set_sickRate'),.75),tolerance:payEngineNum(val('set_tolerance'),.5),brackets:x.settings.brackets||PAY_ENGINE_DEFAULT_SETTINGS.brackets};var monthVal=val('set_month');sv.month=monthVal?(monthVal.length===7?monthVal+'-01':monthVal):(x.settings.month||PAY_ENGINE_DEFAULT_SETTINGS.month);x.settings=sv;x.lastCalculatedAt=new Date().toISOString();if(payEngineSave(x)){alert(L('تم حفظ بيانات الموظف وإعدادات الحساب.','Employee data and calculation settings saved.'));render()}}
 function payEngineAddEmployee(){var x=payEngineLoad();if(!x.employees.length){alert(L('استورد ملف الرواتب أولًا.','Import a payroll workbook first.'));return}var e=payEngineDefaultEmployee();e.code='NEW-'+Date.now().toString().slice(-6);x.employees.push(e);if(payEngineSave(x)){PAY_ENGINE_SELECTED=e.code;render()}}
 function payEngineExport(){var x=payEngineLoad(),rows=payEngineAll().filter(function(r){return PAY_ENGINE_PLANT==='ALL'||mpPlantIsCode(r.code,PAY_ENGINE_PLANT)});if(!rows.length){alert(L('لا توجد بيانات لحسابها. استورد ملف الرواتب أولًا.','No payroll data to calculate. Import the workbook first.'));return}if(typeof XLSX==='undefined'){alert(L('مكتبة Excel غير متاحة.','Excel library unavailable.'));return}var wb=XLSX.utils.book_new();var data=[['Emp Code','Name','Department','Payment Mode','Days Worked','Target Net','Gross Salary','Gross-up','Employee Social Insurance','Employer Social Insurance','Income Tax','SSC Provision','Insured Salary','Taxable Salary','Annual Taxable','Net Salary','Advance Deduction','Other Deductions','Loan Instalment','Alimony','Court / Debt Deductions','Medical Wife','Medical Children','Salary Payable','Profit-share Advance','Net Advance','Total Paid','By Bank','By Cash','CTC','Net vs Target','Check']];rows.forEach(function(r){data.push([r.code,r.name,r.department,r.paymentMode,r.daysWorked,r.target,r.gross,r.grossUp,r.empSI,r.erSI,r.tax,r.ssc,r.insured,r.taxable,r.annualTaxable,r.net,r.advanceDed,r.otherDed,r.loanDed||0,r.alimonyDed||0,r.garnDebtDed||0,r.medicalWife,r.medicalChildren,r.salaryPayable,r.profitAdvance,r.netAdvance,r.totalPaid,r.bank,r.cash,r.ctc,r.check,r.ok?'OK':'CHECK'])});XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(data),'Payroll Register');var summary=[['Metric','EGP / Count'],['Employees',rows.length],['Target Net',rows.reduce((a,r)=>a+r.target,0)],['Gross Salary',rows.reduce((a,r)=>a+r.gross,0)],['Gross-up',rows.reduce((a,r)=>a+r.grossUp,0)],['Income Tax',rows.reduce((a,r)=>a+r.tax,0)],['Employee Social Insurance',rows.reduce((a,r)=>a+r.empSI,0)],['Employer Social Insurance',rows.reduce((a,r)=>a+r.erSI,0)],['SSC Provision',rows.reduce((a,r)=>a+r.ssc,0)],['Total Paid',rows.reduce((a,r)=>a+r.totalPaid,0)],['Bank',rows.reduce((a,r)=>a+r.bank,0)],['Cash',rows.reduce((a,r)=>a+r.cash,0)],['Checks outside tolerance',rows.filter(r=>!r.ok).length]];XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(summary),'Summary');var byDept={};rows.forEach(function(r){var d=r.department||'Unassigned';if(!byDept[d])byDept[d]={department:d,count:0,target:0,gross:0,tax:0,empSI:0,erSI:0,paid:0,ctc:0};var q=byDept[d];q.count++;q.target+=r.target;q.gross+=r.gross;q.tax+=r.tax;q.empSI+=r.empSI;q.erSI+=r.erSI;q.paid+=r.totalPaid;q.ctc+=r.ctc});var dep=[['Department','Employees','Target Net','Gross','Tax','Employee SI','Employer SI','Total Paid','CTC']];Object.keys(byDept).sort().forEach(function(k){var q=byDept[k];dep.push([q.department,q.count,q.target,q.gross,q.tax,q.empSI,q.erSI,q.paid,q.ctc])});XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(dep),'By Department');var empBy={};x.employees.forEach(function(e){empBy[e.code]=e});var bank=[['Emp Code','Name','Customer ID','Account Number','Amount EGP']];rows.filter(function(r){return r.bank!==0}).forEach(function(r){var e=empBy[r.code]||{};bank.push([r.code,r.name,e.customerId||'',e.accountNumber||'',r.bank])});XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(bank),'Bank Transfer');var slips=[['Emp Code','Name','Department','Days Worked','Net Salary Base','Conveyance Payable','HRA Payable','Uniform Payable','Normal OT','Rest Day OT','Holiday OT','Other OT','Sick Leave Amount','Meal Allowance','Rewards','Penalty','Leave Encashment','Prior Leave Encashment','Bonus Adjustment','Target Net','Gross Salary','Employee SI','Income Tax','SSC','Net Salary','Advance / Imprest Deduction','Other Deductions','Loan Instalment','Alimony','Court / Debt Deductions','Medical Wife','Medical Children','Salary Payable','Profit Advance','Sick Advance','Advance Deduction','Net Advance','Total Paid','Payment Mode']];rows.forEach(function(r){slips.push([r.code,r.name,r.department,r.daysWorked,r.salaryMonth,r.conveyancePay,r.hraPay,r.uniformPay,r.otNA,r.otRA,r.otVA,r.otOA,r.sickAmount,r.meal,r.rewards,r.penalty,r.encash,r.encashPrev,r.bonus,r.target,r.gross,r.empSI,r.tax,r.ssc,r.net,r.advanceDed,r.otherDed,r.loanDed||0,r.alimonyDed||0,r.garnDebtDed||0,r.medicalWife,r.medicalChildren,r.salaryPayable,r.advanceMonth,r.advanceSick,r.profitDed,r.netAdvance,r.totalPaid,r.paymentMode])});XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(slips),'Payslip Details');XLSX.writeFile(wb,'FlexPET_Payroll_Register_'+(x.settings.month||'period')+'.xlsx')}
-function vPayEngine(){payEngineSyncFromFile();var x=payEngineLoad(),s=x.settings||PAY_ENGINE_DEFAULT_SETTINGS,all=payEngineAll().filter(function(r){return PAY_ENGINE_PLANT==='ALL'||mpPlantIsCode(r.code,PAY_ENGINE_PLANT)}),sel=payEngineSelected(),h='<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h2>'+L('محرك حساب الرواتب','Payroll Calculation Engine')+'</h2><div class="filters">'+mpPlantFldHtml('pe_plant_filter',PAY_ENGINE_PLANT)+'<button class="btn" data-act="payengine-import">'+L('استيراد ملف Payroll Excel','Import Payroll Excel')+'</button><button class="btn" data-act="payengine-month" title="'+esc(L('ملف شهر واحد (الملف النهائي للمرتبات أو شيت History). بيتضاف لتاريخ المرتبات من غير ما يمسح الشهور التانية.','One month file (the final payroll workbook or a History sheet). It is added to the payroll history without removing other months.'))+'">'+L('استيراد مرتبات شهر','Import one month')+'</button><button class="mini" data-act="payengine-add">'+L('إضافة موظف','Add employee')+'</button><button class="mini" data-act="payengine-export">'+L('تصدير كشف الرواتب','Export payroll register')+'</button></div></div>';
- h+='<p class="sub">'+L('حساب الرواتب وفق بنية وقواعد ملف Flex PET Local Payroll.xlsx. البيانات محفوظة محليًا في هذا المتصفح.','Calculates payroll using the structure and rules in Flex PET Local Payroll.xlsx. Data is stored locally in this browser.')+'</p>';
- h+=payLoanBanner(s)+payGarnBanner(s)+payPenBanner(s)+payLegalBanner();
+function vPayEngine(){paySrvSync();var x=payEngineLoad(),s=x.settings||PAY_ENGINE_DEFAULT_SETTINGS,all=payEngineAll().filter(function(r){return PAY_ENGINE_PLANT==='ALL'||mpPlantIsCode(r.code,PAY_ENGINE_PLANT)}),sel=payEngineSelected(),h='<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h2>'+L('محرك حساب الرواتب','Payroll Calculation Engine')+'</h2><div class="filters">'+mpPlantFldHtml('pe_plant_filter',PAY_ENGINE_PLANT)+'<button class="btn" data-act="payengine-import">'+L('استيراد ملف Payroll Excel','Import Payroll Excel')+'</button><button class="btn" data-act="payengine-month" title="'+esc(L('ملف شهر واحد (الملف النهائي للمرتبات أو شيت History). بيتضاف لتاريخ المرتبات من غير ما يمسح الشهور التانية.','One month file (the final payroll workbook or a History sheet). It is added to the payroll history without removing other months.'))+'">'+L('استيراد مرتبات شهر','Import one month')+'</button><button class="mini" data-act="payengine-add">'+L('إضافة موظف','Add employee')+'</button><button class="mini" data-act="payengine-export">'+L('تصدير كشف الرواتب','Export payroll register')+'</button></div></div>';
+ h+='<p class="sub">'+L('حساب الرواتب وفق بنية وقواعد ملف Flex PET Local Payroll.xlsx. البيانات محفوظة على السيرفر (ورقة PayState) ومعمولها نسخة في المتصفح.','Calculates payroll using the structure and rules in Flex PET Local Payroll.xlsx. Data is saved on the server (sheet PayState) with a copy in this browser.')+'</p>';
+ h+=paySrvBanner()+payLoanBanner(s)+payGarnBanner(s)+payPenBanner(s)+payLegalBanner();
  h+='<div class="note">'+L('فلتر المصنع يعتمد على Home Plant في Workforce. إعدادات الضرائب والتأمينات والإضافي الحالية مشتركة؛ يلزم اعتماد إعدادات وملف Payroll مستقل لـ CP-02 قبل تشغيل دورة رواتب منفصلة.','The plant filter uses Home Plant from Workforce. Current tax, insurance and overtime settings are shared; a separate CP-02 Payroll workbook and settings must be approved before running a separate payroll cycle.')+'</div>';
  if(sel&&PAY_ENGINE_PLANT!=='ALL'&&!mpPlantIsCode(sel.code,PAY_ENGINE_PLANT))sel=x.employees.filter(function(e){return mpPlantIsCode(e.code,PAY_ENGINE_PLANT)})[0]||null;
  if(x.employees.length&&x.importedAt){var hm={};(x.history||[]).forEach(function(r){hm[r[1]]=1});var hl=Object.keys(hm).sort().join(', '),it=new Date(x.importedAt);
@@ -18257,7 +18249,7 @@ function vPayEngine(){payEngineSyncFromFile();var x=payEngineLoad(),s=x.settings
    h+='<div class="card"><div class="tw"><table><thead><tr>'+['الكود|Code','الاسم|Name','الإدارة|Department','الدفع|Mode','الأيام|Days','صافي مستهدف|Target net','الإجمالي|Gross','تأمين الموظف|Emp. SI','الضريبة|Tax','الصافي|Net','المستحق|Payable','صافي السلفة|Net advance','المدفوع|Total paid'].map(function(t){var a=t.split('|');return '<th>'+L(a[0],a[1])+'</th>'}).join('')+'</tr></thead><tbody>'+rows.map(function(r){var i=info(r[0]);return '<tr><td>'+esc(r[0])+'</td><td>'+esc(i.name)+'</td><td>'+esc(i.dept)+'</td><td>'+esc(r[3])+'</td><td>'+fmt(Number(r[2])||0,0)+'</td>'+[11,12,13,14,16,19,23,24].map(function(c){return '<td>'+payEngineMoney(r[c])+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div></div>';
    return h}
  }
- if(!x.employees.length){h+='<div class="card"><h3>'+L('ابدأ باستيراد ملف الرواتب','Start by importing the payroll workbook')+'</h3><p>'+L('استورد ملف Flex PET Local Payroll.xlsx لقراءة الموظفين والإدخالات الشهرية والإعدادات وشرائح الضريبة. لن يتم تغيير ملف Excel الأصلي.','Import Flex PET Local Payroll.xlsx to read employees, monthly inputs, settings and tax brackets. The original Excel file will not be modified.')+'</p><button class="btn" data-act="payengine-import">'+L('اختيار ملف Excel','Choose Excel file')+'</button></div>';return h}
+ if(!x.employees.length){h+='<div class="card"><h3>'+L('ابدأ باستيراد ملف الرواتب','Start by importing the payroll workbook')+'</h3><p>'+L('استورد ملف Flex PET Local Payroll.xlsx لقراءة الموظفين والإدخالات الشهرية والإعدادات وشرائح الضريبة. الاستيراد بيتعمل مرة واحدة للبداية، وبعدها بياناتك على السيرفر ومش محتاج الملف.','Import Flex PET Local Payroll.xlsx to read employees, monthly inputs, settings and tax brackets. The original Excel file will not be modified.')+'</p><button class="btn" data-act="payengine-import">'+L('اختيار ملف Excel','Choose Excel file')+'</button></div>';return h}
  if(PAY_ENGINE_PLANT!=='ALL'&&!all.length)h+='<div class="banner warn">'+L('لا توجد سجلات رواتب مرتبطة بهذا المصنع في ملف الرواتب المحمّل أو لم يتم تعيين Home Plant لموظفيه بعد.','No payroll records are linked to this plant in the loaded workbook, or its employees have not been assigned a Home Plant yet.')+'</div>';
  var total=all.reduce(function(a,r){a.target+=r.target;a.gross+=r.gross;a.tax+=r.tax;a.empSI+=r.empSI;a.erSI+=r.erSI;a.paid+=r.totalPaid;a.bank+=r.bank;a.cash+=r.cash;return a},{target:0,gross:0,tax:0,empSI:0,erSI:0,paid:0,bank:0,cash:0});var fails=all.filter(function(r){return !r.ok}).length;
  h+='<div class="kpis">'+kpi(L('الموظفون المدرجون','Employees included'),fmt(all.length,0),null,'ok')+kpi(L('صافي مستهدف قبل الـ Gross-up','Target net'),payEngineMoney(total.target)+' EGP')+kpi(L('إجمالي الرواتب المحسوب','Calculated gross'),payEngineMoney(total.gross)+' EGP')+kpi(L('ضريبة الدخل','Income tax'),payEngineMoney(total.tax)+' EGP')+kpi(L('إجمالي المدفوع','Total paid'),payEngineMoney(total.paid)+' EGP')+kpi(L('حالات تحتاج مراجعة','Checks outside tolerance'),fmt(fails,0),null,fails?'crit':'ok')+'</div>';
@@ -18272,8 +18264,8 @@ function vPayEngine(){payEngineSyncFromFile();var x=payEngineLoad(),s=x.settings
  return h}
 /* ---------- Payroll view (status only, no amounts) ---------- */
 function vPay(){
-  var p=STATE.model&&STATE.model.pay;var h='<h2>'+L('\u0627\u0644\u0645\u0631\u062a\u0628\u0627\u062a','Payroll')+'</h2>';
-  h+='<div class="filters">'+deContextButton('pay_employee',L('+ إعداد بيانات موظف للرواتب','+ Set up employee payroll data'))+deContextButton('pay_input',L('+ إدخالات شهر الرواتب','+ Monthly payroll inputs'))+'</div>';if(!p||!p.ok)return h+'<p class="sub"></p>'+noData('pay');
+  var p=mdl().pay;var h='<h2>'+L('\u0627\u0644\u0645\u0631\u062a\u0628\u0627\u062a','Payroll')+'</h2>';
+  h+='<div class="filters">'+'<button class="btn" data-act="nav" data-v="payengine">'+L('فتح محرك حساب الرواتب','Open the payroll engine')+'</button>'+'</div>';if(!p||!p.ok)return h+'<p class="sub"></p>'+noData('pay');
   if(!p.all)return h+'<p class="sub"></p><div class="banner info">'+L('\u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0645\u062d\u0641\u0648\u0638\u0629 \u0645\u0646 \u0646\u0633\u062e\u0629 \u0642\u062f\u064a\u0645\u0629: \u0627\u062e\u062a\u0631 \u0645\u0644\u0641 \u0627\u0644\u0645\u0631\u062a\u0628\u0627\u062a \u0645\u0646 \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a \u0645\u0631\u0629 \u062a\u0627\u0646\u064a\u0629.','The saved data is from an older version: choose the payroll file again in Settings.')+'</div>';
   h+='<p class="sub">'+(p.month?esc(p.month)+' \u00b7 ':'')+L('\u062d\u0627\u0644\u0629 \u0627\u0644\u0641\u062d\u0648\u0635\u0627\u062a \u0641\u0642\u0637\u060c \u0628\u062f\u0648\u0646 \u0623\u064a \u0645\u0628\u0627\u0644\u063a','Status of the checks only, no amounts')+'</p>';
   var bad=/^review/i.test(p.result);
@@ -22371,7 +22363,7 @@ function hrNoteLoaded(k,f){try{if(k&&f)HR_LM[k]=f.lastModified}catch(e){}}
 function hrKeyOfName(nm){
   if(/^~\$/.test(nm)||/\.bak-/i.test(nm)||!/\.(xlsx|xlsm)$/i.test(nm))return '';
   if(/salary/i.test(nm)&&/payroll/i.test(nm))return '';
-  var order=['wfe','wfr','tm','pay','wf'];
+  var order=['wfe','wfr','tm','wf'];
   for(var i=0;i<order.length;i++){if(PAT[order[i]]&&PAT[order[i]].test(nm))return order[i]}
   return ''}
 function hrSaveModelIdb(){if(!window.indexedDB)return;clearTimeout(HR_IDB_T);HR_IDB_T=setTimeout(function(){try{IDB.set('model_v2',STATE.model).catch(function(){})}catch(e){}},1500)}
@@ -22561,7 +22553,7 @@ function vFiles0(){
     '<div class="actions" style="display:flex;gap:8px;flex-wrap:wrap"><button class="primary" data-act="hr-cloud">'+L('☁ تحديث البيانات من الدرايف','☁ Refresh the data from Drive')+'</button><button class="mini" data-act="hr-cloud-signout">'+L('تسجيل خروج من الدرايف','Sign out of Drive')+'</button></div>':
     '<div class="cl-info"><span class="sev warn">'+L('غير متصل','Not connected')+'</span> '+L('البرنامج شغال على آخر بيانات اتحملت'+(M.at?' ('+new Date(M.at).toLocaleString('en-GB')+')':'')+'. للتحديث أو للحفظ في الملفات افتح Google Drive.','The program works on the last data loaded'+(M.at?' ('+new Date(M.at).toLocaleString('en-GB')+')':'')+'. Open Google Drive to refresh or to save to the files.')+'</div><div class="actions"><button class="primary" data-act="hr-cloud">'+L('☁ فتح Google Drive وتحديث البيانات','☁ Open Google Drive and refresh the data')+'</button></div>')+'</section>';
   var wfSplit=wfIsSplit(); /* one Workforce file normally; the two cards only while the old separate employees + recruitment files are in use */
-  h+='<div class="files">'+['tm'].concat(wfSplit?['wfe','wfr']:['wf']).concat(['pay']).map(function(k){var f=(k==='wfr'&&!F.wfr&&F.wf)?F.wf:F[{wfe:'wf',wfr:'wfr'}[k]||k];var st=f&&f.ok?'<span class="sev ok">\u2714 '+L('\u0645\u062d\u0645\u0651\u0644','loaded')+'</span>':'<span class="sev warn">'+L('\u063a\u064a\u0631 \u0645\u062d\u0645\u0651\u0644','not loaded')+'</span>';
+  h+='<div class="files">'+['tm'].concat(wfSplit?['wfe','wfr']:['wf']).map(function(k){var f=(k==='wfr'&&!F.wfr&&F.wf)?F.wf:F[{wfe:'wf',wfr:'wfr'}[k]||k];var st=f&&f.ok?'<span class="sev ok">\u2714 '+L('\u0645\u062d\u0645\u0651\u0644','loaded')+'</span>':'<span class="sev warn">'+L('\u063a\u064a\u0631 \u0645\u062d\u0645\u0651\u0644','not loaded')+'</span>';
     return '<div class="fc" style="border-top-color:'+SYSCOL[k]+'"><div class="nm">'+esc(sysName(k))+'</div><div class="fn">'+(f?esc(f.name)+'<br>'+esc(f.mod||''):L('\u0644\u0645 \u064a\u064f\u0639\u062b\u0631 \u0639\u0644\u0649 \u0645\u0644\u0641','No file found'))+'</div><div class="st">'+st+'</div><div class="fb">'+pickBtns(k)+'</div></div>'}).join('')+'</div>';
   if(M.at)h+='<div class="note">'+L('\u0622\u062e\u0631 \u062a\u062d\u0645\u064a\u0644: ','Last load: ')+esc(new Date(M.at).toLocaleString('en-GB'))+'</div>';
   if(M.files&&Object.keys(M.files).some(function(k){return M.files[k]&&/Embedded snapshot/.test(M.files[k].mod||'')}))h+='<div class="note">'+L('تم تحميل بيانات البداية من نسخة محلية مضمنة من ملفات Excel المرفقة بالمشروع. هذه لقطة بيانات وليست اتصالًا مباشرًا بملفات Excel؛ استخدم «اختيار الملف» أو «تحديث» لاستيراد أحدث نسخة. لا يتم إرسال البيانات إلى الإنترنت.','The initial data was loaded from a local embedded snapshot of the project Excel files. This is a snapshot, not a live Excel connection; use Choose file or Refresh to import updated workbooks. Data is not sent to the internet.')+'</div>';
@@ -22883,7 +22875,7 @@ function vUnifiedActions(){var all=unifiedActionRows(),open=all.filter(function(
 function vSystemAudit(){
   var model=STATE.model||{}, files=model.files||{}, keys=[], localBytes=0, photoDb='غير مفحوص';
   try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&(/^(suite_|flexpet_|hr_|pay|hrAlert|capa|unifiedAction|employee)/i.test(k))){keys.push(k);var v=localStorage.getItem(k)||'';localBytes+=v.length*2}}}catch(e){}
-  var srcs=[['wf',L('القوى العاملة','Workforce')],['tm',L('الحضور والانصراف','Time Management')],['pay',L('الرواتب','Payroll')]];
+  var srcs=[['wf',L('القوى العاملة','Workforce')],['tm',L('الحضور والانصراف','Time Management')]];
   var rows=srcs.map(function(x){var f=files[x[0]];var loaded=!!(f&&f.ok);var count=x[0]==='wf'?(model.wf?1:0):x[0]==='tm'?(model.att?1:0):x[0]==='pay'?(model.pay?1:0): (model.pms?1:0);return '<tr><td>'+esc(x[1])+'</td><td><span class="chip '+(loaded?'ok':'warn')+'">'+(loaded?L('محمّل','Loaded'):L('غير محمّل','Not loaded'))+'</span></td><td>'+esc(f&&f.name||'—')+'</td><td>'+(count?L('نموذج موجود','Model present'):L('لا توجد بيانات نموذج','No model data'))+'</td></tr>'}).join('');
   var h='<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h2>'+L('تدقيق النظام','System Audit')+'</h2><div class="filters"><button class="btn" data-act="sysaudit-run">'+L('تشغيل الفحوصات المحلية','Run local checks')+'</button><button class="mini" data-act="sysaudit-export">'+L('تصدير تقرير التدقيق','Export audit report')+'</button><button class="mini" data-act="nav" data-v="files">'+L('الإعدادات والمصادر','Settings & Sources')+'</button></div></div>';
   h+='<div class="banner info">'+L('هذه الصفحة تفحص حالة التخزين المحلي ومصادر البيانات الأساسية. لا تُعدّل ملفات Excel ولا تختبر كل زر في النظام تلقائيًا؛ اختبار كتابة Excel يظل يدويًا على نسخة تجريبية.','This page checks local storage and core source status. It does not modify Excel files or automatically test every button; Excel write-back must be tested manually on a copy.')+'</div>';

@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226z",
+ "version": "Flex-HRMIS_221226zb",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,21 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zb": {
+   "title": "The page no longer loads the payroll file",
+   "items": [
+    "Payroll checks are calculated from the payroll engine data instead of the Checks sheet.",
+    "Loading the payroll file and the buttons that wrote into it were removed from the page; import is a one-time step."
+   ]
+  },
+  "Flex-HRMIS_221226za": {
+   "title": "Payroll data on the server",
+   "items": [
+    "The payroll engine data is now saved on the server (the PayState sheet) instead of only the Excel file and the browser.",
+    "The page no longer writes to the payroll file or syncs from it; import is a one-time start.",
+    "A save-status line and conflict handling when the data changed from another device."
+   ]
+  },
   "Flex-HRMIS_221226z": {
    "title": "Training inside the system and manager competency ratings",
    "items": [
@@ -583,7 +598,7 @@ window.FLEX_GUIDE_EN={
      "The scope shown (the whole company or a specific plant) is written above the dashboard."
     ]
    ],
-   "where": "Menu ›  › نظرة تنفيذية"
+   "where": "Menu › Dashboards › Executive Overview"
   },
   "exec": {
    "title": "HR overview",
@@ -623,7 +638,7 @@ window.FLEX_GUIDE_EN={
      "The counts represent the records available after applying the employee's Home Plant to the codes, and may differ from the raw count in the file."
     ]
    ],
-   "where": "Menu ›  › نظرة الموارد البشرية"
+   "where": "Menu › Dashboards › HR Overview"
   },
   "multiplant": {
    "title": "Company and plants",
@@ -671,7 +686,7 @@ window.FLEX_GUIDE_EN={
      "Change assignments carefully: every dashboard filtered by plant is affected immediately."
     ]
    ],
-   "where": "Menu ›  › الشركة والمصانع"
+   "where": "Menu › Organization › Company & Plants"
   },
   "org": {
    "title": "Organization chart",
@@ -690,7 +705,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu ›  › الهيكل التنظيمي"
+   "where": "Menu › Organization › Org Chart"
   },
   "mpplan": {
    "title": "Manpower plan",
@@ -738,7 +753,7 @@ window.FLEX_GUIDE_EN={
      "The data is read from the Manpower Plan sheet in the Workforce file, and edits made here are written to the file."
     ]
    ],
-   "where": "Menu ›  › Manpower Planning"
+   "where": "Menu › Organization › Manpower Planning"
   },
   "emps": {
    "title": "Employee directory",
@@ -1504,12 +1519,12 @@ window.FLEX_GUIDE_EN={
    "blocks": [
     [
      "p",
-     "The payroll engine works on the structure and rules of the Flex PET Local Payroll.xlsx file. Data is saved locally in the browser."
+     "The payroll engine works on the structure and rules of the Flex PET Local Payroll.xlsx file. Data is saved on the server (the PayState sheet in Apps Script) with a copy in the browser, so you can open it from any device. The Excel file is no longer changed: import it once to start, and after that all your work is inside the system."
     ],
     [
      "steps",
      [
-      "\"Import Payroll Excel file\" or \"Import month payroll\".",
+      "First time only: \"Import Payroll Excel file\" (once), and after that all your work is inside the system. \"Import month payroll\" loads an old month.",
       "Review the payroll cycle settings (source of days and overtime, payment method).",
       "Review the employee data and monthly inputs, edit, and save with \"Save employee data and settings\".",
       "\"Recalculate payroll\" then \"Export payroll sheet\"."
@@ -1530,7 +1545,7 @@ window.FLEX_GUIDE_EN={
     ],
     [
      "note",
-     "Rates are entered as decimals: 11% is written 0.11. Tax brackets come from Settings in the Excel file."
+     "Rates are entered as decimals: 11% is written 0.11. Tax brackets are edited in the engine settings. A line above the screen shows the server save status; if a \"Conflict\" appears (someone changed it from another device) choose to use the server copy or overwrite it with yours."
     ]
    ],
    "where": "Menu › Payroll › Payroll Calculation"
