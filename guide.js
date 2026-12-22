@@ -5,7 +5,7 @@ window.FLEX_GUIDE={
  "for": {
   "code": "Flex-HRMIS_221226zzp",
   "page": "Flex-HRMIS_221226zzp",
-  "portal": "Flex-HRMIS_221226zb"
+  "portal": "Flex-HRMIS_221226zc"
  },
  "guides": [
   {
@@ -4224,6 +4224,7 @@ window.FLEX_GUIDE={
   "gen:login": "<path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\"/><path d=\"m10 17 5-5-5-5\"/><path d=\"M15 12H3\"/>",
   "gen:chart": "<path d=\"M3 3v18h18\"/><path d=\"m19 9-5 5-4-4-3 3\"/>",
   "gen:tag": "<path d=\"M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z\"/><circle cx=\"7\" cy=\"7\" r=\"1.5\"/>",
+  "pt:perf": "<path d=\"M3 3v18h18\"/><path d=\"m7 15 4-4 3 3 5-6\"/><path d=\"M15 8h4v4\"/>",
   "pt:mis": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m15.5 8.5-2 5-5 2 2-5z\"/>",
   "pt:lv": "<path d=\"M12 22c0-5 .4-8.5 2-12\"/><path d=\"M14 10c-.8-3-3.6-4.6-7-4\"/><path d=\"M14 10c-.2-3 1.6-5.4 5-5.6\"/><path d=\"M14 10c2.2-1.2 5-.4 6.4 2.4\"/><path d=\"M14 10c-3 .2-5.2 2-5.6 4.6\"/><path d=\"M7 22h10\"/>",
   "pt:perm": "<path d=\"M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6z\"/><circle cx=\"12\" cy=\"11\" r=\"2\"/><path d=\"M12 13v3\"/>",
