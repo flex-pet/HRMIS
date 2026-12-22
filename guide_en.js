@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zo",
+ "version": "Flex-HRMIS_221226zu",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,42 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zu": {
+   "title": "Change log and central departments on the server",
+   "items": [
+    "Marking central departments CORPORATE is written to the server for employee data.",
+    "Previous work experience works after the move.",
+    "New \"Server change log\" button in Settings > Files shows the last 200 changes with search."
+   ]
+  },
+  "Flex-HRMIS_221226zt": {
+   "title": "Settings lists and positions on the server",
+   "items": [
+    "After the move, editing the Settings lists (department, section, unit, position, grade) and adding or editing positions from the manpower plan are saved on the server, and renames apply to employees.",
+    "Still unavailable after the move: marking central departments and previous work experience."
+   ]
+  },
+  "Flex-HRMIS_221226zs": {
+   "title": "Move employees and Settings to the server",
+   "items": [
+    "The migration button in Settings > Files is on: it moves employees and Settings and checks the counts.",
+    "After the move, editing an employee, adding a new one and extending a contract are written to the server.",
+    "Unavailable for now after the move: editing the Settings lists, adding or editing a position in Settings, marking central departments, and previous work experience."
+   ]
+  },
+  "Flex-HRMIS_221226zq": {
+   "title": "Workforce on the server: editing an employee",
+   "items": [
+    "Editing an employee is written to the server once the workforce data is switched to it, with an edit log; migration stays off until the rest of the writing is done."
+   ]
+  },
+  "Flex-HRMIS_221226zp": {
+   "title": "Workforce move to the server prepared (not active)",
+   "items": [
+    "The server now has a place for employees and Settings data, and the page can read them from it.",
+    "Settings > Files has a card Workforce data on the server with the migration button; it stays off until writing employees to the server is finished, so nothing changes in your work now."
+   ]
+  },
   "Flex-HRMIS_221226zo": {
    "title": "Restore attendance data from the file",
    "items": [
@@ -2647,6 +2683,14 @@ window.FLEX_GUIDE_EN={
     [
      "p",
      "Here you choose the source files, see the state of each one and the service link settings. The \"Service version\" number shows the version of the backend (Code.gs) the page is connected to, compared with the expected version."
+    ],
+    [
+     "p",
+     "The \"Workforce data on the server\" card shows whether employees and Settings are read from the server or still from the file. The \"Move employees and Settings to the server\" button shows the counts, moves them once and checks them; after that, editing an employee, adding one and extending a contract are written to the server. Changes you make to employees or Settings inside the Excel file itself after the move are not read."
+    ],
+    [
+     "p",
+     "After the move all edits (employees, Settings lists, positions, marking central departments CORPORATE) are saved on the server; previous work experience stays in the file. The \"Server change log\" button opens the last 200 changes with a search by code, field or user."
     ],
     [
      "steps",
