@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzf",
+ "version": "Flex-HRMIS_221226zzg",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzg": {
+   "title": "Fix: loading the data on another device",
+   "items": [
+    "On a device that never opened Google Drive (or where Drive is empty), the page did not load the Workforce data kept on the server. It now loads it from the server by itself right after sign-in."
+   ]
+  },
   "Flex-HRMIS_221226zzf": {
    "title": "Fix: server cards in Settings > Files",
    "items": [

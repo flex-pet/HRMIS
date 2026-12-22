@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzf",
+ "version": "Flex-HRMIS_221226zzg",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzf",
-  "page": "Flex-HRMIS_221226zzf",
+  "code": "Flex-HRMIS_221226zzg",
+  "page": "Flex-HRMIS_221226zzg",
   "portal": "Flex-HRMIS_221226z"
  },
  "guides": [
@@ -3481,6 +3481,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzg",
+   "date": "2026-12-22",
+   "title": "إصلاح: تحميل البيانات على جهاز تاني",
+   "items": [
+    "على جهاز ما فتحش Google Drive قبل كده (أو الدرايف عليه فاضي)، الصفحة ماكانتش بتحمّل بيانات القوى العاملة اللي على السيرفر. دلوقتي أول ما تسجّل الدخول بتتحمّل من السيرفر لوحدها."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzf",
    "date": "2026-12-22",
