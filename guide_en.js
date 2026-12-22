@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzc",
+ "version": "Flex-HRMIS_221226zzd",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,14 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzd": {
+   "title": "Performance file on the server",
+   "items": [
+    "The Performance workbook (appraisals, KPIs, training) is now kept on the server like Attendance, Payroll and Workforce; no file is needed on Drive.",
+    "The \"Move the Performance file to the server\" button in Settings > Files and in the Performance toolbar moves the file once. After that every change is saved on the server.",
+    "The \"Download a copy of the Performance file\" button downloads a full Excel copy with values."
+   ]
+  },
   "Flex-HRMIS_221226zzc": {
    "title": "Full review after the move to the server",
    "items": [
@@ -2754,6 +2762,10 @@ window.FLEX_GUIDE_EN={
     [
      "p",
      "After the move all edits (employees, Settings lists, positions, marking central departments CORPORATE) are saved on the server; previous work experience too is on the server. The \"Server change log\" button opens the last 200 changes with a search by code, field or user."
+    ],
+    [
+     "p",
+     "\"Performance file on the server\" card: the Performance workbook (appraisals, KPIs, training) is moved once with the \"Move the Performance file to the server\" button, and from then on it is read from and saved to the server with no file on Drive. \"Download a copy of the Performance file\" downloads a full Excel copy. If the file was changed from another device after you loaded it, saving is refused and you load it again."
     ],
     [
      "p",

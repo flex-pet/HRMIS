@@ -2696,7 +2696,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_221226zzc';
+var HRA_CODE_EXPECTED='Flex-HRMIS_221226zzd';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -4856,6 +4856,8 @@ document.addEventListener('click',function(ev){
   else if(a==='wfs-migrate'){wfsMigrate()}
   else if(a==='wfs-migrate-mp'){wfsMigrateMp()}
   else if(a==='wfs-audit'){wfsAuditShow('')}
+  else if(a==='pms-migrate'){pmssPick()}
+  else if(a==='pms-download'){pmssDownload()}
   else if(a==='tmx-recover'){var ri=document.getElementById('tmxRecIn');if(ri){ri.value='';ri.click()}}
   else if(a==='tmx-pick-dev'){var i2=document.getElementById('tmxDev');if(i2){i2.value='';i2.click()}}
   else if(a==='tmx-exc-type'){var tt=el.getAttribute('data-t');TMX.exc.type=TMX.exc.type===tt?'':tt;render()}
@@ -5763,7 +5765,7 @@ function rosEngineMap(){if(!ROSX.map||typeof TMEngine==='undefined')return null;
 /* V253: the folder chosen once at startup (System Files) is the folder of every module; a module asks for a folder only when none is known */
 async function suiteDir(){return CLOUD.dir||null}
    /* the system folder is the Google Drive folder, once it is opened */
-async function suiteFileHandle(key){var h=STATE.fh&&STATE.fh[key];if(h&&h.kind==='file')return h;var sd=await suiteDir();if(!sd)return null;try{for await(var ent of sd.values()){if(ent.kind==='file'&&hrKeyOfName(ent.name)===key)return ent}}catch(e){}return null}
+async function suiteFileHandle(key){if(key==='pms'&&await pmssEnsure())return pmssHandle();var h=STATE.fh&&STATE.fh[key];if(h&&h.kind==='file')return h;var sd=await suiteDir();if(!sd)return null;try{for await(var ent of sd.values()){if(ent.kind==='file'&&hrKeyOfName(ent.name)===key)return ent}}catch(e){}return null}
 async function suiteAllow(h,write){var m=write?'readwrite':'read',q=await h.queryPermission({mode:m});if(q!=='granted')q=await h.requestPermission({mode:m});if(q!=='granted'&&write){q=await h.queryPermission({mode:'read'});if(q!=='granted')q=await h.requestPermission({mode:'read'})}return q==='granted'}
 /* recruitment KPIs (the same rules as the KPIs and Dashboard sheets), computed from the candidate and requisition rows of the file */
 function rkCol(letter){var n=0;for(var i=0;i<letter.length;i++)n=n*26+letter.charCodeAt(i)-64;return n-1}
@@ -14743,6 +14745,53 @@ async function wfsEnsure(){
     else if(j&&j.data){var d=JSON.parse(await tmsUngz(j.data));if(!d||!d.emp||!d.set)throw new Error('Workforce data on the server is not valid');WFS.data=d;WFS.at=j.updatedAt;WFS.active=true;WFS.state='ok'}
     WFS.err=''}
   catch(e){WFS.err=(e&&e.message)||String(e);if(!WFS.data)WFS.active=false}}
+/* ---- Performance workbook on the server: the whole .xlsx is kept there, and a stand-in file handle gives it to the code that used to read and write the file ---- */
+var PMSS={active:false,at:'',by:'',bytes:null,err:'',busy:false},PMSS_NAME='Performance_Management_System.xlsx';
+function pmssB64(u8){var out=[],n=0x8000;for(var i=0;i<u8.length;i+=n)out.push(String.fromCharCode.apply(null,u8.subarray(i,i+n)));return btoa(out.join(''))}
+function pmssUnb64(t){var b=atob(t),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function pmssTime(){var t=Date.parse(PMSS.at);return isFinite(t)?t:Date.now()}
+async function pmssEnsure(){
+  if(!HRA||!HRA.token)return PMSS.active;
+  try{var j=await hraCall('pmsStateGet',{request:{since:PMSS.bytes?PMSS.at:''}});
+    if(j&&j.empty){PMSS.active=false;PMSS.bytes=null;PMSS.at='';PMSS.by=''}
+    else if(j&&j.same){PMSS.active=!!PMSS.bytes}
+    else if(j&&j.data){PMSS.bytes=pmssUnb64(j.data);PMSS.at=j.updatedAt;PMSS.by=j.updatedBy||'';PMSS.active=true}
+    PMSS.err=''}
+  catch(e){PMSS.err=(e&&e.message)||String(e);if(!PMSS.bytes)PMSS.active=false}
+  return PMSS.active}
+function pmssFile(){return new File([PMSS.bytes],PMSS_NAME,{lastModified:pmssTime(),type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+async function pmssSave(bytes,force){
+  if(!(bytes instanceof Uint8Array))bytes=new Uint8Array(bytes);
+  var j=await hraCall('pmsStateSave',{request:{data:pmssB64(bytes),base:PMSS.at,force:!!force}});
+  if(j&&j.conflict)throw new Error(L('ملف الأداء اتعدّل على السيرفر من جهاز تاني بعد ما حمّلته. حمّله تاني من الشاشة وكرّر التعديل.','The Performance file was changed on the server from another device after you loaded it. Load it again and repeat the change.'));
+  if(!j||!j.ok)throw new Error(L('تعذّر حفظ ملف الأداء على السيرفر.','Could not save the Performance file on the server.'));
+  PMSS.bytes=bytes;PMSS.at=j.updatedAt;PMSS.active=true;PMSS.err='';return j}
+function pmssHandle(){return {kind:'file',name:PMSS_NAME,isServer:true,
+  getFile:async function(){await pmssEnsure();if(!PMSS.bytes)throw new Error(L('ملف الأداء مش على السيرفر.','The Performance file is not on the server.'));return pmssFile()},
+  queryPermission:async function(){return 'granted'},requestPermission:async function(){return 'granted'},
+  createWritable:async function(){var parts=[];return {write:async function(d){parts.push(d instanceof Blob?new Uint8Array(await d.arrayBuffer()):(d&&d.buffer&&!(d instanceof Uint8Array)?new Uint8Array(d.buffer):(d instanceof Uint8Array?d:new Uint8Array(d))))},
+    close:async function(){var n=0;parts.forEach(function(x){n+=x.length});var all=new Uint8Array(n),o=0;parts.forEach(function(x){all.set(x,o);o+=x.length});await pmssSave(all,false)},abort:async function(){parts=[]}}}}}
+async function pmssMigrate(file){
+  if(!HRA||!HRA.token){alert(L('سجّل الدخول الأول.','Sign in first.'));return}
+  if(!file)return;
+  try{var u=new Uint8Array(await file.arrayBuffer());var z=await JSZip.loadAsync(u);
+    if(!z.file('xl/workbook.xml'))throw new Error('x');
+    var wbx=await z.file('xl/workbook.xml').async('string');
+    if(!/name="Appraisal Summary"/.test(wbx)||!/name="KPI Tracking"/.test(wbx))throw new Error(L('الملف ده مش ملف نظام الأداء (ورقة Appraisal Summary أو KPI Tracking ناقصة).','This is not the Performance file (the Appraisal Summary or KPI Tracking sheet is missing).'))}
+  catch(e){alert(String(e&&e.message&&e.message!=='x'?e.message:L('الملف مش ملف إكسيل صالح.','Not a valid Excel file.')));return}
+  await pmssEnsure();var replace=PMSS.active;
+  if(!confirm(replace?L('ملف الأداء موجود على السيرفر بالفعل. استبداله بالملف ده ('+file.name+')؟ النسخة الحالية على السيرفر هتتمسح.','A Performance file is already on the server. Replace it with this one ('+file.name+')? The current server copy is lost.'):L('هيتنقل ملف الأداء ('+file.name+') للسيرفر، وبعدها البرنامج مش هيحتاج ملف على الدرايف. تكمّل؟','The Performance file ('+file.name+') will move to the server; the program will not need a file on Drive any more. Continue?')))return;
+  PMSS.busy=true;render();
+  try{await pmssSave(u,replace);PMX.d=null;PMX.out=null;PMX.file=null;PMX.dirty={};PMX.autoTried=false;
+    cvToast(L('اتنقل ملف الأداء للسيرفر','Performance file moved to the server'),'<p>'+esc(file.name)+' · '+Math.round(u.length/1024)+' KB</p>')}
+  catch(e){alert(String(e&&e.message||e))}
+  PMSS.busy=false;render()}
+function pmssPick(){var i=document.createElement('input');i.type='file';i.accept='.xlsx,.xlsm';i.onchange=function(){var f=i.files&&i.files[0];if(f)pmssMigrate(f)};i.click()}
+async function pmssDownload(){
+  try{await pmssEnsure();if(!PMSS.bytes)throw new Error(L('ملف الأداء مش على السيرفر.','The Performance file is not on the server.'));
+    var b=PMSS.bytes;try{b=await cloudFinalizeForUpload(b)}catch(e){console.warn('performance values',e)}
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([b],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));a.download=PMSS_NAME.replace(/\.xlsx$/,'')+'_'+new Date().toISOString().slice(0,10)+'.xlsx';document.body.appendChild(a);a.click();setTimeout(function(){try{URL.revokeObjectURL(a.href)}catch(e){}a.remove()},800)}
+  catch(e){alert(String(e&&e.message||e))}}
 /* ---- Phase 5: once the Workforce data is on the server the Excel file is never read or written ---- */
 function wfsServerMeta(){var d=WFS.at?new Date(String(WFS.at).replace(/^T/,'')||Date.now()):new Date();if(isNaN(d.getTime()))d=new Date();return {name:'Workforce (server)',mod:new Date().toLocaleString('en-GB'),lm:0,ok:true,server:true}}
 async function wfsPresent(){try{await wfsEnsure()}catch(e){}return !!(WFS.active&&WFS.data)}
@@ -18968,18 +19017,20 @@ async function pmxWrite(extra){
   var list=Object.keys(PMX.dirty).map(function(k){return PMX.dirty[k]}).concat(extra||[]);
   if(!list.length)return 0;
   var fi=PMX.file;if(!fi)throw new Error(L('حمّل ملف الأداء أولًا.','Load the Performance file first.'));
-  var dir=await mpeGetDir(false),fh;
-  try{fh=await dir.getFileHandle(fi.name)}catch(e){throw new Error(L('ملف الأداء ليس في المجلد الذي اخترته: اختر مجلده.','The Performance file is not in the folder you chose: choose its folder.'))}
+  await pmssEnsure();var SRV=PMSS.active,dir=null,fh=null;
+  if(SRV){fh=pmssHandle()}else{
+  dir=await mpeGetDir(false);
+  try{fh=await dir.getFileHandle(fi.name)}catch(e){throw new Error(L('ملف الأداء ليس في المجلد الذي اخترته: اختر مجلده.','The Performance file is not in the folder you chose: choose its folder.'))}}
   var f=await fh.getFile();
-  if(fi.lm&&!(typeof CLOUD!=='undefined'&&CLOUD.dir)&&f.lastModified!==fi.lm)throw new Error(L('الملف اتغيّر على القرص بعد تحميله: حمّله تاني من الصفحة.','The file changed on disk after it was loaded: load it again here.'));
+  if(fi.lm&&(SRV||!(typeof CLOUD!=='undefined'&&CLOUD.dir))&&f.lastModified!==fi.lm)throw new Error(L('الملف اتغيّر على القرص بعد تحميله: حمّله تاني من الصفحة.','The file changed on disk after it was loaded: load it again here.'));
   var rawBytes=new Uint8Array(await f.arrayBuffer()),zip=await JSZip.loadAsync(rawBytes),by={};
   list.forEach(function(p){(by[p.sheet]=by[p.sheet]||[]).push(p)});
   for(var sh in by){var path=await mpeSheetPath(zip,sh),xml=await zip.file(path).async('string');var tc={};by[sh].forEach(function(p){if(p.tpl&&!p.s){if(tc[p.tpl]===undefined){var sm=new RegExp('<c r="'+p.tpl+'"[^>]*?\\ss="(\\d+)"').exec(xml);tc[p.tpl]=sm?sm[1]:''}if(tc[p.tpl])p.s=tc[p.tpl]}});zip.file(path,pmxPatchXml(xml,by[sh]))}
   var wbx=await zip.file('xl/workbook.xml').async('string');
   if(/<calcPr\b/.test(wbx)&&!/fullCalcOnLoad/.test(wbx))zip.file('xl/workbook.xml',wbx.replace(/<calcPr\b/,'<calcPr fullCalcOnLoad="1"'));
   /* V272: same safety copy as the other writers: the file as it was before this write is kept next to the other backups */
-  var bak='';if(HR_BACKUP){bak=fi.name.replace(/(\.[^.]+)$/,'.bak-'+tmxStamp2()+'$1');var bh=await bakHandle(dir,bak),bw=await bh.createWritable();await bw.write(rawBytes);await bw.close()}
-  if(!CLOUD.dir){try{await xleFinalizeZip(zip)}catch(eXf){console.warn('performance values',eXf)}}   /* data-only workbook: the values are calculated before the upload (in the background with Google Drive) */
+  var bak='';if(HR_BACKUP&&!SRV){bak=fi.name.replace(/(\.[^.]+)$/,'.bak-'+tmxStamp2()+'$1');var bh=await bakHandle(dir,bak),bw=await bh.createWritable();await bw.write(rawBytes);await bw.close()}
+  if(!CLOUD.dir&&!SRV){try{await xleFinalizeZip(zip)}catch(eXf){console.warn('performance values',eXf)}}   /* data-only workbook: the values are calculated before the upload (in the background with Google Drive) */
   var bytes=await zip.generateAsync({type:'uint8array',compression:'DEFLATE',compressionOptions:{level:3}});
   var w=await fh.createWritable();await w.write(bytes);await w.close();
   fi.lm=(await fh.getFile()).lastModified;PMX.dirty={};return list.length}
@@ -19091,6 +19142,7 @@ async function pmxSyncApply(P){var D=PMX.d,S=D.settings,patches=[],now=pmxSerial
 function pmxChip(txt,tone){var t=pmxTxt(txt);if(!t)return '<span style="color:#888">\u2014</span>';var c=REC_TONES[tone]||REC_TONES.neutral;return '<span class="rec-st" style="display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap;color:'+c[0]+';background:'+c[1]+'">'+esc(t)+'</span>'}
 function pmxPct(v,d){return typeof v==='number'?(v*100).toFixed(d==null?1:d)+'%':'\u2014'}
 function pmxToolbar(){var h='<div class="pbline"><div><button class="mini ebtn" data-act="pmx-pick">'+(PMX.d?L('اختيار ملف تاني','Choose another file'):L('اختر ملف نظام الأداء','Choose the Performance file'))+'</button> ';
+  if(HRA&&HRA.token&&!PMSS.active)h+='<button class="mini ebtn" data-act="pms-migrate">'+L('نقل ملف الأداء للسيرفر','Move the Performance file to the server')+'</button> ';
   if(PMX.d)h+='<button class="mini ebtn" data-act="pmx-save"'+(pmxDirtyCount()?'':' disabled')+'>'+L('حفظ في الملف','Save to file')+(pmxDirtyCount()?' ('+pmxDirtyCount()+')':'')+'</button> ';
   h+='<span class="tmx-t">'+(PMX.file?esc(PMX.file.name)+' \u00b7 '+PMX.d.sum.length.toLocaleString('en-US')+' '+L('موظف','employees')+' \u00b7 '+PMX.d.kpis.length.toLocaleString('en-US')+' '+L('مؤشر','KPI rows'):L('لم يتم اختيار ملف','No file chosen'))+'</span></div></div>';return h}
 function pmxTabs(){var T=[['overview',L('نظرة عامة وتقارير','Overview & reports')],['appr',L('التقييمات','Appraisals')],['emp',L('ملف الموظف (إدخال)','Employee (entry)')],['control',L('التحكم','Control')],['tna',L('الاحتياجات التدريبية','Training needs')]];
@@ -19233,20 +19285,22 @@ function pmxPrint(codes){codes=(codes||[]).filter(function(c){return c&&PMX.out&
 async function pmxAutoLoad(userClick){if(PMX.d||PMX.busy)return;PMX.hint='';
   try{var h=await suiteFileHandle('pms');
     if(!h){PMX.hint=L('مفيش ملف نظام الأداء في فولدر System Files. اختاره من زرار "اختر ملف نظام الأداء".','No Performance file was found in the System Files folder. Choose it with the "Choose the Performance file" button.');render();return}
-    var sd=await suiteDir(),ok=false;
-    if(userClick){ok=await suiteAllow(sd||h,false)}else{var q=await h.queryPermission({mode:'read'});ok=q==='granted'}
+    var sd=h.isServer?null:await suiteDir(),ok=false;
+    if(h.isServer){ok=true}else if(userClick){ok=await suiteAllow(sd||h,false)}else{var q=await h.queryPermission({mode:'read'});ok=q==='granted'}
     if(!ok){PMX.hint=L('الملف موجود في فولدر System Files، لكن المتصفح محتاج إذن. اضغط "تحميل من فولدر System Files".','The file is in the System Files folder, but the browser needs permission. Press "Load from the System Files folder".');render();return}
     await pmxLoad(await h.getFile())}catch(e){PMX.err=String(e&&e.message||e);render()}}
-function pmxAutoHook(){if(PMX.d||PMX.busy||PMX.autoTried)return;if(!(STATE.handle||(STATE.fh&&STATE.fh.pms)))return;PMX.autoTried=true;setTimeout(function(){pmxAutoLoad(false)},0)}
+function pmxAutoHook(){if(PMX.d||PMX.busy||PMX.autoTried)return;if(!(PMSS.active||STATE.handle||(STATE.fh&&STATE.fh.pms)))return;PMX.autoTried=true;setTimeout(function(){pmxAutoLoad(false)},0)}
 function pmxFormPanel(){var c=PMX.formCode;if(!c||!PMX.out||!PMX.out.emps[c])return '';var e=PMX.out.emps[c],ord=pmxFiltered().map(function(x){return x.code}),i=ord.indexOf(c);
   return '<section class="card" id="pmxFormPanel" data-no-global-filter="1"><div class="pbline"><div><b>'+L('نموذج التقييم السنوي','Annual appraisal form')+'</b> \u00b7 '+esc(e.name)+' \u00b7 '+esc(e.code)+' <button class="mini ebtn" data-act="pmx-form-print">'+L('طباعة','Print')+'</button> <button class="mini" data-act="pmx-form-nav" data-d="-1"'+(i<=0?' disabled':'')+'>\u2190</button> <button class="mini" data-act="pmx-form-nav" data-d="1"'+(i<0||i>=ord.length-1?' disabled':'')+'>\u2192</button> <button class="mini" data-act="pmx-open" data-c="'+esc(e.code)+'">'+L('فتح للإدخال','Open for entry')+'</button> <button class="mini" data-act="pmx-form-close">'+L('إغلاق','Close')+'</button></div></div><div class="pmx-form-screen">'+pmxFormHtml(c)+'</div></section>'}
 async function trainWriteFile(entries){
   var M=STATE.model,fi=M&&M.files&&M.files.pms;
   if(!fi)throw new Error(L('حمّل ملف الأداء الأول.','Load the Performance file first.'));
-  var dir=await mpeGetDir(false),fh;
-  try{fh=await dir.getFileHandle(fi.name)}catch(e){throw new Error(L('ملف الأداء غير موجود في الفولدر الذي اخترته.','The Performance file is not in the folder you chose.'))}
+  await pmssEnsure();var SRV=PMSS.active,dir=null,fh=null;
+  if(SRV){fh=pmssHandle()}else{
+  dir=await mpeGetDir(false);
+  try{fh=await dir.getFileHandle(fi.name)}catch(e){throw new Error(L('ملف الأداء غير موجود في الفولدر الذي اخترته.','The Performance file is not in the folder you chose.'))}}
   var f=await fh.getFile();
-  if(fi.lm&&!(typeof CLOUD!=='undefined'&&CLOUD.dir)&&f.lastModified!==fi.lm)throw new Error(L('ملف الأداء اتغيّر على الجهاز: حمّله تاني من الإعدادات.','The Performance file changed on disk: load it again from Settings.'));
+  if(fi.lm&&(SRV||!(typeof CLOUD!=='undefined'&&CLOUD.dir))&&f.lastModified!==fi.lm)throw new Error(L('ملف الأداء اتغيّر على الجهاز: حمّله تاني من الإعدادات.','The Performance file changed on disk: load it again from Settings.'));
   var bytes=new Uint8Array(await f.arrayBuffer()),zip=await JSZip.loadAsync(bytes);
   var pCal=await mpeSheetPath(zip,'Training Calendar'),pRec=await mpeSheetPath(zip,'Training Records'),pCat=await mpeSheetPath(zip,'Training Catalog'),pEmp=await mpeSheetPath(zip,'Employees');
   var xC=await zip.file(pCal).async('string'),xR=await zip.file(pRec).async('string'),xK=await zip.file(pCat).async('string'),xE=await zip.file(pEmp).async('string'),sst=await mpeSst(zip);
@@ -19289,7 +19343,7 @@ async function trainWriteFile(entries){
       rw.push(e.id)}});
   var written=cw.concat(rw);
   if(!written.length)return {count:0,skipped:skip,written:[]};
-  var bak='';if(HR_BACKUP){bak=fi.name.replace(/(\.[^.]+)$/,'.bak-'+tmxStamp2()+'$1');var bh=await bakHandle(dir,bak),bw=await bh.createWritable();await bw.write(bytes);await bw.close()}
+  var bak='';if(HR_BACKUP&&!SRV){bak=fi.name.replace(/(\.[^.]+)$/,'.bak-'+tmxStamp2()+'$1');var bh=await bakHandle(dir,bak),bw=await bh.createWritable();await bw.write(bytes);await bw.close()}
   zip.file(pCal,outC,{createFolders:false});zip.file(pRec,outR,{createFolders:false});
   var wbx=await zip.file('xl/workbook.xml').async('string');wbx=wbx.replace(/<calcPr\b([^>]*?)\/>/,function(mm,a){return /fullCalcOnLoad/.test(a)?mm:'<calcPr'+a+' fullCalcOnLoad="1"/>'});zip.file('xl/workbook.xml',wbx,{createFolders:false});
   var out=await zip.generateAsync({type:'uint8array',compression:'DEFLATE',compressionOptions:{level:6}});
@@ -22599,6 +22653,7 @@ function vFiles0(){
   h+='<div class="files">'+(WFS.active?[]:wfSplit?['wfe','wfr']:['wf']).map(function(k){var f=(k==='wfr'&&!F.wfr&&F.wf)?F.wf:F[{wfe:'wf',wfr:'wfr'}[k]||k];var st=f&&f.ok?'<span class="sev ok">\u2714 '+L('\u0645\u062d\u0645\u0651\u0644','loaded')+'</span>':'<span class="sev warn">'+L('\u063a\u064a\u0631 \u0645\u062d\u0645\u0651\u0644','not loaded')+'</span>';
     return '<div class="fc" style="border-top-color:'+SYSCOL[k]+'"><div class="nm">'+esc(sysName(k))+'</div><div class="fn">'+(k==='tm'?L('\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u062d\u0636\u0648\u0631 \u0645\u062d\u0641\u0648\u0638\u0629 \u0639\u0644\u0649 \u0627\u0644\u0633\u064a\u0631\u0641\u0631','Attendance data is stored on the server'):f?esc(f.name)+'<br>'+esc(f.mod||''):L('\u0644\u0645 \u064a\u064f\u0639\u062b\u0631 \u0639\u0644\u0649 \u0645\u0644\u0641','No file found'))+'</div><div class="st">'+st+'</div><div class="fb">'+pickBtns(k)+'</div></div>'}).join('')+'</div>';
   if(HRA&&HRA.token){h+='<section class="card" style="margin:14px 0"><h3>'+L('بيانات القوى العاملة على السيرفر','Workforce data on the server')+'</h3>'+(WFS.active?'<div class="cl-info"><span class="sev ok">'+L('على السيرفر','On the server')+'</span> '+L('كل بيانات القوى العاملة بتتقري وبتتحفظ على السيرفر، ومفيش ملف إكسيل مطلوب.','All Workforce data is read from and saved to the server; no Excel file is needed.')+'</div>':'<div class="cl-info"><span class="sev warn">'+L('من الملف','From the file')+'</span> '+L('الموظفين والإعدادات لسه بيتقروا من ملف القوى العاملة.','Employees and Settings are still read from the Workforce file.')+'</div>')+(WFS.err?'<div class="banner crit" style="margin-top:8px">'+esc(WFS.err)+'</div>':'')+(WFS.active&&WFS.data&&WFS_EXTRA.some(function(x){return !WFS.data[x[1]]&&WFS.rawX&&WFS.rawX[x[1]]})?'<div class="actions" style="margin-top:8px"><button class="mini" data-act="wfs-migrate-mp"'+(WFS.busy?' disabled':'')+'>'+L('ترحيل باقي بيانات القوى العاملة للسيرفر','Move the rest of the Workforce data to the server')+'</button></div>':'')+(WFS.active&&WFS.data?'<div class="actions" style="margin-top:8px"><button class="mini" data-act="wfs-audit">'+L('سجل التعديلات على السيرفر','Server change log')+' ('+((WFS.data.aud||[]).length)+')</button></div>':'')+(WFS.active?'':'<div class="actions" style="margin-top:8px"><button class="mini" data-act="wfs-migrate"'+(WFS.busy||!WFS_WRITES_READY?' disabled':'')+'>'+L('ترحيل الموظفين والإعدادات للسيرفر','Move employees and Settings to the server')+'</button></div>'+(WFS_WRITES_READY?'':'<div class="note">'+L('بعد الترحيل مش هتشتغل مؤقتًا: تعديل قوايم الإعدادات، إضافة وتعديل وظيفة في الإعدادات، تعليم الإدارات المركزية، وخبرات الموظف السابقة.','After the move these stay unavailable for now: editing the Settings lists, adding or editing a position in Settings, marking central departments, and previous work experience.')+'</div>'))+'</section>'}
+  if(HRA&&HRA.token){h+='<section class="card" style="margin:14px 0"><h3>'+L('ملف الأداء على السيرفر','Performance file on the server')+'</h3>'+(PMSS.active?'<div class="cl-info"><span class="sev ok">'+L('على السيرفر','On the server')+'</span> '+L('ملف نظام الأداء (التقييمات والمؤشرات والتدريب) بيتقري وبيتحفظ على السيرفر، ومفيش ملف مطلوب على الدرايف.','The Performance workbook (appraisals, KPIs, training) is read from and saved to the server; no file is needed on Drive.')+'</div>'+(PMSS.at?'<div class="note">'+L('آخر حفظ: ','Last saved: ')+esc(new Date(PMSS.at).toLocaleString('en-GB'))+(PMSS.by?' · '+esc(PMSS.by):'')+'</div>':''):'<div class="cl-info"><span class="sev warn">'+L('مش على السيرفر','Not on the server')+'</span> '+L('ارفع ملف نظام الأداء مرة واحدة عشان يتحفظ على السيرفر.','Upload the Performance workbook once so it is kept on the server.')+'</div>')+(PMSS.err?'<div class="banner crit" style="margin-top:8px">'+esc(PMSS.err)+'</div>':'')+'<div class="actions" style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="mini" data-act="pms-migrate"'+(PMSS.busy?' disabled':'')+'>'+(PMSS.active?L('استبدال الملف على السيرفر','Replace the file on the server'):L('رفع ملف الأداء للسيرفر','Move the Performance file to the server'))+'</button>'+(PMSS.active?'<button class="mini" data-act="pms-download">'+L('تنزيل نسخة من ملف الأداء','Download a copy of the Performance file')+'</button>':'')+'</div></section>'}
   if(M.at)h+='<div class="note">'+L('\u0622\u062e\u0631 \u062a\u062d\u0645\u064a\u0644: ','Last load: ')+esc(new Date(M.at).toLocaleString('en-GB'))+'</div>';
   if(M.files&&Object.keys(M.files).some(function(k){return M.files[k]&&/Embedded snapshot/.test(M.files[k].mod||'')}))h+='<div class="note">'+L('تم تحميل بيانات البداية من نسخة محلية مضمنة من ملفات Excel المرفقة بالمشروع. هذه لقطة بيانات وليست اتصالًا مباشرًا بملفات Excel؛ استخدم «اختيار الملف» أو «تحديث» لاستيراد أحدث نسخة. لا يتم إرسال البيانات إلى الإنترنت.','The initial data was loaded from a local embedded snapshot of the project Excel files. This is a snapshot, not a live Excel connection; use Choose file or Refresh to import updated workbooks. Data is not sent to the internet.')+'</div>';
   h+='<section class="card" style="margin-top:18px"><h3>'+L('النسخ الاحتياطي واستعادة البيانات','Backup & Restore')+'</h3>'+
