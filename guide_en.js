@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zw",
+ "version": "Flex-HRMIS_221226zx",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,14 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zx": {
+   "title": "Requisitions and candidates on the server",
+   "items": [
+    "The migration now moves requisitions and candidates with employees, Settings and the plan; one button if you migrated before.",
+    "A new requisition, adding, editing, evaluating and staging a candidate are saved on the server.",
+    "CORPORATE marking and renames of departments and positions apply to requisitions and candidates."
+   ]
+  },
   "Flex-HRMIS_221226zw": {
    "title": "Manpower Plan on the server",
    "items": [
@@ -2705,7 +2713,7 @@ window.FLEX_GUIDE_EN={
     ],
     [
      "p",
-     "The Manpower Plan moves to the server with the migration. If you migrated before, a one-time \"Move the Manpower Plan to the server\" button appears. After that adding and editing positions in the plan and marking CORPORATE are saved on the server, and the Multi-Plant file migration is not available after the move."
+     "The Manpower Plan, requisitions and candidates move to the server with the migration. If you migrated before, a one-time \"Move the plan, requisitions and candidates to the server\" button appears. After that adding a requisition, adding, editing, evaluating and staging a candidate, adding and editing plan positions and marking CORPORATE are saved on the server, and renames of departments and positions apply to them. The Multi-Plant file migration is not available after the move."
     ],
     [
      "p",
