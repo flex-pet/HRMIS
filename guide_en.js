@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzk",
+ "version": "Flex-HRMIS_221226zzl",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzl": {
+   "title": "Attendance screen: removed the \"saved on the server\" line",
+   "items": [
+    "The \"Attendance data saved on the server\" line was removed from the top of the Attendance screen. The server status shows in the TM engine button. The saving, waiting, error and conflict lines still appear."
+   ]
+  },
   "Flex-HRMIS_221226zzk": {
    "title": "Server status buttons at the top of each screen",
    "items": [

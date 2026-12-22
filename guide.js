@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzk",
+ "version": "Flex-HRMIS_221226zzl",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzk",
-  "page": "Flex-HRMIS_221226zzk",
+  "code": "Flex-HRMIS_221226zzl",
+  "page": "Flex-HRMIS_221226zzl",
   "portal": "Flex-HRMIS_221226z"
  },
  "guides": [
@@ -3485,6 +3485,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzl",
+   "date": "2026-12-22",
+   "title": "شاشة الحضور: شيل سطر «محفوظة على السيرفر»",
+   "items": [
+    "سطر «بيانات الحضور محفوظة على السيرفر» اتشال من أعلى شاشة الحضور. حالة السيرفر بتبان في زرار TM engine. وبيفضل يظهر سطر الحفظ والانتظار والخطأ والتعارض."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzk",
    "date": "2026-12-22",
