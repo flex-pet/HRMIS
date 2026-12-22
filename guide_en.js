@@ -16,7 +16,7 @@ window.FLEX_GUIDE_EN={
   "Flex-HRMIS_221226zzp": {
    "title": "Employee portal: Performance management page",
    "items": [
-    "A new, independent \"Performance management\" tab after \"My team\" in the portal for managers, with \"Performance indicators\", \"KPI readings\" and \"Competency ratings\" one under the other on one page.",
+    "A new, independent \"Performance management\" tab after \"My team\" in the portal for managers, with three tabs side by side: \"Performance indicators\", \"KPI readings\" and \"Competency ratings\"; the page title is \"Performance management\".",
     "The three tabs were removed from \"My team\"."
    ]
   },
@@ -3537,7 +3537,7 @@ window.FLEX_GUIDE_EN={
     [
      "list",
      [
-      "The \"Competency ratings\" section (below \"KPI readings\" on the same Performance management page): choose the year, open a team member and rate each competency from 1 to 5 with a note, then save. A rating HR entered is locked for you, and an approved appraisal is locked for everyone.",
+      "The \"Competency ratings\" tab (the third one beside \"KPI readings\" on the Performance management page): choose the year, open a team member and rate each competency from 1 to 5 with a note, then save. A rating HR entered is locked for you, and an approved appraisal is locked for everyone.",
       "A period closed by HR (a quarter or the year) accepts no new readings.",
       "You enter readings for all levels under you in the structure (not only direct reports).",
       "A reading HR entered is locked for you; only HR can change it.",
