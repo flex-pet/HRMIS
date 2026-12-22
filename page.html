@@ -2696,7 +2696,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_221226zg';
+var HRA_CODE_EXPECTED='Flex-HRMIS_221226zh';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -16057,7 +16057,7 @@ function tssTables(){return [
  {id:'lv',t:L('أنواع الإجازات والمأموريات','Leave & mission types'),hdr:5,r1:6,r2:25,cols:['V','W','X','Y'],types:{Y:'n'}},
  {id:'hol',t:L('العطلات الرسمية','Public holidays'),hdr:10,r1:11,r2:70,cols:['S','T'],types:{S:'date'}}]}
 function tssIso(serial){var n=Number(serial);if(!isFinite(n)||n<=0)return '';return new Date((n-25569)*86400000).toISOString().slice(0,10)}
-function tssTimeStr(f){var n=Number(f);if(!isFinite(n))return '';var m=Math.round((n%1)*1440);return ('0'+Math.floor(m/60)%24).slice(-2)+':'+('0'+m%60).slice(-2)}
+function tssTimeStr(f){if(f===''||f==null)return '';var n=Number(f);if(!isFinite(n))return '';var m=Math.round((n%1)*1440);return ('0'+Math.floor(m/60)%24).slice(-2)+':'+('0'+m%60).slice(-2)}
 function tssRawCell(ctx,col,row){var t=mpeCellText(ctx.xml,ctx.sst,col,row);return t==null?'':String(t)}
 /* Bridge the Time Management workbook selected in Settings & Sources to the attendance engine.
    The general source loader stores its file handle in STATE.fh.tm (or in the selected folder),
@@ -16094,6 +16094,7 @@ async function tssEnsureAttendanceWorkbook(allowPermissionPrompt,light){
   return true;
 }
 async function tssLoad(allowPermissionPrompt){
+  if(TMS.active){if(TSS.loading)return;if(!TMX.wb){TSS.err=L('بيانات الحضور لسه بتتحمّل من السيرفر: اضغط «تحديث» بعد لحظات.','The attendance data is still loading from the server: press Reload in a moment.');render();return}TSS.err='';TSS.data=tssSrvData();render();return}
   if(TSS.loading)return;TSS.loading=true;TSS.err='';
   try{
     await tssEnsureAttendanceWorkbook(!!allowPermissionPrompt,true);
@@ -16111,6 +16112,68 @@ async function tssLoad(allowPermissionPrompt){
     TSS.data=d}
   catch(e){TSS.err=String(e&&e.message||e)}
   TSS.loading=false;render()}
+/* ---------- attendance settings kept on the server (TMX.wb): the same screen, no file ---------- */
+var TSS_KV=[
+ ['proc',['قواعد المعالجة','Processing rules'],[['S','window','نافذة تجميع البصمات','Punch grouping window','set_Window',1],['S','dupMin','حد تجاهل البصمة المكررة','Duplicate punch limit','set_DupMin',1],['S','maxSession','أقصى مدة جلسة','Maximum session length','set_MaxSession',1],['S','payStart','يوم بداية شهر الرواتب','Payroll month start day','set_PayrollStart',1],['S','otMin','أقل إضافي يُحتسب','Minimum overtime counted','set_OTMin',1],['S','otRound','تقريب الإضافي','Overtime rounding','set_OTRound',1],['S','noOT','درجات بدون إضافي (مفصولة بفاصلة)','Grades without overtime (comma separated)','set_NoOTGrades',0]]],
+ ['abs',['جدول العمل والإجازات الأسبوعية','Work days and weekly rest'],[['X','genOff','الراحة الأسبوعية للجدول العام','General schedule weekly rest','set_GenOff',0],['X','lastSat','آخر سبت في الشهر يوم عمل (Yes/No)','Last Saturday is a work day (Yes/No)','set_LastSatWork',0],['X','rotRest','أيام الراحة في الجدول الدوّار','Rest days in the rotating schedule','set_RotRest',1],['X','flexRest','أيام الراحة في الجدول المرن','Rest days in the flexible schedule','set_FlexRest',1]]],
+ ['pen',['قواعد الجزاءات والعمل الإضافي','Penalty & overtime rules'],[['X','grace','دقائق السماح','Grace minutes','set_Grace',1],['X','graceUses','مرات السماح في الشهر','Grace uses per month','set_GraceUses',1],['X','lateAbs','التأخير الذي يُعد غياب (دقيقة)','Late minutes counted as absence','set_LateAbsent',1],['X','tol','سماح الانصراف المبكر','Early-leave tolerance','set_EarlyTol',1],['X','capM','الحد الأقصى للجزاء في الشهر','Monthly penalty cap','set_PenCapMonth',1],['X','capOne','الحد الأقصى للجزاء الواحد','Single penalty cap','set_PenCapOne',1],['X','absSpell','حد فترة الغياب','Absence spell limit','set_AbsSpell',1],['X','rateN','معدل الإضافي العادي','Normal overtime rate','set_OTRateNormal',1],['X','rateH','معدل إضافي الراحة والعطلات','Rest/holiday overtime rate','set_OTRateHoliday',1]]],
+ ['comp',['الإجازات التعويضية والإضافي','Compensatory leave and overtime'],[['X','compCat','فئات التعويضي','Compensatory categories','set_CompCategory',0],['X','compDepts','إدارات التعويضي','Compensatory departments','set_CompDepts',0],['X','compPos','وظائف التعويضي','Compensatory positions','set_CompPositions',0],['X','otPos','وظائف الإضافي','Overtime positions','set_OTPositions',0],['X','compHours','ساعات إضافي لكل يوم تعويضي','Overtime hours per compensatory day','set_CompHours',1],['X','compRestMin','أقل مدة عمل في الراحة','Minimum rest-day work','set_CompRestMin',1],['X','compHoliday','أيام التعويض عن العطلة','Compensatory days per holiday','set_CompHoliday',1]]],
+ ['al',['الإجازة السنوية','Annual leave'],[['X','lvAfter','الاستحقاق بعد (شهر)','Entitled after (months)','set_LvAfterMonths',1],['X','lvY1','أيام السنة الأولى','First-year days','set_LvY1',1],['X','lvY2','أيام من السنة الثانية','Days from the 2nd year','set_LvY2',1],['X','lvY10','أيام بعد سنوات الخدمة','Days after the service years','set_LvY10',1],['X','lvYears','سنوات الخدمة للاستحقاق الأعلى','Service years for the top entitlement','set_LvYears',1],['X','lvAge','السن للاستحقاق الأعلى','Age for the top entitlement','set_LvAge',1],['X','lvDis','أيام ذوي الإعاقة','Disability days','set_LvDis',1],['X','lvLow','حد الرصيد المنخفض','Low-balance limit','set_LvLow',1],['X','lvHazard','أيام بدل الخطورة','Hazard allowance days','set_LvHazard',1],['X','lvCasual','العارضة تُخصم من السنوية (Yes/No)','Casual leave deducted from annual (Yes/No)','set_LvCasualDed',0],['X','lvBasis','أساس سنة الإجازة','Leave year basis','set_LvBasis',0],['X','lvDisDept','إدارات ذوي الإعاقة','Disability departments','set_LvDisDept',0]]]];
+function tssSrvVal(src,key){var W=TMX.wb,o=src==='S'?(W.settings||{}):(W.extra||{});var v=o[key];return v==null?'':String(v)}
+function tssSrvData(){
+  var W=TMX.wb,d={kv:[],tables:[]};
+  TSS_KV.forEach(function(g){d.kv.push({id:g[0],t:L(g[1][0],g[1][1]),items:g[2].map(function(f){return {c:'kv_'+f[0]+'_'+f[1],r:'',label:L(f[2],f[3]),note:f[4],v:tssSrvVal(f[0],f[1]),src:f[0],key:f[1]}})})});
+  function tab(id,title,heads,types,rowsVals,extra){var cols=heads.map(function(h,i){return id+i+'_'}),rows=[],n=rowsVals.length+(extra==null?2:extra);
+    for(var i=0;i<n;i++){var vals={},any=false;cols.forEach(function(c,j){var v=rowsVals[i]?rowsVals[i][j]:'';v=v==null?'':v;vals[c]=v;if(v!=='')any=true});rows.push({r:i+1,vals:vals,any:any,calc:{}})}
+    var hd={},ty={};cols.forEach(function(c,j){hd[c]=heads[j];if(types[j])ty[c]=types[j]});
+    d.tables.push({id:id,t:title,types:ty,cols:cols,heads:hd,rows:rows,calc:null,ncol:heads.length})}
+  tab('shifts',L('الورديات','Shifts'),[L('الكود','Code'),L('بداية','Start'),L('نهاية','End')],[null,'time','time'],(W.shifts||[]).map(function(s){return [s.code,s.start,s.end]}));
+  tab('sched',L('أنواع جداول العمل','Schedule types'),[L('نوع الجدول','Schedule type'),L('الورديات المسموحة (مفصولة بفاصلة)','Allowed shifts (comma separated)')],[null,null],Object.keys(W.types||{}).map(function(k){return [k,String(W.types[k]||'').replace(/^,|,$/g,'')]}));
+  tab('lv',L('أنواع الإجازات والمأموريات','Leave & mission types'),[L('النوع','Type'),L('الاسم العربي','Arabic name'),L('الفئة','Category'),L('الحد الأقصى','Limit')],[null,null,null,'n'],(W.leaveTable||[]).map(function(r){return [r[0],r[1],r[2],r[3]]}));
+  var X=W.extra||{};
+  [['late1','tLG',L('التأخير - الوردية العامة','Late - General shift')],['late2','tLS',L('التأخير - عمال الورديات','Late - Shift staff')],['absn','tAbs',L('الغياب بدون إذن','Absence without permission')],['early','tEL',L('الانصراف المبكر بدون إذن','Leaving early without permission')]].forEach(function(p){
+    var rows=(X[p[1]]||[]).map(function(r){return Array.prototype.slice.call(r)}),w=Math.max(3,rows.reduce(function(m,r){return Math.max(m,r.length)},0)),heads=[];
+    for(var j=0;j<w;j++)heads.push(j===0?L('من','From'):j===1?L('إلى','To'):j===2?L('الجزاء','Penalty'):L('عمود ','Column ')+(j+1));
+    tab(p[0],p[2],heads,heads.map(function(){return 'n'}),rows)});
+  tab('hol',L('العطلات الرسمية','Public holidays'),[L('التاريخ','Date'),L('الاسم','Name')],['date',null],Object.keys(W.holidays||{}).map(Number).sort(function(a,b){return a-b}).map(function(k){return [k,W.holidays[k]]}),5);
+  return d}
+function tssSrvNum(v){var s=String(v==null?'':v).trim();return s===''?'':(isFinite(Number(s))?Number(s):s)}
+function tssSrvApply(){
+  var W=TMX.wb,D=TSS.data,ch=tssChanges();if(ch.err)throw new Error(ch.err);
+  var changed={};ch.out.forEach(function(e){changed[e.c]=1});
+  if(!ch.out.length)return 0;
+  var backup=JSON.stringify({settings:W.settings,extra:W.extra,shifts:W.shifts,types:W.types,leaveTable:W.leaveTable,holidays:W.holidays});
+  function val(c,r){var el=document.getElementById('tss_'+c+r);return el?String(el.value||'').trim():''}
+  try{
+    W.settings=W.settings||{};W.extra=W.extra||{};
+    D.kv.forEach(function(g){g.items.forEach(function(it){if(!changed[it.c])return;var nv=val(it.c,''),o=it.src==='S'?W.settings:W.extra;o[it.key]=tssSrvNum(nv)===''?(it.src==='X'&&['compCat','compDepts','compPos','otPos','lvDisDept'].indexOf(it.key)>=0?'':null):tssSrvNum(nv)})});
+    var must=[['S','window'],['S','dupMin'],['S','maxSession'],['S','payStart'],['S','otMin'],['S','otRound'],['X','genOff'],['X','lastSat'],['X','rotRest'],['X','flexRest']];
+    must.forEach(function(m){var o=m[0]==='S'?W.settings:W.extra;if(o[m[1]]==null||o[m[1]]==='')throw new Error(L('قيمة ناقصة: ','Missing value: ')+m[1]+' (set_'+m[1]+')')});
+    if(!(Number(W.settings.payStart)>=1&&Number(W.settings.payStart)<=28))throw new Error(L('يوم بداية شهر الرواتب لازم يكون من 1 إلى 28.','The payroll start day must be 1 to 28.'));
+    D.tables.forEach(function(tb){
+      if(!tb.cols.some(function(c){return changed[c]}))return;
+      var rows=[];tb.rows.forEach(function(rw){var v=tb.cols.map(function(c){return tssRowVal(tb,c,rw.r)});if(v.some(function(x){return x!==''}))rows.push(v)});
+      if(tb.id==='shifts'){W.shifts=rows.map(function(v){if(v[0]===''||v[1]===''||v[2]==='')throw new Error(L('وردية ناقصة: كود وبداية ونهاية مطلوبين.','Incomplete shift: code, start and end are required.'));return {code:String(v[0]),start:v[1],end:v[2]}})}
+      else if(tb.id==='sched'){var t={};rows.forEach(function(v){if(v[0]==='')throw new Error(L('نوع جدول بدون اسم.','A schedule type without a name.'));var a=String(v[1]||'').replace(/ /g,'').toUpperCase();t[String(v[0]).trim()]=a?(','+a+','):''});W.types=t}
+      else if(tb.id==='lv'){W.leaveTable=rows.map(function(v){if(v[0]==='')throw new Error(L('نوع إجازة بدون اسم.','A leave type without a name.'));return [v[0],v[1]===''?null:v[1],v[2]===''?null:v[2],v[3]===''?null:v[3]]})}
+      else if(tb.id==='hol'){var h={};rows.forEach(function(v){if(v[0]===''||!isFinite(Number(v[0])))throw new Error(L('عطلة بدون تاريخ صالح.','A holiday without a valid date.'));h[Math.floor(Number(v[0]))]=String(v[1]==null?'':v[1])});W.holidays=h}
+      else{var key={late1:'tLG',late2:'tLS',absn:'tAbs',early:'tEL'}[tb.id];W.extra[key]=rows.map(function(v){return v.map(function(x){return x===''?null:x})})}});
+    tmxBuild();
+    if(!TMX.built)throw new Error(L('تعذّر بناء الحضور بالإعدادات الجديدة.','Could not build attendance with the new settings.'));
+  }catch(e){var b=JSON.parse(backup);W.settings=b.settings;W.extra=b.extra;W.shifts=b.shifts;W.types=b.types;W.leaveTable=b.leaveTable;W.holidays=b.holidays;try{tmxBuild()}catch(_e){}throw e}
+  TMX.pen=null;TMX.fromSnap=null;TMX.snapPromise=tmxSaveSnapshot();try{tmxSyncSuiteLeaves()}catch(e){}
+  try{var k='suite_tmsettings_log',a=JSON.parse(localStorage.getItem(k)||'[]');ch.out.forEach(function(e){a.push({at:new Date().toISOString().slice(0,19).replace('T',' '),user:(typeof ENT!=='undefined'&&ENT.user)||'',cell:e.c+e.r,old:e.old,nu:e.v})});localStorage.setItem(k,JSON.stringify(a.slice(-500)))}catch(e){}
+  return ch.out.length}
+function tssRowVal(tb,c,r){var el=document.getElementById('tss_'+c+r);if(!el)return '';var nv=String(el.value||'').trim(),t=tb.types[c];if(nv==='')return '';
+  if(t==='time'){var m=/^(\d{1,2}):(\d{2})$/.exec(nv);if(!m)throw new Error(L('وقت غير صالح','Invalid time'));return (+m[1]*60+ +m[2])/1440}
+  if(t==='date'){var s=D2S(nv);if(!isFinite(s))throw new Error(L('تاريخ غير صالح','Invalid date'));return s}
+  if(t==='n'){if(!isFinite(Number(nv)))throw new Error(L('رقم مطلوب','A number is required'));return Number(nv)}
+  return nv}
+function tssSrvSave(){
+  if(TSS.busy||!TSS.data)return;TSS.busy=true;
+  try{var n=tssSrvApply();TSS.msg=n?L('تم حفظ '+n+' تعديل على السيرفر، واتعاد حساب الحضور.','Saved '+n+' change(s) on the server; attendance was recalculated.'):L('ما فيش تغيير.','No change.');TSS.msgType=n?'ok':'info';if(n)TSS.data=null}
+  catch(e){TSS.msg=String(e&&e.message||e);TSS.msgType='crit'}
+  TSS.busy=false;render()}
 function tssInput(id,type,val,extra){
   if(type==='date')return '<input id="'+id+'" type="date" value="'+esc(tssIso(val))+'" data-o="'+esc(val)+'">';
   if(type==='time')return '<input id="'+id+'" type="time" value="'+esc(tssTimeStr(val))+'" data-o="'+esc(val)+'">';
@@ -16143,6 +16206,7 @@ async function tssWrite(edits){
   hrMarkSaved('attendance settings');
   return {count:edits.length,backup:bak}}
 async function tssSave(){
+  if(TMS.active)return tssSrvSave();
   if(TSS.busy||!TSS.data)return;var ch=tssChanges();
   if(ch.err){TSS.msg=ch.err;TSS.msgType='crit';render();return}
   if(!ch.out.length){TSS.msg=L('ما فيش تغيير.','No change.');TSS.msgType='info';render();return}
@@ -22728,15 +22792,15 @@ function vSetLists0(){
   return h}
 function vTss(){
   if(!TSS.data&&!TSS.loading&&!TSS.err)setTimeout(tssLoad,0);
-  var h='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>'+L('إعدادات الحضور','Attendance settings')+'</h2><button class="mini" data-act="tss-reload">'+L('تحديث','Reload')+'</button></div><p class="tmx-t">'+L('كل الخلايا الصفرا في شيت Settings في ملف Time Management تُعدَّل من هنا. الحفظ بيكتب في الملف على طول وبيعيد حساب الحضور بالإعدادات الجديدة.','All the yellow cells of the Settings sheet of the Time Management file are edited here. Saving writes into the file and recalculates the attendance with the new settings.')+'</p>';
+  var h='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>'+L('إعدادات الحضور','Attendance settings')+'</h2><button class="mini" data-act="tss-reload">'+L('تحديث','Reload')+'</button></div><p class="tmx-t">'+(TMS.active?L('إعدادات الحضور محفوظة على السيرفر وتُعدَّل من هنا. الحفظ بيعيد حساب الحضور بالإعدادات الجديدة وبيتحفظ من غير أي ملف.','The attendance settings are kept on the server and edited here. Saving recalculates the attendance with the new settings, with no file.'):L('كل الخلايا الصفرا في شيت Settings في ملف Time Management تُعدَّل من هنا. الحفظ بيكتب في الملف على طول وبيعيد حساب الحضور بالإعدادات الجديدة.','All the yellow cells of the Settings sheet of the Time Management file are edited here. Saving writes into the file and recalculates the attendance with the new settings.'))+'</p>';
   if(TSS.msg)h+='<div class="banner '+(TSS.msgType||'ok')+'">'+esc(TSS.msg)+'</div>';
-  if(TSS.err)h+='<div class="banner crit">'+esc(TSS.err)+'</div><div class="frm" style="margin:8px 0 14px"><button class="mini ebtn" data-act="tss-pick-wb">'+L('اختيار / ربط ملف Time Management','Choose / connect Time Management file')+'</button></div>';
+  if(TSS.err)h+='<div class="banner crit">'+esc(TSS.err)+'</div>'+(TMS.active?'':'<div class="frm" style="margin:8px 0 14px"><button class="mini ebtn" data-act="tss-pick-wb">'+L('اختيار / ربط ملف Time Management','Choose / connect Time Management file')+'</button></div>');
   if(!TSS.data)return h+'<p class="sub">'+(TSS.loading?L('جاري القراءة من ملف الحضور ...','Reading the attendance file ...'):'')+'</p>';
   var D=TSS.data;
   D.kv.forEach(function(g){h+='<section class="card" style="margin:12px 0"><h3 class="dh" style="margin-top:0">'+esc(g.t)+'</h3><div class="frm">'+g.items.map(function(it){var num=/^-?\d+(\.\d+)?$/.test(it.v);return '<label class="fld"><span>'+esc(it.label)+'</span>'+tssInput('tss_'+it.c+it.r,num?'n':'s',it.v)+(it.note?'<small class="sub">'+esc(it.note)+'</small>':'')+'</label>'}).join('')+'</div></section>'});
   D.tables.forEach(function(tb){h+='<section class="card" style="margin:12px 0"><h3 class="dh" style="margin-top:0">'+esc(tb.t)+'</h3><div style="overflow-x:auto"><table class="tbl"><thead><tr>'+tb.cols.map(function(c){return '<th>'+esc(tb.heads[c]||c)+'</th>'}).join('')+(tb.calc?Object.keys(tb.calc).map(function(c){return '<th>'+esc(tb.calc[c])+'</th>'}).join(''):'')+'</tr></thead><tbody>'+
     tb.rows.filter(function(rw,i){return rw.any||tb.rows.slice(0,i).filter(function(x){return !x.any}).length<2}).map(function(rw){return '<tr>'+tb.cols.map(function(c){return '<td>'+tssInput('tss_'+c+rw.r,tb.types[c]||'s',rw.vals[c],'min-width:'+(tb.types[c]?'90':'130')+'px')+'</td>'}).join('')+(tb.calc?Object.keys(tb.calc).map(function(c){var v=Number(rw.calc[c]);return '<td>'+(isFinite(v)&&rw.calc[c]!==''?(Math.round(v*100)/100):'')+'</td>'}).join(''):'')+'</tr>'}).join('')+'</tbody></table></div></section>'});
-  h+='<div class="frm" style="margin:14px 0"><button class="btn" data-act="tss-save"'+(TSS.busy?' disabled':'')+'>'+L('حفظ التعديلات في Excel','Save the changes to Excel')+'</button></div>';
+  h+='<div class="frm" style="margin:14px 0"><button class="btn" data-act="tss-save"'+(TSS.busy?' disabled':'')+'>'+(TMS.active?L('حفظ الإعدادات','Save the settings'):L('حفظ التعديلات في Excel','Save the changes to Excel'))+'</button></div>';
   return h}
 function vMultiPlant(){
   var c=mpEnsureAllocations(),w=STATE.model&&STATE.model.wf,emps=(w&&Array.isArray(w.emps))?w.emps:[],hasPlant=!!(w&&w.hasPlantId);if(w&&w.mp&&w.emps){try{mpLiveCompute(w)}catch(_mpLiveErr){}}

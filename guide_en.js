@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zg",
+ "version": "Flex-HRMIS_221226zh",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,14 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zh": {
+   "title": "Attendance settings on the server",
+   "items": [
+    "The \"Attendance settings\" screen (processing rules, penalties, annual leave, shifts, schedule types, leave types, penalty tables and holidays) is now saved on the server with no Time Management file.",
+    "Saving checks the values and recalculates the attendance; on an error the previous values are restored.",
+    "No attendance screen needs the Time Management file any more after the first load."
+   ]
+  },
   "Flex-HRMIS_221226zg": {
    "title": "Attendance screens from the server data",
    "items": [

@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zg",
+ "version": "Flex-HRMIS_221226zh",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zg",
-  "page": "Flex-HRMIS_221226zg",
+  "code": "Flex-HRMIS_221226zh",
+  "page": "Flex-HRMIS_221226zh",
   "portal": "Flex-HRMIS_221226z"
  },
  "guides": [
@@ -3461,6 +3461,16 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zh",
+   "date": "2026-12-22",
+   "title": "إعدادات الحضور على السيرفر",
+   "items": [
+    "شاشة «إعدادات الحضور» (قواعد المعالجة والجزاءات والإجازة السنوية والورديات وأنواع الجداول والإجازات وجداول الجزاءات والعطلات) بقت بتتحفظ على السيرفر من غير ملف Time Management.",
+    "الحفظ بيتحقق من القيم ويعيد حساب الحضور، ولو في خطأ بيرجع القيم السابقة.",
+    "بكده مبقاش في أي شاشة حضور بتحتاج ملف Time Management بعد التحميل الأول."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zg",
    "date": "2026-12-22",
