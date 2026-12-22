@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226u",
+ "version": "Flex-HRMIS_221226w",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,19 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226w": {
+   "title": "Months: average or total",
+   "items": [
+    "A new \"Months in a quarter\" field in the KPI card: average (default) or total (for KPIs whose months add up, like the number of complaints). \"KPI performance\" works it out as you choose."
+   ]
+  },
+  "Flex-HRMIS_221226v": {
+   "title": "KPI performance screen",
+   "items": [
+    "A new \"KPI performance\" screen works out each employee's quarter scores, annual score and rating from the KPIs library and its readings, with no file.",
+    "\"Performance Center\" and \"Appraisals\" are marked old and will be removed once their replacements are complete."
+   ]
+  },
   "Flex-HRMIS_221226u": {
    "title": "KPIs only from the KPIs library",
    "items": [
@@ -1791,7 +1804,7 @@ window.FLEX_GUIDE_EN={
      "Try the cycle on one employee first before running it on everyone."
     ]
    ],
-   "where": "Menu › Performance & Development › Performance Center"
+   "where": "Menu › Performance & Development › Performance Center (old)"
   },
   "pmx": {
    "title": "Performance Center",
@@ -1831,7 +1844,7 @@ window.FLEX_GUIDE_EN={
      "Close the performance file in Excel before any save or sync."
     ]
    ],
-   "where": "Menu › Performance & Development › Performance Center"
+   "where": "Menu › Performance & Development › Performance Center (old)"
   },
   "pmx-sync": {
    "title": "Employee sync from the Workforce file",
@@ -1879,7 +1892,7 @@ window.FLEX_GUIDE_EN={
      "Running it writes to the performance file directly and asks for your confirmation before it starts."
     ]
    ],
-   "where": "Menu › Performance & Development › Performance Center"
+   "where": "Menu › Performance & Development › Performance Center (old)"
   },
   "pms": {
    "title": "Performance appraisal (overview)",
@@ -1923,7 +1936,7 @@ window.FLEX_GUIDE_EN={
      "If there are no final scores yet the average stays empty; it appears after recording goal results, closing the quarters and assessing competencies."
     ]
    ],
-   "where": "Menu › Performance & Development › Appraisals"
+   "where": "Menu › Performance & Development › Appraisals (old)"
   },
   "train": {
    "title": "Training and development",
@@ -2398,7 +2411,7 @@ window.FLEX_GUIDE_EN={
       "Fewer than 4 or more than 7 is refused with a message. \"Approve\" turns the proposal into approved KPIs that the employee sees.",
       "A new KPI the manager proposed that is not in the job description: if you approve it, it is added to the KPI section of the job description and to the approved list; if you remove it before approving, it is cancelled.",
       "Returning to the manager requires a note. Any change after approval comes back to you for approval again.",
-      "Each KPI in \"Approved indicators\" is edited in its own card: name (Arabic and English), definition, formula, unit, frequency, direction, weight and target. Changes to the name, definition, formula, frequency or unit are also written to the job description when approved; the weight and target apply to the approval only.",
+      "Each KPI in \"Approved indicators\" is edited in its own card: name (Arabic and English), definition, formula, unit, frequency, direction, how the months of a quarter combine (average or total), weight and target. Changes to the name, definition, formula, frequency or unit are also written to the job description when approved; the weight and target apply to the approval only.",
       "A floating counter at the bottom of the screen stays visible as you scroll and shows the number of KPIs (4 to 7), the weights total out of 100 and what is left; it turns green when the conditions are met.",
       "Under the KPI list is an \"Add a new indicator\" box (available while reviewing a manager's proposal and when writing in a manager's place). A new KPI is added to the job description when approved.",
       "Next to each KPI is a \"Delete from description\" button: it permanently removes it from the KPI section of the job description (with a confirmation; the description version goes up). KPIs already approved for employees are not affected. To only stop it from the current approval, untick it instead.",
@@ -2433,6 +2446,51 @@ window.FLEX_GUIDE_EN={
     ]
    ],
    "where": "Menu › Performance & Development › KPIs library"
+  },
+  "hrperf": {
+   "title": "KPI performance",
+   "tags": "KPI performance appraisal results quarterly annual rating score weight achievement",
+   "blocks": [
+    [
+     "p",
+     "The results of the approved KPIs of the \"KPIs library\" for every active employee in a chosen year. They are worked out from the KPI readings directly, with no file. Change the year at the top."
+    ],
+    [
+     "kv",
+     [
+      [
+       "Cards",
+       "Active employees, goals complete and incomplete (click a card to filter the table), the number of employees whose results are complete for each quarter, and the average annual score."
+      ],
+      [
+       "Rating distribution",
+       "The number of employees in each rating from Critical to Outstanding."
+      ],
+      [
+       "Table",
+       "Each employee with KPIs, goal status, each quarter's score, the annual score and the rating. Click a row to open the KPI details."
+      ],
+      [
+       "Details",
+       "Per KPI the actual, target and achievement for each quarter, with the weighted score below."
+      ]
+     ]
+    ],
+    [
+     "list",
+     [
+      "A KPI's achievement = actual ÷ target (for a lower-is-better KPI, target ÷ actual, and a zero reading earns the cap). A KPI is capped at 120%.",
+      "The quarter score = the average achievement of the KPIs by their approved weights. A monthly KPI's quarter is the average of the months that have readings, or their total (total actual ÷ total target) if you choose \"Total\" in the \"Months in a quarter\" field of the KPI card in \"KPI proposals\". A yearly KPI counts in the annual score only.",
+      "The annual score = the average of each KPI's quarters by weight. A * next to a quarter means missing readings; the score uses what is recorded.",
+      "The rating follows the annual score: Critical, Acceptable (60%), Good (70%), Very Good (80%), Excellent (90%), Outstanding (above 100%)."
+     ]
+    ],
+    [
+     "note",
+     "The score here covers the KPIs only, with no competencies or final score. The \"Performance Center (old)\" and \"Appraisals (old)\" screens still work from the file until their replacements are complete."
+    ]
+   ],
+   "where": "Menu › Performance & Development › KPI performance"
   },
   "pset": {
    "title": "Portal settings",
