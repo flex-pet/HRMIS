@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzd",
+ "version": "Flex-HRMIS_221226zze",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zze": {
+   "title": "Cloud button hidden when Drive has no files",
+   "items": [
+    "The Google Drive cloud button in the top bar now shows only when changes are waiting to upload, there are conflicts, or Drive holds Excel files. Otherwise it is hidden."
+   ]
+  },
   "Flex-HRMIS_221226zzd": {
    "title": "Performance file on the server",
    "items": [

@@ -2696,7 +2696,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_221226zzd';
+var HRA_CODE_EXPECTED='Flex-HRMIS_221226zze';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -7759,7 +7759,7 @@ function cloudPendingCount(){return Object.keys(CLOUD.q).length}
 async function cloudQBytes(k){if(CLOUD.qmem[k])return CLOUD.qmem[k];var b=null;try{b=await IDB.get('cloudqb:'+k)}catch(e){}if(b)CLOUD.qmem[k]=b;return b}
 /* a listing: from Drive when connected (and kept on this computer), else the kept one; changes waiting to upload show as the newest version */
 async function cloudListing(path,force){var pk=cloudPathKey(path),j=null,c=CLOUD.lists[pk];
-  if(CLOUD.online){if(!force&&c&&Date.now()-c.at<15000)j=c.j;else{try{j=await cloudCall('fsList',{path:path||[]})}catch(eL){if(!cloudNetErr(eL))throw eL;CLOUD.online=false;cloudStatus();return cloudListing(path,false)}CLOUD.lists[pk]={at:Date.now(),j:j};CLOUD.cache[pk]={files:j.files||[],folders:j.folders||[],root:j.root||''};cloudSaveLists();
+  if(CLOUD.online){if(!force&&c&&Date.now()-c.at<15000)j=c.j;else{try{j=await cloudCall('fsList',{path:path||[]})}catch(eL){if(!cloudNetErr(eL))throw eL;CLOUD.online=false;cloudStatus();return cloudListing(path,false)}CLOUD.lists[pk]={at:Date.now(),j:j};CLOUD.cache[pk]={files:j.files||[],folders:j.folders||[],root:j.root||''};cloudSaveLists();try{cloudStatus()}catch(eS){}
       (j.files||[]).forEach(function(f){var kk=cloudKey(path,f.name);if(CLOUD.known[kk]==null||f.modified>CLOUD.known[kk])CLOUD.known[kk]=f.modified})}}
   else{var cc=CLOUD.cache[pk];j={files:cc?cc.files.slice():[],folders:cc?cc.folders.slice():[],root:cc&&cc.root||'',offline:true,missing:!cc}}
   var files=(j.files||[]).map(function(f){var k=cloudKey(path,f.name),q=CLOUD.q[k];if(q)return Object.assign({},f,{modified:q.at,size:q.size,pending:true});var al=CLOUD.alias[k];if(al&&al.server===f.modified)return Object.assign({},f,{modified:al.local});return f});
@@ -7828,9 +7828,10 @@ async function cloudFinalizeForUpload(bytes){if(!(bytes instanceof Uint8Array))b
   try{return await dofRun(bytes)}catch(e){console.warn('background values, calculating here',e)}
   try{return await cloudFinalizeHere(bytes)}catch(e){console.warn('values before upload',e);return bytes}}
 /* the note at the bottom: uploading / waiting changes */
+function cloudHasFiles(){try{return Object.keys(CLOUD.cache).some(function(k){return (CLOUD.cache[k].files||[]).some(function(f){return /\.(xlsx|xlsm|xls|csv)$/i.test(f.name||'')})})}catch(e){return false}}
 function cloudStatus(){var b=document.getElementById('bCloud'),nEl=document.getElementById('bCloudN'),n=cloudPendingCount(),busy=CLOUD.busy||CLOUD.syncing;
   var old=document.getElementById('cloudBusy');if(old)old.remove();
-  if(!b)return;if(!CLOUD.dir&&!n){b.style.display='none';return}b.style.display='';
+  if(!b)return;if((!CLOUD.dir&&!n)||(!n&&!(CLOUD.conflicts&&CLOUD.conflicts.length)&&!cloudHasFiles())){b.style.display='none';return}b.style.display='';
   b.classList.toggle('up',!!busy);
   b.style.color=busy?'#8AB4F8':n?'#FFB74D':(CLOUD.online?'#4ADE80':'');
   if(nEl){nEl.style.display=n?'':'none';nEl.textContent=n;nEl.style.background='#E37400';nEl.style.color='#fff'}

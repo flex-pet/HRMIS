@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzd",
+ "version": "Flex-HRMIS_221226zze",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzd",
-  "page": "Flex-HRMIS_221226zzd",
+  "code": "Flex-HRMIS_221226zze",
+  "page": "Flex-HRMIS_221226zze",
   "portal": "Flex-HRMIS_221226z"
  },
  "guides": [
@@ -3481,6 +3481,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zze",
+   "date": "2026-12-22",
+   "title": "إخفاء زرار السحابة لما مفيش ملفات على الدرايف",
+   "items": [
+    "زرار السحابة (Google Drive) في الشريط العلوي بقى بيظهر بس لو فيه تعديلات مستنية الرفع أو تعارضات أو ملفات إكسيل على الدرايف. لو مفيش، بيختفي."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzd",
    "date": "2026-12-22",
