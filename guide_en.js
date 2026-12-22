@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zc",
+ "version": "Flex-HRMIS_221226zd",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,14 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zd": {
+   "title": "Attendance data on the server",
+   "items": [
+    "Attendance data (punches, daily attendance, leaves, penalties) is saved on the server (sheet TmState) and opens from any device.",
+    "Import and save on the attendance screen no longer write to an Excel file, and the page stops loading the Time Management file after the first time.",
+    "A save-status line and conflict handling."
+   ]
+  },
   "Flex-HRMIS_221226zc": {
    "title": "No more dependence on the payroll file",
    "items": [
@@ -1271,7 +1279,7 @@ window.FLEX_GUIDE_EN={
    "blocks": [
     [
      "p",
-     "The page calculates Daily Attendance with the same logic as the Excel macro from the Raw Log, and writes to no file except when you import and save. Start by choosing the Time Management file."
+     "The page calculates Daily Attendance with the same logic as the Excel macro from the Raw Log, and the attendance data is saved on the server (sheet TmState), so you can open it from any device with no file. Only the first time you load the Time Management file; after that everything (import and save) is on the server. A line above the screen shows the save status, and if a \"Conflict\" appears choose the server copy or yours."
     ],
     [
      "kv",
@@ -1318,7 +1326,7 @@ window.FLEX_GUIDE_EN={
      "steps",
      [
       "Choose the device file from \"Choose device file\" and review the check report.",
-      "Click \"Import and save\" to add the new punches to the Raw Log.",
+      "Click \"Import and save\" to add the new punches to the Raw Log (saved on the server).",
       "Click \"Build Daily Attendance from current Raw Log\".",
       "Review the exceptions and penalties and export the reports if needed."
      ]
