@@ -2737,7 +2737,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_221226l';
+var HRA_CODE_EXPECTED='Flex-HRMIS_221226m';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z])$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -6740,7 +6740,7 @@ function vGuide(){if(!appCan('guide'))return '<div class="banner warn">'+L('دل
       '<select id="gd_field"><option value="all"'+(GV.field==='all'?' selected':'')+'>'+L('العناوين والمحتوى','Titles & content')+'</option><option value="title"'+(GV.field==='title'?' selected':'')+'>'+L('العناوين فقط','Titles only')+'</option></select>'+
       '<button class="mini" data-gd="clear">'+L('مسح','Clear')+'</button>'+(appCan('print')?'<button class="mini" data-gd="print">'+L('طباعة','Print')+'</button>':'')+'</div></div>'}
   return h+'<div id="gd_body">'+gdBody()+'</div>'}
-function gdRefresh(){var b=document.getElementById('gd_body');if(b)b.innerHTML=gdBody()}
+function gdRefresh(){var b=document.getElementById('gd_body');if(!b)return;var t0=b.querySelector('.gd-toc'),st=t0?t0.scrollTop:0;b.innerHTML=gdBody();var t1=b.querySelector('.gd-toc');if(t1){t1.scrollTop=st;var on=t1.querySelector('.gd-tl.on');if(on){var tr=t1.getBoundingClientRect(),or=on.getBoundingClientRect();if(or.top<tr.top||or.bottom>tr.bottom)t1.scrollTop+=(or.top-tr.top)-(tr.height-or.height)/2}}}
 document.addEventListener('input',function(ev){var t=ev.target;if(t&&t.id==='gd_q'){GV.q=t.value;GV.hl='';gdRefresh()}});
 document.addEventListener('change',function(ev){var t=ev.target;if(!t)return;if(t.id==='gd_scope'){GV.scope=t.value;gdRefresh()}else if(t.id==='gd_mode'){GV.mode=t.value;gdRefresh()}else if(t.id==='gd_field'){GV.field=t.value;gdRefresh()}});
 document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closest?ev.target.closest('[data-gd]'):null;if(!t)return;var a=t.getAttribute('data-gd'),id=t.getAttribute('data-id');setTimeout(function(){try{window.dispatchEvent(new Event('resize'))}catch(e){}},400);

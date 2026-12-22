@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226l",
+ "version": "Flex-HRMIS_221226m",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226m": {
+   "title": "The guide index remembers your place",
+   "items": [
+    "The guide side index no longer jumps back to the top when you open an article or press Previous/Next; it stays where it was and keeps the open article in view."
+   ]
+  },
   "Flex-HRMIS_221226l": {
    "title": "The side menu remembers your place",
    "items": [
