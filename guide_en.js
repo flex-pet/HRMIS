@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zh",
+ "version": "Flex-HRMIS_221226zj",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,19 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zj": {
+   "title": "The attendance file removed from loading",
+   "items": [
+    "The attendance page no longer loads, chooses or refreshes from the Time Management file at all; all attendance data and settings are on the server.",
+    "The file-reading code and the automatic load from the System Files folder were removed."
+   ]
+  },
+  "Flex-HRMIS_221226zi": {
+   "title": "Delete all punches",
+   "items": [
+    "A \"Delete all punches\" button on the attendance bar deletes the punches from the server after two confirmations (typing the word DELETE); employees, leaves and settings are not affected."
+   ]
+  },
   "Flex-HRMIS_221226zh": {
    "title": "Attendance settings on the server",
    "items": [
@@ -945,7 +958,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu ›  › New Employee Orientation"
+   "where": "Menu ›  › تهيئة موظف جديد"
   },
   "contracts": {
    "title": "Contracts",
@@ -1309,7 +1322,7 @@ window.FLEX_GUIDE_EN={
    "blocks": [
     [
      "p",
-     "The page calculates Daily Attendance with the same logic as the Excel macro from the Raw Log, and the attendance data is saved on the server (sheet TmState), so you can open it from any device with no file. Only the first time you load the Time Management file; after that everything (import and save) is on the server. A line above the screen shows the save status, and if a \"Conflict\" appears choose the server copy or yours. Recording leaves and missions and the employee schedule setup (schedule type, days off, entitlement, adjustment and compensatory balance) the employee sync and the public holidays are all saved on the server with no file. The shifts, leave, leave reconciliation, leave balance, compensatory leave, penalties and monthly report screens are calculated from the same server data (the leave balance is computed as of today)."
+     "The page calculates Daily Attendance with the same logic as the Excel macro from the Raw Log, and the attendance data is saved on the server (sheet TmState), so you can open it from any device with no file. The Time Management file is no longer loaded in the page at all; everything (import, save and settings) is on the server. A line above the screen shows the save status, and if a \"Conflict\" appears choose the server copy or yours. Recording leaves and missions and the employee schedule setup (schedule type, days off, entitlement, adjustment and compensatory balance) the employee sync and the public holidays are all saved on the server with no file. The shifts, leave, leave reconciliation, leave balance, compensatory leave, penalties and monthly report screens are calculated from the same server data (the leave balance is computed as of today)."
     ],
     [
      "kv",
@@ -1363,7 +1376,7 @@ window.FLEX_GUIDE_EN={
     ],
     [
      "warn",
-     "The punch import is saved on the server (not in a file); there is no longer a punch import into an Excel file or a clear-punches action on the file. The \"Attendance settings\" screen (shifts, penalty tables, holidays) is still edited from the Time Management file."
+     "The punch import is saved on the server (not in a file); there is no longer a punch import into an Excel file. To delete all punches from the server use the \"Delete all punches\" button on the attendance bar: it asks for two confirmations (type the word DELETE), it cannot be undone, and employees, leaves and settings are not affected. The attendance settings (shifts, penalty tables, holidays) are edited on the \"Attendance settings\" screen on the server."
     ]
    ],
    "where": "Menu › Attendance & Leave › Attendance"
