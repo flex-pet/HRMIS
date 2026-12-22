@@ -16,6 +16,7 @@ window.FLEX_GUIDE_EN={
   "Flex-HRMIS_221226zzp": {
    "title": "Employee portal: Performance management page",
    "items": [
+    "\"Performance indicators\" is now display-only for managers (name, formula, weight, target); changes go through \"Request edit\", \"Request add\" and \"Request delete\" buttons and are sent to HR for approval.",
     "If you untick an indicator and tick it again, its weight and target come back as they were, and the weight counter stays steady.",
     "A boxed notice \"Choose from 4 to 7 indicators\" and then the green bar \"Approved KPIs: .. · total KPI weights: ..\" now sit after the \"current approved indicators\" line and floats just under the top bars while you scroll.",
     "A new, independent \"Performance management\" tab after \"My team\" in the portal for managers, with three tabs side by side: \"Performance indicators\", \"KPI readings\" and \"Competency ratings\"; the page title is \"Performance management\".",
@@ -3526,7 +3527,7 @@ window.FLEX_GUIDE_EN={
    "blocks": [
     [
      "p",
-     "In \"Performance management\" (its own tab after \"My team\"): \"Team performance KPIs\" (choosing the KPIs, weights and targets) and \"Team KPI readings\" (entering results). To choose a position's KPIs, open it and tick 4 to 7 from the position indicators list; they go into \"Approved indicators\", where you set the weight and target (total 100) and send to HR. You can propose a new KPI that is not in the list and HR decides. Any change after approval goes back to HR."
+     "In \"Performance management\" (its own tab after \"My team\"): \"Team performance KPIs\" (choosing the KPIs, weights and targets) and \"Team KPI readings\" (entering results). Open a position and the \"Approved indicators\" are display-only (name, formula, weight, target). To change them press \"Request edit\" (weight and target), \"Request add\" (tick from the position indicators list or propose a new one) or \"Request delete\" (✕); keep 4 to 7 indicators with weights totalling 100, then save a draft or send to HR. When HR approves, the change is applied to the approved indicators; if HR returns it, edit and send it again."
     ],
     [
      "steps",
