@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226s",
+ "version": "Flex-HRMIS_221226t",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,14 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226t": {
+   "title": "Edit all KPI details in its card",
+   "items": [
+    "Each approved KPI's name, definition, formula, unit, frequency, direction, weight and target are edited in its own card; the changes are written to the job description when approved.",
+    "A floating counter stays on screen and shows the number of KPIs, the weights total and what is left.",
+    "The \"Delete from description\" button is now clearer."
+   ]
+  },
   "Flex-HRMIS_221226s": {
    "title": "HR adds and deletes KPIs",
    "items": [
@@ -2420,6 +2428,8 @@ window.FLEX_GUIDE_EN={
       "Fewer than 4 or more than 7 is refused with a message. \"Approve\" turns the proposal into approved KPIs that the employee sees.",
       "A new KPI the manager proposed that is not in the job description: if you approve it, it is added to the KPI section of the job description and to the approved list; if you remove it before approving, it is cancelled.",
       "Returning to the manager requires a note. Any change after approval comes back to you for approval again.",
+      "Each KPI in \"Approved indicators\" is edited in its own card: name (Arabic and English), definition, formula, unit, frequency, direction, weight and target. Changes to the name, definition, formula, frequency or unit are also written to the job description when approved; the weight and target apply to the approval only.",
+      "A floating counter at the bottom of the screen stays visible as you scroll and shows the number of KPIs (4 to 7), the weights total out of 100 and what is left; it turns green when the conditions are met.",
       "Under the KPI list is an \"Add a new indicator\" box (available while reviewing a manager's proposal and when writing in a manager's place). A new KPI is added to the job description when approved.",
       "Next to each KPI is a \"Delete from description\" button: it permanently removes it from the KPI section of the job description (with a confirmation; the description version goes up). KPIs already approved for employees are not affected. To only stop it from the current approval, untick it instead.",
       "You can start yourself from the \"KPIs library\" with the \"Select and approve KPIs\" button, and either approve directly or save a draft in the manager's name."
