@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zb",
+ "version": "Flex-HRMIS_221226zc",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zc": {
+   "title": "No more dependence on the payroll file",
+   "items": [
+    "The \"Import Payroll Excel file\" and \"Import one month\" buttons were removed from the screen; the import button shows only when there is no payroll data at all.",
+    "The old payroll-file code and definitions were removed and the texts updated."
+   ]
+  },
   "Flex-HRMIS_221226zb": {
    "title": "The page no longer loads the payroll file",
    "items": [
@@ -598,7 +605,7 @@ window.FLEX_GUIDE_EN={
      "The scope shown (the whole company or a specific plant) is written above the dashboard."
     ]
    ],
-   "where": "Menu › Dashboards › Executive Overview"
+   "where": "Menu ›  › نظرة تنفيذية"
   },
   "exec": {
    "title": "HR overview",
@@ -638,7 +645,7 @@ window.FLEX_GUIDE_EN={
      "The counts represent the records available after applying the employee's Home Plant to the codes, and may differ from the raw count in the file."
     ]
    ],
-   "where": "Menu › Dashboards › HR Overview"
+   "where": "Menu ›  › نظرة الموارد البشرية"
   },
   "multiplant": {
    "title": "Company and plants",
@@ -686,7 +693,7 @@ window.FLEX_GUIDE_EN={
      "Change assignments carefully: every dashboard filtered by plant is affected immediately."
     ]
    ],
-   "where": "Menu › Organization › Company & Plants"
+   "where": "Menu ›  › الشركة والمصانع"
   },
   "org": {
    "title": "Organization chart",
@@ -705,7 +712,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Organization › Org Chart"
+   "where": "Menu ›  › الهيكل التنظيمي"
   },
   "mpplan": {
    "title": "Manpower plan",
@@ -753,7 +760,7 @@ window.FLEX_GUIDE_EN={
      "The data is read from the Manpower Plan sheet in the Workforce file, and edits made here are written to the file."
     ]
    ],
-   "where": "Menu › Organization › Manpower Planning"
+   "where": "Menu ›  › تخطيط القوى العاملة"
   },
   "emps": {
    "title": "Employee directory",
@@ -1519,12 +1526,12 @@ window.FLEX_GUIDE_EN={
    "blocks": [
     [
      "p",
-     "The payroll engine works on the structure and rules of the Flex PET Local Payroll.xlsx file. Data is saved on the server (the PayState sheet in Apps Script) with a copy in the browser, so you can open it from any device. The Excel file is no longer changed: import it once to start, and after that all your work is inside the system."
+     "The payroll engine works on the structure and rules of the Flex PET Local Payroll.xlsx file. Data is saved on the server (the PayState sheet in Apps Script) with a copy in the browser, so you can open it from any device. The Excel file is not needed at all after the start."
     ],
     [
      "steps",
      [
-      "First time only: \"Import Payroll Excel file\" (once), and after that all your work is inside the system. \"Import month payroll\" loads an old month.",
+      "If the server has no data yet you will see a \"Choose Excel file\" button to import once at the start; once the data is on the server the button disappears and all your work is inside the system.",
       "Review the payroll cycle settings (source of days and overtime, payment method).",
       "Review the employee data and monthly inputs, edit, and save with \"Save employee data and settings\".",
       "\"Recalculate payroll\" then \"Export payroll sheet\"."
