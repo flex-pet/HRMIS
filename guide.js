@@ -5,7 +5,7 @@ window.FLEX_GUIDE={
  "for": {
   "code": "Flex-HRMIS_221226zzp",
   "page": "Flex-HRMIS_221226zzp",
-  "portal": "Flex-HRMIS_221226za"
+  "portal": "Flex-HRMIS_221226zb"
  },
  "guides": [
   {
