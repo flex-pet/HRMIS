@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zu",
+ "version": "Flex-HRMIS_221226zv",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zv": {
+   "title": "General employee entry screen after the move",
+   "items": [
+    "Editing an existing employee from the general entry screen is saved on the server.",
+    "If the code is not on the server, a message points you to the New employee screen."
+   ]
+  },
   "Flex-HRMIS_221226zu": {
    "title": "Change log and central departments on the server",
    "items": [

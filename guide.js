@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zu",
+ "version": "Flex-HRMIS_221226zv",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zu",
-  "page": "Flex-HRMIS_221226zu",
+  "code": "Flex-HRMIS_221226zv",
+  "page": "Flex-HRMIS_221226zv",
   "portal": "Flex-HRMIS_221226z"
  },
  "guides": [
@@ -3469,6 +3469,15 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zv",
+   "date": "2026-12-22",
+   "title": "شاشة الإدخال العام للموظف بعد الترحيل",
+   "items": [
+    "تعديل بيانات موظف موجود من شاشة الإدخال العام بيتحفظ على السيرفر.",
+    "لو الكود مش موجود على السيرفر بتظهر رسالة توجّهك لشاشة «موظف جديد»."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zu",
    "date": "2026-12-22",
