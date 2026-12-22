@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zze",
+ "version": "Flex-HRMIS_221226zzf",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zze",
-  "page": "Flex-HRMIS_221226zze",
+  "code": "Flex-HRMIS_221226zzf",
+  "page": "Flex-HRMIS_221226zzf",
   "portal": "Flex-HRMIS_221226z"
  },
  "guides": [
@@ -3481,6 +3481,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzf",
+   "date": "2026-12-22",
+   "title": "إصلاح: كروت السيرفر في الإعدادات ← الملفات",
+   "items": [
+    "كروت «بيانات القوى العاملة على السيرفر» و«ملف الأداء على السيرفر» كانت أحيانًا بتظهر «من الملف» أو «مش على السيرفر» بعد تحديث الصفحة رغم إن البيانات على السيرفر. دلوقتي الشاشة بتسأل السيرفر أول ما تتفتح وبتتحدّث لوحدها."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zze",
    "date": "2026-12-22",

@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zze",
+ "version": "Flex-HRMIS_221226zzf",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzf": {
+   "title": "Fix: server cards in Settings > Files",
+   "items": [
+    "The \"Workforce data on the server\" and \"Performance file on the server\" cards sometimes showed \"From the file\" or \"Not on the server\" after a page refresh even though the data was on the server. The screen now asks the server when it opens and refreshes itself."
+   ]
+  },
   "Flex-HRMIS_221226zze": {
    "title": "Cloud button hidden when Drive has no files",
    "items": [
