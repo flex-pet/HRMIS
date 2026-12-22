@@ -2696,7 +2696,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_221226zm';
+var HRA_CODE_EXPECTED='Flex-HRMIS_221226zn';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -14309,7 +14309,7 @@ function vTmx(){
   h+='<input type="file" id="tmxDev" accept=".xlsx,.xls,.csv,.txt" style="display:none">';
   if(TMX.err)h+='<div class="banner crit">'+esc(TMX.err)+'</div>';
   if(TMI.msg)h+='<div class="banner '+(TMI.msgType==='ok'?'ok':TMI.msgType==='warn'?'warn':'crit')+'">'+esc(TMI.msg).replace(/\n/g,'<br>')+'</div>';
-  if(!TMX.wb||!TMX.built)return h;
+  if(!TMX.wb||!TMX.built){if(TMS&&TMS.active&&!TMX.busy)h+='<section class="card" style="margin:12px 0"><b>'+L('مفيش بيانات حضور متحمّلة في الصفحة','No attendance data is loaded in the page')+'</b><div style="margin:8px 0;font-size:13px">'+L('الحالة على السيرفر: ','Server status: ')+esc(TMS.diag||L('لسه ما اتسألش','not queried yet'))+(TMS.err?' \u00b7 '+esc(TMS.err):'')+'</div><button class="mini ebtn" data-act="tms-pull">'+L('تحديث من السيرفر','Refresh from the server')+'</button></section>';return h}
   h+=tmxTabs();
   var B=TMX.built;
   if(TMX.tab==='board')h+=tmxBoard();
@@ -14538,10 +14538,11 @@ async function tmsPull(){
   try{var hasLocal=!!(STATE.model&&STATE.model.att);
     var j=await hraCall('tmStateGet',{request:{since:hasLocal&&TMX.wb?TMS.at:''}});
     if(j&&j.same&&!TMX.wb){await new Promise(function(r){setTimeout(r,1500)});if(!TMX.wb)j=await hraCall('tmStateGet',{request:{since:''}})}
+    try{TMS.diag='empty='+!!(j&&j.empty)+' same='+!!(j&&j.same)+' dataLen='+((j&&j.data&&j.data.length)||0)+' updatedAt='+((j&&j.updatedAt)||'')}catch(_d){}
     if(j&&j.same){tmsMark(j.updatedAt);TMS.state=TMS.dirty?'pending':'ok';TMS.sig=TMS.sig||tmsSig();return}
     if(j&&j.empty){TMS.state='';if(TMX.wb)tmsPushNow(true);return}
     if(TMS.dirty&&hasLocal){TMS.state='conflict';TMS.at=j.updatedAt;return}
-    TMS.busy=true;try{tmsApply(JSON.parse(await tmsUngz(j.data)))}finally{TMS.busy=false}
+    TMS.busy=true;try{var _dd=JSON.parse(await tmsUngz(j.data));TMS.diag+=' keys='+Object.keys(_dd).join(',')+' tmx='+!!(_dd.tmx&&_dd.tmx.wb);tmsApply(_dd);TMS.diag+=' wb='+!!TMX.wb+(TMX.err?' err='+TMX.err:'')}finally{TMS.busy=false}
     tmsMark(j.updatedAt);TMS.state='ok';TMS.err='';try{render()}catch(_e){}}
   catch(e){TMS.pulled=false;TMS.state='error';TMS.err=(e&&e.message)||String(e)}}
 function tmsKick(){if(!HRA||!HRA.token||TMS.pulled||TMS.busy)return;TMS.pulled=true;tmsPull()}

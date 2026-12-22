@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zm",
+ "version": "Flex-HRMIS_221226zn",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zm",
-  "page": "Flex-HRMIS_221226zm",
+  "code": "Flex-HRMIS_221226zn",
+  "page": "Flex-HRMIS_221226zn",
   "portal": "Flex-HRMIS_221226z"
  },
  "guides": [
@@ -3461,6 +3461,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zn",
+   "date": "2026-12-22",
+   "title": "تشخيص صفحة الحضور الفاضية",
+   "items": [
+    "لو صفحة الحضور مفيهاش بيانات متحمّلة بتعرض كارت بحالة السيرفر وزرار «تحديث من السيرفر»."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zm",
    "date": "2026-12-22",

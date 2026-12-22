@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zm",
+ "version": "Flex-HRMIS_221226zn",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zn": {
+   "title": "Empty attendance page diagnosis",
+   "items": [
+    "When no attendance data is loaded the page shows a card with the server status and a Refresh from the server button."
+   ]
+  },
   "Flex-HRMIS_221226zm": {
    "title": "Attendance card removed from Settings",
    "items": [
