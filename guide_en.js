@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzl",
+ "version": "Flex-HRMIS_221226zzm",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzm": {
+   "title": "Attendance screen: removed the \"Refresh from the server\" button",
+   "items": [
+    "The \"Refresh from the server\" button was removed from the Attendance toolbar. Refresh with the Refresh button beside TM engine at the top right of the screen."
+   ]
+  },
   "Flex-HRMIS_221226zzl": {
    "title": "Attendance screen: removed the \"saved on the server\" line",
    "items": [
