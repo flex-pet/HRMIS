@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226w",
+ "version": "Flex-HRMIS_221226y",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,23 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226y": {
+   "title": "Performance: locks, approval, training needs and printing; the performance file is gone",
+   "items": [
+    "Quarter and year locks: a closed period blocks saving or changing readings (from HR and from managers in the portal).",
+    "Approving an employee's appraisal (a snapshot of the scores), bulk approval, and printing the appraisal form for one employee or a list.",
+    "A new \"Training needs\" tab from the competency gaps, with an Excel export.",
+    "The \"Performance Center\", \"Appraisals\" and \"Training\" screens and loading the performance workbook (Excel) are removed from the page completely."
+   ]
+  },
+  "Flex-HRMIS_221226x": {
+   "title": "Performance: competencies and final score",
+   "items": [
+    "The \"KPI performance\" screen is now \"Performance\" with four tabs: Results, Competency ratings, Competency library, Settings.",
+    "Each employee's competencies are rated 1 to 5, with a competency library (with paste from Excel) and development gaps.",
+    "Final score = KPIs × the group's share + competencies × the rest, and the rating follows it. The shares, rating limits and the grade-to-group link are in Settings."
+   ]
+  },
   "Flex-HRMIS_221226w": {
    "title": "Months: average or total",
    "items": [
@@ -250,11 +267,7 @@ window.FLEX_GUIDE_EN={
   },
   "development": {
    "title": "Performance & development",
-   "desc": "Performance Center (appraisal cycle), appraisals and training."
-  },
-  "hrtools": {
-   "title": "Reports & alerts",
-   "desc": "Alerts and deadlines, My tasks, and workforce reports."
+   "desc": "Performance (KPIs, competencies, final score, approval and training needs)."
   },
   "portalAdmin": {
    "title": "Managing the employee portal from the program",
@@ -402,14 +415,14 @@ window.FLEX_GUIDE_EN={
      [
       "The active card is highlighted, and an \"Active filter\" bar appears above the table showing the number of rows displayed and a \"Clear filter\" button.",
       "Clicking the same card again cancels the filter.",
-      "On some screens (Performance Center, Workforce sync, Employee directory) the card cycles through two states: complete, then incomplete, then off.",
+      "On some screens (Performance, Workforce sync, Employee directory) the card cycles through two states: complete, then incomplete, then off.",
       "The filter works together with the search and filters already on the screen, and is not kept when you move to another screen.",
       "The numbers on the cards do not change when you filter."
      ]
     ],
     [
      "p",
-     "Screens whose cards filter: Performance Center (overview, appraisals, control and training needs), Workforce sync, Employee directory, Employee lifecycle, Clearance dashboard, Job descriptions, Leave balances, My tasks, Mobile clock-in, Requests, Portal reports, Disciplinary actions (OHS), Assets, Pre-close payroll review, Payroll exceptions and their action follow-up, Change review, and Corrective actions."
+     "Screens whose cards filter: Performance (results and training needs), Workforce sync, Employee directory, Employee lifecycle, Clearance dashboard, Job descriptions, Leave balances, My tasks, Mobile clock-in, Requests, Portal reports, Disciplinary actions (OHS), Assets, Pre-close payroll review, Payroll exceptions and their action follow-up, Change review, and Corrective actions."
     ],
     [
      "note",
@@ -508,13 +521,13 @@ window.FLEX_GUIDE_EN={
    "blocks": [
     [
      "p",
-     "The program reads company data from Excel files that you choose in Settings and sources (from the \"System & data\" menu): the Workforce file, the Time Management file, the Performance Management file, and the Payroll file."
+     "The program reads company data from Excel files that you choose in Settings and sources (from the \"System & data\" menu): the Workforce file, the Time Management file, and the Payroll file."
     ],
     [
      "list",
      [
       "Files are read in the browser on your device and are not uploaded to GitHub.",
-      "Some screens write straight into the file (such as Performance Center), and the file must be closed in Excel at save time.",
+      "Some screens write straight into the file , and the file must be closed in Excel at save time.",
       "You must choose the files again if the browser was closed or the page was reloaded."
      ]
     ],
@@ -563,7 +576,7 @@ window.FLEX_GUIDE_EN={
      "The scope shown (the whole company or a specific plant) is written above the dashboard."
     ]
    ],
-   "where": "Menu › Dashboards › Executive Overview"
+   "where": "Menu ›  › نظرة تنفيذية"
   },
   "exec": {
    "title": "HR overview",
@@ -603,7 +616,7 @@ window.FLEX_GUIDE_EN={
      "The counts represent the records available after applying the employee's Home Plant to the codes, and may differ from the raw count in the file."
     ]
    ],
-   "where": "Menu › Dashboards › HR Overview"
+   "where": "Menu ›  › نظرة الموارد البشرية"
   },
   "multiplant": {
    "title": "Company and plants",
@@ -651,7 +664,7 @@ window.FLEX_GUIDE_EN={
      "Change assignments carefully: every dashboard filtered by plant is affected immediately."
     ]
    ],
-   "where": "Menu › Organization › Company & Plants"
+   "where": "Menu ›  › الشركة والمصانع"
   },
   "org": {
    "title": "Organization chart",
@@ -670,7 +683,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Organization › Org Chart"
+   "where": "Menu ›  › الهيكل التنظيمي"
   },
   "mpplan": {
    "title": "Manpower plan",
@@ -718,7 +731,7 @@ window.FLEX_GUIDE_EN={
      "The data is read from the Manpower Plan sheet in the Workforce file, and edits made here are written to the file."
     ]
    ],
-   "where": "Menu › Organization › Manpower Planning"
+   "where": "Menu ›  › Manpower Planning"
   },
   "emps": {
    "title": "Employee directory",
@@ -1779,201 +1792,6 @@ window.FLEX_GUIDE_EN={
    ],
    "where": "Menu › Payroll › CAPA plan"
   },
-  "pmx-cycle": {
-   "title": "The appraisal cycle from start to finish",
-   "tags": "appraisal cycle steps KRA KPI goals results competencies approval",
-   "blocks": [
-    [
-     "p",
-     "The performance system is built on an Excel file called Performance Management System; it is the single source for the final score, competencies, appraisal and training. The Performance Center in the program reads the file and writes to it, and the portal shows the employee his result."
-    ],
-    [
-     "steps",
-     [
-      "Employee sync: from \"Performance Center → Control\" load the Workforce file, preview the sync and then run it to add new people and mark those who left.",
-      "Goal setting: make sure every employee has KPIs whose weights total 100 and the \"Goal setting complete\" card reaches 100%.",
-      "If goals come from managers' proposals and the job description in HRMIS: \"Pull approved KPIs\" writes them into the KPI Library in the file.",
-      "Result readings: the manager or HR enters the monthly readings from the portal, then \"Pull readings\" writes them into Monthly Actuals.",
-      "Competency assessment: from \"Employee file (entry)\".",
-      "Close the quarter after its results are complete, then approve each employee's appraisal.",
-      "\"Push Portal Data\" sends the results to the portal so the employee sees them with the last update date."
-     ]
-    ],
-    [
-     "note",
-     "Try the cycle on one employee first before running it on everyone."
-    ]
-   ],
-   "where": "Menu › Performance & Development › Performance Center (old)"
-  },
-  "pmx": {
-   "title": "Performance Center",
-   "tags": "Performance Center PMX tabs overview appraisals employee file control training needs",
-   "blocks": [
-    [
-     "p",
-     "The Performance Center loads the Performance Management System file and shows it in 5 tabs. Any save writes to the file directly, and the file must be closed in Excel."
-    ],
-    [
-     "kv",
-     [
-      [
-       "Overview and reports",
-       "Cards: employees, goal setting complete, Q1 to Q4 results, competency assessment, average final score, approved appraisals. Each card (except the average) filters employees by complete then incomplete. Below are the rating distribution, a table by department and an export of appraisal results."
-      ],
-      [
-       "Appraisals",
-       "A table of all employees with goals, scores, rating, approval and a form button. Filters: search, department, rating, approval, plant, and the card filter."
-      ],
-      [
-       "Employee file (entry)",
-       "You enter KPI results and the competency assessment for one employee, and approve the appraisal or reopen it."
-      ],
-      [
-       "Control",
-       "Review quarters (close and reopen), approval, Workforce sync, and print forms."
-      ],
-      [
-       "Training needs",
-       "KPIs below the threshold and competencies with a low rating, with the development action."
-      ]
-     ]
-    ],
-    [
-     "warn",
-     "Close the performance file in Excel before any save or sync."
-    ]
-   ],
-   "where": "Menu › Performance & Development › Performance Center (old)"
-  },
-  "pmx-sync": {
-   "title": "Employee sync from the Workforce file",
-   "tags": "sync Workforce new Left under 3 months no KPI",
-   "blocks": [
-    [
-     "p",
-     "In \"Control\" choose the Workforce file, then \"Preview sync\" (no writing), then \"Run sync\"."
-    ],
-    [
-     "kv",
-     [
-      [
-       "Active + Probation",
-       "The number of eligible employees in Workforce."
-      ],
-      [
-       "New employees to be added",
-       "They will be added to the performance file with their KPIs and competency rows."
-      ],
-      [
-       "To be updated",
-       "Existing, with the number of job changes (KPIs do not change)."
-      ],
-      [
-       "To be marked Left",
-       "Employees who left; their data is kept."
-      ],
-      [
-       "Under 3 months",
-       "Employees who have not yet completed the required period before entering the performance system."
-      ],
-      [
-       "Employees without KPIs",
-       "Eligible but with no KPIs assigned to their position; they are recorded in the Sync Log."
-      ]
-     ]
-    ],
-    [
-     "p",
-     "Each card shows its employees table below it, and clicking it again brings back all sections."
-    ],
-    [
-     "warn",
-     "Running it writes to the performance file directly and asks for your confirmation before it starts."
-    ]
-   ],
-   "where": "Menu › Performance & Development › Performance Center (old)"
-  },
-  "pms": {
-   "title": "Performance appraisal (overview)",
-   "tags": "appraisal performance PMS cards goal setting quarter results approved competencies training needs plant monthly KPI result",
-   "blocks": [
-    [
-     "p",
-     "A performance dashboard that summarizes the performance file, filtered by the selected plant. Actual entry is done from the \"Performance Center\"."
-    ],
-    [
-     "kv",
-     [
-      [
-       "Cards",
-       "Employees, goal setting, quarter results, approved appraisals, competency assessment and open training needs, each with its completion share."
-      ],
-      [
-       "Next steps",
-       "Follow-up items for the cycle."
-      ],
-      [
-       "Review quarters",
-       "The state of each quarter in the file."
-      ],
-      [
-       "By department",
-       "A table with the total and progress per department, and the average final score by department."
-      ],
-      [
-       "Rating distribution",
-       "The number of employees in each rating."
-      ],
-      [
-       "+ Record monthly KPI result",
-       "A button to record a monthly result."
-      ]
-     ]
-    ],
-    [
-     "note",
-     "If there are no final scores yet the average stays empty; it appears after recording goal results, closing the quarters and assessing competencies."
-    ]
-   ],
-   "where": "Menu › Performance & Development › Appraisals (old)"
-  },
-  "train": {
-   "title": "Training and development",
-   "tags": "training needs sessions attendance hours completed program record attendance training need",
-   "blocks": [
-    [
-     "p",
-     "Shows training needs, sessions and the attendance log from the performance file, and entries are saved directly in the target worksheet."
-    ],
-    [
-     "kv",
-     [
-      [
-       "Entry buttons",
-       "\"+ Program / session\", \"+ Record attendance / training result\" and \"+ Training need\"."
-      ],
-      [
-       "Cards",
-       "Employees in the plant, training needs (open / completed), scheduled sessions, attendance records and training hours."
-      ],
-      [
-       "Charts",
-       "Most needed programs, needs by status, by priority and by planned quarter."
-      ],
-      [
-       "Sessions",
-       "The list of sessions, with a \"+ Attendance\" button on each."
-      ]
-     ]
-    ],
-    [
-     "note",
-     "Scheduled sessions show at company level because the sessions table has no plant assignment, while needs, attendance and hours follow the plant filter."
-    ]
-   ],
-   "where": "Menu › Performance & Development › Training"
-  },
   "alerts": {
    "title": "Alerts and deadlines",
    "tags": "alerts deadlines contracts documents overdue today action log",
@@ -2448,49 +2266,62 @@ window.FLEX_GUIDE_EN={
    "where": "Menu › Performance & Development › KPIs library"
   },
   "hrperf": {
-   "title": "KPI performance",
-   "tags": "KPI performance appraisal results quarterly annual rating score weight achievement",
+   "title": "Performance",
+   "tags": "performance KPIs competencies final score rating appraisal results quarterly annual competency library settings",
    "blocks": [
     [
      "p",
-     "The results of the approved KPIs of the \"KPIs library\" for every active employee in a chosen year. They are worked out from the KPI readings directly, with no file. Change the year at the top."
+     "One screen with five tabs: \"Results\", \"Competency ratings\", \"Competency library\", \"Training needs\" and \"Settings\". It works out performance with no file: the KPIs of the \"KPIs library\" and their readings, the competency ratings, the final score and the rating."
     ],
     [
      "kv",
      [
       [
-       "Cards",
-       "Active employees, goals complete and incomplete (click a card to filter the table), the number of employees whose results are complete for each quarter, and the average annual score."
+       "Results",
+       "For every active employee in the year: each quarter's score, the KPI score, the competency score, the final score and the rating. The cards filter complete and incomplete goals; click a row to open the details (KPIs, competencies and gaps). Above the table: period locks (Q1 to Q4 and the year), an approval filter, \"Approve the ready ones in the list\" and \"Print the list forms\". In an employee's details: \"Approve appraisal\" or \"Remove approval\" and \"Print form\"."
       ],
       [
-       "Rating distribution",
-       "The number of employees in each rating from Critical to Outstanding."
+       "Competency ratings",
+       "Choose an employee and rate each competency that applies to him from 1 to 5, with a note, then save. Core competencies apply to everyone, and Leadership ones to the groups you enabled in Settings. A rating at or below the gap limit shows \"Gap\" with its development action."
       ],
       [
-       "Table",
-       "Each employee with KPIs, goal status, each quarter's score, the annual score and the rating. Click a row to open the KPI details."
+       "Competency library",
+       "Add, edit and delete competencies (Arabic and English name, type, definition, development action). \"Paste from Excel\": paste rows whose columns are, in order, Arabic name, English name, type, definition, development action. A competency that has ratings is stopped instead of deleted."
       ],
       [
-       "Details",
-       "Per KPI the actual, target and achievement for each quarter, with the weighted score below."
+       "Training needs",
+       "The development gaps of the year (competency ratings at or below the gap limit) grouped by competency and listed per employee with the development action, with an Excel export and a department filter."
+      ],
+      [
+       "Settings",
+       "The KPI cap, the development gap limit, the rating limits, the competency rating scale and each number's score, the KPI and competency shares of each group (Management 70/30, Executives 60/40, Workers 50/50 to start) and whether it takes Leadership competencies, and the link of each job grade to a group."
       ]
      ]
     ],
     [
      "list",
      [
-      "A KPI's achievement = actual ÷ target (for a lower-is-better KPI, target ÷ actual, and a zero reading earns the cap). A KPI is capped at 120%.",
-      "The quarter score = the average achievement of the KPIs by their approved weights. A monthly KPI's quarter is the average of the months that have readings, or their total (total actual ÷ total target) if you choose \"Total\" in the \"Months in a quarter\" field of the KPI card in \"KPI proposals\". A yearly KPI counts in the annual score only.",
-      "The annual score = the average of each KPI's quarters by weight. A * next to a quarter means missing readings; the score uses what is recorded.",
-      "The rating follows the annual score: Critical, Acceptable (60%), Good (70%), Very Good (80%), Excellent (90%), Outstanding (above 100%)."
+      "A KPI's achievement = actual ÷ target (for a lower-is-better KPI, target ÷ actual, and a zero reading earns the cap). The KPI cap (120%) is set in Settings.",
+      "The quarter score = the average achievement of the KPIs by their approved weights. A monthly KPI's quarter is the average of the months that have readings, or their total if you choose \"Total\" in \"Months in a quarter\". A yearly KPI counts in the annual score only. A * next to a quarter means missing readings.",
+      "The competency score = the average of the recorded ratings' scores by the Settings scale (rating 5 = 100%, 4 = 80% and so on).",
+      "The final score = the annual KPI score × the KPI share of the employee's group + the competency score × the rest. It shows once both exist and the job grade is linked to a group; without it only the KPI rating shows.",
+      "The rating follows the final score with the Settings limits: Critical, Acceptable (60%), Good (70%), Very Good (80%), Excellent (90%), Outstanding (above 100%)."
+     ]
+    ],
+    [
+     "list",
+     [
+      "Closing a period (Q1 to Q4 or the year) blocks saving or changing KPI readings in it, from HR or from managers in the portal; open it again to allow changes.",
+      "Approving an appraisal saves a snapshot of the scores and locks the employee's competency ratings. It needs a final score. If the scores change after approval the table shows \"Changed since approval\".",
+      "The printed form has the employee's data, the KPIs by quarter, the competencies, the result and the signatures."
      ]
     ],
     [
      "note",
-     "The score here covers the KPIs only, with no competencies or final score. The \"Performance Center (old)\" and \"Appraisals (old)\" screens still work from the file until their replacements are complete."
+     "If a warning says some grades are not linked to a group, open \"Settings\" and link them. The performance workbook is no longer used: nothing here reads or loads it."
     ]
    ],
-   "where": "Menu › Performance & Development › KPI performance"
+   "where": "Menu › Performance & Development › Performance"
   },
   "pset": {
    "title": "Portal settings",
@@ -2637,7 +2468,7 @@ window.FLEX_GUIDE_EN={
      [
       [
        "Source files status",
-       "For each module (Workforce, Attendance, Payroll, Performance Management) whether it is loaded, the file name, and whether the model exists."
+       "For each module (Workforce, Attendance, Payroll) whether it is loaded, the file name, and whether the model exists."
       ],
       [
        "Data model",
