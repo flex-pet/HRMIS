@@ -16,7 +16,7 @@ window.FLEX_GUIDE_EN={
   "Flex-HRMIS_221226zzp": {
    "title": "Employee portal: Performance management page",
    "items": [
-    "The KPI count and weight-total bar now sits after the \"current approved indicators\" line and floats just under the top bars while you scroll.",
+    "A boxed notice \"Choose from 4 to 7 indicators\" and then the green bar \"Approved KPIs: .. · total KPI weights: ..\" now sit after the \"current approved indicators\" line and floats just under the top bars while you scroll.",
     "A new, independent \"Performance management\" tab after \"My team\" in the portal for managers, with three tabs side by side: \"Performance indicators\", \"KPI readings\" and \"Competency ratings\"; the page title is \"Performance management\".",
     "The three tabs were removed from \"My team\"."
    ]
