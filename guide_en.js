@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226ze",
+ "version": "Flex-HRMIS_221226zf",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zf": {
+   "title": "Service version warning fix",
+   "items": [
+    "Fixed the yellow \"expected\" warning that showed wrongly even when the service version was right (versions with two letters such as ze were read incorrectly)."
+   ]
+  },
   "Flex-HRMIS_221226ze": {
    "title": "Leaves and employee schedule on the server",
    "items": [

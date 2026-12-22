@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226ze",
+ "version": "Flex-HRMIS_221226zf",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226ze",
-  "page": "Flex-HRMIS_221226ze",
+  "code": "Flex-HRMIS_221226zf",
+  "page": "Flex-HRMIS_221226zf",
   "portal": "Flex-HRMIS_221226z"
  },
  "guides": [
@@ -3461,6 +3461,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zf",
+   "date": "2026-12-22",
+   "title": "إصلاح تنبيه نسخة الخدمة",
+   "items": [
+    "اتصلح تنبيه «المتوقع» الأصفر اللي كان بيظهر غلط حتى لو نسخة الخدمة صح (كان بيقرا الإصدارات اللي بحرفين زي ze غلط)."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226ze",
    "date": "2026-12-22",
