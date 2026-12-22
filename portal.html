@@ -270,7 +270,7 @@ button.xbtn{padding:4px 12px;font-size:12px;white-space:nowrap;margin-top:6px}
 .kpp-it{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fff}.kpp-h{display:flex;gap:8px;justify-content:space-between;align-items:flex-start}.kpp-h button{padding:4px 10px;background:#fee2e2;color:#991b1b;flex:0 0 auto}
 .kpp-tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:9px;background:#e0f2f1;color:#0f766e;margin-inline-start:6px;font-weight:700}.kpp-tag.n{background:#fef3c7;color:#92400e}
 .kpp-cnt{position:sticky;top:var(--hdrH,64px);z-index:40;box-shadow:0 2px 8px rgba(0,0,0,.15);padding:8px 12px;border-radius:8px;margin:8px 0;font-weight:700;font-size:14px}.kpp-cnt.ok{background:#dcfce7;color:#166534}.kpp-cnt.bad{background:#fef3c7;color:#92400e}
-.kpp-pool{border:1px dashed var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px;display:flex;gap:8px;justify-content:space-between;align-items:center}.kpp-pool button{padding:5px 12px;flex:0 0 auto}
+.kpp-pool{border:1px dashed var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px;display:flex;gap:8px;justify-content:space-between;align-items:center}.kpp-pool.on{background:#E8F5E9;border-style:solid}label.kpp-pool{cursor:pointer;justify-content:flex-start;align-items:flex-start;font-weight:400}label.kpp-pool input{width:auto;margin:3px 0 0;flex:0 0 auto}.kpp-pool button{padding:5px 12px;flex:0 0 auto}
 .kmt{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 12px}.kmt th{padding:6px;background:#eef3f0;border:1px solid #cfd8d3;text-align:center;font-size:12px}.kmt td{padding:6px;border:1px solid #dfe9e4;vertical-align:top;text-align:center}.kmt .kd{font-size:12px;color:#556;margin-top:2px}.kmt .kf{font-size:11px;color:#6a7a73;margin-top:2px}
 .deleg-row{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px;font-size:13px}
 .deleg-types{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0}
@@ -5938,11 +5938,10 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (r) {
       var src = r.prop && !r.prop.Other ? r.prop.Items : r.active;
       KPPS.items = JSON.parse(JSON.stringify(src || []));
-      if (!(r.prop && !r.prop.Other)) { var have = {}; KPPS.items.forEach(function (i) { have[kppKey(i)] = 1; }); r.pool.forEach(function (p) { if (p.Selection === 'Mandatory' && !have[kppKey(p)]) KPPS.items.push(kppFromPool(p)); }); }
     }
     msg($('kppMsg'), '', ''); kppRender();
   }
-  function kppFromPool(p) { return { KpiId: '', NameAr: p.NameAr, NameEn: p.NameEn, DefAr: p.DefAr, DefEn: p.DefEn, FmAr: p.FmAr, FmEn: p.FmEn, Unit: p.Unit, Dir: p.Dir, Freq: p.Freq, Weight: '', Target: p.Target === '' ? '' : Number(p.Target), Selection: p.Selection }; }
+  function kppFromPool(p) { return { KpiId: '', NameAr: p.NameAr, NameEn: p.NameEn, DefAr: p.DefAr, DefEn: p.DefEn, FmAr: p.FmAr, FmEn: p.FmEn, Unit: p.Unit, Dir: p.Dir, Freq: p.Freq, Weight: '', Target: p.Target === '' ? '' : Number(p.Target), Selection: 'Optional' }; }
   function kppTot() { var n = KPPS.items.length, t = 0; KPPS.items.forEach(function (i) { t += Number(i.Weight) || 0; }); return { n: n, t: Math.round(t * 100) / 100 }; }
   function kppCntHtml() {
     var c = kppTot(), mn = (KPPS.d && KPPS.d.min) || 4, mx = (KPPS.d && KPPS.d.max) || 7, ok = c.n >= mn && c.n <= mx && Math.abs(c.t - 100) < 0.01;
@@ -5967,23 +5966,27 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (p && p.Status === 'Returned') h += '<div class="msg err">' + esc(L('HR رجّعه للتعديل: ', 'HR returned it: ') + (p.HrNote || '')) + '</div>';
     if (p && p.Status === 'Submitted') h += '<div class="msg info">' + esc(L('المقترح عند HR. تقدر تسحبه لو عايز تعدّل.', 'The proposal is with HR. You can withdraw it to edit.')) + '</div>';
     if (!p && r.active.length) h += '<p class="small">' + esc(r.fromGeneral ? L('دي المؤشرات العامة للوظيفة، لسه مفيش مؤشرات خاصة بـ ' + (r.ScopeAr || r.ScopeEn) + '. لما تبعت، هتبقى مؤشرات القسم الفرعي والوحدة دول بس، بعد اعتماد HR.', 'These are the general KPIs of the position; this section/unit has none of its own yet. What you send becomes this section/unit\'s KPIs once HR approves.') : L('دي المؤشرات المعتمدة حاليًا. أي تعديل بيتبعت لـ HR للاعتماد.', 'These are the currently approved KPIs. Any change goes to HR for approval.')) + '</p>';
+    var have = {}; KPPS.items.forEach(function (i) { have[kppKey(i)] = 1; });
+    var mn0 = (KPPS.d && KPPS.d.min) || 4, mx0 = (KPPS.d && KPPS.d.max) || 7;
+    if (!locked) {
+      h += '<h3 style="margin:14px 0 6px;font-size:15px">' + esc(L('مؤشرات الوظيفة (علّم من ' + mn0 + ' لـ ' + mx0 + ')', 'Position indicators (tick ' + mn0 + ' to ' + mx0 + ')')) + '</h3>' + (r.pool.length ? r.pool.map(function (q, qi) {
+        var on = !!have[kppKey(q)];
+        return '<label class="kpp-pool' + (on ? ' on' : '') + '"><input type="checkbox" data-kpp="togpool" data-q="' + qi + '"' + (on ? ' checked' : '') + '><div><b>' + esc(kppNm(q)) + '</b>' + (kppDf(q) ? '<div class="small">' + esc(kppDf(q)) + '</div>' : '') + '</div></label>';
+      }).join('') : '<p class="small">' + esc(L('مفيش مؤشرات في توصيف الوظيفة. أضف مؤشر جديد من تحت وهيروح لـ HR.', 'The position description has no indicators. Add a new one below; it goes to HR.')) + '</p>');
+    }
+    h += '<h3 style="margin:14px 0 6px;font-size:15px">' + bi('المؤشرات المعتمدة', 'Approved indicators') + '</h3>';
     h += kppCntHtml();
     KPPS.items.forEach(function (it, i) {
-      var man = it.Selection === 'Mandatory';
+      var man = false;
       h += '<div class="kpp-it"><div class="kpp-h"><div><b>' + esc(kppNm(it)) + '</b>' + (man ? '<span class="kpp-tag">' + esc(L('إلزامي', 'Mandatory')) + '</span>' : '') + (it.New ? '<span class="kpp-tag n">' + esc(L('جديد', 'New')) + '</span>' : '') + '</div>' +
         (locked || man ? '' : '<button type="button" data-kpp="rm" data-i="' + i + '" aria-label="' + esc(L('شيل', 'Remove')) + '">&#10005;</button>') + '</div>' +
         (kppDf(it) ? '<div class="small">' + esc(kppDf(it)) + '</div>' : '') + (kppFm(it) ? '<div class="small" dir="' + (LANG === 'en' ? 'ltr' : 'rtl') + '">' + esc(kppFm(it)) + '</div>' : '') +
         '<div class="row2"><div><label>' + bi('الوزن %', 'Weight %') + '</label><input type="number" inputmode="decimal" step="any" min="0" max="100" data-kpw="' + i + '" value="' + esc(it.Weight) + '"' + (locked ? ' disabled' : '') + '></div>' +
         '<div><label>' + bi('المستهدف', 'Target') + ' (' + kppFq(it.Freq) + (it.Unit ? ' · ' + esc(it.Unit) : '') + ')</label><input type="number" inputmode="decimal" step="any" min="0" data-kpt="' + i + '" value="' + esc(it.Target) + '"' + (locked ? ' disabled' : '') + '></div></div></div>';
     });
-    if (!KPPS.items.length) h += '<p class="small">' + esc(L('لسه ما اخترتش مؤشرات. اختار من القائمة تحت أو أضف مؤشر جديد.', 'No KPIs yet. Pick from the list below or add a new one.')) + '</p>';
+    if (!KPPS.items.length) h += '<p class="small">' + esc(L('لسه ما اخترتش مؤشرات. علّم من قايمة مؤشرات الوظيفة فوق.', 'No KPIs yet. Tick from the position indicators list above.')) + '</p>';
     if (locked) { h += '<button class="sec" data-kpp="withdraw">' + bi('سحب المقترح للتعديل', 'Withdraw to edit') + '</button>'; b.innerHTML = h; return; }
-    var have = {}; KPPS.items.forEach(function (i) { have[kppKey(i)] = 1; });
-    var avail = r.pool.filter(function (q) { return !have[kppKey(q)]; });
-    h += '<h3 style="margin:14px 0 6px;font-size:15px">' + bi('مؤشرات متاحة للإضافة', 'Available indicators') + '</h3>' + (avail.length ? avail.map(function (q) {
-      return '<div class="kpp-pool"><div><b>' + esc(kppNm(q)) + '</b>' + (q.Selection === 'Mandatory' ? '<span class="kpp-tag">' + esc(L('إلزامي', 'Mandatory')) + '</span>' : '') + (kppDf(q) ? '<div class="small">' + esc(kppDf(q)) + '</div>' : '') + '</div><button type="button" data-kpp="addpool" data-q="' + r.pool.indexOf(q) + '">' + bi('إضافة', 'Add') + '</button></div>';
-    }).join('') : '<p class="small">' + esc(L('كل المؤشرات المتاحة مضافة.', 'All available indicators are added.')) + '</p>');
-    h += '<details style="margin:10px 0"><summary><b>' + bi('إضافة مؤشر جديد مش موجود', 'Add a new indicator') + '</b></summary>' +
+    h += '<details style="margin:10px 0"><summary><b>' + bi('اقتراح مؤشر جديد مش موجود (يروح لـ HR)', 'Propose a new indicator (goes to HR)') + '</b></summary>' +
       '<label>' + bi('اسم المؤشر (عربي)', 'Indicator name (Arabic)') + '</label><input type="text" id="kpnAr" maxlength="200"><label>' + bi('اسم المؤشر (إنجليزي)', 'Indicator name (English)') + '</label><input type="text" id="kpnEn" maxlength="200" dir="ltr">' +
       '<label>' + bi('التعريف', 'Definition') + '</label><textarea id="kpnDf" maxlength="500"></textarea><label>' + bi('المعادلة', 'Formula') + '</label><textarea id="kpnFm" maxlength="400"></textarea>' +
       '<div class="row2"><div><label>' + bi('الوحدة (مثال: %)', 'Unit (e.g. %)') + '</label><input type="text" id="kpnUn" maxlength="20"></div><div><label>' + bi('التكرار', 'Frequency') + '</label><select id="kpnFq"><option value="M">' + esc(L('شهري', 'Monthly')) + '</option><option value="Q">' + esc(L('ربع سنوي', 'Quarterly')) + '</option><option value="Y">' + esc(L('سنوي', 'Yearly')) + '</option></select></div></div>' +
@@ -5994,6 +5997,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   }
   function kppSave(submit) {
     var r = kppRow(); if (!r || KPPS.busy) return;
+    var mnS = (KPPS.d && KPPS.d.min) || 4, mxS = (KPPS.d && KPPS.d.max) || 7;
+    if (submit && (KPPS.items.length < mnS || KPPS.items.length > mxS)) { msg($('kppMsg'), 'لازم تختار من ' + mnS + ' لـ ' + mxS + ' مؤشرات (الحالي ' + KPPS.items.length + ') | Choose ' + mnS + ' to ' + mxS + ' indicators (now ' + KPPS.items.length + ')', 'err'); return; }
     if (submit && !confirm(L('هتبعت المقترح لـ HR للاعتماد. تكمل؟', 'Send the proposal to HR for approval?'))) return;
     KPPS.busy = true; kppRender();
     api(submit ? 'kpPropSubmit' : 'kpPropSave', { request: { jdKey: r.key, year: KPPS.d.year, items: KPPS.items } })
@@ -6006,7 +6011,12 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var a = t.getAttribute('data-kpp'), r = kppRow();
     if (a === 'open') kppOpenPos(t.getAttribute('data-k'));
     else if (a === 'back') { KPPS.key = ''; msg($('kppMsg'), '', ''); kppRender(); }
-    else if (a === 'rm') { var it = KPPS.items[+t.getAttribute('data-i')]; if (it && it.Selection !== 'Mandatory' && confirm(L('تشيل المؤشر ده؟', 'Remove this indicator?'))) { KPPS.items.splice(+t.getAttribute('data-i'), 1); kppRender(); } }
+    else if (a === 'rm') { var it = KPPS.items[+t.getAttribute('data-i')]; if (it && confirm(L('تشيل المؤشر ده؟', 'Remove this indicator?'))) { KPPS.items.splice(+t.getAttribute('data-i'), 1); kppRender(); } }
+    else if (a === 'togpool' && r) {
+      var q2 = r.pool[+t.getAttribute('data-q')]; if (!q2) return; var k2 = kppKey(q2), ix = -1; KPPS.items.forEach(function (i, n) { if (kppKey(i) === k2) ix = n; });
+      if (ix >= 0) { KPPS.items.splice(ix, 1); msg($('kppMsg'), '', ''); kppRender(); }
+      else { var mx2 = (KPPS.d && KPPS.d.max) || 7; if (KPPS.items.length >= mx2) { msg($('kppMsg'), 'الحد الأقصى ' + mx2 + ' مؤشرات. شيل مؤشر الأول | At most ' + mx2 + ' indicators. Remove one first', 'err'); kppRender(); return; } msg($('kppMsg'), '', ''); KPPS.items.push(kppFromPool(q2)); kppRender(); }
+    }
     else if (a === 'addpool' && r) { var q = r.pool[+t.getAttribute('data-q')]; if (q) { if (KPPS.items.length >= ((KPPS.d && KPPS.d.max) || 7)) { msg($('kppMsg'), 'الحد الأقصى ' + ((KPPS.d && KPPS.d.max) || 7) + ' مؤشرات | At most ' + ((KPPS.d && KPPS.d.max) || 7) + ' indicators', 'err'); return; } msg($('kppMsg'), '', ''); KPPS.items.push(kppFromPool(q)); kppRender(); } }
     else if (a === 'addnew') {
       var v = function (id) { return ($(id).value || '').trim(); }, na = v('kpnAr'), ne = v('kpnEn');

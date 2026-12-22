@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226q",
+ "version": "Flex-HRMIS_221226s",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,22 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226s": {
+   "title": "HR adds and deletes KPIs",
+   "items": [
+    "While reviewing a manager's proposal you can add a new KPI that is not in the job description; it is added to the description when approved.",
+    "A \"Delete from description\" button next to each KPI removes it from the KPI section of the job description (with a confirmation). KPIs already approved for employees are not affected."
+   ]
+  },
+  "Flex-HRMIS_221226r": {
+   "title": "Choose 4 to 7 KPIs",
+   "items": [
+    "A position's KPIs are now chosen by ticking from its job-description KPI list: fewer than 4 or more than 7 is refused, and the chosen ones go into \"Approved indicators\" where you set the weight and target (total 100) and send to HR.",
+    "Mandatory/optional was removed from KPIs.",
+    "A new KPI proposed by a manager is added to the job description if HR approves it, and cancelled if it is removed before approval.",
+    "A \"Select and approve KPIs\" button in the \"KPIs library\" for HR."
+   ]
+  },
   "Flex-HRMIS_221226q": {
    "title": "KPIs library simplified",
    "items": [
@@ -2395,15 +2411,18 @@ window.FLEX_GUIDE_EN={
    "blocks": [
     [
      "p",
-     "Managers propose KPIs for their positions, and HR reviews them here."
+     "Managers choose their positions' KPIs from the portal, and HR reviews them here. The choice is made from the job description's KPIs, 4 to 7 of them, and they go into the \"Approved indicators\" list with a weight and a target (weights total 100)."
     ],
     [
      "list",
      [
       "\"Awaiting my decision\" filters the proposals that need your decision.",
-      "\"Add the KPI\" or \"Approve directly\" turns the proposal into an approved KPI.",
-      "Returning to the manager requires a note.",
-      "You can start a proposal yourself and save it as a draft in the manager's name."
+      "Fewer than 4 or more than 7 is refused with a message. \"Approve\" turns the proposal into approved KPIs that the employee sees.",
+      "A new KPI the manager proposed that is not in the job description: if you approve it, it is added to the KPI section of the job description and to the approved list; if you remove it before approving, it is cancelled.",
+      "Returning to the manager requires a note. Any change after approval comes back to you for approval again.",
+      "Under the KPI list is an \"Add a new indicator\" box (available while reviewing a manager's proposal and when writing in a manager's place). A new KPI is added to the job description when approved.",
+      "Next to each KPI is a \"Delete from description\" button: it permanently removes it from the KPI section of the job description (with a confirmation; the description version goes up). KPIs already approved for employees are not affected. To only stop it from the current approval, untick it instead.",
+      "You can start yourself from the \"KPIs library\" with the \"Select and approve KPIs\" button, and either approve directly or save a draft in the manager's name."
      ]
     ]
    ],
@@ -2423,7 +2442,7 @@ window.FLEX_GUIDE_EN={
       "Press a department, section or unit name to open or close it, and \"Expand all / Collapse all\" at the top. Each level shows its number of positions and KPIs.",
       "\"Customize\" next to a department opens a list of that department's positions only; tick the positions you want shown. \"Select all\", \"Clear all\" and \"Reset (show all)\" are underneath. The choice is kept in this browser and the word \"customized\" appears next to the department.",
       "Search filters by position, department or KPI name and opens the matching levels.",
-      "Inside each position is its KPI table. A not-approved KPI has \"Approve as KPI\", which opens the approval form at the top of the page; an approved one has \"Targets and readings\" and \"Edit\". \"Refresh from job descriptions\" reloads the descriptions.",
+      "Inside each position is its KPI table, with a \"Select and approve KPIs (4 to 7)\" button above it. It opens the position's KPI list with tick boxes (4 to 7, with a counter); the ticked ones go into \"Approved indicators\", where you set the weight and target (total 100) and approve. An approved KPI has \"Targets and readings\" and \"Edit\". \"Refresh from job descriptions\" reloads the descriptions.",
       "The maximum is 7 active KPIs per position (and scope) and the weights total no more than 100; the backend rejects any save that increases the violation.",
       "The approved KPIs are the ones pulled into the performance file from \"Performance Center → Control\"."
      ]
@@ -3284,7 +3303,7 @@ window.FLEX_GUIDE_EN={
    "blocks": [
     [
      "p",
-     "In \"Team requests\": \"Team performance KPIs\" (the KPIs, weights and target of each member) and \"Team KPI readings\" (entering results)."
+     "In \"Team requests\": \"Team performance KPIs\" (choosing the KPIs, weights and targets) and \"Team KPI readings\" (entering results). To choose a position's KPIs, open it and tick 4 to 7 from the position indicators list; they go into \"Approved indicators\", where you set the weight and target (total 100) and send to HR. You can propose a new KPI that is not in the list and HR decides. Any change after approval goes back to HR."
     ],
     [
      "steps",
