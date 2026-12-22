@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zf",
+ "version": "Flex-HRMIS_221226zg",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,15 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zg": {
+   "title": "Attendance screens from the server data",
+   "items": [
+    "Shifts, leave, leave reconciliation, leave balance, compensatory leave, penalties and the monthly reports are now calculated from the attendance data on the server instead of an Excel file.",
+    "Removed the daily punch import into the Excel file, the clear-punches action on the file and saving the leave and compensatory balances to the file; the device file import is saved on the server.",
+    "Employee sync, recording leaves from requests, public holidays and the schedule type are now saved on the server with no file.",
+    "The \"Attendance settings\" screen is still edited from the file."
+   ]
+  },
   "Flex-HRMIS_221226zf": {
    "title": "Service version warning fix",
    "items": [
@@ -781,7 +790,7 @@ window.FLEX_GUIDE_EN={
      "The data is read from the Manpower Plan sheet in the Workforce file, and edits made here are written to the file."
     ]
    ],
-   "where": "Menu ›  › Manpower Planning"
+   "where": "Menu ›  › تخطيط القوى العاملة"
   },
   "emps": {
    "title": "Employee directory",
@@ -841,7 +850,7 @@ window.FLEX_GUIDE_EN={
      "You can change the displayed columns from the \"Columns\" button."
     ]
    ],
-   "where": "Menu › Employees › Employee Directory"
+   "where": "Menu ›  › دليل الموظفين"
   },
   "emp": {
    "title": "Employee file",
@@ -889,7 +898,7 @@ window.FLEX_GUIDE_EN={
      "Editing and saving need write permission on the screen."
     ]
    ],
-   "where": "Menu › Employees › Employee Directory"
+   "where": "Menu ›  › دليل الموظفين"
   },
   "empnew": {
    "title": "Adding a new employee",
@@ -908,7 +917,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Employees › Employee Directory"
+   "where": "Menu ›  › دليل الموظفين"
   },
   "orientation": {
    "title": "New hire orientation",
@@ -928,7 +937,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Employees › New Employee Orientation"
+   "where": "Menu ›  › New Employee Orientation"
   },
   "contracts": {
    "title": "Contracts",
@@ -968,7 +977,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Employees › Contracts"
+   "where": "Menu ›  › Contracts"
   },
   "separation": {
    "title": "Separation and probation",
@@ -991,7 +1000,7 @@ window.FLEX_GUIDE_EN={
      "And confirming probation passed (a separate screen): \"Save and confirm Active\" turns the employee to active after passing the probation."
     ]
    ],
-   "where": "Menu › Employees › Employee Directory"
+   "where": "Menu ›  › دليل الموظفين"
   },
   "life": {
    "title": "Employee lifecycle",
@@ -1011,7 +1020,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Employees › Employee Directory"
+   "where": "Menu ›  › دليل الموظفين"
   },
   "clearance": {
    "title": "Clearance",
@@ -1031,7 +1040,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Employees › Offboarding"
+   "where": "Menu ›  › Offboarding"
   },
   "clrdash": {
    "title": "Clearance follow-up",
@@ -1071,7 +1080,7 @@ window.FLEX_GUIDE_EN={
      "Each card changes the \"Show\" filter of the employees, and you can export the follow-up list or open the clearance actions."
     ]
    ],
-   "where": "Menu › Employees › Offboarding Tracker"
+   "where": "Menu ›  › Offboarding Tracker"
   },
   "unified": {
    "title": "Unified tasks and actions log",
@@ -1107,7 +1116,7 @@ window.FLEX_GUIDE_EN={
      "If the source is already linked to an old task no new task is created; references are added to the existing task."
     ]
    ],
-   "where": "Menu › Employees › Action Register"
+   "where": "Menu ›  › Action Register"
   },
   "hcac": {
    "title": "Corrective actions and effectiveness",
@@ -1139,7 +1148,7 @@ window.FLEX_GUIDE_EN={
      "Cards: within 7 days, effectiveness unconfirmed, ineffective result, effective result and completed actions, filter the follow-up list. It also has \"Export executive report\"."
     ]
    ],
-   "where": "Menu › Employees › Corrective Actions"
+   "where": "Menu ›  › Corrective Actions"
   },
   "review": {
    "title": "Data change requests and review",
@@ -1179,7 +1188,7 @@ window.FLEX_GUIDE_EN={
      "It also has an \"Employee change log\" screen showing the number of edit operations, the fields changed and the employees affected."
     ]
    ],
-   "where": "Menu › Employees › Change Requests"
+   "where": "Menu ›  › Change Requests"
   },
   "empdq": {
    "title": "Employee data quality check",
@@ -1197,7 +1206,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Employees › Employee Directory"
+   "where": "Menu ›  › دليل الموظفين"
   },
   "efile": {
    "title": "Employee documents and e-file",
@@ -1216,7 +1225,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Employees › Employee Directory"
+   "where": "Menu ›  › دليل الموظفين"
   },
   "rec": {
    "title": "Manpower requests and vacancies",
@@ -1292,7 +1301,7 @@ window.FLEX_GUIDE_EN={
    "blocks": [
     [
      "p",
-     "The page calculates Daily Attendance with the same logic as the Excel macro from the Raw Log, and the attendance data is saved on the server (sheet TmState), so you can open it from any device with no file. Only the first time you load the Time Management file; after that everything (import and save) is on the server. A line above the screen shows the save status, and if a \"Conflict\" appears choose the server copy or yours. Recording leaves and missions and the employee schedule setup (schedule type, days off, entitlement, adjustment and compensatory balance) are all saved on the server with no file."
+     "The page calculates Daily Attendance with the same logic as the Excel macro from the Raw Log, and the attendance data is saved on the server (sheet TmState), so you can open it from any device with no file. Only the first time you load the Time Management file; after that everything (import and save) is on the server. A line above the screen shows the save status, and if a \"Conflict\" appears choose the server copy or yours. Recording leaves and missions and the employee schedule setup (schedule type, days off, entitlement, adjustment and compensatory balance) the employee sync and the public holidays are all saved on the server with no file. The shifts, leave, leave reconciliation, leave balance, compensatory leave, penalties and monthly report screens are calculated from the same server data (the leave balance is computed as of today)."
     ],
     [
      "kv",
@@ -1346,7 +1355,7 @@ window.FLEX_GUIDE_EN={
     ],
     [
      "warn",
-     "The import writes to the attendance file. Close the file in Excel before \"Import and save\"."
+     "The punch import is saved on the server (not in a file); there is no longer a punch import into an Excel file or a clear-punches action on the file. The \"Attendance settings\" screen (shifts, penalty tables, holidays) is still edited from the Time Management file."
     ]
    ],
    "where": "Menu › Attendance & Leave › Attendance"
@@ -1995,7 +2004,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Employees › HR Approvals"
+   "where": "Menu ›  › HR Approvals"
   },
   "hrrep": {
    "title": "Portal reports",
@@ -2142,7 +2151,7 @@ window.FLEX_GUIDE_EN={
      "A message can be in Arabic with an English version if the employee's portal is in English."
     ]
    ],
-   "where": "Menu › Employees › Greetings & Occasions"
+   "where": "Menu ›  › Greetings & Occasions"
   },
   "hras": {
    "title": "Assets",
@@ -2174,7 +2183,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Employees › Custody & Assets"
+   "where": "Menu ›  › Custody & Assets"
   },
   "hrloan": {
    "title": "Loans",
@@ -2297,7 +2306,7 @@ window.FLEX_GUIDE_EN={
      "The published description appears to the employee in \"My profile → Job description\" in the portal."
     ]
    ],
-   "where": "Menu › Employees › Job descriptions"
+   "where": "Menu ›  › Job descriptions"
   },
   "hrkpp": {
    "title": "KPI proposals",
