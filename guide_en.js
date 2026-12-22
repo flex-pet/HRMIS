@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzn",
+ "version": "Flex-HRMIS_221226zzo",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzo": {
+   "title": "Data size indicators for the server",
+   "items": [
+    "A \"Data size on the server\" card in Settings > Files: the size of the Workforce, TM engine, Performance and Payroll data against the limit the server accepts, with a green, yellow and red bar.",
+    "Above 85% a warning says saving is refused past the limit. \"Measure again\" repeats the measurement."
+   ]
+  },
   "Flex-HRMIS_221226zzn": {
    "title": "Payroll screen: removed two lines",
    "items": [
@@ -2832,6 +2839,10 @@ window.FLEX_GUIDE_EN={
     [
      "p",
      "Each system has a server status button at the top right of its own screen: \"Workforce system\" on Employees, \"TM engine\" on Attendance, \"Performance system\" on Performance and \"Payroll\" on Payroll. Dot colour: green = on the server, orange = updating or changes waiting to save, red = conflict or error, grey = not on the server. Click the button for the details; the refresh button beside it reloads the data from the server. A button shows only for the systems your permissions allow."
+    ],
+    [
+     "p",
+     "\"Data size on the server\" card: for each system (Workforce, TM engine, Performance and Payroll) it shows the size kept against the limit the server accepts, with a green bar up to 60%, yellow up to 85% and red above. Above 85% saving may be refused, so reduce the size or move the archive out. A system not loaded yet tells you to open its screen once. \"Measure again\" repeats the measurement."
     ],
     [
      "p",

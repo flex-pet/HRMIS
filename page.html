@@ -2696,7 +2696,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_221226zzn';
+var HRA_CODE_EXPECTED='Flex-HRMIS_221226zzo';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -4856,6 +4856,7 @@ document.addEventListener('click',function(ev){
   else if(a==='wfs-migrate'){wfsMigrate()}
   else if(a==='wfs-migrate-mp'){wfsMigrateMp()}
   else if(a==='wfs-audit'){wfsAuditShow('')}
+  else if(a==='srv-size'){srvSizeMeasure(true)}
   else if(a==='pms-migrate'){pmssPick()}
   else if(a==='srv-pop'){var kk=el.getAttribute('data-k');SRVB.open=SRVB.open===kk?'':kk;if(SRVB.open)srvFilesCheck();srvBarRender()}
   else if(a==='srv-ref'){srvBarRefresh(el.getAttribute('data-k'))}
@@ -22707,6 +22708,33 @@ function wfsCardHtml(){var h='';
 function pmsCardHtml(){var h='';
   if(HRA&&HRA.token){h+='<section class="card" style="margin:14px 0"><h3>'+L('ملف الأداء على السيرفر','Performance file on the server')+'</h3>'+(PMSS.active?'<div class="cl-info"><span class="sev ok">'+L('على السيرفر','On the server')+'</span> '+L('ملف نظام الأداء (التقييمات والمؤشرات والتدريب) بيتقري وبيتحفظ على السيرفر، ومفيش ملف مطلوب على الدرايف.','The Performance workbook (appraisals, KPIs, training) is read from and saved to the server; no file is needed on Drive.')+'</div>'+(PMSS.at?'<div class="note">'+L('آخر حفظ: ','Last saved: ')+esc(new Date(PMSS.at).toLocaleString('en-GB'))+(PMSS.by?' · '+esc(PMSS.by):'')+'</div>':''):'<div class="cl-info"><span class="sev warn">'+L('مش على السيرفر','Not on the server')+'</span> '+L('ارفع ملف نظام الأداء مرة واحدة عشان يتحفظ على السيرفر.','Upload the Performance workbook once so it is kept on the server.')+'</div>')+(PMSS.err?'<div class="banner crit" style="margin-top:8px">'+esc(PMSS.err)+'</div>':'')+'<div class="actions" style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="mini" data-act="pms-migrate"'+(PMSS.busy?' disabled':'')+'>'+(PMSS.active?L('استبدال الملف على السيرفر','Replace the file on the server'):L('رفع ملف الأداء للسيرفر','Move the Performance file to the server'))+'</button>'+(PMSS.active?'<button class="mini" data-act="pms-download">'+L('تنزيل نسخة من ملف الأداء','Download a copy of the Performance file')+'</button>':'')+'</div></section>'}
   return h}
+/* ---- how full each server store is: the size of what is kept there against the limit the server enforces ---- */
+var SRVSZ={at:0,busy:false,rows:null};
+var SRVSZ_LIM={wf:14000000,tm:14000000,pms:12000000,pay:3000000};
+function srvFmt(n){return n>=1048576?(n/1048576).toFixed(2)+' MB':Math.max(1,Math.round(n/1024))+' KB'}
+async function srvSizeMeasure(force){
+  if(SRVSZ.busy||!HRA||!HRA.token)return;if(!force&&SRVSZ.rows&&Date.now()-SRVSZ.at<120000)return;
+  SRVSZ.busy=true;var R={};
+  try{
+    try{if(WFS.active&&WFS.data)R.wf={n:(await tmsGz(JSON.stringify(WFS.data))).length}}catch(e){}
+    try{if(TMX.wb||(STATE.model&&STATE.model.att))R.tm={n:(await tmsGz(JSON.stringify(tmsPayload()))).length}}catch(e){}
+    try{if(PMSS.active&&PMSS.bytes)R.pms={n:Math.ceil(PMSS.bytes.length/3)*4}}catch(e){}
+    try{var px=payEngineLoad();if(px&&px.employees&&px.employees.length)R.pay={n:JSON.stringify(px).length}}catch(e){}
+    SRVSZ.rows=R;SRVSZ.at=Date.now()}
+  finally{SRVSZ.busy=false}
+  if(STATE.view==='files'){try{render()}catch(e){}}}
+function srvSizeCard(){
+  if(!(HRA&&HRA.token))return '';
+  if(!SRVSZ.rows||Date.now()-SRVSZ.at>120000)setTimeout(function(){srvSizeMeasure(false)},0);
+  var items=[['wf','Workforce system',L('القوى العاملة','Workforce')],['tm','TM engine',L('الحضور','Attendance')],['pms','Performance system',L('الأداء','Performance')],['pay','Payroll',L('المرتبات','Payroll')]];
+  var h='<section class="card" style="margin:14px 0"><h3>'+L('حجم البيانات على السيرفر','Data size on the server')+'</h3><div class="note" style="margin-bottom:8px">'+L('حجم اللي محفوظ لكل نظام مقابل الحد اللي السيرفر بيقبله. لو النسبة عدّت 85% قلّل الحجم أو انقل الأرشيف.','What is kept for each system against the limit the server accepts. Above 85% reduce the size or move the archive out.')+'</div>';
+  items.forEach(function(it){
+    var r=SRVSZ.rows&&SRVSZ.rows[it[0]],lim=SRVSZ_LIM[it[0]];
+    h+='<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;gap:10px;font-size:13px"><b>'+it[1]+'</b><span>'+(r?srvFmt(r.n)+' / '+srvFmt(lim)+' · '+Math.round(r.n/lim*100)+'%':(SRVSZ.busy?L('جاري القياس…','Measuring…'):L('مش متحمّل لسه: افتح شاشة '+it[2],'Not loaded yet: open the '+it[2]+' screen')))+'</span></div>';
+    if(r){var pc=Math.min(100,r.n/lim*100),col=pc>=85?'#C62828':pc>=60?'#F9A825':'#2E7D32';
+      h+='<div style="height:8px;border-radius:6px;background:rgba(128,128,128,.25);margin-top:4px;overflow:hidden"><div style="height:100%;width:'+pc.toFixed(1)+'%;background:'+col+'"></div></div>'+(pc>=85?'<div style="color:'+col+';font-size:12px;margin-top:3px">'+L('قريب من الحد: الحفظ هيترفض لو عدّاه.','Close to the limit: saving is refused above it.')+'</div>':'')}
+    h+='</div>'});
+  return h+'<div class="actions" style="margin-top:6px"><button class="mini" data-act="srv-size"'+(SRVSZ.busy?' disabled':'')+'>'+L('قياس تاني','Measure again')+'</button></div></section>'}
 function vFiles0(){
   var M=STATE.model||{};var F=M.files||{};
   var h='<h2>'+L('الإعدادات','Settings')+'</h2><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:20px 0 8px"><h3 style="margin:0">'+L('الملفات','Files')+'</h3><div style="display:flex;gap:8px;flex-wrap:wrap">'+(CLOUD.dir&&CLOUD.online?'<button class="mini" data-act="hr-cloud-upload">'+L('☁ رفع ملفات','☁ Upload files')+'</button><button class="mini" data-act="hr-cloud-folder">'+L('☁ رفع فولدر (Templates / CVs / Employee Files)','☁ Upload a folder (Templates / CVs / Employee Files)')+'</button><button class="mini" data-act="hr-cloud-open">'+L('☁ فتح الفولدر على الدرايف','☁ Open the Drive folder')+'</button>':'')+'</div></div>';
@@ -22720,6 +22748,7 @@ function vFiles0(){
   h+='<div class="files">'+(WFS.active?[]:wfSplit?['wfe','wfr']:['wf']).map(function(k){var f=(k==='wfr'&&!F.wfr&&F.wf)?F.wf:F[{wfe:'wf',wfr:'wfr'}[k]||k];var st=f&&f.ok?'<span class="sev ok">\u2714 '+L('\u0645\u062d\u0645\u0651\u0644','loaded')+'</span>':'<span class="sev warn">'+L('\u063a\u064a\u0631 \u0645\u062d\u0645\u0651\u0644','not loaded')+'</span>';
     return '<div class="fc" style="border-top-color:'+SYSCOL[k]+'"><div class="nm">'+esc(sysName(k))+'</div><div class="fn">'+(k==='tm'?L('\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u062d\u0636\u0648\u0631 \u0645\u062d\u0641\u0648\u0638\u0629 \u0639\u0644\u0649 \u0627\u0644\u0633\u064a\u0631\u0641\u0631','Attendance data is stored on the server'):f?esc(f.name)+'<br>'+esc(f.mod||''):L('\u0644\u0645 \u064a\u064f\u0639\u062b\u0631 \u0639\u0644\u0649 \u0645\u0644\u0641','No file found'))+'</div><div class="st">'+st+'</div><div class="fb">'+pickBtns(k)+'</div></div>'}).join('')+'</div>';
   if(HRA&&HRA.token)srvFilesCheck();
+  h+=srvSizeCard();
   if(M.at)h+='<div class="note">'+L('\u0622\u062e\u0631 \u062a\u062d\u0645\u064a\u0644: ','Last load: ')+esc(new Date(M.at).toLocaleString('en-GB'))+'</div>';
   if(M.files&&Object.keys(M.files).some(function(k){return M.files[k]&&/Embedded snapshot/.test(M.files[k].mod||'')}))h+='<div class="note">'+L('تم تحميل بيانات البداية من نسخة محلية مضمنة من ملفات Excel المرفقة بالمشروع. هذه لقطة بيانات وليست اتصالًا مباشرًا بملفات Excel؛ استخدم «اختيار الملف» أو «تحديث» لاستيراد أحدث نسخة. لا يتم إرسال البيانات إلى الإنترنت.','The initial data was loaded from a local embedded snapshot of the project Excel files. This is a snapshot, not a live Excel connection; use Choose file or Refresh to import updated workbooks. Data is not sent to the internet.')+'</div>';
   h+='<section class="card" style="margin-top:18px"><h3>'+L('النسخ الاحتياطي واستعادة البيانات','Backup & Restore')+'</h3>'+
