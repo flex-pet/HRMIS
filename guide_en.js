@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226y",
+ "version": "Flex-HRMIS_221226z",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226z": {
+   "title": "Training inside the system and manager competency ratings",
+   "items": [
+    "A new \"Training\" screen: programs, sessions, enrolling employees, attendance, scores and hours, with no file.",
+    "In the portal: a \"Competency ratings\" tab for managers in \"My team\" to rate their team's competencies from 1 to 5."
+   ]
+  },
   "Flex-HRMIS_221226y": {
    "title": "Performance: locks, approval, training needs and printing; the performance file is gone",
    "items": [
@@ -1792,6 +1799,41 @@ window.FLEX_GUIDE_EN={
    ],
    "where": "Menu › Payroll › CAPA plan"
   },
+  "hrtrain": {
+   "title": "Training",
+   "tags": "training programs sessions attendance results hours enroll employees gaps needs",
+   "blocks": [
+    [
+     "p",
+     "The training screen lives inside the system with no file: it records programs, sessions and the employees' attendance and scores. The training needs themselves come from the competency gaps on the \"Performance\" screen."
+    ],
+    [
+     "kv",
+     [
+      [
+       "Sessions",
+       "The sessions with program, dates, place, trainer, status (Planned, Done, Cancelled) and the number enrolled and attended. Cards above show the totals, done sessions, enrolled, attended and training hours (attendance × program hours). Search and a status filter."
+      ],
+      [
+       "Programs",
+       "The program catalog: Arabic and English name, category, hours and provider. A program that has sessions is stopped instead of deleted."
+      ],
+      [
+       "Attendance",
+       "From the session's \"Attendance\" button: enroll employees by code (paste a list) or from a given competency gap, mark attended or absent, the score (0 to 100) and a note, then save. \"Mark all attended\" saves time."
+      ]
+     ]
+    ],
+    [
+     "list",
+     [
+      "Only the codes of active employees can be enrolled.",
+      "A session with people enrolled is cancelled instead of deleted, and the attendance stays saved."
+     ]
+    ]
+   ],
+   "where": "Menu › Performance & Development › Training"
+  },
   "alerts": {
    "title": "Alerts and deadlines",
    "tags": "alerts deadlines contracts documents overdue today action log",
@@ -2318,7 +2360,7 @@ window.FLEX_GUIDE_EN={
     ],
     [
      "note",
-     "If a warning says some grades are not linked to a group, open \"Settings\" and link them. The performance workbook is no longer used: nothing here reads or loads it."
+     "If a warning says some grades are not linked to a group, open \"Settings\" and link them. The performance workbook is no longer used: nothing here reads or loads it. Managers rate their team's competencies from the portal, and training is on the \"Training\" screen."
     ]
    ],
    "where": "Menu › Performance & Development › Performance"
@@ -3185,6 +3227,8 @@ window.FLEX_GUIDE_EN={
     [
      "list",
      [
+      "The \"Competency ratings\" tab (next to \"KPI readings\"): choose the year, open a team member and rate each competency from 1 to 5 with a note, then save. A rating HR entered is locked for you, and an approved appraisal is locked for everyone.",
+      "A period closed by HR (a quarter or the year) accepts no new readings.",
       "You enter readings for all levels under you in the structure (not only direct reports).",
       "A reading HR entered is locked for you; only HR can change it.",
       "If a manager delegated you with the \"All\" permission you can enter his team's readings on his behalf."
