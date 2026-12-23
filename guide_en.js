@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzzg",
+ "version": "Flex-HRMIS_221226zzzzh",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzzh": {
+   "title": "My day in the portal: date before the time",
+   "items": [
+    "The My day task form in the employee portal now matches the HR app: the date is the first field, before the time, so you can record today a task for tomorrow or any other day."
+   ]
+  },
   "Flex-HRMIS_221226zzzzg": {
    "title": "My day: choose the task date before the time",
    "items": [

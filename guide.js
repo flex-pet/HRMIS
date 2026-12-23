@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzzzg",
+ "version": "Flex-HRMIS_221226zzzzh",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzzzg",
-  "page": "Flex-HRMIS_221226zzzzg",
-  "portal": "Flex-HRMIS_221226zy"
+  "code": "Flex-HRMIS_221226zzzzh",
+  "page": "Flex-HRMIS_221226zzzzh",
+  "portal": "Flex-HRMIS_221226zz"
  },
  "guides": [
   {
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzzzh",
+   "date": "2026-12-23",
+   "title": "«يومي» في البوابة: التاريخ قبل الوقت",
+   "items": [
+    "نموذج مهمة «يومي» في بوابة الموظف بقى زي تطبيق HR: التاريخ أول حقل قبل الوقت، فتقدر تسجّل النهارده مهمة بتاعة بكرة أو أي يوم تاني."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzzzg",
    "date": "2026-12-23",
