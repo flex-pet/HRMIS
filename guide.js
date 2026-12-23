@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzzzf",
+ "version": "Flex-HRMIS_221226zzzzg",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzzzf",
-  "page": "Flex-HRMIS_221226zzzzf",
+  "code": "Flex-HRMIS_221226zzzzg",
+  "page": "Flex-HRMIS_221226zzzzg",
   "portal": "Flex-HRMIS_221226zy"
  },
  "guides": [
@@ -3489,6 +3489,16 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzzzg",
+   "date": "2026-12-23",
+   "title": "«يومي»: اختيار تاريخ المهمة قبل الوقت",
+   "items": [
+    "في نموذج مهمة «يومي» بقى التاريخ أول حقل قبل الوقت، فتقدر تسجّل النهارده مهمة بتاعة بكرة أو أي يوم تاني.",
+    "الوقت لسه اختياري، ولو سبته فاضي المهمة بتبقى «أي وقت».",
+    "التاريخ بيتسمّى «تبدأ من» لو المهمة بتتكرر."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzzzf",
    "date": "2026-12-23",

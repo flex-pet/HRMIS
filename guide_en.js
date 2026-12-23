@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzzf",
+ "version": "Flex-HRMIS_221226zzzzg",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,14 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzzg": {
+   "title": "My day: choose the task date before the time",
+   "items": [
+    "In the My day task form the date is now the first field, before the time, so you can record today a task for tomorrow or any other day.",
+    "The time is still optional; left empty, the task is \"Any time\".",
+    "The date is called \"Starts\" when the task repeats."
+   ]
+  },
   "Flex-HRMIS_221226zzzzf": {
    "title": "Team KPIs: the list is always open, read-only",
    "items": [
