@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzs",
+ "version": "Flex-HRMIS_221226zzt",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzs",
-  "page": "Flex-HRMIS_221226zzs",
+  "code": "Flex-HRMIS_221226zzt",
+  "page": "Flex-HRMIS_221226zzt",
   "portal": "Flex-HRMIS_221226zi"
  },
  "guides": [
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzt",
+   "date": "2026-12-23",
+   "title": "اجتياز فترة الاختبار",
+   "items": [
+    "زر «Successful» لفترة الاختبار بقى يتحفظ مع بيانات القوى العاملة على السيرفر، فالموظف مبيرجعش للقايمة بعد التحديث أو من جهاز تاني."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzs",
    "date": "2026-12-23",

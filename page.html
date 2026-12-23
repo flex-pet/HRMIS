@@ -2696,7 +2696,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_221226zzs';
+var HRA_CODE_EXPECTED='Flex-HRMIS_221226zzt';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -9657,6 +9657,7 @@ function recordProbationSuccess(code){
   var oldStatus=S(e.st),oldOutcome=e.probationOutcome||'';
   var decision={outcome:'Successful',decisionDate:day,notes:notes,probationEnd:e.pe==null?null:e.pe,recordedAt:new Date().toISOString()};
   probationDecisionStore()[String(e.code)]=decision;
+  if(WFS.active&&WFS.data){var pcode=String(e.code);wfsMutate(function(DD){if(!DD.probDec||typeof DD.probDec!=='object')DD.probDec={};DD.probDec[pcode]=decision}).catch(function(er){alert(L('اجتياز الاختبار اتسجل هنا بس ومحفظش على السيرفر: ','The probation result was recorded here but not saved to the server: ')+((er&&er.message)||er))})}
   e.probationOutcome='Successful';e.probationDecisionDate=day;e.probationDecisionNotes=notes;e.st='Active';e.active=true;
   if(!Array.isArray(STATE.model.empAudit))STATE.model.empAudit=[];
   STATE.model.empAudit.unshift({at:new Date().toISOString(),code:e.code,name:e.name,action:'probation_success',changes:[{field:'st',oldValue:oldStatus,newValue:'Active'},{field:'active',oldValue:'true',newValue:'true'},{field:'probationOutcome',oldValue:oldOutcome,newValue:'Successful'},{field:'probationDecisionDate',oldValue:'',newValue:fd(day)},{field:'probationDecisionNotes',oldValue:'',newValue:notes}]});
@@ -14870,7 +14871,11 @@ async function wfsReloadModel(){
   var w=await wfsServerModel();if(!w)return false;
   var M=STATE.model||{v:2,at:Date.now(),files:{},wf:null,att:null,pay:null,pms:null};M.v=2;M.files=M.files||{};
   try{if(typeof recEditInvalidateLists==='function')recEditInvalidateLists()}catch(e){}
-  M.wf=w;M.files.wf=wfsServerMeta();delete M.files.wfr;STATE.splitFiles=null;STATE.mpInWfe=false;M.at=Date.now();M.dq=buildDQ(M);STATE.model=M;
+  M.wf=w;M.files.wf=wfsServerMeta();delete M.files.wfr;STATE.splitFiles=null;STATE.mpInWfe=false;M.at=Date.now();
+  /* probation decisions kept with the server copy come back on every load, on every device */
+  try{var pd0=(WFS.data&&WFS.data.probDec)||null;if(pd0){if(!M.probationDecisions||typeof M.probationDecisions!=='object')M.probationDecisions={};Object.keys(pd0).forEach(function(c){M.probationDecisions[c]=pd0[c]})}}catch(_pd){}
+  STATE.model=M;try{probOutcomeRestore()}catch(_po){}try{probDecisionsApply()}catch(_pa){}M.dq=buildDQ(M);
+  try{var lpd=M.probationDecisions||{},have=(WFS.data&&WFS.data.probDec)||{},miss=Object.keys(lpd).filter(function(c){return !have[c]&&lpd[c]&&lpd[c].outcome});if(miss.length&&WFS.active&&WFS.data)wfsMutate(function(DD){if(!DD.probDec||typeof DD.probDec!=='object')DD.probDec={};miss.forEach(function(c){if(!DD.probDec[c])DD.probDec[c]=lpd[c]})}).catch(function(){})}catch(_pm){}   /* decisions this device already holds go to the server once */
   try{EMP_VAC_N=-1;recVacRefresh()}catch(e){}
   try{if(DE&&DE.workbooks)DE.workbooks.wf=null}catch(e){}
   save();render();return true}

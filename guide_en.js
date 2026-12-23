@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzs",
+ "version": "Flex-HRMIS_221226zzt",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzt": {
+   "title": "Probation result",
+   "items": [
+    "The probation \"Successful\" decision is now saved with the Workforce data on the server, so the employee no longer returns to the list after a refresh or on another device."
+   ]
+  },
   "Flex-HRMIS_221226zzs": {
    "title": "Permissions on server data",
    "items": [
