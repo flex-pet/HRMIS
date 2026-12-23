@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzx",
+ "version": "Flex-HRMIS_221226zzzy",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzy": {
+   "title": "The \"Working…\" box hides when the screen shows its own loading line",
+   "items": [
+    "Any \"Working…\" box (raised by a screen action or automatically) now hides as soon as the screen shows its \"Loading data …\" line, so there are no two messages on top of each other.",
+    "This covers screens such as Users and the payroll engine that opened the box themselves."
+   ]
+  },
   "Flex-HRMIS_221226zzzx": {
    "title": "The \"Working…\" box no longer sits on a loading line",
    "items": [
