@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzj",
+ "version": "Flex-HRMIS_221226zzzo",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,36 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzo": {
+   "title": "Space between request stage rows (portal)",
+   "items": [
+    "When the request stages bar (Submitted, Direct manager, HR, Final decision) wraps to two lines, there is now a gap between the lines instead of them touching."
+   ]
+  },
+  "Flex-HRMIS_221226zzzn": {
+   "title": "Weekday letters colour in the portal calendar",
+   "items": [
+    "The weekday letters in the portal calendar are now turquoise instead of grey: light turquoise in dark mode and dark turquoise in light mode."
+   ]
+  },
+  "Flex-HRMIS_221226zzzm": {
+   "title": "Clear punch times in Mobile clock-in (portal)",
+   "items": [
+    "The punch chips in Mobile clock-in now have a dark background in dark mode, so the green check-in time and the orange check-out time are clearly visible."
+   ]
+  },
+  "Flex-HRMIS_221226zzzl": {
+   "title": "Delegation page shows it is loading (portal)",
+   "items": [
+    "The Delegation page under My team now appears at once with a spinner and a \"Loading delegation…\" line until the data arrives, instead of staying hidden."
+   ]
+  },
+  "Flex-HRMIS_221226zzzk": {
+   "title": "Job description in dark mode (portal)",
+   "items": [
+    "The job description boxes (purpose, reports to, supervises), the KPI tables and the KPI request page are now readable in dark mode instead of light text on a light background."
+   ]
+  },
   "Flex-HRMIS_221226zzzj": {
    "title": "Leaves and permissions page cleanup (portal)",
    "items": [
