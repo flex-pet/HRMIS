@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzw",
+ "version": "Flex-HRMIS_221226zzx",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzx": {
+   "title": "Server data size limits",
+   "items": [
+    "The size limits were changed: Workforce 10 million characters, Attendance 20 million, Performance 10 million, Payroll 10 million, and the \"Data size on the server\" card shows them."
+   ]
+  },
   "Flex-HRMIS_221226zzw": {
    "title": "Templates load automatically",
    "items": [

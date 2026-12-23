@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzw",
+ "version": "Flex-HRMIS_221226zzx",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzw",
-  "page": "Flex-HRMIS_221226zzw",
+  "code": "Flex-HRMIS_221226zzx",
+  "page": "Flex-HRMIS_221226zzx",
   "portal": "Flex-HRMIS_221226zi"
  },
  "guides": [
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzx",
+   "date": "2026-12-23",
+   "title": "سقوف حجم البيانات على السيرفر",
+   "items": [
+    "اتعدّلت سقوف الحجم: القوى العاملة 10 مليون حرف، الحضور 20 مليون، الأداء 10 ملايين، المرتبات 10 ملايين، وكارت «حجم البيانات على السيرفر» بيعرضها."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzw",
    "date": "2026-12-23",
