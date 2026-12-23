@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzt",
+ "version": "Flex-HRMIS_221226zzzu",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,14 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzu": {
+   "title": "Automatic loading indicator for slow calls",
+   "items": [
+    "HR app: any request to the server that takes more than a second and a half and has no loading box of its own now shows \"Working…\" automatically until it finishes. Background sync and auto-save do not show the box.",
+    "Portal: a thin moving bar appears at the top of the page when any request to the server is slow, and disappears as soon as it finishes.",
+    "Result messages that disappear on the next click now also cover errors and warnings in the trash, role permissions and the public holidays table."
+   ]
+  },
   "Flex-HRMIS_221226zzzt": {
    "title": "Result messages disappear on the next click",
    "items": [

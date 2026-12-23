@@ -114,6 +114,7 @@ html.resuming #loginView{display:none!important}
 html.resuming body::after{content:"";position:fixed;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid #cbd5e1;border-top-color:#0f766e;border-radius:50%;animation:rspin .8s linear infinite;z-index:50}
 html[data-theme="dark"].resuming body::after{border-color:#47515d;border-top-color:#f59e0b}
 @keyframes rspin{to{transform:rotate(360deg)}}
+#pgBar{position:fixed;top:0;left:0;right:0;height:3px;z-index:99999;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .2s}#pgBar.on{opacity:1}#pgBar i{position:absolute;top:0;bottom:0;width:40%;background:#0f766e;border-radius:3px;animation:pgMove 1.1s ease-in-out infinite}html[data-theme="dark"] #pgBar i{background:#5eead4}@keyframes pgMove{0%{inset-inline-start:-40%}100%{inset-inline-start:100%}}
 .dl-ld{display:flex;align-items:center;gap:10px;padding:14px 4px;font-size:14px;font-weight:600}.dl-ld i{flex:none;width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--teal,#0f766e);border-radius:50%;animation:rspin .8s linear infinite}
 :root{--navy:#1f3864;--teal:#0f766e;--line:#d6dde8;--bg:#f4f6fa;--ink:#1f2937;--muted:#6b7280;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--card:#fff}
 *{box-sizing:border-box}
@@ -2057,7 +2058,24 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     });
   }
   /* API: every data call sends the session token, never the PIN */
+  /* a thin moving bar at the top while a request to the service takes longer than a moment (background polling is left out) */
+  var PGN = 0, PGT = null, PG_BG = /^(notes|notesRead|greetPending|greetImage|surveysMine|photo|mpunchInfo|pushCfg|pushSave|pushDisable|logout|menuOrderSave)$/;
+  function pgStart(action) {
+    if (PG_BG.test(action)) return function () {};
+    var on = false, ended = false, t = setTimeout(function () { if (ended) return; on = true; PGN++; pgPaint(); }, 700), cap = setTimeout(function () { end(); }, 40000);
+    function end() { if (ended) return; ended = true; clearTimeout(t); clearTimeout(cap); if (on) { PGN = Math.max(0, PGN - 1); pgPaint(); } }
+    return end;
+  }
+  function pgPaint() {
+    var b = document.getElementById('pgBar');
+    if (!b) { b = document.createElement('div'); b.id = 'pgBar'; b.setAttribute('aria-hidden', 'true'); b.innerHTML = '<i></i>'; document.body.appendChild(b); }
+    b.className = PGN > 0 ? 'on' : '';
+  }
   function api(action, payload) {
+    var done = pgStart(action);
+    return api0(action, payload).then(function (j) { done(); return j; }, function (e) { done(); throw e; });
+  }
+  function api0(action, payload) {
     var url = apiUrl();
     if (!url) return Promise.reject(new Error('لازم تضيف رابط الخدمة من إعدادات الاتصال | Add the service link from Connection settings'));
     if (!/^(me|org|attendance|performance|photo|requests|experience|assets|jdMine|surveysMine|greetPending|greetImage|notes|staff|staffLeave|salary|types|team|mgrOptions|mgrMine|mgrInbox|hrInbox|approversList|feedbackMine|feedbackTrack|login|deviceLogin|leaveDays|reqThread|myDocs|myDocGet|calendar|mpunchInfo|taskList|pushCfg)$/.test(action)) { state.loadedAt = {}; state.meAt = 0; }
