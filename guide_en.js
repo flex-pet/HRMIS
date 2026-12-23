@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzze",
+ "version": "Flex-HRMIS_221226zzzf",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzf": {
+   "title": "Vacancy box colours",
+   "items": [
+    "The Local vacancies box is now blue and the Expat vacancies box purple, like the orange Notice replacements box. With zero or fewer vacancies the box is red."
+   ]
+  },
   "Flex-HRMIS_221226zzze": {
    "title": "Size limits and Files heading",
    "items": [
