@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzx",
+ "version": "Flex-HRMIS_221226zzz",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzx",
-  "page": "Flex-HRMIS_221226zzx",
+  "code": "Flex-HRMIS_221226zzz",
+  "page": "Flex-HRMIS_221226zzz",
   "portal": "Flex-HRMIS_221226zi"
  },
  "guides": [
@@ -3489,6 +3489,22 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzz",
+   "date": "2026-12-23",
+   "title": "تنضيف كارت الملفات",
+   "items": [
+    "اتشالت جملة «على السيرفر…» من كارت الملفات في الإعدادات، وفضل العنوان وزرار التحديث."
+   ]
+  },
+  {
+   "v": "Flex-HRMIS_221226zzy",
+   "date": "2026-12-23",
+   "title": "قياس حجم البيانات من أي شاشة",
+   "items": [
+    "كارت «حجم البيانات على السيرفر» بقى يحمّل القوى العاملة والحضور والأداء من السيرفر لو لسه متحمّلوش قبل ما يقيس، فمش محتاج تفتح شاشة كل نظام الأول."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzx",
    "date": "2026-12-23",

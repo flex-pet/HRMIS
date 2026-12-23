@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzx",
+ "version": "Flex-HRMIS_221226zzz",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,18 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzz": {
+   "title": "Files card cleanup",
+   "items": [
+    "The \"On the server…\" sentence was removed from the Files card in Settings; the title and the refresh button stay."
+   ]
+  },
+  "Flex-HRMIS_221226zzy": {
+   "title": "Data size measured from any screen",
+   "items": [
+    "The \"Data size on the server\" card now loads Workforce, Attendance and Performance from the server when they are not loaded yet, before measuring, so you do not have to open each system screen first."
+   ]
+  },
   "Flex-HRMIS_221226zzx": {
    "title": "Server data size limits",
    "items": [
