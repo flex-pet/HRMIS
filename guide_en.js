@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzza",
+ "version": "Flex-HRMIS_221226zzzb",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzb": {
+   "title": "Fingerprint import shows a waiting screen",
+   "items": [
+    "While the fingerprint file is read and checked, and after \"Import and save\", a \"Importing…\" box with a spinner is shown instead of a silent screen.",
+    "When the import finishes successfully the page takes you back to the attendance dashboard and shows a \"Saved: … new punches\" message."
+   ]
+  },
   "Flex-HRMIS_221226zzza": {
    "title": "Refresh button name in the Files card",
    "items": [
@@ -1649,7 +1656,7 @@ window.FLEX_GUIDE_EN={
      "steps",
      [
       "Choose the device file from \"Choose device file\" and review the check report.",
-      "Click \"Import and save\" to add the new punches to the Raw Log (saved on the server).",
+      "Click \"Import and save\" to add the new punches to the Raw Log (saved on the server). An \"Importing…\" box shows while it works, and when it finishes you are taken back to the attendance dashboard.",
       "Click \"Build Daily Attendance from current Raw Log\".",
       "Review the exceptions and penalties and export the reports if needed."
      ]
