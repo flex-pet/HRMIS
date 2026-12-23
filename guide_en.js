@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzq",
+ "version": "Flex-HRMIS_221226zzzr",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzr": {
+   "title": "Every alert opens what it is about",
+   "items": [
+    "In the employee portal: tapping any bell notice now opens its screen: loans, delegation, performance indicators and readings, rosters, request withdrawal and edits, custody, personal-data updates and safety penalties. Announcements and general notices open the home page.",
+    "In the HR app: every system alert whose first column is an employee code now has an \"Open employee\" button, and each alert group has a button that opens the system screen (employees, attendance, payroll)."
+   ]
+  },
   "Flex-HRMIS_221226zzzq": {
    "title": "One loading spinner (HR app)",
    "items": [

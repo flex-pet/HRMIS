@@ -2748,7 +2748,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_221226zzzq';
+var HRA_CODE_EXPECTED='Flex-HRMIS_221226zzzr';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -21265,6 +21265,8 @@ function dqAct(i){var t=i.title[1];
   if(i.sys==='wf'&&/expired contract|Contracts ending/i.test(t))return function(r){return ebtn('contract',L('تعديل','Edit'),{code:r[0]})};
   if(i.sys==='wf'&&/national ID/i.test(t))return function(r){return ebtn('nid',L('تعديل','Edit'),{code:r[0]})};
   if(i.sys==='wf'&&/Open requisitions/i.test(t))return function(r){return ebtn('cand',L('مرشح جديد','New candidate'),{req:r[0]})};
+  /* any other alert whose first column is an employee code opens that employee */
+  if(i.cols&&/^(Emp Code|Code|Employee Code|كود الموظف|الكود)$/i.test(String(i.cols[0]||'').trim()))return function(r){var c=String(r[0]==null?'':r[0]).trim();return /^\d{3,}$/.test(c)?'<button class="mini ebtn" data-act="emp-open" data-code="'+esc(c)+'">'+L('فتح الموظف','Open employee')+'</button>':''};
   return null}
 function extractDash(wb,names,key){var out={sheets:[]};if(!wb.files)return out;
   names.forEach(function(nm){var ws=wb.Sheets[nm];if(!ws)return;var charts=[],sp=dSheetPath(wb,nm);
@@ -22866,7 +22868,8 @@ function vDQ(){
   if(!shown.length)h+='<div class="empty">'+L('\u0644\u0627 \u062a\u0648\u062c\u062f \u062a\u0646\u0628\u064a\u0647\u0627\u062a \u0628\u0647\u0630\u0627 \u0627\u0644\u0641\u0644\u062a\u0631','Nothing found with this filter')+'</div>';
   shown.forEach(function(i,idx){
     var tb='';if(i.rows.length){var t=table(i.cols,i.rows,{cap:200,act:dqAct(i)});tb=t.html+'<div style="margin-top:8px">'+exportBtn(t,'dq-'+(idx+1))+'</div>'}
-    h+='<details class="det"'+(idx<2&&i.rows.length?' open':'')+'><summary><span class="sev '+i.sev+'">'+({crit:L('\u0639\u0627\u062c\u0644','Critical'),warn:L('\u062a\u062d\u0630\u064a\u0631','Warning'),info:L('\u0645\u0639\u0644\u0648\u0645\u0629','Info')})[i.sev]+'</span>'+chip(i.sys)+'<span class="t">'+esc(i.title[LANG==='ar'?0:1])+'</span><span class="cnt">'+(i.count==null?'':fmt(i.count,0))+'</span></summary><div class="bd">'+((i.hint[LANG==='ar'?0:1])?'<p class="hint">'+esc(i.hint[LANG==='ar'?0:1])+'</p>':'')+tb+'</div></details>';
+    var goV={wf:'emps',wfe:'emps',wfr:'reqCands',tm:'tmx',pay:'payengine'}[i.sys];var goB=goV?'<div style="margin:0 0 8px"><button class="mini ebtn" data-act="nav" data-v="'+goV+'">'+L('فتح شاشة ','Open ')+esc(sysName(i.sys))+'</button></div>':'';
+    h+='<details class="det"'+(idx<2&&i.rows.length?' open':'')+'><summary><span class="sev '+i.sev+'">'+({crit:L('\u0639\u0627\u062c\u0644','Critical'),warn:L('\u062a\u062d\u0630\u064a\u0631','Warning'),info:L('\u0645\u0639\u0644\u0648\u0645\u0629','Info')})[i.sev]+'</span>'+chip(i.sys)+'<span class="t">'+esc(i.title[LANG==='ar'?0:1])+'</span><span class="cnt">'+(i.count==null?'':fmt(i.count,0))+'</span></summary><div class="bd">'+goB+((i.hint[LANG==='ar'?0:1])?'<p class="hint">'+esc(i.hint[LANG==='ar'?0:1])+'</p>':'')+tb+'</div></details>';
   });
   return h;
 }

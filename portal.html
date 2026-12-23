@@ -4697,6 +4697,41 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   }, true);
 
 
+  /* every notice opens the screen it is about (the ones above handle requests, comments, surveys, complaints and custody) */
+  function noteGo(kind, ref, txt) {
+    var isM = ref.charAt(0) === 'M';
+    var go = function (pane, view) {
+      var b = rqOldBtn(pane);
+      if (!b || b.classList.contains('hidden')) { selectTab('dash'); return false; }
+      if (view) state.rqView[pane] = view;
+      selectTab(pane); return true;
+    };
+    if (kind === 'ann' || kind === 'system' || kind === 'cover') selectTab('dash');
+    else if (kind === 'loan') go('loan');
+    else if (kind === 'profile-applied') { selectTab('home'); selectPTab('p', true); }
+    else if (kind === 'kpi-prop') go('team', 'kpp');
+    else if (kind === 'kpi-read') go('team', 'krd');
+    else if (kind === 'ohs-copy') go('mgr', 'status');
+    else if (/^delegation/.test(kind)) { if (/السلامة|EHS/.test(txt)) go('mgr', 'status'); else go('team', 'deleg'); }
+    else if (kind === 'request-edited' || kind === 'request-withdrawn' || kind === 'withdraw-ask') { if (isM ? go('mgr', 'status') : go('team', 'pending')) flashReq(ref); }
+    else if (/^withdraw-/.test(kind)) { if (go('mine')) flashReq(ref); }
+    else if (kind === 'roster-hr') go('hr', 'pending');
+    else if (kind === 'roster-done') go('ros');
+    else if (kind === 'roster-mine') go('att');
+    else return false;
+    return true;
+  }
+  $('noteList').addEventListener('click', function (ev) {
+    var el = ev.target.closest('.note'); if (!el || state.viewCode) return;
+    var kind = el.getAttribute('data-kind') || '', ref = el.getAttribute('data-ref') || '';
+    var done = false;
+    try { done = noteGo(kind, ref, el.firstChild ? String(el.firstChild.textContent || '') : ''); } catch (e) { done = false; }
+    if (!done) return;
+    ev.stopImmediatePropagation();
+    api('notesRead', { ids: [el.getAttribute('data-nid')] }).then(loadNotes).catch(function () {});
+    $('notePanel').classList.add('hidden');
+  }, true);
+
   /* admin: "enter as" another employee, opened in a new tab (the server refuses it for non-admins and inside an "enter as" session) */
   $('impGo').addEventListener('click', function () {
     var raw = $('impEmp').value.trim(), code = raw.split(' · ')[0].trim();
