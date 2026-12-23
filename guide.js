@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzzzh",
+ "version": "Flex-HRMIS_221226zzzzi",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzzzh",
-  "page": "Flex-HRMIS_221226zzzzh",
-  "portal": "Flex-HRMIS_221226zz"
+  "code": "Flex-HRMIS_221226zzzzi",
+  "page": "Flex-HRMIS_221226zzzzi",
+  "portal": "Flex-HRMIS_221226zza"
  },
  "guides": [
   {
@@ -3489,6 +3489,15 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzzzi",
+   "date": "2026-12-23",
+   "title": "تقويم اختيار التاريخ ظاهر فوق نموذج المهمة",
+   "items": [
+    "في بوابة الموظف، لما تضغط على حقل التاريخ داخل نموذج مهمة جديدة، تقويم الاختيار كان بيظهر وراء النموذج فمتشوفوش، وبقى بيظهر فوقه.",
+    "وأي ضغطة جديدة على حقل التاريخ بتقفل التقويم القديم بدل ما تتراكم تقاويم فوق بعض."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzzzh",
    "date": "2026-12-23",

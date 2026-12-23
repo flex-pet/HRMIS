@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzzh",
+ "version": "Flex-HRMIS_221226zzzzi",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzzi": {
+   "title": "The date picker shows above the task form",
+   "items": [
+    "In the employee portal, pressing the date field inside a new task form opened the picker behind the form where it could not be seen; it now appears above it.",
+    "Pressing the date field again closes the old picker instead of stacking pickers on top of each other."
+   ]
+  },
   "Flex-HRMIS_221226zzzzh": {
    "title": "My day in the portal: date before the time",
    "items": [
