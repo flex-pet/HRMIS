@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzzzj",
+ "version": "Flex-HRMIS_221226zzzzk",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzzzj",
-  "page": "Flex-HRMIS_221226zzzzj",
-  "portal": "Flex-HRMIS_221226zzb"
+  "code": "Flex-HRMIS_221226zzzzk",
+  "page": "Flex-HRMIS_221226zzzzk",
+  "portal": "Flex-HRMIS_221226zzc"
  },
  "guides": [
   {
@@ -3489,6 +3489,15 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzzzk",
+   "date": "2026-12-23",
+   "title": "دايرة تحميل واحدة بس",
+   "items": [
+    "في بوابة الموظف، شاشة «التفويض» كانت بتعرض دايرتين تحميل جنب بعض، وبقت دايرة واحدة.",
+    "راجعت كل شاشات البوابة وتطبيق HR: مفيش مكان تاني فيه دايرتين، ومربعات الحفظ والانتظار اللي ليها دايرتها الخاصة بقى فيها دايرة واحدة بس، ومش بيتضاف فوقها صندوق «جاري التنفيذ…»."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzzzj",
    "date": "2026-12-23",

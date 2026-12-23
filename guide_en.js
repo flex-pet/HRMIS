@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzzj",
+ "version": "Flex-HRMIS_221226zzzzk",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzzk": {
+   "title": "One loading circle only",
+   "items": [
+    "In the employee portal, the Delegation screen showed two loading circles side by side; it now shows one.",
+    "I checked every portal and HR app screen: no other place has two; the saving and waiting boxes that have their own circle now show just that one, and no \"Working…\" box is added on top of them."
+   ]
+  },
   "Flex-HRMIS_221226zzzzj": {
    "title": "Shift chip text is readable in dark mode",
    "items": [

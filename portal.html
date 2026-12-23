@@ -6213,7 +6213,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (!(m.canDelegate || m.actingFor)) { $('delegCard').classList.add('hidden'); return Promise.resolve(); }
     /* show the card at once with a loading line; it used to stay hidden until the data arrived, which looked like nothing was happening */
     $('delegCard').classList.remove('hidden');
-    if (!state.deleg) { $('delegIn').innerHTML = '<div class="dl-ld" role="status"><i></i><span>' + esc(L('جاري تحميل التفويض …', 'Loading delegation …')) + '</span></div>'; $('delegOut').innerHTML = ''; }
+    if (!state.deleg) { $('delegIn').innerHTML = '<div class="dl-ld" role="status"><span>' + esc(L('جاري تحميل التفويض …', 'Loading delegation …')) + '</span></div>'; $('delegOut').innerHTML = ''; }
     return api('delegMine').then(function (j) { state.deleg = j; renderDeleg(); })
       .catch(function (e) { if (!state.deleg) $('delegIn').innerHTML = ''; if (!handleError(e)) msg($('delegMsg'), e.message, 'err'); });
   }
