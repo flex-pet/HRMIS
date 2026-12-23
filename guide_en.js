@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzp",
+ "version": "Flex-HRMIS_221226zzq",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzq": {
+   "title": "Opening the program on a new device",
+   "items": [
+    "When Workforce, Performance, Attendance or Payroll data is on the server, a new device loads it from there automatically and does not ask for Excel files.",
+    "The notice \"the Google Drive folder has no system files\" no longer appears while any system is kept on the server."
+   ]
+  },
   "Flex-HRMIS_221226zzp": {
    "title": "Employee portal: Performance management page",
    "items": [

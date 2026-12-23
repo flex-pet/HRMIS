@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzp",
+ "version": "Flex-HRMIS_221226zzq",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzp",
-  "page": "Flex-HRMIS_221226zzp",
+  "code": "Flex-HRMIS_221226zzq",
+  "page": "Flex-HRMIS_221226zzq",
   "portal": "Flex-HRMIS_221226zi"
  },
  "guides": [
@@ -3489,6 +3489,15 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzq",
+   "date": "2026-12-23",
+   "title": "فتح البرنامج من جهاز جديد",
+   "items": [
+    "لما بيانات القوى العاملة أو الأداء أو الحضور أو المرتبات تكون على السيرفر، الجهاز الجديد بيحمّلها منه تلقائيًا ومبيطلبش رفع ملفات Excel.",
+    "تنبيه «فولدر Google Drive مفيهوش ملفات النظام» مبقاش بيظهر طالما أي نظام موجود على السيرفر."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzp",
    "date": "2026-12-22",
