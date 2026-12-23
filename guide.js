@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzzh",
+ "version": "Flex-HRMIS_221226zzzi",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzzh",
-  "page": "Flex-HRMIS_221226zzzh",
-  "portal": "Flex-HRMIS_221226zi"
+  "code": "Flex-HRMIS_221226zzzi",
+  "page": "Flex-HRMIS_221226zzzi",
+  "portal": "Flex-HRMIS_221226zj"
  },
  "guides": [
   {
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzzi",
+   "date": "2026-12-23",
+   "title": "إطار الأيام المحددة في تقويم الحضور (البوابة)",
+   "items": [
+    "لما تضغط على حالة تحت تقويم الحضور في بوابة الموظف، الأيام المطابقة بقى حواليها إطار أصفر واضح في الوضع الغامق بدل الأزرق الباهت."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzzh",
    "date": "2026-12-23",

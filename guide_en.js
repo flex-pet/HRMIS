@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzh",
+ "version": "Flex-HRMIS_221226zzzi",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzi": {
+   "title": "Highlight frame in the attendance calendar (portal)",
+   "items": [
+    "When you tap a status under the attendance calendar in the employee portal, the matching days now get a clear yellow frame in dark mode instead of the dim blue one."
+   ]
+  },
   "Flex-HRMIS_221226zzzh": {
    "title": "Dark mode review",
    "items": [
