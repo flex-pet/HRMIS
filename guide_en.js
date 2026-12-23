@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzzk",
+ "version": "Flex-HRMIS_221226zzzzl",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzzl": {
+   "title": "Leave balance tile colours in dark mode",
+   "items": [
+    "The \"Annual leave balance\" tiles in the portal had very light backgrounds and pale grey text in dark mode; they now have dark tinted backgrounds in the same colours (orange for used, green for available, purple for casual, yellow for pending, cyan for permission) with clear numbers and labels.",
+    "Light mode is unchanged."
+   ]
+  },
   "Flex-HRMIS_221226zzzzk": {
    "title": "One loading circle only",
    "items": [

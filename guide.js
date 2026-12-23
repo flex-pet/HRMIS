@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzzzk",
+ "version": "Flex-HRMIS_221226zzzzl",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzzzk",
-  "page": "Flex-HRMIS_221226zzzzk",
-  "portal": "Flex-HRMIS_221226zzc"
+  "code": "Flex-HRMIS_221226zzzzl",
+  "page": "Flex-HRMIS_221226zzzzl",
+  "portal": "Flex-HRMIS_221226zzd"
  },
  "guides": [
   {
@@ -3489,6 +3489,15 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzzzl",
+   "date": "2026-12-23",
+   "title": "ألوان مربعات رصيد الإجازات في الوضع الغامق",
+   "items": [
+    "مربعات «رصيد الإجازات السنوية» في البوابة كانت بخلفيات فاتحة جدًا ونص رمادي باهت في الوضع الغامق، وبقت بخلفيات غامقة مدرجة بنفس ألوانها (برتقالي للمستخدم، أخضر للمتاح، بنفسجي للعارضة، أصفر للمعلق، أزرق سماوي للإذن) وأرقام ونصوص واضحة.",
+    "الوضع الفاتح زي ما هو."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzzzk",
    "date": "2026-12-23",
