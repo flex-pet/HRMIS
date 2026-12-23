@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzzzn",
+ "version": "Flex-HRMIS_221226zzzzo",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzzzn",
-  "page": "Flex-HRMIS_221226zzzzn",
-  "portal": "Flex-HRMIS_221226zzf"
+  "code": "Flex-HRMIS_221226zzzzo",
+  "page": "Flex-HRMIS_221226zzzzo",
+  "portal": "Flex-HRMIS_221226zzg"
  },
  "guides": [
   {
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzzzo",
+   "date": "2026-12-23",
+   "title": "سطر تحميل واحد في الوصف الوظيفي",
+   "items": [
+    "شاشة «الوصف الوظيفي» في البوابة كانت بتعرض سطري «جاري التحميل» تحت بعض (واحد للوصف وواحد لمؤشرات الأداء). بقى سطر واحد بس."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzzzn",
    "date": "2026-12-23",

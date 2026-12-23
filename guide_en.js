@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzzn",
+ "version": "Flex-HRMIS_221226zzzzo",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzzo": {
+   "title": "One loading line in Job description",
+   "items": [
+    "The portal Job description screen showed two \"Loading...\" lines (one for the description and one for the performance indicators); it now shows one."
+   ]
+  },
   "Flex-HRMIS_221226zzzzn": {
    "title": "Portal vs page review + employee training",
    "items": [

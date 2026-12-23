@@ -6212,7 +6212,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   /* the employee's own approved KPIs, shown above the job description */
   function kmPer(p) { var m = /^(\d{4})-(M(\d\d)|Q(\d)|Y)$/.exec(p || ''); if (!m) return ''; var mn = ['يناير|Jan', 'فبراير|Feb', 'مارس|Mar', 'أبريل|Apr', 'مايو|May', 'يونيو|Jun', 'يوليو|Jul', 'أغسطس|Aug', 'سبتمبر|Sep', 'أكتوبر|Oct', 'نوفمبر|Nov', 'ديسمبر|Dec']; if (m[3]) { var x = mn[+m[3] - 1].split('|'); return L(x[0], x[1]) + ' ' + m[1]; } return m[4] ? L('الربع ' + m[4] + ' ' + m[1], 'Q' + m[4] + ' ' + m[1]) : L('سنة ' + m[1], 'Year ' + m[1]); }
   function kmLoad() {
-    var b = $('kmBox'); if (!b) return; b.innerHTML = loadingHtml();
+    var b = $('kmBox'); if (!b) return; b.innerHTML = '';
     api('kpiMine').then(function (j) {
       var rows = (j && j.rows) || []; if (!rows.length) { b.innerHTML = ''; return; }
       var tot = 0; rows.forEach(function (r) { tot += Number(r.Weight) || 0; });
