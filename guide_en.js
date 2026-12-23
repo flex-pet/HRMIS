@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzzc",
+ "version": "Flex-HRMIS_221226zzzzd",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzzd": {
+   "title": "\"Request edit\" and \"Suggest an addition\" buttons are clearly visible in dark mode",
+   "items": [
+    "In the portal job description, the \"Request edit\" and \"Suggest an addition\" buttons are now bright blue with dark bold text in dark mode instead of dull grey."
+   ]
+  },
   "Flex-HRMIS_221226zzzzc": {
    "title": "Status badge colours in dark mode",
    "items": [

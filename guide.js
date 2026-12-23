@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzzzc",
+ "version": "Flex-HRMIS_221226zzzzd",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzzzc",
-  "page": "Flex-HRMIS_221226zzzzc",
-  "portal": "Flex-HRMIS_221226zv"
+  "code": "Flex-HRMIS_221226zzzzd",
+  "page": "Flex-HRMIS_221226zzzzd",
+  "portal": "Flex-HRMIS_221226zw"
  },
  "guides": [
   {
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzzzd",
+   "date": "2026-12-23",
+   "title": "أزرار «طلب تعديل» و«اقتراح إضافة» ظاهرة في الوضع الغامق",
+   "items": [
+    "في التوصيف الوظيفي في البوابة، زراير «طلب تعديل» و«اقتراح إضافة» بقت زرقاء زاهية بخط غامق في الوضع الغامق بدل الرمادي الباهت."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzzzc",
    "date": "2026-12-23",
