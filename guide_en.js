@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzi",
+ "version": "Flex-HRMIS_221226zzzj",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzj": {
+   "title": "Leaves and permissions page cleanup (portal)",
+   "items": [
+    "The duplicate \"Leaves & permissions\" heading was removed from the top of the Leaves and permissions page in the employee portal."
+   ]
+  },
   "Flex-HRMIS_221226zzzi": {
    "title": "Highlight frame in the attendance calendar (portal)",
    "items": [

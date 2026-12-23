@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzzi",
+ "version": "Flex-HRMIS_221226zzzj",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzzi",
-  "page": "Flex-HRMIS_221226zzzi",
-  "portal": "Flex-HRMIS_221226zj"
+  "code": "Flex-HRMIS_221226zzzj",
+  "page": "Flex-HRMIS_221226zzzj",
+  "portal": "Flex-HRMIS_221226zk"
  },
  "guides": [
   {
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzzj",
+   "date": "2026-12-23",
+   "title": "تنضيف صفحة الإجازات والأذونات (البوابة)",
+   "items": [
+    "اتشال العنوان المكرر «الأجازات والأذونات» من أعلى صفحة الإجازات والأذونات في بوابة الموظف."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzzi",
    "date": "2026-12-23",
