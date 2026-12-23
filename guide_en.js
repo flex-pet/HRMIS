@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzze",
+ "version": "Flex-HRMIS_221226zzzzf",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,14 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzzf": {
+   "title": "Team KPIs: the list is always open, read-only",
+   "items": [
+    "In \"Team performance KPIs\" in the portal, opening a position shows the position indicators list already open, each with its name, definition, formula, weight and target, and the selected ones ticked.",
+    "The list is read-only. To change anything press the \"Request edit\" button under it; then you can tick or untick and change the weight and target.",
+    "The \"Request add\" and \"Request delete\" buttons are gone; there is one \"Request edit\" button."
+   ]
+  },
   "Flex-HRMIS_221226zzzze": {
    "title": "KPI counter wording in the portal",
    "items": [
@@ -3794,7 +3802,7 @@ window.FLEX_GUIDE_EN={
    "blocks": [
     [
      "p",
-     "In \"Performance management\" (its own tab after \"My team\"): \"Team performance KPIs\" (choosing the KPIs, weights and targets) and \"Team KPI readings\" (entering results). Open a position and the \"Approved indicators\" are display-only (name, formula, weight, target). To change them press \"Request edit\" (weight and target), \"Request add\" (tick from the position indicators list or propose a new one) or \"Request delete\" (✕); keep 4 to 7 indicators with weights totalling 100, then save a draft or send to HR. When HR approves, the change is applied to the approved indicators; if HR returns it, edit and send it again."
+     "In \"Performance management\" (its own tab after \"My team\"): \"Team performance KPIs\" (choosing the KPIs, weights and targets) and \"Team KPI readings\" (entering results). Open a position and the position indicators list is open and display-only (name, definition, formula, weight, target; the selected ones are ticked). To change anything press \"Request edit\" under the list: tick or untick, change the weight and target, or propose a new indicator. Keep 4 to 7 indicators with weights totalling 100, then save a draft or send to HR. When HR approves, the change is applied to the approved indicators; if HR returns it, edit and send it again."
     ],
     [
      "steps",
