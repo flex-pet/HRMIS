@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzzza",
+ "version": "Flex-HRMIS_221226zzzzb",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzzza",
-  "page": "Flex-HRMIS_221226zzzza",
+  "code": "Flex-HRMIS_221226zzzzb",
+  "page": "Flex-HRMIS_221226zzzzb",
   "portal": "Flex-HRMIS_221226zv"
  },
  "guides": [
@@ -3489,6 +3489,15 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzzzb",
+   "date": "2026-12-23",
+   "title": "الرسائل الخضراء ظاهرة في الوضع الغامق",
+   "items": [
+    "رسائل النجاح (زي سجل رفع البيانات: «Employees: new 0, updated 217») كانت خضراء غامقة على خلفية خضراء غامقة فمش باينة، وبقت بخط أخضر فاتح واضح في الوضع الغامق.",
+    "نفس الإصلاح اتطبق على أي رسالة نجاح في التطبيق بنفس اللون."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzzza",
    "date": "2026-12-23",

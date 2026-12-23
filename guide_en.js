@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzza",
+ "version": "Flex-HRMIS_221226zzzzb",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzzb": {
+   "title": "Green messages are visible in dark mode",
+   "items": [
+    "Success messages (such as the data upload log: \"Employees: new 0, updated 217\") were dark green on a dark green background and could not be read; they now use a light green text in dark mode.",
+    "The same fix applies to any success message of the same colour in the app."
+   ]
+  },
   "Flex-HRMIS_221226zzzza": {
    "title": "System files notice removed from the home page",
    "items": [
