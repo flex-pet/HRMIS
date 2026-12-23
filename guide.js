@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzzo",
+ "version": "Flex-HRMIS_221226zzzp",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzzo",
-  "page": "Flex-HRMIS_221226zzzo",
-  "portal": "Flex-HRMIS_221226zp"
+  "code": "Flex-HRMIS_221226zzzp",
+  "page": "Flex-HRMIS_221226zzzp",
+  "portal": "Flex-HRMIS_221226zq"
  },
  "guides": [
   {
@@ -3489,6 +3489,15 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzzp",
+   "date": "2026-12-23",
+   "title": "دايرة تحميل موحّدة (البوابة)",
+   "items": [
+    "كلمة «جاري التحميل…» في كل شاشات البوابة بقت بدايرة بتلف بنفس ألوان رسالة تسجيل الدخول بدل النقطة البرتقالي النابضة، والنص زي ما هو.",
+    "في الوضع الفاتح الدايرة والنص بلون تركواز، وفي الوضع الغامق ألوان رسالة الدخول."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzzo",
    "date": "2026-12-23",

@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzo",
+ "version": "Flex-HRMIS_221226zzzp",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzp": {
+   "title": "One loading spinner (portal)",
+   "items": [
+    "The \"Loading…\" text on every portal screen now has a spinning circle in the same colours as the sign-in busy message, instead of the pulsing orange dot. The text itself is unchanged.",
+    "In light mode the circle and text are turquoise; in dark mode they use the sign-in message colours."
+   ]
+  },
   "Flex-HRMIS_221226zzzo": {
    "title": "Space between request stage rows (portal)",
    "items": [
