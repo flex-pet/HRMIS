@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzzz",
+ "version": "Flex-HRMIS_221226zzzza",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzzz",
-  "page": "Flex-HRMIS_221226zzzz",
+  "code": "Flex-HRMIS_221226zzzza",
+  "page": "Flex-HRMIS_221226zzzza",
   "portal": "Flex-HRMIS_221226zv"
  },
  "guides": [
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzzza",
+   "date": "2026-12-23",
+   "title": "شيل تنبيه ملفات النظام من الصفحة الرئيسية",
+   "items": [
+    "التنبيه الأزرق «اختر ملفات النظام من الإعدادات والمصادر…» اتشال من الصفحة الرئيسية."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzzz",
    "date": "2026-12-23",

@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzz",
+ "version": "Flex-HRMIS_221226zzzza",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzza": {
+   "title": "System files notice removed from the home page",
+   "items": [
+    "The blue \"Choose the system files in Settings & Sources…\" notice is gone from the home page."
+   ]
+  },
   "Flex-HRMIS_221226zzzz": {
    "title": "The \"Working…\" box is the only loading indicator",
    "items": [
