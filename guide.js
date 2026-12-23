@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzzzi",
+ "version": "Flex-HRMIS_221226zzzzj",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzzzi",
-  "page": "Flex-HRMIS_221226zzzzi",
-  "portal": "Flex-HRMIS_221226zza"
+  "code": "Flex-HRMIS_221226zzzzj",
+  "page": "Flex-HRMIS_221226zzzzj",
+  "portal": "Flex-HRMIS_221226zzb"
  },
  "guides": [
   {
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzzzj",
+   "date": "2026-12-23",
+   "title": "نص شارات الورديات ظاهر في الوضع الغامق",
+   "items": [
+    "في جدول المناوبات بالبوابة، شارات الورديات (A / B / C / G) كان نصها رمادي باهت على خلفية فاتحة في الوضع الغامق، وبقى نصها غامق وواضح."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzzzi",
    "date": "2026-12-23",

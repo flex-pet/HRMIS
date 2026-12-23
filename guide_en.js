@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzzi",
+ "version": "Flex-HRMIS_221226zzzzj",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzzj": {
+   "title": "Shift chip text is readable in dark mode",
+   "items": [
+    "In the portal roster, the shift chips (A / B / C / G) had pale grey text on a light background in dark mode; the text is now dark and clear."
+   ]
+  },
   "Flex-HRMIS_221226zzzzi": {
    "title": "The date picker shows above the task form",
    "items": [
