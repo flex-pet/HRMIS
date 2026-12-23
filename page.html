@@ -656,6 +656,25 @@ html.nav-drawer #side .nav .ic{flex:0 0 20px;display:inline-flex;align-items:cen
 html.nav-drawer #side .nav .ic svg,html.nav-drawer #side .nav .ic img{width:18px!important;height:18px!important;max-width:18px}
 html[data-theme="dark"] img.nav-icon,html[data-theme="dark"] .nav .ic img{filter:brightness(0) invert(1)}
 html.nav-drawer #side .nav .ic img.nav-icon{filter:brightness(0) invert(1)}
+/* dark mode: bright, colourful icons in the side menu and the user guide */
+html[data-theme="dark"] .nav:not(.on):nth-child(8n+1) .ic{color:#60A5FA;opacity:1}
+html[data-theme="dark"] .nav:not(.on):nth-child(8n+2) .ic{color:#34D399;opacity:1}
+html[data-theme="dark"] .nav:not(.on):nth-child(8n+3) .ic{color:#FBBF24;opacity:1}
+html[data-theme="dark"] .nav:not(.on):nth-child(8n+4) .ic{color:#F472B6;opacity:1}
+html[data-theme="dark"] .nav:not(.on):nth-child(8n+5) .ic{color:#A78BFA;opacity:1}
+html[data-theme="dark"] .nav:not(.on):nth-child(8n+6) .ic{color:#22D3EE;opacity:1}
+html[data-theme="dark"] .nav:not(.on):nth-child(8n+7) .ic{color:#FB923C;opacity:1}
+html[data-theme="dark"] .nav:not(.on):nth-child(8n) .ic{color:#A3E635;opacity:1}
+html[data-theme="dark"] .nav:not(.on) .ic svg{stroke-width:2.2}
+html[data-theme="dark"] .gd-ic{color:color-mix(in srgb,var(--c) 55%,#fff);background:color-mix(in srgb,var(--c) 26%,transparent)}
+html[data-theme="dark"] .gd-tl:nth-of-type(8n+1) .gd-ic[style*="#475569"],html[data-theme="dark"] .gd-tl:nth-of-type(8n+1) .gd-ic[style*="#0f766e"]{color:#60A5FA;background:color-mix(in srgb,#60A5FA 24%,transparent)}
+html[data-theme="dark"] .gd-tl:nth-of-type(8n+2) .gd-ic[style*="#475569"],html[data-theme="dark"] .gd-tl:nth-of-type(8n+2) .gd-ic[style*="#0f766e"]{color:#34D399;background:color-mix(in srgb,#34D399 24%,transparent)}
+html[data-theme="dark"] .gd-tl:nth-of-type(8n+3) .gd-ic[style*="#475569"],html[data-theme="dark"] .gd-tl:nth-of-type(8n+3) .gd-ic[style*="#0f766e"]{color:#FBBF24;background:color-mix(in srgb,#FBBF24 24%,transparent)}
+html[data-theme="dark"] .gd-tl:nth-of-type(8n+4) .gd-ic[style*="#475569"],html[data-theme="dark"] .gd-tl:nth-of-type(8n+4) .gd-ic[style*="#0f766e"]{color:#F472B6;background:color-mix(in srgb,#F472B6 24%,transparent)}
+html[data-theme="dark"] .gd-tl:nth-of-type(8n+5) .gd-ic[style*="#475569"],html[data-theme="dark"] .gd-tl:nth-of-type(8n+5) .gd-ic[style*="#0f766e"]{color:#A78BFA;background:color-mix(in srgb,#A78BFA 24%,transparent)}
+html[data-theme="dark"] .gd-tl:nth-of-type(8n+6) .gd-ic[style*="#475569"],html[data-theme="dark"] .gd-tl:nth-of-type(8n+6) .gd-ic[style*="#0f766e"]{color:#22D3EE;background:color-mix(in srgb,#22D3EE 24%,transparent)}
+html[data-theme="dark"] .gd-tl:nth-of-type(8n+7) .gd-ic[style*="#475569"],html[data-theme="dark"] .gd-tl:nth-of-type(8n+7) .gd-ic[style*="#0f766e"]{color:#FB923C;background:color-mix(in srgb,#FB923C 24%,transparent)}
+html[data-theme="dark"] .gd-tl:nth-of-type(8n) .gd-ic[style*="#475569"],html[data-theme="dark"] .gd-tl:nth-of-type(8n) .gd-ic[style*="#0f766e"]{color:#A3E635;background:color-mix(in srgb,#A3E635 24%,transparent)}
 html.nav-drawer #side .nav .badge{margin-inline-start:auto}
 html.nav-drawer header.top{flex-wrap:nowrap!important}
 html.nav-open #hrBoot{display:none!important}
@@ -2696,7 +2715,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_221226zzzb';
+var HRA_CODE_EXPECTED='Flex-HRMIS_221226zzzc';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}

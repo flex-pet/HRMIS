@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzb",
+ "version": "Flex-HRMIS_221226zzzc",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzc": {
+   "title": "Colourful icons in dark mode",
+   "items": [
+    "The icons in the side menu and the user guide now use bright, clear colours in dark mode instead of dull grey."
+   ]
+  },
   "Flex-HRMIS_221226zzzb": {
    "title": "Fingerprint import shows a waiting screen",
    "items": [
@@ -943,7 +949,7 @@ window.FLEX_GUIDE_EN={
      "The scope shown (the whole company or a specific plant) is written above the dashboard."
     ]
    ],
-   "where": "Menu ›  › نظرة تنفيذية"
+   "where": "Menu › Dashboards › Executive Overview"
   },
   "exec": {
    "title": "HR overview",
@@ -983,7 +989,7 @@ window.FLEX_GUIDE_EN={
      "The counts represent the records available after applying the employee's Home Plant to the codes, and may differ from the raw count in the file."
     ]
    ],
-   "where": "Menu ›  › نظرة الموارد البشرية"
+   "where": "Menu › Dashboards › HR Overview"
   },
   "multiplant": {
    "title": "Company and plants",
@@ -1031,7 +1037,7 @@ window.FLEX_GUIDE_EN={
      "Change assignments carefully: every dashboard filtered by plant is affected immediately."
     ]
    ],
-   "where": "Menu ›  › الشركة والمصانع"
+   "where": "Menu › Organization › Company & Plants"
   },
   "org": {
    "title": "Organization chart",
@@ -1050,7 +1056,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu ›  › الهيكل التنظيمي"
+   "where": "Menu › Organization › Org Chart"
   },
   "mpplan": {
    "title": "Manpower plan",
@@ -1098,7 +1104,7 @@ window.FLEX_GUIDE_EN={
      "The data is read from the Manpower Plan sheet in the Workforce file, and edits made here are written to the file."
     ]
    ],
-   "where": "Menu ›  › تخطيط القوى العاملة"
+   "where": "Menu › Organization › Manpower Planning"
   },
   "emps": {
    "title": "Employee directory",
