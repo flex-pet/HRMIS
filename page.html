@@ -2748,7 +2748,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_221226zzzu';
+var HRA_CODE_EXPECTED='Flex-HRMIS_221226zzzv';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -5871,7 +5871,7 @@ function poolFilter(v){var q=String(v||'').trim().toLowerCase();var trs=document
 function poolView(){
   var h='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>'+L('كل المرشحين','All candidates')+'</h2><button class="mini" data-act="pool-back">'+L('رجوع للتوظيف','Back to Recruitment')+'</button></div>';
   if(POOL.msg)h+='<div class="banner '+(POOL.msgType||'info')+'">'+esc(POOL.msg)+(POOL.fix?wfFolderFixHtml():'')+'</div>';
-  if(POOL.loading||!POOL.list)return h+'<p class="sub">'+L('جاري تحميل المرشحين ...','Loading candidates ...')+'</p>';
+  if(POOL.loading||!POOL.list)return h;
   var all=POOL.list,plant=POOL.plant||'ALL',list=all.filter(function(x){return mpPlantMatch(plant,mpIsCentralDept(x.dept),x.plantId||'CP-01');});
   h+='<div class="filters"><input data-pool="1" placeholder="'+L('ابحث بالاسم أو الكود أو الطلب أو الوظيفة','Search by name, code, requisition or position')+'" style="min-width:320px">'+mpPlantFldHtml('pool_plant',plant,{style:'max-width:240px',attrs:' data-pool-plant="1"'})+'<span id="poolCount" class="sub" style="margin-inline-start:12px">'+list.length+' / '+all.length+'</span></div>';
   /* All Candidates is a read-only overview. Offer lifecycle fields are maintained in Candidates of REC-00 and mirrored here from shared browser storage. */
@@ -19704,7 +19704,7 @@ function reqCandsView(){
     '<label class="fld"><span>'+L('رفع السيرة الذاتية','Upload CV')+'</span><input id="rc_cv" type="file" accept=".pdf,.doc,.docx"></label></div>'+
     '<div class="frm" style="margin-top:10px"><button class="mini ebtn" data-act="rc-save"'+(RECS.busy||RC.loading?' disabled':'')+'>'+L('حفظ','Save')+'</button></div>'+
     '<p class="tmx-t">'+L('الـ CV يُحفظ في فولدر السير الذاتية الذي تختاره، باسم كود المتقدم (مثلًا App-0001.pdf). أول مرة المتصفح بيطلب الفولدر.','The CV is saved in the CV folder you choose, named by the applicant code (for example App-0001.pdf). The first time the browser asks for the folder.')+'</p></section>';
-  if(RC.list===undefined){if(!RC.loading)loadGuard('rcLoad',rcLoad);return h+'<div class="banner info">'+L('جاري تحميل المرشحين ...','Loading candidates ...')+'</div>'}
+  if(RC.list===undefined){if(!RC.loading)loadGuard('rcLoad',rcLoad);return h}
   var th=function(t){return '<th>'+esc(t)+'</th>'};
   var offerDates=candOfferDatesLoad(),offerResponseDates=candOfferResponseDatesLoad(),offerResults=candOfferResultsLoad();
   var body=RC.list.map(function(x){
@@ -19794,7 +19794,7 @@ function candDojIso(x){var ref=String(x.ref||''),saved=candDojDatesLoad()[ref];i
 function candNoShowFromOfferDate(date){if(!date)return false;var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(date));if(!m)return false;var d=new Date(Number(m[1]),Number(m[2])-1,Number(m[3]),12,0,0,0);if(!isFinite(d.getTime()))return false;var day=d.getDate();d.setMonth(d.getMonth()+2);if(d.getDate()!==day)d.setDate(0);return new Date()>=d}
 function candStatusForPool(x){if(candDojIso(x))return 'Joined';var date=candOfferDatesLoad()[String(x.ref||'')];if(candNoShowFromOfferDate(date))return 'No Show';return x.rawStatus||x.status||''}
 async function candPoolLoad(){
-  POOL.loading=true;POOL.msg='';
+  POOL.loading=true;POOL.msg='';try{busy(L('جاري تحميل المرشحين…','Loading the candidates…'))}catch(_b){}
   try{var o=await recOpenWF('wfr',true),zip=o.zip,sst=await mpeSst(zip);
     var pRT=await mpeSheetPath(zip,'Recruitment Tracker'),xRT=await zip.file(pRT).async('string');
     var posOf={};var rr=/<row r="(\d+)"/g,m;while((m=rr.exec(xRT))){var n=+m[1];if(n>=3&&n<=600){var no=mpeCellText(xRT,sst,'A',n);if(no!=null&&String(no).trim()!==''){posOf[String(no).trim().toLowerCase()]={pos:mpeCellText(xRT,sst,'E',n)||'',dept:mpeCellText(xRT,sst,'B',n)||'',plantId:mpeCellText(xRT,sst,'R',n)||'CP-01'}}}}
@@ -19805,7 +19805,7 @@ async function candPoolLoad(){
       var doj=mpeCellText(xCL,sst,'BF',k),rawStatus=mpeCellText(xCL,sst,'BG',k)||'';rows.push({ref:mpeCellText(xCL,sst,'F',k)||'',name:nm||'',req:req,pos:pi.pos,dept:pi.dept,plantId:mpeCellText(xCL,sst,'BJ',k)||pi.plantId||'CP-01',date:g!=null&&g!==''?g:'',source:mpeCellText(xCL,sst,'H',k)||'',cv:mpeCellText(xCL,sst,'J',k)||'',hr:mpeCellText(xCL,sst,'AK',k)||'',tech:mpeCellText(xCL,sst,'AZ',k)||'',fin:mpeCellText(xCL,sst,'BC',k)||'',offer:mpeCellText(xCL,sst,'BE',k)||'',doj:doj!=null?doj:'',rawStatus:rawStatus,status:rawStatus})}}
     POOL.list=rows}
   catch(e){POOL.list=[];POOL.msg=String(e&&e.message||e);POOL.msgType='crit';POOL.fix=!!(e&&e.code==='WF_FOLDER')}
-  await cvRefreshSet();POOL.loading=false;STATE.view='cand';render()}
+  await cvRefreshSet();try{busy(null)}catch(_b){}POOL.loading=false;STATE.view='cand';render()}
 async function candViewLoad(ref){
   CANDV.rec=null;CANDV.msg='';
   try{var o=await recOpenWF('wfr',true),zip=o.zip,sst=await mpeSst(zip);
@@ -19946,7 +19946,7 @@ async function candEvalWriteFile(ref,d){
 function candViewPage(){
   var h='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>'+L('المرشح '+CANDV.ref,'Candidate '+CANDV.ref)+'</h2><span><button class="mini" data-act="cv-nav" data-dir="-1"'+(candNavIdx(-1)?'':' disabled')+'>'+L('المرشح السابق (Previous)','Previous candidate')+'</button> <button class="mini" data-act="cv-nav" data-dir="1"'+(candNavIdx(1)?'':' disabled')+'>'+L('المرشح التالي (Next)','Next candidate')+'</button> <button class="mini ebtn" data-act="cv-edit-open">'+L('تعديل','Edit')+'</button> <button class="mini ebtn" data-act="cand-eval-open">'+L('نموذج تقييم المرشح','Candidate Evaluation Form')+'</button> <button class="mini" data-act="cand-back">'+L('رجوع','Back')+'</button></span></div>';
   if(CANDV.msg)return h+'<div class="banner '+(CANDV.msgType||'info')+'">'+esc(CANDV.msg)+(CANDV.fix?wfFolderFixHtml():'')+'</div>';
-  var r=CANDV.rec;if(!r)return h+'<p class="sub">'+L('جاري تحميل بيانات المرشح ...','Loading the candidate ...')+'</p>';
+  var r=CANDV.rec;if(!r)return h;
   if(CANDV.evalOpen)return h+candEvalFormHtml(r);
   if(CANDV.edit)h+=candEditFormHtml(r);
   var item=function(lbl,val){return '<div class="fg"><div><span>'+esc(lbl)+'</span><b>'+(val===''||val==null?'\u2014':val)+'</b></div></div>'};
@@ -20117,7 +20117,7 @@ function candFieldOptions(c){
   if(c==='BJ')return ['CORPORATE','CP-01','CP-02'];
   return null}
 function candEditFormHtml(r){
-  if(!CANDV.raw||CANDV.raw.ref!==CANDV.ref){if(!CANDV.rawBusy)loadGuard('candRawLoad',candRawLoad);return '<section class="card"><p class="sub">'+L('جاري تحميل بيانات المرشح من ملف التوظيف ...','Loading the applicant from the Recruitment file ...')+'</p></section>'}
+  if(!CANDV.raw||CANDV.raw.ref!==CANDV.ref){if(!CANDV.rawBusy)loadGuard('candRawLoad',candRawLoad);return ''}
   if(CANDV.raw.error)return '<div class="banner crit">'+esc(CANDV.raw.error)+'</div>';
   var v=CANDV.raw.vals,h='<section class="card" style="margin:14px 0"><h3 class="dh" style="margin-top:0">'+L('تعديل بيانات المتقدم وتقييمه','Edit applicant data and evaluation')+' ('+esc(CANDV.ref)+')</h3>'+
     '<p class="tmx-t">'+L('الخانات الفاضية ما بتتمسحش. الحقول المحسوبة (مثل الحالة النهائية) غير بتتعدّل من هنا.','Empty boxes are not cleared. Calculated fields (final statuses) are not edited here.')+'</p>';
@@ -24026,7 +24026,7 @@ header.top{background-color:#081a33!important}
 </script>
 <style>
 /* any "Loading…" text glows on and off so it is easy to see */
-#busy .ld-pulse,#busyMsg.ld-pulse,#busyMsg{color:#3B82D6!important;font-weight:700!important;animation:none!important;opacity:1!important}#busy .ld-pulse::before{display:none!important;animation:none!important}[data-theme="dark"] #busyMsg{color:#7DB3FF!important}
+#busy .ld-pulse,#busyMsg.ld-pulse,#busyMsg{color:#0f766e!important;font-weight:700!important;animation:none!important;opacity:1!important}#busy .ld-pulse::before{display:none!important;animation:none!important}#busy .sp{border-color:#b7e2dc!important;border-top-color:#0f766e!important}[data-theme="dark"] #busyMsg{color:#92a8ec!important}[data-theme="dark"] #busy .sp{border-color:#284973!important;border-top-color:#f59e0b!important}
 .ld-pulse{color:#0f766e!important;font-weight:700!important}
 .ld-pulse::before{content:"";display:inline-block;width:13px;height:13px;margin-inline-end:8px;vertical-align:-2px;border:2px solid #b7e2dc;border-top-color:#0f766e;border-radius:50%;animation:ldSpin .8s linear infinite}
 [data-theme="dark"] .ld-pulse{color:#92a8ec!important}
@@ -24267,7 +24267,7 @@ html[data-theme="dark"] .pd-hello>.hh-wxbox,html[data-theme="dark"] .home-hello>
 /* any call to the service that takes longer than a moment and has no loading box of its own gets one automatically (background polling and saves are left out) */
 (function(){
   var BG=/^(hrInbox|appMe|taskList|rosterEffective|deviceLogin|enrollDevice|login|appLogin|appLogout|logout|syncSheet|impersonate|mpunchMark|fs[A-Za-z]*|wfState[A-Za-z]*|tmState[A-Za-z]*|pmsState[A-Za-z]*|payState[A-Za-z]*|alertsGet|alertsRun|profApplied|expApplied|pageRolesList)$/;
-  function shown(){var b=document.getElementById('busy');return !!(b&&b.style.display==='flex')}
+  function shown(){var b=document.getElementById('busy');if(b&&b.style.display==='flex')return true;var l=document.querySelectorAll('#main .ld-pulse,#dlgB .ld-pulse');for(var i=0;i<l.length;i++)if(l[i].offsetParent!==null)return true;return false}
   function guard(action){
     if(BG.test(String(action)))return function(){};
     var mine='',t=setTimeout(function(){try{if(shown())return;mine=L('جاري التنفيذ…','Working…');busy(mine)}catch(e){mine=''}},1200);

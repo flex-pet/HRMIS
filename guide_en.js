@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzu",
+ "version": "Flex-HRMIS_221226zzzv",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,14 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzv": {
+   "title": "Candidates loading: one message instead of two",
+   "items": [
+    "The All candidates screen and the candidate page now show a single \"Loading…\" box from the first moment; the old line that appeared under it is gone.",
+    "The loading box circle now has the colours of the old line: turquoise in light mode, a blue ring with an orange arc in dark mode.",
+    "The automatic \"Working…\" box no longer appears when a loading line is already visible on the screen."
+   ]
+  },
   "Flex-HRMIS_221226zzzu": {
    "title": "Automatic loading indicator for slow calls",
    "items": [
