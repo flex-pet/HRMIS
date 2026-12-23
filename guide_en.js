@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzc",
+ "version": "Flex-HRMIS_221226zzzd",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzd": {
+   "title": "Files bar cleanup",
+   "items": [
+    "The \"Upload files\", \"Upload a folder\" and \"Open the Drive folder\" buttons were removed from the top of Settings > Files."
+   ]
+  },
   "Flex-HRMIS_221226zzzc": {
    "title": "Colourful icons in dark mode",
    "items": [

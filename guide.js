@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzzc",
+ "version": "Flex-HRMIS_221226zzzd",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzzc",
-  "page": "Flex-HRMIS_221226zzzc",
+  "code": "Flex-HRMIS_221226zzzd",
+  "page": "Flex-HRMIS_221226zzzd",
   "portal": "Flex-HRMIS_221226zi"
  },
  "guides": [
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzzd",
+   "date": "2026-12-23",
+   "title": "تنضيف شريط الملفات",
+   "items": [
+    "اتشالت أزرار «رفع ملفات» و«رفع فولدر» و«فتح الفولدر على الدرايف» من أعلى شاشة الإعدادات ← الملفات."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzzc",
    "date": "2026-12-23",
