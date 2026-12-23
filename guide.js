@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzzp",
+ "version": "Flex-HRMIS_221226zzzq",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzzp",
-  "page": "Flex-HRMIS_221226zzzp",
+  "code": "Flex-HRMIS_221226zzzq",
+  "page": "Flex-HRMIS_221226zzzq",
   "portal": "Flex-HRMIS_221226zq"
  },
  "guides": [
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzzq",
+   "date": "2026-12-23",
+   "title": "دايرة تحميل موحّدة (تطبيق HR)",
+   "items": [
+    "كلمة «جاري التحميل…» في شاشات تطبيق HR بقت بدايرة بتلف بنفس ألوان البوابة بدل النقطة البرتقالي النابضة، والنص زي ما هو."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzzp",
    "date": "2026-12-23",

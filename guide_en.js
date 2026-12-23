@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzp",
+ "version": "Flex-HRMIS_221226zzzq",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzq": {
+   "title": "One loading spinner (HR app)",
+   "items": [
+    "The \"Loading…\" text on the HR app screens now has a spinning circle in the same colours as the portal instead of the pulsing orange dot. The text itself is unchanged."
+   ]
+  },
   "Flex-HRMIS_221226zzzp": {
    "title": "One loading spinner (portal)",
    "items": [
