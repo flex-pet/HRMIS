@@ -6083,7 +6083,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function kppTot() { var n = KPPS.items.length, t = 0; KPPS.items.forEach(function (i) { t += Number(i.Weight) || 0; }); return { n: n, t: Math.round(t * 100) / 100 }; }
   function kppCntHtml() {
     var c = kppTot(), mn = (KPPS.d && KPPS.d.min) || 4, mx = (KPPS.d && KPPS.d.max) || 7, ok = c.n >= mn && c.n <= mx && Math.abs(c.t - 100) < 0.01;
-    return '<div id="kppCnt" class="kpp-cnt ' + (ok ? 'ok' : 'bad') + '">' + esc(L('المؤشرات المعتمدة: ' + c.n + ' · مجموع أوزان المؤشرات: ' + c.t + ' من 100', 'Approved KPIs: ' + c.n + ' · total KPI weights: ' + c.t + ' of 100')) + '</div>';
+    return '<div id="kppCnt" class="kpp-cnt ' + (ok ? 'ok' : 'bad') + '">' + esc(L('المؤشرات المختارة: ' + c.n + ' · مجموع أوزان المؤشرات: ' + c.t + ' من 100', 'Selected KPIs: ' + c.n + ' · total KPIs weights: ' + c.t + ' of 100')) + '</div>';
   }
   function kppRender() {
     var b = $('kppBody'); if (!b) return; var d = KPPS.d;

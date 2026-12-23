@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzzzd",
+ "version": "Flex-HRMIS_221226zzzze",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzzzd",
-  "page": "Flex-HRMIS_221226zzzzd",
-  "portal": "Flex-HRMIS_221226zw"
+  "code": "Flex-HRMIS_221226zzzze",
+  "page": "Flex-HRMIS_221226zzzze",
+  "portal": "Flex-HRMIS_221226zx"
  },
  "guides": [
   {
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzzze",
+   "date": "2026-12-23",
+   "title": "تعديل نص عداد المؤشرات في البوابة",
+   "items": [
+    "سطر عداد المؤشرات في البوابة بقى «المؤشرات المختارة» بدل «المعتمدة»، وبالإنجليزي «Selected KPIs: … · total KPIs weights: …»."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzzzd",
    "date": "2026-12-23",

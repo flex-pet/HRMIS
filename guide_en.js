@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzzd",
+ "version": "Flex-HRMIS_221226zzzze",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzze": {
+   "title": "KPI counter wording in the portal",
+   "items": [
+    "The KPI counter line in the portal now reads \"Selected KPIs: … · total KPIs weights: …\" instead of \"Approved KPIs\"."
+   ]
+  },
   "Flex-HRMIS_221226zzzzd": {
    "title": "\"Request edit\" and \"Suggest an addition\" buttons are clearly visible in dark mode",
    "items": [
