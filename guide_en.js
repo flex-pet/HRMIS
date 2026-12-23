@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzu",
+ "version": "Flex-HRMIS_221226zzv",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzv": {
+   "title": "Files card wording in Settings",
+   "items": [
+    "When the four systems are on the server the card is named \"Server · Flex PET HR System\", says templates, CVs and employee files are also kept on the server, and its button reads \"Refresh the files from the server\"."
+   ]
+  },
   "Flex-HRMIS_221226zzu": {
    "title": "Google Drive card in Settings",
    "items": [

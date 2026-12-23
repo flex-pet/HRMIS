@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzu",
+ "version": "Flex-HRMIS_221226zzv",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzu",
-  "page": "Flex-HRMIS_221226zzu",
+  "code": "Flex-HRMIS_221226zzv",
+  "page": "Flex-HRMIS_221226zzv",
   "portal": "Flex-HRMIS_221226zi"
  },
  "guides": [
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzv",
+   "date": "2026-12-23",
+   "title": "صياغة كارت الملفات في الإعدادات",
+   "items": [
+    "لما الأنظمة الأربعة على السيرفر، الكارت بقى اسمه «السيرفر · Flex PET HR System» وبيوضح إن القوالب والسير الذاتية وملفات الموظفين محفوظة على السيرفر كمان، والزرار بقى «تحديث الملفات من السيرفر»."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzu",
    "date": "2026-12-23",
