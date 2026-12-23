@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzf",
+ "version": "Flex-HRMIS_221226zzzh",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,18 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzh": {
+   "title": "Dark mode review",
+   "items": [
+    "Every place that showed light text on a light background in dark mode (the active filter bar, floating notice boxes, and coloured boxes on several screens) was reviewed and fixed."
+   ]
+  },
+  "Flex-HRMIS_221226zzzg": {
+   "title": "Confirm box buttons in dark mode",
+   "items": [
+    "The Cancel and OK buttons in the attendance write confirmation are now clearly readable in dark mode (light grey Cancel with dark text, blue OK with white text)."
+   ]
+  },
   "Flex-HRMIS_221226zzzf": {
    "title": "Vacancy box colours",
    "items": [
