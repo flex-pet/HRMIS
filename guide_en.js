@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzy",
+ "version": "Flex-HRMIS_221226zzzz",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,14 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzz": {
+   "title": "The \"Working…\" box is the only loading indicator",
+   "items": [
+    "The inline \"Loading…\" lines inside screens are removed from every page of the HR app; any loading now shows in the \"Working…\" box only.",
+    "The box appears as soon as a loading line is formed and disappears when loading finishes.",
+    "The employee portal is unchanged."
+   ]
+  },
   "Flex-HRMIS_221226zzzy": {
    "title": "The \"Working…\" box hides when the screen shows its own loading line",
    "items": [

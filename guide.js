@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzzy",
+ "version": "Flex-HRMIS_221226zzzz",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzzy",
-  "page": "Flex-HRMIS_221226zzzy",
+  "code": "Flex-HRMIS_221226zzzz",
+  "page": "Flex-HRMIS_221226zzzz",
   "portal": "Flex-HRMIS_221226zv"
  },
  "guides": [
@@ -3489,6 +3489,16 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzzz",
+   "date": "2026-12-23",
+   "title": "صندوق «جاري التنفيذ…» هو المؤشر الوحيد للتحميل",
+   "items": [
+    "سطور «جاري التحميل…» جوه الشاشات اتشالت من كل صفحات تطبيق HR، وأي تحميل بيظهر دلوقتي في صندوق «جاري التنفيذ…» بس.",
+    "الصندوق بيظهر أول ما أي سطر تحميل يتكوّن، ويختفي لما يخلص التحميل.",
+    "بوابة الموظف لسه زي ما هي."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzzy",
    "date": "2026-12-23",
