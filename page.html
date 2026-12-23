@@ -2748,7 +2748,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_221226zzzr';
+var HRA_CODE_EXPECTED='Flex-HRMIS_221226zzzt';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -6804,7 +6804,7 @@ document.addEventListener('click',function(ev){var el=ev.target.closest&&ev.targ
  if(a==='app-acct'){if(!APP.me)return;lvPopOpen(el,'<div class="lv-pop-h">'+esc(usrNm(APP.me.code,APP.me.name))+' <small style="font-weight:400;color:var(--muted)">('+esc(APP.me.code)+')</small> <span class="rolebadge rb-inline" data-r="'+(APP.me.super?'super':'admin')+'">'+(APP.me.super?L('سوبر أدمن','Super admin'):L('أدمن','Admin'))+'</span></div><button class="lv-pop-b" data-act="app-pw">'+L('تغيير الباسورد','Change password')+'</button><button class="lv-pop-b" data-act="app-out-all">'+L('خروج من كل الأجهزة','Sign out of all devices')+'</button><button class="lv-pop-b" data-act="app-out">'+L('خروج','Sign out')+'</button>')}
  else if(a==='app-pw'){lvPopClose();dlgShow(L('تغيير الباسورد','Change password'),'<div class="frm"><label class="fld"><span>'+L('الباسورد الحالي','Current password')+'</span><input id="ap_old" type="password"></label><label class="fld"><span>'+L('الباسورد الجديد','New password')+'</span><input id="ap_new" type="password"></label><label class="fld"><span>'+L('اكتبه تاني','Type it again')+'</span><input id="ap_new2" type="password"></label></div><p class="note">'+L('8 حروف على الأقل، فيها حروف وأرقام، ومن غير الكود بتاعك. الأجهزة التانية هتخرج.','At least 8 characters with letters and digits, without your code. Other devices are signed out.')+'</p><div class="frm" style="margin-top:12px"><button class="btn" data-act="app-pw-go">'+L('حفظ','Save')+'</button> <button class="btn alt" data-act="e-close">'+L('إلغاء','Cancel')+'</button></div>')}
  else if(a==='app-pw-go'){var g=function(id){return String((document.getElementById(id)||{}).value||'')};if(g('ap_new')!==g('ap_new2')){alert(L('الباسوردين مش زي بعض.','The two passwords do not match.'));return}
-  appApi('appChangePassword',{old:g('ap_old'),password:g('ap_new')}).then(function(){try{entClose()}catch(e){}alert(L('اتغير الباسورد.','The password was changed.'))}).catch(function(e){alert(e.message)})}
+  busy(L('جاري تغيير الباسورد…','Changing the password…'));appApi('appChangePassword',{old:g('ap_old'),password:g('ap_new')}).then(function(){busy(null);try{entClose()}catch(e){}alert(L('اتغير الباسورد.','The password was changed.'))}).catch(function(e){busy(null);alert(e.message)})}
  else if(a==='app-out'||a==='app-out-all'){lvPopClose();var n=0;try{n=cloudPendingCount()}catch(e){}if(!confirm((n?L('فيه '+n+' ملف لسه ما اترفعش. ','There are '+n+' files not uploaded yet. '):'')+(a==='app-out-all'?L('خروج من كل الأجهزة؟','Sign out of all devices?'):L('تسجيل الخروج؟','Sign out?'))))return;appLogoutNow(a==='app-out-all')}
 },false);
 async function appLogoutNow(all){try{await appApi('appLogout',all?{all:true}:{})}catch(e){}appTokSet('');HRA.token='';HRA.me=null;APP.me=null;try{cloudTokenSave()}catch(e){}try{sessionStorage.clear()}catch(e){}location.reload()}
@@ -6812,8 +6812,8 @@ async function appLogoutNow(all){try{await appApi('appLogout',all?{all:true}:{})
 var USR={d:null,busy:false,msg:'',audit:null};
 /* the account name in the language of the screen (Arabic name in Arabic, English name in English), from the employee file; the server name is the fallback */
 function usrNm(code,fb){try{var w=wfd(),e=w&&w.emps?w.emps.filter(function(x){return String(x.code)===String(code)})[0]:null;if(e){var n=LANG==='ar'?(e.nameAr||e.name):(e.name||e.nameAr);if(n)return String(n)}}catch(_e){}return fb||String(code)}
-async function usrLoad(){USR.busy=true;render();try{USR.d=await appApi('appUsersList',{});USR.msg=''}catch(e){USR.msg=e.message}USR.busy=false;render()}
-async function usrRun(act,req,ok){USR.busy=true;render();try{var d=await appApi(act,req);if(d.rows)USR.d=d;USR.msg=ok||'';if(d.issued)USR.issued=d.issued}catch(e){USR.msg='⚠ '+e.message}USR.busy=false;render()}
+async function usrLoad(){USR.busy=true;render();busy(L('جاري تحميل المستخدمين…','Loading the users…'));try{USR.d=await appApi('appUsersList',{});USR.msg=''}catch(e){USR.msg=e.message}busy(null);USR.busy=false;render()}
+async function usrRun(act,req,ok){USR.busy=true;render();busy(L('جاري التنفيذ…','Working…'));try{var d=await appApi(act,req);if(d.rows)USR.d=d;USR.msg=ok||'';if(d.issued)USR.issued=d.issued}catch(e){USR.msg='⚠ '+e.message}busy(null);USR.busy=false;render()}
 function usrStatusChip(st){return st==='active'?'<span class="chip ok">'+L('شغال','Active')+'</span>':st==='pending'?'<span class="chip warn">'+L('مستني أول دخول','Waiting for first sign-in')+'</span>':st==='locked'?'<span class="chip crit">'+L('مقفول مؤقتاً','Locked')+'</span>':'<span class="chip">'+L('متوقف','Disabled')+'</span>'}
 function usrDt(iso){if(!iso)return '—';var d=new Date(iso);return isFinite(d)?('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2):'—'}
 function vUsers(){if(!appIsSuper())return '<div class="banner warn">'+L('الشاشة دي للسوبر أدمن بس.','Super admin only.')+'</div>';if(!USR.d&&!USR.busy){loadGuard('usrLoad',usrLoad)}
@@ -6849,7 +6849,7 @@ document.addEventListener('click',function(ev){var el=ev.target.closest&&ev.targ
  else if(a==='usr-kick'){if(confirm(L('خروج من كل أجهزته؟','Sign him out of all devices?')))usrRun('appUserRevoke',{code:code},L('خرج من كل أجهزته.','Signed out everywhere.'))}
  else if(a==='usr-del'){var u0=row(code);if(confirm(L('حذف حساب ','Delete the account of ')+(u0?usrNm(u0.code,u0.name):code)+L('؟ هيقدر يرجع بس بحساب جديد.','? He can come back only with a new account.')))usrRun('appUserDelete',{code:code},L('اتحذف الحساب.','Deleted.'))}
  else if(a==='usr-tpl-del'){if(confirm(L('حذف القالب «','Delete the template "')+el.getAttribute('data-t')+'»?'))usrRun('appTemplateSave',{name:el.getAttribute('data-t'),remove:true},'')}
- else if(a==='usr-audit'){appApi('appAuditList',{}).then(function(j){USR.audit=j.rows;render()}).catch(function(e){alert(e.message)})}
+ else if(a==='usr-audit'){busy(L('جاري تحميل السجل…','Loading the log…'));appApi('appAuditList',{}).then(function(j){busy(null);USR.audit=j.rows;render()}).catch(function(e){busy(null);alert(e.message)})}
  else if(a==='usr-perms'){var u=row(code);if(!u)return;dlgShow(L('صلاحيات ','Permissions of ')+usrNm(u.code,u.name)+' ('+u.code+')',usrPermsHtml(u,u.perms));var dbx=document.querySelector('#dlg .dbx');if(dbx)dbx.classList.add('usr-dlg')}
  else if(a==='up-all'){var sec=el.closest('.up-sec'),k=el.getAttribute('data-k');if(sec)sec.querySelectorAll('input[type=radio][value="'+k+'"]').forEach(function(r){r.checked=true})}
  else if(a==='up-save'){var box=document.querySelector('#dlgB .usr-perm');if(!box)return;var p=usrPermsRead(),t=(document.getElementById('up_tpl')||{}).value||'';try{entClose()}catch(e){}usrRun('appUserSet',{code:box.getAttribute('data-code'),perms:p,template:t},L('اتحفظت الصلاحيات. هتشتغل عند المستخدم مع أول طلب أو لما يعمل تحديث.','Saved. They apply on his next request or refresh.'))}
@@ -7232,12 +7232,12 @@ function appDevHtml(){var me=appClientId().slice(0,6),h='<p class="sub" style="m
  h+='<div class="tw"><table><thead><tr><th>'+esc(L('الجهاز','Device'))+'</th><th>'+esc(L('اتعتمد','Approved'))+'</th><th></th></tr></thead><tbody>'+(APPDEV.rows.length?APPDEV.rows.map(function(x){return '<tr><td dir="ltr">'+esc(x.id)+'…'+(x.id===me?' <b>('+esc(L('الجهاز ده','this device'))+')</b>':'')+'</td><td>'+esc(String(x.at||'').slice(0,10))+'</td><td><button class="mini" data-act="app-dev-rm" data-h="'+esc(x.h)+'">'+esc(L('إلغاء الاعتماد','Remove'))+'</button></td></tr>'}).join(''):'<tr><td colspan="3">'+esc(L('مفيش أجهزة معتمدة لسه. أول جهاز تدخل منه بيتعتمد لوحده.','No approved devices yet. The first device you sign in from is approved by itself.'))+'</td></tr>')+'</tbody></table></div>';
  h+='<div class="frm" style="margin-top:12px"><button class="btn" data-act="app-dev-pair">'+esc(L('اعمل كود ربط لجهاز جديد','Make a pairing code for a new device'))+'</button></div>';return h}
 function appDevShow(){dlgShow(L('أجهزة الدخول المعتمدة','Approved sign-in devices'),appDevHtml())}
-async function appDevLoad(){APPDEV.busy=true;try{var j=await appApi('adminTrust',{});APPDEV.rows=j.rows||[]}catch(e){APPDEV.msg=String(e&&e.message||e);APPDEV.rows=APPDEV.rows||[]}APPDEV.busy=false;if(document.getElementById('dlg').style.display!=='none')appDevShow()}
+async function appDevLoad(){APPDEV.busy=true;busy(L('جاري تحميل الأجهزة…','Loading the devices…'));try{var j=await appApi('adminTrust',{});APPDEV.rows=j.rows||[]}catch(e){APPDEV.msg=String(e&&e.message||e);APPDEV.rows=APPDEV.rows||[]}busy(null);APPDEV.busy=false;if(document.getElementById('dlg').style.display!=='none')appDevShow()}
 document.addEventListener('click',function(ev){var el=ev.target.closest&&ev.target.closest('[data-act^="app-dev"]');if(!el)return;ev.preventDefault();ev.stopImmediatePropagation();var a=el.getAttribute('data-act');
  if(a==='app-devs'){try{lvPopClose()}catch(e){}APPDEV={rows:null,code:'',msg:'',busy:false};appDevShow();appDevLoad();return}
  if(APPDEV.busy)return;
- if(a==='app-dev-pair'){APPDEV.busy=true;appApi('adminPair',{}).then(function(j){APPDEV.code=j.code;APPDEV.msg='';APPDEV.busy=false;appDevShow()}).catch(function(e){APPDEV.msg=String(e&&e.message||e);APPDEV.busy=false;appDevShow()});return}
- if(a==='app-dev-rm'){if(!confirm(L('تلغي اعتماد الجهاز ده؟ هيحتاج كود ربط عشان يدخل تاني.','Remove this device? It will need a pairing code to sign in again.')))return;APPDEV.busy=true;appApi('adminTrustRemove',{h:el.getAttribute('data-h')}).then(function(j){APPDEV.rows=j.rows||[];APPDEV.msg='';APPDEV.busy=false;appDevShow()}).catch(function(e){APPDEV.msg=String(e&&e.message||e);APPDEV.busy=false;appDevShow()})}},true);
+ if(a==='app-dev-pair'){APPDEV.busy=true;busy(L('جاري التنفيذ…','Working…'));appApi('adminPair',{}).then(function(j){busy(null);APPDEV.code=j.code;APPDEV.msg='';APPDEV.busy=false;appDevShow()}).catch(function(e){APPDEV.msg=String(e&&e.message||e);APPDEV.busy=false;appDevShow()});return}
+ if(a==='app-dev-rm'){if(!confirm(L('تلغي اعتماد الجهاز ده؟ هيحتاج كود ربط عشان يدخل تاني.','Remove this device? It will need a pairing code to sign in again.')))return;APPDEV.busy=true;busy(L('جاري التنفيذ…','Working…'));appApi('adminTrustRemove',{h:el.getAttribute('data-h')}).then(function(j){busy(null);APPDEV.rows=j.rows||[];APPDEV.msg='';APPDEV.busy=false;appDevShow()}).catch(function(e){busy(null);APPDEV.msg=String(e&&e.message||e);APPDEV.busy=false;appDevShow()})}},true);
 /* add the entry to the account menu for the super admin */
 document.addEventListener('click',function(ev){var el=ev.target.closest&&ev.target.closest('[data-act="app-acct"]');if(!el||!appIsSuper())return;setTimeout(function(){var pw=document.querySelector('.lv-pop [data-act="app-pw"]');if(pw&&!document.querySelector('.lv-pop [data-act="app-devs"]')){var b=document.createElement('button');b.className='lv-pop-b';b.setAttribute('data-act','app-devs');b.textContent=L('أجهزة الدخول المعتمدة','Approved sign-in devices');pw.parentNode.insertBefore(b,pw.nextSibling)}},0)});
 /* ---- messages: the browser's alert() box is replaced by the program's own message (it does not freeze the page);
@@ -7270,7 +7270,7 @@ function vMpunch(){if(!daySrvOn())return '<h2>'+esc(L('بصمة الموبايل
   '<label class="lv-inl">'+esc(L('من','From'))+' <input type="date" id="mph_from" value="'+esc(MPH.from)+'"></label><label class="lv-inl">'+esc(L('لحد','To'))+' <input type="date" id="mph_to" value="'+esc(MPH.to)+'"></label>'+
   '<button class="mini" data-mph="reload">↻ '+esc(L('تحديث','Refresh'))+'</button><span style="flex:1"></span><button class="mini ebtn" data-mph="tmx">'+esc(L('إضافة لسجل بصمات الحضور','Add to the attendance punch log'))+'</button> <button class="mini ebtn" data-mph="export">'+esc(L('تصدير للحضور (Excel)','Export for attendance (Excel)'))+'</button></div>';
  if(MPH.canWrite)h+='<div class="mph-act"><span>'+esc(L('المحدد: ','Selected: '))+'<b id="mph_n">'+Object.keys(MPH.sel).length+'</b></span><button class="mini ebtn" data-mph="approve">'+esc(L('اعتماد','Approve'))+'</button><button class="mini" data-mph="reject">'+esc(L('رفض','Reject'))+'</button></div>';
- if(MPH.busy&&!MPH.rows)h+='<p class="sub">'+esc(L('جاري التحميل…','Loading…'))+'</p>';
+ if(MPH.busy&&!MPH.rows)h+='<p class="sub">'+esc(L('جاري التحميل…','Loading…'))+'</p>';if(appIsSuper()&&!MPH.cfg&&!MPH.cfgErr)h+='<p class="sub">'+esc(L('جاري تحميل الإعدادات…','Loading the settings…'))+'</p>';
  else if(!list.length)h+='<div class="empty">'+esc(L('مفيش بصمات هنا في الفترة دي.','No punches here in this period.'))+'</div>';
  else h+='<section class="card"><div class="tw"><table class="mph-tbl"><thead><tr>'+(MPH.canWrite?'<th><input type="checkbox" data-mph="all"></th>':'')+'<th>'+esc(L('التاريخ','Date'))+'</th><th>'+esc(L('الوقت','Time'))+'</th><th>'+esc(L('الموظف','Employee'))+'</th><th>'+esc(L('النوع','Kind'))+'</th><th>'+esc(L('الموقع','Location'))+'</th><th>'+esc(L('الحالة','Status'))+'</th><th>'+esc(L('ملاحظات','Notes'))+'</th><th></th></tr></thead><tbody>'+
   list.slice(0,1000).map(function(r){var fl=(r.flags||[]).concat(r.warn||[]).map(function(f){var t=MPH_FLAG[f]||[f,f];return '<span class="mph-flag'+((r.warn||[]).indexOf(f)>=0?' w':'')+'">'+esc(L(t[0],t[1]))+'</span>'}).join(' ');
@@ -7339,7 +7339,7 @@ document.addEventListener('click',function(ev){var el=ev.target.closest&&ev.targ
  if(a==='approve'||a==='reject'){var ids=Object.keys(MPH.sel);if(!ids.length){alert(L('حدد بصمات الأول.','Select punches first.'));return}var note='';
   if(a==='reject'){note=prompt(L('سبب الرفض:','Reason for rejecting:'),'');if(note==null)return;if(String(note).trim().length<3){alert(L('اكتب السبب.','Write the reason.'));return}}
   MPH.busy=true;appApi('mpunchDecide',{ids:ids,decision:a==='approve'?'Approved':'Rejected',note:note,from:MPH.from,to:MPH.to}).then(function(j){MPH.busy=false;MPH.rows=j.rows||[];MPH.cnt=j.count||{};MPH.sel={};MPH.msg=(a==='approve'?L('اتعتمدت ','Approved '):L('اترفضت ','Rejected '))+ids.length;render()}).catch(function(e){MPH.busy=false;MPH.err=String(e&&e.message||e);render()});return}
- if(a==='selfie'){appApi('mpunchSelfie',{id:el.getAttribute('data-id')}).then(function(j){dlgShow(L('صورة البصمة','Punch photo'),'<img alt="" style="max-width:100%;border-radius:10px" src="data:'+esc(j.mime||'image/jpeg')+';base64,'+esc(j.b64)+'">')}).catch(function(e){alert(String(e&&e.message||e))});return}
+ if(a==='selfie'){busy(L('جاري تحميل الصورة…','Loading the photo…'));appApi('mpunchSelfie',{id:el.getAttribute('data-id')}).then(function(j){busy(null);dlgShow(L('صورة البصمة','Punch photo'),'<img alt="" style="max-width:100%;border-radius:10px" src="data:'+esc(j.mime||'image/jpeg')+';base64,'+esc(j.b64)+'">')}).catch(function(e){busy(null);alert(String(e&&e.message||e))});return}
  if(a==='cfgtoggle'){MPH.cfgOpen=!MPH.cfgOpen;if(MPH.cfgOpen&&!MPH.cfg)mphCfgLoad();return render()}
  if(a==='siteadd'){MPH.cfg=mphCfgRead();MPH.cfg.sites.push({id:'S'+(MPH.cfg.sites.length+1),name:L('المصنع','Plant'),lat:'',lng:'',r:200});return render()}
  if(a==='siterm'){if(!confirm(L('تمسح الموقع ده؟','Delete this site?')))return;MPH.cfg=mphCfgRead();MPH.cfg.sites.splice(+el.getAttribute('data-i'),1);return render()}
@@ -12213,7 +12213,7 @@ function capaRiskScore(x){var s=Number(x&&x.riskSeverity),o=Number(x&&x.riskOccu
 function capaRiskLevel(score){if(score==null)return 'unrated';return score>=200?'high':score>=100?'medium':'low'}
 function capaRiskLabel(level){return level==='high'?L('مرتفع','High'):level==='medium'?L('متوسط','Medium'):level==='low'?L('منخفض','Low'):L('غير مُقيّم','Not rated')}
 async function apfLoad(){
-  if(APF.loading)return;APF.loading=true;APF.msg='';render();
+  if(APF.loading)return;APF.loading=true;APF.msg='';render();busy(L('جاري تحميل نموذج التقييم…','Loading the appraisal form…'));
   try{
     var h=STATE.fh&&STATE.fh.pms;if(!h){try{h=await IDB.get('f_pms')}catch(e){h=null}}
     if(!h)throw new Error(L('حمّل ملف الأداء أولًا من الإعدادات.','Load the performance file first from Settings.'));
@@ -12222,7 +12222,7 @@ async function apfLoad(){
     var rows=function(n){var ws=wb.Sheets[n];if(!ws)throw new Error(L('الورقة غير موجودة: ','Missing sheet: ')+n);return XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:''})};
     APF.data={summary:rows('Appraisal Summary'),kpi:rows('KPI Tracking'),comp:rows('Competency Assessment'),settings:rows('Settings')};
   }catch(e){APF.msg=String(e&&e.message||e)}
-  APF.loading=false;render()}
+  busy(null);APF.loading=false;render()}
 function wfEmp(code){var w=mdl().wf;if(!w||!w.emps)return null;var target=String(code==null?'':code).trim().replace(/\.0+$/,'');if(!target)return null;for(var i=0;i<w.emps.length;i++){var c=String(w.emps[i].code==null?'':w.emps[i].code).trim().replace(/\.0+$/,'');if(c===target)return w.emps[i]}return null}
 function mpPlantFieldsFirst(root){try{root=root||document;var groups=root.querySelectorAll('.filters,.frm,.fg,.formgrid,.form-grid,.filterbar,.filter-row');groups.forEach(function(group){var children=Array.prototype.slice.call(group.children||[]),plantNodes=children.filter(function(node){if(!node||!node.querySelector)return false;var field=node.matches&&node.matches('label,.fld')?node:node.querySelector('label,.fld');if(!field)return false;var txt=String(field.textContent||'').toLowerCase(),ctrl=field.querySelector('select,input,textarea'),id=ctrl?String(ctrl.id||'')+' '+String(ctrl.name||'')+' '+String(ctrl.getAttribute('data-field')||''):'';return /\b(plant id|home plant|plant)\b/i.test(txt)||txt.indexOf('المصنع')>=0||/plant/i.test(id)});plantNodes.forEach(function(node){if(group.firstElementChild!==node)group.insertBefore(node,group.firstElementChild)});});/* Hard guarantee for Manpower Plan even if a future layout wrapper changes. */var mpf=document.getElementById('mpfL');if(mpf&&(!root.contains||root.contains(mpf))){var mpLabel=mpf.closest?mpf.closest('.fld'):mpf.parentElement,mpGroup=mpLabel&&mpLabel.parentElement;if(mpLabel&&mpGroup&&mpGroup.firstElementChild!==mpLabel)mpGroup.insertBefore(mpLabel,mpGroup.firstElementChild);}}catch(e){console.warn('Plant ID field ordering skipped',e)}}
 function axisSvg(ch,big){var W=big?440:520,H=big?310:270,g=ch.groups,bars=g.filter(function(x){return x.type==='bar'}),lines=g.filter(function(x){return x.type==='line'||x.type==='area'}),base=g[0].series[0],n=base.cats.length||base.vals.length;
@@ -15879,7 +15879,7 @@ function dofRun(bytes){
   }catch(e){DOF_WORKER=false;return Promise.reject(e)}
   var id=++DOF_SEQ,copy=bytes.slice();return new Promise(function(res,rej){DOF_JOBS[id]={res:res,rej:rej};DOF_WORKER.postMessage({id:id,bytes:copy},[copy.buffer])})}
 function rshSay(t,k){RSH.msg=t?{t:t,k:k||'info'}:null}
-function rshLoad(){RSH.busy=true;render();return hraCall('rosterList',{request:{status:RSH.status}}).then(function(j){RSH.list=j}).catch(function(e){rshSay(e.message||String(e),'crit')}).then(function(){RSH.busy=false;render()})}
+function rshLoad(){RSH.busy=true;render();busy(L('جاري تحميل الجداول…','Loading the rosters…'));return hraCall('rosterList',{request:{status:RSH.status}}).then(function(j){RSH.list=j}).catch(function(e){rshSay(e.message||String(e),'crit')}).then(function(){busy(null);RSH.busy=false;render()})}
 function rshDay(iso){var d=new Date(iso+'T00:00:00Z'),w=[['أحد','Sun'],['اثنين','Mon'],['ثلاثاء','Tue'],['أربعاء','Wed'],['خميس','Thu'],['جمعة','Fri'],['سبت','Sat']][d.getUTCDay()];return {w:L(w[0],w[1]),dm:iso.slice(8,10)+'/'+iso.slice(5,7),wk:d.getUTCDay()===5||d.getUTCDay()===6}}
 function rshColor(v,shifts){if(!v)return '#fff';if(v==='OFF')return '#D8F3DC';var i=(shifts||[]).map(function(s){return s.code}).indexOf(v);return RSH_PAL[(i<0?0:i)%RSH_PAL.length]}
 function rshGrid(R){var shifts=R.shifts||[],adj=R.Kind==='Adjust';
@@ -19680,13 +19680,13 @@ async function rcCvSave(ref,file){
   var fh=await cvDir.getFileHandle(name,{create:true}),w=await fh.createWritable();await w.write(await file.arrayBuffer());await w.close();
   await cvRefreshSet();return name}
 async function rcLoad(){
-  RC.loading=true;
+  RC.loading=true;try{busy(L('جاري تحميل بيانات المرشحين…','Loading the candidates…'))}catch(_b){}
   try{var o=await recOpenWF('wfr',true),zip=o.zip,path=await mpeSheetPath(zip,'Candidates Log'),xml=await zip.file(path).async('string'),sst=await mpeSst(zip);
     var rows=[],re=/<row r="(\d+)"/g,m;while((m=re.exec(xml))){var n=+m[1];if(n>=4&&n<=3000){var a=mpeCellText(xml,sst,'A',n);if(a!=null&&String(a).trim().toLowerCase()===String(RC.req).toLowerCase()){
       var g=mpeCellText(xml,sst,'G',n);rows.push({ref:mpeCellText(xml,sst,'F',n)||'',name:mpeCellText(xml,sst,'I',n)||'',date:g!=null&&g!==''?g:'',source:mpeCellText(xml,sst,'H',n)||'',cv:mpeCellText(xml,sst,'J',n)||'',hrS:mpeCellText(xml,sst,'AJ',n)||'',techS:mpeCellText(xml,sst,'AY',n)||'',finS:mpeCellText(xml,sst,'BA',n)||'',hr:mpeCellText(xml,sst,'AK',n)||'',tech:mpeCellText(xml,sst,'AZ',n)||'',finRes:mpeCellText(xml,sst,'BC',n)||'',status:mpeCellText(xml,sst,'BG',n)||'',rawStatus:mpeCellText(xml,sst,'BG',n)||'',offer:mpeCellText(xml,sst,'BE',n)||'',doj:mpeCellText(xml,sst,'BF',n)||''})}}}
     RC.list=rows}
   catch(e){RC.list=[];RC.msg=String(e&&e.message||e);RC.msgType='crit';RC.fix=!!(e&&e.code==='WF_FOLDER')}
-  await cvRefreshSet();RC.loading=false;STATE.view='reqCands';render()}
+  await cvRefreshSet();try{busy(null)}catch(_b){}RC.loading=false;STATE.view='reqCands';render()}
 function rcResPill(v){var t=String(v==null?'':v).trim();if(!t)return '<span style="color:#888">\u2014</span>';return recStChip(t)}
 /* the last result of a candidate: the most advanced stage that has a result (HR -> Technical -> Final -> Offer) */
 function rcCvRating(v){var t=recCvDecWord(v);return t?rcResPill(t):''}
@@ -20097,14 +20097,14 @@ function cvLines(arr){return arr.length?'<div style="margin:4px 0;white-space:pr
 function candSerialIso(v){var n=Number(v);if(v===''||v==null||!isFinite(n)||n<=0)return '';var d=new Date((n-25569)*86400000);return isNaN(d.getTime())?'':d.toISOString().slice(0,10)}
 function candCellIsFormula(xml,col,row){var m=new RegExp('<c r="'+col+row+'"[^>]*?(?:/>|>([\\s\\S]*?)</c>)').exec(xml);return !!(m&&m[1]&&/<f[\s>\/]/.test(m[1]))}
 async function candRawLoad(){
-  if(CANDV.rawBusy)return;CANDV.rawBusy=true;var ref=CANDV.ref,raw={ref:ref,vals:{}};
+  if(CANDV.rawBusy)return;CANDV.rawBusy=true;try{busy(L('جاري تحميل بيانات المرشح…','Loading the candidate…'))}catch(_b){}var ref=CANDV.ref,raw={ref:ref,vals:{}};
   try{var o=await recOpenWF('wfr',true),zip=o.zip,path=await mpeSheetPath(zip,'Candidates Log'),xml=await zip.file(path).async('string'),sst=await mpeSst(zip);
     var rowNums=[],re=/<row r="(\d+)"/g,m;while((m=re.exec(xml))){var n=+m[1];if(n>=4&&n<=3000)rowNums.push(n)}
     var hit=rowNums.filter(function(n){var f=mpeCellText(xml,sst,'F',n);return f!=null&&String(f).trim().toLowerCase()===String(ref).toLowerCase()})[0];
     if(!hit)throw new Error(L('المتقدم '+ref+' غير لاقيه في Candidates Log.','Applicant '+ref+' was not found in the Candidates Log.'));
     raw.row=hit;CAND_ALL.forEach(function(f){var t=mpeCellText(xml,sst,f.c,hit);raw.vals[f.c]=t==null?'':String(t)})}
   catch(e){raw.error=String(e&&e.message||e)}
-  CANDV.raw=raw;CANDV.rawBusy=false;render()}
+  try{busy(null)}catch(_b){}CANDV.raw=raw;CANDV.rawBusy=false;render()}
 var CAND_CV_COLS=['J','L','N','P','R','T'];
 /* what the edit form shows for a stored value: CV criteria as ratings, interview "Pass" as Accepted */
 function candDispVal(c,v){if(c==='J')return recCvDecWord(v);if(c==='AK'||c==='AZ')return recIvWord(v);return v==null?'':String(v)}
@@ -20330,9 +20330,9 @@ async function hraSync(auto){
   HRS.busy=false;HRS.ok=!!HRS.done&&!HRS.log.some(function(x){return x.k==='crit'});HRS_R();return HRS.ok}
 function psSay(t,k){PS.msg=t?{t:t,k:k||'info'}:null}
 function psDmy(s){var m=/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(String(s||''));if(!m)return '';if(m[4]){var d=new Date(s);if(!isNaN(d))return fdt(d)}return m[3]+'/'+m[2]+'/'+m[1]}
-async function psRun(fn,okMsg){if(PS.busy)return;PS.busy=true;psSay('');render();
+async function psRun(fn,okMsg){if(PS.busy)return;PS.busy=true;psSay('');render();try{busy(L('جاري التنفيذ…','Working…'))}catch(_b){}
   try{await fn();if(okMsg)psSay(okMsg,'ok')}catch(e){var m=(e&&e.message)||String(e);if(/settingsGet|accountsList|annList|Unknown action|غير معروف/i.test(m)&&!/Admin/.test(m))m=L('خدمة البوابة قديمة: انشر Code.gs الجديد (2026-11-18f) كنسخة جديدة.','The portal service is old: deploy the new Code.gs (2026-11-18f) as a new version.');psSay(m,'crit')}
-  PS.busy=false;render()}
+  try{busy(null)}catch(_b){}PS.busy=false;render()}
 function psLoad(){return psRun(async function(){var j=await hraCall('settingsGet');if(!j.values)throw new Error(L('خدمة البوابة قديمة: انشر Code.gs الجديد (2026-11-18f) كنسخة جديدة.','The portal service is old: deploy the new Code.gs (2026-11-18f) as a new version.'));PS.data=j;PS.lt=j.leaveTypes.map(function(x){return Object.assign({},x)});
   if(HRA.me&&HRA.me.isAdmin&&!HRA.appr){try{HRA.appr=await hraCall('approversList')}catch(_e){}}})}
 function psSec(k){PS.sec=k;PS.newCode=null;psSay('');if(k==='roles'){psRun(async function(){PS.pr=await hraCall('pageRolesList')});return}if(k==='alerts'){psRun(async function(){PS.al=await hraCall('alertsGet')});return}if(k==='acc'&&!PS.acc)psRun(async function(){PS.acc=(await hraCall('accountsList')).rows});else if(k==='ann'&&!PS.ann)psRun(async function(){PS.ann=await hraCall('annList')});else render()}
@@ -20677,7 +20677,7 @@ function engGate(){
   if(HRA.token&&!hraMeKnown())return hraMeWait();
   if(!(HRA.me&&HRA.me.isAdmin))return card(L('للأدمن فقط','Admin only'),'<div class="empty">'+L('الصفحة دي متاحة لأدمن البوابة بس.','This page is for the portal admin only.')+'</div>');
   return ''}
-function engRun(p,okMsg,after){ENG.busy=true;render();return p.then(function(j){if(after)after(j);if(okMsg)engSay(okMsg,'ok');return j}).catch(function(e){engSay((e&&e.message)||String(e),'crit')}).then(function(j){ENG.busy=false;render();return j})}
+function engRun(p,okMsg,after){ENG.busy=true;render();try{busy(L('جاري التنفيذ…','Working…'))}catch(_b){}return p.then(function(j){if(after)after(j);if(okMsg)engSay(okMsg,'ok');return j}).catch(function(e){engSay((e&&e.message)||String(e),'crit')}).then(function(j){try{busy(null)}catch(_b){}ENG.busy=false;render();return j})}
 function engStamp(s){s=String(s||'');var m=/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(s);return m?m[3]+'/'+m[2]+'/'+m[1]+(m[4]?' '+m[4]+':'+m[5]:''):''}
 function engBi(t){t=String(t==null?'':t);var i=t.indexOf(' | ');return i<0?t:(LANG==='en'?t.slice(i+3):t.slice(0,i))}
 function engLocal(d){d=d||new Date();var p=function(n){return ('0'+n).slice(-2)};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())}
@@ -24235,5 +24235,33 @@ html[data-theme="dark"] .pd-hello>.hh-wxbox,html[data-theme="dark"] .home-hello>
   document.addEventListener('scroll',function(e){if(SEL&&!pop.contains(e.target))place()},true);
 })();
 </script>
+<script>
+/* a result message (Saved, Imported, error...) disappears on the next click anywhere, even on an empty spot; loading lines stay until they finish */
+(function(){
+  var CLEAR=['msg','say','saveMsg','okMsg'],HIDE=['err'],SEL='#main,#dlgB';
+  function txt(v){if(v==null)return '';if(typeof v==='string')return v;if(typeof v==='object'&&typeof v.t==='string')return v.t;return ''}
+  function busyLike(t){return /^(جاري|Loading|Importing|Saving|Working|Checking|Reading|Counting|Signing)/i.test(t)||/(…|\.\.\.)\s*$/.test(t)}
+  function holders(){var out=[];for(var k in window){if(!/^[A-Z][A-Z0-9]{1,8}$/.test(k))continue;var o;try{o=window[k]}catch(e){continue}if(!o||typeof o!=='object'||Array.isArray(o))continue;
+    var keys=CLEAR.concat(HIDE);if(k==='TMX')keys.push('note');
+    for(var i=0;i<keys.length;i++){var v;try{v=o[keys[i]]}catch(e){continue}var t=txt(v).trim();if(t.length>=3&&t.length<=600&&!busyLike(t))out.push({o:o,k:keys[i],t:t,obj:typeof v==='object',keep:HIDE.indexOf(keys[i])>=0})}}return out}
+  function hide(el){try{el.style.display='none';el.setAttribute('data-dismissed','1')}catch(e){}}
+  function sweep(){
+    var fb=document.querySelectorAll('.suite-save-feedback');for(var i=0;i<fb.length;i++){var ft=(fb[i].textContent||'').trim();if(ft&&!busyLike(ft))hide(fb[i])}
+    var hs=holders();if(!hs.length)return;
+    var roots=document.querySelectorAll(SEL),els=[];
+    for(var r=0;r<roots.length;r++){var all=roots[r].querySelectorAll('.banner,.msg,.eng-msg,.pst-msg,.hrr-msg,.hr-employee-autofill-msg,.sub,p,div,span');
+      for(var j=0;j<all.length;j++){var e=all[j];if(e.children.length>4||e.getAttribute('data-dismissed')||e.offsetParent===null)continue;var et=(e.textContent||'').trim();if(et&&et.length<700)els.push({e:e,t:et})}}
+    hs.forEach(function(h){
+      var hit=null;
+      els.forEach(function(x){if(x.e.getAttribute('data-dismissed'))return;
+        var ok=x.t===h.t||(/banner|msg/.test(x.e.className||'')&&x.t.length<h.t.length+60&&x.t.indexOf(h.t)>=0);
+        if(ok&&(!hit||x.t.length<hit.t.length||hit.e.contains(x.e)))hit=x});
+      if(hit){hide(hit.e);if(!h.keep){try{h.o[h.k]=h.obj?null:''}catch(e){}}}
+    });
+  }
+  document.addEventListener('pointerdown',function(){try{sweep()}catch(e){}},true);
+})();
+</script>
+
 </body>
 </html>

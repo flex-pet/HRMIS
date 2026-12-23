@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzr",
+ "version": "Flex-HRMIS_221226zzzt",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,21 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzt": {
+   "title": "Result messages disappear on the next click",
+   "items": [
+    "Any result message (saved, imported, sent, or an error) disappears as soon as you click anywhere on the page, even on an empty spot, in the HR app and the portal.",
+    "\"Loading…\" and \"Importing…\" lines stay visible until the operation finishes."
+   ]
+  },
+  "Flex-HRMIS_221226zzzs": {
+   "title": "Full check: nothing loads silently",
+   "items": [
+    "Portal: a \"Loading…\" line now shows in the bell list, personal and job data, attendance and the monthly table, data-change requests, approved performance indicators, the leave day counter and the cover colleague list.",
+    "HR app: the surveys, greetings, custody, portal settings, backup and delegation screens, loading candidates, one candidate, the appraisal form, rosters, user management, the audit log, sign-in devices, the punch photo and password change now show a \"Loading/Working…\" box until they finish.",
+    "The mobile punch settings show \"Loading the settings…\" until they arrive."
+   ]
+  },
   "Flex-HRMIS_221226zzzr": {
    "title": "Every alert opens what it is about",
    "items": [

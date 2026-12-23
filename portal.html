@@ -2008,6 +2008,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var k = msgKind(text, kind);
     el.innerHTML = text ? '<div class="msg ' + k + '">' + biText(text) + '</div>' : '';
     if (!text) return;
+    el.setAttribute('data-msgbox', '1');
     msgPlace(el);
     if (k === 'ok' || k === 'err' || k === 'warn') { try { var r = el.getBoundingClientRect(); if (r.top < 0 || r.bottom > (window.innerHeight || 800)) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {} }
   }
@@ -2041,6 +2042,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     $('stepLogin').classList.toggle('hidden', step !== 'login');
     $('stepPin').classList.toggle('hidden', step !== 'pin');
   }
+    function ldFill(ids) { [].concat(ids).forEach(function (i) { var e = $(i); if (e && !String(e.innerHTML).trim()) e.innerHTML = loadingHtml(); }); }
     function loadingHtml() { return '<p class="small">' + biText('جاري التحميل... | Loading...') + '</p>'; }
   function errHtml(e) { return '<div class="msg err">' + biText(e.message) + '</div>'; }
 
@@ -3000,6 +3002,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     return iso < today;
   }
   function loadAttendance() {
+    ldFill(['fgL', 'monBox']);
     api('attendance').then(function (j) {
       var p = state.profile || {};
       $('fgL').innerHTML = fields([['نوع الجدول', 'Schedule type', p.ScheduleType]]);
@@ -3315,6 +3318,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     $('profCard').classList.remove('hidden');
     if (!force && (PF.form || Date.now() - PF.at < 30000)) { renderProf(); return; }
     PF.at = Date.now();
+    ldFill('profBox');
     api('requests').then(function (j) { PF.reqs = (j.rows || []).filter(function (r) { return r.Type === 'Profile'; }); renderProf(); })
       .catch(function (e) { if (!handleError(e)) $('profBox').innerHTML = errHtml(e); });
   }
@@ -3694,7 +3698,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
 
   var noteTimer = null;
   function startNotePolling() { stopNotePolling(); noteTimer = setInterval(function () { if (state.token && !document.hidden) loadNotes(); }, 90000); }
-  function stopNotePolling() { if (noteTimer) clearInterval(noteTimer); noteTimer = null; state.notes = []; state.unread = 0; state.notesSeen = undefined; renderNotes(); }
+  function stopNotePolling() { if (noteTimer) clearInterval(noteTimer); noteTimer = null; state.notes = []; state.unread = 0; state.notesSeen = undefined; state.notesLoaded = false; renderNotes(); }
 
   function noteTime(at) {
     var d = new Date(at); if (isNaN(d)) return String(at || '').slice(0, 10);
@@ -3716,7 +3720,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     state.notesAt = Date.now();
     return api('notes').then(function (j) {
       var before = state.notesSeen, newest = (j.rows && j.rows[0] && j.rows[0].At) || '';
-      state.notes = j.rows || []; state.unread = j.unread || 0; renderNotes();
+      state.notesLoaded = true; state.notes = j.rows || []; state.unread = j.unread || 0; renderNotes();
       if (before !== undefined && newest && newest > before && (j.rows || []).some(function (n) { return n.Kind === 'survey' && !n.Read; })) refreshSvBadge();
       checkGreetings();
       // a chime when a new unread notice arrives while the portal is open (not on the first load after sign-in)
@@ -3758,7 +3762,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   $('bellBtn').addEventListener('click', function (ev) {
     ev.stopPropagation();
     var p = $('notePanel');
-    if (p.classList.contains('hidden')) { placeNotePanel(); p.classList.remove('hidden'); loadNotes(); } else p.classList.add('hidden');
+    if (p.classList.contains('hidden')) { placeNotePanel(); p.classList.remove('hidden'); if (!state.notesLoaded) $('noteList').innerHTML = '<p class="small" style="padding:14px">' + loadingHtml().replace(/^<p class="small">|<\/p>$/g, '') + '</p>'; loadNotes(); } else p.classList.add('hidden');
   });
   document.addEventListener('click', function (ev) {
     if (!ev.target.closest('#notePanel') && !ev.target.closest('#bellWrap')) $('notePanel').classList.add('hidden');
@@ -4697,6 +4701,17 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   }, true);
 
 
+  /* a result message (saved, sent, error...) goes away on the next tap anywhere; loading lines stay until they finish */
+  document.addEventListener('pointerdown', function () {
+    var boxes = document.querySelectorAll('[data-msgbox="1"]');
+    for (var i = 0; i < boxes.length; i++) {
+      var b = boxes[i], m = b.firstElementChild;
+      if (!m || !/(^|\s)msg(\s|$)/.test(m.className) || /busy/.test(m.className)) continue;
+      if (/(…|\.\.\.)\s*$/.test(String(m.textContent || '').trim())) continue;
+      b.innerHTML = ''; b.removeAttribute('data-msgbox');
+    }
+  }, true);
+
   /* every notice opens the screen it is about (the ones above handle requests, comments, surveys, complaints and custody) */
   function noteGo(kind, ref, txt) {
     var isM = ref.charAt(0) === 'M';
@@ -4918,6 +4933,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function loadMe() {
     var forView = state.viewCode, pre = forView ? null : state.preMe;
     if (!forView) state.preMe = null;
+    if (!pre) ldFill(['fgP', 'fgE', 'fgO']);
     return (pre ? Promise.resolve(pre) : api('me')).then(function (j) {
       if (forView !== state.viewCode) return;   // switched to someone else meanwhile
       state.meAt = Date.now(); paintMe(j);
@@ -5086,6 +5102,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (pvTimer) clearTimeout(pvTimer);
     if (k !== 'Leave' || !f || !t || t < f || !state.token) { box.classList.add('hidden'); state.lvCount = null; return; }
     var key = sub + '|' + f + '|' + t, my = ++pvSeq;
+    box.innerHTML = biText('جاري حساب الأيام... | Counting the days...'); box.classList.remove('hidden');
     pvTimer = setTimeout(function () {
       api('leaveDays', { request: { subType: sub, from: f, to: t } }).then(function (j) {
         if (my !== pvSeq) return;
@@ -5104,6 +5121,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (cvTimer) clearTimeout(cvTimer);
     if (k !== 'Leave' || !f || !t || t < f || !state.token) { box.classList.add('hidden'); state.cover = null; return; }
     var my = ++cvSeq;
+    if (!state.cover) { box.classList.remove('hidden'); $('coverHint').textContent = L('جاري تحميل الزملاء...', 'Loading colleagues...'); }
     cvTimer = setTimeout(function () {
       api('coverList', { request: { from: f, to: t } }).then(function (j) {
         if (my !== cvSeq) return;
@@ -6146,9 +6164,9 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   /* the employee's own approved KPIs, shown above the job description */
   function kmPer(p) { var m = /^(\d{4})-(M(\d\d)|Q(\d)|Y)$/.exec(p || ''); if (!m) return ''; var mn = ['يناير|Jan', 'فبراير|Feb', 'مارس|Mar', 'أبريل|Apr', 'مايو|May', 'يونيو|Jun', 'يوليو|Jul', 'أغسطس|Aug', 'سبتمبر|Sep', 'أكتوبر|Oct', 'نوفمبر|Nov', 'ديسمبر|Dec']; if (m[3]) { var x = mn[+m[3] - 1].split('|'); return L(x[0], x[1]) + ' ' + m[1]; } return m[4] ? L('الربع ' + m[4] + ' ' + m[1], 'Q' + m[4] + ' ' + m[1]) : L('سنة ' + m[1], 'Year ' + m[1]); }
   function kmLoad() {
-    var b = $('kmBox'); if (!b) return; b.innerHTML = '';
+    var b = $('kmBox'); if (!b) return; b.innerHTML = loadingHtml();
     api('kpiMine').then(function (j) {
-      var rows = (j && j.rows) || []; if (!rows.length) return;
+      var rows = (j && j.rows) || []; if (!rows.length) { b.innerHTML = ''; return; }
       var tot = 0; rows.forEach(function (r) { tot += Number(r.Weight) || 0; });
       b.innerHTML = '<div class="jdhead"><div class="jdt">' + esc(L('مؤشرات أدائي المعتمدة', 'My approved performance indicators')) + '</div></div><div style="overflow-x:auto"><table class="kmt"><thead><tr><th>' + esc(L('م', 'No.')) + '</th><th>' + esc(L('المؤشر', 'Indicator')) + '</th><th>' + esc(L('الوزن', 'Weight')) + '</th><th>' + esc(L('المستهدف', 'Target')) + '</th><th>' + esc(L('المحقق', 'Actual')) + '</th></tr></thead><tbody>' +
         rows.map(function (r, i) {
