@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzv",
+ "version": "Flex-HRMIS_221226zzw",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzv",
-  "page": "Flex-HRMIS_221226zzv",
+  "code": "Flex-HRMIS_221226zzw",
+  "page": "Flex-HRMIS_221226zzw",
   "portal": "Flex-HRMIS_221226zi"
  },
  "guides": [
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzw",
+   "date": "2026-12-23",
+   "title": "القوالب بتتحمل تلقائي",
+   "items": [
+    "قوالب المستندات بتتحمل في الخلفية أول ما الصفحة تفتح وتتصل بالسيرفر، فمش محتاج تفتح شاشة المستندات وتستنى."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzv",
    "date": "2026-12-23",

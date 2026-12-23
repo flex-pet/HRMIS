@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzv",
+ "version": "Flex-HRMIS_221226zzw",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzw": {
+   "title": "Templates load automatically",
+   "items": [
+    "Document templates now load in the background as soon as the page opens and connects to the server, so you do not have to open the Documents screen and wait."
+   ]
+  },
   "Flex-HRMIS_221226zzv": {
    "title": "Files card wording in Settings",
    "items": [
