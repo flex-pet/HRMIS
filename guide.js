@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzz",
+ "version": "Flex-HRMIS_221226zzza",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzz",
-  "page": "Flex-HRMIS_221226zzz",
+  "code": "Flex-HRMIS_221226zzza",
+  "page": "Flex-HRMIS_221226zzza",
   "portal": "Flex-HRMIS_221226zi"
  },
  "guides": [
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzza",
+   "date": "2026-12-23",
+   "title": "اسم زرار التحديث في كارت الملفات",
+   "items": [
+    "زرار التحديث في كارت الملفات في الإعدادات بقى «تحديث البيانات من السيرفر»."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzz",
    "date": "2026-12-23",

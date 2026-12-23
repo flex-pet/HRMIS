@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzz",
+ "version": "Flex-HRMIS_221226zzza",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzza": {
+   "title": "Refresh button name in the Files card",
+   "items": [
+    "The refresh button in the Files card in Settings now reads \"Refresh data from the server\"."
+   ]
+  },
   "Flex-HRMIS_221226zzz": {
    "title": "Files card cleanup",
    "items": [
