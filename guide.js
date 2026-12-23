@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzq",
+ "version": "Flex-HRMIS_221226zzr",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzq",
-  "page": "Flex-HRMIS_221226zzq",
+  "code": "Flex-HRMIS_221226zzr",
+  "page": "Flex-HRMIS_221226zzr",
   "portal": "Flex-HRMIS_221226zi"
  },
  "guides": [
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzr",
+   "date": "2026-12-23",
+   "title": "زر حالة السيرفر",
+   "items": [
+    "لما يكون زر حالة السيرفر أحمر، الضغط عليه بيظهر رسالة بسبب الخطأ."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzq",
    "date": "2026-12-23",

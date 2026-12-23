@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzq",
+ "version": "Flex-HRMIS_221226zzr",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzr": {
+   "title": "Server status button",
+   "items": [
+    "When the server status button is red, pressing it shows a message with the reason for the error."
+   ]
+  },
   "Flex-HRMIS_221226zzq": {
    "title": "Opening the program on a new device",
    "items": [
