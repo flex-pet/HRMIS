@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzt",
+ "version": "Flex-HRMIS_221226zzu",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzu": {
+   "title": "Google Drive card in Settings",
+   "items": [
+    "When Workforce, Attendance, Performance and Payroll are on the server, the Google Drive card says they are on the server and that Drive is only for the other files (templates, CVs, employee files), instead of the \"On this computer\" message.",
+    "The sentence saying no Excel file is needed was removed from the server cards."
+   ]
+  },
   "Flex-HRMIS_221226zzt": {
    "title": "Probation result",
    "items": [
@@ -2869,7 +2876,7 @@ window.FLEX_GUIDE_EN={
     ],
     [
      "p",
-     "\"Performance file on the server\" card (at the top of the Performance screen): the Performance workbook (appraisals, KPIs, training) is moved once with the \"Move the Performance file to the server\" button, and from then on it is read from and saved to the server with no file on Drive. \"Download a copy of the Performance file\" downloads a full Excel copy. If the file was changed from another device after you loaded it, saving is refused and you load it again."
+     "\"Performance file on the server\" card (at the top of the Performance screen): the Performance workbook (appraisals, KPIs, training) is moved once with the \"Move the Performance file to the server\" button, and from then on it is read from and saved to the server. \"Download a copy of the Performance file\" downloads a full Excel copy. If the file was changed from another device after you loaded it, saving is refused and you load it again."
     ],
     [
      "p",
