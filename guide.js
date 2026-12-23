@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzr",
+ "version": "Flex-HRMIS_221226zzs",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzr",
-  "page": "Flex-HRMIS_221226zzr",
+  "code": "Flex-HRMIS_221226zzs",
+  "page": "Flex-HRMIS_221226zzs",
   "portal": "Flex-HRMIS_221226zi"
  },
  "guides": [
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzs",
+   "date": "2026-12-23",
+   "title": "صلاحيات بيانات السيرفر",
+   "items": [
+    "حسابات برنامج HR غير الأدمن بقت تقدر تفتح بيانات القوى العاملة والحضور والأداء والمرتبات من السيرفر حسب صلاحيتها على كل نظام (عرض أو تعديل)، بدل رسالة «للأدمن فقط»."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzr",
    "date": "2026-12-23",

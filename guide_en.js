@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzr",
+ "version": "Flex-HRMIS_221226zzs",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzs": {
+   "title": "Permissions on server data",
+   "items": [
+    "HR app accounts that are not admins can now open Workforce, Attendance, Performance and Payroll data from the server according to their right on each system (view or change), instead of the \"Admin only\" message."
+   ]
+  },
   "Flex-HRMIS_221226zzr": {
    "title": "Server status button",
    "items": [
