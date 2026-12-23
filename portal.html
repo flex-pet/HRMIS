@@ -3577,16 +3577,36 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     box.innerHTML = h + '</div>';
   }
 
-  function loadPerf() {
-    api('performance').then(function (j) {
-      if (!j.row) { $('perfBox').innerHTML = '<p class="small">' + biText('مفيش بيانات أداء مسجّلة ليك لسه. | No performance data recorded for you yet.') + '</p>'; return; }
-      var r = j.row;
-      var pushed = r.PushedAt ? '<p class="small" style="margin:0 0 8px">' + biText('آخر تحديث للبيانات دي: ' + r.PushedAt + ' | Data last updated: ' + r.PushedAt) + '</p>' : '<p class="small" style="margin:0 0 8px">' + biText('تاريخ آخر تحديث غير مسجّل، هيظهر بعد التحديث الجاي. | Last-update date not recorded yet; it will show after the next update.') + '</p>';
-      $('perfBox').innerHTML = pushed + '<div class="fg">' + fields([
-        ['فحص إعداد الأهداف', 'Goal-setting check', r.GoalCheck], ['مؤشرات مختارة', 'Selected KPIs', r.KPIs], ['مجالات النتائج', 'Key result areas', r.KRAs],
-        ['الدرجة النهائية', 'Final score', r.FinalScore], ['التقدير', 'Rating', r.Rating], ['النتيجة', 'Outcome', r.Outcome], ['حالة الاعتماد', 'Approval status', r.ApprovalStatus],
-        ['احتياجات تدريب من المؤشرات', 'KPI training needs', r.TrainingNeedsKPI], ['فجوات الكفاءات', 'Competency gaps', r.CompetencyGaps],
-        ['احتياجات التدريب (الكل / المفتوح)', 'Training needs (all / open)', (r.TrainingAll || '0') + ' / ' + (r.TrainingOpen || '0')]]) + '</div>';
+  var PERFY = null;
+  function perfTrainHtml(list) {
+    if (!list || !list.length) return '';
+    var st = { Planned: ['مخطط', 'Planned'], Done: ['تم', 'Done'], Cancelled: ['ملغي', 'Cancelled'] };
+    return '<h4 style="margin:14px 0 6px">' + biText('التدريب | Training') + '</h4><div style="overflow-x:auto"><table><thead><tr><th>' + biText('البرنامج | Program') + '</th><th>' + biText('من | From') + '</th><th>' + biText('إلى | To') + '</th><th>' + biText('الحالة | Status') + '</th><th>' + biText('الحضور | Attended') + '</th><th>' + biText('الدرجة | Score') + '</th></tr></thead><tbody>' +
+      list.map(function (t) { var s = st[t.Status] || [t.Status, t.Status]; return '<tr><td>' + esc(L(t.NameAr || t.NameEn, t.NameEn || t.NameAr)) + '</td><td>' + esc(t.Start) + '</td><td>' + esc(t.End) + '</td><td>' + esc(L(s[0], s[1])) + '</td><td>' + (t.Attended === 'yes' ? L('حضر', 'Yes') : t.Attended === 'no' ? L('لم يحضر', 'No') : '—') + '</td><td>' + (t.Score === '' ? '—' : esc(String(t.Score))) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+  }
+  function loadPerf(year) {
+    api('performance', year ? { request: { year: year } } : undefined).then(function (j) {
+      PERFY = j.years || [];
+      var trH = perfTrainHtml(j.training);
+      if (!j.row) { $('perfBox').innerHTML = '<p class="small">' + biText('نتيجة تقييم الأداء بتظهر هنا بعد ما HR يعتمدها. | Your appraisal result appears here once HR approves it.') + '</p>' + trH; return; }
+      var r = j.row, f1 = function (x) { return x == null ? '—' : (Math.round(x * 1000) / 10) + '%'; }, sc = function (x) { return x == null ? '—' : String(Math.round(x * 100) / 100); };
+      var h = '';
+      if (PERFY.length > 1) h += '<p style="margin:0 0 10px"><select id="perfYear">' + PERFY.map(function (y) { return '<option value="' + y + '"' + (y === r.year ? ' selected' : '') + '>' + y + '</option>'; }).join('') + '</select></p>';
+      h += '<div class="fg">' + fields([
+        ['السنة', 'Year', r.year], ['الدرجة النهائية', 'Final score', f1(r.final)], ['التقدير', 'Rating', r.rating],
+        ['درجة المؤشرات', 'KPI score', f1(r.kpiScore) + (r.kpiPct != null ? ' (' + Math.round(r.kpiPct * 100) + '%)' : '')],
+        ['درجة الكفاءات', 'Competency score', f1(r.compScore) + (r.kpiPct != null ? ' (' + Math.round((1 - r.kpiPct) * 100) + '%)' : '')],
+        ['تاريخ الاعتماد', 'Approved on', String(r.approvedAt || '').slice(0, 10)]]) + '</div>';
+      if (r.kpis && r.kpis.length) {
+        h += '<h4 style="margin:14px 0 6px">' + biText('المؤشرات | KPIs') + '</h4><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>' + biText('المؤشر | KPI') + '</th><th>' + biText('الوزن | Weight') + '</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>' + biText('السنوي | Annual') + '</th></tr></thead><tbody>' +
+          r.kpis.map(function (k) { return '<tr><td>' + esc(L(k.NameAr || k.NameEn, k.NameEn || k.NameAr)) + '</td><td>' + (k.Weight || 0) + '%</td>' + [0, 1, 2, 3].map(function (i) { var c = k.q && k.q[i]; return '<td>' + (c && c[2] != null ? f1(c[2]) : '—') + '</td>'; }).join('') + '<td><b>' + f1(k.annual) + '</b></td></tr>'; }).join('') + '</tbody></table></div>';
+      }
+      if (r.comps && r.comps.length) {
+        h += '<h4 style="margin:14px 0 6px">' + biText('الكفاءات | Competencies') + '</h4><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>' + biText('الكفاءة | Competency') + '</th><th>' + biText('التقييم | Rating') + '</th><th>' + biText('خطة التطوير | Development') + '</th></tr></thead><tbody>' +
+          r.comps.map(function (c) { return '<tr><td>' + esc(L(c.NameAr || c.NameEn, c.NameEn || c.NameAr)) + '</td><td>' + (c.Rating == null ? '—' : c.Rating) + (c.Gap ? ' ⚠' : '') + '</td><td>' + (c.Gap ? esc(c.DevAction || '') : '') + '</td></tr>'; }).join('') + '</tbody></table></div>';
+      }
+      $('perfBox').innerHTML = h + trH;
+      var sel = $('perfYear'); if (sel) sel.onchange = function () { loadPerf(Number(sel.value)); };
     }).catch(function (e) { if (!handleError(e)) $('perfBox').innerHTML = errHtml(e); });
   }
 

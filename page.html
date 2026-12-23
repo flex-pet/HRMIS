@@ -2725,7 +2725,7 @@ document.addEventListener('change',function(ev){var t=ev.target;if(!t||!t.id&&!(
     else if(t.value!=='*'&&t.checked&&all)all.checked=false;
     if(all&&!document.querySelector('#hra_depts input:checked'))all.checked=true}});
 var HRS={busy:false,log:[],done:false};
-var HRS_ORDER=['Employees','LeaveTypes','Absences','Leaves','Performance','WorkExperience','Manpower','Payroll','MonthlyAttendance','DailyAttendance','Shifts','Holidays','WorkRules'];
+var HRS_ORDER=['Employees','LeaveTypes','Absences','Leaves','WorkExperience','Manpower','Payroll','MonthlyAttendance','DailyAttendance','Shifts','Holidays','WorkRules'];
 var HRS_CRED=['CodeHash','CodeSalt','PinHash','PinSalt','FailedAttempts','LockedUntil','ResetPin','CodeIssuedAt'];
 var HRS_MONTHS={Payroll:'Month',MonthlyAttendance:'Month',DailyAttendance:'Day'};
 /* AUTO PUSH: the portal data is sent by the page itself shortly after the data changes (and every 30 minutes as a backstop), no button needed */
@@ -2753,7 +2753,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_221226zzzzl';
+var HRA_CODE_EXPECTED='Flex-HRMIS_221226zzzzn';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -20370,7 +20370,7 @@ async function hraSync(auto){
       if(!aoa){continue}
       var headers=aoa[0],rows=aoa.slice(1);
       if(name==='Employees'){var keep=[];headers.forEach(function(h,ix){if(HRS_CRED.indexOf(h)<0)keep.push(ix)});headers=keep.map(function(ix){return headers[ix]});rows=rows.map(function(r){return keep.map(function(ix){return r[ix]})})}
-      if(!rows.length){var nn=pack.__notes||{},why={Payroll:nn.pay,Manpower:nn.mp,DailyAttendance:nn.day,MonthlyAttendance:nn.matt,Absences:nn.att?'':'Attendance file not loaded',Leaves:nn.att?'':'Attendance file not loaded',Performance:nn.perf?'':'Performance file not loaded'}[name]||'';
+      if(!rows.length){var nn=pack.__notes||{},why={Payroll:nn.pay,Manpower:nn.mp,DailyAttendance:nn.day,MonthlyAttendance:nn.matt,Absences:nn.att?'':'Attendance file not loaded',Leaves:nn.att?'':'Attendance file not loaded'}[name]||'';
         say(name+': '+L('فاضي في الحزمة، لم يُغيَّر.','empty in the pack, left unchanged.')+(why?' ('+why+')':''),'warn');continue}
       try{
       var months=[];
@@ -21554,9 +21554,6 @@ function exportPortalPack(capture){
     Object.keys(A.empAbs||{}).forEach(function(c){if(!codes[c])return;(A.empAbs[c]||[]).forEach(function(x){var i=+x[0];absRows.push([c,Math.floor(i/12)+'-'+('0'+(i%12+1)).slice(-2),x[1]])})});
     (A.leaveList||[]).forEach(function(x){var c=String(x[0]);if(!codes[c])return;var f=Number(x[4]),t=Number(x[5]);lvRows.push([c,x[3]||'',day(f),day(t),(isFinite(f)&&isFinite(t)&&t>=f)?Math.floor(t)-Math.floor(f)+1:''])});
   }
-  if(P&&P.ap&&P.ap.rows){
-    Object.keys(P.ap.rows).forEach(function(c){if(!codes[c])return;var r=P.ap.rows[c],tn=(P.tn&&P.tn.byEmp&&P.tn.byEmp[c])||{n:0,open:0};perfRows.push([c,r[1],r[2],r[3],r[4],r[5],r[6],r[7],r[8],r[9],tn.n,tn.open,pushStamp].map(function(v){return v==null?'':v}))});
-  }
   var TAR={'Annual Leave':'إجازة اعتيادية','Casual Leave':'إجازة عارضة','Sick Leave':'إجازة مرضية','Unpaid Leave':'إجازة بدون مرتب','Compensatory Day Off':'يوم راحة تعويضي','Mission':'مأمورية','Permission':'إذن','Maternity Leave':'إجازة وضع','Paternity Leave':'إجازة أبوة','Hajj Leave':'إجازة حج','Bereavement Leave':'إجازة وفاة','Training':'تدريب'};
   var ltSrc=(typeof TMX!=='undefined'&&TMX.wb&&Array.isArray(TMX.wb.leaveTable))?TMX.wb.leaveTable.filter(function(r){return r&&String(r[0]==null?'':r[0]).trim()}):[];
   var ltFromFile=ltSrc.length>0;
@@ -21622,7 +21619,6 @@ function exportPortalPack(capture){
   addSheet('Employees',[H].concat(empRows));
   addSheet('Absences',[['EmpCode','Month','Days']].concat(absRows));
   addSheet('Leaves',[['EmpCode','Type','From','To','Days']].concat(lvRows));
-  addSheet('Performance',[['EmpCode','GoalCheck','KPIs','KRAs','FinalScore','Rating','Outcome','ApprovalStatus','TrainingNeedsKPI','CompetencyGaps','TrainingAll','TrainingOpen','PushedAt']].concat(perfRows));
   addSheet('LeaveTypes',[['Type','NameAr','Kind','DeductsAnnual','YearlyLimit']].concat(typeRows));
   addSheet('Payroll',[['EmpCode','Month','DaysWorked','PaymentMode','SalaryMonth','Conveyance','HRA','Uniform','Meal','Overtime','OtherAdditions','TargetNet','Gross','EmpSI','IncomeTax','SSC','NetSalary','Medical','OtherDeductions','SalaryPayable','AdvanceMonth','AdvanceSick','ProfitDeduction','NetAdvance','TotalPaid','InsuredWage','EmployerSI','BasicSalary','Allowances','Deductions']].concat(payRows));
   addSheet('MonthlyAttendance',[['EmpCode','PeriodFrom','PeriodTo','Month','Days','Attended','Absent','Rest','Holiday','Annual','Casual','Sick','OtherPaid','UnpaidLeave','Mission','LateDays','EarlyDays','MissingPunch','UnpaidDays','OTHours']].concat(mAttRows));
@@ -21656,9 +21652,8 @@ function exportPortalPack(capture){
     ['Generated at',new Date().toLocaleString()],
     ['Employees (active + probation)',empRows.length],
     ['Managers not resolved (left blank, requests go to HR)',unresolved],
-    ['Absence rows',absRows.length],['Leave / mission rows',lvRows.length],['Performance rows',perfRows.length],
+    ['Absence rows',absRows.length],['Leave / mission rows',lvRows.length],
     ['Attendance file loaded',A?'Yes':'No - Absences, Leaves and ScheduleType are empty'],
-    ['Performance file loaded',(P&&P.ap&&P.ap.rows)?'Yes':'No - Performance is empty'],
     ['LeaveEntitlement',lbN?'From the Leave Balance sheet of the attendance workbook ('+lbN+' employees, balance up to '+(lbAsOf||'?')+'); 21 for the others':'21 for everyone: load the attendance workbook (Leave Balance sheet) to send the real entitlement and balance'],
     ['CompBalance',Object.keys(cmpMap).length?Object.keys(cmpMap).length+' employees, calculated up to '+(cmpAsOf||'?')+' ('+((typeof CMPV!=='undefined'&&CMPV.res)?'Compensatory Leave page of this session':'Compensatory Leave sheet of the attendance workbook')+')':'Empty - calculate the Compensatory Leave page or load the attendance workbook. Compensatory day-off requests are refused without a balance.'],
     ['LeaveTypes',(ltFromFile?'From the Time Management Settings leave table':'Default list (Time Management file not loaded)')+'. Kind = Leave / Mission / Permission. DeductsAnnual = Yes for Annual and Casual; review it.'],
@@ -21684,7 +21679,6 @@ function exportPortalPack(capture){
   if(!mAttRows.length)summary+='\n'+L('تنبيه: الحضور الشهري لم يُصدَّر (','Note: monthly attendance not exported (')+mAttNote+').';
   if(empRows.length&&(!haveAddr||!haveSin))summary+='\n'+L('تنبيه: العنوان أو الرقم التأميني فاضي لكل الموظفين. أعد تحميل ملف القوى العاملة في البرنامج ثم صدّر تاني.','Note: Address or Social insurance no. is empty for everyone. Reload the Workforce file in the app, then export again.');
   if(!A)summary+='\n'+L('تنبيه: ملف الحضور غير محمّل، فالغياب والإجازات وجدول العمل فاضية.','Note: the Attendance file is not loaded, so absences, leaves and schedule are empty.');
-  if(!(P&&P.ap&&P.ap.rows))summary+='\n'+L('تنبيه: ملف الأداء غير محمّل، فورقة الأداء فاضية.','Note: the Performance file is not loaded, so the Performance sheet is empty.');
   function finish(extra){alert(summary+(extra?'\n'+extra:''))}
   if(typeof JSZip==='undefined'||typeof empPhotoGetAll!=='function'){finish(L('الصور: لم يتم التصدير (المكتبة غير متاحة).','Photos: not exported (library unavailable).'));return}
   empPhotoGetAll().then(function(recs){

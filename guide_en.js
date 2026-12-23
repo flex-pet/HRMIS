@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzzl",
+ "version": "Flex-HRMIS_221226zzzzn",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,23 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzzn": {
+   "title": "Portal vs page review + employee training",
+   "items": [
+    "I reviewed all portal data (employees, attendance, leaves, payroll, work experience, workforce, KPIs, performance): all of it is built from the new server system. The only exception was the Performance tab, which is now fixed.",
+    "The portal Performance tab now has a Training table: the programs the employee is enrolled in with dates, status, attendance and score.",
+    "Removed the \"Performance file loaded\" line from the portal push summary."
+   ]
+  },
+  "Flex-HRMIS_221226zzzzm": {
+   "title": "The portal Performance tab now uses the new system",
+   "items": [
+    "The employee Performance tab used to read an old sheet filled from the Performance file that was removed; it is now calculated from the new performance system on the server.",
+    "It shows the final score, rating, KPI and competency scores, each KPI quarter and year result, and the competency ratings with development actions.",
+    "The result appears to the employee only after HR approves the appraisal; if several years are approved the employee picks the year.",
+    "The Performance sheet was removed from \"Push portal data to the sheet\" because it is no longer used."
+   ]
+  },
   "Flex-HRMIS_221226zzzzl": {
    "title": "Leave balance tile colours in dark mode",
    "items": [
