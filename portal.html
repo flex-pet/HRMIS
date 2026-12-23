@@ -6334,6 +6334,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     h += '<div><h4>' + bi('الإجمالي', 'TOTAL') + '</h4><table class="ps-tbl">' +
       prow('الصافي المستحق الصرف', 'Salary payable', r.SalaryPayable) + prow('صافي السلفة', 'Net advance', r.NetAdvance) + ptotal('إجمالي المصروف', 'TOTAL PAID', r.TotalPaid) + '</table></div></div>';
     if (r.LoanInst > 0 || r.LoanLeft > 0) h += '<div><h4>' + bi('السلف', 'LOAN') + '</h4><table class="ps-tbl">' + prow('قسط السلفة هذا الشهر (مخصوم ضمن الاستقطاعات)', 'Loan instalment of the month (included in the deductions)', r.LoanInst) + prow('المتبقي من السلفة بعد هذا الشهر', 'Loan balance after this month', r.LoanLeft) + '</table></div>';
+    if (r.XdedInst > 0) h += '<div><h4>' + bi('استقطاعات أخرى', 'OTHER DEDUCTIONS') + '</h4><table class="ps-tbl">' + prow('قسط الاستقطاعات الأخرى لهذا الشهر (مخصوم ضمن الاستقطاعات، وقد يقل لو تجاوز الحد القانوني)', 'Other deductions instalment of the month (included in the deductions; may be lower if it exceeds the legal cap)', r.XdedInst) + prow('المتبقي بعد هذا الشهر', 'Balance after this month', r.XdedLeft) + '</table></div>';
     h += '<table class="ps-tbl" style="margin-top:8px">' + prow('للعلم (صاحب العمل): الأجر التأميني', 'For information (employer): insured wage', r.InsuredWage) +
          prow('للعلم (صاحب العمل): تأمين صاحب العمل', 'For information (employer): employer insurance', r.EmployerSI) + '</table>';
     return h + '</div>';
@@ -6413,13 +6414,27 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     LN.busy = true; $('lnSend').disabled = true;
     api('loanRequest', { request: { amount: a, installments: n, reason: why } }).then(function () { LN.busy = false; LN.d = null; loadLoan(); }).catch(function (e) { LN.busy = false; $('lnSend').disabled = false; if (!handleError(e)) msg(m, e.message, 'err'); });
   }
+  /* the employee's own "other deductions" items: free name and details, with the instalments and what is left */
+  function xdedHtml(list) {
+    if (!list || !list.length) return '';
+    var h = '<h4 style="margin-top:16px">' + bi('استقطاعات أخرى', 'OTHER DEDUCTIONS') + '</h4>';
+    list.forEach(function (x) {
+      var closed = x.Status === 'Closed';
+      h += '<div class="card" style="margin:8px 0;padding:10px 12px' + (closed ? ';opacity:.6' : '') + '"><div><b>' + esc(x.Title) + '</b>' + (closed ? ' · ' + bi('مقفول', 'Closed') : '') + '</div>' +
+        (x.Detail ? '<div class="small" style="margin:4px 0">' + esc(x.Detail) + '</div>' : '') +
+        '<table class="ps-tbl">' + prow('الإجمالي', 'Total', x.Total) + '<tr><td class="ps-l">' + bi('عدد الأقساط', 'Instalments') + '</td><td class="ps-v">' + esc(String(x.Installments)) + '</td></tr><tr><td class="ps-l">' + bi('من شهر', 'From month') + '</td><td class="ps-v">' + esc(x.FromMonth) + '</td></tr>' +
+        prow('تم خصمه حتى الآن', 'Deducted so far', x.Paid) + prow('المتبقي', 'Left', x.Left) + '</table></div>';
+    });
+    return h;
+  }
+
   function loadSalary() {
     $('salaryWrap').innerHTML = loadingHtml();
     api('salary').then(function (j) {
       state.pay = j.rows;
       if (!j.rows.length) { $('salaryWrap').innerHTML = '<p class="small">' + biText('مفيش مرتبات مسجلة لسه. | No payslips recorded yet.') + '</p>'; return; }
       $('salaryWrap').innerHTML = '<label for="salMonth">' + bi('الشهر', 'Month') + '</label><select id="salMonth">' +
-        j.rows.map(function (r, i) { return '<option value="' + i + '">' + esc(r.Month + '  —  ' + monthName(r.Month)) + '</option>'; }).join('') + '</select><div id="salOut"></div>';
+        j.rows.map(function (r, i) { return '<option value="' + i + '">' + esc(r.Month + '  —  ' + monthName(r.Month)) + '</option>'; }).join('') + '</select><div id="salOut"></div><div id="xdedOut">' + xdedHtml(j.xded || []) + '</div>';
       $('salMonth').addEventListener('change', function () { renderSalary(+$('salMonth').value); });
       renderSalary(0);
     }).catch(function (e) {

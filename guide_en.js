@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzv",
+ "version": "Flex-HRMIS_221226zzzw",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,15 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzw": {
+   "title": "New screen: Other deductions",
+   "items": [
+    "The Payroll tab has an \"Other deductions\" screen: record any item with a free name and details, in one go or in monthly instalments.",
+    "The payroll engine deducts them automatically after loans, alimony and debts, within the same wage deduction cap; anything above the cap is cut, not carried forward.",
+    "They appear on the payslip and in the export file in the \"Other Items Deductions\" column.",
+    "In the portal the employee sees their items, instalments and balance in the salary tab, plus an Other deductions line on the payslip."
+   ]
+  },
   "Flex-HRMIS_221226zzzv": {
    "title": "Candidates loading: one message instead of two",
    "items": [
