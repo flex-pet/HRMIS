@@ -2748,7 +2748,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_221226zzzw';
+var HRA_CODE_EXPECTED='Flex-HRMIS_221226zzzx';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -24325,11 +24325,14 @@ html[data-theme="dark"] .pd-hello>.hh-wxbox,html[data-theme="dark"] .home-hello>
 /* any call to the service that takes longer than a moment and has no loading box of its own gets one automatically (background polling and saves are left out) */
 (function(){
   var BG=/^(hrInbox|appMe|taskList|rosterEffective|deviceLogin|enrollDevice|login|appLogin|appLogout|logout|syncSheet|impersonate|mpunchMark|fs[A-Za-z]*|wfState[A-Za-z]*|tmState[A-Za-z]*|pmsState[A-Za-z]*|payState[A-Za-z]*|alertsGet|alertsRun|profApplied|expApplied|pageRolesList)$/;
-  function shown(){var b=document.getElementById('busy');if(b&&b.style.display==='flex')return true;var l=document.querySelectorAll('#main .ld-pulse,#dlgB .ld-pulse');for(var i=0;i<l.length;i++)if(l[i].offsetParent!==null)return true;return false}
+  function line(){var l=document.querySelectorAll('.ld-pulse');for(var i=0;i<l.length;i++){if(l[i].closest&&l[i].closest('#busy'))continue;if(l[i].getClientRects().length)return true}return false}
+  function shown(){var b=document.getElementById('busy');if(b&&b.style.display==='flex')return true;return line()}
   function guard(action){
     if(BG.test(String(action)))return function(){};
-    var mine='',t=setTimeout(function(){try{if(shown())return;mine=L('جاري التنفيذ…','Working…');busy(mine)}catch(e){mine=''}},1200);
-    return function(){clearTimeout(t);try{if(mine){var m=document.getElementById('busyMsg');if(m&&m.textContent===mine&&shown())busy(null)}}catch(e){}mine=''};
+    var mine='',iv=0,t=setTimeout(function(){try{if(shown())return;mine=L('جاري التنفيذ…','Working…');busy(mine);
+      /* if a screen shows its own loading line while this box is up, the box steps aside so the two never sit on top of each other */
+      iv=setInterval(function(){try{if(!mine){clearInterval(iv);return}var m=document.getElementById('busyMsg');if(!m||m.textContent!==mine){clearInterval(iv);mine='';return}if(line()){busy(null);mine='';clearInterval(iv)}}catch(e){}},200)}catch(e){mine=''}},1200);
+    return function(){clearTimeout(t);clearInterval(iv);try{if(mine){var m=document.getElementById('busyMsg');if(m&&m.textContent===mine&&shown())busy(null)}}catch(e){}mine=''};
   }
   if(typeof hraCallRaw==='function'){var _h=hraCallRaw;hraCallRaw=async function(a){var g=guard(a);try{return await _h.apply(this,arguments)}finally{g()}}}
   if(typeof appApi==='function'){var _a=appApi;appApi=async function(a){var g=guard(a);try{return await _a.apply(this,arguments)}finally{g()}}}

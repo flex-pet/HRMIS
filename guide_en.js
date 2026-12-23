@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzw",
+ "version": "Flex-HRMIS_221226zzzx",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzx": {
+   "title": "The \"Working…\" box no longer sits on a loading line",
+   "items": [
+    "If a screen shows its own \"Loading data …\" line after the automatic \"Working…\" box appeared, the box steps aside by itself and only the line stays.",
+    "The check now covers any visible loading line on the whole page, not only the main content."
+   ]
+  },
   "Flex-HRMIS_221226zzzw": {
    "title": "New screen: Other deductions",
    "items": [

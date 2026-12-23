@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzzw",
+ "version": "Flex-HRMIS_221226zzzx",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzzw",
-  "page": "Flex-HRMIS_221226zzzw",
+  "code": "Flex-HRMIS_221226zzzx",
+  "page": "Flex-HRMIS_221226zzzx",
   "portal": "Flex-HRMIS_221226zv"
  },
  "guides": [
@@ -3489,6 +3489,15 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzzx",
+   "date": "2026-12-23",
+   "title": "صندوق «جاري التنفيذ…» مبقاش يركب فوق سطر التحميل",
+   "items": [
+    "لو شاشة ظهر فيها سطر «جاري تحميل البيانات …» بعد ما صندوق «جاري التنفيذ…» التلقائي ظهر، الصندوق بيختفي لوحده والسطر بس هو اللي يفضل.",
+    "الفحص بقى بيشمل أي سطر تحميل ظاهر في الصفحة كلها، مش بس المحتوى الرئيسي."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzzw",
    "date": "2026-12-23",
