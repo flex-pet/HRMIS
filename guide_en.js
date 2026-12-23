@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzzb",
+ "version": "Flex-HRMIS_221226zzzzc",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzzc": {
+   "title": "Status badge colours in dark mode",
+   "items": [
+    "The loaded template name badges on the documents screen (and any green, amber or red status badge) had a very light background in dark mode; they now use a dark background with clear coloured text."
+   ]
+  },
   "Flex-HRMIS_221226zzzzb": {
    "title": "Green messages are visible in dark mode",
    "items": [

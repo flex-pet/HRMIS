@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzzzb",
+ "version": "Flex-HRMIS_221226zzzzc",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzzzb",
-  "page": "Flex-HRMIS_221226zzzzb",
+  "code": "Flex-HRMIS_221226zzzzc",
+  "page": "Flex-HRMIS_221226zzzzc",
   "portal": "Flex-HRMIS_221226zv"
  },
  "guides": [
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzzzc",
+   "date": "2026-12-23",
+   "title": "ألوان شارات الحالة في الوضع الغامق",
+   "items": [
+    "شارات اسم القالب المتحمّل في شاشة المستندات (وأي شارة حالة خضراء أو صفراء أو حمراء) كانت بخلفية فاتحة جدًا في الوضع الغامق، وبقت بخلفية غامقة وخط ملوّن واضح."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzzzb",
    "date": "2026-12-23",

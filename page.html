@@ -1253,6 +1253,9 @@ html.nav-top #side .nav-group.grp-active>.nav-group-toggle{border:1px solid rgba
 [data-theme="dark"] [style*="background: #e8f5e9;" i]{background:var(--okBg)!important}
 [data-theme="dark"] [style$="background:#e8f5e9" i]{background:var(--okBg)!important}
 [data-theme="dark"] .banner.ok,[data-theme="dark"] .banner.ok *{color:var(--ok)!important}
+[data-theme="dark"] .pill.st-ok,[data-theme="dark"] .st-ok,[data-theme="dark"] .chip.ok{background:var(--okBg)!important;color:var(--ok)!important}
+[data-theme="dark"] .pill.st-warn,[data-theme="dark"] .st-warn,[data-theme="dark"] .chip.warn{background:var(--warnBg)!important;color:var(--warn)!important}
+[data-theme="dark"] .pill.st-crit,[data-theme="dark"] .st-crit,[data-theme="dark"] .chip.crit{background:var(--critBg)!important;color:var(--crit)!important}
 [data-theme="dark"] [style*="color:#1b5e20" i],[data-theme="dark"] [style*="color: #1b5e20" i]{color:var(--ok)!important}
 [data-theme="dark"] [style*="background:#fdecea;" i]{background:var(--critBg)!important}
 [data-theme="dark"] [style*="background: #fdecea;" i]{background:var(--critBg)!important}
@@ -2750,7 +2753,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_221226zzzzb';
+var HRA_CODE_EXPECTED='Flex-HRMIS_221226zzzzc';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
