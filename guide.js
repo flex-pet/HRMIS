@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzzzq",
+ "version": "Flex-HRMIS_221226zzzzr",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzzzq",
-  "page": "Flex-HRMIS_221226zzzzq",
+  "code": "Flex-HRMIS_221226zzzzr",
+  "page": "Flex-HRMIS_221226zzzzr",
   "portal": "Flex-HRMIS_221226zzg"
  },
  "guides": [
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzzzr",
+   "date": "2026-12-24",
+   "title": "مزامنة المرتبات للمحليين فقط",
+   "items": [
+    "زرار «مزامنة من القوى العاملة» في المرتبات بقى بيشتغل مع الموظفين المحليين (Local) بس: إضافة الجدد، حساب أيام التعيين، وحساب المستقيلين. الوافدين (Expat) بيتسابوا."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzzzq",
    "date": "2026-12-24",

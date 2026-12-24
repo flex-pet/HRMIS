@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzzq",
+ "version": "Flex-HRMIS_221226zzzzr",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzzr": {
+   "title": "Payroll sync for local staff only",
+   "items": [
+    "The Sync from workforce button in payroll now works only with Local employees: adding new ones, hire-date days and leavers. Expat employees are skipped."
+   ]
+  },
   "Flex-HRMIS_221226zzzzq": {
    "title": "Payroll: sync from workforce and delete protection",
    "items": [
