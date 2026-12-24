@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzzo",
+ "version": "Flex-HRMIS_221226zzzzq",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,24 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzzq": {
+   "title": "Payroll: sync from workforce and delete protection",
+   "items": [
+    "Payroll engine: the employee list always opens empty, with no first employee selected.",
+    "New Sync from workforce button adds employees registered in the workforce who are not in payroll yet, and works out their days from the hire date to the 25th of the pay period (26th to 25th).",
+    "The same button works out leavers up to their last working day (the service end date in the workforce) and keeps that date on the employee.",
+    "Each employee in the list carries a warning: No salary until you enter their pay items, or Resigned - last working day.",
+    "If you edit Days worked by hand for an employee, Sync leaves it as it is.",
+    "Delete employee and Delete all manually added (NEW-): an employee who was paid in a past month cannot be deleted, only edited."
+   ]
+  },
+  "Flex-HRMIS_221226zzzzp": {
+   "title": "Delete an employee from payroll",
+   "items": [
+    "On the payroll engine screen (Employee and monthly inputs) the Delete employee button removes the selected employee after a confirmation.",
+    "The Delete all manually added (NEW-) button removes every employee added with Add employee that still has a NEW- code. Employees imported from the payroll file are not removed by it."
+   ]
+  },
   "Flex-HRMIS_221226zzzzo": {
    "title": "One loading line in Job description",
    "items": [
