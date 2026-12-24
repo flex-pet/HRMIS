@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzzs",
+ "version": "Flex-HRMIS_221226zzzzt",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,15 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzzt": {
+   "title": "Payroll: employee type filter (Local / Expat)",
+   "items": [
+    "The payroll engine screen has a new Employee type filter beside the plant filter: Local, Expat or All. The default is Local.",
+    "The choice applies to everything on the screen: the cards, the calculation, the employee list, the payroll register export and the sync button. The type comes from the Classification in the workforce.",
+    "Sync from workforce adds and calculates only the chosen type. Keeping expats apart relies on their Classification in the workforce being Expat.",
+    "Changing the plant or type filter no longer selects the first employee automatically."
+   ]
+  },
   "Flex-HRMIS_221226zzzzs": {
    "title": "Sync removes expats added by mistake",
    "items": [
