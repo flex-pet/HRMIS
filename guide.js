@@ -1,10 +1,10 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_221226zzzzr",
+ "version": "Flex-HRMIS_221226zzzzs",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_221226zzzzr",
-  "page": "Flex-HRMIS_221226zzzzr",
+  "code": "Flex-HRMIS_221226zzzzs",
+  "page": "Flex-HRMIS_221226zzzzs",
   "portal": "Flex-HRMIS_221226zzg"
  },
  "guides": [
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_221226zzzzs",
+   "date": "2026-12-24",
+   "title": "المزامنة بتشيل الوافدين اللي اتضافوا بالغلط",
+   "items": [
+    "زرار «مزامنة من القوى العاملة» في المرتبات بقى بيشيل الموظفين الوافدين (Expat) اللي اتضافوا قبل كده من غير راتب ومن غير ما يتحسب لهم راتب في شهر سابق، وبيعرض عددهم في رسالة المزامنة."
+   ]
+  },
   {
    "v": "Flex-HRMIS_221226zzzzr",
    "date": "2026-12-24",

@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzzr",
+ "version": "Flex-HRMIS_221226zzzzs",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_221226zzzzs": {
+   "title": "Sync removes expats added by mistake",
+   "items": [
+    "The Sync from workforce button in payroll now removes Expat employees that were added earlier with no pay data and never paid in a past month, and shows how many in the sync message."
+   ]
+  },
   "Flex-HRMIS_221226zzzzr": {
    "title": "Payroll sync for local staff only",
    "items": [

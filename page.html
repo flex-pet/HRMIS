@@ -2753,7 +2753,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_221226zzzzr';
+var HRA_CODE_EXPECTED='Flex-HRMIS_221226zzzzs';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -18521,10 +18521,12 @@ function payEngineSyncWf(){
   var x=payEngineLoad();if(!x.employees.length){alert(L('استورد ملف الرواتب أولًا.','Import a payroll workbook first.'));return}
   var s=x.settings||PAY_ENGINE_DEFAULT_SETTINGS,sd=payEngineNum(s.days,30),useFeed=String(s.source||'').toLowerCase().indexOf('time management')===0||String(s.source||'').toLowerCase()==='time management';
   var have={};x.employees.forEach(function(e){have[String(e.code==null?'':e.code).trim()]=e});
-  var added=0,upd=0,res=0,manual=0;
+  var added=0,upd=0,res=0,manual=0,dropped=0,drop={};
   function cover(h,se){var a=Math.max(w.from,h==null?w.from:h),b=Math.min(w.to,se==null?w.to:se);return Math.max(0,Math.min(sd,Math.floor(b-a)+1))}
   W.emps.forEach(function(f){
-    if(employeeClassKey(f.cls)!=='Local')return;   /* this payroll is for local staff only */
+    if(employeeClassKey(f.cls)!=='Local'){   /* this payroll is for local staff only: an expat added earlier with no pay data and never paid is taken out */
+      var xe=have[code];if(xe&&!(payEngineNum(xe.netSalary)>0)&&!(payEngineNum(xe.conveyance)>0)&&!(payEngineNum(xe.hra)>0)&&!payEngineHasPaid(code)){drop[code]=1;dropped++}
+      return}
     var code=String(f.code==null?'':f.code).trim().replace(/\.0+$/,'');if(!code)return;
     var h=f.hire==null||f.hire===''?null:Number(f.hire),se=f.se==null||f.se===''?null:Number(f.se);
     if(h!=null&&isNaN(h))h=null;if(se!=null&&isNaN(se))se=null;
@@ -18543,8 +18545,9 @@ function payEngineSyncWf(){
     if(auto!=null){if(String(cur)!==String(auto)){e.inputs.daysWorked=auto;e.autoDays=auto;upd++;if(se!=null&&se>=w.from&&se<=w.to)res++}else e.autoDays=auto}
     else if(e.autoDays!=null){e.inputs.daysWorked='';delete e.autoDays;upd++}
   });
+  if(dropped)x.employees=x.employees.filter(function(e){return !drop[String(e.code==null?'':e.code).trim()]});
   if(!payEngineSave(x))return;
-  qToast()(L('تمت المزامنة','Sync done'),'<p>'+esc(L('موظفين جدد: ','New employees: '))+added+' | '+esc(L('أيام اتحسبت: ','Days set: '))+upd+' | '+esc(L('مستقيلين: ','Leavers: '))+res+'</p>'+(manual?'<p>'+esc(L('سيبت '+manual+' موظف أيامهم معدّلة يدويًا.','Left '+manual+' manual days untouched.'))+'</p>':'')+(added?'<p>'+esc(L('الموظفين الجدد عليهم تنبيه «لا يوجد راتب» لحد ما تدخّل مفردات مرتبهم.','New employees show a "No salary" warning until you enter their pay items.'))+'</p>':''));
+  qToast()(L('تمت المزامنة','Sync done'),'<p>'+esc(L('موظفين جدد: ','New employees: '))+added+' | '+esc(L('أيام اتحسبت: ','Days set: '))+upd+' | '+esc(L('مستقيلين: ','Leavers: '))+res+'</p>'+(dropped?'<p>'+esc(L('اتشال '+dropped+' موظف وافد (Expat) كان اتضاف بدون راتب.','Removed '+dropped+' expat employees that were added with no pay data.'))+'</p>':'')+(manual?'<p>'+esc(L('سيبت '+manual+' موظف أيامهم معدّلة يدويًا.','Left '+manual+' manual days untouched.'))+'</p>':'')+(added?'<p>'+esc(L('الموظفين الجدد عليهم تنبيه «لا يوجد راتب» لحد ما تدخّل مفردات مرتبهم.','New employees show a "No salary" warning until you enter their pay items.'))+'</p>':''));
   render()
 }
 function payEngineDeleteSelected(){var x=payEngineLoad(),e=payEngineSelected();if(!e){alert(L('اختر موظفًا أولًا.','Select an employee first.'));return}if(payEngineHasPaid(e.code)){alert(L('الموظف ده اتحسب له راتب في شهر سابق، فمينفعش يتحذف. عدّل بياناته بس (ولو سايب الشغل حط تاريخ آخر يوم عمل).','This employee has been paid in a past month and cannot be deleted. Edit their data instead.'));return}if(!confirm(L('حذف الموظف '+e.code+' — '+e.name+' من الرواتب؟ لا يمكن التراجع.','Delete employee '+e.code+' — '+e.name+' from payroll? This cannot be undone.')))return;x.employees=x.employees.filter(function(r){return r.code!==e.code});PAY_ENGINE_SELECTED='';if(payEngineSave(x))render()}
