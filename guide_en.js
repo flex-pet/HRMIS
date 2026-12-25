@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a15",
+ "version": "Flex-HRMIS_251226a19",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,24 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a19": {
+   "title": "Portal: floating search box",
+   "items": [
+    "The search box in the department indicators selection now stays fixed under the indicators count bar while you scroll the list."
+   ]
+  },
+  "Flex-HRMIS_251226a18": {
+   "title": "Portal: department indicators heading removed",
+   "items": [
+    "The heading Department indicators (tick 4 to 7) is removed from the selection screen because the notice above already says it."
+   ]
+  },
+  "Flex-HRMIS_251226a17": {
+   "title": "Selected card in dark mode",
+   "items": [
+    "The selected status card (such as Drafts in Job descriptions) turned white with unreadable text in dark mode. It is now dark blue with clear text."
+   ]
+  },
   "Flex-HRMIS_251226a15": {
    "title": "Managers choose from their department indicators",
    "items": [
