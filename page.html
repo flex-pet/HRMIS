@@ -2753,7 +2753,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_251226a1';
+var HRA_CODE_EXPECTED='Flex-HRMIS_251226a8';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]:''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -6722,6 +6722,21 @@ function roleKey(){var r=roleNow();return r&&r.role!=='admin'?r.role:''}
 function roleViewOk(v){if(!APP.me)return true;if(v==='users')return appIsSuper();if(v==='guide')return appCan('guide');var l=appLevel(v);return l==='r'||l==='w'}
 /* ================= User guide (دليل المستخدم): content lives in guide.js and is loaded on demand ================= */
 var GV={tab:'hr',art:'',q:'',scope:'all',mode:'all',field:'all',loading:false,err:'',inited:false};
+/* a refresh (not leaving the page and coming back) keeps the choices made inside a screen: payroll filters and the chosen employee, the guide tab and article */
+(function(){var K='flexpet_inner_v1',isR=false;
+ try{var nv=performance.getEntriesByType&&performance.getEntriesByType('navigation');isR=nv&&nv[0]?nv[0].type==='reload':!!(performance.navigation&&performance.navigation.type===1)}catch(_){}
+ var saved=null;try{saved=isR?sessionStorage.getItem(K):null;sessionStorage.removeItem(K)}catch(_){}
+ function save(){try{sessionStorage.setItem(K,JSON.stringify({pp:PAY_ENGINE_PLANT,pc:PAY_ENGINE_CLS,pm:PAY_ENGINE_MONTH,ps:PAY_ENGINE_SELECTED,g:{tab:GV.tab,art:GV.art,q:GV.q,scope:GV.scope,mode:GV.mode,field:GV.field}}))}catch(_){}}
+ if(typeof window.addEventListener!=='function')return;
+ window.addEventListener('pagehide',save);window.addEventListener('beforeunload',save);
+ if(!saved)return;
+ window.addEventListener('load',function(){try{var v=JSON.parse(saved)||{};
+  if(/^(ALL|CP-\d+|[A-Za-z0-9_-]{1,20})$/.test(v.pp||''))PAY_ENGINE_PLANT=v.pp;
+  if(v.pc==='Local'||v.pc==='Expat'||v.pc==='ALL')PAY_ENGINE_CLS=v.pc;
+  if(typeof v.pm==='string'&&/^(\d{4}-\d{2}(-\d{2})?)?$/.test(v.pm))PAY_ENGINE_MONTH=v.pm;
+  if(typeof v.ps==='string'&&v.ps.length<60)PAY_ENGINE_SELECTED=v.ps;
+  var g=v.g||{};['tab','art','q','scope','mode','field'].forEach(function(k){if(typeof g[k]==='string')GV[k]=g[k]});
+  setTimeout(function(){try{render()}catch(_){}},0)}catch(_){}})})();
 function guideLoad(){if(GV.loading)return;var needAr=!window.FLEX_GUIDE,needEn=LANG!=='ar'&&!window.FLEX_GUIDE_EN&&!GV.enFail;if(!needAr&&!needEn)return;GV.loading=true;GV.err='';var left=(needAr?1:0)+(needEn?1:0),done=function(){left--;if(left<=0){GV.loading=false;render()}};function ld(f,onerr){var sc=document.createElement('script');sc.src=f+'?v='+Date.now();sc.onload=done;sc.onerror=onerr;document.head.appendChild(sc)}if(needAr)ld('guide.js',function(){GV.err=L('تعذر تحميل ملف الدليل (guide.js). اتأكد إنه مرفوع جنب الصفحة.','Could not load guide.js. Make sure it is uploaded next to the page.');done()});if(needEn)ld('guide_en.js',function(){GV.enFail=true;done()})}
 var GDV={lang:'',src:null,v:null};
 function gdG(){var G=window.FLEX_GUIDE;if(!G)return null;var E=LANG!=='ar'?window.FLEX_GUIDE_EN:null;if(!E)return G;if(GDV.lang===LANG&&GDV.src===G&&GDV.en===E)return GDV.v;var o=JSON.parse(JSON.stringify(G));o.guides.forEach(function(g){var eg=E.guides&&E.guides[g.id];if(eg){g.title=eg.title||g.title;g.intro=eg.intro||g.intro}g.sections.forEach(function(sc){var es=E.sections&&E.sections[sc.id];if(es){sc.title=es.title;sc.desc=es.desc}sc.articles.forEach(function(a){var ea=E.arts&&E.arts[a.id];if(ea){a.title=ea.title;a.tags=ea.tags;a.blocks=ea.blocks;a.where=ea.where||''}})})});o.news.forEach(function(n){var en=E.news&&E.news[n.v];if(en){n.title=en.title;n.items=en.items}});GDV={lang:LANG,src:G,en:E,v:o};return o}
@@ -17307,10 +17322,10 @@ function jdsNumChip(x){var c=JDS_COL[x.s]||['#eee','#333'];return '<span style="
 /* the bilingual document: used for the preview, the print and (copied) in the portal */
 function jdKpiParse(t){
   t=String(t==null?'':t);var p=t.split('\u00a6').map(function(x){return x.trim()});
-  if(p.length>=5)return {n:p[0],tg:p[1],w:p[2],fq:p[3],ty:p[4],df:p[5]||'',fm:p[6]||''};
+  if(p.length>=5)return {n:p[0],tg:p[1],w:p[2],fq:p[3],ty:p[4],df:p[5]||'',fm:p[6]||'',cat:p[7]||''};
   var m=t.match(/^(.*?) \u2014 (?:\u0627\u0644\u0645\u0633\u062a\u0647\u062f\u0641|Target): (.*?)(?: \u00b7 (?:\u0627\u0644\u0648\u0632\u0646|Weight) ([^\u00b7]+?))?(?: \u00b7 ([^\u00b7]+?))?(?: \u00b7 ([^\u00b7]+?))?$/);
-  if(m)return {n:m[1],tg:m[2],w:m[3]||'',fq:m[4]||'',ty:m[5]||'',df:'',fm:''};
-  return {n:t,tg:'',w:'',fq:'',ty:'',df:'',fm:''}}
+  if(m)return {n:m[1],tg:m[2],w:m[3]||'',fq:m[4]||'',ty:m[5]||'',df:'',fm:'',cat:''};
+  return {n:t,tg:'',w:'',fq:'',ty:'',df:'',fm:'',cat:''}}
 function jdKpiTg(t,en){t=String(t||'');var m=t.match(/^(.*?)(?: \((?:\u0645\u0642\u062a\u0631\u062d|Proposed)\))?$/),tag=t.length>m[1].length?t.slice(m[1].length).trim():'';return '<bdi dir="ltr">'+esc(m[1])+'</bdi>'+(tag?' <span style="color:#8a6d00;font-size:.9em">'+esc(tag)+'</span>':'')}
 function jdsKpiTable(list,en,cc){
   var H=en?['No.','Indicator']:['م','المؤشر'],al='center',th='padding:5px 6px;background:'+cc[0]+';color:'+cc[1]+';border:1px solid #cfd8d3;text-align:'+al+';font-size:12px',td='padding:5px 6px;border:1px solid #dfe9e4;vertical-align:top;text-align:'+al;
@@ -17495,9 +17510,9 @@ function jdsEditor(){
     if(s==='resp')body='<div style="font-size:12px;color:#667;margin-bottom:6px">'+L('كل بند بصيغة «اسم القسم¦نص البند». غيّر اسم القسم لنقل البند لقسم تاني، أو امسحه عشان يبقى بند عادي.','Each item reads "group name¦item text". Change the group name to move an item to another group, or remove it for a plain item.')+'</div>'+body;
     h+=card(L(JDS_SEC[s][0],JDS_SEC[s][1])+' ('+list.length+')',(body||'<div class="empty">'+L('مفيش بنود.','No items.')+'</div>')+'<div style="margin-top:8px"><button class="btn secondary" data-jd="add" data-s="'+s+'">'+L('إضافة بند','Add item')+'</button></div>');if(s==='kpi')h+=kpsEditorCard(r)});
   return h}
-function jdsKpiFields(x,ix,l){var k=jdKpiParse(x[l]||''),en=l==='en',st='width:100%;margin-bottom:4px'+(en?';text-align:left':''),d=en?' dir="ltr"':'',pl=en?['Indicator','Definition','Formula']:['المؤشر','التعريف','المعادلة'];
-  return '<div>'+[['n',k.n],['df',k.df],['fm',k.fm]].map(function(q,i){return '<textarea'+d+' data-jdk="'+ix+'" data-l="'+l+'" data-p="'+q[0]+'" rows="'+(i?2:1)+'" placeholder="'+pl[i]+'" style="'+st+'">'+esc(q[1]||'')+'</textarea>'}).join('')+'</div>'}
-function jdsKpiJoin(k){return [k.n,k.tg,k.w,k.fq,k.ty,k.df,k.fm].map(function(v){return String(v==null?'':v).replace(/\u00a6/g,'|')}).join('\u00a6')}
+function jdsKpiFields(x,ix,l){var k=jdKpiParse(x[l]||''),en=l==='en',st='width:100%;margin-bottom:4px'+(en?';text-align:left':''),d=en?' dir="ltr"':'',pl=en?['Indicator','Definition','Formula','Category']:['المؤشر','التعريف','المعادلة','التصنيف'];
+  return '<div>'+[['n',k.n],['df',k.df],['fm',k.fm],['cat',k.cat]].map(function(q,i){return '<textarea'+d+' data-jdk="'+ix+'" data-l="'+l+'" data-p="'+q[0]+'" rows="'+(i===1||i===2?2:1)+'" placeholder="'+pl[i]+'" style="'+st+'">'+esc(q[1]||'')+'</textarea>'}).join('')+'</div>'}
+function jdsKpiJoin(k){return (k.cat?[k.n,k.tg,k.w,k.fq,k.ty,k.df,k.fm,k.cat]:[k.n,k.tg,k.w,k.fq,k.ty,k.df,k.fm]).map(function(v){return String(v==null?'':v).replace(/\u00a6/g,'|')}).join('\u00a6')}
 function jdsCopyIn(){kpsCopy();document.querySelectorAll('[data-jdf]').forEach(function(t){var f=t.getAttribute('data-jdf'),l=t.getAttribute('data-l');JDS.edit.c[f]=JDS.edit.c[f]||{ar:'',en:''};JDS.edit.c[f][l]=t.value});document.querySelectorAll('[data-jdi]').forEach(function(t){var x=JDS.edit.c.items[+t.getAttribute('data-jdi')];if(x)x[t.getAttribute('data-l')]=t.value});document.querySelectorAll('[data-jdk]').forEach(function(t){var x=JDS.edit.c.items[+t.getAttribute('data-jdk')],l=t.getAttribute('data-l');if(!x)return;var k=jdKpiParse(x[l]||'');k[t.getAttribute('data-p')]=t.value;x[l]=jdsKpiJoin(k)})}
 async function jdsSaveEdit(status){
   jdsCopyIn();var E=JDS.edit,c=E.c;c.items=c.items.filter(function(x){return String(x.ar||'').trim()||String(x.en||'').trim()});

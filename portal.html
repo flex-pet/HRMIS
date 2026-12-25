@@ -823,6 +823,14 @@ html[data-theme="dark"] .mpchip{background:#173325;color:#a7f3d0}html[data-theme
 .pd-row{display:flex;align-items:center;gap:2px}.pd-row .pd-it{flex:1;min-width:0}
 .pd-star{flex:0 0 auto;border:0;background:transparent;font-size:19px;line-height:1;color:#CBD5E1;cursor:pointer;padding:6px 8px;border-radius:8px;font-family:inherit}
 .pd-star:hover{background:#f1f5f9;color:#F59E0B}.pd-star.on{color:#F59E0B}
+.pd-startip{margin:2px 4px 10px;font-size:12px;line-height:1.5;color:var(--muted,#64748b);text-align:center}.pd-startip .st{color:#F59E0B;font-size:13px}html[data-theme="dark"] .pd-startip{color:#a9b6cc}
+.kpp-ul{margin:4px 0 0;padding-inline-start:20px;list-style:disc}.kpp-ul li{margin:2px 0}
+.kpp-cat{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;overflow:hidden;background:#fff}.kpp-cat.open{border-color:#0f766e}
+.kpp-cat-h{display:flex;align-items:center;gap:8px;width:100%;margin:0;padding:11px 12px;background:#f1f5f4;color:#0f172a;border:0;border-radius:0;font-weight:700;font-size:14px;text-align:start;cursor:pointer}
+.kpp-cat.open .kpp-cat-h{background:#d9f0ec;color:#0b4f48}.kpp-cat-t{flex:1}.kpp-cat-n{font-size:12px;font-weight:700;padding:2px 9px;border-radius:9px;background:#e2e8f0;color:#334155}.kpp-cat-n.sel{background:#dcfce7;color:#166534}.kpp-cat-c{font-size:11px;opacity:.7}
+.kpp-cat-b{padding:10px}.kpp-cat-done{display:block;width:100%;margin-top:6px;padding:10px;background:#0f766e;color:#fff;border:0;border-radius:9px;font-weight:700;cursor:pointer}
+html[data-theme="dark"] .kpp-cat{background:#1c1c1c;border-color:#3a3f3d}html[data-theme="dark"] .kpp-cat.open{border-color:#2dd4bf}html[data-theme="dark"] .kpp-cat-h{background:#262b29;color:#e5e7eb}html[data-theme="dark"] .kpp-cat.open .kpp-cat-h{background:#12403b;color:#ccfbf1}html[data-theme="dark"] .kpp-cat-n{background:#374151;color:#e5e7eb}html[data-theme="dark"] .kpp-cat-n.sel{background:#14532d;color:#bbf7d0}html[data-theme="dark"] .kpp-cat-done{background:#0d9488;color:#fff}
+
 #pdFav{margin:0 0 12px}#pdFav .pf-h{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:14px;color:var(--navy)}
 #pdFav .pf-h .pf-ic{color:#F59E0B;font-size:17px}#pdFav .pf-hint{margin-inline-start:auto;font-size:11px;color:var(--muted,#64748b);font-weight:400}
 .pf-chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -1154,7 +1162,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       <div class="who hidden" id="who"></div>
     </div>
   </div>
-  <div class="hdr-btns"><button class="sec hidden" id="psBtn" type="button" title="بحث | Search" aria-label="Search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-2px"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button class="sec" id="themeBtn" type="button" title="فاتح / داكن | Light / dark">&#127763;</button><button class="sec" id="langBtn" type="button">English</button><div class="hidden bell" id="bellWrap"><button class="sec" id="bellBtn" type="button" aria-label="Notifications">&#128276;<span id="bellCount" class="hidden"></span></button></div><div class="hidden" id="logoutWrap"><button class="sec" id="acctBtn" type="button" aria-label="Account" aria-haspopup="true" aria-expanded="false" title="الحساب | Account"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button><button id="logoutBtn" type="button" style="display:none" aria-hidden="true" tabindex="-1">Sign out</button></div><div class="hidden" id="menuWrap"><button class="sec" id="menuBtn" type="button" aria-label="Home" title="الرئيسية | Home"><svg width="22" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button></div></div>
+  <div class="hdr-btns"><button class="sec hidden" id="rfBtn" type="button" title="تحديث | Refresh" aria-label="Refresh"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button><button class="sec hidden" id="psBtn" type="button" title="بحث | Search" aria-label="Search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-2px"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button class="sec" id="themeBtn" type="button" title="فاتح / داكن | Light / dark">&#127763;</button><button class="sec" id="langBtn" type="button">English</button><div class="hidden bell" id="bellWrap"><button class="sec" id="bellBtn" type="button" aria-label="Notifications">&#128276;<span id="bellCount" class="hidden"></span></button></div><div class="hidden" id="logoutWrap"><button class="sec" id="acctBtn" type="button" aria-label="Account" aria-haspopup="true" aria-expanded="false" title="الحساب | Account"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button><button id="logoutBtn" type="button" style="display:none" aria-hidden="true" tabindex="-1">Sign out</button></div><div class="hidden" id="menuWrap"><button class="sec" id="menuBtn" type="button" aria-label="Home" title="الرئيسية | Home"><svg width="22" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button></div></div>
 </header>
 
 <div id="notePanel" class="hidden">
@@ -1265,7 +1273,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     <!-- DASHBOARD (home page) -->
     <div id="pdCrumb" class="pd-crumb hidden"></div>
     <div data-pane="dash" class="hidden"><div class="card pd-hellocard" id="pdHelloBox"></div>
-      <div id="pdFav" class="hidden"></div><div id="pdFoldBar" class="pd-foldbar hidden"></div><div id="pdDay" class="hidden"></div><div id="pdCal" class="hidden"></div><div id="dashPunch"></div><div class="pd-grid" id="pdGrid"></div>
+      <div id="pdFav" class="hidden"></div><div id="pdFoldBar" class="pd-foldbar hidden"></div><div id="pdDay" class="hidden"></div><div id="pdCal" class="hidden"></div><div id="dashPunch"></div><p class="pd-startip" id="pdStarTip"><span class="st" aria-hidden="true">★</span> <span class="bi"><span class="a">دوس على النجمة جنب أي صفحة عشان تضيفها للمفضلة</span><span class="e">Tap the star next to any page to add it to Favorites</span></span></p><div class="pd-grid" id="pdGrid"></div>
         <div id="pdSpecial" class="pd-special"></div></div>
 
     <!-- HOME (my profile) -->
@@ -2262,6 +2270,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   ['pin1', 'pin2', 'secret'].forEach(function (id) { digitsOnly($(id)); });
 
   $('logoutBtn').addEventListener('click', logout);
+  $('rfBtn').addEventListener('click', function () { location.reload(); });
   /* forgot PIN: request -> HR approves from the page -> the employee chooses a new PIN here */
   (function () {
     var en = function () { return LANG === 'en'; }, t = function (a, e) { return en() ? e : a; };
@@ -2864,7 +2873,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (force && state.loadedAt) state.loadedAt['p' + name + '|' + state.viewCode] = Date.now();
     if (name === 'l') { loadAttendance(); loadLeaveHist(); }
     if (name === 'o') loadOrg();
-    if (name === 'f') loadPerf();
+    if (name === 'f') { var py = PERF_REFRESH_Y; PERF_REFRESH_Y = undefined; loadPerf(py); }
     if (name === 'x') loadExp();
     if (name === 'a') loadAssets();
     if (name === 'j') loadJd();
@@ -3691,7 +3700,16 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     return '<h4 style="margin:14px 0 6px">' + biText('التدريب | Training') + '</h4><div style="overflow-x:auto"><table><thead><tr><th>' + biText('البرنامج | Program') + '</th><th>' + biText('من | From') + '</th><th>' + biText('إلى | To') + '</th><th>' + biText('الحالة | Status') + '</th><th>' + biText('الحضور | Attended') + '</th><th>' + biText('الدرجة | Score') + '</th></tr></thead><tbody>' +
       list.map(function (t) { var s = st[t.Status] || [t.Status, t.Status]; return '<tr><td>' + esc(L(t.NameAr || t.NameEn, t.NameEn || t.NameAr)) + '</td><td>' + esc(t.Start) + '</td><td>' + esc(t.End) + '</td><td>' + esc(L(s[0], s[1])) + '</td><td>' + (t.Attended === 'yes' ? L('حضر', 'Yes') : t.Attended === 'no' ? L('لم يحضر', 'No') : '—') + '</td><td>' + (t.Score === '' ? '—' : esc(String(t.Score))) + '</td></tr>'; }).join('') + '</tbody></table></div>';
   }
+  /* a refresh keeps the chosen appraisal year; leaving the portal and coming back does not */
+  var PERF_REFRESH_Y = (function () {
+    var isR = false;
+    try { var nv = performance.getEntriesByType && performance.getEntriesByType('navigation'); isR = nv && nv[0] ? nv[0].type === 'reload' : !!(performance.navigation && performance.navigation.type === 1); } catch (e) {}
+    var y = 0; try { y = isR ? Number(sessionStorage.getItem('flexpet_perfy')) || 0 : 0; sessionStorage.removeItem('flexpet_perfy'); } catch (e) {}
+    window.addEventListener('pagehide', function () { try { if (window.__perfYNow) sessionStorage.setItem('flexpet_perfy', String(window.__perfYNow)); } catch (e) {} });
+    return y || undefined;
+  })();
   function loadPerf(year) {
+    if (year) window.__perfYNow = year;
     api('performance', year ? { request: { year: year } } : undefined).then(function (j) {
       PERFY = j.years || [];
       var trH = perfTrainHtml(j.training);
@@ -6190,7 +6208,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     }
   });
   var KPPS = { d: null, key: '', items: [], busy: false, loaded: false };
-  var KPP_ST = { Draft: ['مسودة', 'Draft', 'Pending'], Submitted: ['عند HR', 'With HR', 'Pending'], Returned: ['مرتجع للتعديل', 'Returned', 'Rejected'], Approved: ['معتمد', 'Approved', 'Approved'] };
+  var KPP_ST = { Draft: ['مسودة', 'Draft', 'Pending'], Submitted: ['عند HR', 'With HR', 'Pending'], Returned: ['مرتجع للتعديل', 'Returned', 'Rejected'], Approved: ['معتمد', 'Approved', 'Approved'], Selected: ['مختارة', 'Selected', 'Pending'] };
   function kppNm(o) { return LANG === 'en' ? (o.NameEn || o.NameAr || '') : (o.NameAr || o.NameEn || ''); }
   function kppDf(o) { return LANG === 'en' ? (o.DefEn || o.DefAr || '') : (o.DefAr || o.DefEn || ''); }
   function kppFm(o) { return LANG === 'en' ? (o.FmEn || o.FmAr || '') : (o.FmAr || o.FmEn || ''); }
@@ -6205,7 +6223,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       .then(function () { KPPS.busy = false; kppRender(); });
   }
   function kppOpenPos(key) {
-    KPPS.key = key; KPPS.gone = {}; var r = kppRow(); KPPS.mode = ''; KPPS.items = [];
+    KPPS.key = key; KPPS.gone = {}; KPPS.cat = ''; var r = kppRow(); KPPS.mode = ''; KPPS.items = [];
     if (r) {
       var src = r.prop && !r.prop.Other ? r.prop.Items : r.active;
       KPPS.items = JSON.parse(JSON.stringify(src || []));
@@ -6224,7 +6242,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var yr = '<p class="small">' + esc(L('سنة الخطة: ', 'Plan year: ')) + '<b>' + d.year + '</b></p>';
     if (!KPPS.key) {
       b.innerHTML = yr + (d.rows.length ? d.rows.map(function (r) {
-        var st = r.prop ? KPP_ST[r.prop.Status] : (r.active.length ? KPP_ST.Approved : null), other = r.prop && r.prop.Other;
+        var st = r.prop ? KPP_ST[r.prop.Status] : (r.active.length ? (r.approvedAt ? KPP_ST.Approved : KPP_ST.Selected) : null), other = r.prop && r.prop.Other;
         return '<div class="kpp-pos"><div><b>' + esc(kppPos(r)) + '</b><span class="small">' + esc(L('عدد الموظفين: ', 'Employees: ') + r.Holders + (r.active.length ? ' · ' + L('مؤشرات شغالة: ', 'active KPIs: ') + r.active.length : '')) + '</span></div><div>' +
           (other ? '<span class="badge b-Pending">' + bi('مقترح مدير تاني', 'Another manager') + '</span> ' : (st ? '<span class="badge b-' + st[2] + '">' + bi(st[0], st[1]) + '</span> ' : '<span class="small">' + esc(L('لسه ما اتحددتش', 'Not set yet')) + '</span> ')) +
           '<button class="xbtn" data-kpp="open" data-k="' + esc(r.key) + '">' + bi('فتح', 'Open') + '</button></div></div>';
@@ -6242,11 +6260,27 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (ed) h += '<div class="msg info">' + esc(L('اختار من ' + mn0 + ' لـ ' + mx0 + ' مؤشرات.', 'Choose from ' + mn0 + ' to ' + mx0 + ' indicators.')) + '</div>';
     h += kppCntHtml();
     {
-      h += '<h3 style="margin:14px 0 6px;font-size:15px">' + esc(ed === 'add' ? L('مؤشرات الوظيفة (علّم من ' + mn0 + ' لـ ' + mx0 + ')', 'Position indicators (tick ' + mn0 + ' to ' + mx0 + ')') : L('مؤشرات الوظيفة', 'Position indicators')) + '</h3>' + (r.pool.length ? r.pool.map(function (q, qi) {
+      var poolItem = function (q, qi) {
         var on = !!have[kppKey(q)], cur = on ? KPPS.items.filter(function (i) { return kppKey(i) === kppKey(q); })[0] : null, curW = cur ? cur.Weight : '', curT = cur ? cur.Target : (q.Target === '' ? '' : q.Target);
-        return '<label class="kpp-pool' + (on ? ' on' : '') + '"><input type="checkbox" data-kpp="togpool" data-q="' + qi + '"' + (on ? ' checked' : '') + (ed === 'add' ? '' : ' disabled') + '><div><b>' + esc(kppNm(q)) + '</b>' + (kppDf(q) ? '<div class="small">' + esc(kppDf(q)) + '</div>' : '') + (kppFm(q) ? '<div class="small" dir="' + (LANG === 'en' ? 'ltr' : 'rtl') + '">' + esc(kppFm(q)) + '</div>' : '') +
-          '<div class="small kpp-meta">' + bi('الوزن', 'Weight') + ': <b>' + esc(curW === '' || curW == null ? '-' : curW + '%') + '</b> · ' + bi('المستهدف', 'Target') + ': <b>' + esc(curT === '' || curT == null ? '-' : curT + (q.Unit ? ' ' + q.Unit : '')) + '</b> (' + kppFq(q.Freq) + ')</div></div></label>';
-      }).join('') : '<p class="small">' + esc(L('مفيش مؤشرات في توصيف الوظيفة. أضف مؤشر جديد من تحت وهيروح لـ HR.', 'The position description has no indicators. Add a new one below; it goes to HR.')) + '</p>');
+        return '<label class="kpp-pool' + (on ? ' on' : '') + '"><input type="checkbox" data-kpp="togpool" data-q="' + qi + '"' + (on ? ' checked' : '') + (ed === 'add' ? '' : ' disabled') + '><div><b>' + esc(kppNm(q)) + '</b>' + '<ul class="kpp-ul small">' + (kppDf(q) ? '<li><b>' + bi('الشرح', 'Description') + ':</b> ' + esc(kppDf(q)) + '</li>' : '') + (kppFm(q) ? '<li><b>' + bi('المعادلة', 'Formula') + ':</b> <span dir="' + (LANG === 'en' ? 'ltr' : 'rtl') + '">' + esc(kppFm(q)) + '</span></li>' : '') +
+          '<li><b>' + bi('الوزن', 'Weight') + ':</b> ' + esc(curW === '' || curW == null ? '-' : curW + '%') + '</li><li><b>' + bi('المستهدف', 'Target') + ':</b> ' + esc(curT === '' || curT == null ? '-' : curT + (q.Unit ? ' ' + q.Unit : '')) + ' (' + kppFq(q.Freq) + ')</li></ul></div></label>';
+      };
+      h += '<h3 id="kppTop" style="margin:14px 0 6px;font-size:15px">' + esc(ed === 'add' ? L('مؤشرات الوظيفة (علّم من ' + mn0 + ' لـ ' + mx0 + ')', 'Position indicators (tick ' + mn0 + ' to ' + mx0 + ')') : L('مؤشرات الوظيفة', 'Position indicators')) + '</h3>';
+      if (!r.pool.length) h += '<p class="small">' + esc(L('مفيش مؤشرات في توصيف الوظيفة. أضف مؤشر جديد من تحت وهيروح لـ HR.', 'The position description has no indicators. Add a new one below; it goes to HR.')) + '</p>';
+      else {
+        var grp = [], gix = {};
+        r.pool.forEach(function (q, qi) { var c = (LANG === 'en' ? (q.CatEn || q.CatAr) : (q.CatAr || q.CatEn)) || ''; if (!(c in gix)) { gix[c] = grp.length; grp.push({ c: c, ids: [] }); } grp[gix[c]].ids.push(qi); });
+        if (grp.length < 2 && !grp[0].c) h += r.pool.map(poolItem).join('');
+        else {
+          h += '<p class="small">' + esc(ed === 'add' ? L('افتح كل تصنيف، علّم المؤشرات اللي تناسبك، واضغط «اختيار والعودة للمؤشرات».', 'Open each category, tick the indicators you want, then press "Select and back to KPIs".') : L('المؤشرات مقسمة حسب التصنيف.', 'The indicators are grouped by category.')) + '</p>';
+          grp.forEach(function (g, gi) {
+            var open = KPPS.cat === String(gi), nsel = g.ids.filter(function (qi) { return have[kppKey(r.pool[qi])]; }).length;
+            h += '<div class="kpp-cat' + (open ? ' open' : '') + '"><button type="button" class="kpp-cat-h" data-kpp="cat" data-c="' + gi + '" aria-expanded="' + (open ? 'true' : 'false') + '"><span class="kpp-cat-t">' + esc(g.c || L('عام', 'General')) + '</span><span class="kpp-cat-n' + (nsel ? ' sel' : '') + '">' + (nsel ? esc(L('مختار ' + nsel + ' من ' + g.ids.length, nsel + ' of ' + g.ids.length + ' selected')) : esc(g.ids.length + '')) + '</span><span class="kpp-cat-c" aria-hidden="true">' + (open ? '&#9650;' : '&#9660;') + '</span></button>';
+            if (open) h += '<div class="kpp-cat-b">' + g.ids.map(function (qi) { return poolItem(r.pool[qi], qi); }).join('') + '<button type="button" class="kpp-cat-done" data-kpp="catdone">' + esc(ed === 'add' ? L('اختيار والعودة للمؤشرات', 'Select and back to KPIs') : L('رجوع للمؤشرات', 'Back to KPIs')) + '</button></div>';
+            h += '</div>';
+          });
+        }
+      }
     }
     var pk = {}; (r.pool || []).forEach(function (q) { pk[kppKey(q)] = 1; });
     if (ed || KPPS.items.some(function (i) { return !pk[kppKey(i)]; })) h += '<h3 style="margin:14px 0 6px;font-size:15px">' + (ed ? bi('المؤشرات المعتمدة', 'Approved indicators') : bi('مؤشرات إضافية', 'Additional indicators')) + '</h3>';
@@ -6266,10 +6300,11 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       '<div class="row2"><div><label>' + bi('الوحدة (مثال: %)', 'Unit (e.g. %)') + '</label><input type="text" id="kpnUn" maxlength="20"></div><div><label>' + bi('التكرار', 'Frequency') + '</label><select id="kpnFq"><option value="M">' + esc(L('شهري', 'Monthly')) + '</option><option value="Q">' + esc(L('ربع سنوي', 'Quarterly')) + '</option><option value="Y">' + esc(L('سنوي', 'Yearly')) + '</option></select></div></div>' +
       '<label>' + bi('الأفضل', 'Better is') + '</label><select id="kpnDr"><option value="up">' + esc(L('الأعلى أفضل', 'Higher is better')) + '</option><option value="down">' + esc(L('الأقل أفضل', 'Lower is better')) + '</option></select>' +
       '<button type="button" class="sec" style="margin-top:8px" data-kpp="addnew">' + bi('أضف المؤشر', 'Add indicator') + '</button></details>';
-    if (ed) h += '<div class="row2" style="margin-top:12px"><button data-kpp="save"' + (KPPS.busy ? ' disabled' : '') + '>' + bi('حفظ كمسودة', 'Save draft') + '</button><button data-kpp="submit"' + (KPPS.busy ? ' disabled' : '') + '>' + bi('إرسال لـ HR', 'Send to HR') + '</button></div><button type="button" class="sec" style="margin-top:8px" data-kpp="cancelmode">' + bi('إلغاء', 'Cancel') + '</button>';
+    if (ed) h += '<div class="row2" style="margin-top:12px"><button data-kpp="save"' + (KPPS.busy ? ' disabled' : '') + '>' + bi('حفظ المختار', 'Save selected') + '</button><button type="button" class="sec" data-kpp="cancelmode">' + bi('إلغاء', 'Cancel') + '</button></div>';
     else {
-      h += '<div class="kpp-req"><button type="button" data-kpp="mode" data-m="add">' + bi('طلب تعديل', 'Request edit') + '</button></div>';
-      if (p && (p.Status === 'Draft' || p.Status === 'Returned')) h += '<div class="msg info">' + esc(L('عندك تعديل محفوظ لسه ما اتبعتش لـ HR.', 'You have a saved change that has not been sent to HR yet.')) + '</div><button data-kpp="submit"' + (KPPS.busy ? ' disabled' : '') + '>' + bi('إرسال لـ HR', 'Send to HR') + '</button>';
+      var canSend = KPPS.items.length && ((p && (p.Status === 'Draft' || p.Status === 'Returned')) || (!p && r.active.length && !r.approvedAt));
+      h += '<div class="kpp-req"><button type="button" data-kpp="mode" data-m="add">' + bi('طلب تعديل', 'Request edit') + '</button>' + (canSend ? '<button type="button" data-kpp="submit"' + (KPPS.busy ? ' disabled' : '') + '>' + bi('إرسال المختار لـ HR', 'Send selected to HR') + '</button>' : '') + '</div>';
+      if (p && (p.Status === 'Draft' || p.Status === 'Returned')) h += '<div class="msg info">' + esc(L('عندك تعديل محفوظ لسه ما اتبعتش لـ HR.', 'You have a saved change that has not been sent to HR yet.')) + '</div>';
     }
     b.innerHTML = h;
   }
@@ -6289,6 +6324,9 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var a = t.getAttribute('data-kpp'), r = kppRow();
     if (a === 'open') kppOpenPos(t.getAttribute('data-k'));
     else if (a === 'back') { KPPS.key = ''; msg($('kppMsg'), '', ''); kppRender(); }
+    else if (a === 'cat') { var cv = t.getAttribute('data-c'); KPPS.cat = KPPS.cat === cv ? '' : cv; kppRender(); try { var hd = document.querySelector('.kpp-cat-h[data-c="' + cv + '"]'); if (hd && KPPS.cat === cv) hd.scrollIntoView({ block: 'nearest' }); } catch (_e) {} }
+    else if (a === 'catdone') { KPPS.cat = ''; kppRender(); try { var tp = $('kppTop'); if (tp) tp.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_e) {} }
+
     else if (a === 'rm') { var it = KPPS.items[+t.getAttribute('data-i')]; if (it && confirm(L('تشيل المؤشر ده؟', 'Remove this indicator?'))) { (KPPS.gone = KPPS.gone || {})[kppKey(it)] = { Weight: it.Weight, Target: it.Target }; KPPS.items.splice(+t.getAttribute('data-i'), 1); kppRender(); } }
     else if (a === 'togpool' && r) {
       var q2 = r.pool[+t.getAttribute('data-q')]; if (!q2) return; var k2 = kppKey(q2), ix = -1; KPPS.items.forEach(function (i, n) { if (kppKey(i) === k2) ix = n; });
@@ -7094,7 +7132,28 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')wxPickClose(
   document.addEventListener('click', function (ev) { var g = ev.target.closest && ev.target.closest('[data-pdgo]'); if (!g || PF_SUPPRESS) return; var id = g.getAttribute('data-pdgo'); if (id.indexOf(':') < 0) return;
     ev.preventDefault(); ev.stopPropagation(); pfGo(id); window.scrollTo(0, 0); }, true);
   var __pfPSel = selectPTab;
-  selectPTab = function (n) { if (state._ptNow !== undefined && state._ptNow !== n && !(window.__pfRest && window.__pfRest.on)) { try { window.scrollTo(0, 0); } catch (e) {} } state._ptNow = n; var r = __pfPSel.apply(this, arguments); try { pfCrumb(); pfNav(); } catch (e) {} return r; };
+  /* leaving the Home page and coming back to it (Home button, Back) returns to the same place: the same inner tab and the same scroll position */
+  (function () {
+    var sel0 = selectTab, mem = null, pend = 0;
+    selectTab = function (name) {
+      var prev = state._tabNow, rest = window.__pfRest && window.__pfRest.on;
+      if (prev === 'home' && name !== 'home' && !rest) mem = { y: Math.round(window.scrollY || window.pageYOffset || 0), pt: state._ptNow };
+      var r = sel0.apply(this, arguments);
+      if (name === 'home' && prev !== undefined && prev !== 'home' && mem && !rest) {
+        var m = mem, id = ++pend;
+        [60, 250, 600].forEach(function (ms, i) {
+          setTimeout(function () {
+            if (id !== pend || state._tabNow !== 'home') return;
+            if (i === 0 && m.pt && state._ptNow !== m.pt) { try { selectPTab(m.pt); } catch (e) {} id = ++pend; }
+            try { window.scrollTo(0, m.y); } catch (e) {}
+          }, ms);
+        });
+      }
+      return r;
+    };
+    window.__pfHomeCancel = function () { pend++; };
+  })();
+  selectPTab = function (n) { if (state._ptNow !== undefined && state._ptNow !== n && !(window.__pfRest && window.__pfRest.on)) { try { window.scrollTo(0, 0); } catch (e) {} } state._ptNow = n; try { window.__pfHomeCancel(); } catch (e) {} var r = __pfPSel.apply(this, arguments); try { pfCrumb(); pfNav(); } catch (e) {} return r; };
   function pfGroup(t) { for (var i = 0; i < PD_GROUPS.length; i++) if (PD_GROUPS[i].tabs.indexOf(t) >= 0) return PD_GROUPS[i]; return null; }
   function pfStar(t) { var on = pfHas(t), tt = on ? L('إزالة من المفضلة', 'Remove from favorites') : L('إضافة للمفضلة', 'Add to favorites');
     return '<button type="button" class="pd-star' + (on ? ' on' : '') + '" data-pdfav="' + esc(t) + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' + esc(tt) + '" aria-label="' + esc(tt) + '">' + (on ? '★' : '☆') + '</button>'; }
@@ -8105,7 +8164,7 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
     document.addEventListener('mousedown', function (ev) { if (!bar.contains(ev.target) && !(btn && btn.contains(ev.target))) { closeRes(); if (opened) setOpen(false); } });
     function place() {
       var h = document.getElementById('topHdr'); if (h) bar.style.top = h.offsetHeight + 'px';
-      var on = !!(state && state.token); if (!on) opened = false; bar.classList.toggle('hidden', !(on && opened)); if (btn) btn.classList.toggle('hidden', !on); ph();
+      var on = !!(state && state.token); if (!on) opened = false; bar.classList.toggle('hidden', !(on && opened)); if (btn) btn.classList.toggle('hidden', !on); try { var rfb = document.getElementById('rfBtn'); if (rfb) rfb.classList.toggle('hidden', !on); } catch (e) {} ph();
     }
     window.addEventListener('scroll', place, { passive: true }); window.addEventListener('resize', place);
     setInterval(place, 500); setTimeout(place, 0);

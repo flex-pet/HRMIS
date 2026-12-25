@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a1",
+ "version": "Flex-HRMIS_251226a8",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,53 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a8": {
+   "title": "Expanded KPI library with categories",
+   "items": [
+    "Every indicator in a job description now has a category (for example Recruitment, Payroll and Personnel Affairs for HR positions), which you can edit in the description editor.",
+    "On the portal indicator selection screen the indicators are grouped by category. Open a category, tick what suits you and press Select and back to KPIs.",
+    "A Save selected button at the end of the selection, and a Send selected to HR button next to Request edit.",
+    "The expanded library file is imported from the job descriptions screen; importing replaces the responsibilities and indicators sections of the descriptions."
+   ]
+  },
+  "Flex-HRMIS_251226a7": {
+   "title": "Portal: Selected status until HR approves",
+   "items": [
+    "In Team performance indicators, a position that has active indicators without an HR-approved plan now shows Selected. When HR approves the plan it changes to Approved."
+   ]
+  },
+  "Flex-HRMIS_251226a6": {
+   "title": "Portal: position indicators as bullet points",
+   "items": [
+    "On the portal screen where you choose your performance indicators, the description, formula, weight and target are now separate bullet points instead of one paragraph, which is easier to read."
+   ]
+  },
+  "Flex-HRMIS_251226a5": {
+   "title": "Portal: Favorites hint",
+   "items": [
+    "A small line on the portal home page, above the page groups, says Tap the star next to any page to add it to Favorites."
+   ]
+  },
+  "Flex-HRMIS_251226a4": {
+   "title": "Portal: refresh button",
+   "items": [
+    "A new refresh button at the top of the portal, before the search lens. It reloads the portal and its data and returns you to the same place."
+   ]
+  },
+  "Flex-HRMIS_251226a3": {
+   "title": "Refresh keeps your choices",
+   "items": [
+    "After refreshing the HRMIS page, the payroll filters (plant, employee type, month) and the chosen employee stay, and so do the open guide article, its tab and the search.",
+    "In the portal the appraisal year you chose stays.",
+    "This happens on a refresh only. If you leave the page and come back, it starts fresh."
+   ]
+  },
+  "Flex-HRMIS_251226a2": {
+   "title": "Portal: going back to Home returns you to the same place",
+   "items": [
+    "If you open a menu from the portal Home page and then go back, you return to the same inner tab and the same scroll position instead of the top of the page."
+   ]
+  },
   "Flex-HRMIS_251226a1": {
    "title": "Permissions: a view-only screen now blocks every save and delete button",
    "items": [
