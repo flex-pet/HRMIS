@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_221226zzzzt",
+ "version": "Flex-HRMIS_251226a1",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,43 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a1": {
+   "title": "Permissions: a view-only screen now blocks every save and delete button",
+   "items": [
+    "We reviewed the page buttons and found about 40 save, add and delete buttons (contracts, hiring, performance, payroll, lists, training and more) that still worked on a screen set to view only for the user. They are now all blocked with the message This screen is view only for you.",
+    "The list of screens on the permissions page updates itself with every new screen, so nothing changed there."
+   ]
+  },
+  "Flex-HRMIS_221226zzzzx": {
+   "title": "Forgot PIN: a request to HR, approved from the page",
+   "items": [
+    "The portal sign-in screen has a Forgot your PIN? link: the employee enters his number and his national ID (or passport number) and sends the request.",
+    "On the HRMIS page, the Users and permissions screen has a Forgot-PIN requests card with Approve and Reject buttons (super admin).",
+    "After approval the employee goes back to the sign-in screen, taps Check the approval and chooses a new PIN. The approval is valid for 24 hours and one use, and no code is handed to anyone.",
+    "The reply to the employee is the same whether the details are right or wrong, and the number of tries is limited.",
+    "Publish a new version of Code.gs in Apps Script."
+   ]
+  },
+  "Flex-HRMIS_221226zzzzw": {
+   "title": "Portal: change PIN and confirm sign out",
+   "items": [
+    "From the account icon at the top of the portal you can now change your own PIN: enter the current PIN, then the new one and confirm it. The PIN is 6 to 8 digits (8 if your account can approve requests).",
+    "The Sign out button now asks Sign out? before it signs you out.",
+    "Publish a new version of Code.gs in Apps Script so changing the PIN works."
+   ]
+  },
+  "Flex-HRMIS_221226zzzzv": {
+   "title": "Portal: account button instead of Sign out",
+   "items": [
+    "The Sign out button at the top of the portal is now an account icon, like the one on the HR page. Tap it to see your name and code and the Sign out button."
+   ]
+  },
+  "Flex-HRMIS_221226zzzzu": {
+   "title": "Guide page fits the screen",
+   "items": [
+    "The guide page used to stretch sideways because of long tables and text. The content now wraps to the screen width, so the previous and next page buttons stay in view with no sideways scrolling."
+   ]
+  },
   "Flex-HRMIS_221226zzzzt": {
    "title": "Payroll: employee type filter (Local / Expat)",
    "items": [

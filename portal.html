@@ -394,6 +394,8 @@ body.viewing #tabs,body.viewing #bioCard{display:none !important}
 .bell{position:relative}
 #bellBtn{position:relative;font-size:15px;line-height:1;width:40px!important}
 #bellCount{position:absolute;top:-6px;inset-inline-end:-6px;min-width:17px;height:17px;border-radius:9px;background:#dc2626;color:#fff;font-size:11px;line-height:17px;text-align:center;padding:0 4px;font-weight:700}
+#pinDlg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:80;display:flex;align-items:center;justify-content:center;padding:12px}#pinDlg .pdc{background:#fff;color:#1b2a41;border-radius:12px;padding:16px;width:min(94vw,360px);box-shadow:0 8px 28px rgba(0,0,0,.35)}#pinDlg h3{margin:0 0 8px;font-size:16px}#pinDlg label{display:block;margin:8px 0 3px;font-size:13px}#pinDlg input{width:100%;box-sizing:border-box}#pinDlg .pdm{min-height:20px;margin-top:8px;font-size:13px}#pinDlg .pdm.er{color:#b00020}#pinDlg .pdm.ok{color:#1b6e3a}#pinDlg .pdb{display:flex;gap:8px;margin-top:10px}#pinDlg .pdb button{flex:1}html[data-theme="dark"] #pinDlg .pdc{background:#1c1c1c;color:#f1f1f1}html[data-theme="dark"] #pinDlg .pdm.er{color:#ff8a80}html[data-theme="dark"] #pinDlg .pdm.ok{color:#81d49b}
+#acctPop{position:fixed;inset-inline-end:8px;min-width:210px;max-width:92vw;background:#fff;color:#1b2a41;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.25);z-index:70;padding:8px}#acctPop .ah{padding:6px 8px 8px;border-bottom:1px solid var(--line);margin-bottom:6px;font-weight:700;font-size:14px;word-break:break-word}#acctPop .ah small{display:block;font-weight:400;opacity:.75;margin-top:2px;direction:ltr;text-align:start}#acctPop button{display:block;width:100%;text-align:start;background:none;border:0;border-radius:6px;padding:9px 8px;font:inherit;font-size:14px;color:inherit;cursor:pointer;box-shadow:none}#acctPop button:hover{background:rgba(31,56,100,.1)}html[data-theme="dark"] #acctPop{background:#1c1c1c;color:#f1f1f1}html[data-theme="dark"] #acctPop button:hover{background:rgba(255,255,255,.12)}
 #notePanel{position:fixed;inset-inline-end:8px;width:min(94vw,420px);max-height:70vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.25);z-index:60}
 #notePanel .nh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff}
 #notePanel .nh button{width:auto;padding:4px 10px;font-size:12px}
@@ -1152,7 +1154,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       <div class="who hidden" id="who"></div>
     </div>
   </div>
-  <div class="hdr-btns"><button class="sec hidden" id="psBtn" type="button" title="بحث | Search" aria-label="Search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-2px"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button class="sec" id="themeBtn" type="button" title="فاتح / داكن | Light / dark">&#127763;</button><button class="sec" id="langBtn" type="button">English</button><div class="hidden bell" id="bellWrap"><button class="sec" id="bellBtn" type="button" aria-label="Notifications">&#128276;<span id="bellCount" class="hidden"></span></button></div><div class="hidden" id="logoutWrap"><button class="sec" id="logoutBtn"><span class="bi"><span class="a">خروج</span><span class="e">Sign out</span></span></button></div><div class="hidden" id="menuWrap"><button class="sec" id="menuBtn" type="button" aria-label="Home" title="الرئيسية | Home"><svg width="22" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button></div></div>
+  <div class="hdr-btns"><button class="sec hidden" id="psBtn" type="button" title="بحث | Search" aria-label="Search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="vertical-align:-2px"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button><button class="sec" id="themeBtn" type="button" title="فاتح / داكن | Light / dark">&#127763;</button><button class="sec" id="langBtn" type="button">English</button><div class="hidden bell" id="bellWrap"><button class="sec" id="bellBtn" type="button" aria-label="Notifications">&#128276;<span id="bellCount" class="hidden"></span></button></div><div class="hidden" id="logoutWrap"><button class="sec" id="acctBtn" type="button" aria-label="Account" aria-haspopup="true" aria-expanded="false" title="الحساب | Account"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button><button id="logoutBtn" type="button" style="display:none" aria-hidden="true" tabindex="-1">Sign out</button></div><div class="hidden" id="menuWrap"><button class="sec" id="menuBtn" type="button" aria-label="Home" title="الرئيسية | Home"><svg width="22" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></button></div></div>
 </header>
 
 <div id="notePanel" class="hidden">
@@ -1208,6 +1210,24 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <label for="secret"><span class="bi"><span class="a">PIN أو الكود المؤقت</span><span class="e">PIN or temporary code</span></span></label>
         <input id="secret" type="password" inputmode="numeric" autocomplete="current-password">
         <button class="btn-block" id="loginBtn"><span class="bi"><span class="a">دخول</span><span class="e">Sign in</span></span></button>
+        <p class="small center" style="margin-top:10px"><a href="#" id="forgotLink"><span class="bi"><span class="a">نسيت الـ PIN؟</span><span class="e">Forgot your PIN?</span></span></a></p>
+      </div>
+      <div id="stepForgot" class="hidden">
+        <p class="small bi"><span class="a">اكتب رقم الموظف ورقمك القومي (أو رقم جواز السفر) وابعت الطلب. بعد ما HR يوافق ارجع هنا واختار PIN جديد.</span><span class="e">Enter your employee number and your national ID (or passport number) and send the request. After HR approves, come back here and choose a new PIN.</span></p>
+        <label for="fgCode"><span class="bi"><span class="a">رقم الموظف</span><span class="e">Employee number</span></span></label>
+        <input id="fgCode" inputmode="numeric" autocomplete="username">
+        <label for="fgId"><span class="bi"><span class="a">الرقم القومي أو رقم جواز السفر</span><span class="e">National ID or passport number</span></span></label>
+        <input id="fgId" autocomplete="off" autocapitalize="characters" dir="ltr">
+        <button class="btn-block" id="fgSend" type="button"><span class="bi"><span class="a">إرسال الطلب لـ HR</span><span class="e">Send the request to HR</span></span></button>
+        <button class="btn-block sec" id="fgCheck" type="button" style="margin-top:8px"><span class="bi"><span class="a">اتأكد من الموافقة</span><span class="e">Check the approval</span></span></button>
+        <div id="fgNew" class="hidden">
+          <label for="fgP1"><span class="bi"><span class="a">PIN جديد (6 إلى 8 أرقام)</span><span class="e">New PIN (6 to 8 digits)</span></span></label>
+          <input id="fgP1" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8">
+          <label for="fgP2"><span class="bi"><span class="a">أكّد الـ PIN</span><span class="e">Confirm the PIN</span></span></label>
+          <input id="fgP2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8">
+          <button class="btn-block" id="fgSave" type="button"><span class="bi"><span class="a">حفظ الـ PIN الجديد</span><span class="e">Save the new PIN</span></span></button>
+        </div>
+        <p class="small center" style="margin-top:10px"><a href="#" id="fgBack"><span class="bi"><span class="a">رجوع لتسجيل الدخول</span><span class="e">Back to sign in</span></span></a></p>
       </div>
       <div id="stepPin" class="hidden">
         <p class="small bi"><span class="a">اختار PIN شخصي من 6 إلى 8 أرقام. هتستخدمه في كل مرة تدخل فيها، ومتشاركهوش مع حد.</span><span class="e">Choose a personal PIN of 6 to 8 digits. You will use it every time you sign in. Do not share it.</span></p>
@@ -2050,6 +2070,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function loginStep(step) {
     $('stepLogin').classList.toggle('hidden', step !== 'login');
     $('stepPin').classList.toggle('hidden', step !== 'pin');
+    $('stepForgot').classList.toggle('hidden', step !== 'forgot');
   }
     function ldFill(ids) { [].concat(ids).forEach(function (i) { var e = $(i); if (e && !String(e.innerHTML).trim()) e.innerHTML = loadingHtml(); }); }
     function loadingHtml() { return '<p class="small">' + biText('جاري التحميل... | Loading...') + '</p>'; }
@@ -2241,6 +2262,92 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   ['pin1', 'pin2', 'secret'].forEach(function (id) { digitsOnly($(id)); });
 
   $('logoutBtn').addEventListener('click', logout);
+  /* forgot PIN: request -> HR approves from the page -> the employee chooses a new PIN here */
+  (function () {
+    var en = function () { return LANG === 'en'; }, t = function (a, e) { return en() ? e : a; };
+    function say(x, kind) { msg($('loginMsg'), x, kind || 'info'); }
+    function req() { return { code: $('fgCode').value.trim(), id: $('fgId').value.trim() }; }
+    function need() { var r = req(); if (!r.code || !r.id) { say(t('اكتب رقم الموظف والرقم القومي أو رقم الجواز', 'Enter your employee number and national ID or passport number'), 'err'); return null; } return r; }
+    $('forgotLink').addEventListener('click', function (ev) { ev.preventDefault(); $('fgCode').value = $('empCode').value.trim(); $('fgId').value = ''; $('fgNew').classList.add('hidden'); $('loginMsg').innerHTML = ''; loginStep('forgot'); });
+    $('fgBack').addEventListener('click', function (ev) { ev.preventDefault(); $('loginMsg').innerHTML = ''; loginStep('login'); });
+    $('fgSend').addEventListener('click', function () {
+      var r = need(); if (!r) return;
+      api('pinForgot', { request: r }).then(function () {
+        say(t('لو البيانات صحيحة، الطلب وصل HR. ارجع هنا بعد الموافقة واضغط «اتأكد من الموافقة».', 'If the details are correct, the request reached HR. Come back after the approval and tap Check the approval.'), 'ok');
+      }).catch(function (e) { say(e.message, 'err'); });
+    });
+    $('fgCheck').addEventListener('click', function () {
+      var r = need(); if (!r) return;
+      api('pinForgotStatus', { request: r }).then(function (j) {
+        var st = j && j.state;
+        if (st === 'approved') { $('fgNew').classList.remove('hidden'); say(t('HR وافق. اختار PIN جديد.', 'HR approved. Choose a new PIN.'), 'ok'); }
+        else if (st === 'pending') say(t('الطلب لسه عند HR.', 'The request is still with HR.'), 'info');
+        else if (st === 'rejected') say(t('HR رفض الطلب. كلّم HR.', 'HR rejected the request. Please contact HR.'), 'err');
+        else if (st === 'expired') say(t('الموافقة انتهت. ابعت طلب جديد.', 'The approval expired. Send a new request.'), 'err');
+        else say(t('مفيش طلب بالبيانات دي. اتأكد منها أو ابعت طلب.', 'No request with these details. Check them or send a request.'), 'info');
+      }).catch(function (e) { say(e.message, 'err'); });
+    });
+    $('fgSave').addEventListener('click', function () {
+      var r = need(); if (!r) return; var p1 = $('fgP1').value.trim(), p2 = $('fgP2').value.trim();
+      if (!/^\d{6,8}$/.test(p1)) return say(t('الـ PIN لازم يكون من 6 إلى 8 أرقام', 'The PIN must be 6 to 8 digits'), 'err');
+      if (p1 !== p2) return say(t('الـ PIN وتأكيده مش متطابقين', 'The PIN and its confirmation do not match'), 'err');
+      api('pinForgotComplete', { request: { code: r.code, id: r.id, pin: p1 } }).then(function () {
+        $('empCode').value = r.code; $('fgP1').value = ''; $('fgP2').value = ''; $('fgId').value = ''; $('fgNew').classList.add('hidden'); loginStep('login');
+        say(t('تم حفظ الـ PIN الجديد. سجّل الدخول بيه.', 'The new PIN is saved. Sign in with it.'), 'ok');
+      }).catch(function (e) { say(e.message, 'err'); });
+    });
+  })();
+  /* account button: name + code, sign out (same idea as the account button on the HR page) */
+  (function () {
+    function openPinDlg() {
+      var en = LANG === 'en', t = function (a, e) { return en ? e : a; };
+      var ov = document.createElement('div'); ov.id = 'pinDlg'; ov.setAttribute('role', 'dialog');
+      ov.innerHTML = '<div class="pdc"><h3></h3><label></label><input type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" data-k="cur"><label></label><input type="password" inputmode="numeric" autocomplete="new-password" maxlength="8" data-k="n1"><label></label><input type="password" inputmode="numeric" autocomplete="new-password" maxlength="8" data-k="n2"><div class="pdm" aria-live="polite"></div><div class="pdb"><button type="button" class="pds">' + t('حفظ', 'Save') + '</button><button type="button" class="pdx sec">' + t('إلغاء', 'Cancel') + '</button></div></div>';
+      document.body.appendChild(ov);
+      ov.querySelector('h3').textContent = t('تغيير الـ PIN', 'Change PIN');
+      var ls = ov.querySelectorAll('label'); ls[0].textContent = t('الـ PIN الحالي', 'Current PIN'); ls[1].textContent = t('PIN جديد (6 إلى 8 أرقام)', 'New PIN (6 to 8 digits)'); ls[2].textContent = t('أكّد الـ PIN الجديد', 'Confirm the new PIN');
+      var q = function (k) { return ov.querySelector('[data-k="' + k + '"]'); }, m = ov.querySelector('.pdm');
+      function close() { ov.remove(); }
+      function say(x, ok) { m.textContent = x; m.className = 'pdm ' + (ok ? 'ok' : 'er'); }
+      ov.addEventListener('click', function (ev) { if (ev.target === ov) close(); });
+      ov.querySelector('.pdx').addEventListener('click', close);
+      var busy = false;
+      ov.querySelector('.pds').addEventListener('click', function () {
+        if (busy) return;
+        var cur = q('cur').value.trim(), n1 = q('n1').value.trim(), n2 = q('n2').value.trim();
+        if (!cur) return say(t('اكتب الـ PIN الحالي', 'Enter the current PIN'));
+        if (!/^\d{6,8}$/.test(n1)) return say(t('الـ PIN الجديد لازم يكون من 6 إلى 8 أرقام', 'The new PIN must be 6 to 8 digits'));
+        if (n1 !== n2) return say(t('الـ PIN الجديد وتأكيده مش متطابقين', 'The new PIN and its confirmation do not match'));
+        busy = true; say(t('جاري الحفظ…', 'Saving…'), true);
+        api('changePin', { request: { current: cur, pin: n1 } }).then(function () {
+          say(t('تم تغيير الـ PIN. استخدمه في الدخول الجاي.', 'PIN changed. Use it the next time you sign in.'), true);
+          setTimeout(close, 1800);
+        }).catch(function (e) { busy = false; say(String(e && e.message || e)); });
+      });
+      q('cur').focus();
+    }
+    function closeAcct() { var p = document.getElementById('acctPop'); if (p) p.remove(); var b = document.getElementById('acctBtn'); if (b) b.setAttribute('aria-expanded', 'false'); }
+    var ab = document.getElementById('acctBtn'); if (!ab) return;
+    ab.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      if (document.getElementById('acctPop')) { closeAcct(); return; }
+      var nm = String(state.lastOwnName || '').trim(), cd = String(state.pfOwn || state.viewCode || '').trim();
+      var p = document.createElement('div'); p.id = 'acctPop'; p.setAttribute('role', 'menu');
+      var h = document.createElement('div'); h.className = 'ah'; h.textContent = nm || cd || '';
+      if (nm && cd) { var sm = document.createElement('small'); sm.textContent = cd; h.appendChild(sm); }
+      var o = document.createElement('button'); o.type = 'button'; o.textContent = LANG === 'en' ? 'Sign out' : 'خروج';
+      o.addEventListener('click', function () { closeAcct(); if (!confirm(LANG === 'en' ? 'Sign out?' : 'تسجيل الخروج؟')) return; document.getElementById('logoutBtn').click(); });
+      var cp = document.createElement('button'); cp.type = 'button'; cp.textContent = LANG === 'en' ? 'Change PIN' : 'تغيير الـ PIN';
+      cp.addEventListener('click', function () { closeAcct(); openPinDlg(); });
+      if (h.textContent) p.appendChild(h); if (!state.viewCode) p.appendChild(cp); p.appendChild(o);
+      document.body.appendChild(p);
+      var r = ab.getBoundingClientRect(); p.style.top = (r.bottom + 6) + 'px';
+      ab.setAttribute('aria-expanded', 'true');
+    });
+    document.addEventListener('click', function (ev) { if (!ev.target.closest || !ev.target.closest('#acctPop')) closeAcct(); });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeAcct(); });
+    var lw = document.getElementById('logoutBtn'); if (lw) lw.addEventListener('click', closeAcct);
+  })();
 
   $('connectionSettingsMenu').addEventListener('click', function () {
     $('apiUrl').value = apiUrl();
