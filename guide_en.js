@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a8",
+ "version": "Flex-HRMIS_251226a9",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a9": {
+   "title": "Fix for the false expected warning in the service version",
+   "items": [
+    "The sign-in page showed an expected warning even when the service version matched, because the comparison did not understand the number at the end of the version (a1, a2…). Fixed."
+   ]
+  },
   "Flex-HRMIS_251226a8": {
    "title": "Expanded KPI library with categories",
    "items": [

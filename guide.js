@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a8",
+ "version": "Flex-HRMIS_251226a9",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a8",
-  "page": "Flex-HRMIS_251226a8",
-  "portal": "Flex-HRMIS_251226a8"
+  "code": "Flex-HRMIS_251226a9",
+  "page": "Flex-HRMIS_251226a9",
+  "portal": "Flex-HRMIS_251226a9"
  },
  "guides": [
   {
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a9",
+   "date": "2026-12-25",
+   "title": "إصلاح علامة «المتوقع» في نسخة الخدمة",
+   "items": [
+    "كانت صفحة الدخول تعرض تحذير «المتوقع» حتى لو نسخة الخدمة مطابقة، لأن المقارنة ما كانتش بتفهم الرقم اللي في آخر النسخة (a1 وa2…). اتصلحت."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a8",
    "date": "2026-12-25",
