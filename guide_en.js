@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a11",
+ "version": "Flex-HRMIS_251226a13",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,19 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a13": {
+   "title": "Performance indicators in the employee profile",
+   "items": [
+    "The job description in the portal profile no longer lists the library indicators. Performance indicators appear only after the manager sends them to HR and HR approves them, in the My approved performance indicators section."
+   ]
+  },
+  "Flex-HRMIS_251226a12": {
+   "title": "Published only in descriptions and KPIs",
+   "items": [
+    "The Job descriptions screen opens on published positions only; change the filter to see drafts.",
+    "The portal offers KPIs from the published description only when an employee selects."
+   ]
+  },
   "Flex-HRMIS_251226a11": {
    "title": "Job descriptions follow the interface language",
    "items": [
