@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a14",
+ "version": "Flex-HRMIS_251226a15",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a15": {
+   "title": "Managers choose from their department indicators",
+   "items": [
+    "In the portal a manager sees all the indicators of his department with their categories (from the published descriptions, without repeats), picks from them for any position in his team and sends them to HR. There is a search box.",
+    "When HR approves, the approved indicators appear for the employee in the indicators section of the job description and on the performance page."
+   ]
+  },
   "Flex-HRMIS_251226a14": {
    "title": "Portal: Home takes you back to the same place",
    "items": [

@@ -828,7 +828,7 @@ html[data-theme="dark"] .mpchip{background:#173325;color:#a7f3d0}html[data-theme
 .kpp-cat{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;overflow:hidden;background:#fff}.kpp-cat.open{border-color:#0f766e}
 .kpp-cat-h{display:flex;align-items:center;gap:8px;width:100%;margin:0;padding:11px 12px;background:#f1f5f4;color:#0f172a;border:0;border-radius:0;font-weight:700;font-size:14px;text-align:start;cursor:pointer}
 .kpp-cat.open .kpp-cat-h{background:#d9f0ec;color:#0b4f48}.kpp-cat-t{flex:1}.kpp-cat-n{font-size:12px;font-weight:700;padding:2px 9px;border-radius:9px;background:#e2e8f0;color:#334155}.kpp-cat-n.sel{background:#dcfce7;color:#166534}.kpp-cat-c{font-size:11px;opacity:.7}
-.kpp-cat-b{padding:10px}.kpp-cat-done{display:block;width:100%;margin-top:6px;padding:10px;background:#0f766e;color:#fff;border:0;border-radius:9px;font-weight:700;cursor:pointer}
+.kpp-q{width:100%;margin:0 0 8px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit}html[data-theme="dark"] .kpp-q{background:#1c1c1c;color:#f3f4f6;border-color:#444}html[data-theme="dark"] .kpp-q::placeholder{color:#9ca3af}.kpp-cat-b{padding:10px}.kpp-cat-done{display:block;width:100%;margin-top:6px;padding:10px;background:#0f766e;color:#fff;border:0;border-radius:9px;font-weight:700;cursor:pointer}
 html[data-theme="dark"] .kpp-cat{background:#1c1c1c;border-color:#3a3f3d}html[data-theme="dark"] .kpp-cat.open{border-color:#2dd4bf}html[data-theme="dark"] .kpp-cat-h{background:#262b29;color:#e5e7eb}html[data-theme="dark"] .kpp-cat.open .kpp-cat-h{background:#12403b;color:#ccfbf1}html[data-theme="dark"] .kpp-cat-n{background:#374151;color:#e5e7eb}html[data-theme="dark"] .kpp-cat-n.sel{background:#14532d;color:#bbf7d0}html[data-theme="dark"] .kpp-cat-done{background:#0d9488;color:#fff}
 
 #pdFav{margin:0 0 12px}#pdFav .pf-h{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:14px;color:var(--navy)}
@@ -5719,9 +5719,9 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       if (s === 'kpi') {
         var KH = en ? ['No.', 'Indicator'] : ['م', 'المؤشر'];
         h += '<h3 class="jdh" style="background:' + JD_COL[s][0] + ';color:' + JD_COL[s][1] + ';border-inline-start:5px solid ' + JD_COL[s][1] + '">' + LB[list[0].n].si + ' · ' + bi(JD_SECS[s][0], JD_SECS[s][1]) + '</h3><div style="overflow-x:auto"><table class="jdkt"><thead><tr>' + KH.map(function (q) { return '<th>' + q + '</th>'; }).join('') + '</tr></thead><tbody>' + list.map(function (x) {
-          var k = jdKpiParse(jdPk(x)), p = jdPend(x.n), mark = JD.sec === s && can && !p;
+          var k = jdKpiParse(jdPk(x)), p = jdPend(x.n), mark = false;
           return '<tr id="jdi' + x.n + '"' + (f && f.n === x.n ? ' class="sel"' : '') + '><td>' + jdChip(LB[x.n]) + '</td><td><b>' + esc(k.n) + '</b>' + (k.df ? '<div class="kd">' + esc(k.df) + '</div>' : '') + (k.fm ? '<div class="kf" dir="' + (en ? 'ltr' : 'rtl') + '">' + esc(k.fm) + '</div>' : '') + (p ? '<div><span class="badge b-Pending">' + bi('طلب قيد المراجعة', 'Request under review') + '</span></div>' : '') + (mark ? '<div class="jdmk" style="position:static;margin-top:4px"><button type="button" class="jdm jdm-e" data-jde="' + x.n + '" aria-label="' + esc(L('تعديل', 'Edit')) + '">&#8943;</button><button type="button" class="jdm jdm-x" data-jddel="' + x.n + '" aria-label="' + esc(L('إلغاء', 'Remove')) + '">&#10005;</button></div>' : '') + '</td></tr>';
-        }).join('') + '</tbody></table></div>' + (can ? '<div class="jdsecbar"><button type="button" class="sec jdb" data-jdsec="' + s + '">' + (JD.sec === s ? bi('إغلاق', 'Close') : bi('طلب تعديل', 'Request edit')) + '</button></div>' : '');
+        }).join('') + '</tbody></table></div><p class="small">' + bi('مؤشرات الأداء بتتحدد من المدير وبتتعتمد من HR.', 'Performance indicators are chosen by the manager and approved by HR.') + '</p>';
         return;
       }
       var lgv = '';
@@ -6218,12 +6218,12 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function kppFq(f) { return f === 'Y' ? bi('سنوي', 'Yearly') : f === 'Q' ? bi('ربع سنوي', 'Quarterly') : bi('شهري', 'Monthly'); }
   function kppLoad() {
     KPPS.busy = true; $('kppBody').innerHTML = loadingHtml();
-    api('kpPropMine', { request: {} }).then(function (j) { KPPS.d = j; KPPS.loaded = true; if (KPPS.key && !kppRow()) KPPS.key = ''; })
+    api('kpPropMine', { request: {} }).then(function (j) { KPPS.d = kppLink(j); KPPS.loaded = true; if (KPPS.key && !kppRow()) KPPS.key = ''; })
       .catch(function (e) { if (!handleError(e)) msg($('kppMsg'), e.message, 'err'); })
       .then(function () { KPPS.busy = false; kppRender(); });
   }
   function kppOpenPos(key) {
-    KPPS.key = key; KPPS.gone = {}; KPPS.cat = ''; var r = kppRow(); KPPS.mode = ''; KPPS.items = [];
+    KPPS.key = key; KPPS.gone = {}; KPPS.cat = ''; KPPS.q = ''; var r = kppRow(); KPPS.mode = ''; KPPS.items = [];
     if (r) {
       var src = r.prop && !r.prop.Other ? r.prop.Items : r.active;
       KPPS.items = JSON.parse(JSON.stringify(src || []));
@@ -6236,6 +6236,9 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var c = kppTot(), mn = (KPPS.d && KPPS.d.min) || 4, mx = (KPPS.d && KPPS.d.max) || 7, ok = c.n >= mn && c.n <= mx && Math.abs(c.t - 100) < 0.01;
     return '<div id="kppCnt" class="kpp-cnt ' + (ok ? 'ok' : 'bad') + '">' + esc(L('المؤشرات المختارة: ' + c.n + ' · مجموع أوزان المؤشرات: ' + c.t + ' من 100', 'Selected KPIs: ' + c.n + ' · total KPIs weights: ' + c.t + ' of 100')) + '</div>';
   }
+  /* the indicators of the department come once per department; every position row points at its department's list */
+  document.addEventListener('input', function (ev) { var t = ev.target; if (!t || t.id !== 'kppQ') return; KPPS.q = t.value; var pos = t.selectionStart; clearTimeout(KPPS._qt); KPPS._qt = setTimeout(function () { kppRender(); var n = $('kppQ'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} } }, 200); });
+  function kppLink(j) { try { (j.rows || []).forEach(function (r) { if (!r.pool) r.pool = (j.pools && j.pools[r.pk]) || []; }); } catch (e) {} return j; }
   function kppRender() {
     var b = $('kppBody'); if (!b) return; var d = KPPS.d;
     if (!d) { b.innerHTML = KPPS.busy ? loadingHtml() : ''; return; }
@@ -6265,10 +6268,15 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         return '<label class="kpp-pool' + (on ? ' on' : '') + '"><input type="checkbox" data-kpp="togpool" data-q="' + qi + '"' + (on ? ' checked' : '') + (ed === 'add' ? '' : ' disabled') + '><div><b>' + esc(kppNm(q)) + '</b>' + '<ul class="kpp-ul small">' + (kppDf(q) ? '<li><b>' + bi('الشرح', 'Description') + ':</b> ' + esc(kppDf(q)) + '</li>' : '') + (kppFm(q) ? '<li><b>' + bi('المعادلة', 'Formula') + ':</b> <span dir="' + (LANG === 'en' ? 'ltr' : 'rtl') + '">' + esc(kppFm(q)) + '</span></li>' : '') +
           '<li><b>' + bi('الوزن', 'Weight') + ':</b> ' + esc(curW === '' || curW == null ? '-' : curW + '%') + '</li><li><b>' + bi('المستهدف', 'Target') + ':</b> ' + esc(curT === '' || curT == null ? '-' : curT + (q.Unit ? ' ' + q.Unit : '')) + ' (' + kppFq(q.Freq) + ')</li></ul></div></label>';
       };
-      h += '<h3 id="kppTop" style="margin:14px 0 6px;font-size:15px">' + esc(ed === 'add' ? L('مؤشرات الوظيفة (علّم من ' + mn0 + ' لـ ' + mx0 + ')', 'Position indicators (tick ' + mn0 + ' to ' + mx0 + ')') : L('مؤشرات الوظيفة', 'Position indicators')) + '</h3>';
-      if (!r.pool.length) h += '<p class="small">' + esc(L('مفيش مؤشرات في توصيف الوظيفة. أضف مؤشر جديد من تحت وهيروح لـ HR.', 'The position description has no indicators. Add a new one below; it goes to HR.')) + '</p>';
+      h += '<h3 id="kppTop" style="margin:14px 0 6px;font-size:15px">' + esc(ed === 'add' ? L('مؤشرات الإدارة (علّم من ' + mn0 + ' لـ ' + mx0 + ')', 'Department indicators (tick ' + mn0 + ' to ' + mx0 + ')') : L('مؤشرات الإدارة', 'Department indicators')) + '</h3>';
+      if (!r.pool.length) h += '<p class="small">' + esc(L('مفيش مؤشرات منشورة في توصيفات الإدارة. أضف مؤشر جديد من تحت وهيروح لـ HR.', 'The department has no published indicators. Add a new one below; it goes to HR.')) + '</p>';
       else {
-        var grp = [], gix = {};
+        var grp = [], gix = {}, sq = String(KPPS.q || '').trim().toLowerCase();
+        h += '<input type="search" id="kppQ" class="kpp-q" value="' + esc(KPPS.q || '') + '" placeholder="' + esc(L('ابحث في مؤشرات الإدارة…', 'Search the department indicators…')) + '" autocomplete="off">';
+        if (sq) {
+          var hits = []; r.pool.forEach(function (q, qi) { if ((kppNm(q) + ' ' + kppDf(q) + ' ' + (q.CatAr || '') + ' ' + (q.CatEn || '') + ' ' + (q.NameAr || '') + ' ' + (q.NameEn || '')).toLowerCase().indexOf(sq) >= 0) hits.push(qi); });
+          h += '<p class="small">' + esc(L('نتايج البحث: ' + hits.length, 'Search results: ' + hits.length)) + '</p>' + hits.slice(0, 60).map(function (qi) { return poolItem(r.pool[qi], qi); }).join('') + (hits.length > 60 ? '<p class="small">' + esc(L('اكتب أكتر لتضييق النتايج.', 'Type more to narrow the results.')) + '</p>' : '');
+        } else {
         r.pool.forEach(function (q, qi) { var c = (LANG === 'en' ? (q.CatEn || q.CatAr) : (q.CatAr || q.CatEn)) || ''; if (!(c in gix)) { gix[c] = grp.length; grp.push({ c: c, ids: [] }); } grp[gix[c]].ids.push(qi); });
         if (grp.length < 2 && !grp[0].c) h += r.pool.map(poolItem).join('');
         else {
@@ -6279,6 +6287,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
             if (open) h += '<div class="kpp-cat-b">' + g.ids.map(function (qi) { return poolItem(r.pool[qi], qi); }).join('') + '<button type="button" class="kpp-cat-done" data-kpp="catdone">' + esc(ed === 'add' ? L('اختيار والعودة للمؤشرات', 'Select and back to KPIs') : L('رجوع للمؤشرات', 'Back to KPIs')) + '</button></div>';
             h += '</div>';
           });
+        }
         }
       }
     }
@@ -6315,7 +6324,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (submit && !confirm(L('هتبعت المقترح لـ HR للاعتماد. تكمل؟', 'Send the proposal to HR for approval?'))) return;
     KPPS.busy = true; kppRender();
     api(submit ? 'kpPropSubmit' : 'kpPropSave', { request: { jdKey: r.key, year: KPPS.d.year, items: KPPS.items } })
-      .then(function () { msg($('kppMsg'), submit ? 'اتبعت لـ HR | Sent to HR' : 'اتحفظت المسودة | Draft saved', 'ok'); KPPS.busy = false; return api('kpPropMine', { request: {} }).then(function (j) { KPPS.d = j; var k = KPPS.key; if (submit) KPPS.key = ''; else kppOpenPos(k); }); })
+      .then(function () { msg($('kppMsg'), submit ? 'اتبعت لـ HR | Sent to HR' : 'اتحفظت المسودة | Draft saved', 'ok'); KPPS.busy = false; return api('kpPropMine', { request: {} }).then(function (j) { KPPS.d = kppLink(j); var k = KPPS.key; if (submit) KPPS.key = ''; else kppOpenPos(k); }); })
       .catch(function (e) { if (!handleError(e)) msg($('kppMsg'), e.message, 'err'); })
       .then(function () { KPPS.busy = false; kppRender(); try { $('kppCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_e) {} });
   }
@@ -6345,7 +6354,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     else if (a === 'cancelmode') { KPPS.mode = ''; kppOpenPos(KPPS.key); }
     else if (a === 'save') kppSave(false);
     else if (a === 'submit') kppSave(true);
-    else if (a === 'withdraw' && r) { KPPS.busy = true; api('kpPropWithdraw', { request: { jdKey: r.key, year: KPPS.d.year } }).then(function () { return api('kpPropMine', { request: {} }); }).then(function (j) { KPPS.d = j; kppOpenPos(r.key); }).catch(function (e) { if (!handleError(e)) msg($('kppMsg'), e.message, 'err'); }).then(function () { KPPS.busy = false; kppRender(); }); }
+    else if (a === 'withdraw' && r) { KPPS.busy = true; api('kpPropWithdraw', { request: { jdKey: r.key, year: KPPS.d.year } }).then(function () { return api('kpPropMine', { request: {} }); }).then(function (j) { KPPS.d = kppLink(j); kppOpenPos(r.key); }).catch(function (e) { if (!handleError(e)) msg($('kppMsg'), e.message, 'err'); }).then(function () { KPPS.busy = false; kppRender(); }); }
   });
   $('kppBody').addEventListener('input', function (ev) {
     var t = ev.target, w = t.getAttribute && t.getAttribute('data-kpw'), g = t.getAttribute && t.getAttribute('data-kpt'), it;
