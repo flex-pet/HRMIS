@@ -223,6 +223,7 @@ body.viewing #menuWrap{display:none !important}
 .badge{font-size:12px;padding:3px 9px;border-radius:999px;font-weight:700;text-align:center}
 .b-Pending{background:#fff7ed;color:var(--warn)}
 .b-Approved{background:#ecfdf5;color:var(--ok)}
+.b-Selected{background:#e0e7ff;color:#3730a3}
 .b-Rejected{background:#fef2f2;color:var(--bad)}
 .b-Withdrawn{background:#f1f5f9;color:#475569}
 .linkbtn{display:inline-block;width:auto;margin:4px 0 0;padding:4px 10px;background:#eef2ff;color:var(--navy);border:1px solid #c7d2fe;border-radius:999px;font-size:13px}
@@ -597,6 +598,7 @@ html[data-theme="dark"] .msg.busy::before{border:2px solid #284973;border-top-co
 html[data-theme="dark"] .req{background:#1c1c1c}
 html[data-theme="dark"] .b-Pending{background:#33230f}
 html[data-theme="dark"] .b-Approved{background:#133123}
+html[data-theme="dark"] .b-Selected{background:#26275a;color:#c7d2fe}
 html[data-theme="dark"] .b-Rejected{background:#2f1111}
 html[data-theme="dark"] .b-Withdrawn{background:#1a2229;color:#cad2dc}
 html[data-theme="dark"] .linkbtn{background:#0f1733;color:#9db8e6;border:1px solid #273670}
@@ -6208,7 +6210,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     }
   });
   var KPPS = { d: null, key: '', items: [], busy: false, loaded: false };
-  var KPP_ST = { Draft: ['مسودة', 'Draft', 'Pending'], Submitted: ['عند HR', 'With HR', 'Pending'], Returned: ['مرتجع للتعديل', 'Returned', 'Rejected'], Approved: ['معتمد', 'Approved', 'Approved'], Selected: ['مختارة', 'Selected', 'Pending'] };
+  var KPP_ST = { Draft: ['مسودة', 'Draft', 'Pending'], Submitted: ['مختارة · عند HR', 'Selected · with HR', 'Selected'], Returned: ['مرتجع للتعديل', 'Returned', 'Rejected'], Approved: ['معتمد', 'Approved', 'Approved'], Selected: ['مختارة', 'Selected', 'Selected'] };
   function kppNm(o) { return LANG === 'en' ? (o.NameEn || o.NameAr || '') : (o.NameAr || o.NameEn || ''); }
   function kppDf(o) { return LANG === 'en' ? (o.DefEn || o.DefAr || '') : (o.DefAr || o.DefEn || ''); }
   function kppFm(o) { return LANG === 'en' ? (o.FmEn || o.FmAr || '') : (o.FmAr || o.FmEn || ''); }
@@ -6358,7 +6360,21 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   });
   $('kppBody').addEventListener('input', function (ev) {
     var t = ev.target, w = t.getAttribute && t.getAttribute('data-kpw'), g = t.getAttribute && t.getAttribute('data-kpt'), it;
-    if (w !== null && w !== undefined) { it = KPPS.items[+w]; if (it) it.Weight = t.value === '' ? '' : Number(t.value); }
+    if (w !== null && w !== undefined) {
+      it = KPPS.items[+w];
+      if (it) {
+        var wv = t.value === '' ? '' : Number(t.value);
+        /* the weights can never go over 100 in total: what is typed is cut down to what is left */
+        if (wv !== '') {
+          var others = 0; KPPS.items.forEach(function (x, xi) { if (xi !== +w) others += Number(x.Weight) || 0; });
+          var left = Math.max(0, Math.round((100 - others) * 100) / 100);
+          if (wv > left) { wv = left; t.value = String(left); msg($('kppMsg'), 'مجموع الأوزان مينفعش يعدّي 100 (المتبقي ' + left + ') | The weights cannot go over 100 in total (left: ' + left + ')', 'err'); }
+          else if (wv < 0) { wv = 0; t.value = '0'; }
+          else msg($('kppMsg'), '', '');
+        }
+        it.Weight = wv;
+      }
+    }
     else if (g !== null && g !== undefined) { it = KPPS.items[+g]; if (it) it.Target = t.value === '' ? '' : Number(t.value); }
     else return;
     var c = $('kppCnt'); if (c) { var h = document.createElement('div'); h.innerHTML = kppCntHtml(); c.className = h.firstChild.className; c.textContent = h.firstChild.textContent; }

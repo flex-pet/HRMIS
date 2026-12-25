@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a19",
+ "version": "Flex-HRMIS_251226a21",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,19 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a21": {
+   "title": "HR page: KPIs proposals inside the KPIs library",
+   "items": [
+    "The KPI proposals screen is now a second tab named KPIs proposals inside KPIs library, next to the library tab, and no longer has its own menu item."
+   ]
+  },
+  "Flex-HRMIS_251226a20": {
+   "title": "Portal: Selected status and weights capped at 100",
+   "items": [
+    "A position whose indicators the manager chose and sent to HR shows Selected · with HR in a distinct blue; when HR approves it becomes Approved.",
+    "While typing the indicator weights, the total can never go over 100: a number above what is left is cut down to what is left, with a message."
+   ]
+  },
   "Flex-HRMIS_251226a19": {
    "title": "Portal: floating search box",
    "items": [
@@ -3089,7 +3102,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Performance & Development › KPI proposals"
+   "where": "Menu › Performance & Development › مقترحات مؤشرات الأداء"
   },
   "hrkpi": {
    "title": "KPIs library",
