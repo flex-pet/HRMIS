@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a21",
+ "version": "Flex-HRMIS_251226a23",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,20 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a23": {
+   "title": "HR page: HR Budget",
+   "items": [
+    "A new HR Budget screen in the payroll section: assumptions (15% base and 20% high raise from January, overtime, bonus, inflation, exchange rates), payroll from the payroll engine data, hiring plan, other costs in different currencies, and a summary comparing the two scenarios.",
+    "Staged approval: draft, Finance, then Site Head, with a return note and a dated log. The data is saved on the server and the summary exports to CSV."
+   ]
+  },
+  "Flex-HRMIS_251226a22": {
+   "title": "Portal: weights split automatically when an indicator is added or removed",
+   "items": [
+    "Until you type a weight yourself, the weights are split evenly across the chosen indicators and add up to 100; they adjust when you add or remove one.",
+    "Once you type a weight, a newly added indicator takes what is left of 100 (or zero if nothing is left) and the weights you typed stay as they are."
+   ]
+  },
   "Flex-HRMIS_251226a21": {
    "title": "HR page: KPIs proposals inside the KPIs library",
    "items": [

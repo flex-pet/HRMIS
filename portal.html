@@ -6241,8 +6241,23 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   /* the indicators of the department come once per department; every position row points at its department's list */
   document.addEventListener('input', function (ev) { var t = ev.target; if (!t || t.id !== 'kppQ') return; KPPS.q = t.value; var pos = t.selectionStart; clearTimeout(KPPS._qt); KPPS._qt = setTimeout(function () { kppRender(); var n = $('kppQ'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} } }, 200); });
   function kppLink(j) { try { (j.rows || []).forEach(function (r) { if (!r.pool) r.pool = (j.pools && j.pools[r.pk]) || []; }); } catch (e) {} return j; }
+  /* weights follow the list: while nobody typed a weight they are split evenly to 100; once some were typed, the new indicators take what is left */
+  function kppRebalance() {
+    var its = KPPS.items || []; if (!its.length) return;
+    var auto = its.every(function (i) { return i.Weight === '' || i.Weight == null || i._aw; });
+    if (auto) {
+      var base = Math.floor(10000 / its.length) / 100, tot = 0; its.forEach(function (i, n) { i.Weight = base; i._aw = 1; tot += base; });
+      its[0].Weight = Math.round((base + (100 - tot)) * 100) / 100;
+    } else {
+      var blank = its.filter(function (i) { return i.Weight === '' || i.Weight == null; }); if (!blank.length) return;
+      var used = 0; its.forEach(function (i) { used += Number(i.Weight) || 0; });
+      var left = Math.max(0, 100 - used), each = Math.floor(left / blank.length * 100) / 100;
+      blank.forEach(function (i) { i.Weight = each; });
+    }
+  }
   function kppRender() {
     var b = $('kppBody'); if (!b) return; var d = KPPS.d;
+    if (d && KPPS.key && KPPS.items && KPPS.items.length !== KPPS._cnt) { KPPS._cnt = KPPS.items.length; kppRebalance(); }
     if (!d) { b.innerHTML = KPPS.busy ? loadingHtml() : ''; return; }
     var yr = '<p class="small">' + esc(L('سنة الخطة: ', 'Plan year: ')) + '<b>' + d.year + '</b></p>';
     if (!KPPS.key) {
@@ -6342,7 +6357,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     else if (a === 'togpool' && r) {
       var q2 = r.pool[+t.getAttribute('data-q')]; if (!q2) return; var k2 = kppKey(q2), ix = -1; KPPS.items.forEach(function (i, n) { if (kppKey(i) === k2) ix = n; });
       if (ix >= 0) { var gx = KPPS.items[ix]; (KPPS.gone = KPPS.gone || {})[k2] = { Weight: gx.Weight, Target: gx.Target }; KPPS.items.splice(ix, 1); msg($('kppMsg'), '', ''); kppRender(); }
-      else { var mx2 = (KPPS.d && KPPS.d.max) || 7; if (KPPS.items.length >= mx2) { msg($('kppMsg'), 'الحد الأقصى ' + mx2 + ' مؤشرات. شيل مؤشر الأول | At most ' + mx2 + ' indicators. Remove one first', 'err'); kppRender(); return; } msg($('kppMsg'), '', ''); var ni = kppFromPool(q2), gn = KPPS.gone && KPPS.gone[k2]; if (gn) { ni.Weight = gn.Weight; ni.Target = gn.Target; } KPPS.items.push(ni); kppRender(); }
+      else { var mx2 = (KPPS.d && KPPS.d.max) || 7; if (KPPS.items.length >= mx2) { msg($('kppMsg'), 'الحد الأقصى ' + mx2 + ' مؤشرات. شيل مؤشر الأول | At most ' + mx2 + ' indicators. Remove one first', 'err'); kppRender(); return; } msg($('kppMsg'), '', ''); var ni = kppFromPool(q2), gn = KPPS.gone && KPPS.gone[k2]; if (gn) { ni.Target = gn.Target; } KPPS.items.push(ni); kppRender(); }
     }
     else if (a === 'addpool' && r) { var q = r.pool[+t.getAttribute('data-q')]; if (q) { if (KPPS.items.length >= ((KPPS.d && KPPS.d.max) || 7)) { msg($('kppMsg'), 'الحد الأقصى ' + ((KPPS.d && KPPS.d.max) || 7) + ' مؤشرات | At most ' + ((KPPS.d && KPPS.d.max) || 7) + ' indicators', 'err'); return; } msg($('kppMsg'), '', ''); KPPS.items.push(kppFromPool(q)); kppRender(); } }
     else if (a === 'addnew') {
@@ -6372,7 +6387,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
           else if (wv < 0) { wv = 0; t.value = '0'; }
           else msg($('kppMsg'), '', '');
         }
-        it.Weight = wv;
+        it.Weight = wv; delete it._aw;
       }
     }
     else if (g !== null && g !== undefined) { it = KPPS.items[+g]; if (it) it.Target = t.value === '' ? '' : Number(t.value); }
