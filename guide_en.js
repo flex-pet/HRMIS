@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a23",
+ "version": "Flex-HRMIS_251226a26",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,24 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a26": {
+   "title": "Portal: warnings inside the floating counter",
+   "items": [
+    "The over-100 weight message and the maximum-indicators message now show inside the floating counter box at the top of the screen, so they are visible wherever you are on the page."
+   ]
+  },
+  "Flex-HRMIS_251226a25": {
+   "title": "Portal: clearer message when a weight goes over 100",
+   "items": [
+    "When a typed weight would push the total over 100, it is set to the most that fits, and a message gives that number and suggests lowering another indicator for more."
+   ]
+  },
+  "Flex-HRMIS_251226a24": {
+   "title": "Portal: Selected indicators until HR approves",
+   "items": [
+    "The list heading on the indicators screen reads Selected indicators until HR approves, then Approved indicators while the list is exactly what HR approved. Any change takes it back to Selected."
+   ]
+  },
   "Flex-HRMIS_251226a23": {
    "title": "HR page: HR Budget",
    "items": [

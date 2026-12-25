@@ -273,7 +273,7 @@ button.xbtn{padding:4px 12px;font-size:12px;white-space:nowrap;margin-top:6px}
 .kpp-it{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fff}.kpp-h{display:flex;gap:8px;justify-content:space-between;align-items:flex-start}.kpp-h button{padding:4px 10px;background:#fee2e2;color:#991b1b;flex:0 0 auto}
 .kpp-tag{display:inline-block;font-size:11px;padding:1px 8px;border-radius:9px;background:#e0f2f1;color:#0f766e;margin-inline-start:6px;font-weight:700}.kpp-tag.n{background:#fef3c7;color:#92400e}
 .kpp-req{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.kpp-req button{flex:1 1 30%;min-width:0}.kpp-ro{font-weight:700;font-size:16px;padding:6px 0}
-.kpp-cnt{position:sticky;top:var(--stkH,var(--hdrH,64px));z-index:40;box-shadow:0 2px 8px rgba(0,0,0,.15);padding:8px 12px;border-radius:8px;margin:8px 0;font-weight:700;font-size:14px}.kpp-cnt.ok{background:#dcfce7;color:#166534}.kpp-cnt.bad{background:#fef3c7;color:#92400e}
+.kpp-cnt{position:sticky;top:var(--stkH,var(--hdrH,64px));z-index:40;box-shadow:0 2px 8px rgba(0,0,0,.15);padding:8px 12px;border-radius:8px;margin:8px 0;font-weight:700;font-size:14px}.kpp-w{font-weight:600;font-size:13px;margin-top:4px}.kpp-cnt.ok{background:#dcfce7;color:#166534}.kpp-cnt.bad{background:#fef3c7;color:#92400e}
 .kpp-pool{border:1px dashed var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px;display:flex;gap:8px;justify-content:space-between;align-items:center}.kpp-pool.on{background:#E8F5E9;border-style:solid}label.kpp-pool{cursor:pointer;justify-content:flex-start;align-items:flex-start;font-weight:400}label.kpp-pool input{width:auto;margin:3px 0 0;flex:0 0 auto}.kpp-pool button{padding:5px 12px;flex:0 0 auto}
 .kmt{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 12px}.kmt th{padding:6px;background:#eef3f0;border:1px solid #cfd8d3;text-align:center;font-size:12px}.kmt td{padding:6px;border:1px solid #dfe9e4;vertical-align:top;text-align:center}.kmt .kd{font-size:12px;color:#556;margin-top:2px}.kmt .kf{font-size:11px;color:#6a7a73;margin-top:2px}
 .deleg-row{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px;font-size:13px}
@@ -6233,10 +6233,18 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     msg($('kppMsg'), '', ''); kppRender();
   }
   function kppFromPool(p) { return { KpiId: '', NameAr: p.NameAr, NameEn: p.NameEn, DefAr: p.DefAr, DefEn: p.DefEn, FmAr: p.FmAr, FmEn: p.FmEn, Unit: p.Unit, Dir: p.Dir, Freq: p.Freq, Weight: '', Target: p.Target === '' ? '' : Number(p.Target), Selection: 'Optional' }; }
+  /* the warning shows inside the floating counter so it is always in view, wherever the page is scrolled */
+  function kppCntRefresh() { var c = $('kppCnt'); if (c) { var h = document.createElement('div'); h.innerHTML = kppCntHtml(); c.className = h.firstChild.className; c.innerHTML = h.firstChild.innerHTML; } }
+  function kppWarn(t) { KPPS.warn = t || ''; clearTimeout(KPPS._wt); if (t) KPPS._wt = setTimeout(function () { KPPS.warn = ''; kppCntRefresh(); }, 9000); kppCntRefresh(); }
+  /* approved only while the list on screen is exactly what HR approved; any pick, removal or weight change makes it Selected until HR approves again */
+  function kppIsApproved(r) {
+    if (!r || r.prop || !r.approvedAt || !r.active || !r.active.length || r.active.length !== KPPS.items.length) return false;
+    return r.active.every(function (a) { return KPPS.items.some(function (i) { return kppKey(i) === kppKey(a) && (a.Weight == null || a.Weight === '' || Number(i.Weight) === Number(a.Weight)); }); });
+  }
   function kppTot() { var n = KPPS.items.length, t = 0; KPPS.items.forEach(function (i) { t += Number(i.Weight) || 0; }); return { n: n, t: Math.round(t * 100) / 100 }; }
   function kppCntHtml() {
     var c = kppTot(), mn = (KPPS.d && KPPS.d.min) || 4, mx = (KPPS.d && KPPS.d.max) || 7, ok = c.n >= mn && c.n <= mx && Math.abs(c.t - 100) < 0.01;
-    return '<div id="kppCnt" class="kpp-cnt ' + (ok ? 'ok' : 'bad') + '">' + esc(L('المؤشرات المختارة: ' + c.n + ' · مجموع أوزان المؤشرات: ' + c.t + ' من 100', 'Selected KPIs: ' + c.n + ' · total KPIs weights: ' + c.t + ' of 100')) + '</div>';
+    return '<div id="kppCnt" class="kpp-cnt ' + (ok && !KPPS.warn ? 'ok' : 'bad') + '">' + esc(L('المؤشرات المختارة: ' + c.n + ' · مجموع أوزان المؤشرات: ' + c.t + ' من 100', 'Selected KPIs: ' + c.n + ' · total KPIs weights: ' + c.t + ' of 100')) + '' + (KPPS.warn ? '<div class="kpp-w">' + esc(KPPS.warn) + '</div>' : '') + '</div>';
   }
   /* the indicators of the department come once per department; every position row points at its department's list */
   document.addEventListener('input', function (ev) { var t = ev.target; if (!t || t.id !== 'kppQ') return; KPPS.q = t.value; var pos = t.selectionStart; clearTimeout(KPPS._qt); KPPS._qt = setTimeout(function () { kppRender(); var n = $('kppQ'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} } }, 200); });
@@ -6309,7 +6317,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       }
     }
     var pk = {}; (r.pool || []).forEach(function (q) { pk[kppKey(q)] = 1; });
-    if (ed || KPPS.items.some(function (i) { return !pk[kppKey(i)]; })) h += '<h3 style="margin:14px 0 6px;font-size:15px">' + (ed ? bi('المؤشرات المعتمدة', 'Approved indicators') : bi('مؤشرات إضافية', 'Additional indicators')) + '</h3>';
+    if (ed || KPPS.items.some(function (i) { return !pk[kppKey(i)]; })) h += '<h3 style="margin:14px 0 6px;font-size:15px">' + (ed ? (kppIsApproved(r) ? bi('المؤشرات المعتمدة', 'Approved indicators') : bi('المؤشرات المختارة', 'Selected indicators')) : bi('مؤشرات إضافية', 'Additional indicators')) + '</h3>';
     KPPS.items.forEach(function (it, i) {
       var man = false; if (!ed && pk[kppKey(it)]) return;
       h += '<div class="kpp-it"><div class="kpp-h"><div><b>' + esc(kppNm(it)) + '</b>' + (man ? '<span class="kpp-tag">' + esc(L('إلزامي', 'Mandatory')) + '</span>' : '') + (it.New ? '<span class="kpp-tag n">' + esc(L('جديد', 'New')) + '</span>' : '') + '</div>' +
@@ -6357,13 +6365,13 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     else if (a === 'togpool' && r) {
       var q2 = r.pool[+t.getAttribute('data-q')]; if (!q2) return; var k2 = kppKey(q2), ix = -1; KPPS.items.forEach(function (i, n) { if (kppKey(i) === k2) ix = n; });
       if (ix >= 0) { var gx = KPPS.items[ix]; (KPPS.gone = KPPS.gone || {})[k2] = { Weight: gx.Weight, Target: gx.Target }; KPPS.items.splice(ix, 1); msg($('kppMsg'), '', ''); kppRender(); }
-      else { var mx2 = (KPPS.d && KPPS.d.max) || 7; if (KPPS.items.length >= mx2) { msg($('kppMsg'), 'الحد الأقصى ' + mx2 + ' مؤشرات. شيل مؤشر الأول | At most ' + mx2 + ' indicators. Remove one first', 'err'); kppRender(); return; } msg($('kppMsg'), '', ''); var ni = kppFromPool(q2), gn = KPPS.gone && KPPS.gone[k2]; if (gn) { ni.Target = gn.Target; } KPPS.items.push(ni); kppRender(); }
+      else { var mx2 = (KPPS.d && KPPS.d.max) || 7; if (KPPS.items.length >= mx2) { kppWarn('الحد الأقصى ' + mx2 + ' مؤشرات. شيل مؤشر الأول | At most ' + mx2 + ' indicators. Remove one first'); kppRender(); return; } msg($('kppMsg'), '', ''); var ni = kppFromPool(q2), gn = KPPS.gone && KPPS.gone[k2]; if (gn) { ni.Target = gn.Target; } KPPS.items.push(ni); kppRender(); }
     }
-    else if (a === 'addpool' && r) { var q = r.pool[+t.getAttribute('data-q')]; if (q) { if (KPPS.items.length >= ((KPPS.d && KPPS.d.max) || 7)) { msg($('kppMsg'), 'الحد الأقصى ' + ((KPPS.d && KPPS.d.max) || 7) + ' مؤشرات | At most ' + ((KPPS.d && KPPS.d.max) || 7) + ' indicators', 'err'); return; } msg($('kppMsg'), '', ''); KPPS.items.push(kppFromPool(q)); kppRender(); } }
+    else if (a === 'addpool' && r) { var q = r.pool[+t.getAttribute('data-q')]; if (q) { if (KPPS.items.length >= ((KPPS.d && KPPS.d.max) || 7)) { kppWarn('الحد الأقصى ' + ((KPPS.d && KPPS.d.max) || 7) + ' مؤشرات | At most ' + ((KPPS.d && KPPS.d.max) || 7) + ' indicators'); return; } msg($('kppMsg'), '', ''); KPPS.items.push(kppFromPool(q)); kppRender(); } }
     else if (a === 'addnew') {
       var v = function (id) { return ($(id).value || '').trim(); }, na = v('kpnAr'), ne = v('kpnEn');
       if (!na && !ne) { msg($('kppMsg'), 'اكتب اسم المؤشر | Enter the indicator name', 'err'); return; }
-      if (KPPS.items.length >= ((KPPS.d && KPPS.d.max) || 7)) { msg($('kppMsg'), 'الحد الأقصى ' + ((KPPS.d && KPPS.d.max) || 7) + ' مؤشرات | At most ' + ((KPPS.d && KPPS.d.max) || 7) + ' indicators', 'err'); return; }
+      if (KPPS.items.length >= ((KPPS.d && KPPS.d.max) || 7)) { kppWarn('الحد الأقصى ' + ((KPPS.d && KPPS.d.max) || 7) + ' مؤشرات | At most ' + ((KPPS.d && KPPS.d.max) || 7) + ' indicators'); return; }
       var nk = kppKey({ NameAr: na, NameEn: ne }); if (KPPS.items.some(function (i) { return kppKey(i) === nk; })) { msg($('kppMsg'), 'المؤشر ده مضاف قبل كده | This indicator is already added', 'err'); return; }
       msg($('kppMsg'), '', ''); KPPS.items.push({ KpiId: '', NameAr: na || ne, NameEn: ne || na, DefAr: v('kpnDf'), DefEn: v('kpnDf'), FmAr: v('kpnFm'), FmEn: v('kpnFm'), Unit: v('kpnUn'), Dir: v('kpnDr') === 'down' ? 'down' : 'up', Freq: v('kpnFq') || 'M', Weight: '', Target: '', Selection: 'Optional', New: true }); kppRender();
     }
@@ -6383,16 +6391,16 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         if (wv !== '') {
           var others = 0; KPPS.items.forEach(function (x, xi) { if (xi !== +w) others += Number(x.Weight) || 0; });
           var left = Math.max(0, Math.round((100 - others) * 100) / 100);
-          if (wv > left) { wv = left; t.value = String(left); msg($('kppMsg'), 'مجموع الأوزان مينفعش يعدّي 100 (المتبقي ' + left + ') | The weights cannot go over 100 in total (left: ' + left + ')', 'err'); }
+          if (wv > left) { wv = left; t.value = String(left); kppWarn('مجموع الأوزان مينفعش يعدّي 100. أقصى وزن ممكن للمؤشر ده ' + left + '٪' + (left > 0 ? '، وحطيته لك' : '') + '. لو عايز وزن أكبر، قلّل وزن مؤشر تاني الأول | The weights cannot go over 100 in total. The most this indicator can take is ' + left + '%' + (left > 0 ? ', so it was set to that' : '') + '. To give it more, lower another indicator\'s weight first'); }
           else if (wv < 0) { wv = 0; t.value = '0'; }
-          else msg($('kppMsg'), '', '');
+          else kppWarn('');
         }
         it.Weight = wv; delete it._aw;
       }
     }
     else if (g !== null && g !== undefined) { it = KPPS.items[+g]; if (it) it.Target = t.value === '' ? '' : Number(t.value); }
     else return;
-    var c = $('kppCnt'); if (c) { var h = document.createElement('div'); h.innerHTML = kppCntHtml(); c.className = h.firstChild.className; c.textContent = h.firstChild.textContent; }
+    kppCntRefresh();
   });
   /* the employee's own approved KPIs, shown above the job description */
   function kmPer(p) { var m = /^(\d{4})-(M(\d\d)|Q(\d)|Y)$/.exec(p || ''); if (!m) return ''; var mn = ['يناير|Jan', 'فبراير|Feb', 'مارس|Mar', 'أبريل|Apr', 'مايو|May', 'يونيو|Jun', 'يوليو|Jul', 'أغسطس|Aug', 'سبتمبر|Sep', 'أكتوبر|Oct', 'نوفمبر|Nov', 'ديسمبر|Dec']; if (m[3]) { var x = mn[+m[3] - 1].split('|'); return L(x[0], x[1]) + ' ' + m[1]; } return m[4] ? L('الربع ' + m[4] + ' ' + m[1], 'Q' + m[4] + ' ' + m[1]) : L('سنة ' + m[1], 'Year ' + m[1]); }
