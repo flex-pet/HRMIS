@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a13",
+ "version": "Flex-HRMIS_251226a14",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a14": {
+   "title": "Portal: Home takes you back to the same place",
+   "items": [
+    "If you scroll down the portal main page (the tiles page) and open any page, the Home button takes you back to the same scroll position instead of the top."
+   ]
+  },
   "Flex-HRMIS_251226a13": {
    "title": "Performance indicators in the employee profile",
    "items": [

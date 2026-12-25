@@ -7132,19 +7132,19 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')wxPickClose(
   document.addEventListener('click', function (ev) { var g = ev.target.closest && ev.target.closest('[data-pdgo]'); if (!g || PF_SUPPRESS) return; var id = g.getAttribute('data-pdgo'); if (id.indexOf(':') < 0) return;
     ev.preventDefault(); ev.stopPropagation(); pfGo(id); window.scrollTo(0, 0); }, true);
   var __pfPSel = selectPTab;
-  /* leaving the Home page and coming back to it (Home button, Back) returns to the same place: the same inner tab and the same scroll position */
+  /* leaving the main page (the tiles) or the Home screen and coming back to it (Home button, Back) returns to the same place: the same inner tab and the same scroll position */
   (function () {
-    var sel0 = selectTab, mem = null, pend = 0;
+    var sel0 = selectTab, memo = {}, pend = 0;
     selectTab = function (name) {
       var prev = state._tabNow, rest = window.__pfRest && window.__pfRest.on;
-      if (prev === 'home' && name !== 'home' && !rest) mem = { y: Math.round(window.scrollY || window.pageYOffset || 0), pt: state._ptNow };
+      if ((prev === 'home' || prev === 'dash') && name !== prev && !rest) memo[prev] = { y: Math.round(window.scrollY || window.pageYOffset || 0), pt: state._ptNow };
       var r = sel0.apply(this, arguments);
-      if (name === 'home' && prev !== undefined && prev !== 'home' && mem && !rest) {
-        var m = mem, id = ++pend;
-        [60, 250, 600].forEach(function (ms, i) {
+      if ((name === 'home' || name === 'dash') && prev !== undefined && prev !== name && memo[name] && !rest) {
+        var m = memo[name], id = ++pend;
+        [0, 60, 250, 600].forEach(function (ms, i) {
           setTimeout(function () {
-            if (id !== pend || state._tabNow !== 'home') return;
-            if (i === 0 && m.pt && state._ptNow !== m.pt) { try { selectPTab(m.pt); } catch (e) {} id = ++pend; }
+            if (id !== pend || state._tabNow !== name) return;
+            if (i === 0 && name === 'home' && m.pt && state._ptNow !== m.pt) { try { selectPTab(m.pt); } catch (e) {} id = ++pend; }
             try { window.scrollTo(0, m.y); } catch (e) {}
           }, ms);
         });
