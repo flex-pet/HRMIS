@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a9",
+ "version": "Flex-HRMIS_251226a10",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a10": {
+   "title": "The Working box is back and the flicker is gone",
+   "items": [
+    "Screens that load show the Working box again, instead of the loading line vanishing and flickering with no indicator.",
+    "A slow call to the service with no box of its own now gets the Working box automatically after a moment."
+   ]
+  },
   "Flex-HRMIS_251226a9": {
    "title": "Fix for the false expected warning in the service version",
    "items": [

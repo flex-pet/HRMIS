@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a9",
+ "version": "Flex-HRMIS_251226a10",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a9",
-  "page": "Flex-HRMIS_251226a9",
-  "portal": "Flex-HRMIS_251226a9"
+  "code": "Flex-HRMIS_251226a10",
+  "page": "Flex-HRMIS_251226a10",
+  "portal": "Flex-HRMIS_251226a10"
  },
  "guides": [
   {
@@ -3489,6 +3489,15 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a10",
+   "date": "2026-12-25",
+   "title": "رجوع مربع «جاري التنفيذ…» وإيقاف الرعشة",
+   "items": [
+    "أي شاشة بتحمّل رجع يظهر لها مربع «جاري التنفيذ…» بدل ما سطر التحميل يختفي ويرعش من غير مؤشر.",
+    "أي طلب بطيء للخدمة من غير مربع بيطلعله المربع تلقائيًا بعد لحظة."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a9",
    "date": "2026-12-25",

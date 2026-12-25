@@ -2753,7 +2753,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_251226a9';
+var HRA_CODE_EXPECTED='Flex-HRMIS_251226a10';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)(\d*)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]+('000'+(m[5]||'0')).slice(-3):''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -5147,6 +5147,8 @@ window.addEventListener('DOMContentLoaded',async function(){
 });
 window.__hrLFn=function(a,b){return L(a,b)};
 window.__hrRenderFn=function(){return render()};
+window.__hrBusyFn=function(m){return busy(m)};
+window.__hrWrapFn=function(w){try{hraCallRaw=w(hraCallRaw)}catch(e){}try{appApi=w(appApi)}catch(e){}};
 window.__hr={rec:{req:reqWriteFile,stage:candStageWrite},ent:{get list(){return ENT.list},set list(v){ENT.list=v},save:function(k){return entSaveFile(k)}},sync:{SYNC:SYNC,once:syncOnce,get:syncGet,set:syncSet,merge:syncMerge,setCfg:function(c){SYNC.cfg=c;SYNC.state={}}},tmx:{TMX:function(){return TMX},exportPpt:tmxExportPpt,writeFile:tmxWriteFile,newPunches:tmxNewPunches,penCompute:tmxPenCompute,penSave:tmxPenSave,penRemove:tmxPenRemove,penEdits:function(){return TMX.penEdits},importRes:function(){return TMI},loadWb:tmxPickedWb,loadDev:tmxPickedDev,view:vTmx,exportTo:tmxExport,mpe:{apply:mpeApply,submit:mpeSubmit,MPE:MPE},xw:{build:tmxBuild,plan:twrPlan,append:twrAppendRaw,daily:twrDailyXml,abs:twrAbsXml,exc:twrExcXml,styles:twrStyles},mps:{apply:mpsApply,lists:mpsLists,formulaOf:mpsFormulaOf,cellGet:mpsCellGet,lastData:mpsLastData,shift:mpsShift,rowMap:mpsRowMap,formulasUniform:mpsFormulasUniform,cellText:mpeCellText,sst:mpeSst,sheetPath:mpeSheetPath},org:{model:orgModel,build:orgDeckBuild,exportDeck:orgExport},de:{DE:DE,info:deWorkbookInfo,shared:deLoadSharedStrings,lists:deLoadWfLists,load:deLoadWorkbookFile,cellText:deCellText,sheet:deSheet,fast:function(n){DE_FAST=n;DE_EPOCH++}},docs:{DOC:DOC,quick:docQuick,fields:docFields,fill:docFill,make:docMake,open:docOpen,scan:docScan,missing:docMissing},exceptions:tmxExceptions,health:tmxHealth,reconcile:tmxReconcile,TMXW:function(){return TMXW},leaveApply:tmxLeaveApply,leaveCheck:tmxLeaveCheck,leaveSubmit:tmxLeaveSubmit,EF:EF,efList:efList,efPrintHtml:efPrintHtml,efOpen:efOpen},loadFiles:loadFiles,loadOne:loadOne,state:STATE,portalBundle:portalBundle,reqImportFile:reqImportFile,decisionsObj:decisionsObj,REQ:REQ,pptExport:pptExport,pptSections:pptSections,get views(){return VIEWS},get hrr(){return HRR},get hra(){return HRA},render:function(){return render()},nav:function(v){return flexViewChange(v)}};
 /* V204: expose the document-edit state to the autofill script through the existing bridge */
 Object.defineProperty(window.__hr,'DE',{get:function(){return DE},enumerable:false,configurable:true});
@@ -24397,6 +24399,8 @@ html[data-theme="dark"] .pd-hello>.hh-wxbox,html[data-theme="dark"] .home-hello>
 <script>
 /* any call to the service that takes longer than a moment and has no loading box of its own gets one automatically (background polling and saves are left out) */
 (function(){
+  /* this script sits outside the main app script, so it reaches the loading box and the language helper through the bridge */
+  var L=function(a,b){return window.__hrLFn?window.__hrLFn(a,b):b},busy=function(m){return window.__hrBusyFn?window.__hrBusyFn(m):undefined};
   var BG=/^(hrInbox|appMe|taskList|rosterEffective|deviceLogin|enrollDevice|login|appLogin|appLogout|logout|syncSheet|impersonate|mpunchMark|fs[A-Za-z]*|wfState[A-Za-z]*|tmState[A-Za-z]*|pmsState[A-Za-z]*|payState[A-Za-z]*|alertsGet|alertsRun|profApplied|expApplied|pageRolesList)$/;
   function line(){var l=document.querySelectorAll('.ld-pulse');for(var i=0;i<l.length;i++){if(l[i].closest&&l[i].closest('#busy'))continue;if(l[i].getClientRects().length)return true}return false}
   function shown(){var b=document.getElementById('busy');if(b&&b.style.display==='flex')return true;return line()}
@@ -24423,8 +24427,7 @@ html[data-theme="dark"] .pd-hello>.hh-wxbox,html[data-theme="dark"] .home-hello>
     }catch(e){}}
     setInterval(tick,120);
   })();
-  if(typeof hraCallRaw==='function'){var _h=hraCallRaw;hraCallRaw=async function(a){var g=guard(a);try{return await _h.apply(this,arguments)}finally{g()}}}
-  if(typeof appApi==='function'){var _a=appApi;appApi=async function(a){var g=guard(a);try{return await _a.apply(this,arguments)}finally{g()}}}
+  if(window.__hrWrapFn)window.__hrWrapFn(function(orig){return async function(a){var g=guard(a);try{return await orig.apply(this,arguments)}finally{g()}}});
 })();
 </script>
 </body>
