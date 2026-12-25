@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a10",
+ "version": "Flex-HRMIS_251226a11",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a10",
-  "page": "Flex-HRMIS_251226a10",
-  "portal": "Flex-HRMIS_251226a10"
+  "code": "Flex-HRMIS_251226a11",
+  "page": "Flex-HRMIS_251226a11",
+  "portal": "Flex-HRMIS_251226a11"
  },
  "guides": [
   {
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a11",
+   "date": "2026-12-25",
+   "title": "التوصيف الوظيفي بلغة الواجهة",
+   "items": [
+    "شاشة التوصيف الوظيفي بقت بتعرض اسم الوظيفة والإدارة بلغة الواجهة: عربي في العربية وإنجليزي في الإنجليزية، ومن غير اللغة التانية."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a10",
    "date": "2026-12-25",

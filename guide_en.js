@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a10",
+ "version": "Flex-HRMIS_251226a11",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a11": {
+   "title": "Job descriptions follow the interface language",
+   "items": [
+    "The Job descriptions screen now shows the position and department names in the interface language: Arabic in Arabic, English in English, without the other language."
+   ]
+  },
   "Flex-HRMIS_251226a10": {
    "title": "The Working box is back and the flicker is gone",
    "items": [
