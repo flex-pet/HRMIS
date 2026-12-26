@@ -4445,7 +4445,30 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   var APPR_TYPE_LBL = { Leave: ['إجازة', 'Leave'], Permission: ['إذن', 'Permission'], Mission: ['مأمورية', 'Mission'], Letter: ['خطاب HR', 'HR letter'], MissingPunch: ['بصمة مفقودة', 'Missing punch'], Hiring: ['طلب توظيف', 'Hiring request'], Overtime: ['تكليف بعمل إضافي', 'Overtime assignment'], Action: ['إجراء إداري', 'HR action'], Experience: ['خبرة سابقة', 'Previous experience'], Profile: ['تعديل بيانات شخصية', 'Personal data change'], Roster: ['جدول عمل', 'Work schedule'], MissionExp: ['تسوية مصاريف مأمورية', 'Mission expense settlement'], JobDescEdit: ['طلب تعديل التوصيف الوظيفي', 'Job description edit'], FeedbackReply: ['الرد على الشكاوي والمقترحات', 'Reply to complaints & suggestions'], SurveyResults: ['نتائج الاستبيانات والاختبارات', 'Survey & quiz results'] };
   function apprTypeName(t) { var m = APPR_TYPE_LBL[t]; return m ? pair(m[0], m[1]) : t; }
 
+  /* a KPI proposal (or a request to remove all the indicators of a position) shown as a card of the HR approvals list; the decision is the super admin's */
+  function kpiHrCard(r) {
+    var st = stageOf(r), k = r.Kpp || {}, key = r.Source + '|' + r.ReqID, rm = !!k.Removal;
+    var pos = L(k.PositionAr || k.Position, k.Position || k.PositionAr) + ((k.ScopeAr || k.ScopeEn) ? ' (' + L(k.ScopeAr || k.ScopeEn, k.ScopeEn || k.ScopeAr) + ')' : '');
+    var list = rm ? (k.Active || []) : (k.Items || []);
+    var rows = list.map(function (it) {
+      var nm = L(it.NameAr || it.NameEn, it.NameEn || it.NameAr);
+      return '<div class="meta">• ' + esc(nm) + (it.Weight !== '' && it.Weight != null ? ' — ' + esc(String(it.Weight)) + '%' : '') + '</div>';
+    }).join('');
+    var body = '<div class="meta"><b>' + esc(rm ? L('طلب سحب كل المؤشرات', 'Request to remove all indicators') : L('مقترح مؤشرات أداء', 'KPIs proposal')) + '</b> · ' + esc(String(k.Year || '')) + '</div>' +
+      '<div class="meta">' + esc(L('المدير', 'Manager') + ': ' + pair(r.EmpName, r.EmpNameEn) + ' ' + r.EmpCode) + '</div>' +
+      (rm ? '<div class="meta">' + esc(L('المؤشرات دي هتتوقف لو وافقت:', 'These indicators stop if you approve:')) + '</div>' : '') + (rows || '<div class="meta">—</div>');
+    var acts = '';
+    if (r.Stage === 'hr' && r.SuperOnly) acts = '<div class="msg info">' + esc(L('القرار على مقترحات المؤشرات للسوبر أدمن فقط.', 'Only the super admin decides KPI proposals.')) + '</div>';
+    else if (r.Stage === 'hr') acts = '<textarea data-hnote="' + esc(key) + '" placeholder="' + esc(L('ملاحظة (إجبارية عند الإرجاع)', 'Note (required when returning)')) + '" maxlength="300"></textarea>' +
+      '<div class="row2" style="margin-top:8px"><button data-hdecide="Approved" data-src="KpiProp" data-id="' + esc(r.ReqID) + '">' + bi(rm ? 'موافقة على السحب' : 'موافقة', rm ? 'Approve removal' : 'Approve') + '</button>' +
+      '<button class="sec" data-hdecide="Rejected" data-src="KpiProp" data-id="' + esc(r.ReqID) + '">' + bi('إرجاع', 'Return') + '</button></div>';
+    else if (r.Note) acts = '<div class="meta">' + esc(L('ملاحظة HR', 'HR note')) + ': ' + esc(r.Note) + '</div>';
+    return '<div class="req" data-rid="' + esc(r.ReqID) + '"><div class="top"><b>' + esc(pos) + '</b><span class="badge b-' + esc(st.cls) + '">' + bi(st.ar, st.en) + '</span></div>' +
+      '<div class="meta">' + esc(String(r.SubmittedAt || '').slice(0, 10)) + '</div>' + body + acts + '</div>';
+  }
+
   function hrCard(r) {
+    if (r.Source === 'KpiProp') return kpiHrCard(r);
     var st = stageOf(r), body = '', d = r.Data;
     if (r.Source === 'MgrRequests' && d) {
       if (d.Kind === 'Hiring') body = '<div class="meta">' + esc(L('الوظيفة', 'Position') + ': ' + d.Position + (d.PositionCode ? '' : ' (' + L('وظيفة جديدة', 'new position') + ')') + ' × ' + d.RequiredHC + ' · ' + pair((HIRE_REASON[d.Reason] || [d.Reason])[0], (HIRE_REASON[d.Reason] || [0, d.Reason])[1])) + '</div>' +
@@ -4489,7 +4512,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     sel.innerHTML = '<option value="pending">' + esc(L('بانتظار قراري', 'Waiting for my decision')) + '</option><option value="done">' + esc(L('تم البت فيها (آخر 60 يوم)', 'Decided (last 60 days)')) + '</option><option value="all">' + esc(L('الكل', 'All')) + '</option>';
     sel.value = cur;
     $('hrList').innerHTML = loadingHtml();
-    api('hrInbox').then(function (j) { state.hrData = j; renderHr(); })
+    api('hrInbox', { kpp: 1 }).then(function (j) { state.hrData = j; renderHr(); })
       .catch(function (e) { if (!handleError(e)) $('hrList').innerHTML = errHtml(e); });
     var adm = state.manager && state.manager.isAdmin;
     $('impCard').classList.toggle('hidden', !adm);
@@ -4997,8 +5020,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var note = box ? box.value.trim() : '';
     if (decision === 'Rejected' && note.length < 3) { msg($('hrMsg'), 'اكتب سبب الرفض في خانة الملاحظة | Write the rejection reason in the note box', 'err'); return; }
     $('hrList').querySelectorAll('button').forEach(function (b) { b.disabled = true; });
-    api('hrDecide', { source: src, reqId: id, decision: decision, note: note }).then(function () {
-      var done = decision === 'Approved' ? 'تمت الموافقة وتم إشعار الموظف | Approved, the employee was notified' : 'تم رفض الطلب وتم إشعار الموظف | Rejected, the employee was notified';
+    (src === 'KpiProp' ? api('kpPropDecide', { request: { propId: id, decision: decision === 'Approved' ? 'approve' : 'return', note: note } }) : api('hrDecide', { source: src, reqId: id, decision: decision, note: note })).then(function () {
+      var done = src === 'KpiProp' ? (decision === 'Approved' ? 'تمت الموافقة وتم إشعار المدير | Approved, the manager was notified' : 'تم الإرجاع وتم إشعار المدير | Returned, the manager was notified') : decision === 'Approved' ? 'تمت الموافقة وتم إشعار الموظف | Approved, the employee was notified' : 'تم رفض الطلب وتم إشعار الموظف | Rejected, the employee was notified';
       return loadMe().then(loadHr).then(function () { msg($('hrMsg'), done, 'ok'); });
     }).catch(function (e) { if (!handleError(e)) { msg($('hrMsg'), e.message, 'err'); loadHr(); } });
   });

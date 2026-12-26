@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a64",
+ "version": "Flex-HRMIS_251226a65",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a65": {
+   "title": "KPI proposals in the portal HR approvals",
+   "items": [
+    "KPI proposals and requests to remove all indicators now show in the portal HR approvals screen; only the super admin decides (approve or return).",
+    "The status colours of the KPI proposals on the page are clear in dark mode too."
+   ]
+  },
   "Flex-HRMIS_251226a64": {
    "title": "The page opens steady, without jumping",
    "items": [

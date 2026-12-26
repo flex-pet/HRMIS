@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a64",
+ "version": "Flex-HRMIS_251226a65",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a64",
-  "page": "Flex-HRMIS_251226a64",
-  "portal": "Flex-HRMIS_251226a64"
+  "code": "Flex-HRMIS_251226a65",
+  "page": "Flex-HRMIS_251226a65",
+  "portal": "Flex-HRMIS_251226a65"
  },
  "guides": [
   {
@@ -3489,6 +3489,15 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a65",
+   "date": "2026-12-26",
+   "title": "مقترحات المؤشرات في موافقات HR بالبوابة",
+   "items": [
+    "مقترحات مؤشرات الأداء وطلبات سحب كل المؤشرات بقت بتظهر في شاشة «موافقات HR» في البوابة، والقرار (موافقة أو إرجاع) للسوبر أدمن بس.",
+    "ألوان حالات مقترحات المؤشرات في الصفحة بقت واضحة في الوضع الليلي."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a64",
    "date": "2026-12-26",
