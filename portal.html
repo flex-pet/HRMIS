@@ -835,6 +835,8 @@ html[data-theme="dark"] .mpchip{background:#173325;color:#a7f3d0}html[data-theme
 .kpp-cat-h{display:flex;align-items:center;gap:8px;width:100%;margin:0;padding:11px 12px;background:#f1f5f4;color:#0f172a;border:0;border-radius:0;font-weight:700;font-size:14px;text-align:start;cursor:pointer}
 .kpp-cat.open .kpp-cat-h{background:#d9f0ec;color:#0b4f48}.kpp-cat-t{flex:1}.kpp-cat-n{font-size:12px;font-weight:700;padding:2px 9px;border-radius:9px;background:#e2e8f0;color:#334155}.kpp-cat-n.sel{background:#dcfce7;color:#166534}.kpp-cat-c{font-size:11px;opacity:.7}
 .kpp-q{width:100%;margin:0 0 8px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;position:sticky;top:calc(var(--stkH,var(--hdrH,64px)) + var(--kppCh,34px) + 8px);z-index:39;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}html[data-theme="dark"] .kpp-q{background:#1c1c1c;color:#f3f4f6;border-color:#444}html[data-theme="dark"] .kpp-q::placeholder{color:#9ca3af}.kpp-cat-b{padding:10px}.kpp-cat-done{display:block;width:100%;margin-top:6px;padding:10px;background:#0f766e;color:#fff;border:0;border-radius:9px;font-weight:700;cursor:pointer}
+.pt-toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);max-width:90vw;padding:10px 18px;border-radius:10px;background:#14532d;color:#fff;font-weight:700;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.35);z-index:99999;opacity:0;pointer-events:none;transition:opacity .2s}.pt-toast.on{opacity:1}
+html[data-theme="dark"] .pt-toast{background:#bbf7d0;color:#052e16}.kpp-cat-act{display:flex;gap:8px}.kpp-cat-act .kpp-cat-done{flex:1;width:auto}.kpp-cat-done:disabled{opacity:.45;cursor:not-allowed}.kpp-cat-done.kpp-cat-x{background:#e5e7eb;color:#111827;border:1px solid #9ca3af}html[data-theme="dark"] .kpp-cat-done.kpp-cat-x{background:#374151;color:#f3f4f6;border-color:#6b7280}
 html[data-theme="dark"] .kpp-cat{background:#1c1c1c;border-color:#3a3f3d}html[data-theme="dark"] .kpp-cat.open{border-color:#2dd4bf}html[data-theme="dark"] .kpp-cat-h{background:#262b29;color:#e5e7eb}html[data-theme="dark"] .kpp-cat.open .kpp-cat-h{background:#12403b;color:#ccfbf1}html[data-theme="dark"] .kpp-cat-n{background:#374151;color:#e5e7eb}html[data-theme="dark"] .kpp-cat-n.sel{background:#14532d;color:#bbf7d0}html[data-theme="dark"] .kpp-cat-done{background:#0d9488;color:#fff}
 
 #pdFav{margin:0 0 12px}#pdFav .pf-h{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:14px;color:var(--navy)}
@@ -2047,6 +2049,43 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (a.nextElementSibling === el) return;
     try { a.insertAdjacentElement('afterend', el); } catch (e) {}
   }
+  /* a short confirmation at the bottom of the screen (used when an action closes its own form, e.g. Cancel) */
+  function toast(t) {
+    var el = document.getElementById('ptToast'); if (!el) { el = document.createElement('div'); el.id = 'ptToast'; el.className = 'pt-toast'; el.setAttribute('role', 'status'); document.body.appendChild(el); }
+    t = String(t || ''); var sp = t.indexOf(' | '); if (sp > 0) t = LANG === 'en' ? t.slice(sp + 3) : t.slice(0, sp);
+    el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(function () { el.classList.remove('on'); }, 2600);
+  }
+  /* asks before saving, and before throwing away unsaved changes (only for real taps by the user) */
+  function dgDirtyOf(id) { var b = typeof id === 'string' ? $(id) : id; return !!(b && b.__dg && !b.disabled); }
+  document.addEventListener('click', function (ev) {
+    if (!ev.isTrusted) return; var t = ev.target; if (!t || !t.closest) return; var b = t.closest('button'); if (!b || b.disabled) return;
+    var kp = b.getAttribute('data-kpp'), ask = '';
+    var isSave = !!b.__dg || b.id === 'settingsSave' || b.id === 'dlSave' || b.id === 'apprSave' || b.getAttribute('data-krd') === 'save' || b.getAttribute('data-cmp') === 'save' || b.hasAttribute('data-fbsave') || kp === 'save' || kp === 'catsave';
+    if (isSave) ask = L('تحفظ التعديلات؟', 'Save the changes?');
+    else {
+      var dirty = false;
+      if (kp === 'catcancel' || kp === 'cancelmode') dirty = kppDirty();
+      else if (b.id === 'xCancel') dirty = dgDirtyOf('xSave');
+      else if (b.id === 'pfCancel') dirty = dgDirtyOf('pfSave');
+      else if (b.id === 'editCancel') dirty = dgDirtyOf('submitBtn');
+      else if (b.id === 'mEditCancel') dirty = dgDirtyOf('mSubmit');
+      else if (b.hasAttribute('data-jdclose')) dirty = dgDirtyOf(b.parentElement && b.parentElement.querySelector('[data-jdsend]'));
+      else if (b.hasAttribute('data-mxclose')) dirty = dgDirtyOf(b.parentElement && b.parentElement.querySelector('[data-mxsend]'));
+      if (dirty) ask = L('فيه تعديلات ما اتحفظتش. تلغيها؟', 'You have unsaved changes. Discard them?');
+    }
+    if (ask && !window.confirm(ask)) { ev.preventDefault(); ev.stopImmediatePropagation(); }
+  }, true);
+  /* a Save button stays off until something on its form really changed */
+  var DGS = [];
+  function dgSig(root) { var o = []; Array.prototype.forEach.call(root.querySelectorAll('input,select,textarea'), function (e) { var t = e.type; if (t === 'button' || t === 'submit' || t === 'file') return; o.push(t === 'checkbox' || t === 'radio' ? (e.checked ? '1' : '0') : String(e.value)); }); return o.join('\u0001'); }
+  function dgArm(root, btn) { if (!root || !btn) return; DGS = DGS.filter(function (x) { return x.btn !== btn && x.btn.isConnected; }); var rec = { root: root, btn: btn, base: dgSig(root) }; btn.__dg = rec; DGS.push(rec); btn.disabled = true; }
+  function dgOff(btn) { if (!btn) return; delete btn.__dg; DGS = DGS.filter(function (x) { return x.btn !== btn; }); btn.disabled = false; }
+  function dgSyncBtn(btn) { var q = btn && btn.__dg; if (btn) btn.disabled = q ? dgSig(q.root) === q.base : false; }
+  function dgSyncAll() { DGS = DGS.filter(function (x) { return x.btn.isConnected; }); DGS.forEach(function (x) { x.btn.disabled = dgSig(x.root) === x.base; }); }
+  function dgRootOf(btn) { var rt = btn.closest('[data-dgroot]'); if (rt) return rt; rt = btn.parentElement; while (rt && !rt.querySelector('input,select,textarea')) rt = rt.parentElement; return rt; }
+  function dgScan(n) { if (!n || n.nodeType !== 1) return; var list = n.matches && n.matches('[data-dgedit]') ? [n] : []; Array.prototype.push.apply(list, n.querySelectorAll ? n.querySelectorAll('[data-dgedit]') : []); list.forEach(function (b) { if (!b.__dg) dgArm(dgRootOf(b), b); }); }
+  ['input', 'change'].forEach(function (ev) { document.addEventListener(ev, dgSyncAll, true); });
+  try { new MutationObserver(function (ms) { ms.forEach(function (m) { Array.prototype.forEach.call(m.addedNodes, dgScan); }); }).observe(document.body, { childList: true, subtree: true }); } catch (_e) {}
   function msg(el, text, kind) {
     if (!el) return;
     var k = msgKind(text, kind);
@@ -2369,7 +2408,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     $('apiUrl').value = apiUrl();
     msg($('settingsMsg'), '', '');
     closeMenu();
-    show('settingsView');
+    show('settingsView'); dgArm($('settingsView'), $('settingsSave'));
   });
   $('settingsBack').addEventListener('click', function () { show(state.token ? 'appView' : 'loginView'); });
   $('settingsSave').addEventListener('click', function () {
@@ -2377,7 +2416,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     // only a Google Apps Script service link is accepted, so nobody can talk an employee into sending the PIN somewhere else
     if (v && !/^https:\/\/script\.google(usercontent)?\.com\/(a\/[^\/]+\/)?macros\/s\/[\w-]+\/exec\/?$/.test(v)) { msg($('settingsMsg'), 'الرابط لازم يكون رابط خدمة جوجل اللي آخره /exec من HR | The link must be the Google service link ending in /exec from HR', 'err'); return; }
     localSet(LS_URL, v === DEFAULT_URL ? '' : v);
-    msg($('settingsMsg'), 'تم الحفظ | Saved', 'ok');
+    msg($('settingsMsg'), 'تم الحفظ | Saved', 'ok'); dgArm($('settingsView'), $('settingsSave'));
   });
 
   /* ----- tabs ----- */
@@ -3252,7 +3291,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       ((f.att || []).length ? '<div class="meta">' + esc(L('مرفقات موجودة: ', 'Existing attachments: ')) + f.att.map(function (a) { return esc(a.name); }).join('، ') + '</div>' : '') +
       (left > 0 ? '<label for="xFiles">' + bi('شهادة الخبرة أو أي مستند (اختياري): صور أو PDF، لحد ' + arFiles(left) + '، الملف لحد ' + CFG.rules.sickMB + ' ميجا', 'Experience certificate or any document (optional): images or PDF, up to ' + left + ' files, ' + CFG.rules.sickMB + ' MB each') + '</label><input type="file" id="xFiles" multiple accept="image/*,application/pdf">' : '') +
       '<p class="small">' + bi('الطلب بيروح لـ HR يراجعه، وبعد الموافقة بيتسجّل في ملفك.', 'The request goes to HR for review; once approved it is added to your file.') + '</p>' +
-      '<div class="row2"><button type="button" id="xSave">' + bi(f.reqId ? 'حفظ التعديل' : 'إرسال للمراجعة', f.reqId ? 'Save changes' : 'Send for review') + '</button><button type="button" class="sec" id="xCancel">' + bi('إلغاء', 'Cancel') + '</button></div>' +
+      '<div class="row2"><button type="button" id="xSave"' + (f.reqId ? ' data-dgedit="1"' : '') + '>' + bi(f.reqId ? 'حفظ التعديل' : 'إرسال للمراجعة', f.reqId ? 'Save changes' : 'Send for review') + '</button><button type="button" class="sec" id="xCancel">' + bi('إلغاء', 'Cancel') + '</button></div>' +
       '<div id="xMsg"></div></div>';
   }
   var EXP_MAX = 3;
@@ -3292,7 +3331,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (b.hasAttribute('data-xadd')) { EXP.form = { data: {} }; loadExpForm(); }
     else if (b.hasAttribute('data-xedit')) { var r = EXP.rows[+b.getAttribute('data-xedit')]; if (r) { EXP.form = { old: r, data: Object.assign({}, r) }; loadExpForm(); } }
     else if (b.hasAttribute('data-xreq')) { var x = EXP.pending.filter(function (y) { return y.ReqID === b.getAttribute('data-xreq'); })[0]; if (x) { expFromReq(x.ReqID, x, []); } }
-    else if (b.id === 'xCancel') { EXP.form = null; loadExp(); }
+    else if (b.id === 'xCancel') { EXP.form = null; loadExp(); toast('تم الإلغاء | Cancelled'); }
     else if (b.id === 'xSave') expSubmit();
   });
   function loadExpForm() { loadExp(); }
@@ -3510,7 +3549,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       '<label for="pf_note">' + bi('ملاحظات (اختياري)', 'Notes (optional)') + '</label><textarea id="pf_note" maxlength="300">' + esc(f.note || '') + '</textarea>' +
       ((f.att || []).length ? '<div class="meta">' + esc(L('مرفقات موجودة: ', 'Existing attachments: ') + f.att.map(function (a) { return a.name; }).join('، ')) + '</div>' : '') +
       (left > 0 ? '<label for="pf_files">' + bi('مستند يثبت التغيير (اختياري): صورة البطاقة، شهادة التخرج، قسيمة الزواج… صور أو PDF، لحد ' + arFiles(left), 'A document for the change (optional): ID card, graduation certificate, marriage certificate… images or PDF, up to ' + left + ' files') + '</label><input type="file" id="pf_files" multiple accept="image/*,application/pdf">' : '') +
-      '<div class="row2" style="margin-top:10px"><button type="button" id="pfSave">' + bi(f.reqId ? 'حفظ التعديل' : 'إرسال لـ HR', f.reqId ? 'Save changes' : 'Send to HR') + '</button><button type="button" class="sec" id="pfCancel">' + bi('إلغاء', 'Cancel') + '</button></div><div id="pfFormMsg"></div></div>';
+      '<div class="row2" style="margin-top:10px"><button type="button" id="pfSave" data-dgedit="1">' + bi(f.reqId ? 'حفظ التعديل' : 'إرسال لـ HR', f.reqId ? 'Save changes' : 'Send to HR') + '</button><button type="button" class="sec" id="pfCancel">' + bi('إلغاء', 'Cancel') + '</button></div><div id="pfFormMsg"></div></div>';
   }
   function pfSubmit() {
     var f = PF.form; if (!f) return;
@@ -3540,7 +3579,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var b = ev.target.closest && ev.target.closest('button'); if (!b) return;
     if (b.hasAttribute('data-pfnew')) { PF.form = { data: {} }; renderProf(); var fm = $('pfForm'); if (fm) fm.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
     else if (b.hasAttribute('data-pfedit')) { var r = PF.reqs.filter(function (x) { return x.ReqID === b.getAttribute('data-pfedit'); })[0]; if (r) { pfFromReq(r); renderProf(); } }
-    else if (b.id === 'pfCancel') { PF.form = null; renderProf(); }
+    else if (b.id === 'pfCancel') { PF.form = null; renderProf(); toast('تم الإلغاء | Cancelled'); }
     else if (b.id === 'pfSave') pfSubmit();
   });
 
@@ -3858,7 +3897,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       phPreview(data); phButtons(); phMsg('ده شكل صورتك، دوس "حفظ الصورة" | This is how it looks, press "Save photo"');
     }).catch(function (e) { phMsg(e.message, 'err'); });
   });
-  $('phCancel').addEventListener('click', function () { var b = PH.pending && PH.pending.before; PH.pending = null; phPreview(b || ''); phButtons(); phMsg(''); });
+  $('phCancel').addEventListener('click', function () { toast('تم الإلغاء | Cancelled'); var b = PH.pending && PH.pending.before; PH.pending = null; phPreview(b || ''); phButtons(); phMsg(''); });
   $('phSave').addEventListener('click', function () {
     if (!PH.pending) return; var data = PH.pending.data, btn = $('phSave'); btn.disabled = true; phMsg('جاري الحفظ … | Saving …');
     api('photoSet', { file: { mime: 'image/jpeg', data: data.slice(data.indexOf(',') + 1) } }).then(function (j) {
@@ -4314,17 +4353,17 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       }
       $('mDetails').value = r.Details || '';
       $('mEditBar').classList.remove('hidden');
-      $('mSubmit').innerHTML = bi('حفظ التعديل', 'Save changes');
+      $('mSubmit').innerHTML = bi('حفظ التعديل', 'Save changes'); dgArm($('mSubmit').closest('.card') || $('mSubmit').parentElement, $('mSubmit'));
       window.scrollTo(0, 0);
     });
   }
   function endMgrEdit() {
     state.mEditing = null;
     $('mKind').disabled = false; $('mEditBar').classList.add('hidden');
-    $('mSubmit').innerHTML = bi('إرسال الطلب', 'Submit request');
+    $('mSubmit').innerHTML = bi('إرسال الطلب', 'Submit request'); dgOff($('mSubmit'));
     $('mDetails').value = ''; $('hPosNew').value = '';
   }
-  $('mEditCancel').addEventListener('click', function () { endMgrEdit(); msg($('mMsg'), '', ''); mgrKindToggle(); selectTab('mine'); });
+  $('mEditCancel').addEventListener('click', function () { toast('تم الإلغاء | Cancelled'); endMgrEdit(); msg($('mMsg'), '', ''); mgrKindToggle(); selectTab('mine'); });
 
   $('mSubmit').addEventListener('click', function () {
     var k = $('mKind').value, q = { kind: k, details: $('mDetails').value.trim() };
@@ -4521,9 +4560,9 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     return '<div class="req"><div class="top"><b>' + esc((r.Kind === 'Suggestion' ? L('اقتراح', 'Suggestion') : L('شكوى', 'Complaint')) + ' · ' + r.Subject) + '</b><span class="fbst" data-s="' + esc(r.Status) + '">' + esc(pair(st[0], st[1])) + '</span></div>' +
       '<div class="meta">' + esc(dmy(String(r.SubmittedAt).slice(0, 10)) + ' · ' + (r.Anonymous ? L('مجهول', 'Anonymous') : (r.EmpName || '') + ' (' + (r.EmpCode || '') + ')' + (r.Dept ? ' · ' + r.Dept : '')) + ' · ' + L('رقم المتابعة', 'Tracking no.') + ': ' + r.FbID) + '</div>' +
       '<div class="meta">' + esc(r.Details) + '</div>' +
-      '<select data-fbf="st" data-fb="' + id + '" style="margin-top:6px">' + opts + '</select>' +
-      '<textarea data-fbf="rp" data-fb="' + id + '" rows="2" maxlength="1500" placeholder="' + esc(L('اكتب الرد للموظف', 'Write the reply')) + '" style="margin-top:6px">' + esc(r.Reply || '') + '</textarea>' +
-      '<div class="req-acts"><button type="button" data-fbsave="' + id + '">' + bi('حفظ الرد', 'Save reply') + '</button></div></div>';
+      '<select data-fbf="st" data-fb="' + id + '" data-o="' + esc(cur) + '" style="margin-top:6px">' + opts + '</select>' +
+      '<textarea data-fbf="rp" data-fb="' + id + '" data-o="' + esc(r.Reply || '') + '" rows="2" maxlength="1500" placeholder="' + esc(L('اكتب الرد للموظف', 'Write the reply')) + '" style="margin-top:6px">' + esc(r.Reply || '') + '</textarea>' +
+      '<div class="req-acts"><button type="button" disabled data-fbsave="' + id + '">' + bi('حفظ الرد', 'Save reply') + '</button></div></div>';
   }
   var FB_T = [{ list: 'fbTabList', filter: 'fbTabFilter', msg: 'fbTabMsg' }];
   function renderFbAdm() {
@@ -4970,6 +5009,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     $('apprDepts').querySelectorAll('input').forEach(function (x) { x.checked = x.value === '*'; });
     $('apprScope').querySelectorAll('input').forEach(function (x) { x.checked = x.value === 'All'; });
     $('apprFormTitle').textContent = L('إضافة موافق', 'Add an approver');
+    dgArm($('apprSave').closest('.card'), $('apprSave'));
   }
 
   function loadAppr() {
@@ -5020,7 +5060,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       return loadAppr();
     }).then(function () { msg($('apprMsg'), 'تم حفظ الصلاحية | Permission saved', 'ok'); })
       .catch(function (e) { if (!handleError(e)) msg($('apprMsg'), e.message, 'err'); })
-      .then(function () { $('apprSave').disabled = false; });
+      .then(function () { dgSyncBtn($('apprSave')); });
   });
 
   $('apprList').addEventListener('click', function (ev) {
@@ -5033,7 +5073,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       $('apprTypes').querySelectorAll('input').forEach(function (x) { x.checked = (r.Types[0] === 'All' && x.value !== 'FeedbackReply' && x.value !== 'SurveyResults') || r.Types.indexOf(x.value) >= 0; });
       $('apprDepts').querySelectorAll('input').forEach(function (x) { x.checked = r.Depts[0] === 'All' ? x.value === '*' : r.Depts.indexOf(x.value) >= 0; });
       $('apprScope').querySelectorAll('input').forEach(function (x) { x.checked = x.value === ((r.Scope && r.Scope.length === 1 && r.Scope[0] !== 'All') ? r.Scope[0] : 'All'); });
-      $('apprFormTitle').textContent = L('تعديل صلاحية', 'Edit permission');
+      $('apprFormTitle').textContent = L('تعديل صلاحية', 'Edit permission'); dgArm($('apprSave').closest('.card'), $('apprSave'));
       $('apprEmp').scrollIntoView({ block: 'center' });
     } else if (rm) {
       if (!window.confirm(L('سحب الصلاحية من هذا الموظف؟', 'Remove this person\'s permission?'))) return;
@@ -5477,18 +5517,18 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       $('reason').value = reason;
       applyRules();
       $('editBar').classList.remove('hidden');
-      $('submitBtn').innerHTML = bi('حفظ التعديل', 'Save changes');
+      $('submitBtn').innerHTML = bi('حفظ التعديل', 'Save changes'); dgArm($('submitBtn').closest('.card') || $('submitBtn').parentElement, $('submitBtn'));
       window.scrollTo(0, 0);
     }).catch(function (e) { handleError(e); });
   }
   function endEdit() {
     state.editing = null;
     $('rType').disabled = false; $('editBar').classList.add('hidden');
-    $('submitBtn').innerHTML = bi('إرسال الطلب', 'Submit request');
+    $('submitBtn').innerHTML = bi('إرسال الطلب', 'Submit request'); dgOff($('submitBtn'));
     $('reason').value = ''; $('ltTo').value = ''; $('sickFiles').value = '';
     $('coverSel').value = ''; dlLvReset();
   }
-  $('editCancel').addEventListener('click', function () { endEdit(); msg($('submitMsg'), '', ''); toggleFields(); selectTab('mine'); });
+  $('editCancel').addEventListener('click', function () { toast('تم الإلغاء | Cancelled'); endEdit(); msg($('submitMsg'), '', ''); toggleFields(); selectTab('mine'); });
   $('rType').addEventListener('change', toggleFields);
 
   $('submitBtn').addEventListener('click', function () {
@@ -5754,7 +5794,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         '<label>' + bi('النص المقترح بالعربي', 'Proposed text (Arabic)') + '<textarea id="jdNewAr" rows="3" maxlength="600">' + esc(f.ar) + '</textarea></label>' +
         '<label>' + bi('النص المقترح بالإنجليزي', 'Proposed text (English)') + '<textarea id="jdNewEn" dir="ltr" rows="3" maxlength="600" style="text-align:left">' + esc(f.en) + '</textarea></label>' +
         '<label>' + bi('سبب الإضافة', 'Reason for the addition') + '<textarea id="jdWhy" rows="2" maxlength="300">' + esc(f.why) + '</textarea></label>' +
-        '<div id="jdMsg"></div><div class="req-acts"><button type="button" data-jdsend="1">' + bi(f.edit ? 'حفظ التعديل' : 'إرسال الاقتراح', f.edit ? 'Save changes' : 'Send suggestion') + '</button> <button type="button" class="sec" data-jdclose="1">' + bi('إلغاء', 'Cancel') + '</button></div></div>';
+        '<div id="jdMsg"></div><div class="req-acts"><button type="button" data-jdsend="1"' + (f.edit ? ' data-dgedit="1"' : '') + '>' + bi(f.edit ? 'حفظ التعديل' : 'إرسال الاقتراح', f.edit ? 'Save changes' : 'Send suggestion') + '</button> <button type="button" class="sec" data-jdclose="1">' + bi('إلغاء', 'Cancel') + '</button></div></div>';
     }
     var x = jdItem(f.n); if (!x) return '';
     var lb = jdLabels()[f.n], cur = '<div class="jdbox"><b>' + (lb ? jdChip(lb) + ' ' : '') + bi('النص الحالي', 'Current text') + '</b><div class="jda">' + esc(jdPk(x)) + '</div></div>';
@@ -5765,7 +5805,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       '<label>' + bi('النص المقترح بالعربي', 'Proposed text (Arabic)') + '<textarea id="jdNewAr" rows="3" maxlength="600">' + esc(f.ar) + '</textarea></label>' +
       '<label>' + bi('النص المقترح بالإنجليزي', 'Proposed text (English)') + '<textarea id="jdNewEn" dir="ltr" rows="3" maxlength="600" style="text-align:left">' + esc(f.en) + '</textarea></label>' +
       '<label>' + bi('سبب التعديل', 'Reason for the change') + '<textarea id="jdWhy" rows="2" maxlength="300">' + esc(f.why) + '</textarea></label>' +
-      '<div id="jdMsg"></div><div class="req-acts"><button type="button" data-jdsend="1">' + bi(f.edit ? 'حفظ التعديل' : 'إرسال الطلب', f.edit ? 'Save changes' : 'Send request') + '</button> <button type="button" class="sec" data-jdclose="1">' + bi('إلغاء', 'Cancel') + '</button></div></div>';
+      '<div id="jdMsg"></div><div class="req-acts"><button type="button" data-jdsend="1"' + (f.edit ? ' data-dgedit="1"' : '') + '>' + bi(f.edit ? 'حفظ التعديل' : 'إرسال الطلب', f.edit ? 'Save changes' : 'Send request') + '</button> <button type="button" class="sec" data-jdclose="1">' + bi('إلغاء', 'Cancel') + '</button></div></div>';
   }
   function jdOpenForm(n, ed, del) {
     var x = jdItem(n); if (!x) return;
@@ -5849,7 +5889,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       jdOpenForm(n);
     }
     else if (t.hasAttribute('data-jdsend')) jdSend();
-    else if (t.hasAttribute('data-jdclose')) { JD.form = null; renderJd(); }
+    else if (t.hasAttribute('data-jdclose')) { JD.form = null; renderJd(); toast('تم الإلغاء | Cancelled'); }
     else if (t.hasAttribute('data-jdprint')) jdPrint(t.getAttribute('data-jdprint'));
   });
   /* ---------- mission expense settlement: optional, after an approved mission; same approval path; printable once approved ---------- */
@@ -5905,7 +5945,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       '<label for="mxNote">' + bi('ملاحظات (اختياري)', 'Notes (optional)') + '</label><textarea id="mxNote" maxlength="300" rows="2">' + esc(ex ? ex.Reason || '' : '') + '</textarea>' +
       '<label for="mxFiles">' + bi('صور الفواتير (اختياري، صور أو PDF)', 'Receipts (optional, images or PDF)') + '</label><input type="file" id="mxFiles" accept="image/*,application/pdf" multiple>' +
       (ex && (ex.Attachments || []).length ? '<div class="meta">' + esc(L('مرفوع قبل كده: ', 'Already uploaded: ') + ex.Attachments.length) + '</div>' : '') +
-      '<div id="mxMsg"></div><div class="row2" style="margin-top:10px"><button type="button" data-mxsend="1">' + bi(ex ? 'حفظ التعديل' : 'إرسال للموافقة', ex ? 'Save changes' : 'Send for approval') + '</button><button type="button" class="sec" data-mxclose="1">' + bi('إلغاء', 'Cancel') + '</button></div></div>';
+      '<div id="mxMsg"></div><div class="row2" style="margin-top:10px"><button type="button" data-mxsend="1"' + (ex ? ' data-dgedit="1"' : '') + '>' + bi(ex ? 'حفظ التعديل' : 'إرسال للموافقة', ex ? 'Save changes' : 'Send for approval') + '</button><button type="button" class="sec" data-mxclose="1">' + bi('إلغاء', 'Cancel') + '</button></div></div>';
     ov.classList.remove('hidden'); mxRender();
   }
   function mxClose() { var ov = $('mxOv'); if (ov) ov.classList.add('hidden'); MXF = null; }
@@ -5979,7 +6019,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     else if (t.hasAttribute('data-mxadd')) { var last = MXF.items[MXF.items.length - 1]; MXF.items.push({ d: last && last.d ? last.d : MXF.m.From, k: 'transport', t: '', a: '', n: '' }); mxRender(); }
     else if (t.hasAttribute('data-mxdel')) { MXF.items.splice(+t.getAttribute('data-mxdel'), 1); mxRender(); }
     else if (t.hasAttribute('data-mxsend')) mxSend();
-    else if (t.hasAttribute('data-mxclose')) mxClose();
+    else if (t.hasAttribute('data-mxclose')) { mxClose(); toast('تم الإلغاء | Cancelled'); }
   });
   document.addEventListener('input', function (ev) {
     var t = ev.target; if (!MXF || !t || !t.getAttribute || t.getAttribute('data-mxi') === null) return;
@@ -6151,7 +6191,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       return '<div class="kpp-pool" style="display:block"><div><b>' + esc(kppNm(k)) + '</b> <span class="small">· ' + esc(pn) + ' · ' + krdPer(k.Period) + ' · ' + esc(L('المستهدف: ', 'Target: ')) + tg + (k.Dir === 'down' ? ' · ' + esc(L('الأقل أفضل', 'Lower is better')) : '') + '</span></div>' +
         '<table class="kmt"><thead><tr><th>' + bi('الموظف', 'Employee') + '</th><th>' + bi('القراءة', 'Reading') + '</th><th>%</th></tr></thead><tbody>' + k.rows.map(function (r) {
           return '<tr><td>' + esc(LANG === 'en' ? (r.NameEn || r.NameAr || r.EmpCode) : (r.NameAr || r.NameEn || r.EmpCode)) + ' <span class="small">' + esc(r.EmpCode) + '</span></td><td class="c"><input type="number" inputmode="decimal" step="any" style="width:100px" data-krdk="' + esc(k.KpiId) + '" data-e="' + esc(r.EmpCode) + '" data-o="' + (r.Actual == null ? '' : esc(r.Actual)) + '" value="' + (r.Actual == null ? '' : esc(r.Actual)) + '"' + (r.Locked ? ' disabled title="' + esc(L('دخلها HR', 'Entered by HR')) + '"' : '') + '>' + (r.Locked ? ' <span class="small">' + esc(L('(HR)', '(HR)')) + '</span>' : '') + '</td><td class="c">' + (r.Pct == null ? '-' : esc(Math.round(r.Pct)) + '%') + '</td></tr>';
-        }).join('') + '</tbody></table><button class="xbtn" data-krd="save" data-k="' + esc(k.KpiId) + '" data-p="' + esc(k.Period) + '">' + bi('حفظ القراءات', 'Save readings') + '</button></div>';
+        }).join('') + '</tbody></table><button class="xbtn" disabled data-krd="save" data-k="' + esc(k.KpiId) + '" data-p="' + esc(k.Period) + '">' + bi('حفظ القراءات', 'Save readings') + '</button></div>';
     }).join('');
     b.innerHTML = h;
   }
@@ -6197,7 +6237,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         return '<div class="kpp-pool" style="display:block"><div><b>' + esc(cmpNm(c)) + '</b> <span class="small">· ' + esc(c.Type) + '</span>' + (df ? '<div class="small">' + esc(df) + '</div>' : '') + '</div>' +
           '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><select data-cmpr="' + esc(c.CompId) + '" data-o="' + (c.Rating == null ? '' : c.Rating) + '"' + (c.Locked ? ' disabled' : '') + '><option value="">—</option>' + sc.replace('value="' + c.Rating + '"', 'value="' + c.Rating + '" selected') + '</select>' +
           '<input type="text" maxlength="200" data-cmpn="' + esc(c.CompId) + '" data-o="' + esc(c.Note) + '" value="' + esc(c.Note) + '" placeholder="' + esc(L('ملاحظة', 'Note')) + '" style="flex:1;min-width:140px"' + (c.Locked ? ' disabled' : '') + '></div></div>'; }).join('') +
-      (e.Approved ? '' : '<button class="xbtn" data-cmp="save" data-e="' + esc(e.EmpCode) + '">' + bi('حفظ التقييم', 'Save ratings') + '</button>');
+      (e.Approved ? '' : '<button class="xbtn" disabled data-cmp="save" data-e="' + esc(e.EmpCode) + '">' + bi('حفظ التقييم', 'Save ratings') + '</button>');
   }
   document.addEventListener('click', function (ev) {
     var t = ev.target.closest && ev.target.closest('[data-cmp]'); if (!t || CMP.busy) return; var a = t.getAttribute('data-cmp');
@@ -6241,7 +6281,17 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function kppFromPool(p) { return { KpiId: '', NameAr: p.NameAr, NameEn: p.NameEn, DefAr: p.DefAr, DefEn: p.DefEn, FmAr: p.FmAr, FmEn: p.FmEn, Unit: p.Unit, Dir: p.Dir, Freq: p.Freq, Weight: '', Target: p.Target === '' ? '' : Number(p.Target), Selection: 'Optional' }; }
   /* the warning shows inside the floating counter so it is always in view, wherever the page is scrolled */
   function kppCntMeasure() { var c = $('kppCnt'); if (c) document.documentElement.style.setProperty('--kppCh', c.offsetHeight + 'px'); var q = $('kppQ'); if (q) document.documentElement.style.setProperty('--kppQh', q.offsetHeight + 'px'); }
-  function kppCntRefresh() { var c = $('kppCnt'); if (c) { var h = document.createElement('div'); h.innerHTML = kppCntHtml(); c.className = h.firstChild.className; c.innerHTML = h.firstChild.innerHTML; kppCntMeasure(); } }
+  function kppSig(a) { return JSON.stringify((a || []).map(function (i) { return [kppKey(i), Number(i.Weight) || 0, i.Target === '' || i.Target == null ? '' : Number(i.Target)]; })); }
+  function kppSrc(r) { return r && (r.prop && !r.prop.Other ? r.prop.Items : r.active) || []; }
+  function kppDirty() { var r = kppRow(); return !!r && kppSig(KPPS.items) !== kppSig(kppSrc(r)); }
+  function dgPlainSync() {
+    Array.prototype.forEach.call(document.querySelectorAll('button[data-krd="save"]'), function (b) { var id = b.getAttribute('data-k'), d = false; Array.prototype.forEach.call(document.querySelectorAll('#krdBody input[data-krdk]'), function (i) { if (i.getAttribute('data-krdk') === id && i.value !== i.getAttribute('data-o')) d = true; }); if (!KRD.busy) b.disabled = !d; });
+    Array.prototype.forEach.call(document.querySelectorAll('button[data-cmp="save"]'), function (b) { var d = false; Array.prototype.forEach.call(document.querySelectorAll('#cmpBody select[data-cmpr],#cmpBody input[data-cmpn]'), function (i) { if (!i.disabled && i.value !== i.getAttribute('data-o')) d = true; }); if (!CMP.busy) b.disabled = !d; });
+    Array.prototype.forEach.call(document.querySelectorAll('button[data-fbsave]'), function (b) { var box = b.closest('.req'), d = false; if (box) Array.prototype.forEach.call(box.querySelectorAll('[data-fbf]'), function (i) { if (i.value !== i.getAttribute('data-o')) d = true; }); b.disabled = !d; });
+  }
+  ['input', 'change'].forEach(function (ev) { document.addEventListener(ev, dgPlainSync, true); });
+  function kppActSync() { var d = kppDirty(); Array.prototype.forEach.call(document.querySelectorAll('[data-kpp="catsave"]'), function (b) { b.disabled = !d || !!KPPS.busy; }); Array.prototype.forEach.call(document.querySelectorAll('button[data-kpp="save"]'), function (b) { b.disabled = !d || !!KPPS.busy; }); }
+  function kppCntRefresh() { kppActSync(); var c = $('kppCnt'); if (c) { var h = document.createElement('div'); h.innerHTML = kppCntHtml(); c.className = h.firstChild.className; c.innerHTML = h.firstChild.innerHTML; kppCntMeasure(); } }
   window.addEventListener('resize', function () { kppCntMeasure(); });
   function kppWarn(t) { t = String(t || ''); var sp = t.indexOf(' | '); if (sp > 0) t = LANG === 'en' ? t.slice(sp + 3) : t.slice(0, sp); KPPS.warn = t; clearTimeout(KPPS._wt); if (t) KPPS._wt = setTimeout(function () { KPPS.warn = ''; kppCntRefresh(); }, 9000); kppCntRefresh(); }
   /* approved only while the list on screen is exactly what HR approved; any pick, removal or weight change makes it Selected until HR approves again */
@@ -6314,7 +6364,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
           grp.forEach(function (g, gi) {
             var open = KPPS.cat === String(gi), nsel = g.ids.filter(function (qi) { return have[kppKey(r.pool[qi])]; }).length;
             h += '<div class="kpp-cat' + (open ? ' open' : '') + '"><button type="button" class="kpp-cat-h" data-kpp="cat" data-c="' + gi + '" aria-expanded="' + (open ? 'true' : 'false') + '"><span class="kpp-cat-t">' + esc(g.c || L('عام', 'General')) + '</span><span class="kpp-cat-n' + (nsel ? ' sel' : '') + '">' + (nsel ? esc(L('مختار ' + nsel + ' من ' + g.ids.length, nsel + ' of ' + g.ids.length + ' selected')) : esc(g.ids.length + '')) + '</span><span class="kpp-cat-c" aria-hidden="true">' + (open ? '&#9650;' : '&#9660;') + '</span></button>';
-            if (open) h += '<div class="kpp-cat-b">' + g.ids.map(function (qi) { return poolItem(r.pool[qi], qi); }).join('') + '<button type="button" class="kpp-cat-done" data-kpp="catdone">' + esc(L('إغلاق ' + (g.c || 'عام'), 'Close ' + (g.c || 'General'))) + '</button></div>';
+            if (open) h += '<div class="kpp-cat-b">' + g.ids.map(function (qi) { return poolItem(r.pool[qi], qi); }).join('') + '<div class="kpp-cat-act"><button type="button" class="kpp-cat-done" data-kpp="catsave"' + (KPPS.busy || !kppDirty() ? ' disabled' : '') + '>' + esc(L('حفظ', 'Save')) + '</button><button type="button" class="kpp-cat-done kpp-cat-x" data-kpp="catcancel">' + esc(L('إلغاء', 'Cancel')) + '</button></div></div>';
             h += '</div>';
           });
         }
@@ -6339,7 +6389,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       '<div class="row2"><div><label>' + bi('الوحدة (مثال: %)', 'Unit (e.g. %)') + '</label><input type="text" id="kpnUn" maxlength="20"></div><div><label>' + bi('التكرار', 'Frequency') + '</label><select id="kpnFq"><option value="M">' + esc(L('شهري', 'Monthly')) + '</option><option value="Q">' + esc(L('ربع سنوي', 'Quarterly')) + '</option><option value="Y">' + esc(L('سنوي', 'Yearly')) + '</option></select></div></div>' +
       '<label>' + bi('الأفضل', 'Better is') + '</label><select id="kpnDr"><option value="up">' + esc(L('الأعلى أفضل', 'Higher is better')) + '</option><option value="down">' + esc(L('الأقل أفضل', 'Lower is better')) + '</option></select>' +
       '<button type="button" class="sec" style="margin-top:8px" data-kpp="addnew">' + bi('أضف المؤشر', 'Add indicator') + '</button></details>';
-    if (ed) h += '<div class="row2" style="margin-top:12px"><button data-kpp="save"' + (KPPS.busy ? ' disabled' : '') + '>' + bi('حفظ الاختيارات', 'Save selections') + '</button><button type="button" class="sec" data-kpp="cancelmode">' + bi('إلغاء', 'Cancel') + '</button></div>';
+    if (ed) h += '<div class="row2" style="margin-top:12px"><button data-kpp="save"' + (KPPS.busy || !kppDirty() ? ' disabled' : '') + '>' + bi('حفظ الاختيارات', 'Save selections') + '</button><button type="button" class="sec" data-kpp="cancelmode">' + bi('إلغاء', 'Cancel') + '</button></div>';
     else {
       var canSend = KPPS.items.length && ((p && (p.Status === 'Draft' || p.Status === 'Returned')) || (!p && r.active.length && !r.approvedAt));
       h += '<div class="kpp-req"><button type="button" data-kpp="mode" data-m="add">' + (!KPPS.items.length ? bi('تخصيص مؤشرات', 'Assign indicators') : canSend ? bi('تعديل المؤشرات', 'Edit indicators') : bi('طلب تعديل مؤشرات', 'Request indicators edit')) + '</button>' + (canSend ? '<button type="button" data-kpp="submit"' + (KPPS.busy ? ' disabled' : '') + '>' + bi('إرسال لـ HR', 'Send to HR') + '</button>' : '') + '</div>';
@@ -6368,6 +6418,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (a === 'open') kppOpenPos(t.getAttribute('data-k'));
     else if (a === 'back') { KPPS.key = ''; msg($('kppMsg'), '', ''); msg($('kppMsgB'), '', ''); kppRender(); }
     else if (a === 'cat') { var cv = t.getAttribute('data-c'); KPPS.cat = KPPS.cat === cv ? '' : cv; kppRender(); try { var hd = document.querySelector('.kpp-cat-h[data-c="' + cv + '"]'); if (hd && KPPS.cat === cv) hd.scrollIntoView({ block: 'nearest' }); } catch (_e) {} }
+    else if (a === 'catsave') { if (!kppDirty()) return; KPPS.cat = ''; kppSave(false); }
+    else if (a === 'catcancel') { var r0 = kppRow(); if (r0) { KPPS.items = JSON.parse(JSON.stringify(kppSrc(r0))); KPPS.gone = {}; KPPS._cnt = KPPS.items.length; } KPPS.cat = ''; kppWarn(''); kppRender(); toast('اتلغت التعديلات، ورجعت لآخر حالة محفوظة | Changes cancelled, back to the last saved state'); try { var tp0 = $('kppTop'); if (tp0) tp0.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_e) {} }
     else if (a === 'catdone') { KPPS.cat = ''; kppRender(); try { var tp = $('kppTop'); if (tp) tp.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_e) {} }
 
     else if (a === 'rm') { var it = KPPS.items[+t.getAttribute('data-i')]; if (it && confirm(L('تشيل المؤشر ده؟', 'Remove this indicator?'))) { (KPPS.gone = KPPS.gone || {})[kppKey(it)] = { Weight: it.Weight, Target: it.Target }; KPPS.items.splice(+t.getAttribute('data-i'), 1); kppRender(); } }
@@ -6385,7 +6437,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       msg($('kppMsg'), '', ''); KPPS.items.push({ KpiId: '', NameAr: na || ne, NameEn: ne || na, DefAr: v('kpnDf'), DefEn: v('kpnDf'), FmAr: v('kpnFm'), FmEn: v('kpnFm'), Unit: v('kpnUn'), Dir: v('kpnDr') === 'down' ? 'down' : 'up', Freq: v('kpnFq') || 'M', Weight: '', Target: '', Selection: 'Optional', New: true }); kppRender();
     }
     else if (a === 'mode' && r && !(r.prop && (r.prop.Other || r.prop.Status === 'Submitted'))) { KPPS.mode = t.getAttribute('data-m') || ''; msg($('kppMsg'), '', ''); kppRender(); }
-    else if (a === 'cancelmode') { KPPS.mode = ''; kppOpenPos(KPPS.key); }
+    else if (a === 'cancelmode') { KPPS.mode = ''; kppOpenPos(KPPS.key); toast('اتلغت التعديلات، ورجعت لآخر حالة محفوظة | Changes cancelled, back to the last saved state'); }
     else if (a === 'save') kppSave(false);
     else if (a === 'submit') kppSave(true);
     else if (a === 'withdraw' && r) { KPPS.busy = true; api('kpPropWithdraw', { request: { jdKey: r.key, year: KPPS.d.year } }).then(function () { return api('kpPropMine', { request: {} }); }).then(function (j) { KPPS.d = kppLink(j); kppOpenPos(r.key); }).catch(function (e) { if (!handleError(e)) msg($('kppMsg'), e.message, 'err'); }).then(function () { KPPS.busy = false; kppRender(); }); }
@@ -6468,6 +6520,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       }
       if (!$('dlFrom').value) $('dlFrom').value = todayLocal(0);
       if (!$('dlUntil').value) $('dlUntil').value = todayLocal(6);
+      dgArm($('delegForm'), $('dlSave'));
     }
   }
   $('dlSave').addEventListener('click', function () {
@@ -6481,9 +6534,9 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (until < from) { msg($('delegMsg'), 'تاريخ النهاية قبل البداية | The end date is before the start date', 'err'); return; }
     $('dlSave').disabled = true;
     api('delegSave', { request: { to: p.EmpCode, types: types, from: from, until: until } }).then(function (r) {
-      state.deleg = r; renderDeleg(); $('dlTo').value = '';
+      state.deleg = r; renderDeleg(); $('dlTo').value = ''; dgArm($('delegForm'), $('dlSave'));
       msg($('delegMsg'), 'تم التفويض، ووصله إشعار | Delegation saved; they were notified', 'ok');
-    }).catch(function (e) { if (!handleError(e)) msg($('delegMsg'), e.message, 'err'); }).then(function () { $('dlSave').disabled = false; });
+    }).catch(function (e) { if (!handleError(e)) msg($('delegMsg'), e.message, 'err'); }).then(function () { dgSyncBtn($('dlSave')); });
   });
   $('delegOut').addEventListener('click', function (ev) {
     var b = ev.target.closest('button[data-dlcancel]'); if (!b) return;
@@ -7501,7 +7554,7 @@ function dayFormHtml(t,opts){t=t||{};opts=opts||{};var r=t.rep||{type:'once'},e=
   '<label class="day-row day-x" data-for="end-date"><span>'+esc(L('تاريخ النهاية','End date'))+'</span><input id="dy_edate" type="date" value="'+esc(e.date||'')+'"></label>'+
   '<label class="day-row day-x" data-for="end-count"><span>'+esc(L('عدد المرات','Times'))+'</span><input id="dy_ecount" type="number" min="1" max="999" value="'+esc(e.count||10)+'"></label></div>'+
   '<div class="day-err" id="dy_err"></div>'+
-  '<div class="day-act">'+(ro?'':'<button type="button" class="ebtn" data-dayact="save">'+esc(L('حفظ','Save'))+'</button>')+
+  '<div class="day-act">'+(ro?'':'<button type="button" class="ebtn" data-dayact="save"'+(t.id?' data-dgedit="1"':'')+'>'+esc(L('حفظ','Save'))+'</button>')+
   (t.id&&!ro?'<button type="button" class="mini" data-dayact="pause" data-id="'+esc(t.id)+'">'+esc(t.paused?L('شغّلها تاني','Resume'):L('إيقاف مؤقت','Pause'))+'</button><button type="button" class="mini day-del" data-dayact="del" data-id="'+esc(t.id)+'">'+esc(L('حذف','Delete'))+'</button>':'')+
   '</div></div>';
  return h}

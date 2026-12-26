@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a42",
+ "version": "Flex-HRMIS_251226a47",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,40 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a47": {
+   "title": "Confirmation before saving and before discarding changes",
+   "items": [
+    "Every Save button in the page and the portal first asks \"Save the changes?\"; if you decline, nothing is saved.",
+    "In the portal, Cancel asks \"You have unsaved changes. Discard them?\" when something really changed, and cancels without asking when nothing changed."
+   ]
+  },
+  "Flex-HRMIS_251226a46": {
+   "title": "Page: Save only works after a change + message on cancel",
+   "items": [
+    "In employee data editing the Save button is disabled until you change something.",
+    "In page settings (leave types, e-mail settings, approval workflow, corrective action) Save is disabled until something changes.",
+    "Every Cancel or Close button in the page shows a short \"Cancelled\" message at the bottom."
+   ]
+  },
+  "Flex-HRMIS_251226a45": {
+   "title": "Portal: confirmation message on cancel",
+   "items": [
+    "Every Cancel button in the portal (experience, employee data, photo, editing a request, job description, expenses, indicators) now shows a short message at the bottom confirming the cancel. Save messages already existed and are unchanged."
+   ]
+  },
+  "Flex-HRMIS_251226a44": {
+   "title": "Portal: Save buttons work only when something changed",
+   "items": [
+    "A Save button is now disabled until you really change something, and goes back to disabled if you restore the original value. Applied to: connection settings, delegation, approver permissions, saving selections, KPI readings, ratings, HR replies to feedback, and editing requests and data.",
+    "Send buttons for new requests and the sign-in / PIN buttons are unchanged."
+   ]
+  },
+  "Flex-HRMIS_251226a43": {
+   "title": "Portal: Save and Cancel at the end of each indicator category",
+   "items": [
+    "The \"Close ...\" button is now two buttons: Save and Cancel. Save is enabled only when something changed; it saves the draft and closes the category. Cancel restores the selections and weights to the last saved state and closes the category."
+   ]
+  },
   "Flex-HRMIS_251226a42": {
    "title": "Portal: open category heading stays pinned",
    "items": [
