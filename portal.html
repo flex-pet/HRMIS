@@ -4462,14 +4462,16 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (r.WithdrawStatus === 'Pending' && r.Stage === 'hr') body += '<div class="wdflag">' + esc(L('الموظف طلب سحبه، منتظر موافقة المدير', 'The employee asked to withdraw it; waiting for the manager') + (r.WithdrawReason ? ': ' + r.WithdrawReason : '')) + '</div>';
     if (r.Stage === 'withdrawn' && r.WithdrawReason) body += '<div class="meta">' + esc(L('سبب السحب', 'Withdrawal reason') + ': ' + r.WithdrawReason) + '</div>';
     var key = r.Source + '|' + r.ReqID, acts = '';
-    if (r.Stage === 'hr') {
+    if (r.Stage === 'hr' && r.SuperOnly) {
+      acts = '<div class="msg info">' + esc(L('القرار على طلبات إدارة الموارد البشرية للسوبر أدمن فقط.', 'Only the super admin decides HR department requests.')) + '</div>';
+    } else if (r.Stage === 'hr') {
       acts = '<textarea data-hnote="' + esc(key) + '" placeholder="' + esc(L('ملاحظة (إجبارية عند الرفض)', 'Note (required when rejecting)')) + '" maxlength="300"></textarea>' +
         '<div class="row2" style="margin-top:8px"><button data-hdecide="Approved" data-src="' + esc(r.Source) + '" data-id="' + esc(r.ReqID) + '">' + bi('موافقة', 'Approve') + '</button>' +
         '<button class="sec" data-hdecide="Rejected" data-src="' + esc(r.Source) + '" data-id="' + esc(r.ReqID) + '">' + bi('رفض', 'Reject') + '</button></div>';
     } else if (r.Note || r.DecidedBy) {
       acts = '<div class="meta">' + esc(L('قرارك / ملاحظة HR', 'HR decision note')) + ': ' + esc(r.Note || '—') + (r.DecidedBy ? ' · ' + esc(r.DecidedBy) : '') + '</div>';
     }
-    return '<div class="req" data-rid="' + esc(r.ReqID) + '"' + ibAttrs({ src: r.Source, id: r.ReqID, type: apprTypeName(r.Type), dept: r.Dept, emp: pair(r.EmpName, r.EmpNameEn) + ' ' + r.EmpCode, at: r.SubmittedAt, dec: r.Stage === 'hr', stage: r.Stage, api: 'hrDecide' }) + '><div class="top"><b>' + esc(pair(r.EmpName, r.EmpNameEn) + ' · ' + r.EmpCode + (r.Dept ? ' · ' + r.Dept : '')) + '</b>' +
+    return '<div class="req" data-rid="' + esc(r.ReqID) + '"' + ibAttrs({ src: r.Source, id: r.ReqID, type: apprTypeName(r.Type), dept: r.Dept, emp: pair(r.EmpName, r.EmpNameEn) + ' ' + r.EmpCode, at: r.SubmittedAt, dec: r.Stage === 'hr' && !r.SuperOnly, stage: r.Stage, api: 'hrDecide' }) + '><div class="top"><b>' + esc(pair(r.EmpName, r.EmpNameEn) + ' · ' + r.EmpCode + (r.Dept ? ' · ' + r.Dept : '')) + '</b>' +
       '<span class="badge b-' + esc(st.cls) + '">' + bi(st.ar, st.en) + '</span></div>' +
       '<div class="meta"><b>' + esc(apprTypeName(r.Type)) + '</b> · ' + esc(String(r.SubmittedAt || '').slice(0, 10)) + '</div>' + body + stepsHtml(r) + thBtn(r.Source, r.ReqID) + acts + '</div>';
   }
@@ -6273,7 +6275,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     msg($('kppMsgB'), '', '');
     KPPS.key = key; KPPS.gone = {}; KPPS.cat = ''; KPPS.q = ''; var r = kppRow(); KPPS.mode = ''; KPPS.items = [];
     if (r) {
-      var src = r.prop && !r.prop.Other ? r.prop.Items : r.active;
+      var src = kppSrc(r);
       KPPS.items = JSON.parse(JSON.stringify(src || []));
     }
     KPPS._cnt = KPPS.items.length; msg($('kppMsg'), '', ''); kppRender();
@@ -6282,7 +6284,9 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   /* the warning shows inside the floating counter so it is always in view, wherever the page is scrolled */
   function kppCntMeasure() { var c = $('kppCnt'); if (c) document.documentElement.style.setProperty('--kppCh', c.offsetHeight + 'px'); var q = $('kppQ'); if (q) document.documentElement.style.setProperty('--kppQh', q.offsetHeight + 'px'); }
   function kppSig(a) { return JSON.stringify((a || []).map(function (i) { return [kppKey(i), Number(i.Weight) || 0, i.Target === '' || i.Target == null ? '' : Number(i.Target)]; })); }
-  function kppSrc(r) { return r && (r.prop && !r.prop.Other ? r.prop.Items : r.active) || []; }
+  /* a proposal with no items is a request to remove every approved indicator: while it is with HR the screen shows none, once HR returned it the editing starts again from the approved ones */
+  function kppSrc(r) { if (!r) return []; var p = r.prop; if (p && !p.Other) { if ((p.Items || []).length || p.Status === 'Submitted') return p.Items || []; } return r.active || []; }
+  function kppRemoval(r) { return !!(r && r.prop && !r.prop.Other && r.prop.Status === 'Submitted' && !(r.prop.Items || []).length); }
   function kppDirty() { var r = kppRow(); return !!r && kppSig(KPPS.items) !== kppSig(kppSrc(r)); }
   function dgPlainSync() {
     Array.prototype.forEach.call(document.querySelectorAll('button[data-krd="save"]'), function (b) { var id = b.getAttribute('data-k'), d = false; Array.prototype.forEach.call(document.querySelectorAll('#krdBody input[data-krdk]'), function (i) { if (i.getAttribute('data-krdk') === id && i.value !== i.getAttribute('data-o')) d = true; }); if (!KRD.busy) b.disabled = !d; });
@@ -6308,7 +6312,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   }
   /* the indicators of the department come once per department; every position row points at its department's list */
   document.addEventListener('input', function (ev) { var t = ev.target; if (!t || t.id !== 'kppQ') return; KPPS.q = t.value; var pos = t.selectionStart; clearTimeout(KPPS._qt); KPPS._qt = setTimeout(function () { kppRender(); var n = $('kppQ'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} } }, 200); });
-  function kppLink(j) { try { (j.rows || []).forEach(function (r) { if (!r.pool) r.pool = (j.pools && j.pools[r.pk]) || []; /* a saved draft with no indicators counts as nothing chosen */ if (r.prop && !r.prop.Other && (r.prop.Status === 'Draft' || r.prop.Status === 'Returned') && !(r.prop.Items || []).length) r.prop = null; }); } catch (e) {} return j; }
+  function kppLink(j) { try { (j.rows || []).forEach(function (r) { if (!r.pool) r.pool = (j.pools && j.pools[r.pk]) || []; /* a saved draft with no indicators counts as nothing chosen */ if (r.prop && !r.prop.Other && r.prop.Status === 'Draft' && !(r.prop.Items || []).length) r.prop = null; }); } catch (e) {} return j; }
   var KPP_WMAX = 30; /* one indicator can never weigh more than 30% */
   /* weights follow the list: while nobody typed a weight they are split evenly to 100; once some were typed, the new indicators take what is left */
   function kppRebalance() {
@@ -6382,6 +6386,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         '<div><label>' + bi('المستهدف', 'Target') + ' (' + kppFq(it.Freq) + (it.Unit ? ' · ' + esc(it.Unit) : '') + ')</label>' + (ed ? '<input type="number" inputmode="decimal" step="any" min="0" data-kpt="' + i + '" value="' + esc(it.Target) + '">' : '<div class="kpp-ro">' + esc(it.Target === '' ? '-' : it.Target) + '</div>') + '</div></div></div>';
     });
     if (!KPPS.items.length) h += '<p class="small">' + esc(ed === 'add' ? L('لسه ما اخترتش مؤشرات. علّم من قايمة مؤشرات الوظيفة فوق.', 'No KPIs yet. Tick from the position indicators list above.') : L('مفيش مؤشرات لسه. اضغط «تخصيص مؤشرات».', 'No indicators yet. Press "Assign indicators".')) + '</p>';
+    if (kppRemoval(r)) h += '<div class="msg info">' + esc(L('طلب سحب كل المؤشرات المعتمدة عند HR. المؤشرات المعتمدة فاضلة شغالة لحد ما HR يوافق.', 'A request to remove all approved indicators is with HR. The approved indicators stay active until HR approves.')) + '</div>';
     if (locked) { h += '<button class="sec kpp-wd" data-kpp="withdraw">' + bi('سحب المقترح للتعديل', 'Withdraw to edit') + '</button>'; b.innerHTML = h; return; }
     if (ed === 'add') h += '<details style="margin:10px 0"><summary><b>' + bi('اقتراح مؤشر جديد مش موجود (يروح لـ HR)', 'Propose a new indicator (goes to HR)') + '</b></summary>' +
       '<label>' + bi('اسم المؤشر (عربي)', 'Indicator name (Arabic)') + '</label><input type="text" id="kpnAr" maxlength="200"><label>' + bi('اسم المؤشر (إنجليزي)', 'Indicator name (English)') + '</label><input type="text" id="kpnEn" maxlength="200" dir="ltr">' +
@@ -6389,7 +6394,9 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       '<div class="row2"><div><label>' + bi('الوحدة (مثال: %)', 'Unit (e.g. %)') + '</label><input type="text" id="kpnUn" maxlength="20"></div><div><label>' + bi('التكرار', 'Frequency') + '</label><select id="kpnFq"><option value="M">' + esc(L('شهري', 'Monthly')) + '</option><option value="Q">' + esc(L('ربع سنوي', 'Quarterly')) + '</option><option value="Y">' + esc(L('سنوي', 'Yearly')) + '</option></select></div></div>' +
       '<label>' + bi('الأفضل', 'Better is') + '</label><select id="kpnDr"><option value="up">' + esc(L('الأعلى أفضل', 'Higher is better')) + '</option><option value="down">' + esc(L('الأقل أفضل', 'Lower is better')) + '</option></select>' +
       '<button type="button" class="sec" style="margin-top:8px" data-kpp="addnew">' + bi('أضف المؤشر', 'Add indicator') + '</button></details>';
-    if (ed) h += '<div class="row2" style="margin-top:12px"><button data-kpp="save"' + (KPPS.busy || !kppDirty() ? ' disabled' : '') + '>' + bi('حفظ الاختيارات', 'Save selections') + '</button><button type="button" class="sec" data-kpp="cancelmode">' + bi('إلغاء', 'Cancel') + '</button></div>';
+    var rmAll = ed && !KPPS.items.length && r.active && r.active.length && !(p && p.Status === 'Submitted');
+    if (rmAll) h += '<div class="msg info">' + esc(L('شلت كل المؤشرات. المؤشرات دي معتمدة من HR، فسحبها بيحتاج موافقة HR.', 'You removed every indicator. They are approved by HR, so removing them needs HR approval.')) + '</div><div class="row2" style="margin-top:12px"><button data-kpp="remove"' + (KPPS.busy ? ' disabled' : '') + '>' + bi('طلب سحب كل المؤشرات', 'Request removal of all indicators') + '</button><button type="button" class="sec" data-kpp="cancelmode">' + bi('إلغاء', 'Cancel') + '</button></div>';
+    else if (ed) h += '<div class="row2" style="margin-top:12px"><button data-kpp="save"' + (KPPS.busy || !kppDirty() ? ' disabled' : '') + '>' + bi('حفظ الاختيارات', 'Save selections') + '</button><button type="button" class="sec" data-kpp="cancelmode">' + bi('إلغاء', 'Cancel') + '</button></div>';
     else {
       var canSend = KPPS.items.length && ((p && (p.Status === 'Draft' || p.Status === 'Returned')) || (!p && r.active.length && !r.approvedAt));
       h += '<div class="kpp-req"><button type="button" data-kpp="mode" data-m="add">' + (!KPPS.items.length ? bi('تخصيص مؤشرات', 'Assign indicators') : canSend ? bi('تعديل المؤشرات', 'Edit indicators') : bi('طلب تعديل مؤشرات', 'Request indicators edit')) + '</button>' + (canSend ? '<button type="button" data-kpp="submit"' + (KPPS.busy ? ' disabled' : '') + '>' + bi('إرسال لـ HR', 'Send to HR') + '</button>' : '') + '</div>';
@@ -6440,6 +6447,11 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     else if (a === 'cancelmode') { KPPS.mode = ''; kppOpenPos(KPPS.key); toast('اتلغت التعديلات، ورجعت لآخر حالة محفوظة | Changes cancelled, back to the last saved state'); }
     else if (a === 'save') kppSave(false);
     else if (a === 'submit') kppSave(true);
+    else if (a === 'remove' && r) {
+      if (KPPS.busy || !confirm(L('هتبعت لـ HR طلب سحب كل المؤشرات المعتمدة للوظيفة دي. المؤشرات هتفضل شغالة لحد ما HR يوافق. تكمل؟', 'Send HR a request to remove all approved indicators of this position? They stay active until HR approves.'))) return;
+      KPPS.busy = true; kppRender(); var res = null; msg($('kppMsgB'), '', '');
+      api('kpPropRemove', { request: { jdKey: r.key, year: KPPS.d.year } }).then(function () { res = ['اتبعت طلب السحب لـ HR | Removal request sent to HR', 'ok']; return api('kpPropMine', { request: {} }); }).then(function (j) { KPPS.d = kppLink(j); kppOpenPos(r.key); }).catch(function (e) { if (!handleError(e)) res = [e.message, 'err']; }).then(function () { KPPS.busy = false; kppRender(); if (res) msg($('kppMsgB'), res[0], res[1]); });
+    }
     else if (a === 'withdraw' && r) { KPPS.busy = true; api('kpPropWithdraw', { request: { jdKey: r.key, year: KPPS.d.year } }).then(function () { return api('kpPropMine', { request: {} }); }).then(function (j) { KPPS.d = kppLink(j); kppOpenPos(r.key); }).catch(function (e) { if (!handleError(e)) msg($('kppMsg'), e.message, 'err'); }).then(function () { KPPS.busy = false; kppRender(); }); }
   });
   $('kppBody').addEventListener('input', function (ev) {

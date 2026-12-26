@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a58",
+ "version": "Flex-HRMIS_251226a61",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,29 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a61": {
+   "title": "Extra super admins and a Viewer account type",
+   "items": [
+    "Settings > Admins: a super admin can add another super admin by code (fixed codes cannot be removed here).",
+    "New account type Viewer in the user permissions screen: read-only on the screens you choose, with no editing, export, delete, upload or print; the server enforces it."
+   ]
+  },
+  "Flex-HRMIS_251226a60": {
+   "title": "The final decision on HR requests is the super admin's alone",
+   "items": [
+    "KPI proposals and removal requests: approving and returning them is for the super admin only. A regular admin can see them but cannot decide.",
+    "Requests made by HR department staff themselves (leave, permissions, schedules, loans and more) follow the normal route: the manager first, then the final HR decision by the super admin only. Regular admins and approvers can see them but cannot decide.",
+    "In the employee portal and the HR page \"Only the super admin decides\" shows in place of the Approve and Reject buttons on these requests."
+   ]
+  },
+  "Flex-HRMIS_251226a59": {
+   "title": "Removing every indicator of an approved position by a request to HR",
+   "items": [
+    "In the employee portal: if a position has approved indicators and you remove every tick, a \"Request removal of all indicators\" button shows instead of Save and sends the request to HR. The approved indicators stay active until HR approves, then the position goes back to \"Not set yet\".",
+    "On the HR page: the request shows in the KPI proposals as \"Request to remove all\" with the indicators that will be stopped, and has Approve removal and Return to manager (with a reason).",
+    "If HR returns the request, it comes back to the manager with HR's note and the approved indicators stay as they are."
+   ]
+  },
   "Flex-HRMIS_251226a58": {
    "title": "Page: clearing the exit interview now sticks",
    "items": [
