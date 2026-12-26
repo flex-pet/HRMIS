@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a39",
+ "version": "Flex-HRMIS_251226a42",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,24 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a42": {
+   "title": "Portal: open category heading stays pinned",
+   "items": [
+    "When you open an indicator category and scroll down, its heading row (name and selected count) stays pinned under the search box until the category ends."
+   ]
+  },
+  "Flex-HRMIS_251226a41": {
+   "title": "Portal: \"Sent to HR\" status",
+   "items": [
+    "A position whose proposal was sent to HR now shows \"Sent to HR\" instead of \"Selected · with HR\"."
+   ]
+  },
+  "Flex-HRMIS_251226a40": {
+   "title": "Portal: clearer \"Withdraw to edit\" button",
+   "items": [
+    "The \"Withdraw to edit\" button is now a distinct amber, full-width button with larger text."
+   ]
+  },
   "Flex-HRMIS_251226a39": {
    "title": "Portal: saved-changes notice now counts",
    "items": [
