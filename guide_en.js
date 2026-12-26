@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a34",
+ "version": "Flex-HRMIS_251226a35",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a35": {
+   "title": "Portal: indicators and weights table in the yellow notice",
+   "items": [
+    "The yellow notice now shows the number of selected indicators and a table of indicator names, formulas and weights, ending with the total out of 100%.",
+    "Weights are split again to 100% on every add or remove from 4 to 7 indicators, and sending to HR is refused unless the total is exactly 100."
+   ]
+  },
   "Flex-HRMIS_251226a34": {
    "title": "Portal: weights reach 100 with the first 4 indicators",
    "items": [
