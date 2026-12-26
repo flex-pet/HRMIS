@@ -259,6 +259,8 @@ body.greet-open{overflow:hidden}
 @keyframes gfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .xform{margin-top:14px;border-top:1px solid var(--line);padding-top:4px}
 button.xbtn{padding:4px 12px;font-size:12px;white-space:nowrap;margin-top:6px}
+button.kpp-back{background:#fde68a;color:#78350f;border:1px solid #f59e0b;font-weight:700;font-size:13px;padding:7px 16px;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+html[data-theme="dark"] button.kpp-back{background:#f59e0b;color:#1f1300;border-color:#fbbf24}
 .xt td,.xt th{white-space:nowrap}
 .xt td.xe{white-space:normal;min-width:110px}
 .xt .badge{display:inline-block;margin-top:6px}
@@ -830,7 +832,7 @@ html[data-theme="dark"] .mpchip{background:#173325;color:#a7f3d0}html[data-theme
 .kpp-cat{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;overflow:hidden;background:#fff}.kpp-cat.open{border-color:#0f766e}
 .kpp-cat-h{display:flex;align-items:center;gap:8px;width:100%;margin:0;padding:11px 12px;background:#f1f5f4;color:#0f172a;border:0;border-radius:0;font-weight:700;font-size:14px;text-align:start;cursor:pointer}
 .kpp-cat.open .kpp-cat-h{background:#d9f0ec;color:#0b4f48}.kpp-cat-t{flex:1}.kpp-cat-n{font-size:12px;font-weight:700;padding:2px 9px;border-radius:9px;background:#e2e8f0;color:#334155}.kpp-cat-n.sel{background:#dcfce7;color:#166534}.kpp-cat-c{font-size:11px;opacity:.7}
-.kpp-q{width:100%;margin:0 0 8px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;position:sticky;top:calc(var(--stkH,var(--hdrH,64px)) + 42px);z-index:39;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}html[data-theme="dark"] .kpp-q{background:#1c1c1c;color:#f3f4f6;border-color:#444}html[data-theme="dark"] .kpp-q::placeholder{color:#9ca3af}.kpp-cat-b{padding:10px}.kpp-cat-done{display:block;width:100%;margin-top:6px;padding:10px;background:#0f766e;color:#fff;border:0;border-radius:9px;font-weight:700;cursor:pointer}
+.kpp-q{width:100%;margin:0 0 8px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;position:sticky;top:calc(var(--stkH,var(--hdrH,64px)) + var(--kppCh,34px) + 8px);z-index:39;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}html[data-theme="dark"] .kpp-q{background:#1c1c1c;color:#f3f4f6;border-color:#444}html[data-theme="dark"] .kpp-q::placeholder{color:#9ca3af}.kpp-cat-b{padding:10px}.kpp-cat-done{display:block;width:100%;margin-top:6px;padding:10px;background:#0f766e;color:#fff;border:0;border-radius:9px;font-weight:700;cursor:pointer}
 html[data-theme="dark"] .kpp-cat{background:#1c1c1c;border-color:#3a3f3d}html[data-theme="dark"] .kpp-cat.open{border-color:#2dd4bf}html[data-theme="dark"] .kpp-cat-h{background:#262b29;color:#e5e7eb}html[data-theme="dark"] .kpp-cat.open .kpp-cat-h{background:#12403b;color:#ccfbf1}html[data-theme="dark"] .kpp-cat-n{background:#374151;color:#e5e7eb}html[data-theme="dark"] .kpp-cat-n.sel{background:#14532d;color:#bbf7d0}html[data-theme="dark"] .kpp-cat-done{background:#0d9488;color:#fff}
 
 #pdFav{margin:0 0 12px}#pdFav .pf-h{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:14px;color:var(--navy)}
@@ -1743,6 +1745,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <h2><span class="bi line"><span class="a">مؤشرات أداء الفريق</span><span class="e">Team performance indicators</span></span></h2>
         <div id="kppMsg"></div>
         <div id="kppBody"><p class="small">جاري التحميل... | Loading...</p></div>
+        <div id="kppMsgB"></div>
       </div>
       <div class="card rq-off" id="cmpCard">
         <h2><span class="bi line"><span class="a">تقييم كفاءات الفريق</span><span class="e">Team competency ratings</span></span></h2>
@@ -6225,6 +6228,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       .then(function () { KPPS.busy = false; kppRender(); });
   }
   function kppOpenPos(key) {
+    msg($('kppMsgB'), '', '');
     KPPS.key = key; KPPS.gone = {}; KPPS.cat = ''; KPPS.q = ''; var r = kppRow(); KPPS.mode = ''; KPPS.items = [];
     if (r) {
       var src = r.prop && !r.prop.Other ? r.prop.Items : r.active;
@@ -6234,8 +6238,10 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   }
   function kppFromPool(p) { return { KpiId: '', NameAr: p.NameAr, NameEn: p.NameEn, DefAr: p.DefAr, DefEn: p.DefEn, FmAr: p.FmAr, FmEn: p.FmEn, Unit: p.Unit, Dir: p.Dir, Freq: p.Freq, Weight: '', Target: p.Target === '' ? '' : Number(p.Target), Selection: 'Optional' }; }
   /* the warning shows inside the floating counter so it is always in view, wherever the page is scrolled */
-  function kppCntRefresh() { var c = $('kppCnt'); if (c) { var h = document.createElement('div'); h.innerHTML = kppCntHtml(); c.className = h.firstChild.className; c.innerHTML = h.firstChild.innerHTML; } }
-  function kppWarn(t) { KPPS.warn = t || ''; clearTimeout(KPPS._wt); if (t) KPPS._wt = setTimeout(function () { KPPS.warn = ''; kppCntRefresh(); }, 9000); kppCntRefresh(); }
+  function kppCntMeasure() { var c = $('kppCnt'); if (c) document.documentElement.style.setProperty('--kppCh', c.offsetHeight + 'px'); }
+  function kppCntRefresh() { var c = $('kppCnt'); if (c) { var h = document.createElement('div'); h.innerHTML = kppCntHtml(); c.className = h.firstChild.className; c.innerHTML = h.firstChild.innerHTML; kppCntMeasure(); } }
+  window.addEventListener('resize', function () { kppCntMeasure(); });
+  function kppWarn(t) { t = String(t || ''); var sp = t.indexOf(' | '); if (sp > 0) t = LANG === 'en' ? t.slice(sp + 3) : t.slice(0, sp); KPPS.warn = t; clearTimeout(KPPS._wt); if (t) KPPS._wt = setTimeout(function () { KPPS.warn = ''; kppCntRefresh(); }, 9000); kppCntRefresh(); }
   /* approved only while the list on screen is exactly what HR approved; any pick, removal or weight change makes it Selected until HR approves again */
   function kppIsApproved(r) {
     if (!r || r.prop || !r.approvedAt || !r.active || !r.active.length || r.active.length !== KPPS.items.length) return false;
@@ -6249,17 +6255,18 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   /* the indicators of the department come once per department; every position row points at its department's list */
   document.addEventListener('input', function (ev) { var t = ev.target; if (!t || t.id !== 'kppQ') return; KPPS.q = t.value; var pos = t.selectionStart; clearTimeout(KPPS._qt); KPPS._qt = setTimeout(function () { kppRender(); var n = $('kppQ'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} } }, 200); });
   function kppLink(j) { try { (j.rows || []).forEach(function (r) { if (!r.pool) r.pool = (j.pools && j.pools[r.pk]) || []; }); } catch (e) {} return j; }
+  var KPP_WMAX = 30; /* one indicator can never weigh more than 30% */
   /* weights follow the list: while nobody typed a weight they are split evenly to 100; once some were typed, the new indicators take what is left */
   function kppRebalance() {
     var its = KPPS.items || []; if (!its.length) return;
     var auto = its.every(function (i) { return i.Weight === '' || i.Weight == null || i._aw; });
     if (auto) {
-      var base = Math.floor(10000 / its.length) / 100, tot = 0; its.forEach(function (i, n) { i.Weight = base; i._aw = 1; tot += base; });
-      its[0].Weight = Math.round((base + (100 - tot)) * 100) / 100;
+      var base = Math.min(KPP_WMAX, Math.floor(10000 / its.length) / 100), tot = 0; its.forEach(function (i, n) { i.Weight = base; i._aw = 1; tot += base; });
+      if (tot < 100 && base < KPP_WMAX) its[0].Weight = Math.min(KPP_WMAX, Math.round((base + (100 - tot)) * 100) / 100);
     } else {
       var blank = its.filter(function (i) { return i.Weight === '' || i.Weight == null; }); if (!blank.length) return;
       var used = 0; its.forEach(function (i) { used += Number(i.Weight) || 0; });
-      var left = Math.max(0, 100 - used), each = Math.floor(left / blank.length * 100) / 100;
+      var left = Math.max(0, 100 - used), each = Math.min(KPP_WMAX, Math.floor(left / blank.length * 100) / 100);
       blank.forEach(function (i) { i.Weight = each; });
     }
   }
@@ -6278,7 +6285,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       return;
     }
     var r = kppRow(); if (!r) { KPPS.key = ''; return kppRender(); }
-    var p = r.prop, other = p && p.Other, locked = !!(other || (p && p.Status === 'Submitted')), h = yr + '<button class="sec xbtn" data-kpp="back">' + bi('رجوع للوظايف', 'Back to positions') + '</button><h3 style="margin:10px 0 4px;font-size:16px">' + esc(kppPos(r)) + '</h3>';
+    var p = r.prop, other = p && p.Other, locked = !!(other || (p && p.Status === 'Submitted')), h = yr + '<button class="sec xbtn kpp-back" data-kpp="back">' + bi('رجوع للوظايف', 'Back to positions') + '</button><h3 style="margin:10px 0 4px;font-size:16px">' + esc(kppPos(r)) + '</h3>';
     if (other) { h += '<div class="msg info">' + esc(L('فيه مقترح مفتوح من ' + (p.Other.ar || p.Other.code) + ' لنفس الوظيفة. استنى لحد ما يخلص.', 'Another manager (' + (p.Other.en || p.Other.code) + ') has an open proposal for this position.')) + '</div>'; b.innerHTML = h; return; }
     if (p && p.Status === 'Returned') h += '<div class="msg err">' + esc(L('HR رجّعه للتعديل: ', 'HR returned it: ') + (p.HrNote || '')) + '</div>';
     if (p && p.Status === 'Submitted') h += '<div class="msg info">' + esc(L('المقترح عند HR. تقدر تسحبه لو عايز تعدّل.', 'The proposal is with HR. You can withdraw it to edit.')) + '</div>';
@@ -6309,7 +6316,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
           grp.forEach(function (g, gi) {
             var open = KPPS.cat === String(gi), nsel = g.ids.filter(function (qi) { return have[kppKey(r.pool[qi])]; }).length;
             h += '<div class="kpp-cat' + (open ? ' open' : '') + '"><button type="button" class="kpp-cat-h" data-kpp="cat" data-c="' + gi + '" aria-expanded="' + (open ? 'true' : 'false') + '"><span class="kpp-cat-t">' + esc(g.c || L('عام', 'General')) + '</span><span class="kpp-cat-n' + (nsel ? ' sel' : '') + '">' + (nsel ? esc(L('مختار ' + nsel + ' من ' + g.ids.length, nsel + ' of ' + g.ids.length + ' selected')) : esc(g.ids.length + '')) + '</span><span class="kpp-cat-c" aria-hidden="true">' + (open ? '&#9650;' : '&#9660;') + '</span></button>';
-            if (open) h += '<div class="kpp-cat-b">' + g.ids.map(function (qi) { return poolItem(r.pool[qi], qi); }).join('') + '<button type="button" class="kpp-cat-done" data-kpp="catdone">' + esc(ed === 'add' ? L('اختيار والعودة للمؤشرات', 'Select and back to KPIs') : L('رجوع للمؤشرات', 'Back to KPIs')) + '</button></div>';
+            if (open) h += '<div class="kpp-cat-b">' + g.ids.map(function (qi) { return poolItem(r.pool[qi], qi); }).join('') + '<button type="button" class="kpp-cat-done" data-kpp="catdone">' + esc(L('إغلاق ' + (g.c || 'عام'), 'Close ' + (g.c || 'General'))) + '</button></div>';
             h += '</div>';
           });
         }
@@ -6334,30 +6341,30 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       '<div class="row2"><div><label>' + bi('الوحدة (مثال: %)', 'Unit (e.g. %)') + '</label><input type="text" id="kpnUn" maxlength="20"></div><div><label>' + bi('التكرار', 'Frequency') + '</label><select id="kpnFq"><option value="M">' + esc(L('شهري', 'Monthly')) + '</option><option value="Q">' + esc(L('ربع سنوي', 'Quarterly')) + '</option><option value="Y">' + esc(L('سنوي', 'Yearly')) + '</option></select></div></div>' +
       '<label>' + bi('الأفضل', 'Better is') + '</label><select id="kpnDr"><option value="up">' + esc(L('الأعلى أفضل', 'Higher is better')) + '</option><option value="down">' + esc(L('الأقل أفضل', 'Lower is better')) + '</option></select>' +
       '<button type="button" class="sec" style="margin-top:8px" data-kpp="addnew">' + bi('أضف المؤشر', 'Add indicator') + '</button></details>';
-    if (ed) h += '<div class="row2" style="margin-top:12px"><button data-kpp="save"' + (KPPS.busy ? ' disabled' : '') + '>' + bi('حفظ المختار', 'Save selected') + '</button><button type="button" class="sec" data-kpp="cancelmode">' + bi('إلغاء', 'Cancel') + '</button></div>';
+    if (ed) h += '<div class="row2" style="margin-top:12px"><button data-kpp="save"' + (KPPS.busy ? ' disabled' : '') + '>' + bi('حفظ الاختيارات', 'Save selections') + '</button><button type="button" class="sec" data-kpp="cancelmode">' + bi('إلغاء', 'Cancel') + '</button></div>';
     else {
       var canSend = KPPS.items.length && ((p && (p.Status === 'Draft' || p.Status === 'Returned')) || (!p && r.active.length && !r.approvedAt));
-      h += '<div class="kpp-req"><button type="button" data-kpp="mode" data-m="add">' + bi('طلب تعديل', 'Request edit') + '</button>' + (canSend ? '<button type="button" data-kpp="submit"' + (KPPS.busy ? ' disabled' : '') + '>' + bi('إرسال المختار لـ HR', 'Send selected to HR') + '</button>' : '') + '</div>';
+      h += '<div class="kpp-req"><button type="button" data-kpp="mode" data-m="add">' + bi('طلب تعديل', 'Request edit') + '</button>' + (canSend ? '<button type="button" data-kpp="submit"' + (KPPS.busy ? ' disabled' : '') + '>' + bi('إرسال لـ HR', 'Send to HR') + '</button>' : '') + '</div>';
       if (p && (p.Status === 'Draft' || p.Status === 'Returned')) h += '<div class="msg info">' + esc(L('عندك تعديل محفوظ لسه ما اتبعتش لـ HR.', 'You have a saved change that has not been sent to HR yet.')) + '</div>';
     }
-    b.innerHTML = h;
+    b.innerHTML = h; kppCntMeasure(); setTimeout(kppCntMeasure, 60);
   }
   function kppSave(submit) {
     var r = kppRow(); if (!r || KPPS.busy) return;
     var mnS = (KPPS.d && KPPS.d.min) || 4, mxS = (KPPS.d && KPPS.d.max) || 7;
-    if (submit && (KPPS.items.length < mnS || KPPS.items.length > mxS)) { msg($('kppMsg'), 'لازم تختار من ' + mnS + ' لـ ' + mxS + ' مؤشرات (الحالي ' + KPPS.items.length + ') | Choose ' + mnS + ' to ' + mxS + ' indicators (now ' + KPPS.items.length + ')', 'err'); return; }
+    if (submit && (KPPS.items.length < mnS || KPPS.items.length > mxS)) { msg($('kppMsgB'), 'لازم تختار من ' + mnS + ' لـ ' + mxS + ' مؤشرات (الحالي ' + KPPS.items.length + ') | Choose ' + mnS + ' to ' + mxS + ' indicators (now ' + KPPS.items.length + ')', 'err'); return; }
     if (submit && !confirm(L('هتبعت المقترح لـ HR للاعتماد. تكمل؟', 'Send the proposal to HR for approval?'))) return;
-    KPPS.busy = true; kppRender();
+    KPPS.busy = true; kppRender(); var res = null; msg($('kppMsgB'), '', '');
     api(submit ? 'kpPropSubmit' : 'kpPropSave', { request: { jdKey: r.key, year: KPPS.d.year, items: KPPS.items } })
-      .then(function () { msg($('kppMsg'), submit ? 'اتبعت لـ HR | Sent to HR' : 'اتحفظت المسودة | Draft saved', 'ok'); KPPS.busy = false; return api('kpPropMine', { request: {} }).then(function (j) { KPPS.d = kppLink(j); var k = KPPS.key; if (submit) KPPS.key = ''; else kppOpenPos(k); }); })
-      .catch(function (e) { if (!handleError(e)) msg($('kppMsg'), e.message, 'err'); })
-      .then(function () { KPPS.busy = false; kppRender(); try { $('kppCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_e) {} });
+      .then(function () { res = [submit ? 'اتبعت لـ HR | Sent to HR' : 'اتحفظت المسودة | Draft saved', 'ok']; KPPS.busy = false; return api('kpPropMine', { request: {} }).then(function (j) { KPPS.d = kppLink(j); var k = KPPS.key; if (submit) KPPS.key = ''; else kppOpenPos(k); }); })
+      .catch(function (e) { if (!handleError(e)) res = [e.message, 'err']; })
+      .then(function () { KPPS.busy = false; kppRender(); if (res) { msg($('kppMsgB'), res[0], res[1]); try { $('kppMsgB').scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (_e) {} } else { try { $('kppCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_e) {} } });
   }
   $('kppBody').addEventListener('click', function (ev) {
     var t = ev.target.closest && ev.target.closest('[data-kpp]'); if (!t) return;
     var a = t.getAttribute('data-kpp'), r = kppRow();
     if (a === 'open') kppOpenPos(t.getAttribute('data-k'));
-    else if (a === 'back') { KPPS.key = ''; msg($('kppMsg'), '', ''); kppRender(); }
+    else if (a === 'back') { KPPS.key = ''; msg($('kppMsg'), '', ''); msg($('kppMsgB'), '', ''); kppRender(); }
     else if (a === 'cat') { var cv = t.getAttribute('data-c'); KPPS.cat = KPPS.cat === cv ? '' : cv; kppRender(); try { var hd = document.querySelector('.kpp-cat-h[data-c="' + cv + '"]'); if (hd && KPPS.cat === cv) hd.scrollIntoView({ block: 'nearest' }); } catch (_e) {} }
     else if (a === 'catdone') { KPPS.cat = ''; kppRender(); try { var tp = $('kppTop'); if (tp) tp.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_e) {} }
 
@@ -6391,7 +6398,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         if (wv !== '') {
           var others = 0; KPPS.items.forEach(function (x, xi) { if (xi !== +w) others += Number(x.Weight) || 0; });
           var left = Math.max(0, Math.round((100 - others) * 100) / 100);
-          if (wv > left) { wv = left; t.value = String(left); kppWarn('مجموع الأوزان مينفعش يعدّي 100. أقصى وزن ممكن للمؤشر ده ' + left + '٪' + (left > 0 ? '، وحطيته لك' : '') + '. لو عايز وزن أكبر، قلّل وزن مؤشر تاني الأول | The weights cannot go over 100 in total. The most this indicator can take is ' + left + '%' + (left > 0 ? ', so it was set to that' : '') + '. To give it more, lower another indicator\'s weight first'); }
+          if (wv > KPP_WMAX) { wv = Math.min(KPP_WMAX, left); t.value = String(wv); kppWarn('الوزن الواحد مينفعش يعدّي ' + KPP_WMAX + '٪، وحطيته على ' + wv + '٪ | A single weight cannot go over ' + KPP_WMAX + '%, so it was set to ' + wv + '%'); }
+          else if (wv > left) { wv = left; t.value = String(left); kppWarn('مجموع الأوزان مينفعش يعدّي 100. أقصى وزن ممكن للمؤشر ده ' + left + '٪' + (left > 0 ? '، وحطيته لك' : '') + '. لو عايز وزن أكبر، قلّل وزن مؤشر تاني الأول | The weights cannot go over 100 in total. The most this indicator can take is ' + left + '%' + (left > 0 ? ', so it was set to that' : '') + '. To give it more, lower another indicator\'s weight first'); }
           else if (wv < 0) { wv = 0; t.value = '0'; }
           else kppWarn('');
         }

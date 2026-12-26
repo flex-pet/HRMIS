@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a26",
+ "version": "Flex-HRMIS_251226a33",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,49 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a33": {
+   "title": "Portal: save and send messages under the buttons",
+   "items": [
+    "The Draft saved and Sent to HR messages (and any save or send error) now appear under the buttons and the screen scrolls to them, instead of showing at the top of the page."
+   ]
+  },
+  "Flex-HRMIS_251226a32": {
+   "title": "Portal: warnings in the screen language only",
+   "items": [
+    "The warnings inside the counter (maximum indicators and the weight limits) now show in Arabic on the Arabic screen and in English on the English screen, not both together."
+   ]
+  },
+  "Flex-HRMIS_251226a31": {
+   "title": "Portal: Back to positions button stands out",
+   "items": [
+    "The Back to positions button on the team indicators screen now has a clear amber colour in light and dark mode."
+   ]
+  },
+  "Flex-HRMIS_251226a30": {
+   "title": "Portal: Send to HR button",
+   "items": [
+    "The Send selected to HR button now reads Send to HR."
+   ]
+  },
+  "Flex-HRMIS_251226a29": {
+   "title": "Portal: Save selections button",
+   "items": [
+    "The Save selected button on the indicators screen now reads Save selections."
+   ]
+  },
+  "Flex-HRMIS_251226a28": {
+   "title": "Portal: Close button with the group name, search box under the counter",
+   "items": [
+    "The button at the end of each indicator group now reads Close plus the group name.",
+    "The floating search box now sits right under the counter whether it takes one line or two, so it no longer overlaps."
+   ]
+  },
+  "Flex-HRMIS_251226a27": {
+   "title": "Portal: a single indicator cannot exceed 30%",
+   "items": [
+    "One indicator can weigh 30% at most: a higher number is set to 30 with a message, and the automatic split, saving and sending to HR follow the same limit."
+   ]
+  },
   "Flex-HRMIS_251226a26": {
    "title": "Portal: warnings inside the floating counter",
    "items": [
