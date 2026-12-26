@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a38",
+ "version": "Flex-HRMIS_251226a39",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a38",
-  "page": "Flex-HRMIS_251226a38",
-  "portal": "Flex-HRMIS_251226a38"
+  "code": "Flex-HRMIS_251226a39",
+  "page": "Flex-HRMIS_251226a39",
+  "portal": "Flex-HRMIS_251226a39"
  },
  "guides": [
   {
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a39",
+   "date": "2026-12-26",
+   "title": "البوابة: تنبيه التعديلات المحفوظة بيعد",
+   "items": [
+    "التنبيه «عندك تعديل محفوظ لسه ما اتبعتش لـ HR» بقى بيعد عدد الوظائف اللي ليها تعديل محفوظ ومتبعتش، فيقول «تعديلين» أو «3 تعديلات» حسب العدد."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a38",
    "date": "2026-12-26",

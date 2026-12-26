@@ -6341,7 +6341,10 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     else {
       var canSend = KPPS.items.length && ((p && (p.Status === 'Draft' || p.Status === 'Returned')) || (!p && r.active.length && !r.approvedAt));
       h += '<div class="kpp-req"><button type="button" data-kpp="mode" data-m="add">' + (!KPPS.items.length ? bi('تخصيص مؤشرات', 'Assign indicators') : canSend ? bi('تعديل المؤشرات', 'Edit indicators') : bi('طلب تعديل مؤشرات', 'Request indicators edit')) + '</button>' + (canSend ? '<button type="button" data-kpp="submit"' + (KPPS.busy ? ' disabled' : '') + '>' + bi('إرسال لـ HR', 'Send to HR') + '</button>' : '') + '</div>';
-      if (p && (p.Status === 'Draft' || p.Status === 'Returned')) h += '<div class="msg info">' + esc(L('عندك تعديل محفوظ لسه ما اتبعتش لـ HR.', 'You have a saved change that has not been sent to HR yet.')) + '</div>';
+      if (p && (p.Status === 'Draft' || p.Status === 'Returned')) {
+        var nd = ((KPPS.d && KPPS.d.rows) || []).filter(function (x) { return x.prop && (x.prop.Status === 'Draft' || x.prop.Status === 'Returned'); }).length || 1;
+        h += '<div class="msg info">' + esc(nd === 1 ? L('عندك تعديل محفوظ لسه ما اتبعتش لـ HR.', 'You have a saved change that has not been sent to HR yet.') : nd === 2 ? L('عندك تعديلين محفوظين لسه ما اتبعتوش لـ HR.', 'You have 2 saved changes that have not been sent to HR yet.') : L('عندك ' + nd + ' تعديلات محفوظة لسه ما اتبعتتش لـ HR.', 'You have ' + nd + ' saved changes that have not been sent to HR yet.')) + '</div>';
+      }
     }
     b.innerHTML = h; kppCntMeasure(); setTimeout(kppCntMeasure, 60);
   }

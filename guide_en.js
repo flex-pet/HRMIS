@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a38",
+ "version": "Flex-HRMIS_251226a39",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a39": {
+   "title": "Portal: saved-changes notice now counts",
+   "items": [
+    "The \"saved change not sent to HR\" notice now counts the positions with an unsent saved change and says 2, 3, etc. accordingly."
+   ]
+  },
   "Flex-HRMIS_251226a38": {
    "title": "Portal: the indicators button name follows the state",
    "items": [
