@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a55",
+ "version": "Flex-HRMIS_251226a56",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a56": {
+   "title": "Page: clearing a probation-based service end now sticks",
+   "items": [
+    "When an employee had a service end recorded as end of probation and you cleared the service end date or changed its reason, the page brought them back from the saved probation decision on every load. The old decision is now removed with them."
+   ]
+  },
   "Flex-HRMIS_251226a55": {
    "title": "Page: clearing the joining date removes the Joined status",
    "items": [
