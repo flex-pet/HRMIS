@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a72",
+ "version": "Flex-HRMIS_251226a73",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a72",
-  "page": "Flex-HRMIS_251226a72",
-  "portal": "Flex-HRMIS_251226a72"
+  "code": "Flex-HRMIS_251226a73",
+  "page": "Flex-HRMIS_251226a73",
+  "portal": "Flex-HRMIS_251226a73"
  },
  "guides": [
   {
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a73",
+   "date": "2026-12-26",
+   "title": "إصلاح: حفظ كارت تهنئة الزملاء",
+   "items": [
+    "كان الحفظ بيفشل برسالة «اختار الساعة» لما تغيّر النوع لكارت تهنئة الزملاء، وكانت التعديلات بترجع. اتصلح."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a72",
    "date": "2026-12-26",

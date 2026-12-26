@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a72",
+ "version": "Flex-HRMIS_251226a73",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a73": {
+   "title": "Fix: saving the colleague card",
+   "items": [
+    "Saving failed with \"Choose the time\" after switching the kind to the colleague card, and edits seemed to revert. Fixed."
+   ]
+  },
   "Flex-HRMIS_251226a72": {
    "title": "HR Records screens moved; section removed",
    "items": [
