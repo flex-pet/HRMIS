@@ -2757,7 +2757,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_251226a51';
+var HRA_CODE_EXPECTED='Flex-HRMIS_251226a55';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)(\d*)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]+('000'+(m[5]||'0')).slice(-3):''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -11672,7 +11672,7 @@ function recSave(){
  
  var recChecks=[['rec_plant','plantId','Plant ID'],['rec_dept','dept','Department'],['rec_section','section','Section'],['rec_unit','unit','Unit'],['rec_position','position','Position'],['rec_rt','rt','Reports To'],['rec_cls','classification','Classification'],['rec_cat','category','Category'],['rec_gender','gender','Gender'],['rec_uni','university','University'],['rec_qual','qualification','Qualification'],['rec_spec','specialization','Specialization'],['rec_gy','graduationYear','Graduation Year'],['rec_og','overallGrade','Overall Grade'],['rec_endr','serviceEndReason','Service End Reason'],['rec_exit','exitInterview','Exit Interview Summary']];
  for(var ri=0;ri<recChecks.length;ri++){var elc=document.getElementById(recChecks[ri][0]),cv=elc?String(elc.value||'').trim():'',sourceField={rec_plant:'plantId',rec_dept:'dept',rec_section:'sec',rec_unit:'unit',rec_position:'pos',rec_rt:'rt',rec_cls:'cls',rec_cat:'cat',rec_gender:'gender',rec_uni:'uni',rec_qual:'qual',rec_spec:'spec',rec_gy:'gy',rec_og:'og',rec_endr:'endReason',rec_exit:'exitSummary'}[recChecks[ri][0]],original=String(e[sourceField]||'').trim();if(!cv||cv.toLowerCase()===original.toLowerCase())continue;var opts=recEditOptions(recChecks[ri][1],v('rec_dept'),v('rec_section')),_isEx=recChecks[ri][0]==='rec_exit',_old=original.toLowerCase().split(/\s*,\s*/),_parts=(_isEx?cv.split(/\s*,\s*/):[cv]).filter(function(p){return !_isEx||_old.indexOf(p.trim().toLowerCase())<0});if(!_parts.every(function(p){return opts.some(function(x){return String(x).toLowerCase()===p.trim().toLowerCase()})})){alert(L('القيمة غير موجودة في أحدث Settings: ','Value is not in the latest Settings: ')+recChecks[ri][2]+' — '+cv);return}}
- F.forEach(function(f){var el=document.getElementById(f[0]);if(!el)return;var nv=v(f[0]),forced=changedDept&&['rec_section','rec_unit','rec_position'].indexOf(f[0])>=0;if(nv===''&&!forced&&['rec_se','rec_endr','rec_exit'].indexOf(f[0])<0)return;var ov=f[1]==='insst'?(e.ins===1?'Insured':(e.notIns===1?'Not Insured':'Not set')):f[3]?recIsoOfDay(e[f[1]]):(f[1]==='plantId'?String(mpEmployeePlant(e)||'').trim():(e[f[1]]==null?'':String(e[f[1]]).trim()));if(nv!==ov)changes.push({field:f[2],oldValue:ov,newValue:nv})});
+ F.forEach(function(f){var el=document.getElementById(f[0]);if(!el)return;var nv=v(f[0]),forced=changedDept&&['rec_section','rec_unit','rec_position'].indexOf(f[0])>=0;if(nv===''&&!forced&&['rec_se','rec_endr','rec_exit','rec_phone','rec_marital','rec_address','rec_rt','rec_uni','rec_qual','rec_spec','rec_gy','rec_og','rec_ct'].indexOf(f[0])<0)return;var ov=f[1]==='insst'?(e.ins===1?'Insured':(e.notIns===1?'Not Insured':'Not set')):f[3]?recIsoOfDay(e[f[1]]):(f[1]==='plantId'?String(mpEmployeePlant(e)||'').trim():(e[f[1]]==null?'':String(e[f[1]]).trim()));if(nv!==ov)changes.push({field:f[2],oldValue:ov,newValue:nv})});
  if(!changes.length){alert(L('ما فيش تغيير.','No change.'));return}var name=v('rec_name')||e.name;var _pc=changes.filter(function(c){return c.field==='PlantID'})[0];if(_pc&&_pc.newValue){try{var _cfg=mpConfig();_cfg.employeePlants=_cfg.employeePlants||{};_cfg.employeePlants[String(code)]=_pc.newValue;mpSaveConfig(_cfg);e.plantId=_pc.newValue}catch(_pe){console.warn('Plant override not saved',_pe)}}entClose();empSendNow({id:uid(),t:'empedit',at:new Date().toISOString().slice(0,16).replace('T',' '),code:code,name:name,changes:changes});
 }
 function ntNormAr(t){return String(t||'').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').trim()}
@@ -15036,7 +15036,7 @@ function wfsAuditShow(q){
 function wfsAudit(a){var D=WFS.data;D.aud=D.aud||[];D.aud.push({at:new Date().toISOString(),user:(typeof ENT!=='undefined'&&ENT.user)||'',dev:hrDeviceId(),sheet:a.sheet||'Employees Log',cell:a.cell||'',code:a.code||'',old:a.old==null?'':String(a.old),val:a.val==null?'':String(a.val),note:a.note||''});if(D.aud.length>5000)D.aud=D.aud.slice(-5000)}
 function wfsListByName(name){var D=WFS.data,ref=((D.names||{})[String(name).toUpperCase()]||'').replace(/&amp;/g,'&').replace(/&apos;/g,"'"),mm=/^'?Settings'?!\$?([A-Z]+)\$?(\d+)(?::\$?([A-Z]+)\$?(\d+))?$/.exec(ref),o=[];if(!mm||(mm[3]&&mm[1]!==mm[3]))return o;var r2=mm[4]?+mm[4]:+mm[2];for(var r=+mm[2];r<=r2;r++){var v=wfsCell(D.set,r,mm[1]);v=String(v==null?'':v).trim();if(v)o.push(v)}return o}
 var WFS_STR_FIELDS=['PhoneNumber','MaritalStatus','Address','University','Qualification','Specialization','GraduationYear'];
-var WFS_OPT_FIELDS=['PhoneNumber','MaritalStatus','ContractType','ExitInterview','ReportsTo','Address','University','Qualification','Specialization','GraduationYear','InsuredFlag','NotInsuredFlag'];
+var WFS_OPT_FIELDS=['PhoneNumber','MaritalStatus','ContractType','ExitInterview','ReportsTo','Address','University','Qualification','Specialization','GraduationYear','InsuredFlag','NotInsuredFlag','ServiceEnd','ServiceEndReason'];
 async function empWriteServer(entries){
   var M=STATE.model,fi=M&&M.files&&M.files.wf;
   var fh=null;try{fh=await wfFileHandle('wfe',fi)}catch(e){}
@@ -20491,6 +20491,7 @@ async function candFullWrite(ref,changes){
     if(candCellIsFormula(xml,c,row))throw new Error(L((f.l[0])+' محسوب بمعادلة في الملف، غير بيتعدّل من هنا.','The '+f.l[1]+' cell is calculated by a formula and is not edited here.'));
     var raw=String(changes[c]).trim(),old=mpeCellText(xml,sst,c,row);old=old==null?'':String(old);
     var val;
+    if(raw===''){if(['F','G','H','I'].indexOf(c)>=0)throw new Error(L('الحقل ده مطلوب ومش ممكن يتمسح.','This field is required and cannot be cleared.'));val='';xml=tmxStrCell(xml,c,row,'');plan.push({row:row,col:c,val:val,field:f.l[1],code:ref,old:old});return}
     if((c==='AK'||c==='AZ')&&raw==='Accepted')raw='Pass';
     if(f.t==='x'&&REC_CV_RATINGS.indexOf(raw)>0)raw=recRatingNum(raw);
     if(f.t==='s'){if(c==='I'&&raw.replace(/\s+/g,' ').length<3)throw new Error(L('الاسم يجب يكون 3 حروف على الأقل.','The name must be at least 3 letters.'));val=raw;xml=tmxStrCell(xml,c,row,val)}
@@ -20499,6 +20500,7 @@ async function candFullWrite(ref,changes){
     else{ if(/^n\/?a$/i.test(raw)){val='N/A';xml=tmxStrCell(xml,c,row,'N/A')} else {var nx=Number(raw);if(!isFinite(nx)||nx<0||nx>5)throw new Error(L('درجة '+f.l[0]+' يجب تكون من 0 لـ 5 أو N/A.','The score '+f.l[1]+' must be from 0 to 5 or N/A.'));val=nx;xml=tmxNumCell(xml,c,row,String(nx))}}
     plan.push({row:row,col:c,val:val,field:f.l[1],code:ref,old:old});
   });
+  if(changes.BF!=null&&String(changes.BF).trim()===''&&!candCellIsFormula(xml,'BG',row)&&String(mpeCellText(xml,sst,'BG',row)||'').trim()==='Joined'){xml=tmxStrCell(xml,'BG',row,'');plan.push({row:row,col:'BG',val:'',field:'Status',code:ref,old:'Joined'})}  /* no joining date any more: the candidate is not Joined */
   if(!plan.length)return {ref:ref,bak:'',count:0};
   await hrCheckDevice(zip);
   zip.file(path,xml,{createFolders:false});
@@ -20509,7 +20511,7 @@ async function candFullWrite(ref,changes){
   return {ref:ref,bak:bak,count:plan.length}}
 function candEditSave(){
   var raw=CANDV.raw;if(!raw||raw.error||raw.ref!==CANDV.ref){alert(L('حمّل بيانات المرشح الأول.','Load the applicant data first.'));return}
-  var changes={};CAND_ALL.forEach(function(f){var el=document.getElementById('ce_'+f.c);if(!el)return;var nv=String(el.value||'').trim();if(nv==='')return;var ov=f.t==='d'?candSerialIso(raw.vals[f.c]):candDispVal(f.c,raw.vals[f.c]||'');if(nv!==ov)changes[f.c]=nv});
+  var changes={};CAND_ALL.forEach(function(f){var el=document.getElementById('ce_'+f.c);if(!el)return;var nv=String(el.value||'').trim();if(nv===''&&['F','G','H','I'].indexOf(f.c)>=0)return;var ov=f.t==='d'?candSerialIso(raw.vals[f.c]):candDispVal(f.c,raw.vals[f.c]||'');if(nv!==ov)changes[f.c]=nv});
   if(!Object.keys(changes).length){alert(L('ما فيش تغيير.','No change.'));return}
   if(!confirm(L('هيتحفظ تعديل المتقدم '+CANDV.ref+' في ملف التوظيف ('+Object.keys(changes).length+' حقل). تكمّل؟','Save the changes of applicant '+CANDV.ref+' in the Recruitment file ('+Object.keys(changes).length+' fields)? Continue?')))return;
   var ref=CANDV.ref;

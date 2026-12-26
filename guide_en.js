@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a51",
+ "version": "Flex-HRMIS_251226a55",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,30 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a55": {
+   "title": "Page: clearing the joining date removes the Joined status",
+   "items": [
+    "If you clear an applicant's joining date in the edit and the status was Joined, the status is cleared too instead of staying Joined."
+   ]
+  },
+  "Flex-HRMIS_251226a54": {
+   "title": "Page: employee record edit accepts clearing optional fields",
+   "items": [
+    "In the employee record edit you can now clear phone, marital status, address, reports to, education fields and contract type, and the clearing is written to the Workforce file."
+   ]
+  },
+  "Flex-HRMIS_251226a53": {
+   "title": "Page: applicant edit accepts clearing optional fields",
+   "items": [
+    "When editing an applicant you can now clear any optional field and it is cleared in the Recruitment file. Code, date, source and name are required and cannot be cleared."
+   ]
+  },
+  "Flex-HRMIS_251226a52": {
+   "title": "Page: clearing service end and its reason in shared-file mode",
+   "items": [
+    "Clearing the service end date and its reason now saves straight to the Workforce file instead of landing in \"Entries waiting\"."
+   ]
+  },
   "Flex-HRMIS_251226a51": {
    "title": "Portal: removing all indicators returns the position to \"Not set yet\"",
    "items": [
