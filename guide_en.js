@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a63",
+ "version": "Flex-HRMIS_251226a64",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a64": {
+   "title": "The page opens steady, without jumping",
+   "items": [
+    "After sign-in the page stays behind a plain cover with the Working… box until the first loading of the data is done and the screen stops changing, then it appears once instead of moving while it fills.",
+    "The greeting box on Home (clock and weather) is steady from the first moment and no longer pushes the page down."
+   ]
+  },
   "Flex-HRMIS_251226a63": {
    "title": "Super admin can decide his own request after his manager approved it",
    "items": [
