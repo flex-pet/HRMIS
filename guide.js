@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a49",
+ "version": "Flex-HRMIS_251226a50",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a49",
-  "page": "Flex-HRMIS_251226a49",
-  "portal": "Flex-HRMIS_251226a49"
+  "code": "Flex-HRMIS_251226a50",
+  "page": "Flex-HRMIS_251226a50",
+  "portal": "Flex-HRMIS_251226a50"
  },
  "guides": [
   {
@@ -3489,6 +3489,15 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a50",
+   "date": "2026-12-26",
+   "title": "الصفحة: قايمة الانتظار بتبين سبب عدم الحفظ",
+   "items": [
+    "أي تعديل ما اتكتبش في ملف القوى العاملة وفضل في «الإدخالات في الانتظار» بقى يظهر تحته سبب عدم الحفظ بالنص.",
+    "تعديل نهاية الخدمة وسببها بقى بيقبل الخلية الفاضية في الملف."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a49",
    "date": "2026-12-26",

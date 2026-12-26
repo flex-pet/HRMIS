@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a49",
+ "version": "Flex-HRMIS_251226a50",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a50": {
+   "title": "Page: the waiting list shows why an entry was not saved",
+   "items": [
+    "An edit that could not be written to the Workforce file and stayed in \"Entries waiting\" now shows the reason right under it.",
+    "Editing the service end and its reason now accepts an empty cell in the file."
+   ]
+  },
   "Flex-HRMIS_251226a49": {
    "title": "Page: clearing the exit interview summary in Edit employee details",
    "items": [
