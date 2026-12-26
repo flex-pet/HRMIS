@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a35",
+ "version": "Flex-HRMIS_251226a37",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,18 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a37": {
+   "title": "Portal: note on redistributing weights manually",
+   "items": [
+    "A short note under \"Choose from 4 to 7 indicators\" says you can redistribute the selected indicators' weights manually as long as the final total does not exceed 100."
+   ]
+  },
+  "Flex-HRMIS_251226a36": {
+   "title": "Portal: simpler weights table with clearer headings",
+   "items": [
+    "The yellow notice table now shows only the indicator name and weight (no formula), with darker, larger column headings."
+   ]
+  },
   "Flex-HRMIS_251226a35": {
    "title": "Portal: indicators and weights table in the yellow notice",
    "items": [
