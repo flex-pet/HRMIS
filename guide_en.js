@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a33",
+ "version": "Flex-HRMIS_251226a34",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a34": {
+   "title": "Portal: weights reach 100 with the first 4 indicators",
+   "items": [
+    "Each of the first 4 indicators takes 25%, so the total is 100 as soon as 4 are chosen.",
+    "Each indicator added after the fourth (up to 7) or removed splits the weights evenly again, and after 7 no new indicator can be added. You can still edit any weight by hand after the split."
+   ]
+  },
   "Flex-HRMIS_251226a33": {
    "title": "Portal: save and send messages under the buttons",
    "items": [

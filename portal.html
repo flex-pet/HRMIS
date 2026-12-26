@@ -6234,7 +6234,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       var src = r.prop && !r.prop.Other ? r.prop.Items : r.active;
       KPPS.items = JSON.parse(JSON.stringify(src || []));
     }
-    msg($('kppMsg'), '', ''); kppRender();
+    KPPS._cnt = KPPS.items.length; msg($('kppMsg'), '', ''); kppRender();
   }
   function kppFromPool(p) { return { KpiId: '', NameAr: p.NameAr, NameEn: p.NameEn, DefAr: p.DefAr, DefEn: p.DefEn, FmAr: p.FmAr, FmEn: p.FmEn, Unit: p.Unit, Dir: p.Dir, Freq: p.Freq, Weight: '', Target: p.Target === '' ? '' : Number(p.Target), Selection: 'Optional' }; }
   /* the warning shows inside the floating counter so it is always in view, wherever the page is scrolled */
@@ -6258,17 +6258,11 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   var KPP_WMAX = 30; /* one indicator can never weigh more than 30% */
   /* weights follow the list: while nobody typed a weight they are split evenly to 100; once some were typed, the new indicators take what is left */
   function kppRebalance() {
+    /* every time the number of indicators changes the weights are split evenly again: 25 each up to 4 (so 4 reach 100), then 100 divided by the count up to 7 */
     var its = KPPS.items || []; if (!its.length) return;
-    var auto = its.every(function (i) { return i.Weight === '' || i.Weight == null || i._aw; });
-    if (auto) {
-      var base = Math.min(KPP_WMAX, Math.floor(10000 / its.length) / 100), tot = 0; its.forEach(function (i, n) { i.Weight = base; i._aw = 1; tot += base; });
-      if (tot < 100 && base < KPP_WMAX) its[0].Weight = Math.min(KPP_WMAX, Math.round((base + (100 - tot)) * 100) / 100);
-    } else {
-      var blank = its.filter(function (i) { return i.Weight === '' || i.Weight == null; }); if (!blank.length) return;
-      var used = 0; its.forEach(function (i) { used += Number(i.Weight) || 0; });
-      var left = Math.max(0, 100 - used), each = Math.min(KPP_WMAX, Math.floor(left / blank.length * 100) / 100);
-      blank.forEach(function (i) { i.Weight = each; });
-    }
+    var share = Math.floor(10000 / Math.max(4, its.length)) / 100, tot = 0;
+    its.forEach(function (i) { i.Weight = share; i._aw = 1; tot += share; });
+    if (its.length >= 4) its[0].Weight = Math.round((share + (100 - tot)) * 100) / 100;
   }
   function kppRender() {
     var b = $('kppBody'); if (!b) return; var d = KPPS.d;
