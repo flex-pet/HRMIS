@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a71",
+ "version": "Flex-HRMIS_251226a72",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,15 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a72": {
+   "title": "HR Records screens moved; section removed",
+   "items": [
+    "Certificates and medical fitness, and policies and acknowledgements: now in Employees.",
+    "Talent and succession, and interviews and offers: now in Talent Acquisition.",
+    "Salary grades and merit matrix: now in Payroll.",
+    "The \"HR Records\" section was removed."
+   ]
+  },
   "Flex-HRMIS_251226a71": {
    "title": "Star hint stays fixed while scrolling",
    "items": [

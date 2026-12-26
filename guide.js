@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a71",
+ "version": "Flex-HRMIS_251226a72",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a71",
-  "page": "Flex-HRMIS_251226a71",
-  "portal": "Flex-HRMIS_251226a71"
+  "code": "Flex-HRMIS_251226a72",
+  "page": "Flex-HRMIS_251226a72",
+  "portal": "Flex-HRMIS_251226a72"
  },
  "guides": [
   {
@@ -3489,6 +3489,17 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a72",
+   "date": "2026-12-26",
+   "title": "نقل شاشات «سجلات الموارد البشرية» وإلغاء السكشن",
+   "items": [
+    "الشهادات والكشف الطبي والسياسات والإقرارات: في «سجلات الموظفين».",
+    "المواهب والخلفاء والمقابلات وخطابات العرض: في Talent Acquisition.",
+    "درجات الرواتب والعلاوات: في «المرتبات».",
+    "سكشن «سجلات الموارد البشرية» اتلغى."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a71",
    "date": "2026-12-26",
