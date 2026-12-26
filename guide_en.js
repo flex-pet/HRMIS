@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a47",
+ "version": "Flex-HRMIS_251226a49",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,18 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a49": {
+   "title": "Page: clearing the exit interview summary in Edit employee details",
+   "items": [
+    "In the \"Edit employee details\" screen, unticking every exit interview option now saves it empty instead of restoring the old value."
+   ]
+  },
+  "Flex-HRMIS_251226a48": {
+   "title": "Page: clearing the service end now saves",
+   "items": [
+    "When editing employee data, clearing the service end date, its reason or the exit interview summary is now saved instead of showing \"No change\". Other fields are still protected from being cleared by mistake."
+   ]
+  },
   "Flex-HRMIS_251226a47": {
    "title": "Confirmation before saving and before discarding changes",
    "items": [
