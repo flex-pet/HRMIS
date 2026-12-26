@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a37",
+ "version": "Flex-HRMIS_251226a38",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a37",
-  "page": "Flex-HRMIS_251226a37",
-  "portal": "Flex-HRMIS_251226a37"
+  "code": "Flex-HRMIS_251226a38",
+  "page": "Flex-HRMIS_251226a38",
+  "portal": "Flex-HRMIS_251226a38"
  },
  "guides": [
   {
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a38",
+   "date": "2026-12-26",
+   "title": "البوابة: اسم زرار المؤشرات بيتغير حسب الحالة",
+   "items": [
+    "لو مفيش مؤشرات مختارة الزرار اسمه «تخصيص مؤشرات»، ولما يبقى فيه مؤشرات لسه ما اتبعتتش لـ HR بيبقى «تعديل المؤشرات»، وبعد الإرسال لـ HR أو الاعتماد بيبقى «طلب تعديل مؤشرات»."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a37",
    "date": "2026-12-26",

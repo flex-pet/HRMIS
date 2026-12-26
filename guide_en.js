@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a37",
+ "version": "Flex-HRMIS_251226a38",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a38": {
+   "title": "Portal: the indicators button name follows the state",
+   "items": [
+    "With no indicators it reads \"Assign indicators\"; once there are indicators not yet sent to HR it reads \"Edit indicators\"; after sending to HR or approval it reads \"Request indicators edit\"."
+   ]
+  },
   "Flex-HRMIS_251226a37": {
    "title": "Portal: note on redistributing weights manually",
    "items": [

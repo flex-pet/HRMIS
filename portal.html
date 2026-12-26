@@ -6329,7 +6329,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         '<div class="row2"><div><label>' + bi('الوزن %', 'Weight %') + '</label>' + (ed ? '<input type="number" inputmode="decimal" step="any" min="0" max="100" data-kpw="' + i + '" value="' + esc(it.Weight) + '">' : '<div class="kpp-ro">' + esc(it.Weight === '' ? '-' : it.Weight) + '</div>') + '</div>' +
         '<div><label>' + bi('المستهدف', 'Target') + ' (' + kppFq(it.Freq) + (it.Unit ? ' · ' + esc(it.Unit) : '') + ')</label>' + (ed ? '<input type="number" inputmode="decimal" step="any" min="0" data-kpt="' + i + '" value="' + esc(it.Target) + '">' : '<div class="kpp-ro">' + esc(it.Target === '' ? '-' : it.Target) + '</div>') + '</div></div></div>';
     });
-    if (!KPPS.items.length) h += '<p class="small">' + esc(ed === 'add' ? L('لسه ما اخترتش مؤشرات. علّم من قايمة مؤشرات الوظيفة فوق.', 'No KPIs yet. Tick from the position indicators list above.') : L('مفيش مؤشرات معتمدة لسه. اضغط «طلب تعديل».', 'No approved KPIs yet. Press "Request edit".')) + '</p>';
+    if (!KPPS.items.length) h += '<p class="small">' + esc(ed === 'add' ? L('لسه ما اخترتش مؤشرات. علّم من قايمة مؤشرات الوظيفة فوق.', 'No KPIs yet. Tick from the position indicators list above.') : L('مفيش مؤشرات لسه. اضغط «تخصيص مؤشرات».', 'No indicators yet. Press "Assign indicators".')) + '</p>';
     if (locked) { h += '<button class="sec" data-kpp="withdraw">' + bi('سحب المقترح للتعديل', 'Withdraw to edit') + '</button>'; b.innerHTML = h; return; }
     if (ed === 'add') h += '<details style="margin:10px 0"><summary><b>' + bi('اقتراح مؤشر جديد مش موجود (يروح لـ HR)', 'Propose a new indicator (goes to HR)') + '</b></summary>' +
       '<label>' + bi('اسم المؤشر (عربي)', 'Indicator name (Arabic)') + '</label><input type="text" id="kpnAr" maxlength="200"><label>' + bi('اسم المؤشر (إنجليزي)', 'Indicator name (English)') + '</label><input type="text" id="kpnEn" maxlength="200" dir="ltr">' +
@@ -6340,7 +6340,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (ed) h += '<div class="row2" style="margin-top:12px"><button data-kpp="save"' + (KPPS.busy ? ' disabled' : '') + '>' + bi('حفظ الاختيارات', 'Save selections') + '</button><button type="button" class="sec" data-kpp="cancelmode">' + bi('إلغاء', 'Cancel') + '</button></div>';
     else {
       var canSend = KPPS.items.length && ((p && (p.Status === 'Draft' || p.Status === 'Returned')) || (!p && r.active.length && !r.approvedAt));
-      h += '<div class="kpp-req"><button type="button" data-kpp="mode" data-m="add">' + bi('طلب تعديل', 'Request edit') + '</button>' + (canSend ? '<button type="button" data-kpp="submit"' + (KPPS.busy ? ' disabled' : '') + '>' + bi('إرسال لـ HR', 'Send to HR') + '</button>' : '') + '</div>';
+      h += '<div class="kpp-req"><button type="button" data-kpp="mode" data-m="add">' + (!KPPS.items.length ? bi('تخصيص مؤشرات', 'Assign indicators') : canSend ? bi('تعديل المؤشرات', 'Edit indicators') : bi('طلب تعديل مؤشرات', 'Request indicators edit')) + '</button>' + (canSend ? '<button type="button" data-kpp="submit"' + (KPPS.busy ? ' disabled' : '') + '>' + bi('إرسال لـ HR', 'Send to HR') + '</button>' : '') + '</div>';
       if (p && (p.Status === 'Draft' || p.Status === 'Returned')) h += '<div class="msg info">' + esc(L('عندك تعديل محفوظ لسه ما اتبعتش لـ HR.', 'You have a saved change that has not been sent to HR yet.')) + '</div>';
     }
     b.innerHTML = h; kppCntMeasure(); setTimeout(kppCntMeasure, 60);
