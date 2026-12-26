@@ -6391,7 +6391,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
           grp.forEach(function (g, gi) {
             var open = KPPS.cat === String(gi), nsel = g.ids.filter(function (qi) { return have[kppKey(r.pool[qi])]; }).length;
             h += '<div class="kpp-cat' + (open ? ' open' : '') + '"><button type="button" class="kpp-cat-h" data-kpp="cat" data-c="' + gi + '" aria-expanded="' + (open ? 'true' : 'false') + '"><span class="kpp-cat-t">' + esc(g.c || L('عام', 'General')) + '</span><span class="kpp-cat-n' + (nsel ? ' sel' : '') + '">' + (nsel ? esc(L('مختار ' + nsel + ' من ' + g.ids.length, nsel + ' of ' + g.ids.length + ' selected')) : esc(g.ids.length + '')) + '</span><span class="kpp-cat-c" aria-hidden="true">' + (open ? '&#9650;' : '&#9660;') + '</span></button>';
-            if (open) h += '<div class="kpp-cat-b">' + g.ids.map(function (qi) { return poolItem(r.pool[qi], qi); }).join('') + '<div class="kpp-cat-act"><button type="button" class="kpp-cat-done" data-kpp="catsave"' + (KPPS.busy || !kppDirty() ? ' disabled' : '') + '>' + esc(L('حفظ', 'Save')) + '</button><button type="button" class="kpp-cat-done kpp-cat-x" data-kpp="catcancel">' + esc(L('إلغاء', 'Cancel')) + '</button></div></div>';
+            if (open) h += '<div class="kpp-cat-b">' + g.ids.map(function (qi) { return poolItem(r.pool[qi], qi); }).join('') + '<div class="kpp-cat-act"><button type="button" class="kpp-cat-done" data-kpp="catdone">' + esc(L('تم', 'Done')) + '</button></div></div>';
             h += '</div>';
           });
         }
@@ -6448,8 +6448,6 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (a === 'open') kppOpenPos(t.getAttribute('data-k'));
     else if (a === 'back') { KPPS.key = ''; msg($('kppMsg'), '', ''); msg($('kppMsgB'), '', ''); kppRender(); }
     else if (a === 'cat') { var cv = t.getAttribute('data-c'); KPPS.cat = KPPS.cat === cv ? '' : cv; kppRender(); try { var hd = document.querySelector('.kpp-cat-h[data-c="' + cv + '"]'); if (hd && KPPS.cat === cv) hd.scrollIntoView({ block: 'nearest' }); } catch (_e) {} }
-    else if (a === 'catsave') { if (!kppDirty()) return; KPPS.cat = ''; kppSave(false); }
-    else if (a === 'catcancel') { var r0 = kppRow(); if (r0) { KPPS.items = JSON.parse(JSON.stringify(kppSrc(r0))); KPPS.gone = {}; KPPS._cnt = KPPS.items.length; } KPPS.cat = ''; kppWarn(''); kppRender(); toast('اتلغت التعديلات، ورجعت لآخر حالة محفوظة | Changes cancelled, back to the last saved state'); try { var tp0 = $('kppTop'); if (tp0) tp0.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_e) {} }
     else if (a === 'catdone') { KPPS.cat = ''; kppRender(); try { var tp = $('kppTop'); if (tp) tp.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_e) {} }
 
     else if (a === 'rm') { var it = KPPS.items[+t.getAttribute('data-i')]; if (it && confirm(L('تشيل المؤشر ده؟', 'Remove this indicator?'))) { (KPPS.gone = KPPS.gone || {})[kppKey(it)] = { Weight: it.Weight, Target: it.Target }; KPPS.items.splice(+t.getAttribute('data-i'), 1); kppRender(); } }

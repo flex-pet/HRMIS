@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a65",
+ "version": "Flex-HRMIS_251226a66",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a66": {
+   "title": "Choosing indicators: one save at the end",
+   "items": [
+    "Inside each indicator category there is now only a Done button: it closes the category without saving or leaving edit mode.",
+    "Save and Cancel are now once, at the end of the screen, so you can choose across all the categories and save once."
+   ]
+  },
   "Flex-HRMIS_251226a65": {
    "title": "KPI proposals in the portal HR approvals",
    "items": [
