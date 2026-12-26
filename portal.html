@@ -6308,7 +6308,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   }
   /* the indicators of the department come once per department; every position row points at its department's list */
   document.addEventListener('input', function (ev) { var t = ev.target; if (!t || t.id !== 'kppQ') return; KPPS.q = t.value; var pos = t.selectionStart; clearTimeout(KPPS._qt); KPPS._qt = setTimeout(function () { kppRender(); var n = $('kppQ'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} } }, 200); });
-  function kppLink(j) { try { (j.rows || []).forEach(function (r) { if (!r.pool) r.pool = (j.pools && j.pools[r.pk]) || []; }); } catch (e) {} return j; }
+  function kppLink(j) { try { (j.rows || []).forEach(function (r) { if (!r.pool) r.pool = (j.pools && j.pools[r.pk]) || []; /* a saved draft with no indicators counts as nothing chosen */ if (r.prop && !r.prop.Other && (r.prop.Status === 'Draft' || r.prop.Status === 'Returned') && !(r.prop.Items || []).length) r.prop = null; }); } catch (e) {} return j; }
   var KPP_WMAX = 30; /* one indicator can never weigh more than 30% */
   /* weights follow the list: while nobody typed a weight they are split evenly to 100; once some were typed, the new indicators take what is left */
   function kppRebalance() {

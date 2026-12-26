@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a50",
+ "version": "Flex-HRMIS_251226a51",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a51": {
+   "title": "Portal: removing all indicators returns the position to \"Not set yet\"",
+   "items": [
+    "If you remove every indicator of a position before HR approves and save, the position goes back to \"Not set yet\" with the \"Assign indicators\" button instead of \"Draft\"."
+   ]
+  },
   "Flex-HRMIS_251226a50": {
    "title": "Page: the waiting list shows why an entry was not saved",
    "items": [

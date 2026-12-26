@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a50",
+ "version": "Flex-HRMIS_251226a51",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a50",
-  "page": "Flex-HRMIS_251226a50",
-  "portal": "Flex-HRMIS_251226a50"
+  "code": "Flex-HRMIS_251226a51",
+  "page": "Flex-HRMIS_251226a51",
+  "portal": "Flex-HRMIS_251226a51"
  },
  "guides": [
   {
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a51",
+   "date": "2026-12-26",
+   "title": "البوابة: مسح كل المؤشرات يرجّع الوظيفة «لم يتم التحديد»",
+   "items": [
+    "لو مسحت كل مؤشرات وظيفة قبل اعتماد HR وحفظت، بترجع الوظيفة «لم يتم التحديد» وزرارها «تخصيص مؤشرات» بدل «مسودة»."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a50",
    "date": "2026-12-26",
