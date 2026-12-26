@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a66",
+ "version": "Flex-HRMIS_251226a69",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,34 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a69": {
+   "title": "New section: Employee Engagement",
+   "items": [
+    "An \"Employee Engagement\" menu section groups complaints and suggestions, surveys and quizzes, greetings and occasions, and recognition.",
+    "These screens were spread over Performance and Development, Employees and Portal reports; they were moved with no duplicates.",
+    "Complaints and suggestions shows what employees sent from the portal and lets you reply (same data as Portal reports).",
+    "The extra Grievances screen from HR Records was removed because it duplicated this one."
+   ]
+  },
+  "Flex-HRMIS_251226a68": {
+   "title": "HR records: salary grades and merit matrix, grievances, recognition",
+   "items": [
+    "Salary grades: record minimum, midpoint and maximum per grade (HR enters the figures).",
+    "Merit matrix: increase % by rating and position in range, with a new-salary calculator.",
+    "Grievances: a confidential log with status, response deadline, outcome and an overdue flag.",
+    "Recognition: record monthly awards with reason and reward, plus a most-recognised list."
+   ]
+  },
+  "Flex-HRMIS_251226a67": {
+   "title": "HR records: certificates and medical fitness, talent, interviews, policy acknowledgement",
+   "items": [
+    "New \"HR Records\" menu section with four screens.",
+    "Certificates and medical fitness: expiry tracking with 30/60-day alerts.",
+    "Talent: 9-box grid, succession plan and individual development plans.",
+    "Interviews and offers: structured interview scorecard and an offer letter from an editable template.",
+    "Policies: employees acknowledge in the portal (Profile > Policies and acknowledgements) and HR tracks who has and has not, with reminders."
+   ]
+  },
   "Flex-HRMIS_251226a66": {
    "title": "Choosing indicators: one save at the end",
    "items": [

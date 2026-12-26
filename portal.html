@@ -1308,6 +1308,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         <button data-ptab="x"><span class="bi"><span class="a">الخبرة العملية</span><span class="e">Work experience</span></span></button>
         <button data-ptab="j"><span class="bi"><span class="a">توصيف الوظيفة</span><span class="e">Job description</span></span></button>
         <button data-ptab="a"><span class="bi"><span class="a">العهد والأصول</span><span class="e">Custody &amp; assets</span></span></button>
+        <button data-ptab="q"><span class="bi"><span class="a">السياسات والإقرارات</span><span class="e">Policies &amp; acknowledgements</span></span></button>
       </nav>
       <div class="card" data-ppane="p"><div class="fg" id="fgP"></div></div>
       <div class="card hidden" data-ppane="p" id="profCard"><div id="profBox"></div></div>
@@ -1326,6 +1327,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       <div class="card hidden" data-ppane="x"><div id="expBox"><p class="small">جاري التحميل... | Loading...</p></div></div>
       <div class="card hidden" data-ppane="j"><div id="jdBox"><p class="small">جاري التحميل... | Loading...</p></div><div id="kmBox" style="margin-top:14px"></div></div>
       <div class="card hidden" data-ppane="a"><div id="asBox"><p class="small">جاري التحميل... | Loading...</p></div></div>
+      <div class="card hidden" data-ppane="q"><div id="polBox"><p class="small">جاري التحميل... | Loading...</p></div></div>
       <div class="card hidden" data-ppane="l" data-att="1">
         <div class="fg" id="fgL" style="margin-bottom:14px"></div>
 
@@ -2161,7 +2163,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function api0(action, payload) {
     var url = apiUrl();
     if (!url) return Promise.reject(new Error('لازم تضيف رابط الخدمة من إعدادات الاتصال | Add the service link from Connection settings'));
-    if (!/^(me|org|attendance|performance|photo|requests|experience|assets|jdMine|surveysMine|greetPending|greetImage|notes|staff|staffLeave|salary|types|team|mgrOptions|mgrMine|mgrInbox|hrInbox|approversList|feedbackMine|feedbackTrack|login|deviceLogin|leaveDays|reqThread|myDocs|myDocGet|calendar|mpunchInfo|taskList|pushCfg)$/.test(action)) { state.loadedAt = {}; state.meAt = 0; }
+    if (!/^(me|org|attendance|performance|photo|requests|experience|assets|jdMine|surveysMine|greetPending|greetImage|notes|staff|staffLeave|salary|types|team|mgrOptions|mgrMine|mgrInbox|hrInbox|approversList|feedbackMine|feedbackTrack|login|deviceLogin|leaveDays|reqThread|myDocs|myDocGet|calendar|mpunchInfo|taskList|pushCfg|polMine)$/.test(action)) { state.loadedAt = {}; state.meAt = 0; }
     var body = Object.assign({ action: action, token: state.token }, payload || {});
     if (state.viewCode && /^(me|org|attendance|performance|photo|requests|experience|assets|jdMine)$/.test(action)) {
       body.target = state.viewCode;
@@ -2922,6 +2924,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     if (name === 'f') { var py = PERF_REFRESH_Y; PERF_REFRESH_Y = undefined; loadPerf(py); }
     if (name === 'x') loadExp();
     if (name === 'a') loadAssets();
+    if (name === 'q') loadPol();
     if (name === 'j') loadJd();
     if (name === 'p') loadProfReq();
   }
@@ -3490,6 +3493,34 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       .catch(function (e) { if (!handleError(e)) { b.disabled = false; window.alert(pickBi(e.message)); } });
   });
 
+
+  /* ----- policies & acknowledgements (profile sub-tab, own profile only) ----- */
+  function loadPol() {
+    if (state.viewCode) { $('polBox').innerHTML = '<p class="small">' + esc(L('الإقرارات بتظهر لصاحب الحساب بس.', 'Acknowledgements are shown to the account owner only.')) + '</p>'; return; }
+    $('polBox').innerHTML = loadingHtml();
+    api('polMine').then(function (j) { renderPol(j.rows || []); }).catch(function (e) { if (!handleError(e)) $('polBox').innerHTML = errHtml(e); });
+  }
+  function renderPol(rows) {
+    var pend = rows.filter(function (r) { return !r.ackAt; }).length;
+    if (!rows.length) { $('polBox').innerHTML = '<p class="small">' + esc(L('مفيش سياسات مطلوبة منك دلوقتي.', 'No policies are required from you right now.')) + '</p>'; return; }
+    var h = '<div id="polMsg"></div><div class="fg">' + fields([['سياسات مطلوبة', 'Policies', String(rows.length)], ['مستنية إقرارك', 'Waiting for you', String(pend)]]) + '</div>';
+    h += rows.map(function (r) {
+      var link = /^https?:\/\//i.test(r.url) ? '<div class="meta"><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(L('فتح ملف السياسة', 'Open the policy file')) + '</a></div>' : '';
+      return '<div class="req"><div class="top"><b>' + esc(r.title) + '</b><span class="badge ' + (r.ackAt ? 'b-Approved' : 'b-Pending') + '">' + esc(r.ackAt ? L('تم الإقرار', 'Acknowledged') : L('مستنية إقرارك', 'Waiting for you')) + '</span></div>' +
+        '<div class="meta">' + esc(L('الإصدار ', 'Version ') + r.ver + (r.due ? ' · ' + L('آخر موعد ', 'Due ') + dmy(r.due) : '')) + '</div>' +
+        (r.text ? '<div class="meta" style="white-space:pre-wrap">' + esc(r.text) + '</div>' : '') + link +
+        (r.ackAt ? '<div class="meta">&#10004; ' + esc(L('أقررت بتاريخ ', 'Acknowledged on ') + dmy(String(r.ackAt).slice(0, 10))) + '</div>'
+          : '<div class="req-acts"><button type="button" data-polack="' + esc(r.id) + '">' + bi('قرأت وأقر', 'I have read and agree') + '</button></div>') + '</div>';
+    }).join('');
+    $('polBox').innerHTML = h;
+  }
+  $('polBox').addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-polack]'); if (!b) return;
+    if (!window.confirm(L('تأكيد إنك قرأت السياسة دي وفاهمها وملتزم بيها؟', 'Confirm that you have read, understood and agree to follow this policy?'))) return;
+    b.disabled = true;
+    api('polAck', { id: b.getAttribute('data-polack') }).then(function (j) { renderPol(j.rows || []); msg($('polMsg'), 'تم تسجيل إقرارك | Your acknowledgement is recorded', 'ok'); })
+      .catch(function (e) { if (!handleError(e)) { b.disabled = false; window.alert(pickBi(e.message)); } });
+  });
 
   /* ----- personal data change request (personal data sub-tab; own profile only) ----- */
   var PF = { form: null, reqs: [], at: 0 };
