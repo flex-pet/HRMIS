@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a56",
+ "version": "Flex-HRMIS_251226a58",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,18 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a58": {
+   "title": "Page: clearing the exit interview now sticks",
+   "items": [
+    "The exit interview stored on the device is removed when you clear the interview summary or the service end date in the employee edit, so it does not come back in the statistics."
+   ]
+  },
+  "Flex-HRMIS_251226a57": {
+   "title": "Page: the probation decision is also removed from the server",
+   "items": [
+    "When you clear a probation-based service end, the probation decision is removed from the server copy too, so it does not come back on the next load."
+   ]
+  },
   "Flex-HRMIS_251226a56": {
    "title": "Page: clearing a probation-based service end now sticks",
    "items": [
