@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a69",
+ "version": "Flex-HRMIS_251226a71",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,18 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a71": {
+   "title": "Star hint stays fixed while scrolling",
+   "items": [
+    "The \"Tap the star\" hint stays pinned under the top bar while you scroll down the home page, so it is always visible."
+   ]
+  },
+  "Flex-HRMIS_251226a70": {
+   "title": "Star hint right above My account",
+   "items": [
+    "The \"Tap the star next to any page\" hint now always sits directly above the first group (My account), aligned to the start of the line: right in Arabic, left in English."
+   ]
+  },
   "Flex-HRMIS_251226a69": {
    "title": "New section: Employee Engagement",
    "items": [

@@ -829,7 +829,7 @@ html[data-theme="dark"] .mpchip{background:#173325;color:#a7f3d0}html[data-theme
 .pd-row{display:flex;align-items:center;gap:2px}.pd-row .pd-it{flex:1;min-width:0}
 .pd-star{flex:0 0 auto;border:0;background:transparent;font-size:19px;line-height:1;color:#CBD5E1;cursor:pointer;padding:6px 8px;border-radius:8px;font-family:inherit}
 .pd-star:hover{background:#f1f5f9;color:#F59E0B}.pd-star.on{color:#F59E0B}
-.pd-startip{margin:2px 4px 10px;font-size:12px;line-height:1.5;color:var(--muted,#64748b);text-align:center}.pd-startip .st{color:#F59E0B;font-size:13px}html[data-theme="dark"] .pd-startip{color:#a9b6cc}
+.pd-startip{position:sticky;top:var(--stkH,var(--hdrH,64px));z-index:30;background:var(--bg,#f4f6fa);padding:6px 8px;border-radius:8px;box-shadow:0 1px 0 var(--line,#d6dde8);margin:2px 4px 10px;font-size:12px;line-height:1.5;color:var(--muted,#64748b);text-align:start}.pd-startip .st{color:#F59E0B;font-size:13px}html[data-theme="dark"] .pd-startip{color:#a9b6cc}
 .kpp-ul{margin:4px 0 0;padding-inline-start:20px;list-style:disc}.kpp-ul li{margin:2px 0}
 .kpp-cat{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;overflow:hidden;background:#fff}.kpp-cat.open{border-color:#0f766e;overflow:visible}.kpp-cat.open .kpp-cat-h{position:sticky;top:calc(var(--stkH,var(--hdrH,64px)) + var(--kppCh,34px) + var(--kppQh,50px) + 16px);z-index:38;border-radius:9px 9px 0 0;box-shadow:0 2px 6px rgba(0,0,0,.2)}
 .kpp-cat-h{display:flex;align-items:center;gap:8px;width:100%;margin:0;padding:11px 12px;background:#f1f5f4;color:#0f172a;border:0;border-radius:0;font-weight:700;font-size:14px;text-align:start;cursor:pointer}
@@ -3460,6 +3460,10 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     GR.cur = null; nextGreeting();
   });
 
+
+  /* the "tap the star" hint always sits right above the first group (My account), aligned to the start of the line */
+  function pdTipPlace() { var g = $('pdGrid'), t = $('pdStarTip'); if (g && t && g.parentNode && t.nextElementSibling !== g) g.parentNode.insertBefore(t, g); }
+  (function () { var pane = document.querySelector('[data-pane="dash"]'); if (!pane || !window.MutationObserver) return; new MutationObserver(function () { try { pdTipPlace(); } catch (e) {} }).observe(pane, { childList: true, subtree: true }); })();
   /* ----- custody & assets (profile sub-tab; a manager sees a team member's too) ----- */
   var AS_CAT = { Laptop: ['لابتوب', 'Laptop'], Desktop: ['كمبيوتر مكتبي', 'Desktop PC'], Mobile: ['موبايل', 'Mobile phone'], SIM: ['خط موبايل', 'SIM line'], Tablet: ['تابلت', 'Tablet'],
                  Tools: ['أدوات', 'Tools'], Equipment: ['معدات', 'Equipment'], PPE: ['مهمات وقاية', 'PPE'], Vehicle: ['سيارة', 'Vehicle'], Keys: ['مفاتيح', 'Keys'], Card: ['كارنيه / كارت', 'ID / access card'], Other: ['أخرى', 'Other'] };
@@ -7179,6 +7183,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')wxPickClose(
         '<div class="pd-items"' + (op ? '' : ' hidden') + '>' + items.map(pdItem).join('') + '</div></section>';
     });
     var gb = $('pdGrid'); if (gb) gb.innerHTML = grid;
+    try { pdTipPlace(); } catch (e0) {}
     var sp = $('pdSpecial'); if (sp) sp.innerHTML = PD_GROUPS.filter(function (g) { return g.sp && g.tabs.some(pdVisible); }).map(function (g) {
       return '<button type="button" class="pd-sp pd-sp-' + g.id + '" data-pdgo="' + g.tabs[0] + '" style="background:' + g.g2 + ';color:' + g.fg + '"><span class="pd-spi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + g.ic + '</svg>' + (g.ic2 ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + g.ic2 + '</svg>' : '') + '</span><span class="pd-spt">' + bi(g.ar, g.en) + '</span></button>'; }).join('');
     if (!MP.info) mpLoad();
