@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a61",
+ "version": "Flex-HRMIS_251226a63",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a61",
-  "page": "Flex-HRMIS_251226a61",
-  "portal": "Flex-HRMIS_251226a61"
+  "code": "Flex-HRMIS_251226a63",
+  "page": "Flex-HRMIS_251226a63",
+  "portal": "Flex-HRMIS_251226a63"
  },
  "guides": [
   {
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a63",
+   "date": "2026-12-26",
+   "title": "السوبر أدمن يبتّ في طلبه الشخصي بعد موافقة مديره",
+   "items": [
+    "السوبر أدمن يقدر يوافق أو يرفض طلبه الشخصي في خطوة HR الأخيرة، بعد ما الطلب يوصل لخطوة HR (بعد موافقة مديره، أو لو نوع الطلب بيروح لـ HR مباشرة). قبل كده بيفضل ممنوع."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a61",
    "date": "2026-12-26",
