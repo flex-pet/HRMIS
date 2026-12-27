@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a87",
+ "version": "Flex-HRMIS_251226a90",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,26 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a90": {
+   "title": "Translation review",
+   "items": [
+    "Server error messages in the HR page now show in the screen language only, not Arabic and English together.",
+    "Removed the doubled labels (such as \"Local vacancies (Local)\" and \"Previous candidate (Previous)\") in the page and the portal.",
+    "Arabic names added for the settings lists, dashboard names and the multi-plant screen headings (Classification, Category, Talent Acquisition, KPIs library...)."
+   ]
+  },
+  "Flex-HRMIS_251226a89": {
+   "title": "Sociology specialization translated",
+   "items": [
+    "Added the Arabic name for the Sociology specialization."
+   ]
+  },
+  "Flex-HRMIS_251226a88": {
+   "title": "Arabic names for 44 universities and institutes",
+   "items": [
+    "Arabic names were added for all the universities and institutes that showed only in English (44 names), so every university now shows in Arabic on the Arabic screens."
+   ]
+  },
   "Flex-HRMIS_251226a87": {
    "title": "Management requests tab renamed",
    "items": [

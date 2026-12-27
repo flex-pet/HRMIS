@@ -2953,7 +2953,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
   function manpowerBox(j) {
     var s = j.manpower;
     if (!s) return '';
-    var h = '<div class="mpbox"><h3 style="margin:0 0 4px;font-size:15px">' + bi('القوى العاملة (Manpower)', 'Manpower') + '</h3><div class="stats">' +
+    var h = '<div class="mpbox"><h3 style="margin:0 0 4px;font-size:15px">' + bi('القوى العاملة', 'Manpower') + '</h3><div class="stats">' +
       '<div class="stat"><b>' + esc(s.Approved) + '</b><span>' + bi('المعتمد', 'Approved') + '</span></div>' +
       '<div class="stat"><b>' + esc(s.Current) + '</b><span>' + bi('الحالي', 'Current') + '</span></div>' +
       '<div class="stat"><b>' + esc(s.Vacant) + '</b><span>' + bi('الشواغر', 'Vacant') + '</span></div>' +
@@ -3251,7 +3251,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       var tr = function (c, act) { return '<tr>' + c.map(function (v, i) { return '<td' + (i ? '' : ' class="xe"') + '>' + esc(v) + (i === 0 && can && act ? '<div>' + act + '</div>' : '') + '</td>'; }).join('') + '</tr>'; };
       var body = '', fp = spanYMD(p.HireDate, p.ServiceEnd);
       if (fp) {
-        body += tr([L('Flex PET (الشركة الحالية)', 'Flex PET (current company)'), pair(p.PositionAr, p.Position), expDate(p.HireDate), p.ServiceEnd ? expDate(p.ServiceEnd) : cur, spanText(fp), '']);
+        body += tr([L('فليكس بي إي تي (الشركة الحالية)', 'Flex PET (current company)'), pair(p.PositionAr, p.Position), expDate(p.HireDate), p.ServiceEnd ? expDate(p.ServiceEnd) : cur, spanText(fp), '']);
         tot += fp.y * 12 + fp.m + fp.d / 30;
       }
       EXP.rows.forEach(function (r, i) {
@@ -5087,7 +5087,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
         var types = r.Types[0] === 'All' ? L('كل الأنواع', 'All types') : r.Types.map(apprTypeName).join('، ');
         var depts = r.Depts[0] === 'All' ? L('كل الإدارات', 'All departments') : r.Depts.join('، ');
         return '<div class="req"><div class="top"><b>' + esc(pair(r.NameAr, r.NameEn) + ' · ' + r.EmpCode) + '</b></div>' +
-          '<div class="meta">' + esc(types) + '</div><div class="meta">' + esc(depts) + '</div><div class="meta">' + esc((r.Scope && r.Scope[0] !== 'All') ? (r.Scope[0] + L(' فقط', ' only')) : L('Local + Expat', 'Local + Expat')) + '</div>' +
+          '<div class="meta">' + esc(types) + '</div><div class="meta">' + esc(depts) + '</div><div class="meta">' + esc((r.Scope && r.Scope[0] !== 'All') ? (r.Scope[0] + L(' فقط', ' only')) : L('محلي + وافد', 'Local + Expat')) + '</div>' +
           '<div class="row2" style="margin-top:8px"><button class="sec" data-aedit="' + esc(r.EmpCode) + '">' + bi('تعديل', 'Edit') + '</button>' +
           '<button class="sec" data-aremove="' + esc(r.EmpCode) + '">' + bi('سحب الصلاحية', 'Remove') + '</button></div></div>';
       }).join('') : '<p class="small">' + biText('مفيش موافقين لسه غيرك. | No approvers yet besides you.') + '</p>';
