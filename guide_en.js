@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a80",
+ "version": "Flex-HRMIS_251226a82",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,18 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a82": {
+   "title": "Same empty-cell fix in file mode",
+   "items": [
+    "Writing straight into the Workforce file (not the server) refused the same empty cells. The rule is now the same in both modes."
+   ]
+  },
+  "Flex-HRMIS_251226a81": {
+   "title": "Edit employee record: national ID and contract dates into empty cells",
+   "items": [
+    "Editing an employee failed with \"Contract Start Date cell is empty\". The national ID, contract start and end, social insurance number and overall grade are now written even when the cell is empty."
+   ]
+  },
   "Flex-HRMIS_251226a80": {
    "title": "Error messages after saving always show",
    "items": [
