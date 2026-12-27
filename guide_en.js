@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a90",
+ "version": "Flex-HRMIS_251226a91",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a91": {
+   "title": "Editing an employee with an empty Arabic name cell",
+   "items": [
+    "Editing an employee record now works even when the Arabic name, section, unit, grade, classification, category or gender cell is empty in the file; it is filled with the new value instead of refusing to save."
+   ]
+  },
   "Flex-HRMIS_251226a90": {
    "title": "Translation review",
    "items": [

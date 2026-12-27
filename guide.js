@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a90",
+ "version": "Flex-HRMIS_251226a91",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a90",
-  "page": "Flex-HRMIS_251226a90",
-  "portal": "Flex-HRMIS_251226a90"
+  "code": "Flex-HRMIS_251226a91",
+  "page": "Flex-HRMIS_251226a91",
+  "portal": "Flex-HRMIS_251226a91"
  },
  "guides": [
   {
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a91",
+   "date": "2026-12-27",
+   "title": "تعديل بيانات موظف خانته الاسم العربي فاضية",
+   "items": [
+    "تعديل بيانات الموظف بقى يشتغل حتى لو خانة الاسم (عربي) أو القسم أو الوحدة أو الدرجة أو التصنيف أو الفئة أو النوع فاضية في الملف، وبتتملي بالقيمة الجديدة بدل رفض الحفظ."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a90",
    "date": "2026-12-27",
