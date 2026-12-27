@@ -1709,7 +1709,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       </div>
       <div class="card" id="mgrReqCard">
         <div id="mgrReqDet">
-          <h2><span class="bi line"><span class="a">حالة طلبات الإدارة</span><span class="e">Management requests status</span></span> <span class="badge b-new" id="mgrReqCnt"></span></h2>
+          <h2><span class="bi line"><span class="a">طلباتي للإدارة</span><span class="e">My management requests</span></span> <span class="badge b-new" id="mgrReqCnt"></span></h2>
           <p class="small">كل طلباتك الإدارية وطلبات جداول العمل بحالتها وتفاصيلها. | All your management and work-schedule requests with their status and details.</p>
           <div id="mgrReqMsg"></div>
           <div id="mgrReqList"><p class="small">جاري التحميل... | Loading...</p></div>
@@ -2778,11 +2778,11 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     rqmy:   { ar: 'طلباتي', en: 'My requests', ico: 'mine', panes: ['new', 'mine'], subs: [
       { p: 'new', v: '', ar: 'طلب جديد', en: 'New request' }, { p: 'mine', v: '', ar: 'حالة طلباتي', en: 'My requests status' }] },
     rqteam: { ar: 'فريقي', en: 'My team', ico: 'staff', panes: ['staff', 'team'], subs: [
-      { p: 'staff', v: '', ar: 'بيانات فريقي', en: 'My team' }, { p: 'team', v: 'pending', ar: 'طلبات فريقي', en: 'Team requests' }, { p: 'team', v: 'done', ar: 'حالة طلبات فريقي', en: 'Team requests status' }, { p: 'team', v: 'deleg', ar: 'التفويض', en: 'Delegation' }] },
+      { p: 'staff', v: '', ar: 'بيانات فريقي', en: 'My team' }, { p: 'team', v: 'pending', ar: 'طلبات فريقي', en: 'Team requests' }, { p: 'team', v: 'deleg', ar: 'التفويض', en: 'Delegation' }] },
     rqperf: { ar: 'إدارة الأداء', en: 'Performance management', ico: 'perf', panes: ['team'], subs: [
       { p: 'team', v: 'kpp', ar: 'مؤشرات الأداء', en: 'Performance indicators' }, { p: 'team', v: 'krd', ar: 'قراءات المؤشرات', en: 'KPI readings' }, { p: 'team', v: 'cmp', ar: 'تقييم الكفاءات', en: 'Competency ratings' }] },
     rqmgr:  { ar: 'طلبات الإدارة', en: 'Management requests', ico: 'mgr', panes: ['mgr'], subs: [
-      { p: 'mgr', v: 'new', ar: 'طلب جديد', en: 'New request' }, { p: 'ros', v: '', ar: 'جدول المناوبات', en: 'Roster' }, { p: 'mgr', v: 'status', ar: 'حالة طلبات الإدارة', en: 'Management requests status' }] },
+      { p: 'mgr', v: 'new', ar: 'طلب جديد', en: 'New request' }, { p: 'ros', v: '', ar: 'جدول المناوبات', en: 'Roster' }, { p: 'mgr', v: 'status', ar: 'طلباتي للإدارة', en: 'My management requests' }] },
     rqhr:   { ar: 'موافقات HR', en: 'HR approvals', ico: 'hr', panes: ['hr', 'perm'], subs: [
       { p: 'hr', v: 'pending', ar: 'بانتظار قراري', en: 'Waiting for my decision' }, { p: 'hr', v: 'done', ar: 'سجل موافقات HR', en: 'HR approvals log' }, { p: 'perm', v: '', ar: 'صلاحيات الموافقات', en: 'Approval permissions' }] }
   };
@@ -2836,17 +2836,17 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var reqs = list.querySelectorAll('.req[data-rid]');
     Array.prototype.forEach.call(reqs, function (el) {
       var r = rows[el.getAttribute('data-rid')], pend = !!(r && (r.WithdrawPending || (r.CanDecide !== undefined ? r.CanDecide : r.Stage === 'manager')));
-      var show = (v === 'pending') === pend; el.classList.toggle('rq-off', !show); if (show) shown++;
+      el.classList.remove('rq-off'); shown++;
     });
     var em = $('rqTeamEmpty'); if (!em) { em = document.createElement('p'); em.id = 'rqTeamEmpty'; em.className = 'small'; list.parentNode.insertBefore(em, list.nextSibling); }
-    em.innerHTML = reqs.length && !shown ? biText(v === 'pending' ? 'مفيش طلبات بانتظار قرارك. | No requests waiting for your decision.' : 'مفيش طلبات اتبتّ فيها لسه. | No decided requests yet.') : '';
+    em.innerHTML = '';
   }
   function rqApplyView(p) {
     var v = state.rqView[p];
     if (!state.viewCode && state.token) ssSet('flexpet_rqv', JSON.stringify(state.rqView));   /* a refresh returns to the same sub-tab, not to the first one */
     if (p === 'team') {
       rqTeamFilter(); var dvw = v === 'deleg', rvw = v === 'krd', kvw = v === 'kpp', cvw = v === 'cmp'; $('cmpCard').classList.toggle('rq-off', !cvw); if (cvw && !CMP.loaded && !CMP.busy) cmpLoad(); rvw = rvw || cvw; $('delegCard').classList.toggle('rq-off', !dvw); $('kppCard').classList.toggle('rq-off', !kvw); $('krdCard').classList.toggle('rq-off', !rvw); kvw = kvw || rvw; if (rvw && !KRD.loaded && !KRD.busy) krdLoad(); var tp = document.querySelector('[data-pane="team"]'), tc = tp && tp.querySelector(':scope > .card'); if (tc) tc.classList.toggle('rq-off', dvw || kvw); $('mInboxCard').classList.toggle('rq-off', dvw || kvw); if (v === 'kpp' && !KPPS.loaded && !KPPS.busy) kppLoad();
-      var th = $('teamH'); if (th) { var hl = v === 'pending' ? bi('طلبات الفريق', 'Team requests') : bi('حالة طلبات الفريق', 'Team requests status'); if (th.getAttribute('data-hl') !== hl) { th.setAttribute('data-hl', hl); th.innerHTML = hl.replace('<span class="bi">', '<span class="bi line">'); } }
+      var th = $('teamH'); if (th) { var hl = bi('طلبات الفريق', 'Team requests'); if (th.getAttribute('data-hl') !== hl) { th.setAttribute('data-hl', hl); th.innerHTML = hl.replace('<span class="bi">', '<span class="bi line">'); } }
     }
     if (p === 'mgr') {
       if (state.mEditing) { state.rqView.mgr = v = 'new'; }
@@ -4855,6 +4855,8 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var STL = { wait: ['بانتظار قراري', 'Awaiting my decision'], other: ['عند جهة تانية', 'Awaiting someone else'], ok: ['تمت الموافقة', 'Approved'], no: ['مرفوض', 'Rejected'], wd: ['مسحوب', 'Withdrawn'] }, stSeen = {};
     cards.forEach(function (c) { stSeen[c.getAttribute('data-st')] = 1; });
     var stKeys = ['wait', 'other', 'ok', 'no', 'wd'].filter(function (k) { return stSeen[k]; });
+    if (!st.stInit) { st.stInit = 1; if (id === 'teamList' && stSeen.wait) st.st = 'wait'; }   /* Team requests opens on what waits for my decision; the status filter shows the rest */
+    if (st.st && !stSeen[st.st]) st.st = '';
     var stSel = '<select data-ibstatus><option value="">' + esc(L('كل الحالات', 'All statuses')) + '</option>' + stKeys.map(function (k) { return '<option value="' + k + '"' + (st.st === k ? ' selected' : '') + '>' + esc(L(STL[k][0], STL[k][1])) + '</option>'; }).join('') + '</select>';
     bar.innerHTML = (id === 'teamList' ? '' : '<input type="search" data-ibq placeholder="' + esc(L('بحث بالاسم أو الكود أو النوع…', 'Search by name, code or type…')) + '" value="' + esc(st.q) + '">') +   /* Team requests: filter by status instead of the name search */
       (ty.n > 1 ? '<select data-ibtype><option value="">' + esc(L('كل الأنواع', 'All types')) + '</option>' + ty.html + '</select>' : '') +

@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a82",
+ "version": "Flex-HRMIS_251226a87",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,41 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a87": {
+   "title": "Management requests tab renamed",
+   "items": [
+    "The portal tab \"Management requests status\" is now called \"My management requests\"."
+   ]
+  },
+  "Flex-HRMIS_251226a86": {
+   "title": "Team requests merged into one tab",
+   "items": [
+    "The portal tabs \"Team requests\" and \"Team requests status\" are now one tab, \"Team requests\".",
+    "It opens on the requests waiting for your decision; the status filter inside shows approved, rejected, withdrawn or all statuses."
+   ]
+  },
+  "Flex-HRMIS_251226a85": {
+   "title": "Work schedules in HR approvals",
+   "items": [
+    "Pending monthly work schedules now appear in the HR approvals screen with the other requests (approve or reject right there, plus a button to open the schedule in the Work schedules screen).",
+    "A super admin can now approve a schedule he sent himself, like other requests at the HR step. Paste the new Code.gs files and publish a new version."
+   ]
+  },
+  "Flex-HRMIS_251226a84": {
+   "title": "English names standardised + names review",
+   "items": [
+    "The English name is tidied on save: Title Case, single spaces, Arabic letters, digits and symbols removed, and one spelling for common names (Mohamed, Ahmed, Mahmoud, Mostafa, Ibrahim, Ismail, Hussein, Youssef, Saeed, Hassan).",
+    "Abd, Abdel and Abdul are glued to the next word (Abdelrahman, Abdelaziz); Abdullah stays. El and Al are written as El.",
+    "The \"Review names\" button on the Employees screen now shows Arabic and English names together before applying."
+   ]
+  },
+  "Flex-HRMIS_251226a83": {
+   "title": "Arabic names cleaned automatically + review button",
+   "items": [
+    "The Arabic name is tidied on save: أ إ آ become ا, ى becomes ي, diacritics and tatweel removed, \"Abd\" glued to the next word (عبدالله, عبدالرحمن), single spaces, plain digits, foreign characters removed. Hamza on و and ي and ة stay as they are.",
+    "The Employees screen has a \"Review Arabic names\" button: it lists each employee's current name and the name after the change, lets you untick any, and \"Apply changes\" writes them to the server."
+   ]
+  },
   "Flex-HRMIS_251226a82": {
    "title": "Same empty-cell fix in file mode",
    "items": [
@@ -4507,7 +4542,7 @@ window.FLEX_GUIDE_EN={
     ],
     [
      "p",
-     "You follow \"Management requests status\", and can attach images or PDF up to 3 files."
+     "You follow \"My management requests\", and can attach images or PDF up to 3 files."
     ]
    ],
    "where": "\"Management requests\" tab in the portal"
