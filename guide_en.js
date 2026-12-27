@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a77",
+ "version": "Flex-HRMIS_251226a78",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a78": {
+   "title": "Adding a new employee now really saves",
+   "items": [
+    "The \"+ Add employee\" button on the Employees screen now opens the working New employee screen on the server, instead of a window that said Saved without saving.",
+    "The \"employee is not on the server\" message now shows as is instead of being turned into \"Saved\"."
+   ]
+  },
   "Flex-HRMIS_251226a77": {
    "title": "Fix: wrong save messages across the app",
    "items": [
