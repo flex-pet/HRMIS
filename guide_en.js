@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a73",
+ "version": "Flex-HRMIS_251226a75",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,18 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a75": {
+   "title": "Long-text fields in the new forms",
+   "items": [
+    "Long-text fields (reason, comments, details...) now take the full row and match the other fields instead of touching their neighbours."
+   ]
+  },
+  "Flex-HRMIS_251226a74": {
+   "title": "Add-button spacing",
+   "items": [
+    "The Add buttons (add a rating, grade, award...) now have clear spacing from the cards above and below on every screen."
+   ]
+  },
   "Flex-HRMIS_251226a73": {
    "title": "Fix: saving the colleague card",
    "items": [
