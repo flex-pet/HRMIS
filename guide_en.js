@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a75",
+ "version": "Flex-HRMIS_251226a77",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,20 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a77": {
+   "title": "Fix: wrong save messages across the app",
+   "items": [
+    "The generic \"Saved/Added\" message stayed tied to the last save button for 5 minutes, so it appeared wrongly after cancelling or opening a form. Cancel, close and opening a form now clear it, and it lasts 30 seconds only.",
+    "The \"Working...\" message when opening a form now disappears in under a second instead of 2.5 seconds.",
+    "On the new screens the form closes after saving, and the old save message is cleared when you open a new form."
+   ]
+  },
+  "Flex-HRMIS_251226a76": {
+   "title": "Fix: false \"Added\" message",
+   "items": [
+    "Opening, editing or cancelling the add form on the new screens showed \"Added\" although nothing was saved. Fixed: the message now appears only after a real save or delete."
+   ]
+  },
   "Flex-HRMIS_251226a75": {
    "title": "Long-text fields in the new forms",
    "items": [

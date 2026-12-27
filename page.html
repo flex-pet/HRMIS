@@ -2758,7 +2758,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_251226a75';
+var HRA_CODE_EXPECTED='Flex-HRMIS_251226a77';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)(\d*)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]+('000'+(m[5]||'0')).slice(-3):''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -23996,10 +23996,10 @@ document.addEventListener('input',function(ev){var box=ev.target.closest&&ev.tar
 document.addEventListener('change',function(ev){if(ev.target&&ev.target.id==='hxCf'){HRX_CF=ev.target.value;render();return}var box=ev.target.closest&&ev.target.closest('.hrx-form');if(box)hrxSync(box)});
 document.addEventListener('click',async function(ev){var el=ev.target.closest&&ev.target.closest('[data-hrx]');if(!el)return;var a=el.getAttribute('data-hrx'),kind=el.getAttribute('data-kind'),id=el.getAttribute('data-id');
  if(a==='save'){var box=document.getElementById('hx_'+kind),col=hrxCollect(kind);if(!col||!box||!hrxDirty(box))return;if(col.miss.length){hrxSay(L('ناقص أو غلط: ','Missing or wrong: ')+col.miss.join('، '),true);return}if(!confirm(L('حفظ التغييرات؟','Save the changes?')))return;
-  HRX.busy=true;render();busy(L('جاري التنفيذ…','Working…'));try{var j=await hraCall('hrRecSave',{request:{rec:col.rec}});HRX.d[kind]=j.rows||[];HRX.edit[kind]='';HRX.msg=L('اتحفظ.','Saved.');HRX.err=false}catch(e){HRX.msg='⚠ '+e.message;HRX.err=true}busy(null);HRX.busy=false;render()}
+  HRX.busy=true;render();busy(L('جاري التنفيذ…','Working…'));try{var j=await hraCall('hrRecSave',{request:{rec:col.rec}});HRX.d[kind]=j.rows||[];HRX.edit[kind]='';HRX.open[kind]=false;HRX.msg=L('اتحفظ.','Saved.');HRX.err=false}catch(e){HRX.msg='⚠ '+e.message;HRX.err=true}busy(null);HRX.busy=false;render()}
  else if(a==='cancel'){var bx=document.getElementById('hx_'+kind);if(bx&&hrxDirty(bx)&&!confirm(L('إلغاء التغييرات؟','Discard the changes?')))return;HRX.edit[kind]='';HRX.open[kind]=false;hrxSay(L('اتلغت التعديلات.','The changes were cancelled.'))}
- else if(a==='new'){HRX.edit[kind]='';HRX.open[kind]=true;render()}
- else if(a==='edit'){HRX.edit[kind]=id;HRX.open[kind]=true;render();try{document.getElementById('hx_'+kind).scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}}
+ else if(a==='new'){HRX.edit[kind]='';HRX.open[kind]=true;HRX.msg='';render()}
+ else if(a==='edit'){HRX.edit[kind]=id;HRX.open[kind]=true;HRX.msg='';render();try{document.getElementById('hx_'+kind).scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}}
  else if(a==='del'){if(!confirm(L('حذف السجل ده؟','Delete this record?')))return;HRX.busy=true;render();busy(L('جاري التنفيذ…','Working…'));try{var j2=await hraCall('hrRecDelete',{request:{id:id}});if(kind==='policy'){HRX.d.policy=j2.rows||[];HRX.d.ack=hrxRows('ack').filter(function(a){return (a.Data||{}).pid!==id})}else HRX.d[kind]=j2.rows||[];HRX.msg=L('اتحذف.','Deleted.');HRX.err=false}catch(e){HRX.msg='⚠ '+e.message;HRX.err=true}busy(null);HRX.busy=false;render()}
  else if(a==='tab'){HRX.tab[el.getAttribute('data-scr')]=el.getAttribute('data-t');HRX.msg='';render()}
  else if(a==='reload'){HRX.d={};try{Object.keys(LOAD_TRY).forEach(function(k){if(k.indexOf('hrx_')===0)delete LOAD_TRY[k]})}catch(e){}render()}
@@ -24368,11 +24368,12 @@ header.top{background-color:#081a33!important}
  var progressText=/(جاري|جارى|قيد التنفيذ|saving\b|adding\b|updating\b|writing\b|importing\b|exporting\b|syncing\b|processing\b|please wait|generating\b|downloading\b|printing\b)/i;
  var selector='.banner,.cvtoast,#cvToast,.toast,.status,[role="status"],[role="alert"],[class*="msg"],[class*="feedback"]';
  function txt(el){return String(el&&(el.innerText||el.textContent)||'').replace(/\s+/g,' ').trim()}
- function active(){return !!(last&&Date.now()-last.at<300000)}
+ function active(){return !!(last&&(pendingProgress||Date.now()-last.at<30000))}
  function visible(el){return !!(el&&el.getClientRects&&el.getClientRects().length)}
  function closestButton(target){return target&&target.closest?target.closest('button,[role="button"],input[type="submit"]'):null}
  function operationButton(b){
   if(!b)return false;
+  var hx=b.getAttribute('data-hrx');if(hx&&!/^(save|del|tplsave|renotify)$/.test(hx))return false;
   var a=String(b.getAttribute('data-act')||''),label=String(txt(b)||b.value||b.getAttribute('aria-label')||'').trim();
   if(/^(xl|xl-all|ppt-all|ppt-tab)$/i.test(a))return true;
   return actionPattern.test(a)||labelPattern.test(label);
@@ -24471,7 +24472,11 @@ header.top{background-color:#081a33!important}
   return showFeedback(message,type);
  }
  function onAction(ev){
-  var b=closestButton(ev.target);if(!operationButton(b))return;
+  var b=closestButton(ev.target);
+  if(!operationButton(b)){
+   /* opening, switching tabs, cancelling or closing is not a save: forget the last operation so its generic "Added/Saved" text cannot replace the real message */
+   if(b&&last&&(b.hasAttribute('data-hrx')||/cancel|close|back|tab|new|edit/i.test(String(b.getAttribute('data-act')||''))||/^(cancel|close|back|إلغاء|إغلاق|رجوع)$/i.test(txt(b)))){last=null;pendingProgress=false;stopProgressTimer();clearSlots()}
+   return}
   var a=b.getAttribute('data-act')||'',label=txt(b)||b.value||b.getAttribute('aria-label')||'';
   last={action:a,label:label,at:Date.now(),button:b,root:b.closest('#dlgB')?'dlgB':'main'};
   clearOldNotifications();
@@ -24517,7 +24522,7 @@ header.top{background-color:#081a33!important}
    if(elapsed>600000){endProgress();return}
    if(busyShown()){sawBusy=true;if(slotType!=='progress')showFeedback('','progress')}
    else if(sawBusy){endProgress();return}
-   else if(slotType==='progress'&&elapsed>2500){clearSlots()}
+   else if(slotType==='progress'&&elapsed>900){clearSlots()}
    progressTimer=setTimeout(progressTick,400);
  }
  function startProgressWatch(){pendingProgress=true;progressAt=Date.now();sawBusy=false;stopProgressTimer();progressTimer=setTimeout(progressTick,400)}
