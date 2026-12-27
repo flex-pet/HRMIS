@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a79",
+ "version": "Flex-HRMIS_251226a80",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a79",
-  "page": "Flex-HRMIS_251226a79",
-  "portal": "Flex-HRMIS_251226a79"
+  "code": "Flex-HRMIS_251226a80",
+  "page": "Flex-HRMIS_251226a80",
+  "portal": "Flex-HRMIS_251226a80"
  },
  "guides": [
   {
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a80",
+   "date": "2026-12-27",
+   "title": "رسائل الخطأ بعد الحفظ بتظهر دايمًا",
+   "items": [
+    "لما نافذة بتتقفل بعد الحفظ (زي تعديل بيانات الموظف) ويحصل خطأ، رسالة الخطأ كانت بتختفي وماتشوفش حاجة. دلوقتي بتظهر."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a79",
    "date": "2026-12-27",

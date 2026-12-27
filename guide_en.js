@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a79",
+ "version": "Flex-HRMIS_251226a80",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a80": {
+   "title": "Error messages after saving always show",
+   "items": [
+    "When a window closes after saving (such as Edit employee record) and an error happens, the message used to vanish. It now shows."
+   ]
+  },
   "Flex-HRMIS_251226a79": {
    "title": "Adding a new employee from the Add employee window now really saves",
    "items": [
