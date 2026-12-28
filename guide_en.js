@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a91",
+ "version": "Flex-HRMIS_251226a92",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a92": {
+   "title": "Print the probation assessment form",
+   "items": [
+    "The \"Confirm successful completion of probation\" screen has a new button \"Print probation assessment form\" that fills the Probation Period Assessment template from the documents folder with the employee data, without leaving the screen."
+   ]
+  },
   "Flex-HRMIS_251226a91": {
    "title": "Editing an employee with an empty Arabic name cell",
    "items": [

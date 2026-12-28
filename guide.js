@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a91",
+ "version": "Flex-HRMIS_251226a92",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a91",
-  "page": "Flex-HRMIS_251226a91",
-  "portal": "Flex-HRMIS_251226a91"
+  "code": "Flex-HRMIS_251226a92",
+  "page": "Flex-HRMIS_251226a92",
+  "portal": "Flex-HRMIS_251226a92"
  },
  "guides": [
   {
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a92",
+   "date": "2026-12-28",
+   "title": "طباعة فورم تقييم فترة الاختبار",
+   "items": [
+    "في شاشة «تأكيد اجتياز فترة الاختبار» زرار جديد «طباعة فورم تقييم فترة الاختبار» بيجهّز فورم Probation Period Assessment من القالب الموجود في فولدر المستندات ببيانات الموظف، من غير ما تخرج من الشاشة."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a91",
    "date": "2026-12-27",
