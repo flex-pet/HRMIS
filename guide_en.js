@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a105",
+ "version": "Flex-HRMIS_251226a106",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a106": {
+   "title": "\"Arrange tabs & pages\" button on the home page",
+   "items": [
+    "The \"Arrange tabs & pages\" button moved from Settings to the \"Apps\" heading on the home page, next to \"Collapse all / Expand all\". \"Reset order\" shows beside it when the order has been changed."
+   ]
+  },
   "Flex-HRMIS_251226a105": {
    "title": "\"My day\" and \"Calendar\" cards are independent",
    "items": [
