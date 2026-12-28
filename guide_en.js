@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a99",
+ "version": "Flex-HRMIS_251226a100",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a100": {
+   "title": "Menu group titles on one line",
+   "items": [
+    "All group titles on the home page and in the side menu are now one line (the font shrinks slightly for long titles). The \"Organization\" group is now \"Organization & Planning\"."
+   ]
+  },
   "Flex-HRMIS_251226a99": {
    "title": "Renew and print all in bulk contract renewal",
    "items": [
@@ -1992,7 +1998,7 @@ window.FLEX_GUIDE_EN={
      "Change assignments carefully: every dashboard filtered by plant is affected immediately."
     ]
    ],
-   "where": "Menu › Organization › Company & Plants"
+   "where": "Menu › Organization & Planning › Company & Plants"
   },
   "org": {
    "title": "Organization chart",
@@ -2011,7 +2017,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Organization › Org Chart"
+   "where": "Menu › Organization & Planning › Org Chart"
   },
   "mpplan": {
    "title": "Manpower plan",
@@ -2059,7 +2065,7 @@ window.FLEX_GUIDE_EN={
      "The data is read from the Manpower Plan sheet in the Workforce file, and edits made here are written to the file."
     ]
    ],
-   "where": "Menu › Organization › Manpower Planning"
+   "where": "Menu › Organization & Planning › Manpower Planning"
   },
   "emps": {
    "title": "Employee directory",
@@ -3752,7 +3758,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Attendance & Leave › Mobile clock-in"
+   "where": "Menu › Attendance & Leave › بصمة الموبايل"
   },
   "masterdata": {
    "title": "Master data",
