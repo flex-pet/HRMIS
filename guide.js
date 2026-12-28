@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a100",
+ "version": "Flex-HRMIS_251226a101",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a100",
-  "page": "Flex-HRMIS_251226a100",
-  "portal": "Flex-HRMIS_251226a100"
+  "code": "Flex-HRMIS_251226a101",
+  "page": "Flex-HRMIS_251226a101",
+  "portal": "Flex-HRMIS_251226a101"
  },
  "guides": [
   {
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a101",
+   "date": "2026-12-28",
+   "title": "تغيير اسم «المواهب والخلفاء»",
+   "items": [
+    "الشاشة بقت «الإحلال والمواهب / Talent & Succession»، وتبويب «الخلفاء» بقى «الإحلال» وبطاقة «خطة الخلفاء» بقت «خطة الإحلال»."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a100",
    "date": "2026-12-28",

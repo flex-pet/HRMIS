@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a100",
+ "version": "Flex-HRMIS_251226a101",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a101": {
+   "title": "Renamed \"Talent and succession\"",
+   "items": [
+    "The screen is now \"Talent & Succession\" (Arabic: الإحلال والمواهب), the \"Succession\" tab and the succession plan card use the Arabic term «الإحلال»."
+   ]
+  },
   "Flex-HRMIS_251226a100": {
    "title": "Menu group titles on one line",
    "items": [
