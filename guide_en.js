@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a97",
+ "version": "Flex-HRMIS_251226a99",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,18 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a99": {
+   "title": "Renew and print all in bulk contract renewal",
+   "items": [
+    "The \"Renew selected contracts\" window has a new \"Renew and print all\" button: it saves the renewals for the selected employees, then prepares each employee's contract with the new dates and downloads it as \"Contract - code - name\". If the browser asks about multiple downloads, choose Allow. It shows the \"Working…\" box and a message with how many contracts were printed and any that failed, with the reason. The documents folder must be chosen."
+   ]
+  },
+  "Flex-HRMIS_251226a98": {
+   "title": "\"Working…\" box in contract renewal",
+   "items": [
+    "\"Print contract\" in the renewal screen and the bulk renewal save now show the \"Working…\" box until they finish."
+   ]
+  },
   "Flex-HRMIS_251226a97": {
    "title": "\"Working…\" box when preparing any document (contract, letter, form)",
    "items": [

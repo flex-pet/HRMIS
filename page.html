@@ -2758,7 +2758,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_251226a97';
+var HRA_CODE_EXPECTED='Flex-HRMIS_251226a99';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)(\d*)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]+('000'+(m[5]||'0')).slice(-3):''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -4634,7 +4634,7 @@ function loadGuard(key,fn){var t=LOAD_TRY[key]||0;if(Date.now()-t<20000)return f
 var NAV_ICON_TSS='<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
 document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closest?ev.target.closest('[data-act^="tss-"]'):null;if(!t)return;var a=t.getAttribute('data-act');if(a==='tss-save')tssSave();else if(a==='tss-reload'){TSS.data=null;TSS.err='';TSS.msg='';tssLoad(true)}else if(a==='tss-pick-wb'){tmxPickFile()}});
 /* the screen actions that change data: used to keep a screen that is view-only for the user from saving */
-var LOCK_WRITE_EXACT=['clear-data','e-add','e-save','e-save-keep','e-del','e-clear','de-save','rec-save','sl-add-dept','sl-add-sec','sl-add-unit','sl-add-pos','tss-save','sl-add-item','de-clear','emp-create','emp-save','emp-edit','emp-photo-upload','emp-photo-remove','mp-add','mp-save','mp-del','wx-save','wx-del','mp-clear','mp-edit','mp-apply','mp-config-save','mp-emp-save','mp-alloc-save','mp-alloc-add','mp-source-migrate','payengine-add','payengine-calc','payengine-import','payengine-save','payengine-del','payengine-delnew','payengine-sync','payexc-add','payexc-import','payexc-save','payclose-save','payclose-final-check','payreview-apply','req-ok','req-parse','req-copy','req-del','rec-stage','rc-save','rc-edit-save','lb-write','cmp-write','review-set','setup-save','suite-restore','suite-photos-restore','hr-backup-toggle','hr-backup-keep','hr-backup-prune','sync-now','sync-save','sync-off','capa-add','capa-save','capa-delete','capa-from-category','unified-task-add','unified-task-save','unified-task-sync','sep-save','probation-success-save','tmx-clear-raw','tmx-write-build','tmx-emp-refresh','tmx-write-import','tmx-import','tmx-pen-save','tmx-pen-write','tmx-pen-del','tmx-pen-clear','tmx-lv-save','tmx-holiday-add','tmx-holiday-seed-2026','tmx-lv-del','tmx-lv-edit','tmx-lv-stop','md-add','md-delete','md-edit','md-toggle','hra-exp','hra-prof','clr-toggle','clearance-save','doc-make','ef-print-sel','al-save','cand-eval-save','ct-add','ct-delete','ct-renew-save','ctb-save','cv-edit-save','eng-as-del','eng-as-save','eng-aud-add','eng-gr-del','eng-gr-img-del','eng-gr-save','eng-gr-toggle','eng-q-add','eng-q-del','eng-sv-del','eng-sv-save','eng-sv-toggle','mp-central-save','ori-add','ori-del','pmx-approve','pmx-save','pmx-sync-apply','pr-del','pr-save','ps-em-save','ps-lt-add','ps-lt-del','ps-lt-save','psw-save','req-cand-row-save','sl-add-grade','sl-delete','sl-delete-grade','sl-delete-item','tmx-fix-day-save','tsu-save','pinreq-ok','pinreq-no'];
+var LOCK_WRITE_EXACT=['clear-data','e-add','e-save','e-save-keep','e-del','e-clear','de-save','rec-save','sl-add-dept','sl-add-sec','sl-add-unit','sl-add-pos','tss-save','sl-add-item','de-clear','emp-create','emp-save','emp-edit','emp-photo-upload','emp-photo-remove','mp-add','mp-save','mp-del','wx-save','wx-del','mp-clear','mp-edit','mp-apply','mp-config-save','mp-emp-save','mp-alloc-save','mp-alloc-add','mp-source-migrate','payengine-add','payengine-calc','payengine-import','payengine-save','payengine-del','payengine-delnew','payengine-sync','payexc-add','payexc-import','payexc-save','payclose-save','payclose-final-check','payreview-apply','req-ok','req-parse','req-copy','req-del','rec-stage','rc-save','rc-edit-save','lb-write','cmp-write','review-set','setup-save','suite-restore','suite-photos-restore','hr-backup-toggle','hr-backup-keep','hr-backup-prune','sync-now','sync-save','sync-off','capa-add','capa-save','capa-delete','capa-from-category','unified-task-add','unified-task-save','unified-task-sync','sep-save','probation-success-save','tmx-clear-raw','tmx-write-build','tmx-emp-refresh','tmx-write-import','tmx-import','tmx-pen-save','tmx-pen-write','tmx-pen-del','tmx-pen-clear','tmx-lv-save','tmx-holiday-add','tmx-holiday-seed-2026','tmx-lv-del','tmx-lv-edit','tmx-lv-stop','md-add','md-delete','md-edit','md-toggle','hra-exp','hra-prof','clr-toggle','clearance-save','doc-make','ef-print-sel','al-save','cand-eval-save','ct-add','ct-delete','ct-renew-save','ctb-save','ctb-save-print','cv-edit-save','eng-as-del','eng-as-save','eng-aud-add','eng-gr-del','eng-gr-img-del','eng-gr-save','eng-gr-toggle','eng-q-add','eng-q-del','eng-sv-del','eng-sv-save','eng-sv-toggle','mp-central-save','ori-add','ori-del','pmx-approve','pmx-save','pmx-sync-apply','pr-del','pr-save','ps-em-save','ps-lt-add','ps-lt-del','ps-lt-save','psw-save','req-cand-row-save','sl-add-grade','sl-delete','sl-delete-grade','sl-delete-item','tmx-fix-day-save','tsu-save','pinreq-ok','pinreq-no'];
 var LOCK_WRITE_RE=/^(hr-alert-(?!.*(export|filter|open|cancel|reset|dashboard)).+|hr-alert-.*-(add|save|delete|done|edit|reopen|toggle))$/;
 var NAV_ICON_ATT_DEVICE=HOME_ICONS.fingerprint;
 var NAV_ICON_OVERRIDE={sysaudit:'<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>',paytrend:'<svg class="nav-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>'};
@@ -4956,6 +4956,7 @@ document.addEventListener('click',function(ev){
   else if(a==='ct-renew-save'){ctRenewSave(el.getAttribute('data-code'))}
   else if(a==='ct-renew-sel'){ctRenewSelOpen(el)}
   else if(a==='ctb-save'){ctbSave()}
+  else if(a==='ctb-save-print'){ctbSave(true)}
   else if(a==='ct-print'){ctPrintContract(el.getAttribute('data-code'),(document.getElementById('ct_start')||{}).value,(document.getElementById('ct_end')||{}).value)}
   else if(a==='tmx-fix-day'){tmxFixDayOpen()}
   else if(a==='tmx-fix-day-save'){tmxFixDaySave()}
@@ -9148,7 +9149,8 @@ async function ctAddFlexLogoToDocx(bytes,dataUri){
     zip.file('word/document.xml',xml);return await zip.generateAsync({type:'uint8array',compression:'DEFLATE'});
   }catch(err){console.warn('Could not embed Flex PET logo in contract DOCX',err);return bytes}
 }
-async function ctPrintContract(code,startIso,endIso){var e0=wfEmp(String(code));if(!e0){alert(L('الموظف غير موجود.','Employee not found.'));return}
+function ctPrintContract(code,startIso,endIso){return withWorking(function(){return ctPrintContract0(code,startIso,endIso)})}
+async function ctPrintContract0(code,startIso,endIso,q){var alert=q?function(m){q.errs.push(String(m))}:window.alert;var e0=wfEmp(String(code));if(!e0){alert(L('الموظف غير موجود.','Employee not found.'));return}
   var e=e0;if(startIso&&endIso&&ctUnixDay(startIso)!=null&&ctUnixDay(endIso)!=null)e=Object.assign({},e0,{cs:ctUnixDay(startIso),ce:ctUnixDay(endIso)});
   var t=DOC.tpl&&DOC.tpl.contract;
   if(!t){alert(L('قالب العقد غير موجود. افتح صفحة المستندات واختار فولدر المستندات أولًا.','The contract template is not found. Open the Documents page and choose the documents folder first.'));return}
@@ -9158,7 +9160,7 @@ async function ctPrintContract(code,startIso,endIso){var e0=wfEmp(String(code));
     var clean=await docRemoveParas(res.bytes,/فترة الاختبار|probation/i);
     clean=await ctAddFlexLogoToDocx(clean,FLEX_PET_PRINT_LOGO);await docValidateDocx(clean);
     var blob=new Blob([clean],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
-    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Contract - '+docSafe(e.code)+' - '+docSafe(e.name)+'.docx';document.body.appendChild(a);a.click();setTimeout(function(){try{URL.revokeObjectURL(a.href)}catch(x){}a.remove()},800)}
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Contract - '+docSafe(e.code)+' - '+docSafe(e.name)+'.docx';document.body.appendChild(a);a.click();setTimeout(function(){try{URL.revokeObjectURL(a.href)}catch(x){}a.remove()},800);if(q)q.ok=true}
   catch(err){alert(L('تعذّر طباعة العقد: ','Could not print the contract: ')+(err&&err.message||err))}}
 /* ---- bulk contract renewal: the employees ticked in the Contracts table ---- */
 var CTB={codes:[]};
@@ -9177,9 +9179,10 @@ function ctRenewSelOpen(el){var tb=el&&el.closest?el.closest('table'):null,codes
     +'<label class="fld"><span>'+L('التاريخ الثابت (لو اخترت تاريخ ثابت)','Fixed date (only when "fixed" is chosen)')+'</span><input type="date" id="ctb_start" value="'+esc(ctIsoFromDay(TODAY))+'"></label>'
     +'<label class="fld"><span>'+L('مدة العقد الجديد','New contract duration')+'</span><select id="ctb_dur">'+opts+'</select></label>'
     +'<div id="ctb_prev" style="margin:10px 0"></div>'
-    +'<div class="filters"><button class="btn" data-act="ctb-save">'+L('حفظ تجديد الكل','Save all renewals')+'</button> <button class="mini" data-act="e-close">'+L('إلغاء','Cancel')+'</button></div></div>';
+    +'<div class="filters"><button class="btn" data-act="ctb-save">'+L('حفظ تجديد الكل','Save all renewals')+'</button> <button class="btn" data-act="ctb-save-print">'+L('تجديد وطباعة الكل','Renew and print all')+'</button> <button class="mini" data-act="e-close">'+L('إلغاء','Cancel')+'</button></div></div>';
   dlgShow(L('تجديد العقود المحددة','Renew selected contracts'),html);ctbPreview()}
-async function ctbSave(){var p=ctbPlan();
+function ctbSave(printAll){return withWorking(function(){return ctbSave0(!!printAll)})}
+async function ctbSave0(printAll){var p=ctbPlan();
   var bad=p.filter(function(x){return !x.start||!x.end||ctUnixDay(x.end)==null||ctUnixDay(x.start)==null||ctUnixDay(x.end)<ctUnixDay(x.start)});
   if(!p.length||bad.length){alert(L('تواريخ التجديد غير صحيحة.','The renewal dates are not valid.'));return}
   if(!Array.isArray(STATE.model.empAudit))STATE.model.empAudit=[];
@@ -9196,7 +9199,18 @@ async function ctbSave(){var p=ctbPlan();
   try{hrMarkSaved('employees')}catch(e){}
   try{empRecalc()}catch(e){}try{save()}catch(e){}
   cvToast(L('تم تجديد '+ok+' من '+p.length+' عقد','Renewed '+ok+' of '+p.length+' contract(s)'),(left.length?'<p style="color:#B71C1C">'+esc(L('لم تُكتب وفضلت في القايمة: ','Not written, kept in the list: '))+esc(left.join(', '))+'</p><p>'+esc(String(ENT.why||''))+'</p>':'<p>'+esc(L('اتكتبت في ملف القوى العاملة.','Written to the Workforce file.'))+'</p>')+(r.backup?'<p>'+esc(L('نسخة احتياطية: ','Backup: '))+esc(r.backup)+'</p>':''));
-  render()}
+  render();
+  if(printAll&&ok){
+    var rows=[];
+    try{try{await docRoot(false)}catch(e1){await docRoot(true)}await docScan()}catch(e2){rows.push(String(e2&&e2.message||e2))}
+    var printed=0,failed=[];
+    if(!(DOC.tpl&&DOC.tpl.contract))failed.push(L('قالب العقد غير موجود. افتح صفحة المستندات واختار فولدر المستندات أولًا.','The contract template is not found. Open the Documents page and choose the documents folder first.'));
+    else for(var i=0;i<p.length;i++){var x=p[i];if(!done[x.entry.id])continue;
+      var q={errs:[],ok:false};await ctPrintContract0(x.e.code,x.start,x.end,q);
+      if(q.ok)printed++;else failed.push(x.e.code+': '+(q.errs.join(' ')||L('فشل','failed')));
+      await new Promise(function(r){setTimeout(r,500)})}
+    rows=rows.concat(failed);
+    cvToast(L('تمت طباعة '+printed+' من '+ok+' عقد','Printed '+printed+' of '+ok+' contract(s)'),(rows.length?'<p style="color:#B71C1C">'+rows.map(esc).join('</p><p style="color:#B71C1C">')+'</p>':'<p>'+esc(L('الملفات نزلت باسم Contract - الكود - الاسم. لو المتصفح سأل عن تحميل ملفات متعددة اضغط سماح.','The files were downloaded as Contract - code - name. If the browser asks about multiple downloads, choose Allow.'))+'</p>'))}}
 
 function vContracts(){
   var w=STATE.model&&STATE.model.wf;
