@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a93",
+ "version": "Flex-HRMIS_251226a95",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,19 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a95": {
+   "title": "\"Working…\" box on every server save",
+   "items": [
+    "Any save, approval or delete done on the server (employees, contracts, new employee, experience, records, settings, approvals...) now shows the \"Working…\" box until the server answers, instead of a still screen with data changing seconds later. The silent automatic state saves stay without the box."
+   ]
+  },
+  "Flex-HRMIS_251226a94": {
+   "title": "Save messages after editing an employee",
+   "items": [
+    "Editing an employee now shows the \"Working…\" box while saving, then a clear message: \"Change saved\" with the code and the fields that changed (old and new) or the reason it was not saved. Before, with server or Drive storage the screen stayed still and the data changed seconds later with no message.",
+    "The same fix applies to other success messages that disappeared in that mode (names update, adding to Settings, plant assignment, sync...)."
+   ]
+  },
   "Flex-HRMIS_251226a93": {
    "title": "9-box side labels direction",
    "items": [

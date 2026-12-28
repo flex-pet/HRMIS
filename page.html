@@ -2758,7 +2758,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_251226a93';
+var HRA_CODE_EXPECTED='Flex-HRMIS_251226a95';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)(\d*)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]+('000'+(m[5]||'0')).slice(-3):''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -5901,7 +5901,7 @@ function ceFormVal(id){var n=document.getElementById(id);return n&&n.value!=null
 function refWithClip(ref){var k=String(ref||'').toUpperCase();return esc(ref)+(CVSET[k]?'<span title="'+esc(L('فيه سيرة ذاتية: ','Has a CV: ')+CVSET[k])+'">'+CV_CLIP+'</span>':'')}
 /* ---------- a status panel on the screen for the CV tools (the browser can hide alert boxes, this stays until it is closed) ---------- */
 /* Google Drive: saves are quiet, so a 'saved' toast is not shown (a problem is still shown) */
-function qToast(){return (typeof CLOUD!=='undefined'&&CLOUD.dir)?function(){}:cvToast}
+function qToast(){return cvToast}   /* a save always ends with a visible result, in every storage mode */
 async function chooseExportRoot(){
   try{
     if(!window.showDirectoryPicker)throw new Error(L('استخدم Chrome أو Edge لاختيار مجلد الحفظ.','Use Chrome or Edge to choose the save folder.'));
@@ -11430,14 +11430,23 @@ function empPhotosRestoreFile(file){
   reader.onerror=function(){alert(L('تعذّر قراءة الملف.','Could not read the file.'))};reader.readAsText(file)}
 function empPhotosRestorePick(){var inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';inp.onchange=function(){var f=inp.files&&inp.files[0];if(f)empPhotosRestoreFile(f);inp.remove()};inp.click()}
 /* ---------- employee edits go straight to the Workforce file; a refused edit goes to the list with its reason ---------- */
+/* every employee save shows the Working… box while it runs, then one clear result (saved / not saved), also when the data lives on the server or in Drive */
 async function empSendNow(entry){
-  var r;
+  try{busy(L('جاري التنفيذ…','Working…'))}catch(_b){}
+  try{await empSendNow0(entry)}
+  catch(e){cvToast(L('حصل خطأ أثناء الحفظ','An error happened while saving'),'<p style="color:#B71C1C">'+esc(String(e&&e.message||e))+'</p>');try{render()}catch(_r){}}
+  finally{try{busy(null)}catch(_b){}}}
+function empSavedBody(entry){
+  var rows=(entry.changes||[]).map(function(c){var o=String(c.oldValue==null?'':c.oldValue),n=String(c.newValue==null?'':c.newValue);return '<li><b>'+esc(c.field)+'</b>: '+esc(o||'—')+' ← '+esc(n||'—')+'</li>'}).join('');
+  return '<p>'+L('الكود ','Code ')+'<b>'+esc(entry.code)+'</b>'+(entry.name?' · '+esc(entry.name):'')+'</p>'+(rows?'<ul style="margin:6px 0;padding-inline-start:20px">'+rows+'</ul>':'')}
+async function empSendNow0(entry){
+  var r,_cl=!!(WFS.active||(typeof CLOUD!=='undefined'&&CLOUD.dir));
   try{r=await empWriteFile([entry])}
   catch(e){entry.err=String(e&&e.message||e);ENT.list.push(entry);entStore();cvToast(L('تعذّر حفظ التعديل في الملف','Could not save the change to the file'),'<p style="color:#B71C1C">'+esc(String(e&&e.message||e))+'</p><p>'+L('التعديل فضل في القايمة.','The change stays in the list.')+'</p><p>'+L('لو التعديل ده غلط، احذفه من القايمة وعدّله من جديد:','If this change is wrong, discard it from the list and enter it again:')+'</p><button class="mini ebtn" data-act="entry-discard" data-id="'+esc(entry.id)+'">'+L('احذف التعديل من القايمة','Discard this change from the list')+'</button>');render();return}
   if(r.count){try{var nf=await r.fh.getFile();await loadOne('wf',nf)}catch(e){}
     var vf=await empVerifySaved(r,entry);
     hrMarkSaved('employees');
-    (vf.ok?qToast():cvToast)(vf.ok?L('تم حفظ التعديل في الملف وتم التحقق منه','Saved to the file and verified'):L('تم حفظ التعديل، لكن فيه عنصر غير متطابقة','Saved, but some values do not match'),'<p>'+L('الملف: ','File: ')+'<b>'+esc(vf.file)+'</b> '+L('داخل الفولدر: ','in folder: ')+'<b>'+esc(vf.folder)+'</b></p><p>'+L('الكود '+esc(entry.code)+' ، الصف '+(vf.row||'-'),'Code '+esc(entry.code)+' , row '+(vf.row||'-'))+'</p>'+(vf.bad.length?'<p style="color:#B71C1C">'+vf.bad.map(esc).join('<br>')+'</p>':'')+(r.backup?'<p>'+L('نسخة احتياطية: ','Backup: ')+esc(r.backup)+'</p>':'')+'<p style="color:#B26A00">'+L('لو الملف مفتوح في Excel، اقفله وافتحه تاني لكي تشوف التعديل. Excel ما بيحدّثش نفسه.','If the file is open in Excel, close it and open it again to see the change. Excel does not refresh by itself.')+'</p>')}
+    ((_cl&&vf.ok)?function(){cvToast(L('تم حفظ التعديل','Change saved'),empSavedBody(entry))}:(vf.ok?qToast():cvToast))(vf.ok?L('تم حفظ التعديل في الملف وتم التحقق منه','Saved to the file and verified'):L('تم حفظ التعديل، لكن فيه عنصر غير متطابقة','Saved, but some values do not match'),'<p>'+L('الملف: ','File: ')+'<b>'+esc(vf.file)+'</b> '+L('داخل الفولدر: ','in folder: ')+'<b>'+esc(vf.folder)+'</b></p><p>'+L('الكود '+esc(entry.code)+' ، الصف '+(vf.row||'-'),'Code '+esc(entry.code)+' , row '+(vf.row||'-'))+'</p>'+(vf.bad.length?'<p style="color:#B71C1C">'+vf.bad.map(esc).join('<br>')+'</p>':'')+(r.backup?'<p>'+L('نسخة احتياطية: ','Backup: ')+esc(r.backup)+'</p>':'')+'<p style="color:#B26A00">'+L('لو الملف مفتوح في Excel، اقفله وافتحه تاني لكي تشوف التعديل. Excel ما بيحدّثش نفسه.','If the file is open in Excel, close it and open it again to see the change. Excel does not refresh by itself.')+'</p>')}
   if(r.skipped&&r.skipped.length){entry.err=r.skipped.map(function(x){return x.why}).join(' / ');ENT.list.push(entry);entStore();cvToast(L('التعديل لم يُحفظ وفضل في القايمة','The change was not saved and stays in the list'),'<p style="color:#B71C1C">'+r.skipped.map(function(x){return esc(x.why)}).join('<br>')+'</p>')}
   render()}
 /* ---------- Edit employee details: the status, the grade and the Arabic name are calculated in the file, so they are not edited here ---------- */
@@ -15115,10 +15124,15 @@ async function wfsSave(){
   if(!j||!j.ok)throw new Error(L('السيرفر ما حفظش بيانات القوى العاملة.','The server did not save the workforce data.'));
   WFS.at=j.updatedAt;WFS.state='ok'}
 /* one change to the server copy: run fn on the data, save, and put everything back if anything fails */
+/* the Working… box for any write that waits for the server: shown only if nothing else is already showing it, and hidden by whoever showed it */
+async function withWorking(fn){
+  var own=false;try{var b=document.getElementById('busy');if(b&&b.style.display!=='flex'){own=true;await busy(L('جاري التنفيذ…','Working…'))}}catch(_e){}
+  try{return await fn()}finally{if(own){try{busy(null)}catch(_e){}}}}
 async function wfsMutate(fn){
   var bak=JSON.stringify(WFS.data),at=WFS.at;
-  try{var r=fn(WFS.data);await wfsSave();return r}
-  catch(e){WFS.data=JSON.parse(bak);WFS.at=at;throw e}}
+  return withWorking(async function(){
+    try{var r=fn(WFS.data);await wfsSave();return r}
+    catch(e){WFS.data=JSON.parse(bak);WFS.at=at;throw e}})}
 function wfsAuditShow(q){
   var A=((WFS.data&&WFS.data.aud)||[]).slice().reverse(),qq=String(q||'').trim().toLowerCase();
   if(qq)A=A.filter(function(x){return [x.at,x.user,x.dev,x.sheet,x.cell,x.code,x.old,x.val,x.note].join(' ').toLowerCase().indexOf(qq)>=0});
@@ -20671,7 +20685,11 @@ async function hraCall(action,payload,tok){
       try{return await hraCallRaw(action,Object.assign({},payload,{pair:String(pc).trim()}),tok)}catch(e2){throw new Error(String(e2&&e2.message||'').replace(/^PAIR\|/,''))}}}
   var rr=await hraCallRaw(action,payload,tok);if(action==='jdLoad'&&rr&&rr.items){try{Object.keys(rr.items).forEach(function(k){if(rr.items[k]&&rr.items[k].content)JDG.fixContent(rr.items[k].content)})}catch(_e){}}
   return rr}
-async function hraCallRaw(action,payload,tok){
+/* actions that save / decide / delete show the Working… box while the server answers (the automatic *StateSave auto-saves stay quiet) */
+function hraCallRaw(action,payload,tok){
+  if(/(Save|Decide|Delete|Remove|Post|Toggle|Return|Import|Close|Settle|Postpone|Cancel|Upload|Reply|Inst)$/.test(action)&&!/State(Save|Get)$/.test(action))return withWorking(function(){return hraCallRaw0(action,payload,tok)});
+  return hraCallRaw0(action,payload,tok)}
+async function hraCallRaw0(action,payload,tok){
   if(!/^https:\/\//.test(HRA.url))throw new Error(L('اكتب رابط خدمة البوابة (يبدأ بـ https وينتهي بـ /exec).','Enter the portal service link (starts with https and ends with /exec).'));
   var res=await fetch(HRA.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({action:action,token:tok===undefined?HRA.token:tok},payload||{}))});
   var j;try{j=await res.json()}catch(e){throw new Error(L('الرابط ليس رابط خدمة البوابة أو لا يسمح بالوصول (Anyone).','This is not the portal service link, or access is not set to Anyone.'))}
