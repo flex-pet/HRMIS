@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a95",
+ "version": "Flex-HRMIS_251226a97",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,18 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a97": {
+   "title": "\"Working…\" box when preparing any document (contract, letter, form)",
+   "items": [
+    "Printing or preparing any document from the templates (employment contract, letters, forms) and scanning the templates now shows the \"Working…\" box until the document is ready, instead of a still screen."
+   ]
+  },
+  "Flex-HRMIS_251226a96": {
+   "title": "\"Working…\" box when printing the probation assessment form",
+   "items": [
+    "The \"Print probation assessment form\" button now shows the \"Working…\" box while the form is prepared, instead of a still screen. The result message follows."
+   ]
+  },
   "Flex-HRMIS_251226a95": {
    "title": "\"Working…\" box on every server save",
    "items": [

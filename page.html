@@ -2758,7 +2758,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_251226a95';
+var HRA_CODE_EXPECTED='Flex-HRMIS_251226a97';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)(\d*)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]+('000'+(m[5]||'0')).slice(-3):''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -22746,7 +22746,8 @@ async function docChooseOutputFolder(){
 }
 /* Choose the DOCX templates first, then the exact output folder. */
 /* the template scan keeps its busy status until the final message is set */
-function docScan(keep,force){if(!force&&DOC.scanned&&DOC.scanAt&&Date.now()-DOC.scanAt<20*60000&&DOC.tpl&&Object.keys(DOC.tpl).length)return Promise.resolve();DOC.scanBusy=true;try{render()}catch(_e){}return docScan0().finally(function(){if(!keep){DOC.scanBusy=false;try{render()}catch(_e){}}})}
+function docScan(keep,force){return withWorking(function(){return docScan1(keep,force)})}
+function docScan1(keep,force){if(!force&&DOC.scanned&&DOC.scanAt&&Date.now()-DOC.scanAt<20*60000&&DOC.tpl&&Object.keys(DOC.tpl).length)return Promise.resolve();DOC.scanBusy=true;try{render()}catch(_e){}return docScan0().finally(function(){if(!keep){DOC.scanBusy=false;try{render()}catch(_e){}}})}
 async function docChangeFolders(){
   DOC.msg='';DOC.msgType='';DOC.needOut=false;
   try{
@@ -22840,7 +22841,8 @@ function docCtAr(e){return ctNorm(docClean(e&&e.ct))}
 function docSvc(e){return docClean(e&&e.svp)}
 function docCtEn(v){var f=ctInfo(v);if(f)return f.en;v=ctNorm(docClean(v));return v===DOC_CT_INDEF?'Indefinite-term':(v===DOC_CT_FIXED?'Fixed-term':'')}
 function docRemovedByContract(ids,e){var f=ctInfo(docCtAr(e));return (f&&f.excl)?(ids||[]).filter(function(x){return DOC_CT_RENEWAL_IDS.indexOf(x)>=0}):[]}
-async function docMake(code,ids){
+function docMake(code,ids){return withWorking(function(){return docMake0(code,ids)})}
+async function docMake0(code,ids){
   var e=wfEmp(code);DOC.msg='';DOC.msgType='';DOC.results=[];if(!e){DOC.msg=L('الموظف غير موجود.','Employee not found.');DOC.msgType='crit';render();return}
   ids=docExpandIds(ids,e);var __ctRemoved=docRemovedByContract(ids,e);ids=ids.filter(function(x){return __ctRemoved.indexOf(x)<0});
   var fl=docFields(e),miss=docMissing(ids,fl.F),warnings=[];if(__ctRemoved.length)warnings.push(L('تم استبعاد: ','Skipped: ')+__ctRemoved.join(', ')+L(' لأن نوع العقد غير محدد المدة.',' because the contract is indefinite-term.'));
@@ -22866,9 +22868,9 @@ function docQuickButtons(code){var c=esc(code||'');return '<button class="mini e
 /* Probation confirmation screen: makes the Probation Period Assessment form (the Word template in the Documents folder) for this employee without leaving the screen */
 async function probFormPrint(code){
   if(DOC.busy)return;DOC.code=String(code);DOC.sel={};DOC.results=[];DOC.msg='';
-  STATE.probFormMsg={t:'info',m:L('جاري تجهيز فورم تقييم فترة الاختبار ...','Preparing the probation assessment form ...')};render();
+  STATE.probFormMsg=null;
   try{await docRoot(false)}catch(e){try{await docRoot(true)}catch(e2){STATE.probFormMsg=(e2&&e2.name==='AbortError')?null:{t:'crit',m:String(e2&&e2.message||e2)};render();return}}
-  await docScan();await docMake(code,['probation']);
+  try{await busy(L('جاري التنفيذ…','Working…'));await docScan();await docMake(code,['probation'])}finally{try{busy(null)}catch(_b){}}
   var okAll=DOC.results.length&&DOC.results.every(function(r){return r.ok}),txt=DOC.results.map(function(r){return r.text}).join('\n');
   if(DOC.msgType==='warn'||DOC.msgType==='crit')txt=(DOC.msg?DOC.msg+'\n\n':'')+txt;
   STATE.probFormMsg={t:okAll?'ok':'crit',m:txt||DOC.msg||L('ما تمش تجهيز الفورم.','The form was not made.')};render()}
