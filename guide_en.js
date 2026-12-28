@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a101",
+ "version": "Flex-HRMIS_251226a103",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,18 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a103": {
+   "title": "\"Working…\" box shows above open windows",
+   "items": [
+    "The \"Working…\" box was hidden behind any open window (such as the contract renewal window), so the screen looked still while printing. It now shows above every window."
+   ]
+  },
+  "Flex-HRMIS_251226a102": {
+   "title": "Direction of the 9-box \"Potential\" side labels in Arabic",
+   "items": [
+    "On the Arabic screen the side labels beside the 9-box grid now read top to bottom (reversed). The English screen is unchanged."
+   ]
+  },
   "Flex-HRMIS_251226a101": {
    "title": "Renamed \"Talent and succession\"",
    "items": [
