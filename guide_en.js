@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a104",
+ "version": "Flex-HRMIS_251226a105",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a105": {
+   "title": "\"My day\" and \"Calendar\" cards are independent",
+   "items": [
+    "Each card opens and closes on its own without affecting the other. When both are closed they have the same height.",
+    "The calendar buttons (previous month / Today / next month) are hidden while it is closed and show when you open it."
+   ]
+  },
   "Flex-HRMIS_251226a104": {
    "title": "\"My day\" and \"Calendar\" cards the same height",
    "items": [

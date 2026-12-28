@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a104",
+ "version": "Flex-HRMIS_251226a105",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a104",
-  "page": "Flex-HRMIS_251226a104",
-  "portal": "Flex-HRMIS_251226a104"
+  "code": "Flex-HRMIS_251226a105",
+  "page": "Flex-HRMIS_251226a105",
+  "portal": "Flex-HRMIS_251226a105"
  },
  "guides": [
   {
@@ -3489,6 +3489,15 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a105",
+   "date": "2026-12-28",
+   "title": "بطاقتا «يومي» و«التقويم» مستقلتين",
+   "items": [
+    "كل بطاقة بتتفتح وتتقفل لوحدها من غير ما تأثر على التانية. وهما مقفولتين بيبقوا بنفس الارتفاع.",
+    "أزرار التقويم (الشهر السابق / اليوم / الشهر التالي) بتختفي وهو مقفول وبتظهر لما تفتحه."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a104",
    "date": "2026-12-28",
