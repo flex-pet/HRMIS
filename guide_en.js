@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a107",
+ "version": "Flex-HRMIS_251226a108",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a108": {
+   "title": "Smaller page names inside menu groups",
+   "items": [
+    "Page names inside the menu groups are slightly smaller (12 instead of 13) so the group title stands out."
+   ]
+  },
   "Flex-HRMIS_251226a107": {
    "title": "\"Reset order\" shows only in arrange mode",
    "items": [

@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a107",
+ "version": "Flex-HRMIS_251226a108",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a107",
-  "page": "Flex-HRMIS_251226a107",
-  "portal": "Flex-HRMIS_251226a107"
+  "code": "Flex-HRMIS_251226a108",
+  "page": "Flex-HRMIS_251226a108",
+  "portal": "Flex-HRMIS_251226a108"
  },
  "guides": [
   {
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a108",
+   "date": "2026-12-28",
+   "title": "خط أسماء الصفحات داخل المجموعات أصغر",
+   "items": [
+    "صغّرنا خط أسماء الصفحات جوه مجموعات القائمة شوية (12 بدل 13) عشان عنوان المجموعة يبان أوضح."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a107",
    "date": "2026-12-28",
