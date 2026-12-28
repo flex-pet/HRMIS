@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a92",
+ "version": "Flex-HRMIS_251226a93",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a92",
-  "page": "Flex-HRMIS_251226a92",
-  "portal": "Flex-HRMIS_251226a92"
+  "code": "Flex-HRMIS_251226a93",
+  "page": "Flex-HRMIS_251226a93",
+  "portal": "Flex-HRMIS_251226a93"
  },
  "guides": [
   {
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a93",
+   "date": "2026-12-28",
+   "title": "اتجاه عناوين شبكة 9-box",
+   "items": [
+    "عناوين «الإمكانات» على جنب شبكة 9-box بقت بتتقرأ من تحت لفوق بدل من فوق لتحت."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a92",
    "date": "2026-12-28",

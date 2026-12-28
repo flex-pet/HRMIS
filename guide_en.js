@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a92",
+ "version": "Flex-HRMIS_251226a93",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a93": {
+   "title": "9-box side labels direction",
+   "items": [
+    "The \"Potential\" labels beside the 9-box grid now read bottom to top instead of top to bottom."
+   ]
+  },
   "Flex-HRMIS_251226a92": {
    "title": "Print the probation assessment form",
    "items": [
