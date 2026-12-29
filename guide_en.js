@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a119",
+ "version": "Flex-HRMIS_251226a121",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,18 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a121": {
+   "title": "Tick in My day",
+   "items": [
+    "The tick on My day tasks is now clearly visible in dark mode."
+   ]
+  },
+  "Flex-HRMIS_251226a120": {
+   "title": "Calendar summary look",
+   "items": [
+    "The summary of today's events on the calendar card now has a dot in the event colour before each item, and its count in brackets after it."
+   ]
+  },
   "Flex-HRMIS_251226a119": {
    "title": "Today's events summary in the calendar",
    "items": [
@@ -2046,7 +2058,7 @@ window.FLEX_GUIDE_EN={
      "Never put employee files (Excel or CSV) or the Firebase key file on GitHub. The repository is public."
     ]
    ],
-   "where": "Menu › System & Data › Settings & Sources"
+   "where": "Menu › System & Data › الإعدادات والمصادر"
   },
   "dash": {
    "title": "Executive overview",
@@ -4038,7 +4050,7 @@ window.FLEX_GUIDE_EN={
      "Results show as pass / warning / fail."
     ]
    ],
-   "where": "Menu › System & Data › Audit"
+   "where": "Menu › System & Data › التدقيق"
   },
   "files": {
    "title": "Settings and sources",
@@ -4089,7 +4101,7 @@ window.FLEX_GUIDE_EN={
      "You must choose again if the browser was closed or the page was reloaded."
     ]
    ],
-   "where": "Menu › System & Data › Settings & Sources"
+   "where": "Menu › System & Data › الإعدادات والمصادر"
   },
   "users": {
    "title": "Users & permissions",

@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a119",
+ "version": "Flex-HRMIS_251226a121",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a119",
-  "page": "Flex-HRMIS_251226a119",
-  "portal": "Flex-HRMIS_251226a119"
+  "code": "Flex-HRMIS_251226a121",
+  "page": "Flex-HRMIS_251226a121",
+  "portal": "Flex-HRMIS_251226a121"
  },
  "guides": [
   {
@@ -3542,6 +3542,22 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a121",
+   "date": "2026-12-29",
+   "title": "علامة الصح في مهامي",
+   "items": [
+    "علامة الصح في مهام «يومي» بقت ظاهرة بوضوح في الوضع الداكن."
+   ]
+  },
+  {
+   "v": "Flex-HRMIS_251226a120",
+   "date": "2026-12-29",
+   "title": "شكل ملخص التقويم",
+   "items": [
+    "ملخص أحداث اليوم في بطاقة التقويم بقى فيه نقطة بلون المناسبة قبلها، والعدد في قوسين بعدها."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a119",
    "date": "2026-12-29",
