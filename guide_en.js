@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a149",
+ "version": "Flex-HRMIS_251226a150",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a150": {
+   "title": "Yellow progress frame around the loading icon",
+   "items": [
+    "A yellow line around the app icon in the loading box now advances while loading and completes its circuit as soon as loading finishes. The progress is approximate because the server does not report a real percentage."
+   ]
+  },
   "Flex-HRMIS_251226a149": {
    "title": "Loading icon above the box",
    "items": [
