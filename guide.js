@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a155",
+ "version": "Flex-HRMIS_251226a156",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a155",
-  "page": "Flex-HRMIS_251226a155",
-  "portal": "Flex-HRMIS_251226a155"
+  "code": "Flex-HRMIS_251226a156",
+  "page": "Flex-HRMIS_251226a156",
+  "portal": "Flex-HRMIS_251226a156"
  },
  "guides": [
   {
@@ -3542,6 +3542,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a156",
+   "date": "2026-12-29",
+   "title": "أزرار التبويبات الفرعية سطرين على الأكتر",
+   "items": [
+    "أزرار طلبات الإدارة (طلب جديد / جدول المناوبات / طلباتي للإدارة) بقت أصغر وعرضها بيتظبط على طول الكلام، فمبتزيدش عن سطرين."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a155",
    "date": "2026-12-29",

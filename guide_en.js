@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a155",
+ "version": "Flex-HRMIS_251226a156",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a156": {
+   "title": "Sub-tab buttons use two lines at most",
+   "items": [
+    "The management-request buttons (New request / Roster / My management requests) are smaller and size to their text, so they never take more than two lines."
+   ]
+  },
   "Flex-HRMIS_251226a155": {
    "title": "Faster, lighter work-schedule page",
    "items": [
