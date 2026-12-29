@@ -318,6 +318,13 @@ th{color:var(--muted);font-weight:600;font-size:13px}
 .lkx{border-inline-start:4px solid var(--lkc,#2563EB)}.lkh{margin:0 0 10px;font-size:16px;color:var(--brand)}
 .lkl{display:flex;flex-direction:column;gap:8px}.lk{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card,#fff);color:var(--ink);text-decoration:none}
 .lk:hover{border-color:var(--lkc,#2563EB);box-shadow:0 2px 10px rgba(30,64,120,.12)}.lkt{font-weight:700;color:var(--brand)}.lkd{font-size:13px;color:var(--muted)}.lkh2{font-size:12px;color:var(--lkc,#2563EB);font-weight:700;word-break:break-all}
+.pd-gbd{min-width:20px;height:20px;border-radius:10px;background:#dc2626;color:#fff!important;font-size:12px;line-height:20px;text-align:center;padding:0 6px;font-weight:700;margin-inline-end:6px}
+.pd-mgr,.pd-mgr:hover:not(:disabled),.pd-mgr:active:not(:disabled){all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:12px 14px;border-radius:14px;cursor:pointer;background:#FEF2F2!important;border:1px solid #FCA5A5!important;color:#7F1D1D!important}
+.pd-mgr:focus-visible{outline:2px solid #dc2626;outline-offset:2px}
+.pd-mgr-n{flex:none;min-width:38px;height:38px;border-radius:19px;background:#dc2626;color:#fff;font-weight:800;font-size:18px;line-height:38px;text-align:center;padding:0 8px}
+.pd-mgr-t{flex:1;display:flex;flex-direction:column;gap:2px}.pd-mgr-t b{font-size:15px;color:#7F1D1D}.pd-mgr-t small{font-size:12px;color:#991B1B}.pd-mgr-go{font-size:26px;line-height:1;color:#991B1B}
+html[data-theme="dark"] .pd-mgr,html[data-theme="dark"] .pd-mgr:hover:not(:disabled),html[data-theme="dark"] .pd-mgr:active:not(:disabled){background:#3B1517!important;border-color:#B91C1C!important;color:#FECACA!important}
+html[data-theme="dark"] .pd-mgr-t b{color:#FECACA}html[data-theme="dark"] .pd-mgr-t small{color:#FCA5A5}html[data-theme="dark"] .pd-mgr-go{color:#FCA5A5}
 .pd-special{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.pd-sp-bio .pd-spi{width:auto;min-width:42px;padding:0 14px;gap:10px;border-radius:16px}
 .pd-sp{position:relative;overflow:hidden;border:1px solid rgba(15,23,42,.06);border-radius:16px;padding:12px 10px;color:var(--fg,#334155);display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;box-shadow:0 3px 10px rgba(15,23,42,.07);transition:transform .2s,box-shadow .2s}
 .pd-sp:hover,.pd-sp:active{transform:translateY(-4px) scale(1.02);box-shadow:0 14px 28px rgba(15,23,42,.3)}
@@ -1323,7 +1330,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     <!-- DASHBOARD (home page) -->
     <div id="pdCrumb" class="pd-crumb hidden"></div>
     <div data-pane="dash" class="hidden"><div class="card pd-hellocard" id="pdHelloBox"></div>
-      <div id="pdFav" class="hidden"></div><div id="pdFoldBar" class="pd-foldbar hidden"></div><div id="pdDay" class="hidden"></div><div id="pdCal" class="hidden"></div><div id="dashPunch"></div><p class="pd-startip" id="pdStarTip"><span class="st" aria-hidden="true">★</span> <span class="bi"><span class="a">دوس على النجمة جنب أي صفحة عشان تضيفها للمفضلة</span><span class="e">Tap the star next to any page to add it to Favorites</span></span></p><div class="pd-grid" id="pdGrid"></div>
+      <div id="pdMgr" class="hidden"></div><div id="pdFav" class="hidden"></div><div id="pdFoldBar" class="pd-foldbar hidden"></div><div id="pdDay" class="hidden"></div><div id="pdCal" class="hidden"></div><div id="dashPunch"></div><p class="pd-startip" id="pdStarTip"><span class="st" aria-hidden="true">★</span> <span class="bi"><span class="a">دوس على النجمة جنب أي صفحة عشان تضيفها للمفضلة</span><span class="e">Tap the star next to any page to add it to Favorites</span></span></p><div class="pd-grid" id="pdGrid"></div>
         <div id="pdSpecial" class="pd-special"></div></div>
 
     <!-- HOME (my profile) -->
@@ -1491,27 +1498,27 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
           <label for="coverSel"><span class="bi"><span class="a">القائم بالعمل بدلك</span><span class="e">Colleague covering for you</span></span> <span class="small" id="coverReq"></span></label>
           <select id="coverSel"></select>
           <p class="small" id="coverHint"></p>
-          <div id="dlLvBox" class="hidden">
-            <label><span class="bi"><span class="a">تفويض الصلاحيات أثناء الإجازة</span><span class="e">Delegate your approvals during the leave</span></span></label>
-            <div class="deleg-types">
-              <label><input type="radio" name="dlLvOn" value="0"> <span class="bi"><span class="a">عدم تفويض</span><span class="e">No delegation</span></span></label>
-              <label><input type="radio" name="dlLvOn" value="1"> <span class="bi"><span class="a">تفويض الصلاحيات</span><span class="e">Delegate approvals</span></span></label>
-            </div>
-            <div id="dlLvFields" class="hidden">
-              <div class="small" id="dlLvWho"></div>
-              <select id="dlLvTo" class="hidden"></select>
-              <div class="row2">
-                <div><label for="dlLvFrom"><span class="bi"><span class="a">من</span><span class="e">From</span></span></label><input type="date" id="dlLvFrom"></div>
-                <div><label for="dlLvUntil"><span class="bi"><span class="a">إلى</span><span class="e">To</span></span></label><input type="date" id="dlLvUntil"></div>
-              </div>
-              <label><span class="bi"><span class="a">نطاق الموافقات</span><span class="e">Approvals covered</span></span></label>
-              <div class="deleg-types" id="dlLvTypes"></div>
-              <p class="small"><span class="bi"><span class="a">التفويض بيشتغل لما الإجازة تتوافق عليها نهائياً.</span><span class="e">The delegation starts once the leave is finally approved.</span></span></p>
-            </div>
-          </div>
         </div>
         <label for="reason" id="reasonLbl"><span class="bi"><span class="a">السبب</span><span class="e">Reason</span></span></label>
         <textarea id="reason" placeholder="اكتب السبب باختصار | Write the reason briefly"></textarea>
+        <div id="dlLvBox" class="hidden">
+          <label><span class="bi"><span class="a">تفويض الصلاحيات أثناء الإجازة</span><span class="e">Delegate your approvals during the leave</span></span></label>
+          <div class="deleg-types">
+            <label><input type="radio" name="dlLvOn" value="0"> <span class="bi"><span class="a">عدم تفويض</span><span class="e">No delegation</span></span></label>
+            <label><input type="radio" name="dlLvOn" value="1"> <span class="bi"><span class="a">تفويض الصلاحيات</span><span class="e">Delegate approvals</span></span></label>
+          </div>
+          <div id="dlLvFields" class="hidden">
+            <div class="small" id="dlLvWho"></div>
+            <select id="dlLvTo" class="hidden"></select>
+            <div class="row2">
+              <div><label for="dlLvFrom"><span class="bi"><span class="a">من</span><span class="e">From</span></span></label><input type="date" id="dlLvFrom"></div>
+              <div><label for="dlLvUntil"><span class="bi"><span class="a">إلى</span><span class="e">To</span></span></label><input type="date" id="dlLvUntil"></div>
+            </div>
+            <label><span class="bi"><span class="a">نطاق الموافقات</span><span class="e">Approvals covered</span></span></label>
+            <div class="deleg-types" id="dlLvTypes"></div>
+            <p class="small"><span class="bi"><span class="a">التفويض بيشتغل لما الإجازة تتوافق عليها نهائياً.</span><span class="e">The delegation starts once the leave is finally approved.</span></span></p>
+          </div>
+        </div>
         <button class="btn-block" id="submitBtn"><span class="bi"><span class="a">إرسال الطلب</span><span class="e">Submit request</span></span></button>
         <div id="submitMsg"></div>
       </div>
@@ -3664,11 +3671,11 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
 
   /* ----- monthly work schedules (managers) ----- */
   var RS = { d: null, grid: {}, sel: {}, busy: false };
-  var RS_PAL = ['#DBEAFE', '#EDE9FE', '#FEF3C7', '#FCE7F3', '#E0F2FE', '#FFEDD5', '#ECFCCB', '#F3E8FF'];
+  var RS_PAL = ['#93C5FD', '#C4B5FD', '#FCD34D', '#F9A8D4', '#67E8F9', '#FDBA74', '#D9F99D', '#D8B4FE'];
   var MONTHS_AR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
   var MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   function rsPerName(k) { var m = +k.slice(5, 7) - 1; return L(MONTHS_AR[m], MONTHS_EN[m]) + ' ' + k.slice(0, 4); }
-  function rsColor(v) { if (!v) return ''; if (v === 'OFF') return ATT_FILL.rest; var i = ((RS.d && RS.d.shifts && RS.d.shifts.length ? RS.d.shifts : state.shifts) || []).map(function (s) { return s.code; }).indexOf(v); return RS_PAL[(i < 0 ? 0 : i) % RS_PAL.length]; }
+  function rsColor(v) { if (!v) return ''; if (v === 'OFF') return '#86EFAC'; var i = ((RS.d && RS.d.shifts && RS.d.shifts.length ? RS.d.shifts : state.shifts) || []).map(function (s) { return s.code; }).indexOf(v); return RS_PAL[(i < 0 ? 0 : i) % RS_PAL.length]; }
   function rsLabel(v) { return v === 'OFF' ? L('راحة', 'Off') : v; }
   function loadRoster(period) {
     $('rosBox').innerHTML = loadingHtml();
@@ -5442,14 +5449,14 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
   function coverRefresh(k) {
     var box = $('coverBox'), f = $('lvFrom').value, t = $('lvTo').value || f;
     if (cvTimer) clearTimeout(cvTimer);
-    if (k !== 'Leave' || !f || !t || t < f || !state.token) { box.classList.add('hidden'); state.cover = null; return; }
+    if (k !== 'Leave' || !f || !t || t < f || !state.token) { box.classList.add('hidden'); $('dlLvBox').classList.add('hidden'); state.cover = null; return; }
     var my = ++cvSeq;
     if (!state.cover) { box.classList.remove('hidden'); $('coverHint').textContent = L('جاري تحميل الزملاء...', 'Loading colleagues...'); }
     cvTimer = setTimeout(function () {
       api('coverList', { request: { from: f, to: t } }).then(function (j) {
         if (my !== cvSeq) return;
         j.f = f; j.t = t; state.cover = j; renderCover();
-      }).catch(function () { box.classList.add('hidden'); state.cover = null; });
+      }).catch(function () { box.classList.add('hidden'); $('dlLvBox').classList.add('hidden'); state.cover = null; });
     }, 350);
   }
   function cvOpt(p) { return '<option value="' + esc(p.EmpCode) + '"' + (p.Busy ? ' disabled' : '') + '>' + esc(pair(p.NameAr, p.NameEn) + ' · ' + p.EmpCode + (p.Position ? ' · ' + p.Position : '') + (p.Busy ? L(' (عنده إجازة)', ' (on leave)') : '')) + '</option>'; }
@@ -5693,7 +5700,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       }
       msg($('submitMsg'), 'تم إرسال الطلب. تقدر تتابع حالته في "طلباتي". | Request sent. Follow its status in "My requests".', 'ok');
       $('reason').value = ''; renderSickList();
-      if (type === 'Leave') { $('coverSel').value = ''; dlLvReset(); $('dlLvTo').value = ''; $('lvFrom').value = ''; $('lvTo').value = ''; state.cover = null; $('coverBox').classList.add('hidden'); applyRules(); }
+      if (type === 'Leave') { $('coverSel').value = ''; dlLvReset(); $('dlLvTo').value = ''; $('lvFrom').value = ''; $('lvTo').value = ''; state.cover = null; $('coverBox').classList.add('hidden'); $('dlLvBox').classList.add('hidden'); applyRules(); }
       if (wasMp) { var keep = $('submitMsg').innerHTML; loadMissingDays(); $('submitMsg').innerHTML = keep; }
       loadMe();
     }).catch(function (e) {
@@ -7006,6 +7013,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     lzAll();
     try { if (GR.cur) { $('greetBody').textContent = (LANG === 'en' && GR.cur.BodyEn) ? GR.cur.BodyEn : GR.cur.Body; $('greetTitle').textContent = pickBi(GR.cur.Title) || (GR.cur.Kind === 'Birthday' ? L('عيد ميلاد سعيد', 'Happy birthday') : ''); } } catch (e) {}
     renderBioLogin();
+    try { if (state.cover) renderCover(); } catch (e) {}
     if (state.profile) renderBio();
     var vl = $('verLine'); if (vl && state.profile) vl.innerHTML = esc(L('نسخة الخدمة: ', 'Service version: ')) + '<bdi dir="ltr">' + esc(state.backendV || L('قديمة (انشر Code.gs الجديد)', 'old (deploy the new Code.gs)')) + '</bdi>' + partsWarn();
     ['loginMsg', 'settingsMsg', 'submitMsg', 'teamMsg', 'bioMsg'].forEach(function (id) { $(id).innerHTML = ''; });
@@ -7286,14 +7294,33 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')wxPickClose(
   }
   function pdItem(t) { var b = pdTabBtn(t); if (!b) return ''; var ic = b.querySelector('.ti'), lb = b.querySelector('.bi'), bd = b.querySelector('.tbadge:not(.hidden)');
     return '<button type="button" class="pd-it" data-pdgo="' + t + '">' + (ic ? ic.outerHTML : '') + (lb ? lb.outerHTML : esc(t)) + (bd ? '<span class="pd-bd">' + esc(bd.textContent) + '</span>' : '') + '</button>'; }
+  /* red counter on a group title (sum of the items' counters) and the managers' "waiting for your approval" card */
+  function pdGroupBd(g) {
+    var n = 0; g.tabs.forEach(function (t) {
+      if (!pdVisible(t)) return; var c = 0;
+      if (t === 'rqteam' || t === 'rqhr') c = rqCount(t); else { var b = pdTabBtn(t), bd = b && b.querySelector('.tbadge:not(.hidden)'); c = bd ? (parseInt(bd.textContent, 10) || 0) : 0; }
+      n += c;
+    });
+    return n > 0 ? '<span class="pd-gbd" aria-label="' + n + '">' + n + '</span>' : '';
+  }
+  function pdMgrCard() {
+    var box = $('pdMgr'); if (!box) return;
+    var m = state.manager || {}, a = m.pending || 0, h = m.hrPending || 0, n = a + h;
+    var show = n > 0 && (pdVisible('rqteam') || pdVisible('rqhr'));
+    box.classList.toggle('hidden', !show); if (!show) { box.innerHTML = ''; return; }
+    var go = a > 0 && pdVisible('rqteam') ? 'rqteam' : 'rqhr';
+    box.innerHTML = '<button type="button" class="pd-mgr" data-pdgo="' + go + '"><span class="pd-mgr-n">' + n + '</span><span class="pd-mgr-t"><b>' + bi('طلبات مستنية موافقتك', 'Requests waiting for your approval') + '</b><small>' +
+      bi((a ? 'فريقي: ' + a : '') + (a && h ? ' · ' : '') + (h ? 'موافقات HR: ' + h : ''), (a ? 'My team: ' + a : '') + (a && h ? ' · ' : '') + (h ? 'HR approvals: ' + h : '')) + '</small></span><span class="pd-mgr-go" aria-hidden="true">' + (LANG === 'en' ? '\u203A' : '\u2039') + '</span></button>';
+  }
   function pdRender() {
     var pane = document.querySelector('[data-pane="dash"]'); if (!pane || pane.classList.contains('hidden')) return;
     var hello = $('pdHelloBox'); if (hello) hello.innerHTML = pdHello();
+    try { pdMgrCard(); } catch (e1) {}
     var open = pdOpenList(), grid = '';
     PD_GROUPS.forEach(function (g) {
       if (g.sp) return;
       var items = g.tabs.filter(pdVisible); if (!items.length) return; var op = open.indexOf(g.id) >= 0;
-      grid += '<section class="pd-card' + (op ? ' open' : '') + '"><h3><button type="button" class="pd-tg" data-pdtg="' + g.id + '" aria-expanded="' + (op ? 'true' : 'false') + '">' + pdGic(g) + '<span class="pd-tt">' + bi(g.ar, g.en) + '</span><span class="pd-pm" aria-hidden="true"></span></button></h3>' +
+      grid += '<section class="pd-card' + (op ? ' open' : '') + '"><h3><button type="button" class="pd-tg" data-pdtg="' + g.id + '" aria-expanded="' + (op ? 'true' : 'false') + '">' + pdGic(g) + '<span class="pd-tt">' + bi(g.ar, g.en) + '</span>' + pdGroupBd(g) + '<span class="pd-pm" aria-hidden="true"></span></button></h3>' +
         '<div class="pd-items"' + (op ? '' : ' hidden') + '>' + items.map(pdItem).join('') + '</div></section>';
     });
     var gb = $('pdGrid'); if (gb) gb.innerHTML = grid;
@@ -7339,7 +7366,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')wxPickClose(
     var bioToggle = ev.target.closest && ev.target.closest('[data-biotg]');
     if (bioToggle) { var bioOpen = bioToggle.getAttribute('aria-expanded') !== 'true', bioBody = $('bioContent'), bioCard = $('bioCard'); if (bioBody) bioBody.hidden = !bioOpen; if (bioCard) bioCard.classList.toggle('open', bioOpen); bioToggle.setAttribute('aria-expanded', bioOpen ? 'true' : 'false'); return; }
     var t = ev.target.closest && ev.target.closest('[data-pdtg]');
-    if (t) { var id = t.getAttribute('data-pdtg'), a = pdOpenList(), k = a.indexOf(id), op = k < 0; if (op) a.push(id); else a.splice(k, 1); try { localStorage.setItem(PD_OPEN_KEY, JSON.stringify(a)); } catch (e) {}
+    if (t) { var id = t.getAttribute('data-pdtg'), a = pdOpenList(), k = a.indexOf(id), op = k < 0; if (op) { a = [id]; document.querySelectorAll('.pd-card.open').forEach(function (oc) { oc.classList.remove('open'); var oi = oc.querySelector('.pd-items'); if (oi) oi.hidden = true; var ob = oc.querySelector('.pd-tg'); if (ob) ob.setAttribute('aria-expanded', 'false'); }); } else a.splice(k, 1); try { localStorage.setItem(PD_OPEN_KEY, JSON.stringify(a)); } catch (e) {}
       var card = t.closest('.pd-card'); if (card) { card.classList.toggle('open', op); var it = card.querySelector('.pd-items'); if (it) it.hidden = !op; } t.setAttribute('aria-expanded', op ? 'true' : 'false'); return; }
     var np = ev.target.closest && ev.target.closest('#pdNavPunch [data-mp]'); if (np) { closeMenu(); selectTab('dash'); setTimeout(function () { var c = $('mpCard'); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 60); }
   });

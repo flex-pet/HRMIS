@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a142",
+ "version": "Flex-HRMIS_251226a145",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,27 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a145": {
+   "title": "Portal home: approval requests and group counters",
+   "items": [
+    "For managers: a red card at the top of the home page, Requests waiting for your approval, with the count; one tap opens My team or HR approvals.",
+    "A red counter on the title of any group that has something new.",
+    "Opening a group closes the previous one, so the home page stays tidy."
+   ]
+  },
+  "Flex-HRMIS_251226a144": {
+   "title": "Reason before delegation in the leave request",
+   "items": [
+    "In the portal leave request, the Reason field now comes before the delegation of approvals.",
+    "The (optional)/(required) tag next to the covering colleague now follows the screen language."
+   ]
+  },
+  "Flex-HRMIS_251226a143": {
+   "title": "Brighter, more distinct shift colours",
+   "items": [
+    "Shift colours in the portal roster are now brighter and easier to tell apart (blue, violet, yellow, pink, and green for days off), with text still readable in light and dark mode."
+   ]
+  },
   "Flex-HRMIS_251226a142": {
    "title": "Logo in the loading box",
    "items": [
