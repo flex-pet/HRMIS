@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a113",
+ "version": "Flex-HRMIS_251226a115",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,22 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a115": {
+   "title": "Unified system identity",
+   "items": [
+    "Unified colours across the app and the portal (brand blue for primary buttons, and green, yellow, red and blue for messages and statuses) that switch automatically between light and dark mode.",
+    "The Cairo font for Arabic and English together, with fixed font sizes and corner radii on all screens.",
+    "One look for primary and secondary buttons, fields, filters, messages, tables and cards, and a clear blue ring appears when you select any field.",
+    "The dark mode of the portal now uses the same colours as the app, and the service links and emergency numbers are clearer.",
+    "Added the guide article \"System identity: colours, font and buttons\"."
+   ]
+  },
+  "Flex-HRMIS_251226a114": {
+   "title": "Alert colours in dark mode",
+   "items": [
+    "Alert boxes (yellow, red, green and blue) now use dark, readable colours in dark mode instead of the light background, on all screens."
+   ]
+  },
   "Flex-HRMIS_251226a113": {
    "title": "Attendance message",
    "items": [
@@ -1785,6 +1801,57 @@ window.FLEX_GUIDE_EN={
    ],
    "where": ""
   },
+  "design": {
+   "title": "System identity: colours, font and buttons",
+   "tags": "identity colours font Cairo buttons messages alerts dark light mode unified design spacing radius filters",
+   "blocks": [
+    [
+     "p",
+     "All screens of the app and the portal now follow the same visual identity: the same colours, font, buttons, messages and tables, in both light and dark mode."
+    ],
+    [
+     "kv",
+     [
+      [
+       "Dark blue",
+       "The brand colour: headings, primary buttons (Save, Apply, Send) and the selected tab."
+      ],
+      [
+       "Green",
+       "The action succeeded, a healthy state, or approved."
+      ],
+      [
+       "Yellow",
+       "A warning, something to look at before you continue."
+      ],
+      [
+       "Red",
+       "An error, a critical state, or deleting."
+      ],
+      [
+       "Light blue",
+       "Information for clarity only."
+      ]
+     ]
+    ],
+    [
+     "list",
+     [
+      "Buttons: the primary button is dark blue with white text, the secondary button (Cancel, Clear, Open) is light grey with a border, and the delete button is red.",
+      "Font: the Cairo font for Arabic and English together on every screen, with fixed sizes for headings, text and details.",
+      "Messages: the same shape in green, yellow, red and blue, with matching background, text and border colours.",
+      "Fields and filters: the same border and corner radius, and a clear blue ring appears when you click a field.",
+      "Dark and light mode: the same colours in shades that suit each mode, switched with the moon and sun button on top.",
+      "Portal and app: the same identity, so employees and HR see the same look."
+     ]
+    ],
+    [
+     "note",
+     "The font loads from the app files themselves, so it works without internet."
+    ]
+   ],
+   "where": ""
+  },
   "search": {
    "title": "Global search (Ctrl+K)",
    "tags": "global search keyboard shortcut employee screen candidate requisition search box",
@@ -3244,7 +3311,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Performance & Development › Training"
+   "where": "Menu › Performance & Development › التدريب"
   },
   "alerts": {
    "title": "Alerts and deadlines",
@@ -3287,7 +3354,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Reports & Alerts › My tasks"
+   "where": "Menu › Reports & Alerts › مهامي"
   },
   "wfrep": {
    "title": "Workforce reports",
@@ -3364,7 +3431,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Employees › HR Approvals"
+   "where": "Menu › Employees › موافقات HR"
   },
   "hrrep": {
    "title": "Portal reports",
@@ -3432,7 +3499,7 @@ window.FLEX_GUIDE_EN={
      "The direct push is for the admin only."
     ]
    ],
-   "where": "Menu › System & Data › Push Portal Data"
+   "where": "Menu › System & Data › رفع بيانات البوابة"
   },
   "hrros": {
    "title": "Monthly work schedules",
@@ -3479,7 +3546,7 @@ window.FLEX_GUIDE_EN={
      "You can edit, copy and delete."
     ]
    ],
-   "where": "Menu › Performance & Development › Surveys & Quizzes"
+   "where": "Menu › Performance & Development › الاستبيانات والاختبارات"
   },
   "hrgr": {
    "title": "Greetings and occasions",
@@ -3511,7 +3578,7 @@ window.FLEX_GUIDE_EN={
      "A message can be in Arabic with an English version if the employee's portal is in English."
     ]
    ],
-   "where": "Menu › Employees › Greetings & Occasions"
+   "where": "Menu › Employees › التهاني والمناسبات"
   },
   "hras": {
    "title": "Assets",
@@ -3543,7 +3610,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Employees › Custody & Assets"
+   "where": "Menu › Employees › العهد والأصول"
   },
   "hrloan": {
    "title": "Loans",
@@ -3563,7 +3630,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Payroll › Loans"
+   "where": "Menu › Payroll › السلف"
   },
   "hrgarn": {
    "title": "Judicial deductions and debts",
@@ -3607,7 +3674,7 @@ window.FLEX_GUIDE_EN={
      "The maximum limits are saved with \"Save limits\" and applied to the records."
     ]
    ],
-   "where": "Menu › Payroll › Alimony & debts"
+   "where": "Menu › Payroll › النفقة والديون"
   },
   "hrohs": {
    "title": "Disciplinary actions (OHS)",
@@ -3666,7 +3733,7 @@ window.FLEX_GUIDE_EN={
      "The published description appears to the employee in \"My profile → Job description\" in the portal."
     ]
    ],
-   "where": "Menu › Employees › Job descriptions"
+   "where": "Menu › Employees › التوصيف الوظيفي"
   },
   "hrkpp": {
    "title": "KPI proposals",
@@ -3775,7 +3842,7 @@ window.FLEX_GUIDE_EN={
      "If a warning says some grades are not linked to a group, open \"Settings\" and link them. The performance workbook is no longer used: nothing here reads or loads it. Managers rate their team's competencies from the portal, and training is on the \"Training\" screen."
     ]
    ],
-   "where": "Menu › Performance & Development › Performance"
+   "where": "Menu › Performance & Development › الأداء"
   },
   "pset": {
    "title": "Portal settings",
@@ -3811,7 +3878,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › System & Data › Portal Setup & Settings"
+   "where": "Menu › System & Data › إعدادات البوابة"
   },
   "mphone": {
    "title": "Mobile clock-in",
