@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a153",
+ "version": "Flex-HRMIS_251226a154",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a154": {
+   "title": "Yellow loading line starts and ends at the corner",
+   "items": [
+    "The yellow line around the icon now starts and ends exactly at a corner instead of the middle of a side, on the page and the portal."
+   ]
+  },
   "Flex-HRMIS_251226a153": {
    "title": "Expand all and Collapse all work again",
    "items": [
