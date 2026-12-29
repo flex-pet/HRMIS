@@ -501,7 +501,7 @@ label .bi .e{color:var(--muted)}
 .rsgrid thead th.wk{background:var(--warnBg,#fef9c3)}
 .rsgrid .rsn{position:sticky;inset-inline-start:0;background:var(--surface,#fff);z-index:1;text-align:start;min-width:150px;max-width:190px;white-space:normal;padding:4px 6px}
 .rsgrid thead .rsn{z-index:3;background:var(--surface2,#f1f5f9)}.rsgrid .rsn input{width:auto;margin:0}
-.rsgrid select{width:100%;min-width:48px;border:0;background:transparent;font-size:12px;padding:4px 0;text-align:center}
+.rsgrid td.rsc{min-width:52px;height:34px;font-size:12px;font-weight:600;cursor:pointer;color:#111827;-webkit-tap-highlight-color:transparent;touch-action:manipulation}.rspick{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center}.rsp-bd{position:absolute;inset:0;background:rgba(0,0,0,.45)}.rsp-sh{position:relative;width:100%;max-width:480px;background:var(--surface,#fff);color:var(--fg,#1B2430);border-radius:16px 16px 0 0;padding:14px 14px 22px;box-shadow:0 -6px 24px rgba(0,0,0,.35)}.rsp-t{font-weight:700;margin-bottom:10px;text-align:center}.rsp-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}.rsp-g button{width:auto;margin:0;padding:12px 6px;font-size:15px;font-weight:700;color:#111827;border:2px solid var(--line);border-radius:10px}.rsp-g button.on{border-color:var(--brand2,#2E75B6);outline:2px solid var(--brand2,#2E75B6)}
 .rsgrid td.rsch{outline:2px solid var(--warnBd,#ea580c);outline-offset:-2px}.rslock{color:var(--warn,#b45309)}
 .acal .d .rsv{font-size:10px;font-weight:700;background:rgba(255,255,255,.75);border-radius:4px;padding:0 4px;line-height:1.3}
 .acal .d.today{outline:2px solid var(--teal);outline-offset:-2px}
@@ -1205,7 +1205,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
 /* a129: a group title (My account, Work schedules…) keeps its look when pressed: no dark fill */
 .pd-tg,.pd-tg:hover:not(:disabled),.pd-tg:active:not(:disabled),.pd-tg:focus{background:transparent!important;color:var(--ink)!important;filter:none!important;box-shadow:none}
 .rschip,.rschip b{color:#111827!important}
-.rsgrid td[style*="background"] select{color:#111827;background:transparent}
+.rsgrid td[style*="background"]{color:#111827}
 </style>
 </head>
 <body>
@@ -3725,8 +3725,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       row.forEach(function (v, i) {
         var ch = p.mode === 'adjust' && base && v !== base[i];
         if (lock) h += '<td style="background:' + (rsColor(v) || '#fff') + '">' + esc(v ? rsLabel(v) : '—') + '</td>';
-        else h += '<td class="' + (ch ? 'rsch' : '') + '" style="background:' + (rsColor(v) || '#fff') + '"' + (ch ? ' title="' + esc(L('كان: ', 'Was: ') + rsLabel(base[i])) + '"' : '') + '><select data-c="' + esc(t.code) + '" data-i="' + i + '"><option value="">—</option>' +
-          d.shifts.map(function (s) { return '<option' + (s.code === v ? ' selected' : '') + '>' + esc(s.code) + '</option>'; }).join('') + '<option value="OFF"' + (v === 'OFF' ? ' selected' : '') + '>' + esc(L('راحة', 'Off')) + '</option></select></td>';
+        else h += '<td class="rsc' + (ch ? ' rsch' : '') + '" data-c="' + esc(t.code) + '" data-i="' + i + '" style="background:' + (rsColor(v) || '#fff') + '"' + (ch ? ' title="' + esc(L('كان: ', 'Was: ') + rsLabel(base[i])) + '"' : '') + '>' + esc(v ? rsLabel(v) : '—') + '</td>';
       });
       h += '</tr>';
     });
@@ -3742,6 +3741,35 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
         (s.Mine && s.Status === 'Pending' ? '<div class="req-acts"><button type="button" class="sec" data-rswd="' + esc(s.RosterID) + '">' + bi('سحب', 'Withdraw') + '</button></div>' : '') + '</div>';
     }).join('');
     $('rosBox').innerHTML = h;
+  }
+  /* cells are plain tiles (one shared picker) and bulk actions repaint in place: no per-cell <select> and no full re-render */
+  function rsPaintCell(td, c, i) {
+    var v = RS.grid[c][i], base = RS.d.eff[c], p = rsCur();
+    td.textContent = v ? rsLabel(v) : '—'; td.style.background = rsColor(v) || '#fff';
+    var ch = p.mode === 'adjust' && base && v !== base[i]; td.classList.toggle('rsch', !!ch);
+    if (ch) td.title = L('كان: ', 'Was: ') + rsLabel(base[i]); else td.removeAttribute('title');
+  }
+  function rsPaintAll() {
+    var box = $('rosBox'), tds = box.querySelectorAll('td.rsc'), k;
+    for (k = 0; k < tds.length; k++) rsPaintCell(tds[k], tds[k].getAttribute('data-c'), +tds[k].getAttribute('data-i'));
+    var cbs = box.querySelectorAll('.rsSel'); for (k = 0; k < cbs.length; k++) cbs[k].checked = !!RS.sel[cbs[k].value];
+    var _u = RS.d.team.filter(function (x) { return !rsLocked(x); }), _a = $('rsAll'); if (_a) _a.checked = _u.length > 0 && _u.every(function (x) { return RS.sel[x.code]; });
+  }
+  function rsClosePick() { var e = $('rsPick'); if (e) e.remove(); }
+  function rsOpenPick(td) {
+    rsClosePick();
+    var c = td.getAttribute('data-c'), i = +td.getAttribute('data-i'), cur = RS.grid[c][i], d = RS.d;
+    var opts = d.shifts.map(function (x) { return [x.code, x.code]; }).concat([['OFF', L('راحة', 'Off')], ['', L('فاضي', 'Clear')]]);
+    var el = document.createElement('div'); el.id = 'rsPick'; el.className = 'rspick';
+    el.innerHTML = '<div class="rsp-bd" data-rsp="x"></div><div class="rsp-sh"><div class="rsp-t">' + esc(td.parentNode.querySelector('b').textContent + ' · ' + d.days[i].slice(8, 10) + '/' + d.days[i].slice(5, 7)) + '</div><div class="rsp-g">' +
+      opts.map(function (o) { return '<button type="button" data-rsp="' + esc(o[0]) + '" class="' + (o[0] === cur ? 'on' : '') + '" style="background:' + (rsColor(o[0]) || '#fff') + '">' + esc(o[1]) + '</button>'; }).join('') + '</div></div>';
+    el.addEventListener('click', function (ev) {
+      var b = ev.target.closest && ev.target.closest('[data-rsp]'); if (!b) return;
+      var v = b.getAttribute('data-rsp');
+      if (b.className !== 'rsp-bd' && v !== 'x') { RS.grid[c][i] = v; rsPaintCell(td, c, i); }
+      rsClosePick();
+    });
+    document.body.appendChild(el);
   }
   function rsTargets() { var s = Object.keys(RS.sel).filter(function (c) { return RS.sel[c]; }); return s.filter(function (c) { var t = RS.d.team.filter(function (x) { return x.code === c; })[0]; return t && !rsLocked(t); }); }
   function rsSend() {
@@ -3763,15 +3791,11 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
   $('rosBox').addEventListener('change', function (ev) {
     var t = ev.target;
     if (t.id === 'rsPer') { loadRoster(t.value); return; }
-    if (t.id === 'rsAll') { RS.d.team.forEach(function (x) { if (!rsLocked(x)) RS.sel[x.code] = t.checked; }); renderRoster(); return; }
+    if (t.id === 'rsAll') { RS.d.team.forEach(function (x) { if (!rsLocked(x)) RS.sel[x.code] = t.checked; }); rsPaintAll(); return; }
     if (t.classList.contains('rsSel')) { RS.sel[t.value] = t.checked; var _u = RS.d.team.filter(function (x) { return !rsLocked(x); }), _a = $('rsAll'); if (_a) _a.checked = _u.length > 0 && _u.every(function (x) { return RS.sel[x.code]; }); return; }
-    if (t.tagName === 'SELECT' && t.getAttribute('data-c')) {
-      var c = t.getAttribute('data-c'), i = +t.getAttribute('data-i'), base = RS.d.eff[c], p = rsCur();
-      RS.grid[c][i] = t.value; var td = t.parentNode; td.style.background = rsColor(t.value) || '#fff';
-      if (p.mode === 'adjust' && base) td.classList.toggle('rsch', t.value !== base[i]);
-    }
   });
   $('rosBox').addEventListener('click', function (ev) {
+    var cell = ev.target.closest && ev.target.closest('td.rsc'); if (cell) { rsOpenPick(cell); return; }
     var b = ev.target.closest && ev.target.closest('button'); if (!b) return;
     var a = b.getAttribute('data-rs'), d = RS.d;
     if (b.hasAttribute('data-rswd')) {
@@ -3785,10 +3809,10 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     if (a === 'apply') {
       var v = $('rsTShift').value, wds = Array.prototype.slice.call(document.querySelectorAll('.rsWd:checked')).map(function (x) { return +x.value; });
       tg.forEach(function (c) { d.days.forEach(function (iso, i) { var w = new Date(iso + 'T00:00:00Z').getUTCDay(); if (!wds.length || wds.indexOf(w) >= 0) RS.grid[c][i] = v; }); });
-      renderRoster();
+      rsPaintAll();
     } else if (a === 'week') {
       tg.forEach(function (c) { var r = RS.grid[c]; if (r.slice(0, 7).some(function (x) { return !x; })) return; for (var i = 7; i < r.length; i++) r[i] = r[i % 7]; });
-      renderRoster();
+      rsPaintAll();
     } else if (a === 'copy') {
       var prev = d.periods[0].key === d.period ? null : d.periods[d.periods.map(function (x) { return x.key; }).indexOf(d.period) - 1];
       if (!prev) return;
@@ -3800,7 +3824,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
           d.days.forEach(function (iso, i) { var back = new Date(new Date(iso + 'T00:00:00Z').getTime() - 28 * 864e5).toISOString().slice(0, 10); if (byIso[back]) RS.grid[c][i] = byIso[back]; });
           n++;
         });
-        renderRoster(); msg($('rsMsg'), n ? 'اتنسخ جدول ' + n + ' موظف بنفس أيام الأسبوع | Copied ' + n + ' schedules by weekday' : 'مفيش جدول معتمد في الفترة اللي فاتت للموظفين دول | No approved schedule last period for these employees', n ? 'ok' : 'err');
+        rsPaintAll(); msg($('rsMsg'), n ? 'اتنسخ جدول ' + n + ' موظف بنفس أيام الأسبوع | Copied ' + n + ' schedules by weekday' : 'مفيش جدول معتمد في الفترة اللي فاتت للموظفين دول | No approved schedule last period for these employees', n ? 'ok' : 'err');
       }).catch(function (e) { if (!handleError(e)) msg($('rsMsg'), e.message, 'err'); });
     }
   });

@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a154",
+ "version": "Flex-HRMIS_251226a155",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a155": {
+   "title": "Faster, lighter work-schedule page",
+   "items": [
+    "The managers shift-planning page no longer freezes: each cell is a tile that opens one picker from the bottom (A / B / C / Off / Clear).",
+    "Ticking employees, Apply, Repeat first week and Copy previous period now update instantly without redrawing the grid or jumping back to the top."
+   ]
+  },
   "Flex-HRMIS_251226a154": {
    "title": "Yellow loading line starts and ends at the corner",
    "items": [
