@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a156",
+ "version": "Flex-HRMIS_251226a157",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a157": {
+   "title": "Work schedules in HR approvals",
+   "items": [
+    "Work schedules sent by managers now appear in HR approvals in the portal, with a summary (period, request type, number of employees) and a View the schedule button before you approve or reject."
+   ]
+  },
   "Flex-HRMIS_251226a156": {
    "title": "Sub-tab buttons use two lines at most",
    "items": [

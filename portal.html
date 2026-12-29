@@ -4579,7 +4579,11 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
   function hrCard(r) {
     if (r.Source === 'KpiProp') return kpiHrCard(r);
     var st = stageOf(r), body = '', d = r.Data;
-    if (r.Source === 'MgrRequests' && d) {
+    if (r.Source === 'Roster' && r.Roster) {
+      var ro = r.Roster; body = '<div class="meta">' + esc(rsPerName(String(ro.Period || '').slice(0, 7)) + ' · ' + (ro.Kind === 'Plan' ? L('جدول شهري', 'Monthly schedule') : L('تعديل على جدول معتمد', 'Change to an approved schedule')) + ' · ' + ro.Count + ' ' + L('موظف', 'employees')) + '</div>' +
+        (ro.Note ? '<div class="meta">' + esc(L('ملاحظة المدير', 'Manager note') + ': ' + ro.Note) + '</div>' : '') +
+        '<div class="row2" style="margin-top:6px"><button type="button" class="sec" data-rsview="' + esc(r.ReqID) + '">' + bi('عرض الجدول', 'View the schedule') + '</button></div><div class="rsvw" data-rsvw="' + esc(r.ReqID) + '"></div>';
+    } else if (r.Source === 'MgrRequests' && d) {
       if (d.Kind === 'Hiring') body = '<div class="meta">' + esc(L('الوظيفة', 'Position') + ': ' + d.Position + (d.PositionCode ? '' : ' (' + L('وظيفة جديدة', 'new position') + ')') + ' × ' + d.RequiredHC + ' · ' + pair((HIRE_REASON[d.Reason] || [d.Reason])[0], (HIRE_REASON[d.Reason] || [0, d.Reason])[1])) + '</div>' +
         (d.Section || d.Unit ? '<div class="meta">' + esc([d.Section, d.Unit].filter(Boolean).join(' / ')) + '</div>' : '');
       else body = '<div class="meta">' + esc(d.WorkDate + ' · ' + d.FromTime + ' → ' + d.ToTime + ' (' + d.Hours + ' ' + L('ساعة', 'h') + ')') + '</div>' +
@@ -4590,7 +4594,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
              '<div class="meta">' + esc(L('السبب', 'Reason')) + ': ' + esc(reasonText(r.Reason)) + '</div>';
     }
     if (r.ManagerNote) body += '<div class="meta">' + esc(L('ملاحظة المدير', 'Manager note')) + ': ' + esc(r.ManagerNote) + '</div>';
-    if (r.Source !== 'MgrRequests') body += attHtml(r);
+    if (r.Source !== 'MgrRequests' && r.Source !== 'Roster') body += attHtml(r);
     if (r.WithdrawStatus === 'Pending' && r.Stage === 'hr') body += '<div class="wdflag">' + esc(L('الموظف طلب سحبه، منتظر موافقة المدير', 'The employee asked to withdraw it; waiting for the manager') + (r.WithdrawReason ? ': ' + r.WithdrawReason : '')) + '</div>';
     if (r.Stage === 'withdrawn' && r.WithdrawReason) body += '<div class="meta">' + esc(L('سبب السحب', 'Withdrawal reason') + ': ' + r.WithdrawReason) + '</div>';
     var key = r.Source + '|' + r.ReqID, acts = '';
@@ -4621,7 +4625,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     sel.innerHTML = '<option value="pending">' + esc(L('بانتظار قراري', 'Waiting for my decision')) + '</option><option value="done">' + esc(L('تم البت فيها (آخر 60 يوم)', 'Decided (last 60 days)')) + '</option><option value="all">' + esc(L('الكل', 'All')) + '</option>';
     sel.value = cur;
     $('hrList').innerHTML = loadingHtml();
-    api('hrInbox', { kpp: 1 }).then(function (j) { state.hrData = j; renderHr(); })
+    api('hrInbox', { kpp: 1, ros: 1 }).then(function (j) { state.hrData = j; renderHr(); })
       .catch(function (e) { if (!handleError(e)) $('hrList').innerHTML = errHtml(e); });
     var adm = state.manager && state.manager.isAdmin;
     $('impCard').classList.toggle('hidden', !adm);
@@ -5124,6 +5128,22 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
   });
 
   $('hrList').addEventListener('click', function (ev) {
+    var vb = ev.target.closest('button[data-rsview]');
+    if (vb) {
+      var vid = vb.getAttribute('data-rsview'), box = vb.parentNode.parentNode.querySelector('.rsvw');
+      if (box.innerHTML) { box.innerHTML = ''; return; }
+      box.innerHTML = loadingHtml();
+      api('rosterGet', { request: { id: vid } }).then(function (j) {
+        var R = j.roster, adj = R.Kind === 'Adjust', sh = (R.shifts || []).map(function (x) { return x.code; }), col = function (v) { return !v ? '' : v === 'OFF' ? '#86EFAC' : RS_PAL[Math.max(0, sh.indexOf(v)) % RS_PAL.length]; }, h = '<div class="rsgrid-w"><table class="rsgrid"><thead><tr><th class="rsn">' + esc(L('الموظف', 'Employee')) + '</th>' + R.days.map(function (iso) { var dt = new Date(iso + 'T00:00:00Z'), w = WEEK_S[dt.getUTCDay()]; return '<th class="' + (dt.getUTCDay() === 5 || dt.getUTCDay() === 6 ? 'wk' : '') + '"><span>' + esc(L(w[0], w[1])) + '</span>' + iso.slice(8, 10) + '/' + iso.slice(5, 7) + '</th>'; }).join('') + '</tr></thead><tbody>';
+        R.people.forEach(function (pp) {
+          var ch = adj ? ((R.Changes || {})[pp.code] || {}) : null, row = adj ? (pp.base || []).slice() : String((R.Days || {})[pp.code] || '').split('|');
+          if (adj) Object.keys(ch).forEach(function (i) { row[+i] = ch[i][1]; });
+          h += '<tr><th class="rsn"><b>' + esc(pair(pp.name, pp.nameEn)) + '</b><span class="small"> ' + esc(pp.code) + '</span></th>' + R.days.map(function (iso, i) { var v = row[i] || '', c = ch && ch[i]; return '<td class="' + (c ? 'rsch' : '') + '" style="background:' + (col(v) || '#fff') + '"' + (c ? ' title="' + esc(L('كان: ', 'Was: ') + (c[0] === 'OFF' ? L('راحة', 'Off') : c[0] || '—')) + '"' : '') + '>' + esc(v ? rsLabel(v) : '—') + '</td>'; }).join('') + '</tr>';
+        });
+        box.innerHTML = h + '</tbody></table></div>';
+      }).catch(function (e) { box.innerHTML = ''; if (!handleError(e)) alert(e.message); });
+      return;
+    }
     var btn = ev.target.closest('button[data-hdecide]');
     if (!btn) return;
     var id = btn.getAttribute('data-id'), src = btn.getAttribute('data-src'), decision = btn.getAttribute('data-hdecide');
