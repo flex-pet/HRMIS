@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a128",
+ "version": "Flex-HRMIS_251226a129",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a129": {
+   "title": "Portal: group titles no longer change colour when pressed",
+   "items": [
+    "Pressing a group title on the home page (My account, Work schedules, Management) no longer turns it dark blue. It keeps its look."
+   ]
+  },
   "Flex-HRMIS_251226a128": {
    "title": "Portal: header buttons without boxes and readable shift colours",
    "items": [

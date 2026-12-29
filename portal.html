@@ -1203,6 +1203,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand2);outline:none;
 /* a128: header buttons without boxes; shift chips and grid cells keep dark text on their pastel colours in dark mode */
 header .hdr-btns button,header .hdr-btns button.sec{border:0!important;background:transparent!important;color:#fff!important;box-shadow:none!important}
 header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visible{background:rgba(255,255,255,.14)!important;border:0!important}
+/* a129: a group title (My account, Work schedules…) keeps its look when pressed: no dark fill */
+.pd-tg,.pd-tg:hover:not(:disabled),.pd-tg:active:not(:disabled),.pd-tg:focus{background:transparent!important;color:var(--ink)!important;filter:none!important;box-shadow:none}
 .rschip,.rschip b{color:#111827!important}
 .rsgrid td[style*="background"] select{color:#111827;background:transparent}
 </style>

@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a128",
+ "version": "Flex-HRMIS_251226a129",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a128",
-  "page": "Flex-HRMIS_251226a128",
-  "portal": "Flex-HRMIS_251226a128"
+  "code": "Flex-HRMIS_251226a129",
+  "page": "Flex-HRMIS_251226a129",
+  "portal": "Flex-HRMIS_251226a129"
  },
  "guides": [
   {
@@ -3542,6 +3542,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a129",
+   "date": "2026-12-29",
+   "title": "بوابة الموظف: عناوين المجموعات من غير تغيير لون عند الضغط",
+   "items": [
+    "لما تضغط على عنوان مجموعة في الرئيسية (حسابي، الجداول، الإدارة) مبقاش بيتلون بالكحلي. شكله بيفضل زي ما هو."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a128",
    "date": "2026-12-29",
