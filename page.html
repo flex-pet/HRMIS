@@ -1257,7 +1257,7 @@ html.nav-top #side .nav-group.grp-active>.nav-group-toggle{border:1px solid rgba
 [data-theme="dark"] [style*="background:#e8f5e9;" i]{background:var(--okBg)!important}
 [data-theme="dark"] [style*="background: #e8f5e9;" i]{background:var(--okBg)!important}
 [data-theme="dark"] [style$="background:#e8f5e9" i]{background:var(--okBg)!important}
-[data-theme="dark"] .banner.ok,[data-theme="dark"] .banner.ok *{color:var(--ok)!important}
+[data-theme="dark"] .banner.ok,[data-theme="dark"] .banner.ok *{color:#C7F2D2!important}[data-theme="dark"] .banner.ok{background:rgba(46,160,67,.16)!important;border-color:#2E7D4A!important}
 [data-theme="dark"] .pill.st-ok,[data-theme="dark"] .st-ok,[data-theme="dark"] .chip.ok{background:var(--okBg)!important;color:var(--ok)!important}
 [data-theme="dark"] .pill.st-warn,[data-theme="dark"] .st-warn,[data-theme="dark"] .chip.warn{background:var(--warnBg)!important;color:var(--warn)!important}
 [data-theme="dark"] .pill.st-crit,[data-theme="dark"] .st-crit,[data-theme="dark"] .chip.crit{background:var(--critBg)!important;color:var(--crit)!important}
@@ -2491,6 +2491,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.TMEn
    Nothing here writes into the Excel files.
    ====================================================================================== */
 var TMX={tab:'board',wb:null,built:null,dev:null,health:null,rec:null,exc:{type:'',q:'',from:'',to:'',emp:''},busy:'',err:'',empCode:''};
+(function(){try{var armed=null;new MutationObserver(function(){var n=document.getElementById('tmxNote');if(!n){armed=null;return}if(armed===n)return;armed=n;setTimeout(function(){if(n.parentNode){n.style.transition='opacity .4s';n.style.opacity='0';setTimeout(function(){if(n.parentNode)n.parentNode.removeChild(n);if(TMX.note)TMX.note=''},450)}},6000)}).observe(document.documentElement,{childList:true,subtree:true})}catch(_o){}})();
 var TMX_EXC_SEV={'Missing IN':'crit','Missing OUT':'crit','Unknown Shift':'crit','Absent':'crit','Device ID Mismatch':'crit','Punch After Service End':'crit','Code Not In Employees Log':'crit','Wrong Device':'warn','Split Punches':'warn','Schedule Type To Review':'warn','No Punches In Period':'warn','Manual Entry Not Matched':'warn','Leave Row Incomplete':'warn','Leave Row Invalid':'warn','Leave Overlap':'warn','Casual Leave Too Long':'warn','Leave Over Yearly Limit':'warn','Punches On Leave Day':'warn'};
 var TMX_STATUS_C={'Complete':'ok','Corrected':'ok','Pending OUT':'warn','Split Punches':'warn','Wrong Device':'warn','Missing IN':'crit','Missing OUT':'crit','Unknown Shift':'crit'};
 var TMX_MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -2758,7 +2759,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_251226a112';
+var HRA_CODE_EXPECTED='Flex-HRMIS_251226a113';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)(\d*)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]+('000'+(m[5]||'0')).slice(-3):''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -14728,7 +14729,7 @@ function vTmx(){
   h+=tmxToolbar(false,true);
   if(TMX.busy)h+='<div class="banner info">'+esc(TMX.busy)+'</div>';
   h+='<input type="file" id="tmxDev" accept=".xlsx,.xls,.csv,.txt" style="display:none">';
-  if(TMX.note&&TMX.tab==='board')h+='<div class="banner ok">'+esc(TMX.note)+'</div>';
+  if(TMX.note&&TMX.tab==='board')h+='<div class="banner ok" id="tmxNote">'+esc(TMX.note)+'</div>';
   if(TMX.err)h+='<div class="banner crit">'+esc(TMX.err)+'</div>';
   if(TMI.msg)h+='<div class="banner '+(TMI.msgType==='ok'?'ok':TMI.msgType==='warn'?'warn':'crit')+'">'+esc(TMI.msg).replace(/\n/g,'<br>')+'</div>';
   if(!TMX.wb||!TMX.built){if(TMS&&TMS.active&&!TMX.busy)h+='<section class="card" style="margin:12px 0"><b>'+L('مفيش بيانات حضور متحمّلة في الصفحة','No attendance data is loaded in the page')+'</b><div style="margin:8px 0;font-size:13px">'+L('الحالة على السيرفر: ','Server status: ')+esc(TMS.diag||L('لسه ما اتسألش','not queried yet'))+(TMS.err?' \u00b7 '+esc(TMS.err):'')+'</div><button class="mini ebtn" data-act="tms-pull">'+L('تحديث من السيرفر','Refresh from the server')+'</button> <button class="mini" data-act="tmx-recover">'+L('استرجاع من ملف Time Management (مرة واحدة)','Restore from the Time Management file (one time)')+'</button><input type="file" id="tmxRecIn" accept=".xlsx,.xlsm" style="display:none"></section>';return h}
@@ -15327,7 +15328,7 @@ function tmxEmbed(){
   var h=tmxToolbar(true,true);
   h+='';
   if(TMX.busy)h+='<div class="banner info">'+esc(TMX.busy)+'</div>';
-  if(TMX.note&&TMX.tab==='board')h+='<div class="banner ok">'+esc(TMX.note)+'</div>';
+  if(TMX.note&&TMX.tab==='board')h+='<div class="banner ok" id="tmxNote">'+esc(TMX.note)+'</div>';
   if(TMX.err)h+='<div class="banner crit">'+esc(TMX.err)+'</div>';
   if(TMX.wb&&TMX.built)h+=tmxBoard(true);
   return h}

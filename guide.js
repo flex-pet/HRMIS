@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a112",
+ "version": "Flex-HRMIS_251226a113",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a112",
-  "page": "Flex-HRMIS_251226a112",
-  "portal": "Flex-HRMIS_251226a112"
+  "code": "Flex-HRMIS_251226a113",
+  "page": "Flex-HRMIS_251226a113",
+  "portal": "Flex-HRMIS_251226a113"
  },
  "guides": [
   {
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a113",
+   "date": "2026-12-29",
+   "title": "رسالة الحضور",
+   "items": [
+    "رسالة نجاح استيراد البصمة بقت مقروءة في الوضع الداكن، وبتختفي لوحدها بعد ثواني."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a112",
    "date": "2026-12-29",

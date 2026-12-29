@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a112",
+ "version": "Flex-HRMIS_251226a113",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a113": {
+   "title": "Attendance message",
+   "items": [
+    "The success message of the fingerprint import is now readable in dark mode and disappears by itself after a few seconds."
+   ]
+  },
   "Flex-HRMIS_251226a112": {
    "title": "Portal: calendar buttons",
    "items": [
@@ -4076,7 +4082,7 @@ window.FLEX_GUIDE_EN={
      "Permanent deletion cannot be undone."
     ]
    ],
-   "where": "Menu › System & Data › Recycle bin"
+   "where": "Menu › System & Data › سلة المحذوفات"
   },
   "p-login": {
    "title": "Signing in to the portal",
