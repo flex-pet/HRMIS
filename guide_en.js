@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a141",
+ "version": "Flex-HRMIS_251226a142",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a142": {
+   "title": "Logo in the loading box",
+   "items": [
+    "The loading box (Working…) now shows the Flex PET logo above the spinner, in light and dark mode."
+   ]
+  },
   "Flex-HRMIS_251226a141": {
    "title": "Install the HR page as an app",
    "items": [
