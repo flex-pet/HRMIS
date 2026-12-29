@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a126",
+ "version": "Flex-HRMIS_251226a127",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a126",
-  "page": "Flex-HRMIS_251226a126",
-  "portal": "Flex-HRMIS_251226a126"
+  "code": "Flex-HRMIS_251226a127",
+  "page": "Flex-HRMIS_251226a127",
+  "portal": "Flex-HRMIS_251226a127"
  },
  "guides": [
   {
@@ -3542,6 +3542,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a127",
+   "date": "2026-12-29",
+   "title": "دايرة التحميل بتلف في الوضع الفاتح",
+   "items": [
+    "حلقة «Working…» كانت بنفس اللون من كل الجوانب في الوضع الفاتح فكانت شكلها واقف. دلوقتي ليها مسار فاتح وجزء غامق بيلف."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a126",
    "date": "2026-12-29",

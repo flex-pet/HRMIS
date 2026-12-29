@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a126",
+ "version": "Flex-HRMIS_251226a127",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a127": {
+   "title": "The loading ring spins in light mode",
+   "items": [
+    "The Working… ring had one colour all around in light mode, so it looked frozen. It now has a pale track and a darker arc that spins."
+   ]
+  },
   "Flex-HRMIS_251226a126": {
    "title": "The other operational lists are on the server",
    "items": [

@@ -2926,7 +2926,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_251226a126';
+var HRA_CODE_EXPECTED='Flex-HRMIS_251226a127';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)(\d*)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]+('000'+(m[5]||'0')).slice(-3):''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -24865,9 +24865,9 @@ header.top{background-color:#081a33!important}
 </script>
 <style>
 /* any "Loading…" text glows on and off so it is easy to see */
-#busy .ld-pulse,#busyMsg.ld-pulse,#busyMsg{color:var(--accent,#0f766e)!important;font-weight:700!important;animation:none!important;opacity:1!important}#busy .ld-pulse::before{display:none!important;animation:none!important}#busy .sp{border-color:var(--accent,#b7e2dc)!important;border-top-color:var(--accent,#0f766e)!important}[data-theme="dark"] #busyMsg{color:var(--info,#92a8ec)!important}[data-theme="dark"] #busy .sp{border-color:var(--line,#284973)!important;border-top-color:var(--warn,#f59e0b)!important}
+#busy .ld-pulse,#busyMsg.ld-pulse,#busyMsg{color:var(--accent,#0f766e)!important;font-weight:700!important;animation:none!important;opacity:1!important}#busy .ld-pulse::before{display:none!important;animation:none!important}#busy .sp{border-color:#b7e2dc!important;border-top-color:var(--accent,#0f766e)!important;animation:r 1s linear infinite!important}[data-theme="dark"] #busyMsg{color:var(--info,#92a8ec)!important}[data-theme="dark"] #busy .sp{border-color:var(--line,#284973)!important;border-top-color:var(--warn,#f59e0b)!important}
 .ld-pulse{color:var(--accent,#0f766e)!important;font-weight:700!important}
-.ld-pulse::before{content:"";display:inline-block;width:13px;height:13px;margin-inline-end:8px;vertical-align:-2px;border:2px solid var(--accent,#b7e2dc);border-top-color:var(--accent,#0f766e);border-radius:50%;animation:ldSpin .8s linear infinite}
+.ld-pulse::before{content:"";display:inline-block;width:13px;height:13px;margin-inline-end:8px;vertical-align:-2px;border:2px solid #b7e2dc;border-top-color:var(--accent,#0f766e);border-radius:50%;animation:ldSpin .8s linear infinite}
 [data-theme="dark"] .ld-pulse{color:var(--info,#92a8ec)!important}
 [data-theme="dark"] .ld-pulse::before{border:2px solid var(--line,#284973);border-top-color:var(--warn,#f59e0b)}
 @keyframes ldSpin{to{transform:rotate(360deg)}}
