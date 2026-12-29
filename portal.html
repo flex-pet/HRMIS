@@ -3809,7 +3809,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       }
       if (r.comps && r.comps.length) {
         h += '<h4 style="margin:14px 0 6px">' + biText('الكفاءات | Competencies') + '</h4><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>' + biText('الكفاءة | Competency') + '</th><th>' + biText('التقييم | Rating') + '</th><th>' + biText('خطة التطوير | Development') + '</th></tr></thead><tbody>' +
-          r.comps.map(function (c) { return '<tr><td>' + esc(L(c.NameAr || c.NameEn, c.NameEn || c.NameAr)) + '</td><td>' + (c.Rating == null ? '—' : c.Rating) + (c.Gap ? ' ⚠' : '') + '</td><td>' + (c.Gap ? esc(c.DevAction || '') : '') + '</td></tr>'; }).join('') + '</tbody></table></div>';
+          r.comps.map(function (c) { return '<tr><td>' + esc(L(c.NameAr || c.NameEn, c.NameEn || c.NameAr)) + '</td><td>' + (c.Rating == null ? '—' : c.Rating) + (c.Gap ? ' ⚠' : '') + '</td><td>' + (c.Gap ? esc(c.DevAction || '') : '') + '</td></tr>'; }).join('') + (r.att ? '<tr><td>' + esc(L('الحضور والانتظام', 'Attendance')) + ' <span class="small">(' + Math.round(r.att.Pct * 100) + '%)</span></td><td>' + r.att.Rating + '</td><td></td></tr>' : '') + '</tbody></table></div>';
       }
       $('perfBox').innerHTML = h + trH;
       var sel = $('perfYear'); if (sel) sel.onchange = function () { loadPerf(Number(sel.value)); };
@@ -6280,6 +6280,11 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
       .then(function () { CMP.busy = false; cmpRender(); });
   }
   function cmpNm(o) { return LANG === 'en' ? (o.NameEn || o.NameAr || o.EmpCode || '') : (o.NameAr || o.NameEn || o.EmpCode || ''); }
+  function cmpLv(c) {
+    if (!c.Levels) return '';
+    var rows = [1, 2, 3, 4, 5].map(function (n) { var o = c.Levels[n] || {}, t = LANG === 'en' ? (o.en || o.ar) : (o.ar || o.en); return t ? '<div><b>' + n + '</b> · ' + esc(t) + '</div>' : ''; }).join('');
+    return rows ? '<details class="small" style="margin-top:4px"><summary>' + esc(L('وصف المستويات', 'Level descriptions')) + '</summary>' + rows + '</details>' : '';
+  }
   function cmpRender() {
     var b = $('cmpBody'); if (!b) return; var d = CMP.d;
     var h = '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px"><div><label>' + bi('السنة', 'Year') + '</label><input type="number" id="cmpY" min="2000" max="2100" value="' + CMP.y + '" style="width:90px"></div><button class="sec xbtn" data-cmp="go">' + bi('عرض', 'Show') + '</button></div>';
@@ -6296,7 +6301,7 @@ html[data-theme="dark"] .mpbtns button[data-mp="cancel"]{color:#E2E8F0!important
     var sc = d.scale.map(function (s) { return '<option value="' + s.rating + '">' + s.rating + ' · ' + esc(LANG === 'en' ? s.en : s.ar) + '</option>'; }).join('');
     b.innerHTML = '<button class="sec xbtn" data-cmp="back">' + bi('رجوع', 'Back') + '</button><h3 style="margin:10px 0 4px">' + esc(cmpNm(e) + ' · ' + e.EmpCode) + '</h3>' + (e.Approved ? '<p class="small">' + esc(L('التقييم معتمد ومقفول.', 'The appraisal is approved and locked.')) + '</p>' : '') +
       e.comps.map(function (c, i) { var df = LANG === 'en' ? (c.DefEn || c.DefAr) : (c.DefAr || c.DefEn);
-        return '<div class="kpp-pool" style="display:block"><div><b>' + esc(cmpNm(c)) + '</b> <span class="small">· ' + esc(c.Type) + '</span>' + (df ? '<div class="small">' + esc(df) + '</div>' : '') + '</div>' +
+        return '<div class="kpp-pool" style="display:block"><div><b>' + esc(cmpNm(c)) + '</b> <span class="small">· ' + esc(c.Type) + '</span>' + (df ? '<div class="small">' + esc(df) + '</div>' : '') + cmpLv(c) + '</div>' +
           '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><select data-cmpr="' + esc(c.CompId) + '" data-o="' + (c.Rating == null ? '' : c.Rating) + '"' + (c.Locked ? ' disabled' : '') + '><option value="">—</option>' + sc.replace('value="' + c.Rating + '"', 'value="' + c.Rating + '" selected') + '</select>' +
           '<input type="text" maxlength="200" data-cmpn="' + esc(c.CompId) + '" data-o="' + esc(c.Note) + '" value="' + esc(c.Note) + '" placeholder="' + esc(L('ملاحظة', 'Note')) + '" style="flex:1;min-width:140px"' + (c.Locked ? ' disabled' : '') + '></div></div>'; }).join('') +
       (e.Approved ? '' : '<button class="xbtn" disabled data-cmp="save" data-e="' + esc(e.EmpCode) + '">' + bi('حفظ التقييم', 'Save ratings') + '</button>');

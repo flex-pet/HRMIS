@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a108",
+ "version": "Flex-HRMIS_251226a110",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,23 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a110": {
+   "title": "Attendance is part of the competency score",
+   "items": [
+    "The competency score now includes an attendance part (20% by default, changed in Settings). The 1–5 attendance rating comes from the monthly average of absent and late days in the attendance data on the server.",
+    "The employee sees an \"Attendance\" row with the competencies in the portal, and HR sees the details in the employee result.",
+    "The score follows the latest attendance data saved on the server."
+   ]
+  },
+  "Flex-HRMIS_251226a109": {
+   "title": "Competency framework developed on the server",
+   "items": [
+    "The competency library has new types: Supervisory (for supervisors) and Functional (per department) besides Core and Leadership. Each competency has rating-level descriptions 1 to 5 and a linked training code.",
+    "Managers see the level descriptions in the portal and HR sees them in the rating screen under each competency.",
+    "The \"Load standard framework\" button in the competency library adds the new competencies (safety, quality and food safety, problem solving, discipline, supervision and technical ones per department) and completes the level descriptions without changing what you edited or existing ratings.",
+    "In Settings a \"Supervisor\" column next to each job grade sets who gets the supervisory competencies."
+   ]
+  },
   "Flex-HRMIS_251226a108": {
    "title": "Smaller page names inside menu groups",
    "items": [
