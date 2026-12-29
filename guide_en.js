@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a138",
+ "version": "Flex-HRMIS_251226a139",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a139": {
+   "title": "Portal loading screen and sign-in card",
+   "items": [
+    "When you open the portal while already signed in, a clean loading screen shows the app icon and a clear spinner in light and dark mode, instead of an empty page.",
+    "The sign-in card now fades in gently instead of popping up."
+   ]
+  },
   "Flex-HRMIS_251226a138": {
    "title": "Portal launch screen in the brand colour",
    "items": [
