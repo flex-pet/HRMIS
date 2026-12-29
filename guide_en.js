@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a129",
+ "version": "Flex-HRMIS_251226a130",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,15 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a130": {
+   "title": "Names, departments and sections in the screen language",
+   "items": [
+    "On the Arabic screen, employee and manager names show in Arabic when the Arabic name is recorded (they used to show in English, for example on the calendar card).",
+    "Department, section, unit and position show in Arabic even when combined, like Department / Section or Name (code).",
+    "In the employee portal, any name, department, section, unit or position shows in the screen language, Arabic on the Arabic screen and English on the English screen, when the translation is recorded.",
+    "Anything with no recorded translation stays as it is. Fill in the Arabic name in the employee data or from the Missing Arabic report."
+   ]
+  },
   "Flex-HRMIS_251226a129": {
    "title": "Portal: group titles no longer change colour when pressed",
    "items": [

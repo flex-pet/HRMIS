@@ -2226,6 +2226,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     }, /attach|upload|import|backup|export/i.test(action) ? 90000 : 25000).then(function (r) {
       if (forView !== null && forView !== state.viewCode) return new Promise(function () {}); return r.json().catch(function () { throw new Error('الخدمة رجّعت رد مش مفهوم، حاول تاني | The service sent an unreadable reply, try again'); }); }).then(function (j) {
       if (!j || !j.ok) throw new Error((j && j.error) || 'حصل خطأ، حاول تاني | Something went wrong, try again');
+      try { lzLearn(j, 0); lzSoon(); } catch (e) { /* the bilingual layer never blocks a reply */ }
       return j;
     });
   }
@@ -6937,6 +6938,59 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     });
   }
 
+  /* a129: bilingual values. Names, departments, sections, units and positions arrive from the service as Arabic / English pairs; wherever the
+     screen shows one of them in the other language, this layer shows it in the screen's language (whole text, or each part of "A / B", "A · B", "A (123)"). */
+  var LZ = { a2e: Object.create(null), e2a: Object.create(null), q: false };
+  var LZ_PAIRS = [['Dept', 'DeptAr'], ['Section', 'SectionAr'], ['Unit', 'UnitAr'], ['Position', 'PositionAr'], ['NameEn', 'NameAr'], ['Name', 'NameAr'], ['ne', 'n'], ['d', 'da'], ['p', 'pa'], ['nameEn', 'nameAr'], ['en', 'ar'], ['EmpNameEn', 'EmpNameAr'], ['ManagerNameEn', 'ManagerNameAr'], ['MgrNameEn', 'MgrNameAr']];
+  function lzK(t) { return String(t == null ? '' : t).replace(/\s+/g, ' ').trim().toLowerCase(); }
+  function lzPut(en, ar) {
+    en = String(en == null ? '' : en).replace(/\s+/g, ' ').trim(); ar = String(ar == null ? '' : ar).replace(/\s+/g, ' ').trim();
+    if (!en || !ar || !/[A-Za-z]{2}/.test(en) || /[\u0600-\u06FF]/.test(en) || !/[\u0600-\u06FF]/.test(ar)) return;
+    var ke = lzK(en), ka = lzK(ar);
+    if (!LZ.e2a[ke]) LZ.e2a[ke] = ar;
+    if (!LZ.a2e[ka]) LZ.a2e[ka] = en;
+  }
+  function lzLearn(o, depth) {
+    if (!o || typeof o !== 'object' || depth > 7) return;
+    if (Array.isArray(o)) { for (var i = 0; i < o.length && i < 6000; i++) lzLearn(o[i], depth + 1); return; }
+    for (var p = 0; p < LZ_PAIRS.length; p++) { var a = o[LZ_PAIRS[p][0]], b = o[LZ_PAIRS[p][1]]; if (typeof a === 'string' && typeof b === 'string') lzPut(a, b); }
+    for (var k in o) { var v = o[k]; if (v && typeof v === 'object') lzLearn(v, depth + 1); }
+  }
+  var LZ_SPLIT = /(\s[\/\u00B7|]\s|\s[-\u2013]\s|\s*[()]\s*|\u060C\s*|,\s+)/;
+  function lzText(s) {
+    var k = String(s).replace(/\s+/g, ' ').trim(); if (!k) return null;
+    var en = LANG === 'en', map = en ? LZ.a2e : LZ.e2a, need = en ? /[\u0600-\u06FF]/ : /[A-Za-z]{2}/;
+    if (!need.test(k)) return null;
+    var r = map[k.toLowerCase()];
+    if (!r && LZ_SPLIT.test(k)) {
+      var hit = 0, parts = k.split(LZ_SPLIT).map(function (x, i) { if (i % 2 || !need.test(x)) return x; var q = map[x.trim().toLowerCase()]; if (q) { hit++; return q; } return x; });
+      if (hit) r = parts.join('');
+    }
+    if (!r || r === k) return null;
+    return String(s).match(/^\s*/)[0] + r + String(s).match(/\s*$/)[0];
+  }
+  var LZ_SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, SELECT: 1, OPTION: 1, CODE: 1, PRE: 1, NOSCRIPT: 1 };
+  function lzOk(el) { for (var e = el; e && e.nodeType === 1; e = e.parentElement) { if (LZ_SKIP[e.tagName] || e.isContentEditable || (e.hasAttribute && e.hasAttribute('data-no-lz'))) return false; } return true; }
+  function lzNode(n) {
+    if (!n) return;
+    if (n.nodeType === 3) { var p = n.parentElement; if (!p || !lzOk(p)) return; var r = lzText(n.nodeValue); if (r !== null && r !== n.nodeValue) n.nodeValue = r; return; }
+    if (n.nodeType !== 1 || !lzOk(n)) return;
+    var w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT, null), c, list = [];
+    while ((c = w.nextNode())) list.push(c);
+    list.forEach(function (t) { var p = t.parentElement; if (p && lzOk(p)) { var r = lzText(t.nodeValue); if (r !== null && r !== t.nodeValue) t.nodeValue = r; } });
+  }
+  function lzAll() { try { lzNode(document.body); } catch (e) { /* ignore */ } }
+  function lzSoon() { if (LZ.q) return; LZ.q = true; setTimeout(function () { LZ.q = false; lzAll(); }, 60); }
+  (function () {
+    try {
+      var pend = [], sched = false;
+      new MutationObserver(function (recs) {
+        recs.forEach(function (r) { if (r.type === 'childList') r.addedNodes.forEach(function (n) { pend.push(n); }); else if (r.type === 'characterData') pend.push(r.target); });
+        if (!sched && pend.length) { sched = true; Promise.resolve().then(function () { sched = false; var l = pend; pend = []; l.forEach(function (n) { if (n.isConnected) lzNode(n); }); }); }
+      }).observe(document.body, { childList: true, subtree: true, characterData: true });
+    } catch (e) { /* ignore */ }
+  })();
+
   function setLang(l) {
     LANG = l === 'en' ? 'en' : 'ar';
     localSet(LS_LANG, LANG);
@@ -6945,6 +6999,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     if (window.__appManifest) window.__appManifest(LANG); else document.title = LANG === 'en' ? 'HR Portal' : 'بوابة HR';
     $('langBtn').textContent = LANG === 'en' ? 'عربي' : 'English';
     applyStatic();
+    lzAll();
     try { if (GR.cur) { $('greetBody').textContent = (LANG === 'en' && GR.cur.BodyEn) ? GR.cur.BodyEn : GR.cur.Body; $('greetTitle').textContent = pickBi(GR.cur.Title) || (GR.cur.Kind === 'Birthday' ? L('عيد ميلاد سعيد', 'Happy birthday') : ''); } } catch (e) {}
     renderBioLogin();
     if (state.profile) renderBio();
