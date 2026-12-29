@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a116",
+ "version": "Flex-HRMIS_251226a118",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,18 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a118": {
+   "title": "Reset button",
+   "items": [
+    "The \"Reset order\" button in arrange mode is now just \"Reset\"."
+   ]
+  },
+  "Flex-HRMIS_251226a117": {
+   "title": "Arrange button",
+   "items": [
+    "The \"Arrange tabs & pages\" button on the home page is now just \"Arrange\"."
+   ]
+  },
   "Flex-HRMIS_251226a116": {
    "title": "Guide display fix",
    "items": [

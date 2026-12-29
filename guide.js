@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a116",
+ "version": "Flex-HRMIS_251226a118",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a116",
-  "page": "Flex-HRMIS_251226a116",
-  "portal": "Flex-HRMIS_251226a116"
+  "code": "Flex-HRMIS_251226a118",
+  "page": "Flex-HRMIS_251226a118",
+  "portal": "Flex-HRMIS_251226a118"
  },
  "guides": [
   {
@@ -3542,6 +3542,22 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a118",
+   "date": "2026-12-29",
+   "title": "زر إعادة الضبط",
+   "items": [
+    "زر «رجوع للترتيب الأصلي» في وضع الترتيب بقى اسمه «إعادة ضبط» بس."
+   ]
+  },
+  {
+   "v": "Flex-HRMIS_251226a117",
+   "date": "2026-12-29",
+   "title": "زر الترتيب",
+   "items": [
+    "زر «ترتيب التبويبات والصفحات» في الصفحة الرئيسية بقى اسمه «ترتيب» بس."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a116",
    "date": "2026-12-29",
