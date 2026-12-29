@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a151",
+ "version": "Flex-HRMIS_251226a153",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,18 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a153": {
+   "title": "Expand all and Collapse all work again",
+   "items": [
+    "The Expand all / Collapse all button opens every group on the home page and in the side menu again. Opening a single group by hand still closes the previous one."
+   ]
+  },
+  "Flex-HRMIS_251226a152": {
+   "title": "Page loading indicator matches the portal",
+   "items": [
+    "The indicator around the loading icon on the page now has the same motion and colour as the portal: it circles for as long as loading lasts, yellow in dark mode and deep orange in light mode."
+   ]
+  },
   "Flex-HRMIS_251226a151": {
    "title": "Loading shown as an icon with a yellow frame, no box",
    "items": [
