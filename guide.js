@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a136",
+ "version": "Flex-HRMIS_251226a137",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a136",
-  "page": "Flex-HRMIS_251226a136",
-  "portal": "Flex-HRMIS_251226a136"
+  "code": "Flex-HRMIS_251226a137",
+  "page": "Flex-HRMIS_251226a137",
+  "portal": "Flex-HRMIS_251226a137"
  },
  "guides": [
   {
@@ -3542,6 +3542,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a137",
+   "date": "2026-12-29",
+   "title": "تنضيف بياض داخل حروف اللوجو",
+   "items": [
+    "اتشال البياض اللي كان ظاهر جوه الحروف المفرغة في نص اللوجو (زي P وG وY) على الخلفيات الغامقة."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a136",
    "date": "2026-12-29",

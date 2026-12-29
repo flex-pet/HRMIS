@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a136",
+ "version": "Flex-HRMIS_251226a137",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a137": {
+   "title": "Cleaned white inside logo letters",
+   "items": [
+    "Removed the white fill that showed inside the hollow letters of the logo caption (such as P, G and Y) on dark backgrounds."
+   ]
+  },
   "Flex-HRMIS_251226a136": {
    "title": "Transparent logo, no boxes",
    "items": [
