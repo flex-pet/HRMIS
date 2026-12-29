@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a110",
+ "version": "Flex-HRMIS_251226a111",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a111": {
+   "title": "Excel leftovers cleaned up",
+   "items": [
+    "Removed the import of the portal requests file and the export of decisions from the requests page, as the requests are read from the server.",
+    "When the attendance data is on the server, the app no longer asks for permission to open the attendance file linked to the device."
+   ]
+  },
   "Flex-HRMIS_251226a110": {
    "title": "Attendance is part of the competency score",
    "items": [

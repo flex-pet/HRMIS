@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a110",
+ "version": "Flex-HRMIS_251226a111",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a110",
-  "page": "Flex-HRMIS_251226a110",
-  "portal": "Flex-HRMIS_251226a110"
+  "code": "Flex-HRMIS_251226a111",
+  "page": "Flex-HRMIS_251226a111",
+  "portal": "Flex-HRMIS_251226a111"
  },
  "guides": [
   {
@@ -3489,6 +3489,15 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a111",
+   "date": "2026-12-29",
+   "title": "تنظيف بقايا ملفات Excel",
+   "items": [
+    "اتشال قسم استيراد ملف طلبات البوابة وتصدير القرارات من صفحة الطلبات، لأن الطلبات بتتقرأ من السيرفر.",
+    "لما بيانات الحضور على السيرفر، التطبيق مبقاش بيطلب إذن فتح ملف الحضور المربوط بالجهاز."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a110",
    "date": "2026-12-28",
