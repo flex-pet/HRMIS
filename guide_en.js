@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a134",
+ "version": "Flex-HRMIS_251226a135",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a135": {
+   "title": "File status buttons on the tab row",
+   "items": [
+    "The file status and refresh buttons (Workforce, Attendance, Performance, Payroll) now sit on the same row as the screen tabs: far left on the Arabic screen and far right on the English one.",
+    "The details window opens toward the screen so it is not cut off."
+   ]
+  },
   "Flex-HRMIS_251226a134": {
    "title": "Removed the Open leaves & full calendar button",
    "items": [
