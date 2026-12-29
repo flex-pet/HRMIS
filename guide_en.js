@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a115",
+ "version": "Flex-HRMIS_251226a116",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a116": {
+   "title": "Guide display fix",
+   "items": [
+    "Fixed the article title covering the first rows of tables in the guide, and fixed text being cut off in wide tables; table text now wraps instead of being clipped."
+   ]
+  },
   "Flex-HRMIS_251226a115": {
    "title": "Unified system identity",
    "items": [
