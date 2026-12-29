@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a139",
+ "version": "Flex-HRMIS_251226a141",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,18 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a141": {
+   "title": "Install the HR page as an app",
+   "items": [
+    "The HR page can now be installed as an app from Chrome with the same icon as the portal (globe on navy) and the name Flex PET-HR. If it was added before, remove the old icon and install it again from the Chrome menu (Install)."
+   ]
+  },
+  "Flex-HRMIS_251226a140": {
+   "title": "Install the portal as a phone app",
+   "items": [
+    "The portal can now be installed as an app from Chrome with its new icon (globe on navy) and the name Flex PET-HR portal in both languages. If it was added before, remove the old icon and install it again from the Chrome menu (Install)."
+   ]
+  },
   "Flex-HRMIS_251226a139": {
    "title": "Portal loading screen and sign-in card",
    "items": [
