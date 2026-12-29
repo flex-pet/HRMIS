@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a148",
+ "version": "Flex-HRMIS_251226a149",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a149": {
+   "title": "Loading icon above the box",
+   "items": [
+    "The app icon on the loading screen now sits above the loading box instead of inside it."
+   ]
+  },
   "Flex-HRMIS_251226a148": {
    "title": "Small icon in the loading box",
    "items": [

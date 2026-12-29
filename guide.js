@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a148",
+ "version": "Flex-HRMIS_251226a149",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a148",
-  "page": "Flex-HRMIS_251226a148",
-  "portal": "Flex-HRMIS_251226a148"
+  "code": "Flex-HRMIS_251226a149",
+  "page": "Flex-HRMIS_251226a149",
+  "portal": "Flex-HRMIS_251226a149"
  },
  "guides": [
   {
@@ -3542,6 +3542,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a149",
+   "date": "2026-12-29",
+   "title": "أيقونة التحميل فوق المربع",
+   "items": [
+    "أيقونة التطبيق في شاشة التحميل بقت فوق مربع التحميل من بره بدل ما تكون جواه."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a148",
    "date": "2026-12-29",
