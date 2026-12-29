@@ -1200,6 +1200,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--brand2);outline:none;
 .msg.info{background:var(--infoBg);color:var(--info);border-color:var(--infoBd)}
 .card{border-radius:var(--r-lg);box-shadow:var(--shadow)}
 .chip,.badge{border-radius:var(--r-pill);font-weight:700}
+/* a128: header buttons without boxes; shift chips and grid cells keep dark text on their pastel colours in dark mode */
+header .hdr-btns button,header .hdr-btns button.sec{border:0!important;background:transparent!important;color:#fff!important;box-shadow:none!important}
+header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visible{background:rgba(255,255,255,.14)!important;border:0!important}
+.rschip,.rschip b{color:#111827!important}
+.rsgrid td[style*="background"] select{color:#111827;background:transparent}
 </style>
 </head>
 <body>
@@ -8517,7 +8522,7 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
 <style>
 /* any "Loading…" text gets a spinning circle, same colours as the sign-in busy message */
 .ld-pulse{color:var(--accent,#0f766e)!important;font-weight:700!important}
-.ld-pulse::before{content:"";display:inline-block;width:13px;height:13px;margin-inline-end:8px;vertical-align:-2px;border:2px solid var(--accent,#b7e2dc);border-top-color:var(--accent,#0f766e);border-radius:50%;animation:rspin .8s linear infinite}
+.ld-pulse::before{content:"";display:inline-block;width:13px;height:13px;margin-inline-end:8px;vertical-align:-2px;border:2px solid #b7e2dc;border-top-color:var(--accent,#0f766e);border-radius:50%;animation:rspin .8s linear infinite}
 html[data-theme="dark"] .ld-pulse{color:var(--info,#92a8ec)!important}
 html[data-theme="dark"] .ld-pulse::before{border:2px solid var(--line,#284973);border-top-color:var(--warn,#f59e0b)}
 @media (prefers-reduced-motion:reduce){.ld-pulse::before{animation-duration:2s}}

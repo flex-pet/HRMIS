@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a127",
+ "version": "Flex-HRMIS_251226a128",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,14 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a128": {
+   "title": "Portal: header buttons without boxes and readable shift colours",
+   "items": [
+    "The header buttons (refresh, search, theme, language, notifications, account) no longer have boxes around them.",
+    "Shift colours in the team schedule are readable in dark mode: dark text on the shift colour.",
+    "The loading ring in light mode now visibly spins (it had one colour all around)."
+   ]
+  },
   "Flex-HRMIS_251226a127": {
    "title": "The loading ring spins in light mode",
    "items": [
