@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a137",
+ "version": "Flex-HRMIS_251226a138",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a138": {
+   "title": "Portal launch screen in the brand colour",
+   "items": [
+    "The portal app icon is now the globe on a navy background instead of light blue, and the launch screen background is navy, so the move to the sign-in screen is calmer. An icon already on the phone changes after you remove it and add it to the Home screen again."
+   ]
+  },
   "Flex-HRMIS_251226a137": {
    "title": "Cleaned white inside logo letters",
    "items": [
