@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a150",
+ "version": "Flex-HRMIS_251226a151",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a151": {
+   "title": "Loading shown as an icon with a yellow frame, no box",
+   "items": [
+    "The loading box with the spinner inside is gone from the page and the portal. Loading is now the app icon with a yellow frame around it, with the message below as plain text.",
+    "On the page the frame advances with the loading and completes when it finishes. On the attendance import and save-to-file screens and in the employee portal the frame keeps circling while you wait."
+   ]
+  },
   "Flex-HRMIS_251226a150": {
    "title": "Yellow progress frame around the loading icon",
    "items": [
