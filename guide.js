@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a147",
+ "version": "Flex-HRMIS_251226a148",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a147",
-  "page": "Flex-HRMIS_251226a147",
-  "portal": "Flex-HRMIS_251226a147"
+  "code": "Flex-HRMIS_251226a148",
+  "page": "Flex-HRMIS_251226a148",
+  "portal": "Flex-HRMIS_251226a148"
  },
  "guides": [
   {
@@ -3542,6 +3542,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a148",
+   "date": "2026-12-29",
+   "title": "أيقونة صغيرة في مربع التحميل",
+   "items": [
+    "مربع التحميل في الصفحة بقى فيه أيقونة التطبيق الصغيرة (الكرة الأرضية) زي بوابة الموظف، بدل اللوجو العريض."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a146",
    "date": "2026-12-29",

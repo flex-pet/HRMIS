@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a147",
+ "version": "Flex-HRMIS_251226a148",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a148": {
+   "title": "Small icon in the loading box",
+   "items": [
+    "The loading box on the page now shows the small app icon (the globe), like the employee portal, instead of the wide logo."
+   ]
+  },
   "Flex-HRMIS_251226a147": {
    "title": "Clearer frame on the selected days",
    "items": [
