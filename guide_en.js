@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a121",
+ "version": "Flex-HRMIS_251226a122",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a122": {
+   "title": "Home calendar fix",
+   "items": [
+    "The day heading in the calendar events list no longer overlaps the events."
+   ]
+  },
   "Flex-HRMIS_251226a121": {
    "title": "Tick in My day",
    "items": [
