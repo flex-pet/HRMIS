@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a145",
+ "version": "Flex-HRMIS_251226a146",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a145",
-  "page": "Flex-HRMIS_251226a145",
-  "portal": "Flex-HRMIS_251226a145"
+  "code": "Flex-HRMIS_251226a146",
+  "page": "Flex-HRMIS_251226a146",
+  "portal": "Flex-HRMIS_251226a146"
  },
  "guides": [
   {
@@ -3542,6 +3542,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a146",
+   "date": "2026-12-29",
+   "title": "إطار اختيار البلاطة أوضح",
+   "items": [
+    "إطار البلاطة المختارة في ملخص الحضور (زي أيام التأخير) بقى أسمك وأوضح في الوضعين الفاتح والغامق."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a145",
    "date": "2026-12-29",

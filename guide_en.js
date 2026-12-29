@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a145",
+ "version": "Flex-HRMIS_251226a146",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a146": {
+   "title": "Clearer selection frame on tiles",
+   "items": [
+    "The frame around the selected tile in the attendance summary (such as Late days) is now thicker and clearer in light and dark mode."
+   ]
+  },
   "Flex-HRMIS_251226a145": {
    "title": "Portal home: approval requests and group counters",
    "items": [
