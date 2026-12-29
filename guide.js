@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a118",
+ "version": "Flex-HRMIS_251226a119",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a118",
-  "page": "Flex-HRMIS_251226a118",
-  "portal": "Flex-HRMIS_251226a118"
+  "code": "Flex-HRMIS_251226a119",
+  "page": "Flex-HRMIS_251226a119",
+  "portal": "Flex-HRMIS_251226a119"
  },
  "guides": [
   {
@@ -3542,6 +3542,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a119",
+   "date": "2026-12-29",
+   "title": "ملخص أحداث اليوم في التقويم",
+   "items": [
+    "لما بطاقة التقويم في الصفحة الرئيسية تكون مقفولة، بيظهر جنب الاسم ملخص قصير لأحداث النهارده (إجازة رسمية، إجازات، نهاية اختبار، انتهاء عقد، عيد ميلاد) من غير ما يتغير حجم البطاقة."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a118",
    "date": "2026-12-29",

@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a118",
+ "version": "Flex-HRMIS_251226a119",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a119": {
+   "title": "Today's events summary in the calendar",
+   "items": [
+    "When the calendar card on the home page is collapsed, a short summary of today's events (holiday, leaves, probation end, contract end, birthday) appears beside the title, without changing the card size."
+   ]
+  },
   "Flex-HRMIS_251226a118": {
    "title": "Reset button",
    "items": [
