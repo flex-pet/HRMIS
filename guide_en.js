@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a130",
+ "version": "Flex-HRMIS_251226a131",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a131": {
+   "title": "Done task tick visible in dark mode (portal)",
+   "items": [
+    "The box of a finished task in My day now shows filled with a tick in dark mode."
+   ]
+  },
   "Flex-HRMIS_251226a130": {
    "title": "Names, departments and sections in the screen language",
    "items": [
