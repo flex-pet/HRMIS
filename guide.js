@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a135",
+ "version": "Flex-HRMIS_251226a136",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a135",
-  "page": "Flex-HRMIS_251226a135",
-  "portal": "Flex-HRMIS_251226a135"
+  "code": "Flex-HRMIS_251226a136",
+  "page": "Flex-HRMIS_251226a136",
+  "portal": "Flex-HRMIS_251226a136"
  },
  "guides": [
   {
@@ -3542,6 +3542,15 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a136",
+   "date": "2026-12-29",
+   "title": "اللوجو شفاف بدون مربعات",
+   "items": [
+    "اللوجو في الهيدر بقى من غير ظل أو إطار حواليه في الوضع الفاتح والغامق، في الصفحة والبوابة.",
+    "لوجو شاشة الدخول والطباعة بقت خلفيته شفافة بدل الخلفية البيضاء، فبيظهر نظيف على أي لون."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a135",
    "date": "2026-12-29",

@@ -616,9 +616,9 @@ select{background:var(--surface);border:1px solid var(--line);border-radius:8px;
 .apps-h2{display:inline-flex;align-items:center;gap:9px}.apps-hd-ic{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;color:#fff;background:linear-gradient(135deg,#1f4e79,#2f7fd1);box-shadow:0 4px 10px rgba(31,78,121,.3)}.apps-hd-ic svg{width:20px;height:20px}
 /* 3D logo: depth shadows, tilt that follows the pointer / phone tilt, soft float and a light sweep */
 .l3d{position:relative;display:inline-flex;line-height:0}
-.l3d img{filter:drop-shadow(0 1px 0 rgba(255,255,255,.55)) drop-shadow(0 5px 6px rgba(0,0,0,.35)) drop-shadow(0 12px 16px rgba(0,0,0,.22))}
+.l3d img{filter:none!important;box-shadow:none!important;background:transparent!important}.l3d{background:transparent!important;box-shadow:none!important}
 .l3d::after{content:"";position:absolute;inset:0;pointer-events:none;-webkit-mask:var(--lg-src) center/100% 100% no-repeat;mask:var(--lg-src) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.9) 50%,transparent 62%) no-repeat;background-size:250% 100%;background-position:160% 0;animation:l3dShine 10s ease-in-out infinite}
-@keyframes l3dShine{0%,78%{background-position:160% 0}100%{background-position:-60% 0}}
+@keyframes l3dShine{0%,78%{background-position:160% 0}100%{background-position:-60% 0}}.l3d::after{display:none!important}
 @media (prefers-reduced-motion:reduce){.l3d::after{animation:none!important}}
 
 /* floating breadcrumb: stays under the top bar on every page while scrolling */
@@ -1124,7 +1124,7 @@ tbody tr{transition:background-color .1s ease}
 
 /* -- Top bar + brand mark: a hair more depth so the shell reads as a "product chrome", not a flat strip -- */
 .top{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(0,0,0,0) 40%),var(--top)}
-.brand .lg{box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.brand .lg{box-shadow:none!important}
 
 @media (prefers-reduced-motion:reduce){
   .btn,.mini,.fl,.ebtn,.tb,.nav,.nav-group-toggle,.seg button,.etab,.chip,.sev,.pill,select,.fld input,.fld select,input,.card,.kpi,.kt,.fc,.det,.mod,.dqcard,.orgcard,.rpt{transition:none!important}
@@ -1343,7 +1343,7 @@ td,th{font-size:var(--fs)}
 html[data-theme="dark"] .cal-d.sel,html[data-theme="dark"] .cal-d.today.sel{background:var(--btn);color:var(--fg,#fff)}
 </style>
 </head>
-<body><script src="assets/brand.js?v=151226c" charset="utf-8"></script><div id="splash" role="presentation"><img alt="Flex PET"><div class="sp-cap"><b>Flex PET Egypt</b><span>HR Management Suite</span></div><div class="sp-skip">اضغط للتخطي · Click to skip</div></div>
+<body><script src="assets/brand.js?v=291226a" charset="utf-8"></script><div id="splash" role="presentation"><img alt="Flex PET"><div class="sp-cap"><b>Flex PET Egypt</b><span>HR Management Suite</span></div><div class="sp-skip">اضغط للتخطي · Click to skip</div></div>
 <div class="app">
   <header class="top"><div class="brand" id="ttl"></div><div class="gsw"><input id="gs" autocomplete="off"></div><span class="tbs"><div class="tsx"><svg class="tsx-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="tsq" type="search" autocomplete="off" spellcheck="false" data-no-trx="1"><kbd class="tsx-k" data-no-trx="1"><bdi>Ctrl+K</bdi></kbd></div><span class="tgrp"><button class="tb" id="bViewBack" data-act="view-back" title="Back to previous page" aria-label="Back to previous page" disabled>←</button><button class="tb" id="bViewForward" data-act="view-forward" title="Forward to next page" aria-label="Forward to next page" disabled>→</button></span><span class="tgrp"><button class="tb" id="bAlerts" style="display:none;position:relative;width:36px;height:36px;min-width:36px;padding:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;border:none;align-items:center;justify-content:center"></button></span><span class="tgrp"><button class="tb" id="bTheme"></button><button class="tb" id="bLang" data-no-trx="1"></button><button class="tb" id="bSet"></button><button class="tb" id="bPrint"></button></span><span class="tgrp tgx"><button class="tb" id="bCloud" data-act="hr-cloud-pending" title="Google Drive" style="display:none;position:relative">☁<span id="bCloudN" style="position:absolute;top:-6px;inset-inline-end:-6px;min-width:18px;height:18px;border-radius:10px;font:700 11px/18px system-ui;text-align:center;padding:0 4px;display:none"></span></button><button class="tb" id="bRefresh"></button><button class="tb" id="bExit"></button><button type="button" class="tb nav-burger" id="bBurger" data-act="nav" data-v="home" aria-label="Home" title="الرئيسية / Home" data-no-trx="1"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6" stroke="#60A5FA"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" stroke="#34D399"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" stroke="#FBBF24"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" stroke="#F472B6"/></svg></button></span></span></header>
   <nav class="side" id="side"></nav>
@@ -2927,7 +2927,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_251226a135';
+var HRA_CODE_EXPECTED='Flex-HRMIS_251226a136';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)(\d*)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]+('000'+(m[5]||'0')).slice(-3):''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
