@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a146",
+ "version": "Flex-HRMIS_251226a147",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a147": {
+   "title": "Clearer frame on the selected days",
+   "items": [
+    "When you pick a status (such as Late days), the matching days in the calendar now get a thicker frame with a clear glow in light and dark mode.",
+    "The side menu now keeps one group open at a time: opening a group closes the previous one."
+   ]
+  },
   "Flex-HRMIS_251226a146": {
    "title": "Clearer selection frame on tiles",
    "items": [
