@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a111",
+ "version": "Flex-HRMIS_251226a112",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a111",
-  "page": "Flex-HRMIS_251226a111",
-  "portal": "Flex-HRMIS_251226a111"
+  "code": "Flex-HRMIS_251226a112",
+  "page": "Flex-HRMIS_251226a112",
+  "portal": "Flex-HRMIS_251226a112"
  },
  "guides": [
   {
@@ -3489,6 +3489,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a112",
+   "date": "2026-12-29",
+   "title": "البوابة: أزرار التقويم",
+   "items": [
+    "في بوابة الموظف، أزرار الشهر السابق واليوم والشهر التالي بتختفي لما التقويم يكون مقفول."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a111",
    "date": "2026-12-29",

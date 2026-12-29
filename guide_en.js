@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a111",
+ "version": "Flex-HRMIS_251226a112",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a112": {
+   "title": "Portal: calendar buttons",
+   "items": [
+    "In the employee portal, the previous month, Today and next month buttons are hidden while the calendar is collapsed."
+   ]
+  },
   "Flex-HRMIS_251226a111": {
    "title": "Excel leftovers cleaned up",
    "items": [
