@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a133",
+ "version": "Flex-HRMIS_251226a134",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a133",
-  "page": "Flex-HRMIS_251226a133",
-  "portal": "Flex-HRMIS_251226a133"
+  "code": "Flex-HRMIS_251226a134",
+  "page": "Flex-HRMIS_251226a134",
+  "portal": "Flex-HRMIS_251226a134"
  },
  "guides": [
   {
@@ -3542,6 +3542,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a134",
+   "date": "2026-12-29",
+   "title": "شلنا زرار «فتح الإجازات والتقويم الكامل»",
+   "items": [
+    "زرار «فتح الإجازات والتقويم الكامل» اتشال من كارت التقويم في الرئيسية. شاشة الإجازات لسه متاحة من القايمة."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a133",
    "date": "2026-12-29",

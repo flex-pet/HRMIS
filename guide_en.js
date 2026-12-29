@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a133",
+ "version": "Flex-HRMIS_251226a134",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a134": {
+   "title": "Removed the Open leaves & full calendar button",
+   "items": [
+    "The Open leaves & full calendar button was removed from the home calendar card. The Leaves screen is still available from the menu."
+   ]
+  },
   "Flex-HRMIS_251226a133": {
    "title": "Tanween fatha on the alif",
    "items": [

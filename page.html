@@ -2164,7 +2164,7 @@ function calCardHtml(){
     else{var order=['hol','leave','prob','ctr','bd'];es.sort(function(a,b){return order.indexOf(a.k)-order.indexOf(b.k)});
       h+=es.slice(0,40).map(function(x){return '<div class="cal-it"><i style="background:'+CAL_K[x.k].c+'"></i><span dir="auto">'+esc(x.t)+'</span><small>'+esc(L(CAL_K[x.k].ar,CAL_K[x.k].en)+(x.k==='leave'&&x.x?' · '+x.x:x.k==='bd'&&x.x?' · '+x.x+L(' سنة',' y'):''))+'</small></div>'}).join('')+(es.length>40?'<div class="cal-e">+'+(es.length-40)+'</div>':'')}}
   var A=STATE.model&&STATE.model.att;if(!A||!A.leaveList)h+='<div class="cal-e">'+esc(L('الإجازات هتظهر بعد تحميل ملف الحضور (Time Management).','Leaves show once the Time Management file is loaded.'))+'</div>';
-  h+='<button type="button" class="mini cal-full" data-act="nav" data-v="leave">'+esc(L('فتح الإجازات والتقويم الكامل','Open leaves & full calendar'))+'</button></div></div></section>';
+  h+='</div></div></section>';
   return h}
 function calPaint(){try{var c=document.getElementById('homeCal');if(!c)return;var t=document.createElement('div');t.innerHTML=calCardHtml();if(t.firstChild)c.parentNode.replaceChild(t.firstChild,c)}catch(e){console.warn('calendar',e)}}
 document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closest&&ev.target.closest('[data-calact]');if(!t||!t.closest('#homeCal'))return;ev.preventDefault();ev.stopPropagation();var a=t.getAttribute('data-calact');calInit();
@@ -2926,7 +2926,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_251226a133';
+var HRA_CODE_EXPECTED='Flex-HRMIS_251226a134';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)(\d*)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]+('000'+(m[5]||'0')).slice(-3):''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
