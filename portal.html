@@ -1229,7 +1229,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
 </div>
 <div id="navOverlay" class="hidden"></div>
 <div id="thModal" class="hidden" role="dialog" aria-modal="true"><div class="tbx"><div class="thd"><b id="thTitle"></b><button type="button" class="sec" id="thClose" aria-label="Close">&#10005;</button></div><div class="tbody" id="thBody"></div><div class="tnew" id="thNew"><textarea id="thText" maxlength="500"></textarea><div id="thMsg"></div><button type="button" id="thSend"></button></div></div></div>
-<div id="greetOv" class="hidden" role="dialog" aria-modal="true"><div id="greetBox" class="gbox"><div id="greetFx" class="gfx" aria-hidden="true"></div><h2 id="greetTitle"></h2><div id="greetBody"></div><div id="greetImgs"></div><button type="button" id="greetClose" class="btn-block"><span class="bi"><span class="a">شكرًا &#127799;</span><span class="e">Thank you &#127799;</span></span></button></div></div>
+<div id="greetOv" class="hidden" role="dialog" aria-modal="true"><div id="greetBox" class="gbox"><div id="greetFx" class="gfx" aria-hidden="true"></div><h2 id="greetTitle"></h2><div id="greetBody"></div><div id="greetImgs"></div><button type="button" id="greetClose" class="btn-block"><span class="bi"><span class="a">شكراً &#127799;</span><span class="e">Thank you &#127799;</span></span></button></div></div>
     <nav class="tabs" id="tabs">
   <div class="navhead"><span class="bi"><span class="a">القائمة</span><span class="e">Menu</span></span></div>
   <button data-tab="dash" class="on"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></span><span class="bi"><span class="a">الرئيسية</span><span class="e">Home</span></span></button>
@@ -1512,7 +1512,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
               </div>
               <label><span class="bi"><span class="a">نطاق الموافقات</span><span class="e">Approvals covered</span></span></label>
               <div class="deleg-types" id="dlLvTypes"></div>
-              <p class="small"><span class="bi"><span class="a">التفويض بيشتغل لما الإجازة تتوافق عليها نهائيًا.</span><span class="e">The delegation starts once the leave is finally approved.</span></span></p>
+              <p class="small"><span class="bi"><span class="a">التفويض بيشتغل لما الإجازة تتوافق عليها نهائياً.</span><span class="e">The delegation starts once the leave is finally approved.</span></span></p>
             </div>
           </div>
         </div>
@@ -3475,7 +3475,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       SV.rows = SV.rows.map(function (x) { return x.SurveyID === id && j.survey ? j.survey : x; });
       renderSurveys(); svBadge(SV.rows.filter(function (x) { return !x.Answered; }).length);
       var c2 = $('svList').querySelector('[data-sv="' + id + '"]'); if (c2) c2.scrollIntoView({ block: 'start', behavior: 'smooth' });
-      msg($('svMsg'), s.Kind === 'Quiz' ? 'اتسلّم الاختبار | The quiz was submitted' : 'شكرًا، اتسجّلت إجابتك | Thank you, your answer was recorded', 'ok');
+      msg($('svMsg'), s.Kind === 'Quiz' ? 'اتسلّم الاختبار | The quiz was submitted' : 'شكراً، اتسجّلت إجابتك | Thank you, your answer was recorded', 'ok');
     }).catch(function (e) { if (!handleError(e)) { msg(m, e.message, 'err'); b.disabled = false; } });
   });
 
@@ -3616,7 +3616,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     if (PF.form) h += pfFormHtml();
     else if (!off && !open) h += '<p class="small">' + biText('لو فيه حاجة في بياناتك اتغيّرت أو مكتوبة غلط (التليفون، العنوان، الإيميل، الحالة الاجتماعية، رقم الطوارئ، المؤهل) ابعت طلب لـ HR. | If something in your data changed or is wrong (phone, address, e-mail, marital status, emergency contact, qualification), send a request to HR.') + '</p>' +
       '<button type="button" class="btn-block" data-pfnew="1">' + bi('طلب تعديل بياناتي', 'Request a data update') + '</button>';
-    else if (!PF.form && off) h += '<p class="small">' + biText('طلب تعديل البيانات موقوف حاليًا من HR | Data change requests are currently turned off by HR') + '</p>';
+    else if (!PF.form && off) h += '<p class="small">' + biText('طلب تعديل البيانات موقوف حالياً من HR | Data change requests are currently turned off by HR') + '</p>';
     $('profBox').innerHTML = h;
     if (PF.flash) { msg($('pfMsg'), PF.flash, 'ok'); PF.flash = ''; }
   }
@@ -5893,7 +5893,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     });
     h += '<div id="jdTop"></div><div class="jdtools"><button type="button" class="sec" data-jdprint="ar">&#128424; طباعة بالعربي</button><button type="button" class="sec" data-jdprint="en">&#128424; Print in English</button></div>';
     if (can) h += '<div class="jdfind"><label>' + bi('رقم المادة', 'Item number') + '<input type="text" id="jdNum" inputmode="decimal" maxlength="6" placeholder="' + esc(L('مثال: 2.3', 'e.g. 2.3')) + '"></label><button type="button" data-jdgo="1">' + bi('عرض المادة وطلب تعديل', 'View item / request edit') + '</button></div>';
-    else if (!state.viewCode) h += '<p class="small">' + biText('طلبات تعديل التوصيف الوظيفي موقوفة حاليًا من HR. | Job description edit requests are currently switched off by HR.') + '</p>';
+    else if (!state.viewCode) h += '<p class="small">' + biText('طلبات تعديل التوصيف الوظيفي موقوفة حالياً من HR. | Job description edit requests are currently switched off by HR.') + '</p>';
     if (f) h += jdFormHtml(f);
     b.innerHTML = h;
     if (JD.flash) { msg($('jdTop'), JD.flash, 'ok'); JD.flash = ''; }
@@ -6455,10 +6455,10 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     if (other) { h += '<div class="msg info">' + esc(L('فيه مقترح مفتوح من ' + (p.Other.ar || p.Other.code) + ' لنفس الوظيفة. استنى لحد ما يخلص.', 'Another manager (' + (p.Other.en || p.Other.code) + ') has an open proposal for this position.')) + '</div>'; b.innerHTML = h; return; }
     if (p && p.Status === 'Returned') h += '<div class="msg err">' + esc(L('HR رجّعه للتعديل: ', 'HR returned it: ') + (p.HrNote || '')) + '</div>';
     if (p && p.Status === 'Submitted') h += '<div class="msg info">' + esc(L('المقترح عند HR. تقدر تسحبه لو عايز تعدّل.', 'The proposal is with HR. You can withdraw it to edit.')) + '</div>';
-    if (!p && r.active.length) h += '<p class="small">' + esc(r.fromGeneral ? L('دي المؤشرات العامة للوظيفة، لسه مفيش مؤشرات خاصة بـ ' + (r.ScopeAr || r.ScopeEn) + '. لما تبعت، هتبقى مؤشرات القسم الفرعي والوحدة دول بس، بعد اعتماد HR.', 'These are the general KPIs of the position; this section/unit has none of its own yet. What you send becomes this section/unit\'s KPIs once HR approves.') : L('دي المؤشرات المعتمدة حاليًا. أي تعديل بيتبعت لـ HR للاعتماد.', 'These are the currently approved KPIs. Any change goes to HR for approval.')) + '</p>';
+    if (!p && r.active.length) h += '<p class="small">' + esc(r.fromGeneral ? L('دي المؤشرات العامة للوظيفة، لسه مفيش مؤشرات خاصة بـ ' + (r.ScopeAr || r.ScopeEn) + '. لما تبعت، هتبقى مؤشرات القسم الفرعي والوحدة دول بس، بعد اعتماد HR.', 'These are the general KPIs of the position; this section/unit has none of its own yet. What you send becomes this section/unit\'s KPIs once HR approves.') : L('دي المؤشرات المعتمدة حالياً. أي تعديل بيتبعت لـ HR للاعتماد.', 'These are the currently approved KPIs. Any change goes to HR for approval.')) + '</p>';
     var have = {}; KPPS.items.forEach(function (i) { have[kppKey(i)] = 1; });
     var mn0 = (KPPS.d && KPPS.d.min) || 4, mx0 = (KPPS.d && KPPS.d.max) || 7, ed = locked ? '' : (KPPS.mode || '');
-    if (ed) h += '<div class="msg info">' + esc(L('اختار من ' + mn0 + ' لـ ' + mx0 + ' مؤشرات.', 'Choose from ' + mn0 + ' to ' + mx0 + ' indicators.')) + '<div class="small" style="margin-top:4px">' + esc(L('يمكنك إعادة توزيع أوزان مؤشرات الأداء التي تم اختيارها يدويًا، بشرط ألا يزيد مجموعها النهائي عن 100.', 'You can redistribute the weights of the selected performance indicators manually, provided their final total does not exceed 100.')) + '</div></div>';
+    if (ed) h += '<div class="msg info">' + esc(L('اختار من ' + mn0 + ' لـ ' + mx0 + ' مؤشرات.', 'Choose from ' + mn0 + ' to ' + mx0 + ' indicators.')) + '<div class="small" style="margin-top:4px">' + esc(L('يمكنك إعادة توزيع أوزان مؤشرات الأداء التي تم اختيارها يدوياً، بشرط ألا يزيد مجموعها النهائي عن 100.', 'You can redistribute the weights of the selected performance indicators manually, provided their final total does not exceed 100.')) + '</div></div>';
     h += kppCntHtml();
     {
       var poolItem = function (q, qi) {
@@ -6773,7 +6773,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
 
   /* ---- loans: the rules come from HR's settings; this screen only shows what applies to the signed-in employee ---- */
   var LN = { d: null, busy: false };
-  var LN_ST = { Pending: ['بانتظار القرار', 'Pending', 'warn'], Approved: ['موافق عليها', 'Approved', 'ok'], Rejected: ['مرفوضة', 'Rejected', 'err'], Closed: ['اتسددت مبكرًا', 'Settled early', 'info'], Withdrawn: ['اتسحبت', 'Withdrawn', 'info'] };
+  var LN_ST = { Pending: ['بانتظار القرار', 'Pending', 'warn'], Approved: ['موافق عليها', 'Approved', 'ok'], Rejected: ['مرفوضة', 'Rejected', 'err'], Closed: ['اتسددت مبكراً', 'Settled early', 'info'], Withdrawn: ['اتسحبت', 'Withdrawn', 'info'] };
   function loadLoan() {
     var w = $('loanWrap'); if (!w) return;
     if (!LN.d) w.innerHTML = loadingHtml();
@@ -6785,12 +6785,12 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     var per = a / n, bad = '';
     if (a > d.maxAmount) bad = bi('المبلغ أعلى من الحد المسموح (' + fmt(d.maxAmount) + ')', 'The amount is above the allowed maximum (' + fmt(d.maxAmount) + ')');
     else if (d.maxPct > 0 && d.base > 0 && per > d.base * d.maxPct / 100 + 0.005) bad = bi('القسط أعلى من ' + d.maxPct + '% من المرتب، زوّد عدد الأقساط', 'The instalment is above ' + d.maxPct + '% of the salary, add instalments');
-    el.innerHTML = '<div class="msg ' + (bad ? 'err' : 'info') + '">' + (bad || bi('القسط الشهري تقريبًا: ' + fmt(per), 'About ' + fmt(per) + ' per month')) + '</div>';
+    el.innerHTML = '<div class="msg ' + (bad ? 'err' : 'info') + '">' + (bad || bi('القسط الشهري تقريباً: ' + fmt(per), 'About ' + fmt(per) + ' per month')) + '</div>';
   }
   function renderLoan() {
     var d = LN.d, w = $('loanWrap'); if (!d || !w) return;
     var h = '';
-    if (!d.on) h += '<p class="small">' + biText('السلف غير متاحة حاليًا. | Loans are not available at the moment.') + '</p>';
+    if (!d.on) h += '<p class="small">' + biText('السلف غير متاحة حالياً. | Loans are not available at the moment.') + '</p>';
     else if (!d.eligible) h += '<div class="msg info"><b>' + bi('مش متاح ليك طلب سلفة دلوقتي', 'You cannot request a loan right now') + '</b>' + d.why.map(function (x) { return '<div>• ' + bi(x.ar, x.en) + '</div>'; }).join('') + '</div>';
     else {
       var opts = ''; for (var i = 1; i <= d.maxInst; i++) opts += '<option value="' + i + '">' + i + '</option>';
@@ -6990,6 +6990,16 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       }).observe(document.body, { childList: true, subtree: true, characterData: true });
     } catch (e) { /* ignore */ }
   })();
+
+/* a133: Arabic tanween fatha sits on the alif (اً), also in data typed by users */
+(function(){try{
+  var RX=/\u064B\u0627/g,TX=/\u064B\u0627/,SK=/^(SCRIPT|STYLE|TEXTAREA|INPUT|NOSCRIPT)$/;
+  function fx(t){var v=t.nodeValue;if(!TX.test(v))return;var p=t.parentElement;if(p&&(SK.test(p.tagName)||p.isContentEditable))return;t.nodeValue=v.replace(RX,'\u0627\u064B')}
+  function nd(n){if(!n)return;if(n.nodeType===3){fx(n);return}if(n.nodeType!==1||SK.test(n.tagName))return;var w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT,null),c,l=[];while((c=w.nextNode()))l.push(c);l.forEach(fx)}
+  var pend=[],sch=false;
+  new MutationObserver(function(rs){rs.forEach(function(r){if(r.type==='childList')r.addedNodes.forEach(function(n){pend.push(n)});else if(r.type==='characterData')pend.push(r.target)});if(!sch&&pend.length){sch=true;Promise.resolve().then(function(){sch=false;var l=pend;pend=[];l.forEach(function(n){if(n.isConnected)nd(n)})})}}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){nd(document.body)});else setTimeout(function(){nd(document.body)},0);
+}catch(e){}})();
 
   function setLang(l) {
     LANG = l === 'en' ? 'en' : 'ar';
@@ -7455,7 +7465,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')wxPickClose(
     var box = $('pdFav'); if (box) { var a = pfList(); box.classList.toggle('hidden', !a.length);
       box.className = 'card pd-card' + (a.length ? '' : ' hidden');
       box.className = 'card pd-card' + (pfOwner() ? '' : ' hidden');
-      box.innerHTML = '<h3 class="pf-h"><span class="pf-ic" aria-hidden="true">★</span>' + bi('المفضلة', 'Favorites') + (a.length > 1 ? '<span class="pf-hint">' + bi('اضغط مطولًا واسحب للترتيب', 'Long-press and drag to reorder') + '</span>' : '') + '</h3>' +
+      box.innerHTML = '<h3 class="pf-h"><span class="pf-ic" aria-hidden="true">★</span>' + bi('المفضلة', 'Favorites') + (a.length > 1 ? '<span class="pf-hint">' + bi('اضغط مطولاً واسحب للترتيب', 'Long-press and drag to reorder') + '</span>' : '') + '</h3>' +
         (a.length ? '<div class="pf-chips">' + a.map(pfChip).join('') + '</div>' : '<div class="pf-empty">' + bi('دوس ☆ جنب أي شاشة أو تبويب عشان تضيفها هنا', 'Tap ☆ next to any screen or tab to add it here') + '</div>'); }
     pfNav(); pfCrumb();
   }
@@ -7716,7 +7726,7 @@ function dayFormHtml(t,opts){t=t||{};opts=opts||{};var r=t.rep||{type:'once'},e=
  var h='<div class="day-f" data-nodraft="1" data-id="'+esc(t.id||'')+'">'+
   (ro?'<div class="day-ro">'+esc(L('المهمة دي خصصها لك ','This task was given to you by ')+(t.byName||t.by)+L('. تقدر تعلّم إنها خلصت من كارت «يومي».','. You can mark it done from "My day".'))+'</div>':'')+
   (recs.length?'<div class="day-recs"><span>'+esc(recs.length>1?L('لكل سجل من دول ('+recs.length+')','For each of these records ('+recs.length+')'):L('مربوطة بـ','Linked to'))+'</span>'+recs.slice(0,8).map(function(x){return '<b>👤 '+esc(x.label||x.key)+'</b>'}).join('')+(recs.length>8?'<b>+'+(recs.length-8)+'</b>':'')+'</div>':'')+
-  '<label class="day-row"><span>'+esc(L('المهمة','Task'))+'</span><input id="dy_title" dir="auto" value="'+esc(t.title||opts.title||'')+'" placeholder="'+esc(L('مثلًا: أقدّم طلب إجازة','e.g. Send my leave request'))+'"></label>'+
+  '<label class="day-row"><span>'+esc(L('المهمة','Task'))+'</span><input id="dy_title" dir="auto" value="'+esc(t.title||opts.title||'')+'" placeholder="'+esc(L('مثلاً: أقدّم طلب إجازة','e.g. Send my leave request'))+'"></label>'+
   (daySrvOn()&&appIsSuper()&&users.length?'<div class="day-2"><label class="day-row"><span>'+esc(L('المسؤول','Assigned to'))+'</span><select id="dy_owner">'+o(me,L('أنا','Me'),owner===me)+users.map(function(u){return o(u.code,u.name+' · '+u.code,owner===u.code)}).join('')+'</select></label>'+
    '<label class="day-row day-x" data-for="notify"><span>&nbsp;</span><span class="day-chk"><input type="checkbox" id="dy_notify"'+(t.id?'':' checked')+'> '+esc(L('ابعت له إيميل بالمهمة','E-mail him the task'))+'</span></label></div>':'')+
   '<div class="day-2"><label class="day-row"><span id="dy_start_l">'+esc(r.type==='once'?L('التاريخ','Date'):L('تبدأ من','Starts'))+'</span><input id="dy_start" type="date" value="'+esc(t.start||opts.start||today)+'"></label>'+

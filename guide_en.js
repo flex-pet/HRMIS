@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a131",
+ "version": "Flex-HRMIS_251226a133",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,20 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a133": {
+   "title": "Tanween fatha on the alif",
+   "items": [
+    "The Arabic tanween fatha now sits on the alif in all Arabic text instead of on the letter before it.",
+    "This covers the page, the portal, the user guide and the service messages, and any data written the old way that shows on screen."
+   ]
+  },
+  "Flex-HRMIS_251226a132": {
+   "title": "Org chart: readable in dark mode and initials without the title",
+   "items": [
+    "The Vice President and second leader cards on the org chart are readable in dark mode (light text was on a light background).",
+    "The initials in the circle now come from the name itself without the title (Mr., Mrs., Dr. and the Arabic titles), for example ST instead of MS."
+   ]
+  },
   "Flex-HRMIS_251226a131": {
    "title": "Done task tick visible in dark mode (portal)",
    "items": [
