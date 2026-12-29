@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a122",
+ "version": "Flex-HRMIS_251226a126",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,36 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a126": {
+   "title": "The other operational lists are on the server",
+   "items": [
+    "Recruitment sources, requisition reasons, service end reasons, exit interview summaries and overall grades are now on the server like the universities, and are edited in the Reference lists on the server card of the Extended Master Data screen.",
+    "The old Operational Lists card was removed from the Lists Setting screen.",
+    "Renaming an item in a list does not change the value already saved on employees; the message warns you before saving."
+   ]
+  },
+  "Flex-HRMIS_251226a125": {
+   "title": "Universities, specializations and qualifications lists on the server",
+   "items": [
+    "Universities and institutes, specializations and qualifications are now kept on the server (RefLists tab), not in the Excel file, and feed Edit employee and the data entry screens.",
+    "The Extended Master Data screen has a Reference lists on the server card: search, add, edit the Arabic name, and turn any item off or on.",
+    "The Load the standard lists button adds what is missing in one click: public, private, national, technological universities, foreign branches, higher and technical institutes, specializations and qualifications with Arabic names. Nothing existing is removed.",
+    "These three lists were removed from the old Lists Setting screen."
+   ]
+  },
+  "Flex-HRMIS_251226a124": {
+   "title": "Search suggestions for University and Specialization",
+   "items": [
+    "The University / institute and Specialization fields (in Edit employee and the data entry screens) are now search boxes: type any part of the name in Arabic or English and pick from the suggestions; arrow keys and Enter work too."
+   ]
+  },
+  "Flex-HRMIS_251226a123": {
+   "title": "Universities and specializations lists updated",
+   "items": [
+    "The standard universities list now follows the Ministry of Higher Education 2026 lists: public, private, national (ahlia), technological, foreign branches and international universities, each with an Arabic and English name.",
+    "The standard specializations list now covers the faculties (medicine, engineering, science, agriculture, commerce, arts, education, computers, tourism, fine arts), and every specialization has an Arabic name."
+   ]
+  },
   "Flex-HRMIS_251226a122": {
    "title": "Home calendar fix",
    "items": [
@@ -2064,7 +2094,7 @@ window.FLEX_GUIDE_EN={
      "Never put employee files (Excel or CSV) or the Firebase key file on GitHub. The repository is public."
     ]
    ],
-   "where": "Menu › System & Data › الإعدادات والمصادر"
+   "where": "Menu ›  › الإعدادات والمصادر"
   },
   "dash": {
    "title": "Executive overview",
@@ -2104,7 +2134,7 @@ window.FLEX_GUIDE_EN={
      "The scope shown (the whole company or a specific plant) is written above the dashboard."
     ]
    ],
-   "where": "Menu › Dashboards › Executive Overview"
+   "where": "Menu ›  › نظرة تنفيذية"
   },
   "exec": {
    "title": "HR overview",
@@ -2144,7 +2174,7 @@ window.FLEX_GUIDE_EN={
      "The counts represent the records available after applying the employee's Home Plant to the codes, and may differ from the raw count in the file."
     ]
    ],
-   "where": "Menu › Dashboards › HR Overview"
+   "where": "Menu ›  › نظرة الموارد البشرية"
   },
   "multiplant": {
    "title": "Company and plants",
@@ -2192,7 +2222,7 @@ window.FLEX_GUIDE_EN={
      "Change assignments carefully: every dashboard filtered by plant is affected immediately."
     ]
    ],
-   "where": "Menu › Organization & Planning › Company & Plants"
+   "where": "Menu ›  › الشركة والمصانع"
   },
   "org": {
    "title": "Organization chart",
@@ -2211,7 +2241,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Organization & Planning › Org Chart"
+   "where": "Menu ›  › الهيكل التنظيمي"
   },
   "mpplan": {
    "title": "Manpower plan",
@@ -2259,7 +2289,7 @@ window.FLEX_GUIDE_EN={
      "The data is read from the Manpower Plan sheet in the Workforce file, and edits made here are written to the file."
     ]
    ],
-   "where": "Menu › Organization & Planning › Manpower Planning"
+   "where": "Menu ›  › تخطيط القوى العاملة"
   },
   "emps": {
    "title": "Employee directory",
@@ -2319,7 +2349,7 @@ window.FLEX_GUIDE_EN={
      "You can change the displayed columns from the \"Columns\" button."
     ]
    ],
-   "where": "Menu › Employees › Employee Directory"
+   "where": "Menu ›  › دليل الموظفين"
   },
   "emp": {
    "title": "Employee file",
@@ -2367,7 +2397,7 @@ window.FLEX_GUIDE_EN={
      "Editing and saving need write permission on the screen."
     ]
    ],
-   "where": "Menu › Employees › Employee Directory"
+   "where": "Menu ›  › دليل الموظفين"
   },
   "empnew": {
    "title": "Adding a new employee",
@@ -2386,7 +2416,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Employees › Employee Directory"
+   "where": "Menu ›  › دليل الموظفين"
   },
   "orientation": {
    "title": "New hire orientation",
@@ -2406,7 +2436,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Employees › New Employee Orientation"
+   "where": "Menu ›  › تهيئة موظف جديد"
   },
   "contracts": {
    "title": "Contracts",
@@ -2446,7 +2476,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Employees › Contracts"
+   "where": "Menu ›  › العقود"
   },
   "separation": {
    "title": "Separation and probation",
@@ -2469,7 +2499,7 @@ window.FLEX_GUIDE_EN={
      "And confirming probation passed (a separate screen): \"Save and confirm Active\" turns the employee to active after passing the probation."
     ]
    ],
-   "where": "Menu › Employees › Employee Directory"
+   "where": "Menu ›  › دليل الموظفين"
   },
   "life": {
    "title": "Employee lifecycle",
@@ -2489,7 +2519,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Employees › Employee Directory"
+   "where": "Menu ›  › دليل الموظفين"
   },
   "clearance": {
    "title": "Clearance",
@@ -2509,7 +2539,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Employees › Offboarding"
+   "where": "Menu ›  › إخلاء الطرف"
   },
   "clrdash": {
    "title": "Clearance follow-up",
@@ -2549,7 +2579,7 @@ window.FLEX_GUIDE_EN={
      "Each card changes the \"Show\" filter of the employees, and you can export the follow-up list or open the clearance actions."
     ]
    ],
-   "where": "Menu › Employees › Offboarding Tracker"
+   "where": "Menu ›  › متابعة إخلاء الطرف"
   },
   "unified": {
    "title": "Unified tasks and actions log",
@@ -2585,7 +2615,7 @@ window.FLEX_GUIDE_EN={
      "If the source is already linked to an old task no new task is created; references are added to the existing task."
     ]
    ],
-   "where": "Menu › Employees › Action Register"
+   "where": "Menu ›  › سجل الإجراءات"
   },
   "hcac": {
    "title": "Corrective actions and effectiveness",
@@ -2617,7 +2647,7 @@ window.FLEX_GUIDE_EN={
      "Cards: within 7 days, effectiveness unconfirmed, ineffective result, effective result and completed actions, filter the follow-up list. It also has \"Export executive report\"."
     ]
    ],
-   "where": "Menu › Employees › Corrective Actions"
+   "where": "Menu ›  › الإجراءات التصحيحية"
   },
   "review": {
    "title": "Data change requests and review",
@@ -2657,7 +2687,7 @@ window.FLEX_GUIDE_EN={
      "It also has an \"Employee change log\" screen showing the number of edit operations, the fields changed and the employees affected."
     ]
    ],
-   "where": "Menu › Employees › Change Requests"
+   "where": "Menu ›  › طلبات تعديل البيانات"
   },
   "empdq": {
    "title": "Employee data quality check",
@@ -2675,7 +2705,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Employees › Employee Directory"
+   "where": "Menu ›  › دليل الموظفين"
   },
   "efile": {
    "title": "Employee documents and e-file",
@@ -2694,7 +2724,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Employees › Employee Directory"
+   "where": "Menu ›  › دليل الموظفين"
   },
   "rec": {
    "title": "Manpower requests and vacancies",
@@ -2713,7 +2743,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Talent Acquisition › Manpower Requisition"
+   "where": "Menu ›  › طلبات القوى العاملة"
   },
   "cand": {
    "title": "Candidates and hiring",
@@ -2762,7 +2792,7 @@ window.FLEX_GUIDE_EN={
      "Data is written to the Recruitment file; close it in Excel before saving."
     ]
    ],
-   "where": "Menu › Talent Acquisition › Recruitment"
+   "where": "Menu ›  › التوظيف"
   },
   "tmx": {
    "title": "Attendance (Time Management engine)",
@@ -2827,7 +2857,7 @@ window.FLEX_GUIDE_EN={
      "The punch import is saved on the server (not in a file); there is no longer a punch import into an Excel file. To delete all punches from the server use the \"Delete all punches\" button on the attendance bar: it asks for two confirmations (type the word DELETE), it cannot be undone, and employees, leaves and settings are not affected. The attendance settings (shifts, penalty tables, holidays) are edited on the \"Attendance settings\" screen on the server."
     ]
    ],
-   "where": "Menu › Attendance & Leave › Attendance"
+   "where": "Menu ›  › الحضور"
   },
   "shift": {
    "title": "Shifts",
@@ -2867,7 +2897,7 @@ window.FLEX_GUIDE_EN={
      "If employees show under \"Needs review\", correct their schedule type in Employee Setup and refresh the screen."
     ]
    ],
-   "where": "Menu › Attendance & Leave › Attendance"
+   "where": "Menu ›  › الحضور"
   },
   "leave": {
    "title": "Leave and missions",
@@ -2907,7 +2937,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Attendance & Leave › Leaves & Missions"
+   "where": "Menu ›  › الإجازات والمأموريات"
   },
   "lvrecon": {
    "title": "Leave request reconciliation",
@@ -2943,7 +2973,7 @@ window.FLEX_GUIDE_EN={
      "\"Load / refresh from the portal\" fetches the requests, and \"Export reconciliation and leave balance\" produces an Excel file. Balances are shown as they are in the report extracted from the file and no new balance is calculated."
     ]
    ],
-   "where": "Menu › Attendance & Leave › Leave reconciliation"
+   "where": "Menu ›  › مطابقة طلبات الإجازات"
   },
   "tmsettings": {
    "title": "Attendance settings",
@@ -2974,7 +3004,7 @@ window.FLEX_GUIDE_EN={
      "Close the file in Excel before saving, because saving writes into it directly."
     ]
    ],
-   "where": "Menu › Attendance & Leave › Attendance settings"
+   "where": "Menu ›  › إعدادات الحضور"
   },
   "tmmonthly": {
    "title": "Monthly attendance report",
@@ -2998,7 +3028,7 @@ window.FLEX_GUIDE_EN={
      "The table is calculated from the same Daily Attendance records, so any change to attendance appears here after it is rebuilt."
     ]
    ],
-   "where": "Menu › Reports & Alerts › Monthly attendance report"
+   "where": "Menu ›  › تقرير الحضور الشهري"
   },
   "tmleaves": {
    "title": "Leaves report",
@@ -3017,7 +3047,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Reports & Alerts › Leaves report"
+   "where": "Menu ›  › تقرير الإجازات"
   },
   "payengine": {
    "title": "Payroll calculation",
@@ -3054,7 +3084,7 @@ window.FLEX_GUIDE_EN={
      "Rates are entered as decimals: 11% is written 0.11. Tax brackets are edited in the engine settings. A line above the screen shows the server save status; if a \"Conflict\" appears (someone changed it from another device) choose to use the server copy or overwrite it with yours."
     ]
    ],
-   "where": "Menu › Payroll › Payroll Calculation"
+   "where": "Menu ›  › حساب الرواتب"
   },
   "payslip": {
    "title": "Payslip",
@@ -3102,7 +3132,7 @@ window.FLEX_GUIDE_EN={
      "The payslip is for viewing and printing only; the calculation itself happens in \"Payroll calculation\"."
     ]
    ],
-   "where": "Menu › Payroll › Payslip"
+   "where": "Menu ›  › قسيمة الراتب"
   },
   "pay": {
    "title": "Payroll checks",
@@ -3134,7 +3164,7 @@ window.FLEX_GUIDE_EN={
      "The checks are for review before closing; corrections are made in the payroll file or in \"Payroll calculation\", then reopen the screen."
     ]
    ],
-   "where": "Menu › Payroll › Payroll Checks"
+   "where": "Menu ›  › فحوصات الرواتب"
   },
   "payreview": {
    "title": "Pre-close payroll review",
@@ -3170,7 +3200,7 @@ window.FLEX_GUIDE_EN={
      "Records not linked to an approved request are not necessarily errors; they may be historical or entered manually. Review them before closing."
     ]
    ],
-   "where": "Menu › Payroll › Pre-close Review"
+   "where": "Menu ›  › مراجعة قبل الإقفال"
   },
   "payexc": {
    "title": "Payroll exceptions",
@@ -3198,7 +3228,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Payroll › Exceptions"
+   "where": "Menu ›  › الاستثناءات"
   },
   "payactions": {
    "title": "Payroll corrective actions",
@@ -3246,7 +3276,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Payroll › Payroll Corrective Actions"
+   "where": "Menu ›  › إجراءات الرواتب التصحيحية"
   },
   "paytrend": {
    "title": "Exception trends",
@@ -3286,7 +3316,7 @@ window.FLEX_GUIDE_EN={
      "Classification is automatic by words in the title, details and source, and may group different cases into one category. The screen does not delete records, change the original data or approve payroll."
     ]
    ],
-   "where": "Menu › Payroll › Exception Trends"
+   "where": "Menu ›  › اتجاهات الاستثناءات"
   },
   "paycapa": {
    "title": "CAPA plan",
@@ -3318,7 +3348,7 @@ window.FLEX_GUIDE_EN={
      "Create a CAPA after reviewing the facts and investigating the root cause, not merely because a recurring category appeared."
     ]
    ],
-   "where": "Menu › Payroll › CAPA plan"
+   "where": "Menu ›  › خطة CAPA"
   },
   "hrtrain": {
    "title": "Training",
@@ -3353,7 +3383,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Performance & Development › التدريب"
+   "where": "Menu ›  › التدريب"
   },
   "alerts": {
    "title": "Alerts and deadlines",
@@ -3377,7 +3407,7 @@ window.FLEX_GUIDE_EN={
      "The \"System alerts\" section shows the data-quality checks at urgent, warning and info levels, with the number of urgent checks beside it."
     ]
    ],
-   "where": "Menu › Reports & Alerts › Alerts & Due Dates"
+   "where": "Menu ›  › التنبيهات والمواعيد"
   },
   "tasks": {
    "title": "My tasks",
@@ -3396,7 +3426,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Reports & Alerts › مهامي"
+   "where": "Menu ›  › مهامي"
   },
   "wfrep": {
    "title": "Workforce reports",
@@ -3453,7 +3483,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Reports & Alerts › Workforce reports"
+   "where": "Menu ›  › تقارير القوى العاملة"
   },
   "hrappr": {
    "title": "HR approvals",
@@ -3473,7 +3503,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Employees › موافقات HR"
+   "where": "Menu ›  › موافقات HR"
   },
   "hrrep": {
    "title": "Portal reports",
@@ -3541,7 +3571,7 @@ window.FLEX_GUIDE_EN={
      "The direct push is for the admin only."
     ]
    ],
-   "where": "Menu › System & Data › رفع بيانات البوابة"
+   "where": "Menu ›  › رفع بيانات البوابة"
   },
   "hrros": {
    "title": "Monthly work schedules",
@@ -3588,7 +3618,7 @@ window.FLEX_GUIDE_EN={
      "You can edit, copy and delete."
     ]
    ],
-   "where": "Menu › Performance & Development › الاستبيانات والاختبارات"
+   "where": "Menu ›  › الاستبيانات والاختبارات"
   },
   "hrgr": {
    "title": "Greetings and occasions",
@@ -3620,7 +3650,7 @@ window.FLEX_GUIDE_EN={
      "A message can be in Arabic with an English version if the employee's portal is in English."
     ]
    ],
-   "where": "Menu › Employees › التهاني والمناسبات"
+   "where": "Menu ›  › التهاني والمناسبات"
   },
   "hras": {
    "title": "Assets",
@@ -3652,7 +3682,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Employees › العهد والأصول"
+   "where": "Menu ›  › العهد والأصول"
   },
   "hrloan": {
    "title": "Loans",
@@ -3672,7 +3702,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Payroll › السلف"
+   "where": "Menu ›  › السلف"
   },
   "hrgarn": {
    "title": "Judicial deductions and debts",
@@ -3716,7 +3746,7 @@ window.FLEX_GUIDE_EN={
      "The maximum limits are saved with \"Save limits\" and applied to the records."
     ]
    ],
-   "where": "Menu › Payroll › النفقة والديون"
+   "where": "Menu ›  › النفقة والديون"
   },
   "hrohs": {
    "title": "Disciplinary actions (OHS)",
@@ -3775,7 +3805,7 @@ window.FLEX_GUIDE_EN={
      "The published description appears to the employee in \"My profile → Job description\" in the portal."
     ]
    ],
-   "where": "Menu › Employees › التوصيف الوظيفي"
+   "where": "Menu ›  › التوصيف الوظيفي"
   },
   "hrkpp": {
    "title": "KPI proposals",
@@ -3800,7 +3830,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Performance & Development › مقترحات مؤشرات الأداء"
+   "where": "Menu ›  › مقترحات مؤشرات الأداء"
   },
   "hrkpi": {
    "title": "KPIs library",
@@ -3826,7 +3856,7 @@ window.FLEX_GUIDE_EN={
      "A position missing a section or unit appears under \"Unspecified\". The minimum of 4 KPIs and a total of exactly 100 are checked in goal-setting completeness, not at every single save. A position's KPIs can also be defined from \"Job descriptions\" in the position's \"Performance Measures\" card."
     ]
    ],
-   "where": "Menu › Performance & Development › KPIs library"
+   "where": "Menu ›  › KPIs library"
   },
   "hrperf": {
    "title": "Performance",
@@ -3884,7 +3914,7 @@ window.FLEX_GUIDE_EN={
      "If a warning says some grades are not linked to a group, open \"Settings\" and link them. The performance workbook is no longer used: nothing here reads or loads it. Managers rate their team's competencies from the portal, and training is on the \"Training\" screen."
     ]
    ],
-   "where": "Menu › Performance & Development › الأداء"
+   "where": "Menu ›  › الأداء"
   },
   "pset": {
    "title": "Portal settings",
@@ -3920,7 +3950,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › System & Data › إعدادات البوابة"
+   "where": "Menu ›  › إعدادات البوابة"
   },
   "mphone": {
    "title": "Mobile clock-in",
@@ -3952,7 +3982,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › Attendance & Leave › بصمة الموبايل"
+   "where": "Menu ›  › بصمة الموبايل"
   },
   "masterdata": {
    "title": "Master data",
@@ -3982,7 +4012,7 @@ window.FLEX_GUIDE_EN={
      "Changing an existing value can affect the screens that depend on it."
     ]
    ],
-   "where": "Menu › System & Data › Master Data"
+   "where": "Menu ›  › البيانات الأساسية"
   },
   "setlists": {
    "title": "Settings lists",
@@ -4001,7 +4031,7 @@ window.FLEX_GUIDE_EN={
      ]
     ]
    ],
-   "where": "Menu › System & Data › Lists Setting"
+   "where": "Menu ›  › قوايم الإعدادات"
   },
   "linkaudit": {
    "title": "Code reconciliation between systems",
@@ -4016,7 +4046,7 @@ window.FLEX_GUIDE_EN={
      "Cards: Workforce codes, attendance codes, performance codes, and reconciliation results. \"Export reconciliation results\" produces an Excel file."
     ]
    ],
-   "where": "Menu › System & Data › Data Reconciliation"
+   "where": "Menu ›  › مطابقة البيانات"
   },
   "sysaudit": {
    "title": "System audit",
@@ -4056,7 +4086,7 @@ window.FLEX_GUIDE_EN={
      "Results show as pass / warning / fail."
     ]
    ],
-   "where": "Menu › System & Data › التدقيق"
+   "where": "Menu ›  › التدقيق"
   },
   "files": {
    "title": "Settings and sources",
@@ -4107,7 +4137,7 @@ window.FLEX_GUIDE_EN={
      "You must choose again if the browser was closed or the page was reloaded."
     ]
    ],
-   "where": "Menu › System & Data › الإعدادات والمصادر"
+   "where": "Menu ›  › الإعدادات والمصادر"
   },
   "users": {
    "title": "Users & permissions",
@@ -4191,7 +4221,7 @@ window.FLEX_GUIDE_EN={
      "Permanent deletion cannot be undone."
     ]
    ],
-   "where": "Menu › System & Data › سلة المحذوفات"
+   "where": "Menu ›  › سلة المحذوفات"
   },
   "p-login": {
    "title": "Signing in to the portal",
