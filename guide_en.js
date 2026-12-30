@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226b80",
+ "version": "Flex-HRMIS_251226b81",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226b81": {
+   "title": "Delegation is now its own page under Management requests",
+   "items": [
+    "Delegation moved from My team to Management requests and shows only for managers and people who can delegate."
+   ]
+  },
   "Flex-HRMIS_251226b80": {
    "title": "Roster tab removed from Management requests",
    "items": [
@@ -5094,14 +5100,14 @@ window.FLEX_GUIDE_EN={
    "blocks": [
     [
      "p",
-     "From \"Team requests → Delegation → New delegation\": write the code or name of the person who will approve on your behalf, set the type (request approvals or others) and from and to, then \"Save delegation\"."
+     "From \"Management requests → Delegation → New delegation\": write the code or name of the person who will approve on your behalf, set the type (request approvals or others) and from and to, then \"Save delegation\"."
     ],
     [
      "note",
      "The delegate sees and approves on your behalf only within the scope and period you set."
     ]
    ],
-   "where": "Team requests → Delegation"
+   "where": "Management requests → Delegation"
   },
   "p-staff": {
    "title": "My team",

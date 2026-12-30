@@ -2831,11 +2831,11 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     rqmy:   { ar: 'طلباتي', en: 'My requests', ico: 'mine', panes: ['new', 'mine'], subs: [
       { p: 'new', v: '', ar: 'طلب جديد', en: 'New request' }, { p: 'mine', v: '', ar: 'حالة طلباتي', en: 'My requests status' }] },
     rqteam: { ar: 'فريقي', en: 'My team', ico: 'staff', panes: ['staff', 'team'], subs: [
-      { p: 'staff', v: '', ar: 'بيانات فريقي', en: 'My team' }, { p: 'team', v: 'pending', ar: 'طلبات فريقي', en: 'Team requests' }, { p: 'team', v: 'deleg', ar: 'التفويض', en: 'Delegation' }] },
+      { p: 'staff', v: '', ar: 'بيانات فريقي', en: 'My team' }, { p: 'team', v: 'pending', ar: 'طلبات فريقي', en: 'Team requests' }] },
     rqperf: { ar: 'إدارة الأداء', en: 'Performance management', ico: 'perf', panes: ['team'], subs: [
       { p: 'team', v: 'kpp', ar: 'مؤشرات الأداء', en: 'Performance indicators' }, { p: 'team', v: 'krd', ar: 'قراءات المؤشرات', en: 'KPI readings' }, { p: 'team', v: 'cmp', ar: 'تقييم الكفاءات', en: 'Competency ratings' }] },
     rqmgr:  { ar: 'طلبات الإدارة', en: 'Management requests', ico: 'mgr', panes: ['mgr'], subs: [
-      { p: 'mgr', v: 'new', ar: 'طلب جديد', en: 'New request' }, { p: 'mgr', v: 'status', ar: 'طلباتي للإدارة', en: 'My management requests' }] },
+      { p: 'mgr', v: 'new', ar: 'طلب جديد', en: 'New request' }, { p: 'mgr', v: 'status', ar: 'طلباتي للإدارة', en: 'My management requests' }, { p: 'team', v: 'deleg', ar: 'التفويض', en: 'Delegation' }] },
     rqhr:   { ar: 'موافقات HR', en: 'HR approvals', ico: 'hr', panes: ['hr', 'perm'], subs: [
       { p: 'hr', v: 'pending', ar: 'بانتظار قراري', en: 'Waiting for my decision' }, { p: 'hr', v: 'done', ar: 'سجل موافقات HR', en: 'HR approvals log' }, { p: 'perm', v: '', ar: 'صلاحيات الموافقات', en: 'Approval permissions' }] }
   };
@@ -2850,7 +2850,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     return true;
   }
   function rqFirst(g) { return RQ[g].subs.filter(rqSubVisible)[0] || null; }
-  function rqGroupOfPane(p) { if (p === 'team' && state.rqView && /^(kpp|krd|cmp)$/.test(state.rqView.team) && RQ.rqperf.subs.some(rqSubVisible)) return 'rqperf'; var k = Object.keys(RQ); for (var i = 0; i < k.length; i++) if (RQ[k[i]].panes.indexOf(p) >= 0 && RQ[k[i]].subs.some(rqSubVisible) && !(rqOldBtn(p) || document.body).classList.contains('hidden')) return k[i]; return ''; }
+  function rqGroupOfPane(p) { if (p === 'team' && state.rqView && /^(kpp|krd|cmp)$/.test(state.rqView.team) && RQ.rqperf.subs.some(rqSubVisible)) return 'rqperf'; if (p === 'team' && state.rqView && state.rqView.team === 'deleg' && RQ.rqmgr.subs.some(rqSubVisible)) return 'rqmgr'; var k = Object.keys(RQ); for (var i = 0; i < k.length; i++) if (RQ[k[i]].panes.indexOf(p) >= 0 && RQ[k[i]].subs.some(rqSubVisible) && !(rqOldBtn(p) || document.body).classList.contains('hidden')) return k[i]; return ''; }
   (function () {
     var before = document.getElementById('loanTab') || rqOldBtn('salary');
     Object.keys(RQ).forEach(function (g) {
