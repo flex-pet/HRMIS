@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226b81",
+ "version": "Flex-HRMIS_251226b83",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,20 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226b83": {
+   "title": "Manage HR program users from the portal",
+   "items": [
+    "A new super admin page: HR approvals > Users & permissions. Add a user with a permission template, change the template, disable or enable, unlock, issue a new temporary code, sign devices out, delete, plus forgot-PIN requests and the audit log.",
+    "Every change asks for your PIN again, and another super admin account cannot be changed from here.",
+    "Per-screen permissions are still edited in the HR program."
+   ]
+  },
+  "Flex-HRMIS_251226b82": {
+   "title": "Fingerprint sign-in shows only once turned on",
+   "items": [
+    "The fingerprint button appears on the sign-in screen only on a device where you turned it on from inside the app; before that only the code and PIN show."
+   ]
+  },
   "Flex-HRMIS_251226b81": {
    "title": "Delegation is now its own page under Management requests",
    "items": [

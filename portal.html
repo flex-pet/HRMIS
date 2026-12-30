@@ -1253,6 +1253,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       <button data-tab="team" id="teamTab" class="hidden"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="m9 13 2 2 4-4"/></svg></span><span class="bi"><span class="a">طلبات الفريق</span><span class="e">Team requests</span></span></button>
       <button data-tab="hr" id="hrTab" class="hidden"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/><path d="M12 22a10 10 0 1 0 0-20"/></svg></span><span class="bi"><span class="a">موافقات HR</span><span class="e">HR approvals</span></span></button>
       <button data-tab="perm" id="permTab" class="hidden"></button>
+      <button data-tab="usr" id="usrTab" class="hidden"></button>
       <button data-tab="sv" id="svTab"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h.01M9 16h.01M12 12h4M12 16h4"/></svg></span><span class="bi"><span class="a">الاستبيانات والاختبارات</span><span class="e">Surveys &amp; quizzes</span></span><span id="svBadge" class="tbadge hidden"></span></button>
       <button data-tab="fb"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span><span class="bi"><span class="a">شكاوي ومقترحات</span><span class="e">Complaints &amp; suggestions</span></span></button>
       <button data-tab="links"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="bi"><span class="a">روابط مفيدة</span><span class="e">Useful links</span></span></button>
@@ -1856,6 +1857,16 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
         <p class="small" id="apprScopeNote"></p>
         <div class="row2" style="margin-top:10px"><button id="apprSave"><span class="bi"><span class="a">حفظ الصلاحية</span><span class="e">Save permission</span></span></button>
         <button class="sec" id="apprClear"><span class="bi"><span class="a">مسح</span><span class="e">Clear</span></span></button></div>
+      </div>
+    </div>
+
+    <!-- HR PROGRAM USERS (super admin) -->
+    <div data-pane="usr" class="hidden">
+      <div class="card" id="usrCard">
+        <h2><span class="bi line"><span class="a">المستخدمون والصلاحيات</span><span class="e">Users &amp; permissions</span></span> <span class="rolebadge roleTag"></span></h2>
+        <p class="small bi"><span class="a">مستخدمو برنامج HR: إضافة، وقالب الصلاحيات، والإيقاف، والكود المؤقت. للسوبر أدمن بس، وكل تغيير بيطلب الـ PIN بتاعك.</span><span class="e">HR program users: add, permission template, disable and temporary code. Super admin only; every change asks for your PIN.</span></p>
+        <div id="usrMsg"></div>
+        <div id="usrBox"></div>
       </div>
     </div>
 
@@ -2792,6 +2803,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     if (name === 'mgr') { loadMgr(); loadRequests(); }
     if (name === 'hr') loadHr();
     if (name === 'perm') { if (state.manager && state.manager.isAdmin) loadAppr(); }
+    if (name === 'usr') loadUsr(); else { var _up = $('usrPin'); if (_up) _up.value = ''; }
     if (name === 'fb') { loadFb(); if (state.manager && (state.manager.isAdmin || state.manager.canFb)) { $('fbTabCard').classList.remove('hidden'); loadFbAdm(); } }
     if (name === 'sv') { loadSurveys(); if (state.manager && (state.manager.isAdmin || state.manager.canSv)) { $('svTabCard').classList.remove('hidden'); loadSvAdm(); } }
     if (name === 'ros') { try { var rtc = $('rosTeamCard'); if (state.manager && state.manager.isManager) { if (rtc) rtc.classList.remove('hidden'); loadRoster(); } else if (rtc) rtc.classList.add('hidden'); } catch (e) {} if (!fresh('rm')) loadAttendance(); }
@@ -2819,6 +2831,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     var tc = $('rosTeamCard'); if (tc) tc.classList.toggle('hidden', !(m && m.isManager));
     $('hrTab').classList.toggle('hidden', !(m && m.isApprover));
     $('hrTab').innerHTML = tabIco('hr') + bi('موافقات HR' + (m && m.hrPending ? ' (' + m.hrPending + ')' : ''), 'HR approvals' + (m && m.hrPending ? ' (' + m.hrPending + ')' : ''));
+    var ut = $('usrTab'); if (ut) { ut.classList.toggle('hidden', !(m && m.isSuper && !state.viewCode)); ut.innerHTML = tabIco('perm') + bi('المستخدمون والصلاحيات', 'Users & permissions'); }
     var pt = $('permTab'); if (pt) { pt.classList.toggle('hidden', !(m && m.isAdmin)); pt.innerHTML = tabIco('perm') + bi('صلاحيات الموافقات', 'Approval permissions'); }
     $('mgrTab').innerHTML = tabIco('mgr') + bi('طلبات الإدارة', 'Management requests');
     $('staffTab').innerHTML = tabIco('staff') + bi('فريقي' + (m && m.mgrPending ? ' (' + m.mgrPending + ')' : ''), 'My team' + (m && m.mgrPending ? ' (' + m.mgrPending + ')' : ''));
@@ -2836,13 +2849,14 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       { p: 'team', v: 'kpp', ar: 'مؤشرات الأداء', en: 'Performance indicators' }, { p: 'team', v: 'krd', ar: 'قراءات المؤشرات', en: 'KPI readings' }, { p: 'team', v: 'cmp', ar: 'تقييم الكفاءات', en: 'Competency ratings' }] },
     rqmgr:  { ar: 'طلبات الإدارة', en: 'Management requests', ico: 'mgr', panes: ['mgr'], subs: [
       { p: 'mgr', v: 'new', ar: 'طلب جديد', en: 'New request' }, { p: 'mgr', v: 'status', ar: 'طلباتي للإدارة', en: 'My management requests' }, { p: 'team', v: 'deleg', ar: 'التفويض', en: 'Delegation' }] },
-    rqhr:   { ar: 'موافقات HR', en: 'HR approvals', ico: 'hr', panes: ['hr', 'perm'], subs: [
-      { p: 'hr', v: 'pending', ar: 'بانتظار قراري', en: 'Waiting for my decision' }, { p: 'hr', v: 'done', ar: 'سجل موافقات HR', en: 'HR approvals log' }, { p: 'perm', v: '', ar: 'صلاحيات الموافقات', en: 'Approval permissions' }] }
+    rqhr:   { ar: 'موافقات HR', en: 'HR approvals', ico: 'hr', panes: ['hr', 'perm', 'usr'], subs: [
+      { p: 'hr', v: 'pending', ar: 'بانتظار قراري', en: 'Waiting for my decision' }, { p: 'hr', v: 'done', ar: 'سجل موافقات HR', en: 'HR approvals log' }, { p: 'perm', v: '', ar: 'صلاحيات الموافقات', en: 'Approval permissions' }, { p: 'usr', v: '', ar: 'المستخدمون والصلاحيات', en: 'Users & permissions' }] }
   };
   state.rqView = { team: 'pending', mgr: 'new', hr: 'pending' };
   function rqOldBtn(p) { return document.querySelector('#tabs button[data-tab="' + p + '"]'); }
   function rqSubVisible(s) {
     var b = rqOldBtn(s.p); if (!b || b.classList.contains('hidden')) return false;
+    if (s.p === 'usr') return !!(state.manager && state.manager.isSuper && !state.viewCode);
     if (s.p === 'ros') { var m = state.manager; return !!(m && m.isManager); }
     if (s.v === 'kpp') { var mk = state.manager; return !!(mk && mk.isManager); }
     if (s.v === 'krd' || s.v === 'cmp') { var mr = state.manager; return !!(mr && (mr.isManager || mr.actingFor)); }
@@ -4137,6 +4151,106 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     api('notesRead', { ids: [id] }).then(loadNotes).catch(function () {});
     $('notePanel').classList.add('hidden');
     if (tab && !state.viewCode) selectTab(tab);
+  });
+
+  /* ----- super admin: the HR program users and permissions, from the portal (his PIN is asked again for every change) ----- */
+  var USR = { d: null, pr: null, audit: null, issued: null, msg: null, busy: false };
+  var USR_ST = { active: ['نشط', 'Active', 'Approved'], pending: ['لسه ما حطش باسورد', 'No password yet', 'Pending'], disabled: ['موقوف', 'Disabled', 'Rejected'], locked: ['مقفول مؤقتاً', 'Temporarily locked', 'Rejected'] };
+  function usrPin() { var e = $('usrPin'); return e ? String(e.value || '').trim() : ''; }
+  function usrSay(t, k) { USR.msg = t ? { t: t, k: k || 'info' } : null; var m = $('usrMsg'); if (m) msg(m, t || '', k || 'info'); }
+  function loadUsr() {
+    if (!(state.manager && state.manager.isSuper) || state.viewCode) { $('usrBox').innerHTML = ''; return; }
+    $('usrBox').innerHTML = loadingHtml(); USR.issued = null; USR.audit = null;
+    Promise.all([api('puList'), api('puPinList').catch(function () { return { rows: [] }; })]).then(function (r) { USR.d = r[0]; USR.pr = r[1]; renderUsr(); })
+      .catch(function (e) { if (!handleError(e)) $('usrBox').innerHTML = errHtml(e); });
+  }
+  function usrTplOpts(d, sel, blank) {
+    return (blank ? '<option value="">' + esc(blank) + '</option>' : '') + Object.keys(d.templates || {}).map(function (n) { return '<option value="' + esc(n) + '"' + (n === sel ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('');
+  }
+  function renderUsr() {
+    var d = USR.d, keepPin = usrPin(), h = '';
+    if (!d) return;
+    h += '<label for="usrPin">' + bi('الـ PIN بتاعك (مطلوب لأي تغيير)', 'Your PIN (needed for any change)') + '</label><input id="usrPin" type="password" inputmode="numeric" autocomplete="off" maxlength="12">';
+    if (USR.issued) h += '<div class="msg ok" style="margin-top:10px"><b>' + esc(USR.issued.name + ' · ' + USR.issued.code) + '</b><br>' + esc(L('الكود المؤقت: ', 'Temporary code: ')) + '<b dir="ltr" style="font-size:1.2em;letter-spacing:2px">' + esc(USR.issued.temp) + '</b><br><span class="small">' + esc(L('سلّمه للموظف دلوقتي، مش هيظهر تاني. صالح لحد ', 'Give it to the employee now; it will not show again. Valid until ') + dmy(String(USR.issued.expires).slice(0, 10))) + '</span></div>';
+    var pend = USR.pr && USR.pr.rows ? USR.pr.rows.filter(function (r) { return r.status === 'Pending'; }) : [];
+    if (pend.length) h += '<h3 class="xh">' + bi('طلبات نسيان الـ PIN', 'Forgot-PIN requests') + ' (' + pend.length + ')</h3>' + pend.map(function (r) {
+      return '<div class="req"><div class="top"><b>' + esc(r.name + ' · ' + r.code) + '</b></div><div class="meta">' + esc((r.dept || '') + ' · ' + dmy(String(r.at).slice(0, 10))) + '</div><div class="req-acts"><button type="button" data-usr="pinok" data-id="' + esc(r.id) + '">' + bi('موافقة', 'Approve') + '</button> <button type="button" class="sec" data-usr="pinno" data-id="' + esc(r.id) + '">' + bi('رفض', 'Reject') + '</button></div></div>';
+    }).join('');
+    h += '<h3 class="xh">' + bi('إضافة مستخدم لبرنامج HR', 'Add an HR program user') + '</h3>';
+    h += '<datalist id="usrPeople">' + Object.keys(d.names || {}).sort().map(function (c) { return '<option value="' + esc(c + ' · ' + d.names[c].n) + '"></option>'; }).join('') + '</datalist>';
+    h += '<label for="usrNewEmp">' + bi('الموظف (الكود أو الاسم)', 'Employee (code or name)') + '</label><input id="usrNewEmp" list="usrPeople" autocomplete="off">';
+    h += '<label for="usrNewTpl">' + bi('قالب الصلاحيات', 'Permission template') + '</label><select id="usrNewTpl">' + usrTplOpts(d, '', L('اختار القالب', 'Choose a template')) + '</select>';
+    h += '<label for="usrNewNote">' + bi('ملاحظة (اختياري)', 'Note (optional)') + '</label><input id="usrNewNote" maxlength="200">';
+    h += '<button type="button" class="btn-block" data-usr="add" style="margin-top:10px">' + bi('إضافة المستخدم', 'Add the user') + '</button>';
+    h += '<h3 class="xh">' + bi('المستخدمون', 'Users') + ' (' + d.rows.length + ')</h3>';
+    h += d.rows.map(function (u) {
+      var st = USR_ST[u.status] || [u.status, u.status, 'Pending'], me = state.profile && String(state.profile.EmpCode) === u.code;
+      var acts = '';
+      if (!u.super) {
+        acts += '<select data-usrtpl="' + esc(u.code) + '" data-was="' + esc(u.template || '') + '">' + usrTplOpts(d, u.template || '', L('بدون قالب', 'No template')) + '</select> <button type="button" class="sec" data-usr="tpl" data-code="' + esc(u.code) + '" disabled>' + bi('حفظ القالب', 'Save template') + '</button> ';
+        acts += '<button type="button" class="sec" data-usr="' + (u.status === 'disabled' ? 'enable' : 'disable') + '" data-code="' + esc(u.code) + '">' + (u.status === 'disabled' ? bi('تفعيل', 'Enable') : bi('إيقاف', 'Disable')) + '</button> ';
+        if (u.status === 'locked') acts += '<button type="button" class="sec" data-usr="unlock" data-code="' + esc(u.code) + '">' + bi('فك القفل', 'Unlock') + '</button> ';
+        acts += '<button type="button" class="sec" data-usr="temp" data-code="' + esc(u.code) + '">' + bi('كود مؤقت جديد', 'New temporary code') + '</button> ';
+      }
+      if (u.devices && u.devices.length) acts += '<button type="button" class="sec" data-usr="revoke" data-code="' + esc(u.code) + '">' + bi('إنهاء الجلسات', 'Sign out devices') + '</button> ';
+      if (!u.super) acts += '<button type="button" class="sec" data-usr="del" data-code="' + esc(u.code) + '">' + bi('حذف', 'Delete') + '</button>';
+      return '<div class="req"><div class="top"><b>' + esc(u.name + ' · ' + u.code) + '</b><span class="badge b-' + st[2] + '">' + bi(st[0], st[1]) + '</span></div>' +
+        '<div class="meta">' + esc((u.dept || '') + (u.super ? ' · ' + L('سوبر أدمن', 'Super admin') : '') + ' · ' + (u.template ? L('قالب: ', 'Template: ') + u.template : u.super ? L('كل الصلاحيات', 'All permissions') : L('صلاحيات مخصصة', 'Custom permissions'))) + '</div>' +
+        '<div class="meta">' + esc(L('آخر دخول: ', 'Last sign-in: ') + (u.lastLogin ? dmy(String(u.lastLogin).slice(0, 10)) : '—') + ' · ' + L('أجهزة مسجّلة: ', 'Signed-in devices: ') + (u.devices || []).length) + '</div>' +
+        (u.note ? '<div class="meta">' + esc(u.note) + '</div>' : '') + (acts ? '<div class="req-acts">' + acts + '</div>' : '') + '</div>';
+    }).join('');
+    h += '<div style="margin-top:12px"><button type="button" class="sec" data-usr="audit">' + bi(USR.audit ? 'إخفاء سجل التدقيق' : 'عرض سجل التدقيق', USR.audit ? 'Hide the audit log' : 'Show the audit log') + '</button></div>';
+    if (USR.audit) h += '<div class="tw"><table class="grid"><thead><tr><th>' + esc(L('الوقت', 'Time')) + '</th><th>' + esc(L('الكود', 'Code')) + '</th><th>' + esc(L('الإجراء', 'Action')) + '</th><th>' + esc(L('بواسطة', 'By')) + '</th></tr></thead><tbody>' + USR.audit.slice(0, 60).map(function (r) {
+      return '<tr><td>' + esc(dmy(String(r.at).slice(0, 10)) + ' ' + String(r.at).slice(11, 16)) + '</td><td>' + esc(r.code) + '</td><td>' + esc(r.action + (r.detail ? ' · ' + r.detail : '')) + '</td><td>' + esc(r.by) + '</td></tr>';
+    }).join('') + '</tbody></table></div>';
+    $('usrBox').innerHTML = h;
+    if (keepPin && $('usrPin')) $('usrPin').value = keepPin;
+    if (USR.msg) usrSay(USR.msg.t, USR.msg.k);
+  }
+  function usrDo(action, req, ask, done, after) {
+    var pin = usrPin();
+    if (!pin) { usrSay(L('اكتب الـ PIN بتاعك الأول', 'Type your PIN first'), 'err'); var p0 = $('usrPin'); if (p0) p0.focus(); return; }
+    if (ask && !window.confirm(ask)) return;
+    if (USR.busy) return; USR.busy = true; usrSay(L('جاري التنفيذ...', 'Working...'), 'info');
+    var r = {}; Object.keys(req || {}).forEach(function (k) { r[k] = req[k]; }); r.pin = pin;
+    api(action, r).then(function (j) {
+      if (j.rows && j.templates) { USR.d = j; USR.issued = j.issued || null; }
+      usrSay(done, 'ok');
+      if (after) return after(j);
+    }).then(function () { renderUsr(); }).catch(function (e) { if (!handleError(e)) usrSay(e.message, 'err'); })
+      .then(function () { USR.busy = false; });
+  }
+  $('usrBox').addEventListener('change', function (ev) {
+    var t = ev.target; if (!t.hasAttribute || !t.hasAttribute('data-usrtpl')) return;
+    var b = $('usrBox').querySelector('button[data-usr="tpl"][data-code="' + t.getAttribute('data-usrtpl') + '"]'); if (b) b.disabled = t.value === t.getAttribute('data-was') || !t.value;
+  });
+  $('usrBox').addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('button[data-usr]'); if (!b) return;
+    var a = b.getAttribute('data-usr'), code = b.getAttribute('data-code') || '', d = USR.d, u = d && d.rows.filter(function (x) { return x.code === code; })[0], nm = u ? u.name + ' (' + code + ')' : code;
+    if (a === 'audit') {
+      if (USR.audit) { USR.audit = null; renderUsr(); return; }
+      api('puAudit').then(function (j) { USR.audit = j.rows || []; renderUsr(); }).catch(function (e) { if (!handleError(e)) usrSay(e.message, 'err'); });
+      return;
+    }
+    if (a === 'add') {
+      var raw = String(($('usrNewEmp') || {}).value || '').trim(), c = raw.split(' · ')[0].trim();
+      if (!c) { usrSay(L('اختار الموظف', 'Choose the employee'), 'err'); return; }
+      if (!d.names[c]) { var q = raw.toLowerCase(), hit = Object.keys(d.names).filter(function (k) { return k.toLowerCase() === q || String(d.names[k].n).toLowerCase().indexOf(q) >= 0; }); if (hit.length === 1) c = hit[0]; else { usrSay(hit.length > 1 ? L('في أكتر من موظف بالاسم ده، اختار من القائمة', 'More than one match, pick from the list') : L('الموظف مش موجود', 'Employee not found'), 'err'); return; } }
+      var tpl = String(($('usrNewTpl') || {}).value || ''); if (!tpl) { usrSay(L('اختار قالب الصلاحيات', 'Choose a permission template'), 'err'); return; }
+      usrDo('puCreate', { code: c, template: tpl, note: String(($('usrNewNote') || {}).value || '').trim() }, L('إضافة ' + (d.names[c] ? d.names[c].n : c) + ' كمستخدم لبرنامج HR بقالب «' + tpl + '»؟', 'Add ' + (d.names[c] ? d.names[c].n : c) + ' as an HR program user with the "' + tpl + '" template?'), L('اتضاف المستخدم. الكود المؤقت فوق.', 'The user was added. The temporary code is above.'));
+      return;
+    }
+    if (a === 'pinok' || a === 'pinno') {
+      var ok = a === 'pinok';
+      usrDo('puPinDecide', { id: b.getAttribute('data-id'), decision: ok ? 'approve' : 'reject' }, L(ok ? 'الموافقة على طلب نسيان الـ PIN؟' : 'رفض طلب نسيان الـ PIN؟', ok ? 'Approve the forgot-PIN request?' : 'Reject the forgot-PIN request?'), L(ok ? 'تمت الموافقة' : 'تم الرفض', ok ? 'Approved' : 'Rejected'), function () { return api('puPinList').then(function (j) { USR.pr = j; }); });
+      return;
+    }
+    if (a === 'tpl') { var sel = $('usrBox').querySelector('select[data-usrtpl="' + code + '"]'); if (!sel || !sel.value) return; usrDo('puSet', { code: code, template: sel.value }, L('تغيير قالب ' + nm + ' إلى «' + sel.value + '»؟', 'Change the template of ' + nm + ' to "' + sel.value + '"?'), L('اتحفظ القالب', 'Template saved')); return; }
+    if (a === 'disable' || a === 'enable') { var dis = a === 'disable'; usrDo('puSet', { code: code, status: dis ? 'disabled' : 'active' }, L((dis ? 'إيقاف ' : 'تفعيل ') + nm + '؟', (dis ? 'Disable ' : 'Enable ') + nm + '?'), L(dis ? 'اتوقف الحساب' : 'اتفعّل الحساب', dis ? 'Account disabled' : 'Account enabled')); return; }
+    if (a === 'unlock') { usrDo('puSet', { code: code, unlock: true }, L('فك قفل ' + nm + '؟', 'Unlock ' + nm + '?'), L('اتفك القفل', 'Unlocked')); return; }
+    if (a === 'temp') { usrDo('puTemp', { code: code }, L('إصدار كود مؤقت جديد لـ ' + nm + '؟ هيخرّجه من كل أجهزته.', 'Issue a new temporary code for ' + nm + '? It signs him out everywhere.'), L('اتعمل كود مؤقت جديد، فوق.', 'A new temporary code was issued, above.')); return; }
+    if (a === 'revoke') { usrDo('puRevoke', { code: code }, L('إنهاء كل جلسات ' + nm + '؟', 'Sign ' + nm + ' out everywhere?'), L('اتنهت الجلسات', 'Sessions ended')); return; }
+    if (a === 'del') { usrDo('puDelete', { code: code }, L('حذف حساب ' + nm + ' من برنامج HR نهائياً؟', 'Delete the HR program account of ' + nm + ' for good?'), L('اتحذف الحساب', 'Account deleted')); return; }
   });
 
   /* ----- complaints and suggestions ----- */
@@ -6945,7 +7059,8 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
   function bioSupported() { return !!(window.isSecureContext && location.protocol === 'https:' && window.PublicKeyCredential && navigator.credentials && navigator.credentials.create && navigator.credentials.get); }
   var BIO_CANCEL = 'تم الإلغاء، أو مفيش بصمة/قفل شاشة متسجل على الموبايل. سجّل بصمتك من إعدادات الموبايل وحاول تاني | Cancelled, or no fingerprint/screen lock is set up on this phone. Set one up in phone settings and try again';
   var BIO_UNSUPPORTED = 'الدخول بالبصمة محتاج رابط https وموبايل عليه بصمة أو قفل شاشة | Fingerprint sign-in needs an https link and a phone with fingerprint or screen lock';
-  function renderBioLogin() { $('bioBox').classList.toggle('hidden', !bioSupported()); }
+  /* the fingerprint option shows on the sign-in screen only on a device where it was turned on from inside the app */
+  function renderBioLogin() { var on = false; try { on = bioSupported() && !!devGet(); } catch (e) {} $('bioBox').classList.toggle('hidden', !on); }
   function renderBio() {
     var d=devGet(), mine=d && state.profile && String(d.empCode)===String(state.profile.EmpCode), ok=bioSupported();
     $('bioState').innerHTML = !ok ? esc(pickBi(BIO_UNSUPPORTED)) : (mine ? '&#9989; '+esc(L('مفعّل على هذا الجهاز','Turned on for this device')) : esc(L('غير مفعّل على هذا الجهاز','Not turned on for this device')));
@@ -8288,7 +8403,7 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
     show('loginView');
     renderBioLogin(); // Show the passkey sign-in option on the first page load, not only after logout or language change.
     /* last sign-in was by fingerprint: open the fingerprint prompt by itself (not after a manual sign-out, so another person can sign in) */
-    try { if (localStorage.getItem('flexpet_login_method') === 'bio' && !sessionStorage.getItem('flexpet_no_auto_bio') && $('empCode').value.trim() && bioSupported() && apiUrl()) setTimeout(function () { if (!$('bioBtn').disabled && !$('loginView').classList.contains('hidden')) $('bioBtn').click(); }, 500); } catch (e) {}
+    try { if (localStorage.getItem('flexpet_login_method') === 'bio' && !sessionStorage.getItem('flexpet_no_auto_bio') && $('empCode').value.trim() && bioSupported() && devGet() && apiUrl()) setTimeout(function () { if (!$('bioBtn').disabled && !$('loginView').classList.contains('hidden')) $('bioBtn').click(); }, 500); } catch (e) {}
     if (!apiUrl()) msg($('loginMsg'), 'أول مرة؟ اضغط "إعدادات الاتصال" وألصق رابط الخدمة من HR. | First time? Open "Connection settings" and paste the service link from HR.', 'info');
   }
 
