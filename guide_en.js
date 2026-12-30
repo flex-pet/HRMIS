@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a162",
+ "version": "Flex-HRMIS_251226b63",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,113 +13,113 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
-  "Flex-HRMIS_251226a162": {
+  "Flex-HRMIS_251226b63": {
    "title": "Plant column in Arabic",
    "items": [
     "The word Corporate in the Plant column of the reports now shows as the Arabic name on the Arabic screen."
    ]
   },
-  "Flex-HRMIS_251226a161": {
+  "Flex-HRMIS_251226b62": {
    "title": "Larger list titles",
    "items": [
     "The list titles on the home page are back to white and a little larger, still on one line."
    ]
   },
-  "Flex-HRMIS_251226a160": {
+  "Flex-HRMIS_251226b61": {
    "title": "Home list title colour",
    "items": [
     "The list titles on the home page now use the same colour as the Apps heading (light blue in dark mode)."
    ]
   },
-  "Flex-HRMIS_251226a159": {
+  "Flex-HRMIS_251226b60": {
    "title": "Calendar joins the one-open rule, logo shine is back",
    "items": [
     "Opening the calendar now closes My day, the phone punch and the groups, and opening any of them closes the calendar.",
     "The logo shine is back on the page and the portal, without the shadow or the box."
    ]
   },
-  "Flex-HRMIS_251226a158": {
+  "Flex-HRMIS_251226b59": {
    "title": "One open block at a time on the home page",
    "items": [
     "Opening My day, the calendar, the phone punch or any group on the home page closes whichever was open before. Expand all still opens everything."
    ]
   },
-  "Flex-HRMIS_251226a157": {
+  "Flex-HRMIS_251226b58": {
    "title": "Work schedules in HR approvals",
    "items": [
     "Work schedules sent by managers now appear in HR approvals in the portal, with a summary (period, request type, number of employees) and a View the schedule button before you approve or reject."
    ]
   },
-  "Flex-HRMIS_251226a156": {
+  "Flex-HRMIS_251226b57": {
    "title": "Sub-tab buttons use two lines at most",
    "items": [
     "The management-request buttons (New request / Roster / My management requests) are smaller and size to their text, so they never take more than two lines."
    ]
   },
-  "Flex-HRMIS_251226a155": {
+  "Flex-HRMIS_251226b56": {
    "title": "Faster, lighter work-schedule page",
    "items": [
     "The managers shift-planning page no longer freezes: each cell is a tile that opens one picker from the bottom (A / B / C / Off / Clear).",
     "Ticking employees, Apply, Repeat first week and Copy previous period now update instantly without redrawing the grid or jumping back to the top."
    ]
   },
-  "Flex-HRMIS_251226a154": {
+  "Flex-HRMIS_251226b55": {
    "title": "Yellow loading line starts and ends at the corner",
    "items": [
     "The yellow line around the icon now starts and ends exactly at a corner instead of the middle of a side, on the page and the portal."
    ]
   },
-  "Flex-HRMIS_251226a153": {
+  "Flex-HRMIS_251226b54": {
    "title": "Expand all and Collapse all work again",
    "items": [
     "The Expand all / Collapse all button opens every group on the home page and in the side menu again. Opening a single group by hand still closes the previous one."
    ]
   },
-  "Flex-HRMIS_251226a152": {
+  "Flex-HRMIS_251226b53": {
    "title": "Page loading indicator matches the portal",
    "items": [
     "The indicator around the loading icon on the page now has the same motion and colour as the portal: it circles for as long as loading lasts, yellow in dark mode and deep orange in light mode."
    ]
   },
-  "Flex-HRMIS_251226a151": {
+  "Flex-HRMIS_251226b52": {
    "title": "Loading shown as an icon with a yellow frame, no box",
    "items": [
     "The loading box with the spinner inside is gone from the page and the portal. Loading is now the app icon with a yellow frame around it, with the message below as plain text.",
     "On the page the frame advances with the loading and completes when it finishes. On the attendance import and save-to-file screens and in the employee portal the frame keeps circling while you wait."
    ]
   },
-  "Flex-HRMIS_251226a150": {
+  "Flex-HRMIS_251226b51": {
    "title": "Yellow progress frame around the loading icon",
    "items": [
     "A yellow line around the app icon in the loading box now advances while loading and completes its circuit as soon as loading finishes. The progress is approximate because the server does not report a real percentage."
    ]
   },
-  "Flex-HRMIS_251226a149": {
+  "Flex-HRMIS_251226b50": {
    "title": "Loading icon above the box",
    "items": [
     "The app icon on the loading screen now sits above the loading box instead of inside it."
    ]
   },
-  "Flex-HRMIS_251226a148": {
+  "Flex-HRMIS_251226b49": {
    "title": "Small icon in the loading box",
    "items": [
     "The loading box on the page now shows the small app icon (the globe), like the employee portal, instead of the wide logo."
    ]
   },
-  "Flex-HRMIS_251226a147": {
+  "Flex-HRMIS_251226b48": {
    "title": "Clearer frame on the selected days",
    "items": [
     "When you pick a status (such as Late days), the matching days in the calendar now get a thicker frame with a clear glow in light and dark mode.",
     "The side menu now keeps one group open at a time: opening a group closes the previous one."
    ]
   },
-  "Flex-HRMIS_251226a146": {
+  "Flex-HRMIS_251226b47": {
    "title": "Clearer selection frame on tiles",
    "items": [
     "The frame around the selected tile in the attendance summary (such as Late days) is now thicker and clearer in light and dark mode."
    ]
   },
-  "Flex-HRMIS_251226a145": {
+  "Flex-HRMIS_251226b46": {
    "title": "Portal home: approval requests and group counters",
    "items": [
     "For managers: a red card at the top of the home page, Requests waiting for your approval, with the count; one tap opens My team or HR approvals.",
@@ -127,97 +127,97 @@ window.FLEX_GUIDE_EN={
     "Opening a group closes the previous one, so the home page stays tidy."
    ]
   },
-  "Flex-HRMIS_251226a144": {
+  "Flex-HRMIS_251226b45": {
    "title": "Reason before delegation in the leave request",
    "items": [
     "In the portal leave request, the Reason field now comes before the delegation of approvals.",
     "The (optional)/(required) tag next to the covering colleague now follows the screen language."
    ]
   },
-  "Flex-HRMIS_251226a143": {
+  "Flex-HRMIS_251226b44": {
    "title": "Brighter, more distinct shift colours",
    "items": [
     "Shift colours in the portal roster are now brighter and easier to tell apart (blue, violet, yellow, pink, and green for days off), with text still readable in light and dark mode."
    ]
   },
-  "Flex-HRMIS_251226a142": {
+  "Flex-HRMIS_251226b43": {
    "title": "Logo in the loading box",
    "items": [
     "The loading box (Working…) now shows the Flex PET logo above the spinner, in light and dark mode."
    ]
   },
-  "Flex-HRMIS_251226a141": {
+  "Flex-HRMIS_251226b42": {
    "title": "Install the HR page as an app",
    "items": [
     "The HR page can now be installed as an app from Chrome with the same icon as the portal (globe on navy) and the name Flex PET-HR. If it was added before, remove the old icon and install it again from the Chrome menu (Install)."
    ]
   },
-  "Flex-HRMIS_251226a140": {
+  "Flex-HRMIS_251226b41": {
    "title": "Install the portal as a phone app",
    "items": [
     "The portal can now be installed as an app from Chrome with its new icon (globe on navy) and the name Flex PET-HR portal in both languages. If it was added before, remove the old icon and install it again from the Chrome menu (Install)."
    ]
   },
-  "Flex-HRMIS_251226a139": {
+  "Flex-HRMIS_251226b40": {
    "title": "Portal loading screen and sign-in card",
    "items": [
     "When you open the portal while already signed in, a clean loading screen shows the app icon and a clear spinner in light and dark mode, instead of an empty page.",
     "The sign-in card now fades in gently instead of popping up."
    ]
   },
-  "Flex-HRMIS_251226a138": {
+  "Flex-HRMIS_251226b39": {
    "title": "Portal launch screen in the brand colour",
    "items": [
     "The portal app icon is now the globe on a navy background instead of light blue, and the launch screen background is navy, so the move to the sign-in screen is calmer. An icon already on the phone changes after you remove it and add it to the Home screen again."
    ]
   },
-  "Flex-HRMIS_251226a137": {
+  "Flex-HRMIS_251226b38": {
    "title": "Cleaned white inside logo letters",
    "items": [
     "Removed the white fill that showed inside the hollow letters of the logo caption (such as P, G and Y) on dark backgrounds."
    ]
   },
-  "Flex-HRMIS_251226a136": {
+  "Flex-HRMIS_251226b37": {
    "title": "Transparent logo, no boxes",
    "items": [
     "The header logo now has no shadow or frame around it in light and dark mode, on the page and the portal.",
     "The login and print logo now has a transparent background instead of white, so it looks clean on any colour."
    ]
   },
-  "Flex-HRMIS_251226a135": {
+  "Flex-HRMIS_251226b36": {
    "title": "File status buttons on the tab row",
    "items": [
     "The file status and refresh buttons (Workforce, Attendance, Performance, Payroll) now sit on the same row as the screen tabs: far left on the Arabic screen and far right on the English one.",
     "The details window opens toward the screen so it is not cut off."
    ]
   },
-  "Flex-HRMIS_251226a134": {
+  "Flex-HRMIS_251226b35": {
    "title": "Removed the Open leaves & full calendar button",
    "items": [
     "The Open leaves & full calendar button was removed from the home calendar card. The Leaves screen is still available from the menu."
    ]
   },
-  "Flex-HRMIS_251226a133": {
+  "Flex-HRMIS_251226b34": {
    "title": "Tanween fatha on the alif",
    "items": [
     "The Arabic tanween fatha now sits on the alif in all Arabic text instead of on the letter before it.",
     "This covers the page, the portal, the user guide and the service messages, and any data written the old way that shows on screen."
    ]
   },
-  "Flex-HRMIS_251226a132": {
+  "Flex-HRMIS_251226b33": {
    "title": "Org chart: readable in dark mode and initials without the title",
    "items": [
     "The Vice President and second leader cards on the org chart are readable in dark mode (light text was on a light background).",
     "The initials in the circle now come from the name itself without the title (Mr., Mrs., Dr. and the Arabic titles), for example ST instead of MS."
    ]
   },
-  "Flex-HRMIS_251226a131": {
+  "Flex-HRMIS_251226b32": {
    "title": "Done task tick visible in dark mode (portal)",
    "items": [
     "The box of a finished task in My day now shows filled with a tick in dark mode."
    ]
   },
-  "Flex-HRMIS_251226a130": {
+  "Flex-HRMIS_251226b31": {
    "title": "Names, departments and sections in the screen language",
    "items": [
     "On the Arabic screen, employee and manager names show in Arabic when the Arabic name is recorded (they used to show in English, for example on the calendar card).",
@@ -226,13 +226,13 @@ window.FLEX_GUIDE_EN={
     "Anything with no recorded translation stays as it is. Fill in the Arabic name in the employee data or from the Missing Arabic report."
    ]
   },
-  "Flex-HRMIS_251226a129": {
+  "Flex-HRMIS_251226b30": {
    "title": "Portal: group titles no longer change colour when pressed",
    "items": [
     "Pressing a group title on the home page (My account, Work schedules, Management) no longer turns it dark blue. It keeps its look."
    ]
   },
-  "Flex-HRMIS_251226a128": {
+  "Flex-HRMIS_251226b29": {
    "title": "Portal: header buttons without boxes and readable shift colours",
    "items": [
     "The header buttons (refresh, search, theme, language, notifications, account) no longer have boxes around them.",
@@ -240,13 +240,13 @@ window.FLEX_GUIDE_EN={
     "The loading ring in light mode now visibly spins (it had one colour all around)."
    ]
   },
-  "Flex-HRMIS_251226a127": {
+  "Flex-HRMIS_251226b28": {
    "title": "The loading ring spins in light mode",
    "items": [
     "The Working… ring had one colour all around in light mode, so it looked frozen. It now has a pale track and a darker arc that spins."
    ]
   },
-  "Flex-HRMIS_251226a126": {
+  "Flex-HRMIS_251226b27": {
    "title": "The other operational lists are on the server",
    "items": [
     "Recruitment sources, requisition reasons, service end reasons, exit interview summaries and overall grades are now on the server like the universities, and are edited in the Reference lists on the server card of the Extended Master Data screen.",
@@ -254,7 +254,7 @@ window.FLEX_GUIDE_EN={
     "Renaming an item in a list does not change the value already saved on employees; the message warns you before saving."
    ]
   },
-  "Flex-HRMIS_251226a125": {
+  "Flex-HRMIS_251226b26": {
    "title": "Universities, specializations and qualifications lists on the server",
    "items": [
     "Universities and institutes, specializations and qualifications are now kept on the server (RefLists tab), not in the Excel file, and feed Edit employee and the data entry screens.",
@@ -263,62 +263,62 @@ window.FLEX_GUIDE_EN={
     "These three lists were removed from the old Lists Setting screen."
    ]
   },
-  "Flex-HRMIS_251226a124": {
+  "Flex-HRMIS_251226b25": {
    "title": "Search suggestions for University and Specialization",
    "items": [
     "The University / institute and Specialization fields (in Edit employee and the data entry screens) are now search boxes: type any part of the name in Arabic or English and pick from the suggestions; arrow keys and Enter work too."
    ]
   },
-  "Flex-HRMIS_251226a123": {
+  "Flex-HRMIS_251226b24": {
    "title": "Universities and specializations lists updated",
    "items": [
     "The standard universities list now follows the Ministry of Higher Education 2026 lists: public, private, national (ahlia), technological, foreign branches and international universities, each with an Arabic and English name.",
     "The standard specializations list now covers the faculties (medicine, engineering, science, agriculture, commerce, arts, education, computers, tourism, fine arts), and every specialization has an Arabic name."
    ]
   },
-  "Flex-HRMIS_251226a122": {
+  "Flex-HRMIS_251226b23": {
    "title": "Home calendar fix",
    "items": [
     "The day heading in the calendar events list no longer overlaps the events."
    ]
   },
-  "Flex-HRMIS_251226a121": {
+  "Flex-HRMIS_251226b22": {
    "title": "Tick in My day",
    "items": [
     "The tick on My day tasks is now clearly visible in dark mode."
    ]
   },
-  "Flex-HRMIS_251226a120": {
+  "Flex-HRMIS_251226b21": {
    "title": "Calendar summary look",
    "items": [
     "The summary of today's events on the calendar card now has a dot in the event colour before each item, and its count in brackets after it."
    ]
   },
-  "Flex-HRMIS_251226a119": {
+  "Flex-HRMIS_251226b20": {
    "title": "Today's events summary in the calendar",
    "items": [
     "When the calendar card on the home page is collapsed, a short summary of today's events (holiday, leaves, probation end, contract end, birthday) appears beside the title, without changing the card size."
    ]
   },
-  "Flex-HRMIS_251226a118": {
+  "Flex-HRMIS_251226b19": {
    "title": "Reset button",
    "items": [
     "The \"Reset order\" button in arrange mode is now just \"Reset\"."
    ]
   },
-  "Flex-HRMIS_251226a117": {
+  "Flex-HRMIS_251226b18": {
    "title": "Arrange button",
    "items": [
     "The \"Arrange tabs & pages\" button on the home page is now just \"Arrange\"."
    ]
   },
-  "Flex-HRMIS_251226a116": {
+  "Flex-HRMIS_251226b17": {
    "title": "Guide display fix",
    "items": [
     "Fixed the article title covering the first rows of tables in the guide, and fixed text being cut off in wide tables; table text now wraps instead of being clipped."
    ]
   },
-  "Flex-HRMIS_251226a115": {
+  "Flex-HRMIS_251226b16": {
    "title": "Unified system identity",
    "items": [
     "Unified colours across the app and the portal (brand blue for primary buttons, and green, yellow, red and blue for messages and statuses) that switch automatically between light and dark mode.",
@@ -328,32 +328,32 @@ window.FLEX_GUIDE_EN={
     "Added the guide article \"System identity: colours, font and buttons\"."
    ]
   },
-  "Flex-HRMIS_251226a114": {
+  "Flex-HRMIS_251226b15": {
    "title": "Alert colours in dark mode",
    "items": [
     "Alert boxes (yellow, red, green and blue) now use dark, readable colours in dark mode instead of the light background, on all screens."
    ]
   },
-  "Flex-HRMIS_251226a113": {
+  "Flex-HRMIS_251226b14": {
    "title": "Attendance message",
    "items": [
     "The success message of the fingerprint import is now readable in dark mode and disappears by itself after a few seconds."
    ]
   },
-  "Flex-HRMIS_251226a112": {
+  "Flex-HRMIS_251226b13": {
    "title": "Portal: calendar buttons",
    "items": [
     "In the employee portal, the previous month, Today and next month buttons are hidden while the calendar is collapsed."
    ]
   },
-  "Flex-HRMIS_251226a111": {
+  "Flex-HRMIS_251226b12": {
    "title": "Excel leftovers cleaned up",
    "items": [
     "Removed the import of the portal requests file and the export of decisions from the requests page, as the requests are read from the server.",
     "When the attendance data is on the server, the app no longer asks for permission to open the attendance file linked to the device."
    ]
   },
-  "Flex-HRMIS_251226a110": {
+  "Flex-HRMIS_251226b11": {
    "title": "Attendance is part of the competency score",
    "items": [
     "The competency score now includes an attendance part (20% by default, changed in Settings). The 1–5 attendance rating comes from the monthly average of absent and late days in the attendance data on the server.",
@@ -361,7 +361,7 @@ window.FLEX_GUIDE_EN={
     "The score follows the latest attendance data saved on the server."
    ]
   },
-  "Flex-HRMIS_251226a109": {
+  "Flex-HRMIS_251226b10": {
    "title": "Competency framework developed on the server",
    "items": [
     "The competency library has new types: Supervisory (for supervisors) and Functional (per department) besides Core and Leadership. Each competency has rating-level descriptions 1 to 5 and a linked training code.",
@@ -370,56 +370,56 @@ window.FLEX_GUIDE_EN={
     "In Settings a \"Supervisor\" column next to each job grade sets who gets the supervisory competencies."
    ]
   },
-  "Flex-HRMIS_251226a108": {
+  "Flex-HRMIS_251226b9": {
    "title": "Smaller page names inside menu groups",
    "items": [
     "Page names inside the menu groups are slightly smaller (12 instead of 13) so the group title stands out."
    ]
   },
-  "Flex-HRMIS_251226a107": {
+  "Flex-HRMIS_251226b8": {
    "title": "\"Reset order\" shows only in arrange mode",
    "items": [
     "The \"Reset order\" button shows only after you press \"Arrange tabs & pages\" and the order has been changed."
    ]
   },
-  "Flex-HRMIS_251226a106": {
+  "Flex-HRMIS_251226b7": {
    "title": "\"Arrange tabs & pages\" button on the home page",
    "items": [
     "The \"Arrange tabs & pages\" button moved from Settings to the \"Apps\" heading on the home page, next to \"Collapse all / Expand all\". \"Reset order\" shows beside it when the order has been changed."
    ]
   },
-  "Flex-HRMIS_251226a105": {
+  "Flex-HRMIS_251226b6": {
    "title": "\"My day\" and \"Calendar\" cards are independent",
    "items": [
     "Each card opens and closes on its own without affecting the other. When both are closed they have the same height.",
     "The calendar buttons (previous month / Today / next month) are hidden while it is closed and show when you open it."
    ]
   },
-  "Flex-HRMIS_251226a104": {
+  "Flex-HRMIS_251226b5": {
    "title": "\"My day\" and \"Calendar\" cards the same height",
    "items": [
     "On the home page the \"My day\" and \"Calendar\" cards now have the same height side by side."
    ]
   },
-  "Flex-HRMIS_251226a103": {
+  "Flex-HRMIS_251226b4": {
    "title": "\"Working…\" box shows above open windows",
    "items": [
     "The \"Working…\" box was hidden behind any open window (such as the contract renewal window), so the screen looked still while printing. It now shows above every window."
    ]
   },
-  "Flex-HRMIS_251226a102": {
+  "Flex-HRMIS_251226b3": {
    "title": "Direction of the 9-box \"Potential\" side labels in Arabic",
    "items": [
     "On the Arabic screen the side labels beside the 9-box grid now read top to bottom (reversed). The English screen is unchanged."
    ]
   },
-  "Flex-HRMIS_251226a101": {
+  "Flex-HRMIS_251226b2": {
    "title": "Renamed \"Talent and succession\"",
    "items": [
     "The screen is now \"Talent & Succession\" (Arabic: الإحلال والمواهب), the \"Succession\" tab and the succession plan card use the Arabic term «الإحلال»."
    ]
   },
-  "Flex-HRMIS_251226a100": {
+  "Flex-HRMIS_251226b1": {
    "title": "Menu group titles on one line",
    "items": [
     "All group titles on the home page and in the side menu are now one line (the font shrinks slightly for long titles). The \"Organization\" group is now \"Organization & Planning\"."

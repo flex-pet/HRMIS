@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a162",
+ "version": "Flex-HRMIS_251226b63",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a162",
-  "page": "Flex-HRMIS_251226a162",
-  "portal": "Flex-HRMIS_251226a162"
+  "code": "Flex-HRMIS_251226b63",
+  "page": "Flex-HRMIS_251226b63",
+  "portal": "Flex-HRMIS_251226b63"
  },
  "guides": [
   {
@@ -3543,7 +3543,7 @@ window.FLEX_GUIDE={
  ],
  "news": [
   {
-   "v": "Flex-HRMIS_251226a162",
+   "v": "Flex-HRMIS_251226b63",
    "date": "2026-12-30",
    "title": "عمود المصنع بالعربي",
    "items": [
@@ -3551,7 +3551,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a161",
+   "v": "Flex-HRMIS_251226b62",
    "date": "2026-12-30",
    "title": "عناوين القوائم أكبر",
    "items": [
@@ -3559,7 +3559,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a160",
+   "v": "Flex-HRMIS_251226b61",
    "date": "2026-12-30",
    "title": "لون عناوين القوائم في الرئيسية",
    "items": [
@@ -3567,7 +3567,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a159",
+   "v": "Flex-HRMIS_251226b60",
    "date": "2026-12-30",
    "title": "التقويم في قاعدة القايمة الواحدة، ورجوع لمعان اللوجو",
    "items": [
@@ -3576,7 +3576,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a158",
+   "v": "Flex-HRMIS_251226b59",
    "date": "2026-12-30",
    "title": "قايمة واحدة مفتوحة في الرئيسية",
    "items": [
@@ -3584,7 +3584,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a157",
+   "v": "Flex-HRMIS_251226b58",
    "date": "2026-12-29",
    "title": "جداول الورديات في موافقات HR",
    "items": [
@@ -3592,7 +3592,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a156",
+   "v": "Flex-HRMIS_251226b57",
    "date": "2026-12-29",
    "title": "أزرار التبويبات الفرعية سطرين على الأكتر",
    "items": [
@@ -3600,7 +3600,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a155",
+   "v": "Flex-HRMIS_251226b56",
    "date": "2026-12-29",
    "title": "جدول الورديات أسرع وأخف",
    "items": [
@@ -3609,7 +3609,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a154",
+   "v": "Flex-HRMIS_251226b55",
    "date": "2026-12-29",
    "title": "خط التحميل الأصفر من الركن للركن",
    "items": [
@@ -3617,7 +3617,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a153",
+   "v": "Flex-HRMIS_251226b54",
    "date": "2026-12-29",
    "title": "فتح الكل وقفل الكل شغالين تاني",
    "items": [
@@ -3625,7 +3625,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a152",
+   "v": "Flex-HRMIS_251226b53",
    "date": "2026-12-29",
    "title": "مؤشر التحميل في الصفحة زي البوابة",
    "items": [
@@ -3633,7 +3633,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a151",
+   "v": "Flex-HRMIS_251226b52",
    "date": "2026-12-29",
    "title": "التحميل بأيقونة وإطار أصفر بدل المربع",
    "items": [
@@ -3642,7 +3642,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a150",
+   "v": "Flex-HRMIS_251226b51",
    "date": "2026-12-29",
    "title": "إطار أصفر متقدم حوالين أيقونة التحميل",
    "items": [
@@ -3650,7 +3650,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a149",
+   "v": "Flex-HRMIS_251226b50",
    "date": "2026-12-29",
    "title": "أيقونة التحميل فوق المربع",
    "items": [
@@ -3658,7 +3658,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a148",
+   "v": "Flex-HRMIS_251226b49",
    "date": "2026-12-29",
    "title": "أيقونة صغيرة في مربع التحميل",
    "items": [
@@ -3666,7 +3666,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a146",
+   "v": "Flex-HRMIS_251226b47",
    "date": "2026-12-29",
    "title": "إطار اختيار البلاطة أوضح",
    "items": [
@@ -3674,7 +3674,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a147",
+   "v": "Flex-HRMIS_251226b48",
    "date": "2026-12-29",
    "title": "إطار الأيام المختارة أوضح",
    "items": [
@@ -3683,7 +3683,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a145",
+   "v": "Flex-HRMIS_251226b46",
    "date": "2026-12-29",
    "title": "رئيسية البوابة: طلبات الموافقة وعدّادات المجموعات",
    "items": [
@@ -3693,7 +3693,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a144",
+   "v": "Flex-HRMIS_251226b45",
    "date": "2026-12-29",
    "title": "السبب قبل التفويض في طلب الإجازة",
    "items": [
@@ -3702,7 +3702,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a143",
+   "v": "Flex-HRMIS_251226b44",
    "date": "2026-12-29",
    "title": "ألوان الشيفتات أزهى ومتباينة",
    "items": [
@@ -3710,7 +3710,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a142",
+   "v": "Flex-HRMIS_251226b43",
    "date": "2026-12-29",
    "title": "اللوجو في مربع التحميل",
    "items": [
@@ -3718,7 +3718,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a141",
+   "v": "Flex-HRMIS_251226b42",
    "date": "2026-12-29",
    "title": "تثبيت صفحة الموارد البشرية كتطبيق",
    "items": [
@@ -3726,7 +3726,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a140",
+   "v": "Flex-HRMIS_251226b41",
    "date": "2026-12-29",
    "title": "تثبيت البوابة كتطبيق على الموبايل",
    "items": [
@@ -3734,7 +3734,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a139",
+   "v": "Flex-HRMIS_251226b40",
    "date": "2026-12-29",
    "title": "شاشة تحميل البوابة وبطاقة الدخول",
    "items": [
@@ -3743,7 +3743,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a138",
+   "v": "Flex-HRMIS_251226b39",
    "date": "2026-12-29",
    "title": "شاشة فتح البوابة بلون الهوية",
    "items": [
@@ -3751,7 +3751,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a137",
+   "v": "Flex-HRMIS_251226b38",
    "date": "2026-12-29",
    "title": "تنضيف بياض داخل حروف اللوجو",
    "items": [
@@ -3759,7 +3759,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a136",
+   "v": "Flex-HRMIS_251226b37",
    "date": "2026-12-29",
    "title": "اللوجو شفاف بدون مربعات",
    "items": [
@@ -3768,7 +3768,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a135",
+   "v": "Flex-HRMIS_251226b36",
    "date": "2026-12-29",
    "title": "أزرار حالة الملف على صف التبويبات",
    "items": [
@@ -3777,7 +3777,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a134",
+   "v": "Flex-HRMIS_251226b35",
    "date": "2026-12-29",
    "title": "شلنا زرار «فتح الإجازات والتقويم الكامل»",
    "items": [
@@ -3785,7 +3785,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a133",
+   "v": "Flex-HRMIS_251226b34",
    "date": "2026-12-29",
    "title": "علامة التنوين على الألف",
    "items": [
@@ -3794,7 +3794,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a132",
+   "v": "Flex-HRMIS_251226b33",
    "date": "2026-12-29",
    "title": "الهيكل التنظيمي: ألوان واضحة في الوضع الداكن والحروف الأولى من غير اللقب",
    "items": [
@@ -3803,7 +3803,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a131",
+   "v": "Flex-HRMIS_251226b32",
    "date": "2026-12-29",
    "title": "علامة المهمة المنتهية ظاهرة في الوضع الداكن (البوابة)",
    "items": [
@@ -3811,7 +3811,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a130",
+   "v": "Flex-HRMIS_251226b31",
    "date": "2026-12-29",
    "title": "الأسماء والإدارات والأقسام بلغة الشاشة",
    "items": [
@@ -3822,7 +3822,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a129",
+   "v": "Flex-HRMIS_251226b30",
    "date": "2026-12-29",
    "title": "بوابة الموظف: عناوين المجموعات من غير تغيير لون عند الضغط",
    "items": [
@@ -3830,7 +3830,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a128",
+   "v": "Flex-HRMIS_251226b29",
    "date": "2026-12-29",
    "title": "بوابة الموظف: أزرار الهيدر من غير مربعات وألوان الشيفتات واضحة",
    "items": [
@@ -3840,7 +3840,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a127",
+   "v": "Flex-HRMIS_251226b28",
    "date": "2026-12-29",
    "title": "دايرة التحميل بتلف في الوضع الفاتح",
    "items": [
@@ -3848,7 +3848,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a126",
+   "v": "Flex-HRMIS_251226b27",
    "date": "2026-12-29",
    "title": "باقي القوائم التشغيلية على السيرفر",
    "items": [
@@ -3858,7 +3858,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a125",
+   "v": "Flex-HRMIS_251226b26",
    "date": "2026-12-29",
    "title": "قوائم الجامعات والتخصصات والمؤهلات على السيرفر",
    "items": [
@@ -3869,7 +3869,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a124",
+   "v": "Flex-HRMIS_251226b25",
    "date": "2026-12-29",
    "title": "بحث بالاقتراحات في الجامعة والتخصص",
    "items": [
@@ -3877,7 +3877,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a123",
+   "v": "Flex-HRMIS_251226b24",
    "date": "2026-12-29",
    "title": "تحديث قوائم الجامعات والتخصصات",
    "items": [
@@ -3886,7 +3886,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a122",
+   "v": "Flex-HRMIS_251226b23",
    "date": "2026-12-29",
    "title": "تصليح تقويم الصفحة الرئيسية",
    "items": [
@@ -3894,7 +3894,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a121",
+   "v": "Flex-HRMIS_251226b22",
    "date": "2026-12-29",
    "title": "علامة الصح في مهامي",
    "items": [
@@ -3902,7 +3902,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a120",
+   "v": "Flex-HRMIS_251226b21",
    "date": "2026-12-29",
    "title": "شكل ملخص التقويم",
    "items": [
@@ -3910,7 +3910,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a119",
+   "v": "Flex-HRMIS_251226b20",
    "date": "2026-12-29",
    "title": "ملخص أحداث اليوم في التقويم",
    "items": [
@@ -3918,7 +3918,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a118",
+   "v": "Flex-HRMIS_251226b19",
    "date": "2026-12-29",
    "title": "زر إعادة الضبط",
    "items": [
@@ -3926,7 +3926,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a117",
+   "v": "Flex-HRMIS_251226b18",
    "date": "2026-12-29",
    "title": "زر الترتيب",
    "items": [
@@ -3934,7 +3934,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a116",
+   "v": "Flex-HRMIS_251226b17",
    "date": "2026-12-29",
    "title": "إصلاح عرض الدليل",
    "items": [
@@ -3942,7 +3942,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a115",
+   "v": "Flex-HRMIS_251226b16",
    "date": "2026-12-29",
    "title": "هوية موحدة للنظام",
    "items": [
@@ -3954,7 +3954,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a114",
+   "v": "Flex-HRMIS_251226b15",
    "date": "2026-12-29",
    "title": "ألوان التنبيهات في الوضع الداكن",
    "items": [
@@ -3962,7 +3962,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a113",
+   "v": "Flex-HRMIS_251226b14",
    "date": "2026-12-29",
    "title": "رسالة الحضور",
    "items": [
@@ -3970,7 +3970,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a112",
+   "v": "Flex-HRMIS_251226b13",
    "date": "2026-12-29",
    "title": "البوابة: أزرار التقويم",
    "items": [
@@ -3978,7 +3978,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a111",
+   "v": "Flex-HRMIS_251226b12",
    "date": "2026-12-29",
    "title": "تنظيف بقايا ملفات Excel",
    "items": [
@@ -3987,7 +3987,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a110",
+   "v": "Flex-HRMIS_251226b11",
    "date": "2026-12-28",
    "title": "الحضور جزء من درجة الكفاءات",
    "items": [
@@ -3997,7 +3997,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a109",
+   "v": "Flex-HRMIS_251226b10",
    "date": "2026-12-28",
    "title": "تطوير إطار الكفاءات على السيرفر",
    "items": [
@@ -4008,7 +4008,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a108",
+   "v": "Flex-HRMIS_251226b9",
    "date": "2026-12-28",
    "title": "خط أسماء الصفحات داخل المجموعات أصغر",
    "items": [
@@ -4016,7 +4016,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a107",
+   "v": "Flex-HRMIS_251226b8",
    "date": "2026-12-28",
    "title": "«رجوع للترتيب الأصلي» يظهر في وضع الترتيب بس",
    "items": [
@@ -4024,7 +4024,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a106",
+   "v": "Flex-HRMIS_251226b7",
    "date": "2026-12-28",
    "title": "زرار «ترتيب التبويبات والصفحات» في الصفحة الرئيسية",
    "items": [
@@ -4032,7 +4032,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a105",
+   "v": "Flex-HRMIS_251226b6",
    "date": "2026-12-28",
    "title": "بطاقتا «يومي» و«التقويم» مستقلتين",
    "items": [
@@ -4041,7 +4041,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a104",
+   "v": "Flex-HRMIS_251226b5",
    "date": "2026-12-28",
    "title": "بطاقتا «يومي» و«التقويم» بنفس الطول",
    "items": [
@@ -4049,7 +4049,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a103",
+   "v": "Flex-HRMIS_251226b4",
    "date": "2026-12-28",
    "title": "صندوق «جاري التنفيذ…» يظهر فوق النوافذ المفتوحة",
    "items": [
@@ -4057,7 +4057,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a102",
+   "v": "Flex-HRMIS_251226b3",
    "date": "2026-12-28",
    "title": "اتجاه عناوين «الإمكانات» في شبكة 9-box بالعربي",
    "items": [
@@ -4065,7 +4065,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a101",
+   "v": "Flex-HRMIS_251226b2",
    "date": "2026-12-28",
    "title": "تغيير اسم «المواهب والخلفاء»",
    "items": [
@@ -4073,7 +4073,7 @@ window.FLEX_GUIDE={
    ]
   },
   {
-   "v": "Flex-HRMIS_251226a100",
+   "v": "Flex-HRMIS_251226b1",
    "date": "2026-12-28",
    "title": "عناوين مجموعات القائمة في سطر واحد",
    "items": [
