@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226b64",
+ "version": "Flex-HRMIS_251226b65",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226b65": {
+   "title": "Clearer logo caption",
+   "items": [
+    "The FLEX PET (EGYPT) S.A.E text under the header logo is bolder and clearer, on the page and the portal."
+   ]
+  },
   "Flex-HRMIS_251226b64": {
    "title": "Unified identity between the page and the portal",
    "items": [

@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226b64",
+ "version": "Flex-HRMIS_251226b65",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226b64",
-  "page": "Flex-HRMIS_251226b64",
-  "portal": "Flex-HRMIS_251226b64"
+  "code": "Flex-HRMIS_251226b65",
+  "page": "Flex-HRMIS_251226b65",
+  "portal": "Flex-HRMIS_251226b65"
  },
  "guides": [
   {
@@ -3542,6 +3542,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226b65",
+   "date": "2026-12-30",
+   "title": "خط اللوجو أوضح",
+   "items": [
+    "كتابة FLEX PET (EGYPT) S.A.E تحت اللوجو في الهيدر بقت أسمك وأوضح، في الصفحة والبوابة."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226b64",
    "date": "2026-12-30",
