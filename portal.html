@@ -495,6 +495,7 @@ label .bi .e{color:var(--muted)}
 .rstools{border:1px solid var(--line);border-radius:10px;padding:8px;margin:6px 0 10px;background:var(--surface2,#f8fafc)}
 .rst-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}.rst-row button{width:auto;flex:0 0 auto;padding:6px 12px;font-size:13px}
 .rst-row select{width:auto}.rsdays{display:flex;flex-wrap:wrap;gap:4px 10px}.rsdays label{margin:0;font-weight:400;font-size:13px;display:inline-flex;gap:4px;align-items:center}.rsdays input{width:auto;margin:0}
+.rsgrid tr.rsq-h{display:none}.rs-sbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.rs-sbar input{flex:1 1 200px;min-width:0}
 .rsgrid-w{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:10px}
 .rsgrid{border-collapse:separate;border-spacing:0;font-size:12px;width:max-content}
 .rsgrid th,.rsgrid td{border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);padding:2px;text-align:center;white-space:nowrap}
@@ -2834,7 +2835,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     rqperf: { ar: 'إدارة الأداء', en: 'Performance management', ico: 'perf', panes: ['team'], subs: [
       { p: 'team', v: 'kpp', ar: 'مؤشرات الأداء', en: 'Performance indicators' }, { p: 'team', v: 'krd', ar: 'قراءات المؤشرات', en: 'KPI readings' }, { p: 'team', v: 'cmp', ar: 'تقييم الكفاءات', en: 'Competency ratings' }] },
     rqmgr:  { ar: 'طلبات الإدارة', en: 'Management requests', ico: 'mgr', panes: ['mgr'], subs: [
-      { p: 'mgr', v: 'new', ar: 'طلب جديد', en: 'New request' }, { p: 'ros', v: '', ar: 'جدول المناوبات', en: 'Roster' }, { p: 'mgr', v: 'status', ar: 'طلباتي للإدارة', en: 'My management requests' }] },
+      { p: 'mgr', v: 'new', ar: 'طلب جديد', en: 'New request' }, { p: 'mgr', v: 'status', ar: 'طلباتي للإدارة', en: 'My management requests' }] },
     rqhr:   { ar: 'موافقات HR', en: 'HR approvals', ico: 'hr', panes: ['hr', 'perm'], subs: [
       { p: 'hr', v: 'pending', ar: 'بانتظار قراري', en: 'Waiting for my decision' }, { p: 'hr', v: 'done', ar: 'سجل موافقات HR', en: 'HR approvals log' }, { p: 'perm', v: '', ar: 'صلاحيات الموافقات', en: 'Approval permissions' }] }
   };
@@ -3680,61 +3681,76 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
   function rsColor(v) { if (!v) return ''; if (v === 'OFF') return '#86EFAC'; var i = ((RS.d && RS.d.shifts && RS.d.shifts.length ? RS.d.shifts : state.shifts) || []).map(function (s) { return s.code; }).indexOf(v); return RS_PAL[(i < 0 ? 0 : i) % RS_PAL.length]; }
   function rsLabel(v) { return v === 'OFF' ? L('راحة', 'Off') : v; }
   function loadRoster(period) {
+    if (period) RS.q = '';
     $('rosBox').innerHTML = loadingHtml();
     api('rosterInit', { request: period ? { period: period } : {} }).then(function (j) { rsSet(j); renderRoster(); })
       .catch(function (e) { if (!handleError(e)) $('rosBox').innerHTML = errHtml(e); });
   }
   function rsCur() { var d = RS.d; return d.periods.filter(function (p) { return p.key === d.period; })[0]; }
+  /* inside the planning window a manager can still ask to change an approved schedule: the screen then works like the changes mode */
+  function rsQn(v) { return String(v || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+  function rsVis(t) { var q = rsQn(RS.q); return !q || rsQn(t.name + ' ' + t.nameEn + ' ' + t.code).indexOf(q) >= 0; }
+  function rsUV() { return RS.d.team.filter(function (x) { return !rsLocked(x) && rsVis(x); }); }
+  function rsCnt() {
+    var c = $('rsCnt'); if (!c) return; var d = RS.d, vis = d.team.filter(rsVis).length, n = Object.keys(RS.sel).filter(function (k) { return RS.sel[k]; }).length;
+    c.textContent = L('ظاهر ' + vis + ' من ' + d.team.length + ' · المعلّمين: ' + n, 'Showing ' + vis + ' of ' + d.team.length + ' · Ticked: ' + n);
+    var b = document.querySelector('[data-rs="clr"]'); if (b) b.style.display = n ? '' : 'none';
+  }
+  function rsM() { var p = rsCur(); return p.mode === 'plan' && RS.adj ? 'adjust' : p.mode; }
   function rsSet(j) {
     RS.d = j; RS.grid = {}; RS.sel = {};
+    if (RS.adjP !== j.period) RS.adj = false; RS.adjP = j.period;
     var p = rsCur(), n = j.days.length;
+    if (p.mode === 'plan' && j.subs.some(function (s) { return s.Mine && s.Status === 'Pending' && s.Kind === 'Adjust'; })) RS.adj = true;
     j.team.forEach(function (t) {
       var pend = j.pending[t.code], base = j.eff[t.code], mine = pend && pend.mine ? j.subs.filter(function (s) { return s.RosterID === pend.id; })[0] : null, row;
-      if (p.mode === 'plan' && mine && mine.Kind === 'Plan' && mine.Days && mine.Days[t.code]) row = mine.Days[t.code].split('|');
+      if (rsM() === 'plan' && mine && mine.Kind === 'Plan' && mine.Days && mine.Days[t.code]) row = mine.Days[t.code].split('|');
       else row = base ? base.slice() : Array(n).fill('');
-      if (p.mode !== 'plan' && mine && mine.Kind === 'Adjust' && mine.Changes && mine.Changes[t.code]) Object.keys(mine.Changes[t.code]).forEach(function (i) { row[+i] = mine.Changes[t.code][i][1]; });
+      if (rsM() !== 'plan' && mine && mine.Kind === 'Adjust' && mine.Changes && mine.Changes[t.code]) Object.keys(mine.Changes[t.code]).forEach(function (i) { row[+i] = mine.Changes[t.code][i][1]; });
       RS.grid[t.code] = row;
     });
   }
-  function rsLocked(t) { var p = rsCur(), pend = RS.d.pending[t.code]; if (p.mode === 'view') return L('للعرض بس', 'View only'); if (pend && !pend.mine) return L('فيه طلب تحت المراجعة من مدير تاني', 'Another manager has a request under review'); if (p.mode === 'adjust' && !RS.d.eff[t.code]) return L('مفيش جدول معتمد', 'No approved schedule'); return ''; }
+  function rsLocked(t) { var p = rsCur(), pend = RS.d.pending[t.code]; if (rsM() === 'view') return L('للعرض بس', 'View only'); if (pend && !pend.mine) return L('فيه طلب تحت المراجعة من مدير تاني', 'Another manager has a request under review'); if (rsM() === 'adjust' && !RS.d.eff[t.code]) return L('مفيش جدول معتمد', 'No approved schedule'); return ''; }
   function renderRoster() {
     var d = RS.d, p = rsCur(), h = '';
     h += '<div class="row2"><div><label for="rsPer">' + bi('الفترة', 'Period') + '</label><select id="rsPer">' + d.periods.map(function (x) {
       var m = x.mode === 'plan' ? L('تخطيط لحد ', 'plan until ') + dmy(x.deadline) : x.mode === 'adjust' ? L('تعديل لحد ', 'changes until ') + dmy(x.close) : L('للعرض', 'view only');
       return '<option value="' + x.key + '"' + (x.key === d.period ? ' selected' : '') + '>' + esc(rsPerName(x.key) + ' · ' + dmy(x.from) + ' → ' + dmy(x.to) + ' · ' + m) + '</option>';
     }).join('') + '</select></div></div>';
-    var info = p.mode === 'plan' ? ['اعمل جدول الفترة دي لفريقك وابعته لـ HR قبل ' + dmy(p.deadline) + '. بعد موافقة HR كل موظف بيشوف جدوله.', 'Plan this period for your team and send it to HR before ' + dmy(p.deadline) + '. Once HR approves, each employee sees his schedule.']
-      : p.mode === 'adjust' ? ['عدّل أيام في الجدول المعتمد حسب التشغيل الفعلي (لحد ' + dmy(p.close) + '). التعديل بيروح لـ HR، ولو اترفض بيفضل الحساب على الجدول المعتمد.', 'Change days of the approved schedule to match the actual operation (until ' + dmy(p.close) + '). The change goes to HR; if rejected, the approved schedule still counts.']
+    var info = rsM() === 'plan' ? ['اعمل جدول الفترة دي لفريقك وابعته لـ HR قبل ' + dmy(p.deadline) + '. بعد موافقة HR كل موظف بيشوف جدوله.', 'Plan this period for your team and send it to HR before ' + dmy(p.deadline) + '. Once HR approves, each employee sees his schedule.']
+      : rsM() === 'adjust' ? ['عدّل أيام في الجدول المعتمد حسب التشغيل الفعلي (لحد ' + dmy(p.close) + '). التعديل بيروح لـ HR، ولو اترفض بيفضل الحساب على الجدول المعتمد.', 'Change days of the approved schedule to match the actual operation (until ' + dmy(p.close) + '). The change goes to HR; if rejected, the approved schedule still counts.']
       : ['الفترة دي اتقفلت، للعرض بس.', 'This period is closed; view only.'];
     h += '<p class="small" style="margin:8px 0">' + esc(L(info[0], info[1])) + '</p>';
+    if (p.mode === 'plan' && (RS.adj || Object.keys(d.eff).length) && !d.subs.some(function (s) { return s.Mine && s.Status === 'Pending' && (s.Kind === (RS.adj ? 'Adjust' : 'Plan')); })) h += '<div style="margin:0 0 8px"><button type="button" class="sec" data-rs="adjtg">' + (RS.adj ? bi('رجوع لتخطيط الجدول', 'Back to planning') : bi('طلب تعديل على الجدول المعتمد', 'Request a change to the approved schedule')) + '</button></div>';
     if (!d.shifts.length) h += '<p class="small" style="color:var(--crit,#b91c1c)">' + biText('الورديات لسه مش متسجّلة في البوابة: كلّم HR يرفع بيانات البوابة مع ملف الحضور. | Shifts are not in the portal yet: ask HR to push the portal data with the attendance workbook.') + '</p>';
     h += '<div class="small" style="display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px">' + d.shifts.map(function (s) { return '<span class="rschip" style="background:' + rsColor(s.code) + '"><b>' + esc(s.code) + '</b> ' + esc(s.start + '–' + s.end) + '</span>'; }).join('') + '<span class="rschip" style="background:' + ATT_FILL.rest + '"><b>' + esc(L('راحة', 'Off')) + '</b></span></div>';
-    if (p.mode !== 'view') {
+    if (rsM() !== 'view') {
       h += '<div class="rstools"><div class="rst-row"><label>' + bi('الوردية', 'Shift') + ' <select id="rsTShift">' + d.shifts.map(function (s) { return '<option value="' + esc(s.code) + '">' + esc(s.code) + '</option>'; }).join('') + '<option value="OFF">' + esc(L('راحة', 'Off')) + '</option></select></label>' +
         '<span class="rsdays">' + WEEK_S.map(function (w, i) { return '<label><input type="checkbox" class="rsWd" value="' + i + '"> ' + esc(L(w[0], w[1])) + '</label>'; }).join('') + '</span></div>' +
         '<div class="rst-row"><button type="button" class="sec" data-rs="apply">' + bi('طبّق على الموظفين المعلّمين', 'Apply to the ticked employees') + '</button>' +
         '<button type="button" class="sec" data-rs="week">' + bi('كرّر أول أسبوع على باقي الفترة', 'Repeat the first week over the period') + '</button>' +
-        (p.mode === 'plan' ? '<button type="button" class="sec" data-rs="copy">' + bi('انسخ من الفترة اللي فاتت', 'Copy the previous period') + '</button>' : '') + '</div>' +
+        (rsM() === 'plan' ? '<button type="button" class="sec" data-rs="copy">' + bi('انسخ من الفترة اللي فاتت', 'Copy the previous period') + '</button>' : '') + '</div>' +
         '<div class="small">' + biText('علّم الموظفين من المربع جنب الاسم، واختار الأيام من أيام الأسبوع (من غير اختيار = كل الأيام). | Tick the employees next to their names and pick weekdays (none = every day).') + '</div></div>';
     }
     // grid
-    h += '<div class="rsgrid-w"><table class="rsgrid"><thead><tr><th class="rsn"><input type="checkbox" id="rsAll"' + (function () { var u = d.team.filter(function (x) { return !rsLocked(x); }); return u.length && u.every(function (x) { return RS.sel[x.code]; }) ? ' checked' : ''; })() + ' title="' + esc(L('الكل', 'All')) + '"> ' + esc(L('الموظف', 'Employee')) + '</th>' + d.days.map(function (iso) {
+    if (d.team.length > 6 || RS.q) h += '<div class="rs-sbar"><input type="search" id="rsQ" autocomplete="off" value="' + esc(RS.q || '') + '" placeholder="' + esc(L('ابحث بالاسم أو الكود', 'Search by name or code')) + '"><button type="button" class="sec" data-rs="clr" style="display:none">' + bi('إلغاء التعليم', 'Clear ticks') + '</button></div><div class="small" id="rsCnt" style="margin-bottom:6px"></div>';
+    h += '<div class="rsgrid-w"><table class="rsgrid"><thead><tr><th class="rsn"><input type="checkbox" id="rsAll"' + (function () { var u = rsUV(); return u.length && u.every(function (x) { return RS.sel[x.code]; }) ? ' checked' : ''; })() + ' title="' + esc(L('الكل', 'All')) + '"> ' + esc(L('الموظف', 'Employee')) + '</th>' + d.days.map(function (iso) {
       var dt = new Date(iso + 'T00:00:00Z'), w = WEEK_S[dt.getUTCDay()]; return '<th class="' + (dt.getUTCDay() === 5 || dt.getUTCDay() === 6 ? 'wk' : '') + '"><span>' + esc(L(w[0], w[1])) + '</span>' + iso.slice(8, 10) + '/' + iso.slice(5, 7) + '</th>';
     }).join('') + '</tr></thead><tbody>';
     d.team.forEach(function (t) {
       var lock = rsLocked(t), row = RS.grid[t.code], base = d.eff[t.code];
-      h += '<tr><th class="rsn">' + (lock ? '' : '<input type="checkbox" class="rsSel" value="' + esc(t.code) + '"' + (RS.sel[t.code] ? ' checked' : '') + '> ') + '<b>' + esc(pair(t.name, t.nameEn)) + '</b><span class="small"> ' + esc(t.code) + '</span>' + (lock ? '<div class="small rslock">' + esc(lock) + '</div>' : '') + '</th>';
+      h += '<tr data-rc="' + esc(t.code) + '"' + (rsVis(t) ? '' : ' class="rsq-h"') + '><th class="rsn">' + (lock ? '' : '<input type="checkbox" class="rsSel" value="' + esc(t.code) + '"' + (RS.sel[t.code] ? ' checked' : '') + '> ') + '<b>' + esc(pair(t.name, t.nameEn)) + '</b><span class="small"> ' + esc(t.code) + '</span>' + (lock ? '<div class="small rslock">' + esc(lock) + '</div>' : '') + '</th>';
       row.forEach(function (v, i) {
-        var ch = p.mode === 'adjust' && base && v !== base[i];
+        var ch = rsM() === 'adjust' && base && v !== base[i];
         if (lock) h += '<td style="background:' + (rsColor(v) || '#fff') + '">' + esc(v ? rsLabel(v) : '—') + '</td>';
         else h += '<td class="rsc' + (ch ? ' rsch' : '') + '" data-c="' + esc(t.code) + '" data-i="' + i + '" style="background:' + (rsColor(v) || '#fff') + '"' + (ch ? ' title="' + esc(L('كان: ', 'Was: ') + rsLabel(base[i])) + '"' : '') + '>' + esc(v ? rsLabel(v) : '—') + '</td>';
       });
       h += '</tr>';
     });
     h += '</tbody></table></div>';
-    if (p.mode === 'adjust') h += '<label for="rsNote">' + bi('سبب التعديل', 'Reason for the change') + '</label><textarea id="rsNote" maxlength="500"></textarea>';
-    if (p.mode === 'plan') h += '<label for="rsNote">' + bi('ملاحظات لـ HR (اختياري)', 'Notes for HR (optional)') + '</label><textarea id="rsNote" maxlength="500"></textarea>';
-    if (p.mode !== 'view') h += '<button type="button" class="btn-block" data-rs="send" style="margin-top:10px">' + bi(p.mode === 'plan' ? 'إرسال الجدول لـ HR' : 'إرسال التعديل لـ HR', p.mode === 'plan' ? 'Send the schedule to HR' : 'Send the change to HR') + '</button>';
+    if (rsM() === 'adjust') h += '<label for="rsNote">' + bi('سبب التعديل', 'Reason for the change') + '</label><textarea id="rsNote" maxlength="500"></textarea>';
+    if (rsM() === 'plan') h += '<label for="rsNote">' + bi('ملاحظات لـ HR (اختياري)', 'Notes for HR (optional)') + '</label><textarea id="rsNote" maxlength="500"></textarea>';
+    if (rsM() !== 'view') h += '<button type="button" class="btn-block" data-rs="send" style="margin-top:10px">' + bi(rsM() === 'plan' ? 'إرسال الجدول لـ HR' : 'إرسال التعديل لـ HR', rsM() === 'plan' ? 'Send the schedule to HR' : 'Send the change to HR') + '</button>';
     h += '<div id="rsMsg"></div>';
     if (d.subs.length) h += '<h3 class="xh">' + bi('الطلبات على الفترة دي', 'Requests on this period') + '</h3>' + d.subs.map(function (s) {
       var st = { Pending: ['تحت المراجعة عند HR', 'Under HR review', 'Pending'], Approved: ['اتعتمد', 'Approved', 'Approved'], Rejected: ['اترفض', 'Rejected', 'Rejected'], Withdrawn: ['اتسحب', 'Withdrawn', 'Withdrawn'] }[s.Status] || [s.Status, s.Status, ''];
@@ -3742,20 +3758,21 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
         '<div class="meta">' + esc(pair(s.SubmittedName, s.SubmittedNameEn) + ' · ' + dmy(String(s.SubmittedAt).slice(0, 10))) + '</div>' + (s.Note ? '<div class="meta">' + esc(s.Note) + '</div>' : '') + (s.HRNote ? '<div class="meta">' + esc(L('ملاحظة HR: ', 'HR note: ') + s.HRNote) + '</div>' : '') +
         (s.Mine && s.Status === 'Pending' ? '<div class="req-acts"><button type="button" class="sec" data-rswd="' + esc(s.RosterID) + '">' + bi('سحب', 'Withdraw') + '</button></div>' : '') + '</div>';
     }).join('');
-    $('rosBox').innerHTML = h;
+    $('rosBox').innerHTML = h; rsCnt();
   }
   /* cells are plain tiles (one shared picker) and bulk actions repaint in place: no per-cell <select> and no full re-render */
   function rsPaintCell(td, c, i) {
     var v = RS.grid[c][i], base = RS.d.eff[c], p = rsCur();
     td.textContent = v ? rsLabel(v) : '—'; td.style.background = rsColor(v) || '#fff';
-    var ch = p.mode === 'adjust' && base && v !== base[i]; td.classList.toggle('rsch', !!ch);
+    var ch = rsM() === 'adjust' && base && v !== base[i]; td.classList.toggle('rsch', !!ch);
     if (ch) td.title = L('كان: ', 'Was: ') + rsLabel(base[i]); else td.removeAttribute('title');
   }
   function rsPaintAll() {
     var box = $('rosBox'), tds = box.querySelectorAll('td.rsc'), k;
     for (k = 0; k < tds.length; k++) rsPaintCell(tds[k], tds[k].getAttribute('data-c'), +tds[k].getAttribute('data-i'));
     var cbs = box.querySelectorAll('.rsSel'); for (k = 0; k < cbs.length; k++) cbs[k].checked = !!RS.sel[cbs[k].value];
-    var _u = RS.d.team.filter(function (x) { return !rsLocked(x); }), _a = $('rsAll'); if (_a) _a.checked = _u.length > 0 && _u.every(function (x) { return RS.sel[x.code]; });
+    var _u = rsUV(), _a = $('rsAll'); if (_a) _a.checked = _u.length > 0 && _u.every(function (x) { return RS.sel[x.code]; });
+    rsCnt();
   }
   function rsClosePick() { var e = $('rsPick'); if (e) e.remove(); }
   function rsOpenPick(td) {
@@ -3778,23 +3795,30 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     var d = RS.d, p = rsCur(), note = String(($('rsNote') || {}).value || '').trim(), days = {};
     d.team.forEach(function (t) {
       if (rsLocked(t)) return; var row = RS.grid[t.code];
-      if (p.mode === 'plan') { if (row.some(function (v) { return v; })) days[t.code] = row; }
+      if (rsM() === 'plan') { if (row.some(function (v) { return v; })) days[t.code] = row; }
       else { var base = d.eff[t.code], ch = {}; row.forEach(function (v, i) { if (v && v !== base[i]) ch[i] = v; }); if (Object.keys(ch).length) days[t.code] = ch; }
     });
     var n = Object.keys(days).length;
-    if (!n) { msg($('rsMsg'), p.mode === 'plan' ? 'املا جدول موظف واحد على الأقل | Fill the schedule of at least one employee' : 'مفيش أي تغيير عن الجدول المعتمد | Nothing differs from the approved schedule', 'err'); return; }
-    if (p.mode === 'plan') { var bad = Object.keys(days).filter(function (c) { return days[c].some(function (v) { return !v; }); }); if (bad.length) { msg($('rsMsg'), 'فيه أيام فاضية في جدول: ' + bad.join(', ') + ' | Some days are empty for: ' + bad.join(', '), 'err'); return; } }
-    if (p.mode === 'adjust' && note.length < 3) { msg($('rsMsg'), 'اكتب سبب التعديل | Write the reason for the change', 'err'); return; }
-    if (!window.confirm(L('إرسال ' + (p.mode === 'plan' ? 'جدول ' : 'تعديل ') + n + ' موظف لـ HR؟', 'Send ' + (p.mode === 'plan' ? 'the schedule' : 'the change') + ' of ' + n + ' employees to HR?'))) return;
-    api('rosterSubmit', { request: { period: d.period, kind: p.mode === 'plan' ? 'Plan' : 'Adjust', days: days, note: note } }).then(function (j) {
+    if (!n) { msg($('rsMsg'), rsM() === 'plan' ? 'املا جدول موظف واحد على الأقل | Fill the schedule of at least one employee' : 'مفيش أي تغيير عن الجدول المعتمد | Nothing differs from the approved schedule', 'err'); return; }
+    if (rsM() === 'plan') { var bad = Object.keys(days).filter(function (c) { return days[c].some(function (v) { return !v; }); }); if (bad.length) { msg($('rsMsg'), 'فيه أيام فاضية في جدول: ' + bad.join(', ') + ' | Some days are empty for: ' + bad.join(', '), 'err'); return; } }
+    if (rsM() === 'adjust' && note.length < 3) { msg($('rsMsg'), 'اكتب سبب التعديل | Write the reason for the change', 'err'); return; }
+    if (!window.confirm(L('إرسال ' + (rsM() === 'plan' ? 'جدول ' : 'تعديل ') + n + ' موظف لـ HR؟', 'Send ' + (rsM() === 'plan' ? 'the schedule' : 'the change') + ' of ' + n + ' employees to HR?'))) return;
+    api('rosterSubmit', { request: { period: d.period, kind: rsM() === 'plan' ? 'Plan' : 'Adjust', days: days, note: note } }).then(function (j) {
       rsSet(j); renderRoster(); msg($('rsMsg'), 'اتبعت لـ HR | Sent to HR', 'ok');
     }).catch(function (e) { if (!handleError(e)) msg($('rsMsg'), e.message, 'err'); });
   }
+  $('rosBox').addEventListener('input', function (ev) {
+    if (ev.target.id !== 'rsQ') return;
+    RS.q = ev.target.value; var trs = $('rosBox').querySelectorAll('tr[data-rc]'), k;
+    for (k = 0; k < trs.length; k++) { var t = RS.d.team.filter(function (x) { return x.code === trs[k].getAttribute('data-rc'); })[0]; trs[k].classList.toggle('rsq-h', !(t && rsVis(t))); }
+    var _u = rsUV(), _a = $('rsAll'); if (_a) _a.checked = _u.length > 0 && _u.every(function (x) { return RS.sel[x.code]; });
+    rsCnt();
+  });
   $('rosBox').addEventListener('change', function (ev) {
     var t = ev.target;
     if (t.id === 'rsPer') { loadRoster(t.value); return; }
-    if (t.id === 'rsAll') { RS.d.team.forEach(function (x) { if (!rsLocked(x)) RS.sel[x.code] = t.checked; }); rsPaintAll(); return; }
-    if (t.classList.contains('rsSel')) { RS.sel[t.value] = t.checked; var _u = RS.d.team.filter(function (x) { return !rsLocked(x); }), _a = $('rsAll'); if (_a) _a.checked = _u.length > 0 && _u.every(function (x) { return RS.sel[x.code]; }); return; }
+    if (t.id === 'rsAll') { RS.d.team.forEach(function (x) { if (!rsLocked(x) && rsVis(x)) RS.sel[x.code] = t.checked; }); rsPaintAll(); return; }
+    if (t.classList.contains('rsSel')) { RS.sel[t.value] = t.checked; var _u = rsUV(), _a = $('rsAll'); if (_a) _a.checked = _u.length > 0 && _u.every(function (x) { return RS.sel[x.code]; }); rsCnt(); return; }
   });
   $('rosBox').addEventListener('click', function (ev) {
     var cell = ev.target.closest && ev.target.closest('td.rsc'); if (cell) { rsOpenPick(cell); return; }
@@ -3806,6 +3830,8 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       return;
     }
     if (a === 'send') { rsSend(); return; }
+    if (a === 'clr') { RS.sel = {}; rsPaintAll(); return; }
+    if (a === 'adjtg') { RS.adj = !RS.adj; rsSet(RS.d); renderRoster(); return; }
     var tg = rsTargets();
     if ((a === 'apply' || a === 'week' || a === 'copy') && !tg.length) { msg($('rsMsg'), 'علّم الموظفين الأول | Tick the employees first', 'err'); return; }
     if (a === 'apply') {
@@ -5083,6 +5109,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     if (kind === 'ann' || kind === 'system' || kind === 'cover') selectTab('dash');
     else if (kind === 'loan') go('loan');
     else if (kind === 'profile-applied') { selectTab('home'); selectPTab('p', true); }
+    else if (kind === 'policy') { selectTab('home'); selectPTab('q', true); }
     else if (kind === 'kpi-prop') go('team', 'kpp');
     else if (kind === 'kpi-read') go('team', 'krd');
     else if (kind === 'ohs-copy') go('mgr', 'status');

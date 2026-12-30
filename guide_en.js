@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226b75",
+ "version": "Flex-HRMIS_251226b80",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,36 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226b80": {
+   "title": "Roster tab removed from Management requests",
+   "items": [
+    "The work schedule now lives under Work schedules on the home page only; Management requests keeps New request and My management requests."
+   ]
+  },
+  "Flex-HRMIS_251226b79": {
+   "title": "Search in the team schedule, ticks are kept",
+   "items": [
+    "In the work schedule: a search box by name or code; ticks are kept while you change the search, with a ticked counter and a Clear ticks button. The All box ticks only the employees shown."
+   ]
+  },
+  "Flex-HRMIS_251226b78": {
+   "title": "Change request for an approved work schedule",
+   "items": [
+    "A manager can now ask to change an approved schedule even inside the planning window: use the \"Request a change to the approved schedule\" button in the team schedule tab, edit the days, write the reason and send it to HR."
+   ]
+  },
+  "Flex-HRMIS_251226b77": {
+   "title": "Tapping a policy notice opens the acknowledgements page",
+   "items": [
+    "We checked every notice type in the portal; the \"new policy needs your acknowledgement\" notice now opens Policies & acknowledgements directly."
+   ]
+  },
+  "Flex-HRMIS_251226b76": {
+   "title": "Fix: the approved work schedule was not showing",
+   "items": [
+    "The approved work schedule now shows for managers and employees; the schedule period is read correctly from the sheet."
+   ]
+  },
   "Flex-HRMIS_251226b75": {
    "title": "Period box sticking out of the screen",
    "items": [
