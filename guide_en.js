@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226b69",
+ "version": "Flex-HRMIS_251226b70",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226b70": {
+   "title": "New drop-down lists",
+   "items": [
+    "All drop-down lists now open as a dark list with a light blue border and light blue separators between the options, on the page and the portal.",
+    "The list opens under the box (or above it when space is tight) and works with the arrow keys, Enter and Esc."
+   ]
+  },
   "Flex-HRMIS_251226b69": {
    "title": "Dropdown border",
    "items": [
