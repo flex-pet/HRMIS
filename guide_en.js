@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226b63",
+ "version": "Flex-HRMIS_251226b64",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,15 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226b64": {
+   "title": "Unified identity between the page and the portal",
+   "items": [
+    "The red error colour in light mode is now the same in the page and the portal.",
+    "The tab title now reads Flex PET-HR for the page and Flex PET-HR portal for the portal in English, and the page got the browser bar colour too.",
+    "Plain links in the portal now use the brand colour in light and dark mode instead of the browser default blue.",
+    "Better readability for the orange notice badge and the central-plant hint line in the page."
+   ]
+  },
   "Flex-HRMIS_251226b63": {
    "title": "Plant column in Arabic",
    "items": [
