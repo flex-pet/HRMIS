@@ -2274,6 +2274,20 @@ async function reflSave(ops,okMsg){
   var last=null;try{for(var i=0;i<ops.length;i+=400){last=await hraCall('refListsSave',{request:{ops:ops.slice(i,i+400)}})}
     if(last&&last.rows){REFL.rows=last.rows;REFL.loaded=true;REFL.err='';reflArabic()}REFL.msg=okMsg;REFL.edit=null;try{qToast()(L('تم الحفظ','Saved'),'<p>'+esc(okMsg)+'</p>')}catch(e){}return true}
   catch(e){REFL.msg='';REFL.err=String(e&&e.message||e);return false}finally{render()}}
+/* after a rename on the server, the same rename is applied to the employee and recruitment records that hold the old name */
+async function reflCascade(type,oldEn,newEn){
+  var op={t:'rename',kind:type,oldEn:oldEn,newEn:newEn},total=0,warn='',split=!!(STATE.splitFiles&&STATE.splitFiles.wfr),list=split?['wfe','wfr']:['wfe'];
+  try{
+    for(var i=0;i<list.length;i++){
+      try{var o=await recOpenWF(list[i]),c=await stOpen(o.zip,o.wbx),n=await stCascadeRenameRecords(c,op);
+        if(n){var w=await stWriteWorkbook(list[i],[op],{o:o,c:c});total+=n;try{await recReloadWF(w.fh)}catch(_r){}}}
+      catch(e){if(i===0)throw e;warn=L('ملف التوظيف ما اتعدّلش: ','The recruitment file was not changed: ')+String(e&&e.message||e)}
+    }
+    try{DE.wfLists=null}catch(e){}try{MPE.lists=null;MPE.listsLm=null}catch(e){}window.__recLists=null;
+    REFL.msg=L('اتعدّل: ','Updated: ')+newEn+' — '+(total?L('واتحدّث '+total+' قيمة في سجلات الموظفين والتوظيف.','and '+total+' value(s) were updated in the employee and recruitment records.'):L('ومفيش سجلات بتستخدم الاسم القديم.','and no records use the old name.'))+(warn?' '+warn:'');REFL.err=''}
+  catch(e){REFL.msg='';REFL.err=L('اتعدّل الاسم في القايمة، لكن سجلات الموظفين والتوظيف ما اتحدّثتش: ','The name changed in the list, but the employee and recruitment records were not updated: ')+String(e&&e.message||e)}
+  try{render()}catch(e){}
+}
 document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closest&&ev.target.closest('#reflCard [data-refl]');if(!t||t.tagName==='SELECT')return;ev.preventDefault();var a=t.getAttribute('data-refl'),en=t.getAttribute('data-en')||'',g=function(id){var e=document.getElementById(id);return e?String(e.value||'').trim():''};REFL.msg='';
   if(a==='add'){var e1=g('refl_add_en'),a1=g('refl_add_ar');if(!e1){alert(L('اكتب الاسم بالإنجليزي.','Enter the English name.'));return}
     if(REFL.rows.some(function(r){return r.type===REFL.type&&reflKey(r.en)===reflKey(e1)})){alert(L('الاسم ده موجود في القايمة.','This name is already in the list.'));return}
@@ -2281,7 +2295,9 @@ document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closes
   else if(a==='edit'){REFL.edit={type:REFL.type,en:en};render()}
   else if(a==='edit-cancel'){var ce=REFL.edit&&REFL.rows.filter(function(r){return r.type===REFL.edit.type&&reflKey(r.en)===reflKey(REFL.edit.en)})[0];if(ce&&(g('refl_e_en')!==ce.en||g('refl_e_ar')!==ce.ar)&&!confirm(L('فيه تعديل ما اتحفظش. تلغيه؟','There are unsaved changes. Cancel them?')))return;REFL.edit=null;render()}
   else if(a==='edit-save'){var ed=REFL.edit,r0=ed&&REFL.rows.filter(function(r){return r.type===ed.type&&reflKey(r.en)===reflKey(ed.en)})[0];if(!r0)return;var ne=g('refl_e_en'),na=g('refl_e_ar');if(!ne){alert(L('الاسم بالإنجليزي مطلوب.','The English name is required.'));return}
-    if(!confirm(L('تحفظ التعديل؟','Save the change?')+(ne!==r0.en?L('\n\nتنبيه: تغيير الاسم الإنجليزي مش بيغيّر القيمة المسجلة عند الموظفين اللي استخدموا الاسم القديم.','\n\nNote: renaming does not change the value already saved on employees who used the old name.'):'')))return;reflSave([{op:'update',type:r0.type,en:r0.en,newEn:ne,ar:na}],L('اتعدّل: ','Updated: ')+ne)}
+    var casc=ne!==r0.en&&r0.type!=='specialization';
+    if(!confirm(L('تحفظ التعديل؟','Save the change?')+(ne!==r0.en?(casc?L('\n\nتغيير الاسم الإنجليزي هيتطبّق كمان على سجلات الموظفين والتوظيف اللي مسجّل فيها الاسم القديم، مع نسخة احتياطية.','\n\nRenaming will also be applied to the employee and recruitment records that hold the old name, with a backup.'):L('\n\nتنبيه: تغيير اسم التخصص مش بيغيّر القيمة المسجلة عند الموظفين اللي استخدموا الاسم القديم.','\n\nNote: renaming a specialization does not change the value already saved on employees who used the old name.')):'')))return;
+    reflSave([{op:'update',type:r0.type,en:r0.en,newEn:ne,ar:na}],L('اتعدّل: ','Updated: ')+ne).then(function(ok){if(ok&&casc)reflCascade(r0.type,r0.en,ne)})}
   else if(a==='toggle'){var r1=REFL.rows.filter(function(r){return r.type===REFL.type&&reflKey(r.en)===reflKey(en)})[0];if(!r1)return;
     if(!confirm((r1.active?L('توقف «','Turn off "'):L('تفعّل «','Turn on "'))+r1.en+(r1.active?L('» من القايمة؟','" from the list?'):L('»؟','"?'))))return;reflSave([{op:'update',type:r1.type,en:r1.en,active:!r1.active}],(r1.active?L('اتوقف: ','Turned off: '):L('اتفعّل: ','Turned on: '))+r1.en)}
   else if(a==='std'){var ops=[],cnt={};reflKinds().forEach(function(k){var have={};REFL.rows.filter(function(r){return r.type===k[0]}).forEach(function(r){have[reflKey(r.en)]=r});cnt[k[0]]=0;reflStd(k[0]).forEach(function(en2){var ar2=reflStdAr(k[0],en2),r=have[reflKey(en2)];if(!r||(!r.ar&&ar2)){ops.push({op:'add',type:k[0],en:en2,ar:ar2});if(!r)cnt[k[0]]++}})});
@@ -2932,7 +2948,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_251226b70';
+var HRA_CODE_EXPECTED='Flex-HRMIS_251226b73';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)(\d*)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]+('000'+(m[5]||'0')).slice(-3):''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -4750,11 +4766,12 @@ document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closes
   }
   if(a==='sl-edit-grade'){
     var oldGrade=slVal('sl_grade_delete').toUpperCase();if(!need(oldGrade,L('اختر الدرجة الحالية.','Choose the current grade.')))return;
-    var newGrade=slPrompt(L('اكتب الدرجة الجديدة:','Enter the new grade:'),oldGrade);if(newGrade===null)return;newGrade=newGrade.toUpperCase();
-    if(!/^[A-Z][A-Z0-9_-]{0,14}$/.test(newGrade)){alert(L('صيغة الدرجة غير صحيحة.','Invalid grade format.'));return}
-    if(newGrade===oldGrade)return;
-    if(!confirm(L('سيتم تحديث الدرجة في القوائم الأساسية وجدول الوظائف وكل سجلات الموظفين والتوظيف المرتبطة بها، مع إنشاء نسخة احتياطية قبل الحفظ. متابعة؟','The grade will be updated in the master lists, position table and all linked employee and recruitment records, and a backup will be created before saving. Continue?')))return;
-    slDo({t:'gradeRename',oldValue:oldGrade,newValue:newGrade},L('تم تعديل الدرجة ','Edited grade ')+oldGrade+' → '+newGrade);return;
+    slEditForm(L('تعديل الدرجة','Edit grade'),[{k:'g',l:L('الدرجة','Grade'),v:oldGrade,req:1,dir:'ltr'}],{
+      note:L('اكتب الدرجة بحروف إنجليزية وأرقام فقط، مثل AVP.','Use English letters and numbers only, for example AVP.'),
+      validate:function(v){var g=v.g.toUpperCase();return /^[A-Z][A-Z0-9_-]{0,14}$/.test(g)?'':L('صيغة الدرجة غير صحيحة.','Invalid grade format.')},
+      confirmMsg:L('سيتم تحديث الدرجة في القوائم الأساسية وجدول الوظائف وكل سجلات الموظفين والتوظيف المرتبطة بها، مع إنشاء نسخة احتياطية قبل الحفظ. متابعة؟','The grade will be updated in the master lists, position table and all linked employee and recruitment records, and a backup will be created before saving. Continue?'),
+      onSave:function(v){var ng=v.g.toUpperCase();if(ng===oldGrade)return;slDo({t:'gradeRename',oldValue:oldGrade,newValue:ng},L('تم تعديل الدرجة ','Edited grade ')+oldGrade+' → '+ng)}});
+    return;
   }
   if(a==='sl-edit-item'){
     var rk=slVal('sl_item_kind'),oldv=slVal('sl_item_delete_value'),rqual=slVal('sl_item_qual');
@@ -4774,7 +4791,7 @@ document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closes
     else {op.kind=kind;op.dept=t.getAttribute('data-dept')||'';op.sec=t.getAttribute('data-sec')||'';}
     if(!value){alert(L('اختر القيمة المطلوب حذفها.','Choose a value to delete.'));return}
     op.value=value;
-    var confirmation=L('سيتم فحص Employees Log وباقي سجلات Workforce المرتبطة. إذا كانت القيمة مستخدمة سيرفض النظام الحذف. إذا لم تكن مستخدمة، سيحذفها من Settings بعد إنشاء نسخة احتياطية. هل تريد المتابعة؟','The Employees Log and related Workforce records will be checked. If this value is used, deletion will be blocked. If unused, it will be removed from Settings after creating a backup. Continue?');
+    var confirmation=L('سيتم فحص سجل الموظفين وباقي سجلات القوى العاملة المرتبطة. إذا كانت القيمة مستخدمة سيرفض النظام الحذف. إذا لم تكن مستخدمة، سيحذفها من Settings بعد إنشاء نسخة احتياطية. هل تريد المتابعة؟','The Employees Log and related Workforce records will be checked. If this value is used, deletion will be blocked. If unused, it will be removed from Settings after creating a backup. Continue?');
     if(!confirm(confirmation))return;
     slDo(op,L('حذف قيمة من القائمة: ','Deleted list value: ')+value);return;
   }
@@ -12239,28 +12256,21 @@ async function ctDo(op,label){
   }catch(e){SETL.err=String(e&&e.message||e);SETL.busy=false;render()}
 }
 async function ctAddUi(){
-  var ar=slPrompt(L('الاسم بالعربي للنوع الجديد:','Arabic name of the new type:'),'');if(ar===null)return;ar=String(ar).trim();
-  if(!ar){alert(L('الاسم العربي مطلوب.','The Arabic name is required.'));return}
-  var list=ctList();if(list.some(function(x){return x.ar===ar})){alert(L('النوع ده موجود بالفعل.','This type already exists.'));return}
-  var en=slPrompt(L('الاسم بالإنجليزي:','English name:'),'');if(en===null)return;en=String(en).trim();
-  if(!en){alert(L('الاسم الإنجليزي مطلوب.','The English name is required.'));return}
-  if(list.some(function(x){return x.en.toLowerCase()===en.toLowerCase()})){alert(L('الاسم الإنجليزي موجود بالفعل.','The English name already exists.'));return}
-  var ex=slPrompt(L('يستثني مستندات التجديد؟ اكتب نعم أو لا','Excludes the renewal documents? Type yes or no'),'لا');if(ex===null)return;
-  await ctDo({t:'ctAdd',ar:ar,en:en,excl:ctIsYes(ex)},L('تمت إضافة نوع العقد ','Contract type added '));
+  var list=ctList();
+  slEditForm(L('نوع عقد جديد','New contract type'),[{k:'ar',l:L('الاسم بالعربي','Arabic name'),v:'',req:1,dir:'rtl'},{k:'en',l:L('الاسم بالإنجليزي','English name'),v:'',req:1,dir:'ltr'},{k:'excl',t:'chk',l:L('يستثني مستندات التجديد','Excludes the renewal documents'),v:false}],{
+    validate:function(v){if(!v.ar)return L('الاسم العربي مطلوب.','The Arabic name is required.');if(!v.en)return L('الاسم الإنجليزي مطلوب.','The English name is required.');
+      if(list.some(function(x){return x.ar===v.ar}))return L('النوع ده موجود بالفعل.','This type already exists.');if(list.some(function(x){return x.en.toLowerCase()===v.en.toLowerCase()}))return L('الاسم الإنجليزي موجود بالفعل.','The English name already exists.');return ''},
+    confirmMsg:L('تضيف نوع العقد ده؟','Add this contract type?'),
+    onSave:function(v){ctDo({t:'ctAdd',ar:v.ar,en:v.en,excl:!!v.excl},L('تمت إضافة نوع العقد ','Contract type added '))}});
 }
 async function ctEditUi(oldAr){
   var list=ctList(),cur=list.filter(function(x){return x.ar===oldAr})[0];if(!cur)return;
-  var used=ctUsedBy(oldAr),ar=oldAr;
-  if(used>0){alert(L('النوع ده مستخدم في '+used+' موظف، فالاسم العربي مايتغيرش. تقدر تغيّر الاسم الإنجليزي والاستثناء بس.','This type is used by '+used+' employee(s), so the Arabic name cannot change. You can change the English name and the exclusion only.'))}
-  else{
-    var v=slPrompt(L('الاسم بالعربي:','Arabic name:'),cur.ar);if(v===null)return;ar=String(v).trim();
-    if(!ar){alert(L('الاسم العربي مطلوب.','The Arabic name is required.'));return}
-    if(list.some(function(x){return x.ar===ar&&x.ar!==oldAr})){alert(L('النوع ده موجود بالفعل.','This type already exists.'));return}
-  }
-  var en=slPrompt(L('الاسم بالإنجليزي:','English name:'),cur.en);if(en===null)return;en=String(en).trim();
-  if(!en){alert(L('الاسم الإنجليزي مطلوب.','The English name is required.'));return}
-  var ex=slPrompt(L('يستثني مستندات التجديد؟ اكتب نعم أو لا','Excludes the renewal documents? Type yes or no'),cur.excl?'نعم':'لا');if(ex===null)return;
-  await ctDo({t:'ctEdit',oldAr:oldAr,ar:ar,en:en,excl:ctIsYes(ex)},L('تم تعديل نوع العقد ','Contract type edited '));
+  var used=ctUsedBy(oldAr);
+  slEditForm(L('تعديل نوع العقد','Edit contract type'),[{k:'ar',l:L('الاسم بالعربي','Arabic name'),v:cur.ar,req:1,dir:'rtl',ro:used>0},{k:'en',l:L('الاسم بالإنجليزي','English name'),v:cur.en,req:1,dir:'ltr'},{k:'excl',t:'chk',l:L('يستثني مستندات التجديد','Excludes the renewal documents'),v:!!cur.excl}],{
+    note:used>0?L('النوع ده مستخدم في '+used+' موظف، فالاسم العربي مايتغيرش. تقدر تغيّر الاسم الإنجليزي والاستثناء بس.','This type is used by '+used+' employee(s), so the Arabic name cannot change. You can change the English name and the exclusion only.'):'',
+    validate:function(v){if(!v.ar)return L('الاسم العربي مطلوب.','The Arabic name is required.');if(!v.en)return L('الاسم الإنجليزي مطلوب.','The English name is required.');if(list.some(function(x){return x.ar===v.ar&&x.ar!==oldAr}))return L('النوع ده موجود بالفعل.','This type already exists.');return ''},
+    confirmMsg:L('تحفظ التعديل؟','Save the change?'),
+    onSave:function(v){ctDo({t:'ctEdit',oldAr:oldAr,ar:used>0?oldAr:v.ar,en:v.en,excl:!!v.excl},L('تم تعديل نوع العقد ','Contract type edited '))}});
 }
 async function ctDeleteUi(ar){
   var used=ctUsedBy(ar);
@@ -12291,24 +12301,55 @@ async function slDo(op,label){
     SETL.data=null;SETL.busy=false;await setlLoad();
     try{cvToast(L('تم الحفظ في الإعدادات','Saved to Settings'),'<p>'+esc(label)+'</p>'+(r.warn?'<p>'+esc(r.warn)+'</p>':''))}catch(_t){}}
   catch(e){SETL.err=String(e&&e.message||e);SETL.busy=false;render();alert(L('ما اتحفظش: ','Not saved: ')+SETL.err)}}
+/* one edit window for the Settings lists: every field together, Save works only when something changed, confirmation on save and on cancel */
+var SLE=null;
+function slEditForm(title,fields,o){
+  o=o||{};SLE={f:fields,o:o};
+  var h='<div class="frm" style="flex-direction:column;align-items:stretch;gap:10px">'+fields.map(function(f){
+    var id='sle_'+f.k,c;
+    if(f.t==='chk')return '<label class="fld" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="'+id+'" data-init="'+(f.v?'1':'')+'"'+(f.v?' checked':'')+' style="width:auto;min-height:0"><span>'+esc(f.l)+'</span></label>';
+    if(f.t==='sel')c='<select id="'+id+'" data-init="'+esc(f.v)+'">'+f.opts.map(function(x){return '<option value="'+esc(x)+'"'+(x===f.v?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select>';
+    else c='<input id="'+id+'" data-init="'+esc(f.v)+'" value="'+esc(f.v)+'" dir="'+(f.dir||'auto')+'" autocomplete="off"'+(f.ro?' readonly':'')+'>';
+    return '<label class="fld"><span>'+esc(f.l)+(f.req?' *':'')+'</span>'+c+'</label>'}).join('')+'</div>'+
+    (o.note?'<p class="tmx-t">'+esc(o.note)+'</p>':'')+'<div id="sleErr" class="banner crit" style="display:none;margin-top:8px"></div>'+
+    '<div class="row" style="gap:8px;margin-top:10px"><button type="button" class="btn" id="sleSave" data-sle="save" disabled>'+esc(L('حفظ','Save'))+'</button><button type="button" class="btn alt" data-sle="cancel">'+esc(L('إلغاء','Cancel'))+'</button></div>';
+  dlgShow(title,h);
+  var f0=document.getElementById('sle_'+fields[0].k);if(f0&&!f0.readOnly)setTimeout(function(){try{f0.focus()}catch(e){}},60);
+}
+function sleVals(){var v={};SLE.f.forEach(function(f){var e=document.getElementById('sle_'+f.k);v[f.k]=f.t==='chk'?!!(e&&e.checked):String(e?e.value:'').trim()});return v}
+function sleChanged(){return !!SLE&&SLE.f.some(function(f){var e=document.getElementById('sle_'+f.k);if(!e)return false;return f.t==='chk'?(!!e.checked)!==!!e.getAttribute('data-init'):String(e.value).trim()!==String(e.getAttribute('data-init')).trim()})}
+function sleClose(){SLE=null;var b=document.getElementById('dlgB');if(b)b.innerHTML='';var d=document.getElementById('dlg');if(d)d.style.display='none'}
+function sleSync(ev){if(!SLE)return;var t=ev.target;if(!t||!t.id||t.id.indexOf('sle_')!==0)return;var b=document.getElementById('sleSave');if(b)b.disabled=!sleChanged();var er=document.getElementById('sleErr');if(er)er.style.display='none'}
+document.addEventListener('input',sleSync,true);document.addEventListener('change',sleSync,true);
+document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closest&&ev.target.closest('[data-sle]');if(!t||!SLE)return;ev.preventDefault();ev.stopPropagation();var a=t.getAttribute('data-sle'),o=SLE.o;
+  if(a==='cancel'){if(sleChanged()&&!confirm(L('فيه تعديل ما اتحفظش. تلغيه؟','There are unsaved changes. Cancel them?')))return;sleClose();try{cvToast(L('تم الإلغاء','Cancelled'),'<p>'+esc(L('ما اتغيّرش حاجة.','Nothing was changed.'))+'</p>')}catch(e){}return}
+  if(a==='save'){if(!sleChanged())return;var v=sleVals(),er=o.validate?o.validate(v):'';
+    if(er){var eb=document.getElementById('sleErr');if(eb){eb.textContent=er;eb.style.display='block'}return}
+    if(!confirm(o.confirmMsg||L('تحفظ التعديل؟','Save the change?')))return;
+    var cb=o.onSave;sleClose();cb(v)}
+},true);
+/* Arabic display names for the fixed Settings lists. Display only: the stored values and every calculation stay in English. */
+var FIXED_AR={'male':'ذكر','female':'أنثى',
+ 'january':'يناير','february':'فبراير','march':'مارس','april':'أبريل','may':'مايو','june':'يونيو','july':'يوليو','august':'أغسطس','september':'سبتمبر','october':'أكتوبر','november':'نوفمبر','december':'ديسمبر',
+ 'jan':'يناير','feb':'فبراير','mar':'مارس','apr':'أبريل','jun':'يونيو','jul':'يوليو','aug':'أغسطس','sep':'سبتمبر','oct':'أكتوبر','nov':'نوفمبر','dec':'ديسمبر',
+ 'high':'عالية','medium':'متوسطة','low':'منخفضة','critical':'حرجة','urgent':'عاجلة','normal':'عادية',
+ 'pass':'ناجح','fail':'راسب','accepted':'مقبول','rejected':'مرفوض','waiting list':'قائمة الانتظار','no show':'لم يحضر','overqualified':'مؤهلات أعلى من المطلوب','shortlisted':'ضمن القائمة المختصرة',
+ 'declined':'اعتذر','pending':'قيد الانتظار','withdrawn':'منسحب','on hold':'معلّق','hired':'تم التعيين','joined':'انضم','cancelled':'ملغي','canceled':'ملغي','open':'مفتوح','closed':'مغلق','in progress':'جاري','offer sent':'تم إرسال العرض','offer accepted':'قبل العرض','offer declined':'رفض العرض',
+ 'blue collar':'عمالة (ياقة زرقاء)','white collar':'إداريين (ياقة بيضاء)','local':'محلي','expat':'وافد','expatriate':'وافد','direct':'مباشر','indirect':'غير مباشر','staff':'موظفين','worker':'عمال','workers':'عمال','management':'إدارة','executive':'تنفيذي','senior management':'إدارة عليا','middle management':'إدارة وسطى','supervisory':'إشرافي','operational':'تشغيلي','technical':'فني','administrative':'إداري'};
+function fxNm(v){var x=String(v==null?'':v).trim();if(typeof LANG==='undefined'||LANG!=='ar')return x;return FIXED_AR[x.toLowerCase()]||x}
+function slMiss(){return '<span class="pill st-crit">'+esc(L('بدون اسم عربي','No Arabic name'))+'</span>'}
+function slNm(kind,en){var a=setlArOf(kind,en);return (typeof LANG!=='undefined'&&LANG==='ar'&&a)?a:en}
 function slPrompt(msg,current){var v=prompt(msg,current==null?'':String(current));return v===null?null:String(v).trim()}
 function slRunEdit(kind,oldValue,dept,sec){
-  var D=SETL.data||{},op={t:'rename',kind:kind,parent:dept||'',parentSection:sec||'',oldEn:oldValue};
-  var arKey=kind==='position'?'pos':(kind==='section'?'sec':kind);
-  var newEn=slPrompt(L('اكتب الاسم الإنجليزي الجديد:','Enter the new English name:'),oldValue);if(newEn===null)return;
-  if(!newEn){alert(L('الاسم الإنجليزي مطلوب.','The English name is required.'));return}
-  var ar=slPrompt(L('اكتب الاسم العربي:','Enter the Arabic name:'),setlArOf(arKey,oldValue));if(ar===null)return;
-  op.newEn=newEn;op.ar=ar;
-  if(kind==='position'){
-    var pm=D.posMap&&D.posMap[mpeNorm(oldValue)]||{};
-    var grade=slPrompt(L('اكتب الدرجة الجديدة (المتاح: ','Enter the new grade (available: ')+(D.grades||[]).join(', ')+')',pm.grade||'');if(grade===null)return;
-    if((D.grades||[]).indexOf(grade)<0){alert(L('الدرجة غير موجودة في قائمة Job Grades.','The grade is not in Job Grades.'));return}
-    var code=slPrompt(L('اكتب Position Code الجديد:','Enter the new Position Code:'),pm.code||'');if(code===null)return;
-    op.grade=grade;op.code=code;
-  }
-  if(newEn===oldValue&&ar===setlArOf(arKey,oldValue)&&kind!=='position')return;
-  if(!confirm(L('سيتم تعديل الاسم في Settings وتحديث كل السجلات المرتبطة به تلقائياً، مع إنشاء نسخة احتياطية قبل الحفظ. هل تريد المتابعة؟','The Settings value and all linked employee and recruitment records will be updated automatically, and a backup will be created before saving. Continue?')))return;
-  slDo(op,L('تم تعديل ','Edited ')+oldValue+' → '+newEn);
+  var D=SETL.data||{},arKey=kind==='position'?'pos':(kind==='section'?'sec':kind),pm=kind==='position'?(D.posMap&&D.posMap[mpeNorm(oldValue)]||{}):{};
+  var kl={dept:L('الإدارة','department'),section:L('القسم','section'),unit:L('الوحدة','unit'),position:L('الوظيفة','position')}[kind]||'';
+  var fields=[{k:'en',l:L('الاسم بالإنجليزي','English name'),v:oldValue,req:1,dir:'ltr'},{k:'ar',l:L('الاسم بالعربي','Arabic name'),v:setlArOf(arKey,oldValue),req:1,dir:'rtl'}];
+  if(kind==='position'){fields.push({k:'grade',t:'sel',l:L('الدرجة','Grade'),v:pm.grade||(D.grades||[])[0]||'',opts:D.grades||[]});fields.push({k:'code',l:L('كود الوظيفة','Position code'),v:pm.code||'',dir:'ltr'})}
+  slEditForm(L('تعديل ','Edit ')+kl,fields,{
+    note:L('تغيير الاسم بيتطبّق على كل السجلات المرتبطة بيه تلقائياً، وبتتعمل نسخة احتياطية قبل الحفظ.','Renaming is applied to all linked records automatically, and a backup is made before saving.'),
+    validate:function(v){if(!v.en)return L('الاسم الإنجليزي مطلوب.','The English name is required.');if(!v.ar)return L('الاسم العربي مطلوب.','The Arabic name is required.');if(kind==='position'&&(D.grades||[]).indexOf(v.grade)<0)return L('الدرجة غير موجودة في قائمة الدرجات الوظيفية.','The grade is not in the job grades list.');return ''},
+    confirmMsg:L('سيتم تعديل الاسم في الإعدادات وتحديث كل السجلات المرتبطة به تلقائياً، مع إنشاء نسخة احتياطية قبل الحفظ. هل تريد المتابعة؟','The Settings value and all linked employee and recruitment records will be updated automatically, and a backup will be created before saving. Continue?'),
+    onSave:function(v){var op={t:'rename',kind:kind,parent:dept||'',parentSection:sec||'',oldEn:oldValue,newEn:v.en,ar:v.ar};if(kind==='position'){op.grade=v.grade;op.code=v.code}slDo(op,L('تم تعديل ','Edited ')+oldValue+' → '+v.en)}});
 }
 
 /* ====================================================================================================
@@ -24030,7 +24071,7 @@ function vSetLists(){return (SETL.busy?'<div class="banner info">'+L('جاري �
 function vSetLists0(){
   if(!SETL.data&&!SETL.loading&&!SETL.err)setTimeout(setlLoad,0);
   var h='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>'+L('قوايم الإعدادات','Lists Setting')+'</h2><button class="mini" data-act="sl-reload">'+L('تحديث','Reload')+'</button></div>';
-  h+='<p class="tmx-t">'+L('الإدارات والأقسام والوحدات والوظائف بأسمائها العربي والإنجليزي. أي إضافة هنا تُكتب في شيت Settings في ملفي الموظفين والتوظيف مباشرة، وبتظهر في كل القوايم المنسدلة. الإضافة والتعديل هنا يكتبان إلى Excel، والحذف يُرفض إذا كانت القيمة مستخدمة في بيانات الموظفين أو سجلات Workforce المرتبطة.','Departments, sections, units and positions with their Arabic and English names. Anything added here is written to the Settings sheet of both the employees and the recruitment files and shows in every drop-down. Add/edit/delete list values here; deleting a value is blocked while it is used by employee or related Workforce records.')+'</p>';
+  h+='<p class="tmx-t">'+L('الإدارات والأقسام والوحدات والوظائف بأسمائها العربي والإنجليزي. أي إضافة هنا تُكتب في شيت الإعدادات في ملفي الموظفين والتوظيف مباشرة، وبتظهر في كل القوايم المنسدلة. الإضافة والتعديل هنا يكتبان إلى Excel، والحذف يُرفض إذا كانت القيمة مستخدمة في بيانات الموظفين أو سجلات Workforce المرتبطة.','Departments, sections, units and positions with their Arabic and English names. Anything added here is written to the Settings sheet of both the employees and the recruitment files and shows in every drop-down. Add/edit/delete list values here; deleting a value is blocked while it is used by employee or related Workforce records.')+'</p>';
   if(SETL.msg)h+='<div class="banner '+(SETL.msgType||'ok')+'">'+esc(SETL.msg)+'</div>';
   if(SETL.err)h+='<div class="banner crit">'+esc(SETL.err)+'</div>';
   if(!SETL.data)return h+'<p class="sub">'+(SETL.loading?L('جاري القراءة من ملف الموظفين ...','Reading the employees file ...'):'')+'</p>';
@@ -24040,24 +24081,24 @@ function vSetLists0(){
   h+='<section class="card" style="margin:12px 0;border-inline-start:4px solid var(--brand2)"><h3 class="dh" style="margin-top:0">'+L('توحيد القوائم الرئيسية','Normalize master lists')+'</h3><p>'+L('ينفذ توحيد الدرجات، وربط كل مسميات الوظائف الحالية بوحدة تنظيمية واحدة، وبناء قوائم الأقسام والوحدات من القوائم التشغيلية، والإبقاء على قائمة Exit Interview واحدة وربط Reports To بالوظائف. سيُنشئ نسخة احتياطية قبل الحفظ المباشر.','Normalizes grades, assigns all current master positions exactly once, rebuilds Section/Unit translations from operational lists, retains one Exit Interview list, and links Reports To to Positions. A backup is created before direct save.')+'</p><div class="frm"><button class="btn" data-act="sl-normalize"'+dis+'>'+L('توحيد وحفظ القوائم','Normalize & Save Lists')+'</button><span class="note">'+L('يُنفّذ على ملف Workforce المحمّل. أغلق Excel وتأكد من إعداد مجلد Backup في Settings & Sources قبل الحفظ.','Runs on the loaded Workforce file. Close Excel and configure the Backup folder in Settings & Sources before saving.')+'</span></div></section>';
   /* departments */
   h+='<section class="card" style="margin:12px 0"><h3 class="dh" style="margin-top:0">'+L('الإدارات','Departments')+' ('+D.departments.length+')</h3>'+
-    '<div class="frm"><label class="fld"><span>'+L('الإدارة المختارة','Selected department')+'</span><select id="slDept">'+D.departments.map(function(d){return '<option value="'+esc(d)+'"'+(d===dept?' selected':'')+'>'+esc(d)+(setlArOf('dept',d)?' — '+esc(setlArOf('dept',d)):'')+'</option>'}).join('')+'</select></label><button class="mini ebtn" data-act="sl-edit" data-kind="dept" data-value="'+esc(dept)+'"'+dis+'>'+L('تعديل','Edit')+'</button><button class="mini" style="color:var(--crit);border-color:var(--crit)" data-act="sl-delete" data-kind="dept" data-value="'+esc(dept)+'"'+dis+'>'+L('حذف الإدارة المختارة','Delete selected department')+'</button></div>'+
+    '<div class="frm"><label class="fld"><span>'+L('الإدارة المختارة','Selected department')+'</span><select id="slDept">'+D.departments.map(function(d){return '<option value="'+esc(d)+'"'+(d===dept?' selected':'')+'>'+esc(slNm('dept',d))+'</option>'}).join('')+'</select></label><button class="mini ebtn" data-act="sl-edit" data-kind="dept" data-value="'+esc(dept)+'"'+dis+'>'+L('تعديل','Edit')+'</button><button class="mini" style="color:var(--crit);border-color:var(--crit)" data-act="sl-delete" data-kind="dept" data-value="'+esc(dept)+'"'+dis+'>'+L('حذف الإدارة المختارة','Delete selected department')+'</button></div>'+
     '<div class="frm" style="margin-top:8px">'+inp('sl_dept_en',L('إدارة جديدة (إنجليزي)','New department (English)'))+inp('sl_dept_ar',L('الاسم بالعربي *','Arabic name *'))+'<button class="btn" data-act="sl-add-dept"'+dis+'>'+L('إضافة إدارة','Add department')+'</button></div></section>';
   /* sections and units */
   h+='<section class="card" style="margin:12px 0"><h3 class="dh" style="margin-top:0">'+L('الأقسام والوحدات في ','Sections and units in ')+esc(dept)+'</h3>'+
     '<table class="tbl"><thead><tr><th>'+L('القسم','Section')+'</th><th>'+L('بالعربي','Arabic')+'</th><th>'+L('الوحدات','Units')+'</th><th>'+L('إجراء','Action')+'</th></tr></thead><tbody>'+
-    (secs.length?secs.map(function(s){var us=D.units[dept+'||'+s]||[];return '<tr><td>'+esc(s)+'</td><td>'+esc(setlArOf('sec',s))+'</td><td>'+(us.map(function(u){return '<span style="display:inline-flex;align-items:center;gap:4px;margin:2px 5px 2px 0">'+esc(u)+(setlArOf('unit',u)?' ('+esc(setlArOf('unit',u))+')':'')+' <button class="mini ebtn" style="padding:2px 7px" data-act="sl-edit" data-kind="unit" data-dept="'+esc(dept)+'" data-sec="'+esc(s)+'" data-value="'+esc(u)+'"'+dis+'>'+L('تعديل','Edit')+'</button><button class="mini" style="color:var(--crit);border-color:var(--crit);padding:2px 7px" data-act="sl-delete" data-kind="unit" data-dept="'+esc(dept)+'" data-sec="'+esc(s)+'" data-value="'+esc(u)+'"'+dis+'>×</button></span>'}).join('')||'—')+'</td><td><button class="mini ebtn" data-act="sl-edit" data-kind="section" data-dept="'+esc(dept)+'" data-value="'+esc(s)+'"'+dis+'>'+L('تعديل','Edit')+'</button> <button class="mini" style="color:var(--crit);border-color:var(--crit)" data-act="sl-delete" data-kind="section" data-dept="'+esc(dept)+'" data-value="'+esc(s)+'"'+dis+'>'+L('حذف','Delete')+'</button></td></tr>'}).join(''):'<tr><td colspan="4" class="sub">'+L('لا يوجد أقسام للإدارة هذه.','No sections for this department.')+'</td></tr>')+'</tbody></table>'+
+    (secs.length?secs.map(function(s){var us=D.units[dept+'||'+s]||[];return '<tr><td>'+esc(s)+'</td><td>'+(esc(setlArOf('sec',s))||slMiss())+'</td><td>'+(us.map(function(u){return '<span style="display:inline-flex;align-items:center;gap:4px;margin:2px 5px 2px 0">'+esc(slNm('unit',u))+(setlArOf('unit',u)?'':slMiss())+' <button class="mini ebtn" style="padding:2px 7px" data-act="sl-edit" data-kind="unit" data-dept="'+esc(dept)+'" data-sec="'+esc(s)+'" data-value="'+esc(u)+'"'+dis+'>'+L('تعديل','Edit')+'</button><button class="mini" style="color:var(--crit);border-color:var(--crit);padding:2px 7px" data-act="sl-delete" data-kind="unit" data-dept="'+esc(dept)+'" data-sec="'+esc(s)+'" data-value="'+esc(u)+'"'+dis+'>×</button></span>'}).join('')||'—')+'</td><td><button class="mini ebtn" data-act="sl-edit" data-kind="section" data-dept="'+esc(dept)+'" data-value="'+esc(s)+'"'+dis+'>'+L('تعديل','Edit')+'</button> <button class="mini" style="color:var(--crit);border-color:var(--crit)" data-act="sl-delete" data-kind="section" data-dept="'+esc(dept)+'" data-value="'+esc(s)+'"'+dis+'>'+L('حذف','Delete')+'</button></td></tr>'}).join(''):'<tr><td colspan="4" class="sub">'+L('لا يوجد أقسام للإدارة هذه.','No sections for this department.')+'</td></tr>')+'</tbody></table>'+
     '<div class="frm" style="margin-top:8px">'+inp('sl_sec_en',L('قسم جديد (إنجليزي)','New section (English)'))+inp('sl_sec_ar',L('الاسم بالعربي *','Arabic name *'))+'<button class="btn" data-act="sl-add-sec"'+dis+'>'+L('إضافة قسم','Add section')+'</button></div>'+
-    '<div class="frm" style="margin-top:8px"><label class="fld"><span>'+L('القسم للوحدة الجديدة','Section for the new unit')+'</span><select id="slSec">'+secs.map(function(s){return '<option value="'+esc(s)+'"'+(s===sec?' selected':'')+'>'+esc(s)+'</option>'}).join('')+'</select></label>'+
+    '<div class="frm" style="margin-top:8px"><label class="fld"><span>'+L('القسم للوحدة الجديدة','Section for the new unit')+'</span><select id="slSec">'+secs.map(function(s){return '<option value="'+esc(s)+'"'+(s===sec?' selected':'')+'>'+esc(slNm('sec',s))+'</option>'}).join('')+'</select></label>'+
     inp('sl_unit_en',L('وحدة جديدة (إنجليزي)','New unit (English)'))+inp('sl_unit_ar',L('الاسم بالعربي *','Arabic name *'))+'<button class="btn" data-act="sl-add-unit"'+dis+'>'+L('إضافة وحدة','Add unit')+'</button></div></section>';
   /* positions */
   var codeSug=setlCodeSuggest(dept,D.grades[D.grades.length>3?3:0]);
-  h+='<section class="card" style="margin:12px 0"><h3 class="dh" style="margin-top:0">'+L('الوظائف في ','Positions in ')+esc(dept)+' ('+poss.length+')</h3>'+
+  h+='<section class="card" style="margin:12px 0"><h3 class="dh" style="margin-top:0">'+L('الوظائف في ','Positions in ')+esc(dept)+' ('+poss.length+')'+(function(){var n=poss.filter(function(p){return !setlArOf('pos',p)}).length;return n?' <span class="pill st-crit">'+n+' '+esc(L('بدون اسم عربي','without Arabic name'))+'</span>':''})()+'</h3>'+
     '<div style="max-height:280px;overflow:auto"><table class="tbl"><thead><tr><th>'+L('الوظيفة','Position')+'</th><th>'+L('بالعربي','Arabic')+'</th><th>'+L('الدرجة','Grade')+'</th><th>'+L('الكود','Code')+'</th><th>'+L('إجراء','Action')+'</th></tr></thead><tbody>'+
-    poss.map(function(p){var m=D.posMap[mpeNorm(p)]||{};return '<tr><td>'+esc(p)+'</td><td>'+esc(setlArOf('pos',p))+'</td><td>'+esc(m.grade||'')+'</td><td>'+esc(m.code||'')+'</td><td><button class="mini ebtn" data-act="sl-edit" data-kind="position" data-dept="'+esc(dept)+'" data-value="'+esc(p)+'"'+dis+'>'+L('تعديل','Edit')+'</button> <button class="mini" style="color:var(--crit);border-color:var(--crit)" data-act="sl-delete" data-kind="position" data-dept="'+esc(dept)+'" data-value="'+esc(p)+'"'+dis+'>'+L('حذف','Delete')+'</button></td></tr>'}).join('')+'</tbody></table></div>'+
+    poss.map(function(p){var m=D.posMap[mpeNorm(p)]||{};return '<tr><td>'+esc(p)+'</td><td>'+(esc(setlArOf('pos',p))||slMiss())+'</td><td>'+esc(m.grade||'')+'</td><td>'+esc(m.code||'')+'</td><td><button class="mini ebtn" data-act="sl-edit" data-kind="position" data-dept="'+esc(dept)+'" data-value="'+esc(p)+'"'+dis+'>'+L('تعديل','Edit')+'</button> <button class="mini" style="color:var(--crit);border-color:var(--crit)" data-act="sl-delete" data-kind="position" data-dept="'+esc(dept)+'" data-value="'+esc(p)+'"'+dis+'>'+L('حذف','Delete')+'</button></td></tr>'}).join('')+'</tbody></table></div>'+
     '<div class="frm" style="margin-top:8px">'+inp('sl_pos_en',L('وظيفة جديدة (إنجليزي) *','New position (English) *'))+inp('sl_pos_ar',L('الاسم بالعربي *','Arabic name *'))+
     '<label class="fld"><span>'+L('الدرجة *','Grade *')+'</span><select id="sl_pos_grade">'+D.grades.map(function(g){return '<option value="'+esc(g)+'">'+esc(g)+'</option>'}).join('')+'</select></label>'+
     inp('sl_pos_code',L('الكود','Code'),codeSug)+
-    '<label class="fld"><span>'+L('انسخ أوزان التقييم من','Copy the evaluation weights from')+'</span><select id="sl_pos_copy"><option value="">'+L('تلقائي (نفس الدرجة)','Automatic (same grade)')+'</option>'+poss.map(function(p){return '<option value="'+esc(p)+'">'+esc(p)+'</option>'}).join('')+'</select></label>'+
+    '<label class="fld"><span>'+L('انسخ أوزان التقييم من','Copy the evaluation weights from')+'</span><select id="sl_pos_copy"><option value="">'+L('تلقائي (نفس الدرجة)','Automatic (same grade)')+'</option>'+poss.map(function(p){return '<option value="'+esc(p)+'">'+esc(slNm('pos',p))+'</option>'}).join('')+'</select></label>'+
     '<button class="btn" data-act="sl-add-pos"'+dis+'>'+L('إضافة وظيفة','Add position')+'</button></div></section>';
   h+='<section class="card" style="margin:12px 0"><h3 class="dh" style="margin-top:0">'+L('الدرجات الوظيفية','Job Grades')+' ('+D.grades.length+')</h3>'+
     '<div class="frm">'+inp('sl_grade_new',L('درجة جديدة (مثال AVP)','New grade (e.g. AVP)'))+'<button class="btn" data-act="sl-add-grade"'+dis+'>'+L('إضافة درجة','Add grade')+'</button></div>'+
@@ -24079,7 +24120,7 @@ function vSetLists0(){
   /* a126: the operational lists (recruitment sources, requisition reasons, service end reasons, exit interview summaries, overall grades) moved to the server: see reflCardHtml */
 
   h+='<section class="card" style="margin:12px 0"><h3 class="dh" style="margin-top:0">'+L('قوائم ثابتة / مرتبطة بمنطق النظام','Fixed / System-Controlled Lists')+'</h3><p class="tmx-t">'+L('هذه القيم تظهر هنا للمراجعة فقط. لا تتاح إضافتها أو تعديلها أو حذفها من الصفحة لأنها مرتبطة بتصنيفات الموظفين أو ترتيب الأولويات أو مراحل الـ Recruitment أو نطاقات زمنية محسوبة.','These lists are shown for review only. Add/edit/delete is disabled because they are tied to employee classifications, priority logic, recruitment stages, or generated time ranges.')+'</p>'+
-    '<div class="formgrid">'+fixedLabels.map(function(k){var arr=IT[k[0]]||[];return '<div style="border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>'+esc(k[1])+'</b><span class="chip">'+arr.length+'</span></div><div style="font-size:12px;color:var(--muted);margin-top:6px;white-space:normal">'+(arr.length?arr.map(function(v){return '<span style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 7px;margin:2px">'+esc(v)+'</span>'}).join(''):'—')+'</div><div style="font-size:11px;color:var(--muted);margin-top:5px">'+(k[0]==='SET_GRADUATION_YEARS'?L('تُدار تلقائياً كسنوات متاحة.','Automatically maintained year range.'):L('قائمة ثابتة — عرض فقط','Fixed list — view only'))+'</div></div>'}).join('')+'</div></section>';
+    '<div class="formgrid">'+fixedLabels.map(function(k){var arr=IT[k[0]]||[];return '<div style="border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>'+esc(k[1])+'</b><span class="chip">'+arr.length+'</span></div><div style="font-size:12px;color:var(--muted);margin-top:6px;white-space:normal">'+(arr.length?arr.map(function(v){return '<span title="'+esc(v)+'" style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 7px;margin:2px">'+esc(fxNm(v))+'</span>'}).join(''):'—')+'</div><div style="font-size:11px;color:var(--muted);margin-top:5px">'+(k[0]==='SET_GRADUATION_YEARS'?L('تُدار تلقائياً كسنوات متاحة.','Automatically maintained year range.'):L('قائمة ثابتة — عرض فقط','Fixed list — view only'))+'</div></div>'}).join('')+'</div></section>';
   return h}
 function vTss(){
   if(!TSS.data&&!TSS.loading&&!TSS.err)setTimeout(tssLoad,0);

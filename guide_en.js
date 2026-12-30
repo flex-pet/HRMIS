@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226b70",
+ "version": "Flex-HRMIS_251226b73",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,29 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226b73": {
+   "title": "Renaming an item in the reference lists",
+   "items": [
+    "Renaming the English name of an item in the server reference lists (university, qualification, recruitment source, requisition reason, service end reason, exit interview summary, overall grade) is now also applied to the employee and recruitment records that hold the old name, with a message showing how many values were updated.",
+    "Specializations are still renamed in the list only, and renaming one does not change what employees have."
+   ]
+  },
+  "Flex-HRMIS_251226b72": {
+   "title": "Arabic names for the fixed lists",
+   "items": [
+    "The fixed lists in Lists Setting (gender, month, priority, interview and offer results and others) now show Arabic names on the Arabic screen. The stored English values are unchanged in the files and the calculations."
+   ]
+  },
+  "Flex-HRMIS_251226b71": {
+   "title": "Editing the Settings lists",
+   "items": [
+    "Editing a department, section, unit, position, grade or contract type now opens one window with all the fields instead of a chain of question boxes.",
+    "Save works only after a change, and there is a confirmation for save and for cancel.",
+    "The Arabic name is now also required when editing, so it cannot be wiped.",
+    "Names without an Arabic translation show a \"No Arabic name\" mark, with a counter in the Positions heading.",
+    "Drop-down lists show the name in the screen language only."
+   ]
+  },
   "Flex-HRMIS_251226b70": {
    "title": "New drop-down lists",
    "items": [
