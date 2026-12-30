@@ -167,6 +167,8 @@ input,select,textarea{width:100%;padding:10px;border:1px solid var(--line,#b8c2d
 input.dmy{color:transparent !important;-webkit-text-fill-color:transparent !important;text-shadow:none !important;font-size:0 !important;cursor:pointer;min-width:0}
 input.dmy:focus{color:transparent !important;-webkit-text-fill-color:transparent !important}
 input.dmy{min-height:53px;box-sizing:border-box}
+html select:not([multiple]){border:1.5px solid color-mix(in srgb,var(--brand2) 55%,var(--line))}html select:not([multiple]):focus{border-color:var(--brand2)}
+html[data-theme="dark"] select:not([multiple]){border:1.5px solid color-mix(in srgb,var(--brand) 55%,var(--line))}html[data-theme="dark"] select:not([multiple]):focus{border-color:var(--brand)}
 .dmyv{z-index:2;max-width:100%;overflow:hidden;text-overflow:clip}
 .dmyi{z-index:3}
 input.dmy::-webkit-datetime-edit{color:transparent}

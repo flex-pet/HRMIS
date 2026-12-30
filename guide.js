@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226b68",
+ "version": "Flex-HRMIS_251226b69",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226b68",
-  "page": "Flex-HRMIS_251226b68",
-  "portal": "Flex-HRMIS_251226b68"
+  "code": "Flex-HRMIS_251226b69",
+  "page": "Flex-HRMIS_251226b69",
+  "portal": "Flex-HRMIS_251226b69"
  },
  "guides": [
   {
@@ -3542,6 +3542,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226b69",
+   "date": "2026-12-30",
+   "title": "إطار القوائم المنسدلة",
+   "items": [
+    "القوائم المنسدلة بقى ليها إطار أزرق خفيف يبينها بوضوح، في الصفحة والبوابة وفي الوضعين الفاتح والداكن."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226b68",
    "date": "2026-12-30",

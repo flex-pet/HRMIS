@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226b68",
+ "version": "Flex-HRMIS_251226b69",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226b69": {
+   "title": "Dropdown border",
+   "items": [
+    "Dropdown lists now have a light blue border so they stand out, on the page and the portal, in light and dark mode."
+   ]
+  },
   "Flex-HRMIS_251226b68": {
    "title": "Same height for form boxes",
    "items": [
