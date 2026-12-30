@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226b65",
+ "version": "Flex-HRMIS_251226b66",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226b66": {
+   "title": "Date box height",
+   "items": [
+    "Date input boxes now have the same height as the other fields on the page and the portal."
+   ]
+  },
   "Flex-HRMIS_251226b65": {
    "title": "Clearer logo caption",
    "items": [

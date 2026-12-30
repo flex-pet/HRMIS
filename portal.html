@@ -166,6 +166,7 @@ input,select,textarea{width:100%;padding:10px;border:1px solid var(--line,#b8c2d
 /* Keep the editable text control visually silent: only the positioned dd/mm/yyyy layer is shown. */
 input.dmy{color:transparent !important;-webkit-text-fill-color:transparent !important;text-shadow:none !important;font-size:0 !important;cursor:pointer;min-width:0}
 input.dmy:focus{color:transparent !important;-webkit-text-fill-color:transparent !important}
+input.dmy{min-height:53px;box-sizing:border-box}
 .dmyv{z-index:2;max-width:100%;overflow:hidden;text-overflow:clip}
 .dmyi{z-index:3}
 input.dmy::-webkit-datetime-edit{color:transparent}
