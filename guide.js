@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226b84",
+ "version": "Flex-HRMIS_251226b85",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226b84",
-  "page": "Flex-HRMIS_251226b84",
-  "portal": "Flex-HRMIS_251226b84"
+  "code": "Flex-HRMIS_251226b85",
+  "page": "Flex-HRMIS_251226b85",
+  "portal": "Flex-HRMIS_251226b85"
  },
  "guides": [
   {
@@ -3542,6 +3542,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226b85",
+   "date": "2026-12-30",
+   "title": "بحث في جداول الموظفين لفريق 5 أو أكتر",
+   "items": [
+    "خانة البحث بالاسم أو الكود بتظهر قبل الجدول في: بيانات فريقي، جدول المناوبات، قراءات المؤشرات، وتقييم الكفاءات، لما يكون عدد الموظفين 5 أو أكتر."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226b84",
    "date": "2026-12-30",

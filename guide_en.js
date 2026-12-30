@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226b84",
+ "version": "Flex-HRMIS_251226b85",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226b85": {
+   "title": "Search in employee lists from 5 employees",
+   "items": [
+    "A search box by name or code shows before the list in My team, the work schedule, KPI readings and competency ratings when there are 5 employees or more."
+   ]
+  },
   "Flex-HRMIS_251226b84": {
    "title": "Schedule search from 4 employees",
    "items": [

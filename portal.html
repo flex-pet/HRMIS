@@ -1542,7 +1542,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       <div class="card">
         <h2><span class="bi line"><span class="a">فريقي</span><span class="e">My team</span></span></h2>
         <p class="small">اضغط على اسم الموظف لعرض بياناته (بدون الراتب، للاطلاع فقط). | Tap a name to view their data (no salary, read-only).</p>
-        <input type="search" id="staffQ" placeholder="بحث بالكود أو الاسم | Search by code or name" autocomplete="off" style="margin:6px 0 10px">
+        <input type="search" id="staffQ" class="hidden" placeholder="بحث بالكود أو الاسم | Search by code or name" autocomplete="off" style="margin:6px 0 10px">
         <div id="staffList"><p class="small">جاري التحميل... | Loading...</p></div>
       </div>
       <div class="card" id="teamMsgCard">
@@ -3747,7 +3747,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
         '<div class="small">' + biText('علّم الموظفين من المربع جنب الاسم، واختار الأيام من أيام الأسبوع (من غير اختيار = كل الأيام). | Tick the employees next to their names and pick weekdays (none = every day).') + '</div></div>';
     }
     // grid
-    if (d.team.length >= 4 || RS.q) h += '<div class="rs-sbar"><input type="search" id="rsQ" autocomplete="off" value="' + esc(RS.q || '') + '" placeholder="' + esc(L('ابحث بالاسم أو الكود', 'Search by name or code')) + '"><button type="button" class="sec" data-rs="clr" style="display:none">' + bi('إلغاء التعليم', 'Clear ticks') + '</button></div><div class="small" id="rsCnt" style="margin-bottom:6px"></div>';
+    if (d.team.length >= 5 || RS.q) h += '<div class="rs-sbar"><input type="search" id="rsQ" autocomplete="off" value="' + esc(RS.q || '') + '" placeholder="' + esc(L('ابحث بالاسم أو الكود', 'Search by name or code')) + '"><button type="button" class="sec" data-rs="clr" style="display:none">' + bi('إلغاء التعليم', 'Clear ticks') + '</button></div><div class="small" id="rsCnt" style="margin-bottom:6px"></div>';
     h += '<div class="rsgrid-w"><table class="rsgrid"><thead><tr><th class="rsn"><input type="checkbox" id="rsAll"' + (function () { var u = rsUV(); return u.length && u.every(function (x) { return RS.sel[x.code]; }) ? ' checked' : ''; })() + ' title="' + esc(L('الكل', 'All')) + '"> ' + esc(L('الموظف', 'Employee')) + '</th>' + d.days.map(function (iso) {
       var dt = new Date(iso + 'T00:00:00Z'), w = WEEK_S[dt.getUTCDay()]; return '<th class="' + (dt.getUTCDay() === 5 || dt.getUTCDay() === 6 ? 'wk' : '') + '"><span>' + esc(L(w[0], w[1])) + '</span>' + iso.slice(8, 10) + '/' + iso.slice(5, 7) + '</th>';
     }).join('') + '</tr></thead><tbody>';
@@ -5402,6 +5402,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     loadMgrLists();
     api('staff').then(function (j) {
       state.staffRows = j.rows || [];
+      var _sq = $('staffQ'); if (_sq) { var _ss = (j.rows || []).length >= 5; _sq.classList.toggle('hidden', !_ss); if (!_ss) _sq.value = ''; }
       if (!j.rows.length) { $('staffList').innerHTML = '<p class="small">' + biText('مفيش موظفين تابعين ليك. | No direct reports.') + '</p>'; return; }
       $('staffList').innerHTML = j.rows.map(function (r) {
         return '<div class="srow" data-view="' + esc(r.EmpCode) + '" data-nm="' + esc(pair(r.NameAr, r.NameEn)) + '" data-q="' + esc(r.EmpCode + ' ' + (r.NameAr || '') + ' ' + (r.NameEn || '')) + '"><div><b>' + esc(pair(r.NameAr, r.NameEn)) + '</b><div class="meta">' +
@@ -6467,7 +6468,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
 
   /* ----- team KPIs: the manager picks, weights and sets targets for the positions of his team, then sends them to HR ----- */
   /* manager: monthly readings of the direct reports' KPIs (HR can change any reading) */
-  var KRD = { d: null, busy: false, loaded: false, y: new Date().getFullYear(), m: new Date().getMonth() + 1 };
+  var KRD = { q: '', d: null, busy: false, loaded: false, y: new Date().getFullYear(), m: new Date().getMonth() + 1 };
   var KRD_M = ['يناير|Jan', 'فبراير|Feb', 'مارس|Mar', 'أبريل|Apr', 'مايو|May', 'يونيو|Jun', 'يوليو|Jul', 'أغسطس|Aug', 'سبتمبر|Sep', 'أكتوبر|Oct', 'نوفمبر|Nov', 'ديسمبر|Dec'];
   function krdLoad() {
     KRD.busy = true; $('krdBody').innerHTML = loadingHtml();
@@ -6485,15 +6486,23 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     if (!d) { b.innerHTML = h + (KRD.busy ? loadingHtml() : ''); return; }
     h += '<p class="small">' + esc(L('المؤشرات الربع سنوية والسنوية بتتسجل قراءتها مرة في الفترة. القراءة اللي HR بيدخلها مبتتغيرش غير منه.', 'Quarterly and yearly KPIs get one reading per period. A reading entered by HR can only be changed by HR.')) + '</p>';
     if (!d.kpis.length) { b.innerHTML = h + '<p class="small">' + esc(d.reports ? L('مفيش مؤشرات شغالة لفريقك في الفترة دي.', 'No active KPIs for your team in this period.') : L('مفيش موظفين في فريقك.', 'You have no team members.')) + '</p>'; return; }
+    var _seen = {}; d.kpis.forEach(function (k) { (k.rows || []).forEach(function (r) { _seen[r.EmpCode] = 1; }); });
+    if (Object.keys(_seen).length >= 5) h += '<input type="search" id="krdQ" autocomplete="off" value="' + esc(KRD.q || '') + '" placeholder="' + esc(L('ابحث بالاسم أو الكود', 'Search by name or code')) + '" style="margin:0 0 10px">'; else KRD.q = '';
     h += d.kpis.map(function (k) {
       var pn = LANG === 'en' ? (k.Position || k.PositionAr) : (k.PositionAr || k.Position), tg = k.Target == null ? '-' : esc(k.Target) + (k.Unit ? ' ' + esc(k.Unit) : '');
       return '<div class="kpp-pool" style="display:block"><div><b>' + esc(kppNm(k)) + '</b> <span class="small">· ' + esc(pn) + ' · ' + krdPer(k.Period) + ' · ' + esc(L('المستهدف: ', 'Target: ')) + tg + (k.Dir === 'down' ? ' · ' + esc(L('الأقل أفضل', 'Lower is better')) : '') + '</span></div>' +
         '<table class="kmt"><thead><tr><th>' + bi('الموظف', 'Employee') + '</th><th>' + bi('القراءة', 'Reading') + '</th><th>%</th></tr></thead><tbody>' + k.rows.map(function (r) {
-          return '<tr><td>' + esc(LANG === 'en' ? (r.NameEn || r.NameAr || r.EmpCode) : (r.NameAr || r.NameEn || r.EmpCode)) + ' <span class="small">' + esc(r.EmpCode) + '</span></td><td class="c"><input type="number" inputmode="decimal" step="any" style="width:100px" data-krdk="' + esc(k.KpiId) + '" data-e="' + esc(r.EmpCode) + '" data-o="' + (r.Actual == null ? '' : esc(r.Actual)) + '" value="' + (r.Actual == null ? '' : esc(r.Actual)) + '"' + (r.Locked ? ' disabled title="' + esc(L('دخلها HR', 'Entered by HR')) + '"' : '') + '>' + (r.Locked ? ' <span class="small">' + esc(L('(HR)', '(HR)')) + '</span>' : '') + '</td><td class="c">' + (r.Pct == null ? '-' : esc(Math.round(r.Pct)) + '%') + '</td></tr>';
+          return '<tr data-q="' + esc(r.EmpCode + ' ' + (r.NameAr || '') + ' ' + (r.NameEn || '')) + '"><td>' + esc(LANG === 'en' ? (r.NameEn || r.NameAr || r.EmpCode) : (r.NameAr || r.NameEn || r.EmpCode)) + ' <span class="small">' + esc(r.EmpCode) + '</span></td><td class="c"><input type="number" inputmode="decimal" step="any" style="width:100px" data-krdk="' + esc(k.KpiId) + '" data-e="' + esc(r.EmpCode) + '" data-o="' + (r.Actual == null ? '' : esc(r.Actual)) + '" value="' + (r.Actual == null ? '' : esc(r.Actual)) + '"' + (r.Locked ? ' disabled title="' + esc(L('دخلها HR', 'Entered by HR')) + '"' : '') + '>' + (r.Locked ? ' <span class="small">' + esc(L('(HR)', '(HR)')) + '</span>' : '') + '</td><td class="c">' + (r.Pct == null ? '-' : esc(Math.round(r.Pct)) + '%') + '</td></tr>';
         }).join('') + '</tbody></table><button class="xbtn" disabled data-krd="save" data-k="' + esc(k.KpiId) + '" data-p="' + esc(k.Period) + '">' + bi('حفظ القراءات', 'Save readings') + '</button></div>';
     }).join('');
-    b.innerHTML = h;
+    b.innerHTML = h; krdFilter();
   }
+  /* the search only hides rows, so readings already typed stay in the boxes */
+  function krdFilter() {
+    var b = $('krdBody'); if (!b) return; var q = qNorm(KRD.q);
+    b.querySelectorAll('table.kmt tbody tr').forEach(function (tr) { tr.style.display = !q || qNorm(tr.getAttribute('data-q') || (tr.firstElementChild ? tr.firstElementChild.textContent : '')).indexOf(q) >= 0 ? '' : 'none'; });
+  }
+  document.addEventListener('input', function (ev) { if (ev.target && ev.target.id === 'krdQ') { KRD.q = ev.target.value; krdFilter(); } });
   document.addEventListener('click', function (ev) {
     var t = ev.target.closest && ev.target.closest('[data-krd]'); if (!t || KRD.busy) return;
     var a = t.getAttribute('data-krd');
@@ -6509,7 +6518,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
   });
 
   /* manager: rates the competencies of his team (HR-entered ratings and approved appraisals stay locked) */
-  var CMP = { d: null, busy: false, loaded: false, y: new Date().getFullYear(), sel: '' };
+  var CMP = { q: '', d: null, busy: false, loaded: false, y: new Date().getFullYear(), sel: '' };
   function cmpLoad() {
     CMP.busy = true; $('cmpBody').innerHTML = loadingHtml();
     api('perfTeamGet', { request: { year: CMP.y } }).then(function (j) { CMP.d = j; CMP.loaded = true; })
@@ -6522,6 +6531,11 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     var rows = [1, 2, 3, 4, 5].map(function (n) { var o = c.Levels[n] || {}, t = LANG === 'en' ? (o.en || o.ar) : (o.ar || o.en); return t ? '<div><b>' + n + '</b> · ' + esc(t) + '</div>' : ''; }).join('');
     return rows ? '<details class="small" style="margin-top:4px"><summary>' + esc(L('وصف المستويات', 'Level descriptions')) + '</summary>' + rows + '</details>' : '';
   }
+  function cmpFilter() {
+    var b = $('cmpBody'); if (!b) return; var q = qNorm(CMP.q);
+    b.querySelectorAll('.kpp-pos').forEach(function (c) { var f = c.querySelector('b'), sm = c.querySelector('.small'); c.style.display = !q || qNorm(c.getAttribute('data-q') || ((f ? f.textContent : '') + ' ' + (sm ? sm.textContent : ''))).indexOf(q) >= 0 ? '' : 'none'; });
+  }
+  document.addEventListener('input', function (ev) { if (ev.target && ev.target.id === 'cmpQ') { CMP.q = ev.target.value; cmpFilter(); } });
   function cmpRender() {
     var b = $('cmpBody'); if (!b) return; var d = CMP.d;
     var h = '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px"><div><label>' + bi('السنة', 'Year') + '</label><input type="number" id="cmpY" min="2000" max="2100" value="' + CMP.y + '" style="width:90px"></div><button class="sec xbtn" data-cmp="go">' + bi('عرض', 'Show') + '</button></div>';
@@ -6529,10 +6543,11 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     if (!d.emps.length) { b.innerHTML = h + '<p class="small">' + esc(d.reports ? L('مفيش كفاءات تخص فريقك لسه. HR هو اللي بيضيفها.', 'No competencies apply to your team yet. HR adds them.') : L('مفيش موظفين في فريقك.', 'You have no team members.')) + '</p>'; return; }
     if (!CMP.sel) {
       b.innerHTML = h + '<p class="small">' + esc(L('اختار موظف تقيّمه. التقييم من 1 لـ 5. التقييم اللي HR بيدخله مبيتغيرش غير منه، والتقييم المعتمد مقفول.', 'Choose an employee to rate, from 1 to 5. A rating HR entered can only be changed by HR, and an approved appraisal is locked.')) + '</p>' +
+        (d.emps.length >= 5 ? '<input type="search" id="cmpQ" autocomplete="off" value="' + esc(CMP.q || '') + '" placeholder="' + esc(L('ابحث بالاسم أو الكود', 'Search by name or code')) + '" style="margin:0 0 10px">' : '') +
         d.emps.map(function (e) { var n = e.comps.length, r = e.comps.filter(function (c) { return c.Rating != null; }).length;
-          return '<div class="kpp-pos"><div><b>' + esc(cmpNm(e)) + '</b> <span class="small">' + esc(e.EmpCode + ' · ' + (LANG === 'en' ? (e.Position || e.PositionAr) : (e.PositionAr || e.Position))) + '</span><span class="small"> · ' + (n ? r + ' / ' + n : esc(L('مفيش كفاءات', 'No competencies'))) + '</span>' + (e.Approved ? ' <span class="badge b-Approved">' + bi('معتمد', 'Approved') + '</span>' : '') + '</div>' +
+          return '<div class="kpp-pos" data-q="' + esc(e.EmpCode + ' ' + (e.NameAr || '') + ' ' + (e.NameEn || '')) + '"><div><b>' + esc(cmpNm(e)) + '</b> <span class="small">' + esc(e.EmpCode + ' · ' + (LANG === 'en' ? (e.Position || e.PositionAr) : (e.PositionAr || e.Position))) + '</span><span class="small"> · ' + (n ? r + ' / ' + n : esc(L('مفيش كفاءات', 'No competencies'))) + '</span>' + (e.Approved ? ' <span class="badge b-Approved">' + bi('معتمد', 'Approved') + '</span>' : '') + '</div>' +
             (n ? '<button class="xbtn" data-cmp="open" data-e="' + esc(e.EmpCode) + '">' + bi('فتح', 'Open') + '</button>' : '') + '</div>'; }).join('');
-      return;
+      cmpFilter(); return;
     }
     var e = d.emps.filter(function (x) { return x.EmpCode === CMP.sel; })[0]; if (!e) { CMP.sel = ''; cmpRender(); return; }
     var sc = d.scale.map(function (s) { return '<option value="' + s.rating + '">' + s.rating + ' · ' + esc(LANG === 'en' ? s.en : s.ar) + '</option>'; }).join('');
