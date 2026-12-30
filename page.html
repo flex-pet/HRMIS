@@ -2948,7 +2948,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_251226b73';
+var HRA_CODE_EXPECTED='Flex-HRMIS_251226b75';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)(\d*)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]+('000'+(m[5]||'0')).slice(-3):''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -25217,8 +25217,8 @@ html[data-theme="dark"] .pd-hello>.hh-wxbox,html[data-theme="dark"] .home-hello>
   var Z = 2147483000, list = [], pop = null, popFor = null, cur = -1;
   var css = [
     '.cs-nat{position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;height:1px!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:hidden!important}',
-    'button.cs-btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:space-between;gap:8px;text-align:start;cursor:pointer;font-family:inherit;font-weight:400;line-height:1.3;padding:10px 12px!important;border:1px solid var(--line,#b8c2d1)!important;border-radius:8px!important;background:var(--surface,#fff)!important;background-image:none!important;color:var(--fg,var(--ink,#1B2430))!important;box-shadow:none!important;max-width:100%;min-width:0;margin-top:0;text-transform:none;letter-spacing:normal}',
-    '.cs-btn>span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+    'button.cs-btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:space-between;gap:8px;text-align:start;cursor:pointer;font-family:inherit;font-weight:400;line-height:1.3;padding:10px 12px!important;border:1px solid var(--line,#b8c2d1)!important;border-radius:8px!important;background:var(--surface,#fff)!important;background-image:none!important;color:var(--fg,var(--ink,#1B2430))!important;box-shadow:none!important;max-width:100%;min-width:0;overflow:hidden;margin-top:0;text-transform:none;letter-spacing:normal}',
+    '.cs-btn>span{flex:1 1 0;width:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
     '.cs-btn:after{content:"";flex:0 0 auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);opacity:.75}',
     'button.cs-btn:focus-visible,button.cs-btn.cs-on{outline:2px solid var(--brand2,#2E75B6);outline-offset:0}',
     'button.cs-btn[disabled]{opacity:.55;cursor:not-allowed}',
@@ -25245,13 +25245,13 @@ html[data-theme="dark"] .pd-hello>.hh-wxbox,html[data-theme="dark"] .home-hello>
     if (!s || s.nodeName !== 'SELECT' || skip(s) || !s.parentNode) return;
     if (!vis(s) || !s.offsetWidth) { s.__csTry = (s.__csTry || 0) + 1; return; }  /* measure only when it is drawn */
     var c = getComputedStyle(s), par = s.parentNode, pw = par.clientWidth ? par.clientWidth - (parseFloat(getComputedStyle(par).paddingLeft) || 0) - (parseFloat(getComputedStyle(par).paddingRight) || 0) : 0;
-    var w = s.offsetWidth, h = s.offsetHeight, full = pw && Math.abs(w - pw) < 3;
+    var w = s.offsetWidth, h = s.offsetHeight, full = pw && w >= pw - 3;
     var b = document.createElement('button'); b.type = 'button'; b.className = 'cs-btn ' + (s.className || '').replace(/\bcs-\w+/g, '');
     b.setAttribute('aria-haspopup', 'listbox'); if (s.id) b.setAttribute('data-for', s.id);
     var sp = document.createElement('span'); b.appendChild(sp);
     b.style.cssText = s.style.cssText;
     b.style.display = c.display === 'block' || c.display === 'flex' ? 'flex' : 'inline-flex';
-    if (full) b.style.width = '100%'; else b.style.minWidth = w + 'px';
+    if (full) b.style.width = '100%'; else { b.style.minWidth = w + 'px'; }
     b.style.minHeight = h + 'px'; b.style.fontSize = c.fontSize;
     ['flexGrow', 'flexShrink', 'flexBasis', 'alignSelf', 'marginTop', 'marginBottom', 'marginLeft', 'marginRight', 'maxWidth'].forEach(function (k) { if (c[k] && !b.style[k]) b.style[k] = c[k]; });
     if (c.flexGrow === '0' && c.flexShrink === '1' && c.flexBasis === 'auto') { b.style.flex = ''; }

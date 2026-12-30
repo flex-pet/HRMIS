@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226b73",
+ "version": "Flex-HRMIS_251226b75",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,18 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226b75": {
+   "title": "Period box sticking out of the screen",
+   "items": [
+    "Drop-down lists with long text (such as the period picker in the roster) now stay inside their card, with the text cut by dots instead of sticking out of the page."
+   ]
+  },
+  "Flex-HRMIS_251226b74": {
+   "title": "Favorites tip line removed",
+   "items": [
+    "The \"Tap the star next to any page to add it to Favorites\" line was removed from the portal home."
+   ]
+  },
   "Flex-HRMIS_251226b73": {
    "title": "Renaming an item in the reference lists",
    "items": [
