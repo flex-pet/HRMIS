@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a160",
+ "version": "Flex-HRMIS_251226a161",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a161": {
+   "title": "Larger list titles",
+   "items": [
+    "The list titles on the home page are back to white and a little larger, still on one line."
+   ]
+  },
   "Flex-HRMIS_251226a160": {
    "title": "Home list title colour",
    "items": [

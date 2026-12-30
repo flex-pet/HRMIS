@@ -633,7 +633,7 @@ html[data-theme="dark"] .crumbs{box-shadow:0 4px 14px rgba(0,0,0,.4)}
 .apps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;align-items:start}
 .app-card{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px}
 .app-card.hl{outline:2px solid var(--brand2,#0f766e)}
-.app-card h3{margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:8px;color:var(--brand)}.app-card h3 .n{font-size:11px;opacity:.6;font-weight:400}
+.app-card h3{margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:8px}.app-card h3 .n{font-size:11px;opacity:.6;font-weight:400}
 .app-items{display:flex;flex-direction:column;gap:2px}
 .app-items button{display:flex;align-items:center;gap:8px;border:0;background:transparent;color:inherit;font:inherit;font-size:12px;padding:6px 6px;border-radius:8px;cursor:pointer;text-align:start}
 .app-items button:hover{background:var(--surface2,#f1f5f9)}.app-items .ic{flex:0 0 18px;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center}.app-items .ic svg,.app-items .ic img{width:18px!important;height:18px!important;max-width:18px}
@@ -804,7 +804,7 @@ html.app-gated .app,html.app-gated #hrBanner,html.app-gated .qtoast{visibility:h
 .day-imp{background:var(--warnBg,#FFFBEB);border:1px solid var(--warnBd,#FCD34D);border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:13px}
 .day-tbl tr.t-late td:first-child{border-inline-start:3px solid var(--crit,#DC2626)}.day-tbl tr.t-done td,.day-tbl tr.t-ended td{opacity:.6}
 .app-card h3 .app-tg{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;cursor:pointer;font:inherit;font-size:15px;font-weight:700;color:inherit;border-radius:8px;padding:2px 2px}
-.app-card h3 .app-tg:focus-visible{outline:2px solid var(--brand2,#0f766e);outline-offset:2px}.app-tg .app-tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.app-card h3 .app-tg:focus-visible{outline:2px solid var(--brand2,#0f766e);outline-offset:2px}.app-tg .app-tt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
 .app-pm{position:relative;flex:0 0 22px;width:22px;height:22px;border-radius:8px;border:1px solid var(--line);background:var(--surface2,#f1f5f9)}
 .app-pm::before,.app-pm::after{content:'';position:absolute;left:50%;top:50%;width:10px;height:2px;margin:-1px 0 0 -5px;background:currentColor;border-radius:4px;transition:transform .15s}
 .app-pm::after{transform:rotate(90deg)}.app-card.open .app-pm::after{transform:rotate(0deg)}
@@ -2929,7 +2929,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_251226a160';
+var HRA_CODE_EXPECTED='Flex-HRMIS_251226a161';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)(\d*)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]+('000'+(m[5]||'0')).slice(-3):''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
