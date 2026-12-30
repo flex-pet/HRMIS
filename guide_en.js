@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226b83",
+ "version": "Flex-HRMIS_251226b84",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226b84": {
+   "title": "Schedule search from 4 employees",
+   "items": [
+    "The search box in the team schedule shows when the team has 4 employees or more."
+   ]
+  },
   "Flex-HRMIS_251226b83": {
    "title": "Manage HR program users from the portal",
    "items": [

@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226b83",
+ "version": "Flex-HRMIS_251226b84",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226b83",
-  "page": "Flex-HRMIS_251226b83",
-  "portal": "Flex-HRMIS_251226b83"
+  "code": "Flex-HRMIS_251226b84",
+  "page": "Flex-HRMIS_251226b84",
+  "portal": "Flex-HRMIS_251226b84"
  },
  "guides": [
   {
@@ -3542,6 +3542,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226b84",
+   "date": "2026-12-30",
+   "title": "البحث في جدول الفريق من 4 موظفين",
+   "items": [
+    "خانة البحث في جدول المناوبات بتظهر لما الفريق 4 موظفين أو أكتر."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226b83",
    "date": "2026-12-30",
