@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a159",
+ "version": "Flex-HRMIS_251226a160",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a160": {
+   "title": "Home list title colour",
+   "items": [
+    "The list titles on the home page now use the same colour as the Apps heading (light blue in dark mode)."
+   ]
+  },
   "Flex-HRMIS_251226a159": {
    "title": "Calendar joins the one-open rule, logo shine is back",
    "items": [
