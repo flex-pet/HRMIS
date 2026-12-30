@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a157",
+ "version": "Flex-HRMIS_251226a158",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a158": {
+   "title": "One open block at a time on the home page",
+   "items": [
+    "Opening My day, the calendar, the phone punch or any group on the home page closes whichever was open before. Expand all still opens everything."
+   ]
+  },
   "Flex-HRMIS_251226a157": {
    "title": "Work schedules in HR approvals",
    "items": [

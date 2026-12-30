@@ -8107,6 +8107,24 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
     var b = ev.target && ev.target.closest && ev.target.closest('[data-pfa]'); if (b) { ev.preventDefault(); pfaSet(b.getAttribute('data-pfa') === 'open'); return; }
     if (ev.target && ev.target.closest && ev.target.closest('[data-pdtg],[data-daytg],[data-biotg],#pdDay .day-h,#mpCard .mph,#pcalCard .pcal-h')) setTimeout(pfaPaint, 0);
   });
+  /* one open at a time on the home page: opening My day, the calendar, the phone punch or a group closes the others (Expand all still opens everything) */
+  function pdOneOpen(src) {
+    try { if (src !== 'day' && window.__pdDayIs && window.__pdDayIs()) window.__pdDaySet(false); } catch (e) {}
+    try { if (src !== 'cal' && pcalOpen()) { localStorage.setItem(PCAL_KEY, '0'); pcalPaint(); } } catch (e) {}
+    try { if (src !== 'mp' && mpIsOpen()) { localStorage.setItem(MP_OPEN_KEY, '0'); mpFold(); } } catch (e) {}
+    try { if (src !== 'grp' && pdOpenList().length) { localStorage.setItem(PD_OPEN_KEY, '[]'); pdRender(); } } catch (e) {}
+    pfaPaint();
+  }
+  document.addEventListener('click', function (ev) {
+    var t = ev.target; if (!t || !t.closest) return;
+    var src = t.closest('#pdDay .day-h,[data-daytg]') ? 'day' : t.closest('#pcalCard .pcal-h') ? 'cal' : t.closest('#mpCard .mph') ? 'mp' : t.closest('[data-pdtg]') ? 'grp' : '';
+    if (!src) return;
+    if (src !== 'grp' && t.closest('button,a,select,input,[data-dayact]') && !t.closest('[data-daytg]')) return;
+    setTimeout(function () {
+      var on = src === 'day' ? (window.__pdDayIs && window.__pdDayIs()) : src === 'cal' ? pcalOpen() : src === 'mp' ? mpIsOpen() : pdOpenList().length > 0;
+      if (on) pdOneOpen(src);
+    }, 30);
+  });
   var __pfaRender = pdRender;
   pdRender = function () { var r = __pfaRender.apply(this, arguments); try { pfaPaint(); } catch (e) {} return r; };
   /* side menu extras: an icon by "Menu", one button to open / close every group, and "My day" (opens it on the home page) */

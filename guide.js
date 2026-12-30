@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a157",
+ "version": "Flex-HRMIS_251226a158",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a157",
-  "page": "Flex-HRMIS_251226a157",
-  "portal": "Flex-HRMIS_251226a157"
+  "code": "Flex-HRMIS_251226a158",
+  "page": "Flex-HRMIS_251226a158",
+  "portal": "Flex-HRMIS_251226a158"
  },
  "guides": [
   {
@@ -3542,6 +3542,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a158",
+   "date": "2026-12-30",
+   "title": "قايمة واحدة مفتوحة في الرئيسية",
+   "items": [
+    "لما تفتح «يومي» أو التقويم أو بصمة الموبايل أو أي مجموعة في الرئيسية، اللي كان مفتوح قبلها بيتقفل. زرار «فتح الكل» لسه بيفتح كله."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a157",
    "date": "2026-12-29",
