@@ -134,7 +134,7 @@ header .logo,header h1,header .who,header .brand,header .hdr-btns button{transit
 .l3d{position:relative;display:inline-flex;line-height:0}
 .l3d img.logo{filter:none!important;box-shadow:none!important;background:transparent!important}.lgw,.l3d{background:transparent!important;box-shadow:none!important}
 .l3d::after{content:"";position:absolute;inset:0;pointer-events:none;-webkit-mask:var(--lg-src) center/100% 100% no-repeat;mask:var(--lg-src) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.9) 50%,transparent 62%) no-repeat;background-size:250% 100%;background-position:160% 0;animation:l3dShine 10s ease-in-out infinite}
-@keyframes l3dShine{0%,78%{background-position:160% 0}100%{background-position:-60% 0}}.l3d::after{display:none!important}
+@keyframes l3dShine{0%,78%{background-position:160% 0}100%{background-position:-60% 0}}
 @media (prefers-reduced-motion:reduce){.l3d,.l3d::after{animation:none!important}.l3d img.logo{transform:none!important}}
 
 header.compact{padding:5px 12px;align-items:center;background:rgba(31,56,100,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 1px 6px rgba(0,0,0,.18)}
@@ -8123,8 +8123,8 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
     setTimeout(function () {
       var on = src === 'day' ? (window.__pdDayIs && window.__pdDayIs()) : src === 'cal' ? pcalOpen() : src === 'mp' ? mpIsOpen() : pdOpenList().length > 0;
       if (on) pdOneOpen(src);
-    }, 30);
-  });
+    }, 60);
+  }, true);
   var __pfaRender = pdRender;
   pdRender = function () { var r = __pfaRender.apply(this, arguments); try { pfaPaint(); } catch (e) {} return r; };
   /* side menu extras: an icon by "Menu", one button to open / close every group, and "My day" (opens it on the home page) */

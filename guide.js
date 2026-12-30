@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a158",
+ "version": "Flex-HRMIS_251226a159",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a158",
-  "page": "Flex-HRMIS_251226a158",
-  "portal": "Flex-HRMIS_251226a158"
+  "code": "Flex-HRMIS_251226a159",
+  "page": "Flex-HRMIS_251226a159",
+  "portal": "Flex-HRMIS_251226a159"
  },
  "guides": [
   {
@@ -3542,6 +3542,15 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a159",
+   "date": "2026-12-30",
+   "title": "التقويم في قاعدة القايمة الواحدة، ورجوع لمعان اللوجو",
+   "items": [
+    "فتح التقويم بقى بيقفل «يومي» وبصمة الموبايل والمجموعات، وفتح أي واحدة منهم بيقفل التقويم.",
+    "لمعان اللوجو رجع في الصفحة والبوابة، من غير الظل ولا المربع."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a158",
    "date": "2026-12-30",

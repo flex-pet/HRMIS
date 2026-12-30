@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a158",
+ "version": "Flex-HRMIS_251226a159",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a159": {
+   "title": "Calendar joins the one-open rule, logo shine is back",
+   "items": [
+    "Opening the calendar now closes My day, the phone punch and the groups, and opening any of them closes the calendar.",
+    "The logo shine is back on the page and the portal, without the shadow or the box."
+   ]
+  },
   "Flex-HRMIS_251226a158": {
    "title": "One open block at a time on the home page",
    "items": [
