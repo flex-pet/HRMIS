@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226a161",
+ "version": "Flex-HRMIS_251226a162",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226a162": {
+   "title": "Plant column in Arabic",
+   "items": [
+    "The word Corporate in the Plant column of the reports now shows as the Arabic name on the Arabic screen."
+   ]
+  },
   "Flex-HRMIS_251226a161": {
    "title": "Larger list titles",
    "items": [

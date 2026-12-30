@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226a161",
+ "version": "Flex-HRMIS_251226a162",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226a161",
-  "page": "Flex-HRMIS_251226a161",
-  "portal": "Flex-HRMIS_251226a161"
+  "code": "Flex-HRMIS_251226a162",
+  "page": "Flex-HRMIS_251226a162",
+  "portal": "Flex-HRMIS_251226a162"
  },
  "guides": [
   {
@@ -3542,6 +3542,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226a162",
+   "date": "2026-12-30",
+   "title": "عمود المصنع بالعربي",
+   "items": [
+    "كلمة Corporate في عمود المصنع بالتقارير بقت «الإدارات المركزية» في الشاشة العربية."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226a161",
    "date": "2026-12-30",
