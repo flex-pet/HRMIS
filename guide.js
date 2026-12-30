@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226b66",
+ "version": "Flex-HRMIS_251226b68",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226b66",
-  "page": "Flex-HRMIS_251226b66",
-  "portal": "Flex-HRMIS_251226b66"
+  "code": "Flex-HRMIS_251226b68",
+  "page": "Flex-HRMIS_251226b68",
+  "portal": "Flex-HRMIS_251226b68"
  },
  "guides": [
   {
@@ -3542,6 +3542,22 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226b68",
+   "date": "2026-12-30",
+   "title": "توحيد ارتفاع خانات النماذج",
+   "items": [
+    "خانات النص والتاريخ والقوائم في النماذج بقت بنفس الارتفاع في الصفحة."
+   ]
+  },
+  {
+   "v": "Flex-HRMIS_251226b67",
+   "date": "2026-12-30",
+   "title": "تداخل خانات النماذج",
+   "items": [
+    "خانات نماذج الخطط (مثل الوظائف الحرجة) بطلت تتلازق في بعض وبقت تتوزع على السطر بالتساوي."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226b66",
    "date": "2026-12-30",

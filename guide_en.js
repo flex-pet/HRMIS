@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226b66",
+ "version": "Flex-HRMIS_251226b68",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,18 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226b68": {
+   "title": "Same height for form boxes",
+   "items": [
+    "Text, date and list boxes in forms now share the same height on the page."
+   ]
+  },
+  "Flex-HRMIS_251226b67": {
+   "title": "Overlapping form boxes",
+   "items": [
+    "Boxes in plan forms (such as critical positions) no longer stick to each other and now share the row evenly."
+   ]
+  },
   "Flex-HRMIS_251226b66": {
    "title": "Date box height",
    "items": [
