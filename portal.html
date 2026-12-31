@@ -610,6 +610,10 @@ html[data-theme="dark"] [style*="color:var(--teal)"]{color:#2dd4bf!important}
 
 html[data-theme="dark"] .card h2{color:var(--info,#9db8e6)}
 html[data-theme="dark"] .stat{background:var(--bg,#181f26)}
+.pd-star:hover:not(:disabled){background:var(--tint,#E4EEF8);color:var(--warn,#F59E0B);filter:none}html[data-theme="dark"] .pd-star:hover:not(:disabled){background:#26323f}.pd-it:hover:not(:disabled),.pd-it:focus-visible:not(:disabled),.pd-it:active:not(:disabled){background:var(--tint,#E4EEF8);color:var(--ink);filter:none}html[data-theme="dark"] .pd-it:hover:not(:disabled),html[data-theme="dark"] .pd-it:focus-visible:not(:disabled),html[data-theme="dark"] .pd-it:active:not(:disabled){background:#26323f;color:var(--ink)}
+button.stat[data-dpk]{margin:0;color:var(--fg);background:var(--surface2,#EAF0F7);border:1px solid var(--line);transition:background .15s,border-color .15s}button.stat[data-dpk] b{color:var(--brand)}button.stat[data-dpk] span{color:var(--muted)}
+button.stat[data-dpk]:hover,button.stat[data-dpk]:focus-visible,button.stat[data-dpk]:active{background:var(--tint,#E4EEF8);border-color:var(--brand2,#2E75B6);color:var(--fg);filter:none}
+html[data-theme="dark"] button.stat[data-dpk]{background:var(--bg,#181f26);color:var(--fg)}html[data-theme="dark"] button.stat[data-dpk] b{color:var(--info,#9db8e6)}html[data-theme="dark"] button.stat[data-dpk] span{color:var(--muted)}html[data-theme="dark"] button.stat[data-dpk]:hover,html[data-theme="dark"] button.stat[data-dpk]:focus-visible,html[data-theme="dark"] button.stat[data-dpk]:active{background:#26323f;border-color:#6aa6dd}
 html[data-theme="dark"] .stat b{color:var(--info,#9db8e6)}
 html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{border:1px solid var(--line,#515964);background:var(--bg,#1c1c1c)}
 html[data-theme="dark"] #mpIn[readonly],html[data-theme="dark"] #mpOut[readonly]{background:var(--bg,#1c222a);color:var(--fg,#cad2dc)}
@@ -4321,7 +4325,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     if (!(cur.pos && cur.pos.length) && !(cur.mon && cur.mon.length) && !(cur.day && cur.day.length)) h += '<p class="small">' + esc(L('التفاصيل (الضغط على الأرقام) لسه ما وصلتش: انشر المؤشرات من برنامج HR بعد تحديث الكود.', 'Details (tap the numbers) have not arrived yet: publish the indicators from the HR app after updating the code.')) + '</p>';
     var tile = function (v, lb, col, key) {
       var inner = '<b' + (col ? ' style="color:' + col + '"' : '') + '>' + esc(v) + '</b><span class="small">' + esc(lb) + (key ? ' ›' : '') + '</span>';
-      return key ? '<button type="button" class="stat" data-dpk="' + key + '" data-dpl="' + esc(lb) + '" style="width:100%;font:inherit;color:inherit;cursor:pointer">' + inner + '</button>' : '<div class="stat">' + inner + '</div>';
+      return key ? '<button type="button" class="stat" data-dpk="' + key + '" data-dpl="' + esc(lb) + '" style="width:100%">' + inner + '</button>' : '<div class="stat">' + inner + '</div>';
     };
     var a = cur.att, hi = cur.hire, t = cur.turn;
     h += '<h4 style="margin:14px 0 6px">' + bi('الحضور والانصراف', 'Attendance') + '</h4>';

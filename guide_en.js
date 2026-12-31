@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c18",
+ "version": "Flex-HRMIS_251226c20",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,18 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c20": {
+   "title": "Home menu item colours",
+   "items": [
+    "Items in the home page lists now get a clear light highlight on hover or touch instead of the dark blue that hid the text, in light and dark mode."
+   ]
+  },
+  "Flex-HRMIS_251226c19": {
+   "title": "Department indicator tile colours",
+   "items": [
+    "The tappable department indicator tiles now get a clear highlight on hover or touch, with readable text in both light and dark mode."
+   ]
+  },
   "Flex-HRMIS_251226c18": {
    "title": "Department indicators publish check",
    "items": [
