@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226b93",
+ "version": "Flex-HRMIS_251226b94",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226b94": {
+   "title": "Smaller photo buttons on desktop",
+   "items": [
+    "The Change photo and Delete buttons are smaller on desktop."
+   ]
+  },
   "Flex-HRMIS_251226b93": {
    "title": "Photo buttons on desktop",
    "items": [

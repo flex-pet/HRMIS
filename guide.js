@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226b93",
+ "version": "Flex-HRMIS_251226b94",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226b93",
-  "page": "Flex-HRMIS_251226b93",
-  "portal": "Flex-HRMIS_251226b93"
+  "code": "Flex-HRMIS_251226b94",
+  "page": "Flex-HRMIS_251226b94",
+  "portal": "Flex-HRMIS_251226b94"
  },
  "guides": [
   {
@@ -3542,6 +3542,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226b94",
+   "date": "2026-12-31",
+   "title": "أزرار الصورة أصغر على الكمبيوتر",
+   "items": [
+    "أزرار «تغيير الصورة» و«حذف» بقت أصغر على الكمبيوتر."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226b93",
    "date": "2026-12-31",
