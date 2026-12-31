@@ -4318,6 +4318,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     if (list.length > 1) {
       h += '<label for="deptSel">' + bi('الإدارة', 'Department') + '</label><select id="deptSel">' + list.map(function (x) { return '<option value="' + esc(x.n) + '"' + (x.n === cur.n ? ' selected' : '') + '>' + esc(dpName(x)) + '</option>'; }).join('') + '</select>';
     } else h += '<h3 style="margin:8px 0">' + esc(dpName(cur)) + '</h3>';
+    if (!(cur.pos && cur.pos.length) && !(cur.mon && cur.mon.length) && !(cur.day && cur.day.length)) h += '<p class="small">' + esc(L('التفاصيل (الضغط على الأرقام) لسه ما وصلتش: انشر المؤشرات من برنامج HR بعد تحديث الكود.', 'Details (tap the numbers) have not arrived yet: publish the indicators from the HR app after updating the code.')) + '</p>';
     var tile = function (v, lb, col, key) {
       var inner = '<b' + (col ? ' style="color:' + col + '"' : '') + '>' + esc(v) + '</b><span class="small">' + esc(lb) + (key ? ' ›' : '') + '</span>';
       return key ? '<button type="button" class="stat" data-dpk="' + key + '" data-dpl="' + esc(lb) + '" style="width:100%;font:inherit;color:inherit;cursor:pointer">' + inner + '</button>' : '<div class="stat">' + inner + '</div>';

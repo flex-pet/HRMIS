@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c17",
+ "version": "Flex-HRMIS_251226c18",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c18": {
+   "title": "Department indicators publish check",
+   "items": [
+    "The publish message now shows how many positions, months and days were built and saved on the server, and the portal warns when the details have not arrived yet."
+   ]
+  },
   "Flex-HRMIS_251226c17": {
    "title": "Department indicator details",
    "items": [
