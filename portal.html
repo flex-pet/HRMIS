@@ -153,7 +153,14 @@ main{max-width:760px;margin:0 auto;padding:14px 16px 40px}
 /* wide screens (desktop): the same single-column layout as the phone, across the full page width */
 @media (min-width:1100px){
 main{max-width:none;padding-inline:28px}
-[data-pane="dash"]>.pd-grid{grid-template-columns:minmax(0,1fr)}
+[data-pane="dash"]:not(.hidden){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;row-gap:0;align-items:start}
+[data-pane="dash"]>*{grid-column:1/-1}
+[data-pane="dash"]>#pdHelloBox{grid-column:1;align-self:stretch}
+[data-pane="dash"]>.pcard{grid-column:2;align-self:stretch;margin-top:0}
+[data-pane="dash"]>#dashPunch,[data-pane="dash"]>#pdDay,[data-pane="dash"]>#pdCal{grid-column:auto}
+[data-pane="dash"]>.pd-grid{display:contents}
+[data-pane="dash"]>#dashPunch:not(:has(>:not(.hidden))){display:none}
+[data-pane="dash"]>.pd-grid>.pd-card{margin:0 0 12px}
 }
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
 .card h2{font-size:16px;margin:0 0 10px;color:var(--brand)}
@@ -1267,6 +1274,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       <button data-tab="hr" id="hrTab" class="hidden"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/><path d="M12 22a10 10 0 1 0 0-20"/></svg></span><span class="bi"><span class="a">موافقات HR</span><span class="e">HR approvals</span></span></button>
       <button data-tab="perm" id="permTab" class="hidden"></button>
       <button data-tab="usr" id="usrTab" class="hidden"></button>
+      <button data-tab="dept" id="deptTab" class="hidden"></button>
       <button data-tab="sv" id="svTab"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h.01M9 16h.01M12 12h4M12 16h4"/></svg></span><span class="bi"><span class="a">الاستبيانات والاختبارات</span><span class="e">Surveys &amp; quizzes</span></span><span id="svBadge" class="tbadge hidden"></span></button>
       <button data-tab="fb"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span><span class="bi"><span class="a">شكاوي ومقترحات</span><span class="e">Complaints &amp; suggestions</span></span></button>
       <button data-tab="links"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="bi"><span class="a">روابط مفيدة</span><span class="e">Useful links</span></span></button>
@@ -1888,6 +1896,16 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
         <p class="small bi"><span class="a">مستخدمو برنامج HR: إضافة، وقالب الصلاحيات، والإيقاف، والكود المؤقت. للسوبر أدمن بس، وكل تغيير بيطلب الـ PIN بتاعك.</span><span class="e">HR program users: add, permission template, disable and temporary code. Super admin only; every change asks for your PIN.</span></p>
         <div id="usrMsg"></div>
         <div id="usrBox"></div>
+      </div>
+    </div>
+
+    <!-- DEPARTMENT INDICATORS (department managers) -->
+    <div data-pane="dept" class="hidden">
+      <div class="card" id="deptCard">
+        <h2><span class="bi line"><span class="a">مؤشرات الإدارة</span><span class="e">Department indicators</span></span></h2>
+        <p class="small bi"><span class="a">أرقام الحضور والتوظيف ومعدل الدوران لإدارتك، مأخوذة من صفحات برنامج HR نفسها. بتتحدّث لما HR ينشر الأرقام.</span><span class="e">Attendance, hiring and turnover figures for your department, taken from the HR program pages. They refresh when HR publishes them.</span></p>
+        <div id="deptMsg"></div>
+        <div id="deptBox"></div>
       </div>
     </div>
 
@@ -2838,6 +2856,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     if (name === 'mgr') { loadMgr(); loadRequests(); }
     if (name === 'hr') loadHr();
     if (name === 'perm') { if (state.manager && state.manager.isAdmin) loadAppr(); }
+    if (name === 'dept') loadDept();
     if (name === 'usr') loadUsr(); else { var _up = $('usrPin'); if (_up) _up.value = ''; }
     if (name === 'fb') { loadFb(); if (state.manager && (state.manager.isAdmin || state.manager.canFb)) { $('fbTabCard').classList.remove('hidden'); loadFbAdm(); } }
     if (name === 'sv') { loadSurveys(); if (state.manager && (state.manager.isAdmin || state.manager.canSv)) { $('svTabCard').classList.remove('hidden'); loadSvAdm(); } }
@@ -2849,7 +2868,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     try { rqRender(name, rqg); } catch (e) { /* the sub-tabs are only a convenience */ }
   }
 
-  var TAB_ICONS = {deleg:'<circle cx="8" cy="7" r="3"/><path d="M2 20v-1a5 5 0 0 1 5-5h2"/><path d="M13 15h8"/><path d="m18 12 3 3-3 3"/><path d="M13 20h4"/>',perf:'<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/><path d="M15 8h4v4"/>',mis:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',lv:'<path d="M12 22c0-5 .4-8.5 2-12"/><path d="M14 10c-.8-3-3.6-4.6-7-4"/><path d="M14 10c-.2-3 1.6-5.4 5-5.6"/><path d="M14 10c2.2-1.2 5-.4 6.4 2.4"/><path d="M14 10c-3 .2-5.2 2-5.6 4.6"/><path d="M7 22h10"/>',perm:'<path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6z"/><circle cx="12" cy="11" r="2"/><path d="M12 13v3"/>',loan:'<path d="M12 2v20M17 6.5C17 4.6 14.8 3.5 12 3.5S7 4.6 7 6.5 9 9.5 12 10.5s5 1.6 5 4S14.8 20.5 12 20.5 7 19.4 7 17.5"/>',home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>',new:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/>',mine:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="M9 10h6M9 14h6M9 18h4"/>',salary:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',mgr:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/>',staff:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',team:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="m9 13 2 2 4-4"/>',hr:'<path d="M20 6 9 17l-5-5"/><path d="M12 22a10 10 0 1 0 0-20"/>',ros:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h3M14 13h3M7 17h3"/>',sv:'<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h.01M9 16h.01M12 12h4M12 16h4"/>',fb:'<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>'};
+  var TAB_ICONS = {dept:'<path d="M3 21h18"/><rect x="5" y="11" width="3.5" height="7" rx="1"/><rect x="10.2" y="6" width="3.5" height="12" rx="1"/><rect x="15.5" y="9" width="3.5" height="9" rx="1"/>',deleg:'<circle cx="8" cy="7" r="3"/><path d="M2 20v-1a5 5 0 0 1 5-5h2"/><path d="M13 15h8"/><path d="m18 12 3 3-3 3"/><path d="M13 20h4"/>',perf:'<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/><path d="M15 8h4v4"/>',mis:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',lv:'<path d="M12 22c0-5 .4-8.5 2-12"/><path d="M14 10c-.8-3-3.6-4.6-7-4"/><path d="M14 10c-.2-3 1.6-5.4 5-5.6"/><path d="M14 10c2.2-1.2 5-.4 6.4 2.4"/><path d="M14 10c-3 .2-5.2 2-5.6 4.6"/><path d="M7 22h10"/>',perm:'<path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6z"/><circle cx="12" cy="11" r="2"/><path d="M12 13v3"/>',loan:'<path d="M12 2v20M17 6.5C17 4.6 14.8 3.5 12 3.5S7 4.6 7 6.5 9 9.5 12 10.5s5 1.6 5 4S14.8 20.5 12 20.5 7 19.4 7 17.5"/>',home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>',new:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/>',mine:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="M9 10h6M9 14h6M9 18h4"/>',salary:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',mgr:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/>',staff:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',team:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="m9 13 2 2 4-4"/>',hr:'<path d="M20 6 9 17l-5-5"/><path d="M12 22a10 10 0 1 0 0-20"/>',ros:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h3M14 13h3M7 17h3"/>',sv:'<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h.01M9 16h.01M12 12h4M12 16h4"/>',fb:'<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>'};
   function tabIco(k) { return '<span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (TAB_ICONS[k] || '') + '</svg></span>'; }
   function applyManagerTab() {
     var m = state.manager;
@@ -2867,6 +2886,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     $('hrTab').classList.toggle('hidden', !(m && m.isApprover));
     $('hrTab').innerHTML = tabIco('hr') + bi('موافقات HR' + (m && m.hrPending ? ' (' + m.hrPending + ')' : ''), 'HR approvals' + (m && m.hrPending ? ' (' + m.hrPending + ')' : ''));
     var ut = $('usrTab'); if (ut) { ut.classList.toggle('hidden', !(m && m.isSuper && !state.viewCode)); ut.innerHTML = tabIco('perm') + bi('المستخدمون والصلاحيات', 'Users & permissions'); }
+    var dtb = $('deptTab'); if (dtb) { dtb.classList.toggle('hidden', !(m && (m.isManager || m.isAdmin) && !state.viewCode)); dtb.innerHTML = tabIco('dept') + bi('مؤشرات الإدارة', 'Department indicators'); }
     var pt = $('permTab'); if (pt) { pt.classList.toggle('hidden', !(m && m.isAdmin)); pt.innerHTML = tabIco('perm') + bi('صلاحيات الموافقات', 'Approval permissions'); }
     $('mgrTab').innerHTML = tabIco('mgr') + bi('طلبات الإدارة', 'Management requests');
     $('staffTab').innerHTML = tabIco('staff') + bi('فريقي' + (m && m.mgrPending ? ' (' + m.mgrPending + ')' : ''), 'My team' + (m && m.mgrPending ? ' (' + m.mgrPending + ')' : ''));
@@ -2886,6 +2906,8 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       { p: 'mgr', v: 'new', ar: 'طلب جديد', en: 'New request' }, { p: 'mgr', v: 'status', ar: 'طلباتي للإدارة', en: 'My management requests' }] },
     rqhr:   { ar: 'موافقات HR', en: 'HR approvals', ico: 'hr', panes: ['hr', 'perm'], subs: [
       { p: 'hr', v: 'all', ar: 'موافقات HR', en: 'HR approvals' }, { p: 'perm', v: '', ar: 'صلاحيات الموافقات', en: 'Approval permissions' }] },
+    rqdept: { ar: 'مؤشرات الإدارة', en: 'Department indicators', ico: 'dept', panes: ['dept'], subs: [
+      { p: 'dept', v: '', ar: 'مؤشرات الإدارة', en: 'Department indicators' }] },
     rqdlg:  { ar: 'التفويض', en: 'Delegation', ico: 'deleg', panes: ['team'], subs: [
       { p: 'team', v: 'deleg', ar: 'التفويض', en: 'Delegation' }] }
   };
@@ -4275,6 +4297,43 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
   var USR_ST = { active: ['نشط', 'Active', 'Approved'], pending: ['لسه ما حطش باسورد', 'No password yet', 'Pending'], disabled: ['موقوف', 'Disabled', 'Rejected'], locked: ['مقفول مؤقتاً', 'Temporarily locked', 'Rejected'] };
   function usrPin() { var e = $('usrPin'); return e ? String(e.value || '').trim() : ''; }
   function usrSay(t, k) { USR.msg = t ? { t: t, k: k || 'info' } : null; var m = $('usrMsg'); if (m) msg(m, t || '', k || 'info'); }
+  /* department indicators: the numbers the HR program published for the manager's own departments */
+  var DEPT = { d: null, sel: '' };
+  function loadDept() {
+    if (state.viewCode) { $('deptBox').innerHTML = ''; return; }
+    $('deptBox').innerHTML = loadingHtml(); msg($('deptMsg'), '', '');
+    api('deptKpiGet').then(function (j) { DEPT.d = j; renderDept(); })
+      .catch(function (e) { if (!handleError(e)) $('deptBox').innerHTML = errHtml(e); });
+  }
+  function dpPct(x, dig) { return x == null || isNaN(x) ? '—' : (Math.round(x * (dig ? 1000 : 100) * (dig ? 1 : 1)) / (dig ? 10 : 1)).toString() + '%'; }
+  function dpNum(x) { return x == null || isNaN(x) ? '—' : String(Math.round(x * 10) / 10); }
+  function dpName(d) { return LANG === 'en' ? d.n : (d.nAr || d.n); }
+  function dpTurnTone(t) { if (t == null) return ''; return t < 0.12 ? ['ممتاز', 'Excellent', '#16A34A'] : t < 0.15 ? ['جيد جداً', 'Very good', '#16A34A'] : t < 0.18 ? ['جيد', 'Good', '#65A30D'] : t <= 0.24 ? ['مقبول', 'Acceptable', '#D97706'] : ['حرج', 'Critical', '#DC2626']; }
+  function renderDept() {
+    var d = DEPT.d, box = $('deptBox'); if (!d) return;
+    if (d.empty || !d.depts || !d.depts.length) { box.innerHTML = '<p class="small">' + esc(d.empty ? L('HR لسه ما نشرش مؤشرات الإدارات.', 'HR has not published the department indicators yet.') : L('مفيش مؤشرات منشورة لإدارتك لسه.', 'No indicators are published for your department yet.')) + '</p>'; return; }
+    var list = d.depts.slice(), cur = list.filter(function (x) { return x.n === DEPT.sel; })[0] || list[0]; DEPT.sel = cur.n;
+    var h = '';
+    h += '<p class="small">' + esc(L('آخر تحديث: ', 'Last updated: ') + String(d.updatedAt || '').slice(0, 16).replace('T', ' ')) + (d.period && d.period.from ? esc(' · ' + L('الحضور عن الفترة ', 'Attendance for ') + d.period.from + ' → ' + d.period.to) : '') + (d.turnAsOf ? esc(' · ' + L('الدوران لحد ', 'Turnover up to ') + d.turnAsOf) : '') + '</p>';
+    if (list.length > 1) {
+      h += '<label for="deptSel">' + bi('الإدارة', 'Department') + '</label><select id="deptSel">' + list.map(function (x) { return '<option value="' + esc(x.n) + '"' + (x.n === cur.n ? ' selected' : '') + '>' + esc(dpName(x)) + '</option>'; }).join('') + '</select>';
+    } else h += '<h3 style="margin:8px 0">' + esc(dpName(cur)) + '</h3>';
+    var tile = function (v, lb, col) { return '<div class="stat"><b' + (col ? ' style="color:' + col + '"' : '') + '>' + esc(v) + '</b><span class="small">' + esc(lb) + '</span></div>'; };
+    var a = cur.att, hi = cur.hire, t = cur.turn;
+    h += '<h4 style="margin:14px 0 6px">' + bi('الحضور والانصراف', 'Attendance') + '</h4>';
+    h += a ? '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">' + tile(dpPct(a.rate, 1), L('نسبة الحضور', 'Attendance rate')) + tile(dpPct(a.punct, 1), L('الالتزام بالمواعيد', 'Punctuality')) + tile(dpNum(a.absent), L('أيام الغياب', 'Absence days')) + tile(dpNum(a.late), L('مرات التأخير', 'Late arrivals')) + tile(dpNum(a.emp), L('عدد الموظفين', 'Employees')) + tile(dpNum(a.ot), L('ساعات الأوفر تايم', 'Overtime hours')) + '</div>' : '<p class="small">' + esc(L('مفيش بيانات حضور منشورة للإدارة دي.', 'No attendance data published for this department.')) + '</p>';
+    h += '<h4 style="margin:14px 0 6px">' + bi('التوظيف', 'Hiring') + '</h4>';
+    h += hi ? '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">' + tile(dpNum(hi.app), L('الوظائف المعتمدة', 'Approved positions')) + tile(dpNum(hi.cur), L('الوظائف المشغولة', 'Filled')) + tile(dpNum(hi.vac), L('الوظائف الشاغرة', 'Vacant'), hi.vac > 0 ? '#D97706' : '') + tile(hi.app ? dpPct(hi.cur / hi.app, 1) : '—', L('نسبة إنجاز التوظيف', 'Hiring completion')) + '</div>' : '<p class="small">' + esc(L('مفيش بيانات توظيف منشورة للإدارة دي.', 'No hiring data published for this department.')) + '</p>';
+    h += '<h4 style="margin:14px 0 6px">' + bi('معدل الدوران', 'Turnover') + '</h4>';
+    if (t) { var tn = dpTurnTone(t.atr); h += '<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">' + tile(dpPct(t.mtr, 1), L('الدوران الشهري', 'Monthly turnover')) + tile(dpPct(t.atr, 1), L('الدوران آخر 12 شهر', 'Last 12 months'), tn ? tn[2] : '') + tile(dpPct(t.ytd, 1), L('الدوران من أول السنة', 'Year to date')) + tile(dpNum(t.leavers), L('المغادرون آخر 12 شهر', 'Leavers, last 12 months')) + tile(dpNum(t.hc), L('العدد الحالي', 'Current headcount')) + tile(tn ? L(tn[0], tn[1]) : '—', L('تقدير الدوران السنوي', 'Annual turnover rating'), tn ? tn[2] : '') + '</div>'; }
+    else h += '<p class="small">' + esc(L('مفيش بيانات دوران منشورة للإدارة دي.', 'No turnover data published for this department.')) + '</p>';
+    if (list.length > 1) {
+      h += '<h4 style="margin:16px 0 6px">' + bi('كل إداراتي', 'All my departments') + '</h4><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>' + bi('الإدارة', 'Department') + '</th><th>' + bi('الحضور', 'Attendance') + '</th><th>' + bi('الشاغر', 'Vacant') + '</th><th>' + bi('الدوران 12ش', 'Turnover 12m') + '</th></tr></thead><tbody>' +
+        list.map(function (x) { return '<tr><td>' + esc(dpName(x)) + '</td><td>' + esc(x.att ? dpPct(x.att.rate, 1) : '—') + '</td><td>' + esc(x.hire ? dpNum(x.hire.vac) : '—') + '</td><td>' + esc(x.turn ? dpPct(x.turn.atr, 1) : '—') + '</td></tr>'; }).join('') + '</tbody></table></div>';
+    }
+    box.innerHTML = h;
+    var sel = $('deptSel'); if (sel) sel.addEventListener('change', function () { DEPT.sel = sel.value; renderDept(); });
+  }
   function loadUsr() {
     if (!(state.manager && state.manager.isSuper) || state.viewCode) { $('usrBox').innerHTML = ''; return; }
     $('usrBox').innerHTML = loadingHtml(); USR.issued = null; USR.audit = null;
@@ -7545,7 +7604,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
   var PD_GROUPS = [
     { id: 'me', ar: 'حسابي', en: 'My account', c: '#0EA5E9', ic: '<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/>', tabs: ['home', 'rqmy', 'salary', 'loan', 'docs'] },
     { id: 'time', ar: 'جداول العمل', en: 'Work schedules', c: '#F59E0B', ic: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>', tabs: ['att', 'lv', 'mis', 'ros'] },
-    { id: 'mgr', ar: 'الإدارة والموافقات', en: 'Management & approvals', c: '#7C3AED', ic: '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/>', tabs: ['rqteam', 'rqperf', 'rqmgr', 'rqhr', 'rqdlg'] },
+    { id: 'mgr', ar: 'الإدارة والموافقات', en: 'Management & approvals', c: '#7C3AED', ic: '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/>', tabs: ['rqteam', 'rqperf', 'rqmgr', 'rqhr', 'rqdept', 'rqdlg'] },
     { id: 'bio', ar: 'البصمة / Face ID', en: 'Fingerprint / Face ID', c: '#4F46E5', ic2: '<path d="M3 8V6a3 3 0 0 1 3-3h2"/><path d="M16 3h2a3 3 0 0 1 3 3v2"/><path d="M21 16v2a3 3 0 0 1-3 3h-2"/><path d="M8 21H6a3 3 0 0 1-3-3v-2"/><path d="M9 9v1.5M15 9v1.5"/><path d="M12 9v4h-1"/><path d="M9 15.5c.8.8 1.8 1.2 3 1.2s2.2-.4 3-1.2"/>', ic: '<path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" /><path d="M14 13.12c0 2.38 0 6.38-1 8.88" /><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" /><path d="M2 12a10 10 0 0 1 18-6" /><path d="M2 16h.01" /><path d="M21.8 16c.2-2 .131-5.354 0-6" /><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" /><path d="M8.65 22c.21-.66.45-1.32.57-2" /><path d="M9 6.8a6 6 0 0 1 9 5.2v2" />', tabs: ['bio'], sp: 1, g2: 'linear-gradient(135deg,#E8E6FA,#E3ECF9)', fg: '#4338CA' },
     { id: 'talk', ar: 'الاستبيانات', en: 'Surveys', c: '#D97706', ic: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>', tabs: ['sv'], sp: 1, g2: 'linear-gradient(135deg,#FEF3C7,#FDE68A)', fg: '#92400E' },
     { id: 'fbk', ar: 'شكاوي ومقترحات', en: 'Complaints & suggestions', c: '#DB2777', ic: '<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>', tabs: ['fb'], sp: 1, g2: 'linear-gradient(135deg,#FCE7F3,#FFE4E6)', fg: '#BE185D' },

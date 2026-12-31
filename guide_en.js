@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c14",
+ "version": "Flex-HRMIS_251226c16",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,19 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c16": {
+   "title": "Department indicators in the portal",
+   "items": [
+    "Department indicators is a new portal page for department managers, inside Management & approvals: attendance, hiring and turnover for their department, using the same calculations as the HR program pages.",
+    "In the HR program: a Publish department indicators button on the executive dashboard, and it also publishes automatically after attendance or workforce data is saved. Numbers only, no employee names."
+   ]
+  },
+  "Flex-HRMIS_251226c15": {
+   "title": "Home on desktop",
+   "items": [
+    "On a desktop screen the greeting and the personal data sit side by side at the top (greeting on the left in English, on the right in Arabic), and the other cards are two per row."
+   ]
+  },
   "Flex-HRMIS_251226c14": {
    "title": "Status button layout",
    "items": [

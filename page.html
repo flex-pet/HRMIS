@@ -2948,7 +2948,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_251226c14';
+var HRA_CODE_EXPECTED='Flex-HRMIS_251226c16';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)(\d*)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]+('000'+(m[5]||'0')).slice(-3):''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -5112,6 +5112,7 @@ document.addEventListener('click',function(ev){
   else if(a==='wfs-audit'){wfsAuditShow('')}
   else if(a==='srv-size'){srvSizeMeasure(true)}
   else if(a==='pms-migrate'){pmssPick()}
+  else if(a==='dept-kpi-pub'){deptKpiPublish(false)}
   else if(a==='srv-pop'){var kk=el.getAttribute('data-k');try{var _es=srvBarState(kk);if(_es&&_es[0]==='#F87171'&&_es[1])alert(L('سبب الخطأ: ','Error: ')+_es[1])}catch(_e){}SRVB.open=SRVB.open===kk?'':kk;if(SRVB.open)srvFilesCheck();srvBarRender()}
   else if(a==='srv-ref'){srvBarRefresh(el.getAttribute('data-k'))}
   else if(a==='pms-download'){pmssDownload()}
@@ -15177,7 +15178,7 @@ async function tmsPushNow(force){
   try{var data=await tmsGz(JSON.stringify(tmsPayload()));
     var j=await hraCall('tmStateSave',{request:{data:data,base:TMS.at||'',force:force===true}});
     if(j&&j.conflict){TMS.state='conflict';TMS.at=j.updatedAt||TMS.at}
-    else{TMS.sig=sig;TMS.dirty=tmsSig()!==sig;tmsMark(j.updatedAt);TMS.state='ok';TMS.err='';if(TMS.dirty)tmsPushSoon()}}
+    else{TMS.sig=sig;TMS.dirty=tmsSig()!==sig;tmsMark(j.updatedAt);TMS.state='ok';TMS.err='';try{deptKpiAuto()}catch(_dk){}if(TMS.dirty)tmsPushSoon()}}
   catch(e){TMS.state='error';TMS.err=(e&&e.message)||String(e)}
   TMS.busy=false;try{render()}catch(_e){}}
 function tmsApply(d){
@@ -15369,7 +15370,7 @@ async function wfsSave(){
   var data=await tmsGz(JSON.stringify(d)),j=await hraCall('wfStateSave',{request:{data:data,base:WFS.at||'',force:false}});
   if(j&&j.conflict)throw new Error(L('فيه نسخة أحدث من بيانات القوى العاملة على السيرفر: حدّث الصفحة وجرّب تاني.','A newer copy of the workforce data is on the server: refresh the page and try again.'));
   if(!j||!j.ok)throw new Error(L('السيرفر ما حفظش بيانات القوى العاملة.','The server did not save the workforce data.'));
-  WFS.at=j.updatedAt;WFS.state='ok'}
+  WFS.at=j.updatedAt;WFS.state='ok';try{deptKpiAuto()}catch(_dk){}}
 /* one change to the server copy: run fn on the data, save, and put everything back if anything fails */
 /* the Working… box for any write that waits for the server: shown only if nothing else is already showing it, and hidden by whoever showed it */
 async function withWorking(fn){
@@ -23608,6 +23609,30 @@ function vDQ(){
   return h;
 }
 /* ---------- V29: consolidated HR executive dashboard ---------- */
+/* ---- department indicators for the portal: attendance, hiring and turnover per department, computed with the same functions as the pages and published as numbers only ---- */
+function deptKpiBuild(){
+  var out={v:1,period:null,turnAsOf:'',depts:[]},map={},key=function(x){return String(x==null?'':x).toLowerCase().replace(/[^a-z0-9\u0600-\u06FF]+/g,'')};
+  var ent=function(name){var k=key(name);if(!k)return null;return map[k]||(map[k]={n:String(name).trim(),att:null,hire:null,turn:null})};
+  var w=null;try{w=dashWfForPlant('ALL')}catch(e){w=null}
+  if(w&&w.byDept)Object.keys(w.byDept).forEach(function(d){var b=w.byDept[d],e=ent(d);if(e)e.hire={app:b.a||0,cur:b.c||0,vac:b.v||0}});
+  if(w&&w.emps){var gr={};w.emps.forEach(function(e){var k=key(e.dept);if(!k)return;(gr[k]=gr[k]||{n:e.dept,list:[]}).list.push(e)});
+    Object.keys(gr).forEach(function(k){var g=gr[k],t=turnKpis(g.list,TODAY),e=ent(g.n);if(!e||!t)return;
+      if(t.end0!=null&&!out.turnAsOf)out.turnAsOf=new Date(t.end0*86400000).toISOString().slice(0,10);
+      e.turn={hc:g.list.filter(chIsCur).length,mtr:t.mtr,atr:t.atr,ytd:t.ytd,leavers:t.exitsWin?t.exitsWin.length:null,mLeavers:t.months&&t.months[11]?t.months[11].sep:null}})}
+  try{if(typeof TMX!=='undefined'&&TMX&&TMX.built&&TMX.abs&&TMX.wb&&TMX.dash){
+    var X=TMX.wb.extra||{},iso=function(sr){var p=TMEngine.serialToYMD(sr);return p.y+'-'+String(p.m).padStart(2,'0')+'-'+String(p.d).padStart(2,'0')};
+    var base=function(dp){return TMEngine.dashboard({rows:TMX.built.rows,abs:TMX.abs.rows,employees:TMX.wb.employees,grace:X.grace,from:TMX.dash.from,to:TMX.dash.to,dept:dp,payStart:TMX.wb.settings.payStart,exceptions:null})};
+    var all=base('');out.period={from:iso(TMX.dash.from),to:iso(TMX.dash.to)};
+    Object.keys(all.depts||{}).forEach(function(dp){var e=ent(dp);if(!e)return;var D=base(dp);e.att={emp:D.activeEmployees,days:D.manDays,rate:D.rate,punct:D.punctuality,absent:D.absent,late:D.lateIncidents,ot:D.otHrs}})}}catch(e){console.warn('deptKpi att',e)}
+  out.depts=Object.keys(map).map(function(k){return map[k]}).filter(function(e){return e.att||e.hire||e.turn}).sort(function(a,b){return a.n<b.n?-1:1});
+  return out}
+async function deptKpiPublish(silent){
+  try{if(!HRA||!HRA.token){if(!silent)alert(L('سجّل دخولك الأول.','Sign in first.'));return}
+    var sn=deptKpiBuild();if(!sn.depts.length){if(!silent)alert(L('مفيش بيانات تتنشر: حمّل القوى العاملة والحضور الأول.','Nothing to publish: load the workforce and attendance data first.'));return}
+    var j=await hraCall('deptKpiSave',{request:{snapshot:sn}});
+    if(!silent)alert(L('اتنشرت مؤشرات '+(j&&j.depts||sn.depts.length)+' إدارة لمديري الإدارات في البوابة.','Published the indicators of '+(j&&j.depts||sn.depts.length)+' departments to the portal managers.'))}
+  catch(e){if(!silent)alert((e&&e.message)||String(e))}}
+var DKP_T=0;function deptKpiAuto(){clearTimeout(DKP_T);DKP_T=setTimeout(function(){deptKpiPublish(true)},6000)}
 function vExec(){
  var M=mdl(),plant=dashPlantNow(),wf=dashWfForPlant(plant),pms=dashPmsForPlant(M.pms,plant),pd=dashPayrollData(plant),today=new Date().toISOString().slice(0,10);
  var ex=payExceptionRows(),exOpen=ex.filter(function(x){return x.status!=='resolved'&&x.status!=='na'}),exLate=exOpen.filter(function(x){return x.overdue}),exCritical=exOpen.filter(function(x){return x.priority==='critical'});
@@ -23627,7 +23652,7 @@ function vExec(){
  else h+='<div class="banner '+(final.ready?'ok':'crit')+'" style="margin-top:10px"><b>'+L(final.ready?'جاهز للمراجعة النهائية':'غير جاهز للمراجعة النهائية',final.ready?'Ready for final review':'Not ready for final review')+'</b><div class="sub">'+esc(final.periodStart||'')+' → '+esc(final.periodEnd||'')+' · '+esc(final.reviewer||'')+'</div></div>';
  h+='<div class="filters"><button class="mini" data-act="nav" data-v="payreview">'+L('فتح مراجعة ما قبل الإقفال','Open pre-close review')+'</button><button class="mini" data-act="nav" data-v="payexc">'+L('فتح الاستثناءات','Open exceptions')+'</button></div></section>';
  h+='<section class="card"><h3>'+L('إجراءات CAPA · مستوى الشركة','CAPA controls · Company-wide')+'</h3><div class="kpis">'+kpi(L('مفتوحة','Open'),fmt(caOpen.length,0),null,caOpen.length?'warn':'ok')+kpi(L('متأخرة','Overdue'),fmt(caLate.length,0),null,caLate.length?'crit':'ok')+kpi(L('مخاطر مرتفعة','High risk'),fmt(caHigh.length,0),null,caHigh.length?'crit':'ok')+'</div><div class="filters"><button class="mini" data-act="nav" data-v="paycapa">'+L('فتح سجل CAPA','Open CAPA register')+'</button></div></section>';
- h+='<section class="card"><h3>'+L('إجراءات سريعة','Quick actions')+'</h3><div class="filters" style="display:flex;gap:8px;flex-wrap:wrap"><button class="mini" data-act="nav" data-v="alerts">'+L('تنبيهات HR','HR Alerts')+'</button><button class="mini" data-act="nav" data-v="emps">'+L('الموظفون','Employees')+'</button><button class="mini" data-act="nav" data-v="att">'+L('الحضور والانصراف','Attendance')+'</button><button class="mini" data-act="nav" data-v="hrperf">'+L('الأداء','Performance')+'</button><button class="mini" data-act="nav" data-v="wfrep">'+L('التقارير','Reports')+'</button><button class="mini" data-act="nav" data-v="dq">'+L('جودة البيانات','Data quality')+'</button></div></section></div>';
+ h+='<section class="card"><h3>'+L('إجراءات سريعة','Quick actions')+'</h3><div class="filters" style="display:flex;gap:8px;flex-wrap:wrap"><button class="mini" data-act="dept-kpi-pub" title="'+esc(L('بينشر أرقام الحضور والتوظيف والدوران لكل إدارة في بوابة الموظف','Publishes attendance, hiring and turnover per department to the employee portal'))+'">'+L('نشر مؤشرات الإدارات للبوابة','Publish department indicators')+'</button><button class="mini" data-act="nav" data-v="alerts">'+L('تنبيهات HR','HR Alerts')+'</button><button class="mini" data-act="nav" data-v="emps">'+L('الموظفون','Employees')+'</button><button class="mini" data-act="nav" data-v="att">'+L('الحضور والانصراف','Attendance')+'</button><button class="mini" data-act="nav" data-v="hrperf">'+L('الأداء','Performance')+'</button><button class="mini" data-act="nav" data-v="wfrep">'+L('التقارير','Reports')+'</button><button class="mini" data-act="nav" data-v="dq">'+L('جودة البيانات','Data quality')+'</button></div></section></div>';
  return h;
 }
 function vDash(){
