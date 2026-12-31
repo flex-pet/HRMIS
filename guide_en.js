@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226b87",
+ "version": "Flex-HRMIS_251226b88",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226b88": {
+   "title": "Excel template for the work schedule",
+   "items": [
+    "The work schedule screen has a \"Download Excel template\" button (your current team and the days of the period) and an \"Upload from Excel\" button that fills the schedule on the screen from the file. Locked employees and unknown shift codes are skipped and listed in a message; the schedule still has to be sent to HR."
+   ]
+  },
   "Flex-HRMIS_251226b87": {
    "title": "Calendar open button",
    "items": [
@@ -5256,7 +5262,7 @@ window.FLEX_GUIDE_EN={
      [
       "Choose the period from the list; next to each period it says \"plan until date\", \"changes until date\" or \"view only\".",
       "Choose the shift and the days (no days chosen = all days), and tick the employees from the box next to the name.",
-      "Click \"Apply to the ticked employees\", or \"Repeat the first week over the period\", or \"Copy the previous period\" (in planning).",
+      "Click \"Apply to the ticked employees\", or \"Repeat the first week over the period\", or \"Copy the previous period\" (in planning). You can also download an \"Excel template\" with your team's names, fill in the shifts and upload it with \"Upload from Excel\" to fill the screen (you still need to send it).",
       "Write a note and send the schedule to HR."
      ]
     ],

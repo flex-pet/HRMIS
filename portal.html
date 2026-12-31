@@ -3744,6 +3744,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
         '<div class="rst-row"><button type="button" class="sec" data-rs="apply">' + bi('طبّق على الموظفين المعلّمين', 'Apply to the ticked employees') + '</button>' +
         '<button type="button" class="sec" data-rs="week">' + bi('كرّر أول أسبوع على باقي الفترة', 'Repeat the first week over the period') + '</button>' +
         (rsM() === 'plan' ? '<button type="button" class="sec" data-rs="copy">' + bi('انسخ من الفترة اللي فاتت', 'Copy the previous period') + '</button>' : '') + '</div>' +
+        '<div class="rst-row"><button type="button" class="sec" data-rs="xlexp">' + bi('تنزيل قالب Excel', 'Download Excel template') + '</button><button type="button" class="sec" data-rs="xlimp">' + bi('رفع من Excel', 'Upload from Excel') + '</button><input type="file" id="rsFile" class="hidden" accept=".xlsx,.xls"></div>' +
         '<div class="small">' + biText('علّم الموظفين من المربع جنب الاسم، واختار الأيام من أيام الأسبوع (من غير اختيار = كل الأيام). | Tick the employees next to their names and pick weekdays (none = every day).') + '</div></div>';
     }
     // grid
@@ -3805,6 +3806,78 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     document.body.appendChild(el);
   }
   function rsTargets() { var s = Object.keys(RS.sel).filter(function (c) { return RS.sel[c]; }); return s.filter(function (c) { var t = RS.d.team.filter(function (x) { return x.code === c; })[0]; return t && !rsLocked(t); }); }
+  /* Excel template: download the grid, fill the shifts offline, upload it to fill the screen (nothing is sent until the normal send button) */
+  function rsXl(cb) {
+    if (window.XLSX) { cb(null); return; }
+    var sc = document.createElement('script'); sc.src = 'vendor/sheetjs.js';
+    sc.onload = function () { cb(window.XLSX ? null : new Error('xlsx')); }; sc.onerror = function () { cb(new Error('xlsx')); };
+    document.head.appendChild(sc);
+  }
+  function rsXlErr() { msg($('rsMsg'), 'تعذّر تحميل مكتبة Excel، اتأكد من النت وجرّب تاني | Could not load the Excel library: check the connection and try again', 'err'); }
+  function rsExport() {
+    var d = RS.d;
+    rsXl(function (er) {
+      if (er) { rsXlErr(); return; }
+      var X = window.XLSX, rows = [['Code', 'Name', 'Locked'].concat(d.days)];
+      d.team.forEach(function (t) { rows.push([t.code, pair(t.name, t.nameEn), rsLocked(t)].concat(RS.grid[t.code].map(function (v) { return v || ''; }))); });
+      var ws = X.utils.aoa_to_sheet(rows); ws['!cols'] = [{ wch: 10 }, { wch: 28 }, { wch: 18 }].concat(d.days.map(function () { return { wch: 11 }; }));
+      var sh = [['Shift code', 'From', 'To']].concat(d.shifts.map(function (x) { return [x.code, x.start, x.end]; })).concat([['OFF', '', L('راحة', 'Rest day')], [], [L('اكتب كود الوردية في خانة كل يوم، واكتب OFF للراحة.', 'Write the shift code in each day cell and OFF for a rest day.')], [L('الخانة الفاضية بتفضل زي ما هي على الشاشة.', 'An empty cell stays as it is on the screen.')], [L('ماتغيّرش عمود Code ولا تواريخ الصف الأول.', 'Do not change the Code column or the dates in the first row.')], [L('الموظف اللي ليه ملاحظة في عمود Locked مابيتغيّرش.', 'An employee with a note in the Locked column is not changed.')]]);
+      var ws2 = X.utils.aoa_to_sheet(sh); ws2['!cols'] = [{ wch: 14 }, { wch: 10 }, { wch: 14 }];
+      var wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, 'Schedule'); X.utils.book_append_sheet(wb, ws2, 'Shifts');
+      var arr = X.write(wb, { bookType: 'xlsx', type: 'array' });
+      var url = URL.createObjectURL(new Blob([arr], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })), a = document.createElement('a');
+      a.href = url; a.download = 'Roster_' + d.period + '.xlsx'; document.body.appendChild(a); a.click();
+      setTimeout(function () { a.remove(); URL.revokeObjectURL(url); }, 1500);
+      msg($('rsMsg'), L('اتنزّل القالب بأسامي الفريق الحالي. املا الورديات وارفعه تاني.', 'Template downloaded with the current team. Fill in the shifts and upload it back.'), 'ok');
+    });
+  }
+  function rsIsoOf(v) {
+    if (v instanceof Date) return isNaN(v.getTime()) ? '' : new Date(v.getTime() + 12 * 3600 * 1000).toISOString().slice(0, 10);
+    if (typeof v === 'number') return v > 30000 && v < 80000 ? new Date(Math.round((v - 25569) * 86400000)).toISOString().slice(0, 10) : '';
+    var t = String(v == null ? '' : v).trim(), m = /^(\d{4})-(\d{2})-(\d{2})/.exec(t);
+    if (m) return m[1] + '-' + m[2] + '-' + m[3];
+    m = /^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/.exec(t);
+    return m ? m[3] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[1]).slice(-2) : '';
+  }
+  function rsImport(file) {
+    if (!file) return;
+    rsXl(function (er) {
+      if (er) { rsXlErr(); return; }
+      var fr = new FileReader();
+      fr.onerror = function () { msg($('rsMsg'), 'مقدرتش أقرا الملف | Could not read the file', 'err'); };
+      fr.onload = function () {
+        var d = RS.d, X = window.XLSX, wb, rows, hi = -1, r;
+        try { wb = X.read(new Uint8Array(fr.result), { type: 'array', cellDates: true }); rows = X.utils.sheet_to_json(wb.Sheets['Schedule'] || wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: '' }); }
+        catch (e) { msg($('rsMsg'), 'الملف مش ملف Excel صالح | This is not a valid Excel file', 'err'); return; }
+        for (r = 0; r < rows.length; r++) if (String(rows[r][0]).trim().toLowerCase() === 'code') { hi = r; break; }
+        if (hi < 0) { msg($('rsMsg'), 'مش لاقي صف العناوين (Code) في الملف. استخدم القالب اللي نزّلته من هنا | The header row (Code) is not in the file: use the template downloaded here', 'err'); return; }
+        var colOf = {}, other = 0;
+        rows[hi].forEach(function (v, c) { if (c < 3) return; var iso = rsIsoOf(v); if (!iso) return; var i = d.days.indexOf(iso); if (i >= 0) colOf[c] = i; else other++; });
+        if (!Object.keys(colOf).length) { msg($('rsMsg'), 'تواريخ الملف مش من الفترة دي (' + rsPerName(d.period) + ') | The dates in the file are not from this period (' + rsPerName(d.period) + ')', 'err'); return; }
+        var sm = {}; d.shifts.forEach(function (x) { sm[String(x.code).toUpperCase().replace(/\s+/g, '')] = x.code; });
+        var norm = function (raw) { var u = raw.toUpperCase().replace(/\s+/g, ''); if (u === 'OFF' || raw === 'راحة' || raw === 'راحه') return 'OFF'; return sm[u] || null; };
+        var cells = 0, touched = {}, bad = [], ignored = 0, locked = 0, byCode = {}; d.team.forEach(function (t) { byCode[t.code] = t; });
+        for (r = hi + 1; r < rows.length; r++) {
+          var code = String(rows[r][0] == null ? '' : rows[r][0]).trim().replace(/\.0+$/, ''); if (!code) continue;
+          var t = byCode[code]; if (!t) { ignored++; continue; } if (rsLocked(t)) { locked++; continue; }
+          Object.keys(colOf).forEach(function (c) {
+            var raw = String(rows[r][c] == null ? '' : rows[r][c]).trim(); if (!raw || raw === '—' || raw === '-') return;
+            var v = norm(raw), i = colOf[c];
+            if (v === null) { bad.push(code + ' ' + d.days[i].slice(8, 10) + '/' + d.days[i].slice(5, 7) + ': ' + raw); return; }
+            if (RS.grid[code][i] !== v) { RS.grid[code][i] = v; cells++; touched[code] = 1; }
+          });
+        }
+        rsPaintAll();
+        var n = Object.keys(touched).length, tx = L('اتحدّث ' + cells + ' خانة لـ ' + n + ' موظف على الشاشة، لسه ما اتبعتش لـ HR: راجعه وابعته.', 'Updated ' + cells + ' cells for ' + n + ' employees on the screen. Not sent to HR yet: review and send.');
+        if (locked) tx += L(' · ' + locked + ' موظف مقفول اتجاهلوا.', ' · ' + locked + ' locked employees skipped.');
+        if (ignored) tx += L(' · ' + ignored + ' كود مش من فريقك اتجاهلوا.', ' · ' + ignored + ' codes not in your team skipped.');
+        if (other) tx += L(' · ' + other + ' عمود تاريخ برّه الفترة اتجاهلوا.', ' · ' + other + ' date columns outside the period skipped.');
+        if (bad.length) tx += L(' · كود وردية غلط (' + bad.length + '): ', ' · Unknown shift code (' + bad.length + '): ') + bad.slice(0, 6).join('، ') + (bad.length > 6 ? '…' : '');
+        msg($('rsMsg'), tx, cells && !bad.length ? 'ok' : 'err');
+      };
+      fr.readAsArrayBuffer(file);
+    });
+  }
   function rsSend() {
     var d = RS.d, p = rsCur(), note = String(($('rsNote') || {}).value || '').trim(), days = {};
     d.team.forEach(function (t) {
@@ -3831,6 +3904,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
   $('rosBox').addEventListener('change', function (ev) {
     var t = ev.target;
     if (t.id === 'rsPer') { loadRoster(t.value); return; }
+    if (t.id === 'rsFile') { var _f = t.files && t.files[0]; t.value = ''; rsImport(_f); return; }
     if (t.id === 'rsAll') { RS.d.team.forEach(function (x) { if (!rsLocked(x) && rsVis(x)) RS.sel[x.code] = t.checked; }); rsPaintAll(); return; }
     if (t.classList.contains('rsSel')) { RS.sel[t.value] = t.checked; var _u = rsUV(), _a = $('rsAll'); if (_a) _a.checked = _u.length > 0 && _u.every(function (x) { return RS.sel[x.code]; }); rsCnt(); return; }
   });
@@ -3846,6 +3920,8 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     if (a === 'send') { rsSend(); return; }
     if (a === 'clr') { RS.sel = {}; rsPaintAll(); return; }
     if (a === 'adjtg') { RS.adj = !RS.adj; rsSet(RS.d); renderRoster(); return; }
+    if (a === 'xlexp') { rsExport(); return; }
+    if (a === 'xlimp') { var _fi = $('rsFile'); if (_fi) _fi.click(); return; }
     var tg = rsTargets();
     if ((a === 'apply' || a === 'week' || a === 'copy') && !tg.length) { msg($('rsMsg'), 'علّم الموظفين الأول | Tick the employees first', 'err'); return; }
     if (a === 'apply') {
