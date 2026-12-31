@@ -150,6 +150,18 @@ html[dir="ltr"] .login .small,html[dir="ltr"] body{text-align:left}
 header h1{font-size:18px;margin:0;line-height:1.25}
 header .who{font-size:13px;opacity:.9}
 main{max-width:760px;margin:0 auto;padding:14px 16px 40px}
+/* wide screens (desktop): the page uses the screen width; the phone layout is untouched */
+@media (min-width:1100px){
+main{max-width:1500px;padding-inline:28px}
+[data-pane="dash"]:not(.hidden){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+[data-pane="dash"]>*{grid-column:1/-1;min-width:0;margin-top:0!important}
+[data-pane="dash"]>#pdHelloBox{grid-column:span 1}
+[data-pane="dash"]>.pcard{grid-column:span 2}
+[data-pane="dash"]>#pdDay,[data-pane="dash"]>#pdCal,[data-pane="dash"]>#dashPunch{grid-column:span 1}
+[data-pane="dash"]>#dashPunch:empty{display:none}
+[data-pane="dash"]>.pd-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+[data-pane="new"],[data-pane="mine"],[data-pane="mis"],[data-pane="sv"],[data-pane="bio"],[data-pane="links"],[data-pane="phones"],[data-pane="fb"],[data-pane="mgr"],[data-pane="docs"],[data-pane="loan"],[data-pane="home"],[data-pane="salary"],[data-pane="cal"]{max-width:1000px}
+}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
 .card h2{font-size:16px;margin:0 0 10px;color:var(--brand)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}

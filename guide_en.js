@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226b88",
+ "version": "Flex-HRMIS_251226b89",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226b89": {
+   "title": "Portal uses the full screen width on a computer",
+   "items": [
+    "On wide screens (desktop and laptop) the home page now uses the screen width: the greeting card beside the profile card, the group cards in 3 columns, and more room for attendance and other large tables. The phone layout is unchanged."
+   ]
+  },
   "Flex-HRMIS_251226b88": {
    "title": "Excel template for the work schedule",
    "items": [
