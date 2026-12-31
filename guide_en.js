@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226b90",
+ "version": "Flex-HRMIS_251226b93",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,24 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226b93": {
+   "title": "Photo buttons on desktop",
+   "items": [
+    "On desktop only: the Change photo and Delete buttons now sit under the photo and are smaller. The phone layout is unchanged."
+   ]
+  },
+  "Flex-HRMIS_251226b92": {
+   "title": "Policies & acknowledgements icon",
+   "items": [
+    "The Policies & acknowledgements card had no icon; it now has an icon and colour like the other cards."
+   ]
+  },
+  "Flex-HRMIS_251226b91": {
+   "title": "Expand all button colour when pressed",
+   "items": [
+    "The Expand all / Collapse all button is now readable in dark mode when you touch or press it (it used to turn blue with green text)."
+   ]
+  },
   "Flex-HRMIS_251226b90": {
    "title": "Desktop view with the phone layout",
    "items": [
