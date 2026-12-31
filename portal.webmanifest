@@ -1,6 +1,6 @@
 {
-  "name": "Flex PET-HR portal",
-  "short_name": "Flex PET-HR portal",
+  "name": "HR Portal",
+  "short_name": "HR Portal",
   "description": "Flex PET Employee Portal",
   "id": "./portal.html",
   "start_url": "./portal.html",

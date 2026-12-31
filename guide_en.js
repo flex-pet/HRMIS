@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226b98",
+ "version": "Flex-HRMIS_251226c5",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,42 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c5": {
+   "title": "Delegation is its own page",
+   "items": [
+    "Delegation is now its own page in Management & approvals, no longer under Management requests or Users & permissions."
+   ]
+  },
+  "Flex-HRMIS_251226c4": {
+   "title": "Delegation moved",
+   "items": [
+    "Delegation moved from Management requests to Users & permissions. A manager who can delegate finds it there; the super admin sees both."
+   ]
+  },
+  "Flex-HRMIS_251226c3": {
+   "title": "Employee lists in permissions and users",
+   "items": [
+    "The employee boxes in Approval permissions, Users & permissions and Enter as an employee now open the portal's own list (black with a light-blue border) instead of the browser list, which did not show on some phones. Type a code or name to filter."
+   ]
+  },
+  "Flex-HRMIS_251226c2": {
+   "title": "Users & permissions on its own page",
+   "items": [
+    "Users & permissions is now a page of its own in the Management & approvals menu instead of a tab inside HR approvals. It is still for the super admin only."
+   ]
+  },
+  "Flex-HRMIS_251226c1": {
+   "title": "Filters in HR approvals",
+   "items": [
+    "HR approvals is now one page with filters on top: search (name, code, request type or department), status (waiting for my decision, approved, rejected, withdrawn), request type and a from/to date, with a counter and a Clear filters button. The Waiting for my decision tab is gone; it is now an option in the status filter."
+   ]
+  },
+  "Flex-HRMIS_251226b99": {
+   "title": "Portal icon name",
+   "items": [
+    "The portal icon on the phone is now named HR Portal. If the icon is already installed under the old name, remove it and install it again to see the new name."
+   ]
+  },
   "Flex-HRMIS_251226b98": {
    "title": "Attendance exceptions against the approved schedule",
    "items": [

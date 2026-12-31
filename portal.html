@@ -60,25 +60,25 @@ RULES: keep HRA_CODE_EXPECTED here equal to CODE_VERSION in Code.gs. Never put s
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' data: blob: https: https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://www.gstatic.com https://fcmregistrations.googleapis.com https://firebaseinstallations.googleapis.com https://www.googleapis.com; worker-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>/* signed in already (page refresh): hide the login screen until the session is checked */try{if(sessionStorage.getItem('flexpet_portal_token'))document.documentElement.classList.add('resuming')}catch(e){}</script>
-<title>Flex PET-HR portal</title>
+<title>HR Portal</title>
 <link rel="icon" type="image/png" sizes="192x192" id="appIcon" href="data:image/png;base64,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">
 <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
 <meta name="theme-color" content="#1f3864">
-<meta name="application-name" content="Flex PET-HR portal">
+<meta name="application-name" content="HR Portal">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Flex PET-HR portal">
+<meta name="apple-mobile-web-app-title" content="HR Portal">
 <link rel="manifest" href="portal.webmanifest">
 <script>
-/* home-screen icon and app mode: the app name is fixed in English (Flex PET-HR portal) in portal.webmanifest; the tab title follows the portal language. */
+/* home-screen icon and app mode: the app name is fixed in English (HR Portal) in portal.webmanifest; the tab title follows the portal language. */
 window.__appManifest = function (lang) {
   /* a real manifest file (portal.webmanifest) makes the portal installable in Chrome; a data: manifest is ignored. The app name is English only. */
   try {
-    var en = lang === 'en', app = 'Flex PET-HR portal';
+    var en = lang === 'en', app = 'HR Portal';
     if (!document.querySelector('link[rel="manifest"]')) { var l = document.createElement('link'); l.rel = 'manifest'; l.href = 'portal.webmanifest'; document.head.appendChild(l); }
     var a = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (a) a.setAttribute('content', app);
     var b = document.querySelector('meta[name="application-name"]'); if (b) b.setAttribute('content', app);
-    document.title = en ? 'Flex PET-HR portal' : 'بوابة HR';
+    document.title = en ? 'HR Portal' : 'بوابة HR';
   } catch (e) {}
 };
 (function () { var lg = ''; try { lg = localStorage.getItem('flexpet_portal_lang') || ''; } catch (e) {} window.__appManifest(lg === 'en' ? 'en' : 'ar'); })();
@@ -999,7 +999,8 @@ html[data-theme="dark"] .day-ck{background:transparent}html[data-theme="dark"] .
 .pd-foldbar{display:flex;justify-content:flex-end;margin:-2px 0 8px}
 .pd-foldall{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:5px 12px 5px 10px;border-radius:999px;cursor:pointer;width:auto}
 .pd-foldall:hover{border-color:var(--teal);color:var(--teal)}
-.dlwrap{position:relative}.dlsug{position:absolute;inset-inline:0;top:100%;margin-top:4px;z-index:40;max-height:240px;overflow-y:auto;background:#000;color:#fff;border:1px solid #7DD3FC;border-radius:10px}.dlsug.hidden{display:none}.dlsug .dlopt{display:block;width:100%;text-align:start;background:transparent!important;color:#fff!important;border:0;border-bottom:1px solid #7DD3FC;border-radius:0;padding:10px 12px;font:inherit;font-size:14px;box-shadow:none}.dlsug .dlopt:last-child{border-bottom:0}.dlsug .dlopt:hover,.dlsug .dlopt:active{background:#12263f!important}.dlsug .dlnone{padding:10px 12px;color:#cbd5e1;font-size:13px}
+.hrflt{display:grid;gap:8px;margin:8px 0}.hrflt .row2{margin:0}.hrfltbar{display:flex;align-items:center;justify-content:space-between;gap:8px}.hrfltbar .sec{width:auto;padding:6px 12px;font-size:13px}
+.dlwrap{position:relative}.dlsug{position:absolute;inset-inline:0;top:100%;margin-top:4px;z-index:40;max-height:240px;overflow-y:auto;background:#000;color:#fff;border:1px solid #7DD3FC;border-radius:10px}.dlsug.hidden{display:none}#gdl.dlsug{position:fixed;inset-inline:auto;margin:0;z-index:9999}.dlsug .dlopt{display:block;width:100%;text-align:start;background:transparent!important;color:#fff!important;border:0;border-bottom:1px solid #7DD3FC;border-radius:0;padding:10px 12px;font:inherit;font-size:14px;box-shadow:none}.dlsug .dlopt:last-child{border-bottom:0}.dlsug .dlopt:hover,.dlsug .dlopt:active{background:#12263f!important}.dlsug .dlnone{padding:10px 12px;color:#cbd5e1;font-size:13px}
 .pd-foldall:hover:not(:disabled),.pd-foldall:active:not(:disabled),.pd-foldall:focus,.pd-foldall:focus-visible{background:var(--surface2,#eef2f7);color:var(--ink);border-color:var(--teal);filter:none;outline:none;box-shadow:none}
 html[data-theme="dark"] .pd-foldall:hover:not(:disabled),html[data-theme="dark"] .pd-foldall:active:not(:disabled),html[data-theme="dark"] .pd-foldall:focus,html[data-theme="dark"] .pd-foldall:focus-visible{background:#2a3444;color:#fff;border-color:#38BDF8}.pd-foldall .pd-pm{flex:0 0 18px;width:18px;height:18px;margin:0}.pd-foldall .pd-pm.pfa-open::after{transform:rotate(0)}
 #pdNavPunch{display:none!important}
@@ -1833,7 +1834,15 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       <div class="card">
         <h2><span class="bi line"><span class="a">موافقات HR</span><span class="e">HR approvals</span></span></h2>
         <p class="small bi"><span class="a">الطلبات اللي وافق عليها المدير وبتنتظر القرار النهائي. بتشوف بس اللي ليك صلاحية عليه.</span><span class="e">Requests the manager has approved that wait for the final decision. You only see what you are permitted to decide.</span></p>
-        <select id="hrFilter"></select>
+        <div class="hrflt">
+          <input type="search" id="hrQ" autocomplete="off" placeholder="">
+          <div class="row2"><select id="hrSt"></select><select id="hrTy"></select></div>
+          <div class="row2">
+            <div><label for="hrFrom"><span class="bi"><span class="a">من تاريخ</span><span class="e">From</span></span></label><input type="date" id="hrFrom"></div>
+            <div><label for="hrTo"><span class="bi"><span class="a">إلى تاريخ</span><span class="e">To</span></span></label><input type="date" id="hrTo"></div>
+          </div>
+          <div class="hrfltbar"><span class="small" id="hrCnt"></span><button type="button" class="sec" id="hrClr"><span class="bi"><span class="a">مسح الفلاتر</span><span class="e">Clear filters</span></span></button></div>
+        </div>
         <div id="hrMsg" style="margin-top:8px"></div>
         <div id="hrList"><p class="small">جاري التحميل... | Loading...</p></div>
       </div>
@@ -2858,11 +2867,15 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     rqperf: { ar: 'إدارة الأداء', en: 'Performance management', ico: 'perf', panes: ['team'], subs: [
       { p: 'team', v: 'kpp', ar: 'مؤشرات الأداء', en: 'Performance indicators' }, { p: 'team', v: 'krd', ar: 'قراءات المؤشرات', en: 'KPI readings' }, { p: 'team', v: 'cmp', ar: 'تقييم الكفاءات', en: 'Competency ratings' }] },
     rqmgr:  { ar: 'طلبات الإدارة', en: 'Management requests', ico: 'mgr', panes: ['mgr'], subs: [
-      { p: 'mgr', v: 'new', ar: 'طلب جديد', en: 'New request' }, { p: 'mgr', v: 'status', ar: 'طلباتي للإدارة', en: 'My management requests' }, { p: 'team', v: 'deleg', ar: 'التفويض', en: 'Delegation' }] },
-    rqhr:   { ar: 'موافقات HR', en: 'HR approvals', ico: 'hr', panes: ['hr', 'perm', 'usr'], subs: [
-      { p: 'hr', v: 'pending', ar: 'بانتظار قراري', en: 'Waiting for my decision' }, { p: 'hr', v: 'done', ar: 'سجل موافقات HR', en: 'HR approvals log' }, { p: 'perm', v: '', ar: 'صلاحيات الموافقات', en: 'Approval permissions' }, { p: 'usr', v: '', ar: 'المستخدمون والصلاحيات', en: 'Users & permissions' }] }
+      { p: 'mgr', v: 'new', ar: 'طلب جديد', en: 'New request' }, { p: 'mgr', v: 'status', ar: 'طلباتي للإدارة', en: 'My management requests' }] },
+    rqhr:   { ar: 'موافقات HR', en: 'HR approvals', ico: 'hr', panes: ['hr', 'perm'], subs: [
+      { p: 'hr', v: 'all', ar: 'موافقات HR', en: 'HR approvals' }, { p: 'perm', v: '', ar: 'صلاحيات الموافقات', en: 'Approval permissions' }] },
+    rqusr:  { ar: 'المستخدمون والصلاحيات', en: 'Users & permissions', ico: 'perm', panes: ['usr'], subs: [
+      { p: 'usr', v: '', ar: 'المستخدمون والصلاحيات', en: 'Users & permissions' }] },
+    rqdlg:  { ar: 'التفويض', en: 'Delegation', ico: 'staff', panes: ['team'], subs: [
+      { p: 'team', v: 'deleg', ar: 'التفويض', en: 'Delegation' }] }
   };
-  state.rqView = { team: 'pending', mgr: 'new', hr: 'pending' };
+  state.rqView = { team: 'pending', mgr: 'new', hr: 'all' };
   function rqOldBtn(p) { return document.querySelector('#tabs button[data-tab="' + p + '"]'); }
   function rqSubVisible(s) {
     var b = rqOldBtn(s.p); if (!b || b.classList.contains('hidden')) return false;
@@ -2874,7 +2887,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     return true;
   }
   function rqFirst(g) { return RQ[g].subs.filter(rqSubVisible)[0] || null; }
-  function rqGroupOfPane(p) { if (p === 'team' && state.rqView && /^(kpp|krd|cmp)$/.test(state.rqView.team) && RQ.rqperf.subs.some(rqSubVisible)) return 'rqperf'; if (p === 'team' && state.rqView && state.rqView.team === 'deleg' && RQ.rqmgr.subs.some(rqSubVisible)) return 'rqmgr'; var k = Object.keys(RQ); for (var i = 0; i < k.length; i++) if (RQ[k[i]].panes.indexOf(p) >= 0 && RQ[k[i]].subs.some(rqSubVisible) && !(rqOldBtn(p) || document.body).classList.contains('hidden')) return k[i]; return ''; }
+  function rqGroupOfPane(p) { if (p === 'team' && state.rqView && /^(kpp|krd|cmp)$/.test(state.rqView.team) && RQ.rqperf.subs.some(rqSubVisible)) return 'rqperf'; if (p === 'team' && state.rqView && state.rqView.team === 'deleg' && RQ.rqdlg.subs.some(rqSubVisible)) return 'rqdlg'; var k = Object.keys(RQ); for (var i = 0; i < k.length; i++) if (RQ[k[i]].panes.indexOf(p) >= 0 && RQ[k[i]].subs.some(rqSubVisible) && !(rqOldBtn(p) || document.body).classList.contains('hidden')) return k[i]; return ''; }
   (function () {
     var before = document.getElementById('loanTab') || rqOldBtn('salary');
     Object.keys(RQ).forEach(function (g) {
@@ -2903,8 +2916,10 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       if (b.classList.contains('hidden') === vis) b.classList.toggle('hidden', !vis);
       var n = rqCount(g), lb = bi(RQ[g].ar + (n ? ' (' + n + ')' : ''), RQ[g].en + (n ? ' (' + n + ')' : '')), ic = b.querySelector('.ti');
       if (b.getAttribute('data-lb') !== lb + '|' + LANG) { b.setAttribute('data-lb', lb + '|' + LANG); b.innerHTML = (ic ? ic.outerHTML : tabIco(RQ[g].ico)) + lb; }
-      RQ[g].panes.forEach(function (p) { var o = rqOldBtn(p); if (o && o.classList.contains('rq-old') !== vis) o.classList.toggle('rq-old', vis); });
     });
+    var pv = {};
+    Object.keys(RQ).forEach(function (g) { var v = RQ[g].subs.some(rqSubVisible); RQ[g].panes.forEach(function (p) { pv[p] = pv[p] || v; }); });
+    Object.keys(pv).forEach(function (p) { var o = rqOldBtn(p); if (o && o.classList.contains('rq-old') !== pv[p]) o.classList.toggle('rq-old', pv[p]); });
   }
   function rqTeamFilter() {
     var v = state.rqView.team, rows = {}, list = $('teamList'), shown = 0;
@@ -2931,9 +2946,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       if (nc) nc.classList.toggle('rq-off', v !== 'new'); if (sc) sc.classList.toggle('rq-off', v !== 'status');
     }
     if (p === 'hr') {
-      var f = $('hrFilter'); f.classList.add('rq-off');
-      if (f.value !== v && Array.prototype.some.call(f.options, function (o) { return o.value === v; })) { f.value = v; if (state.hrData) renderHr(); }
-      $('impCard').classList.toggle('rq-off', v !== 'pending');
+      $('impCard').classList.remove('rq-off');
     }
   }
   function rqRender(name, g) {
@@ -4845,20 +4858,43 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       '<div class="meta"><b>' + esc(apprTypeName(r.Type)) + '</b> · ' + esc(String(r.SubmittedAt || '').slice(0, 10)) + '</div>' + body + stepsHtml(r) + thBtn(r.Source, r.ReqID) + acts + '</div>';
   }
 
+  function hrStatusOf(r) { return stageOf(r).cls; }
+  function hrFilled() {
+    var st = $('hrSt'); if (!st) return;
+    var cur = state.hrSt || st.value || 'pending';
+    st.innerHTML = [['pending', 'بانتظار قراري', 'Waiting for my decision'], ['all', 'كل الحالات', 'All statuses'], ['Approved', 'تمت الموافقة', 'Approved'], ['Rejected', 'مرفوض', 'Rejected'], ['Withdrawn', 'مسحوب', 'Withdrawn']].map(function (o) { return '<option value="' + o[0] + '">' + esc(L(o[1], o[2])) + '</option>'; }).join('');
+    st.value = cur; state.hrSt = st.value;
+    var rows = (state.hrData && state.hrData.rows) || [], seen = {}, ty = $('hrTy'), tcur = ty.value || '';
+    rows.forEach(function (r) { var k = r.Type || r.Source; if (k && !seen[k]) seen[k] = apprTypeName(r.Type); });
+    ty.innerHTML = '<option value="">' + esc(L('كل الأنواع', 'All types')) + '</option>' + Object.keys(seen).map(function (k) { return '<option value="' + esc(k) + '">' + esc(seen[k]) + '</option>'; }).join('');
+    ty.value = seen[tcur] ? tcur : '';
+    $('hrQ').placeholder = L('ابحث بالاسم أو الكود أو نوع الطلب أو القسم', 'Search by name, code, request type or department');
+  }
   function renderHr() {
     var j = state.hrData; if (!j) return;
-    var f = $('hrFilter').value || 'pending';
-    var rows = j.rows.filter(function (r) { return f === 'all' || (f === 'pending' ? r.Stage === 'hr' : r.Stage !== 'hr'); });
+    var q = ($('hrQ').value || '').trim().toLowerCase(), st = $('hrSt').value || 'all', ty = $('hrTy').value, d0 = $('hrFrom').value, d1 = $('hrTo').value;
+    var rows = j.rows.filter(function (r) {
+      var cls = hrStatusOf(r);
+      if (st === 'pending' ? r.Stage !== 'hr' : st !== 'all' && cls !== st) return false;
+      if (ty && (r.Type || r.Source) !== ty) return false;
+      var d = String(r.SubmittedAt || '').slice(0, 10);
+      if (d0 && (!d || d < d0)) return false; if (d1 && (!d || d > d1)) return false;
+      if (q) { var hay = [r.EmpName, r.EmpNameEn, r.EmpCode, r.Dept, apprTypeName(r.Type), r.Type, r.Source].join(' ').toLowerCase(); if (hay.indexOf(q) < 0) return false; }
+      return true;
+    });
+    $('hrCnt').textContent = L('ظاهر ' + rows.length + ' من ' + j.rows.length, 'Showing ' + rows.length + ' of ' + j.rows.length);
     $('hrList').innerHTML = rows.length ? rows.map(hrCard).join('') :
-      '<p class="small">' + biText(f === 'pending' ? 'مفيش طلبات مستنية قرارك. | Nothing is waiting for your decision.' : 'مفيش طلبات في القائمة دي. | No requests in this list.') + '</p>';
+      '<p class="small">' + biText(st === 'pending' && !q && !ty && !d0 && !d1 ? 'مفيش طلبات مستنية قرارك. | Nothing is waiting for your decision.' : 'مفيش طلبات مطابقة للفلاتر. | No requests match the filters.') + '</p>';
   }
 
   function loadHr() {
-    var sel = $('hrFilter'), cur = sel.value || 'pending';
-    sel.innerHTML = '<option value="pending">' + esc(L('بانتظار قراري', 'Waiting for my decision')) + '</option><option value="done">' + esc(L('تم البت فيها (آخر 60 يوم)', 'Decided (last 60 days)')) + '</option><option value="all">' + esc(L('الكل', 'All')) + '</option>';
-    sel.value = cur;
+    hrFilled();
     $('hrList').innerHTML = loadingHtml();
-    api('hrInbox', { kpp: 1, ros: 1 }).then(function (j) { state.hrData = j; renderHr(); })
+    api('hrInbox', { kpp: 1, ros: 1 }).then(function (j) {
+        state.hrData = j;
+        if (!state.hrInit) { state.hrInit = 1; if (!state.hrSt && !j.rows.some(function (r) { return r.Stage === 'hr'; })) state.hrSt = 'all'; }
+        hrFilled(); renderHr();
+      })
       .catch(function (e) { if (!handleError(e)) $('hrList').innerHTML = errHtml(e); });
     var adm = state.manager && state.manager.isAdmin;
     $('impCard').classList.toggle('hidden', !adm);
@@ -4867,7 +4903,41 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     $('svTabCard').classList.toggle('hidden', !csv);
     if (adm) loadAppr();   /* also fills the people list used by "Enter as an employee" */
   }
-  $('hrFilter').addEventListener('change', renderHr);
+  ['hrQ', 'hrSt', 'hrTy', 'hrFrom', 'hrTo'].forEach(function (id) { $(id).addEventListener(id === 'hrQ' ? 'input' : 'change', function () { if (id === 'hrSt') state.hrSt = $('hrSt').value; renderHr(); }); });
+  /* the browser's own list (datalist) does not show on some phones and installed apps: every box with a list gets the portal's own suggestion list (black with a light-blue border) */
+  (function () {
+    var box = document.createElement('div'); box.id = 'gdl'; box.className = 'dlsug hidden'; document.body.appendChild(box);
+    var cur = null;
+    function hide() { box.classList.add('hidden'); cur = null; }
+    function show(inp) {
+      var id = inp.getAttribute('data-dl'), dl = id && document.getElementById(id); if (!dl) return hide();
+      var q = inp.value.trim().toLowerCase(), opts = Array.prototype.map.call(dl.querySelectorAll('option'), function (o) { return o.value; })
+        .filter(function (v) { return !q || v.toLowerCase().indexOf(q) >= 0; }).slice(0, 60);
+      cur = inp;
+      box.innerHTML = opts.length ? opts.map(function (v, i) { return '<button type="button" class="dlopt" data-gi="' + i + '">' + esc(v) + '</button>'; }).join('') : '<div class="dlnone">' + esc(L('مفيش نتيجة مطابقة', 'No match')) + '</div>';
+      box._opts = opts;
+      var r = inp.getBoundingClientRect();
+      box.style.left = r.left + 'px'; box.style.top = (r.bottom + 4) + 'px'; box.style.width = r.width + 'px';
+      box.classList.remove('hidden');
+    }
+    document.addEventListener('focusin', function (e) {
+      var t = e.target; if (!t || t.tagName !== 'INPUT') return;
+      if (t.hasAttribute('list')) { t.setAttribute('data-dl', t.getAttribute('list')); t.removeAttribute('list'); }
+      if (t.hasAttribute('data-dl')) show(t);
+    });
+    document.addEventListener('input', function (e) { if (e.target && e.target.hasAttribute && e.target.hasAttribute('data-dl')) show(e.target); });
+    box.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-gi]'); if (!b || !cur) return;
+      cur.value = box._opts[Number(b.getAttribute('data-gi'))];
+      cur.dispatchEvent(new Event('input', { bubbles: true })); cur.dispatchEvent(new Event('change', { bubbles: true }));
+      var c = cur; hide(); c.blur();
+    });
+    document.addEventListener('click', function (e) { if (cur && e.target !== cur && !(e.target.closest && e.target.closest('#gdl'))) hide(); });
+    window.addEventListener('scroll', function () { if (cur) show(cur); }, true);
+    window.addEventListener('resize', hide);
+  })();
+  $('hrClr').addEventListener('click', function () { $('hrQ').value = ''; $('hrTy').value = ''; $('hrFrom').value = ''; $('hrTo').value = ''; state.hrSt = 'all'; $('hrSt').value = 'all'; renderHr(); });
 
   /* ----- HR: survey, poll and quiz results ----- */
   var SV_STATE = { active: ['شغال', 'Running'], scheduled: ['لسه ما بدأش', 'Scheduled'], ended: ['انتهى', 'Ended'], off: ['موقوف', 'Off'] };
@@ -5321,7 +5391,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     else if (/^delegation/.test(kind)) { if (/السلامة|EHS/.test(txt)) go('mgr', 'status'); else go('team', 'deleg'); }
     else if (kind === 'request-edited' || kind === 'request-withdrawn' || kind === 'withdraw-ask') { if (isM ? go('mgr', 'status') : go('team', 'pending')) flashReq(ref); }
     else if (/^withdraw-/.test(kind)) { if (go('mine')) flashReq(ref); }
-    else if (kind === 'roster-hr') go('hr', 'pending');
+    else if (kind === 'roster-hr') { state.hrSt = 'pending'; go('hr', 'all'); }
     else if (kind === 'roster-done') go('ros');
     else if (kind === 'roster-mine') go('att');
     else return false;
@@ -7321,7 +7391,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     localSet(LS_LANG, LANG);
     var h = document.documentElement;
     h.setAttribute('lang', LANG); h.setAttribute('dir', LANG === 'en' ? 'ltr' : 'rtl'); h.setAttribute('data-lang', LANG);
-    if (window.__appManifest) window.__appManifest(LANG); else document.title = LANG === 'en' ? 'Flex PET-HR portal' : 'بوابة HR';
+    if (window.__appManifest) window.__appManifest(LANG); else document.title = LANG === 'en' ? 'HR Portal' : 'بوابة HR';
     $('langBtn').textContent = LANG === 'en' ? 'عربي' : 'English';
     applyStatic();
     lzAll();
@@ -7463,7 +7533,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
   var PD_GROUPS = [
     { id: 'me', ar: 'حسابي', en: 'My account', c: '#0EA5E9', ic: '<path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/>', tabs: ['home', 'rqmy', 'salary', 'loan', 'docs'] },
     { id: 'time', ar: 'جداول العمل', en: 'Work schedules', c: '#F59E0B', ic: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>', tabs: ['att', 'lv', 'mis', 'ros'] },
-    { id: 'mgr', ar: 'الإدارة والموافقات', en: 'Management & approvals', c: '#7C3AED', ic: '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/>', tabs: ['rqteam', 'rqperf', 'rqmgr', 'rqhr'] },
+    { id: 'mgr', ar: 'الإدارة والموافقات', en: 'Management & approvals', c: '#7C3AED', ic: '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/>', tabs: ['rqteam', 'rqperf', 'rqmgr', 'rqhr', 'rqusr', 'rqdlg'] },
     { id: 'bio', ar: 'البصمة / Face ID', en: 'Fingerprint / Face ID', c: '#4F46E5', ic2: '<path d="M3 8V6a3 3 0 0 1 3-3h2"/><path d="M16 3h2a3 3 0 0 1 3 3v2"/><path d="M21 16v2a3 3 0 0 1-3 3h-2"/><path d="M8 21H6a3 3 0 0 1-3-3v-2"/><path d="M9 9v1.5M15 9v1.5"/><path d="M12 9v4h-1"/><path d="M9 15.5c.8.8 1.8 1.2 3 1.2s2.2-.4 3-1.2"/>', ic: '<path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" /><path d="M14 13.12c0 2.38 0 6.38-1 8.88" /><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" /><path d="M2 12a10 10 0 0 1 18-6" /><path d="M2 16h.01" /><path d="M21.8 16c.2-2 .131-5.354 0-6" /><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" /><path d="M8.65 22c.21-.66.45-1.32.57-2" /><path d="M9 6.8a6 6 0 0 1 9 5.2v2" />', tabs: ['bio'], sp: 1, g2: 'linear-gradient(135deg,#E8E6FA,#E3ECF9)', fg: '#4338CA' },
     { id: 'talk', ar: 'الاستبيانات', en: 'Surveys', c: '#D97706', ic: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>', tabs: ['sv'], sp: 1, g2: 'linear-gradient(135deg,#FEF3C7,#FDE68A)', fg: '#92400E' },
     { id: 'fbk', ar: 'شكاوي ومقترحات', en: 'Complaints & suggestions', c: '#DB2777', ic: '<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>', tabs: ['fb'], sp: 1, g2: 'linear-gradient(135deg,#FCE7F3,#FFE4E6)', fg: '#BE185D' },
