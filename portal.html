@@ -1369,7 +1369,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
         <button data-ptab="p" class="on"><span class="bi"><span class="a">البيانات الشخصية والوظيفية</span><span class="e">Personal &amp; job data</span></span></button>
         <button data-ptab="o"><span class="bi"><span class="a">الهيكل</span><span class="e">Structure</span></span></button>
         <button data-ptab="l"><span class="bi"><span class="a">الحضور والإجازات</span><span class="e">Attendance &amp; leave</span></span></button>
-        <button data-ptab="f"><span class="bi"><span class="a">الأداء</span><span class="e">Performance</span></span></button>
+        <button data-ptab="f"><span class="bi"><span class="a">الأداء والتدريب</span><span class="e">Performance &amp; training</span></span></button>
         <button data-ptab="e"><span class="bi"><span class="a">المؤهلات والمستندات</span><span class="e">Qualifications &amp; documents</span></span></button>
         <button data-ptab="x"><span class="bi"><span class="a">الخبرة العملية</span><span class="e">Work experience</span></span></button>
         <button data-ptab="j"><span class="bi"><span class="a">توصيف الوظيفة</span><span class="e">Job description</span></span></button>
@@ -4009,7 +4009,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
 
   var PERFY = null;
   function perfTrainHtml(list) {
-    if (!list || !list.length) return '';
+    if (!list || !list.length) return '<h4 style="margin:14px 0 6px">' + biText('التدريب | Training') + '</h4><p class="small">' + biText('مفيش تدريب مسجل لسه. | No training recorded yet.') + '</p>';
     var st = { Planned: ['مخطط', 'Planned'], Done: ['تم', 'Done'], Cancelled: ['ملغي', 'Cancelled'] };
     return '<h4 style="margin:14px 0 6px">' + biText('التدريب | Training') + '</h4><div style="overflow-x:auto"><table><thead><tr><th>' + biText('البرنامج | Program') + '</th><th>' + biText('من | From') + '</th><th>' + biText('إلى | To') + '</th><th>' + biText('الحالة | Status') + '</th><th>' + biText('الحضور | Attended') + '</th><th>' + biText('الدرجة | Score') + '</th></tr></thead><tbody>' +
       list.map(function (t) { var s = st[t.Status] || [t.Status, t.Status]; return '<tr><td>' + esc(L(t.NameAr || t.NameEn, t.NameEn || t.NameAr)) + '</td><td>' + esc(t.Start) + '</td><td>' + esc(t.End) + '</td><td>' + esc(L(s[0], s[1])) + '</td><td>' + (t.Attended === 'yes' ? L('حضر', 'Yes') : t.Attended === 'no' ? L('لم يحضر', 'No') : '—') + '</td><td>' + (t.Score === '' ? '—' : esc(String(t.Score))) + '</td></tr>'; }).join('') + '</tbody></table></div>';

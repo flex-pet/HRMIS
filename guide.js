@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226c11",
+ "version": "Flex-HRMIS_251226c13",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226c11",
-  "page": "Flex-HRMIS_251226c11",
-  "portal": "Flex-HRMIS_251226c11"
+  "code": "Flex-HRMIS_251226c13",
+  "page": "Flex-HRMIS_251226c13",
+  "portal": "Flex-HRMIS_251226c13"
  },
  "guides": [
   {
@@ -3542,6 +3542,22 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226c13",
+   "date": "2026-12-31",
+   "title": "الأداء والتدريب",
+   "items": [
+    "تبويب «الأداء» في الملف الشخصي اسمه دلوقتي «الأداء والتدريب»."
+   ]
+  },
+  {
+   "v": "Flex-HRMIS_251226c12",
+   "date": "2026-12-31",
+   "title": "قسم التدريب ظاهر دايماً في الأداء",
+   "items": [
+    "قسم «التدريب» في تبويب «الأداء» بقى بيظهر دايماً، ولو مفيش سجلات بيكتب «مفيش تدريب مسجل لسه»."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226c11",
    "date": "2026-12-31",

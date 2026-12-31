@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c11",
+ "version": "Flex-HRMIS_251226c13",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,18 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c13": {
+   "title": "Performance & training",
+   "items": [
+    "The Performance tab in My profile is now called Performance & training."
+   ]
+  },
+  "Flex-HRMIS_251226c12": {
+   "title": "Training section always shown in Performance",
+   "items": [
+    "The Training section in the Performance tab now always shows; with no records it says No training recorded yet."
+   ]
+  },
   "Flex-HRMIS_251226c11": {
    "title": "El-Sayed with a hyphen",
    "items": [
