@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c16",
+ "version": "Flex-HRMIS_251226c17",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c17": {
+   "title": "Department indicator details",
+   "items": [
+    "On Department indicators the tiles can now be tapped: positions (approved, filled, vacant) open a positions list, turnover opens a 12-month table, and attendance opens a daily table. Details open in a pop-up window with no employee names.",
+    "The figures must be published again from the HR program for the details to show."
+   ]
+  },
   "Flex-HRMIS_251226c16": {
    "title": "Department indicators in the portal",
    "items": [
