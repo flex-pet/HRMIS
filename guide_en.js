@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226b96",
+ "version": "Flex-HRMIS_251226b98",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,18 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226b98": {
+   "title": "Attendance exceptions against the approved schedule",
+   "items": [
+    "New attendance exceptions: Shift Differs From Schedule (the employee punched on a shift other than the scheduled one) and Punches On Rest Day (the schedule says OFF but the employee punched). Both are warnings and show the scheduled shift and what actually happened."
+   ]
+  },
+  "Flex-HRMIS_251226b97": {
+   "title": "New schedule during the changes period",
+   "items": [
+    "When a period has started, the planning deadline has passed and an employee has no approved schedule, their row is now open on the work-schedule screen: fill the whole schedule and send it to HR as a new schedule. Employees with an approved schedule are changed the usual way, and the button sends both together."
+   ]
+  },
   "Flex-HRMIS_251226b96": {
    "title": "Employee list in delegation",
    "items": [

@@ -3728,13 +3728,14 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     if (p.mode === 'plan' && j.subs.some(function (s) { return s.Mine && s.Status === 'Pending' && s.Kind === 'Adjust'; })) RS.adj = true;
     j.team.forEach(function (t) {
       var pend = j.pending[t.code], base = j.eff[t.code], mine = pend && pend.mine ? j.subs.filter(function (s) { return s.RosterID === pend.id; })[0] : null, row;
-      if (rsM() === 'plan' && mine && mine.Kind === 'Plan' && mine.Days && mine.Days[t.code]) row = mine.Days[t.code].split('|');
+      if (rsM() !== 'view' && mine && mine.Kind === 'Plan' && mine.Days && mine.Days[t.code]) row = mine.Days[t.code].split('|');
       else row = base ? base.slice() : Array(n).fill('');
-      if (rsM() !== 'plan' && mine && mine.Kind === 'Adjust' && mine.Changes && mine.Changes[t.code]) Object.keys(mine.Changes[t.code]).forEach(function (i) { row[+i] = mine.Changes[t.code][i][1]; });
+      if (rsM() !== 'plan' && base && mine && mine.Kind === 'Adjust' && mine.Changes && mine.Changes[t.code]) Object.keys(mine.Changes[t.code]).forEach(function (i) { row[+i] = mine.Changes[t.code][i][1]; });
       RS.grid[t.code] = row;
     });
   }
-  function rsLocked(t) { var p = rsCur(), pend = RS.d.pending[t.code]; if (rsM() === 'view') return L('للعرض بس', 'View only'); if (pend && !pend.mine) return L('فيه طلب تحت المراجعة من مدير تاني', 'Another manager has a request under review'); if (rsM() === 'adjust' && !RS.d.eff[t.code]) return L('مفيش جدول معتمد', 'No approved schedule'); return ''; }
+  function rsNew(t) { return rsM() === 'adjust' && !RS.d.eff[t.code]; }
+  function rsLocked(t) { var p = rsCur(), pend = RS.d.pending[t.code]; if (rsM() === 'view') return L('للعرض بس', 'View only'); if (pend && !pend.mine) return L('فيه طلب تحت المراجعة من مدير تاني', 'Another manager has a request under review'); return ''; }
   function renderRoster() {
     var d = RS.d, p = rsCur(), h = '';
     h += '<div class="row2"><div><label for="rsPer">' + bi('الفترة', 'Period') + '</label><select id="rsPer">' + d.periods.map(function (x) {
@@ -3742,7 +3743,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       return '<option value="' + x.key + '"' + (x.key === d.period ? ' selected' : '') + '>' + esc(rsPerName(x.key) + ' · ' + dmy(x.from) + ' → ' + dmy(x.to) + ' · ' + m) + '</option>';
     }).join('') + '</select></div></div>';
     var info = rsM() === 'plan' ? ['اعمل جدول الفترة دي لفريقك وابعته لـ HR قبل ' + dmy(p.deadline) + '. بعد موافقة HR كل موظف بيشوف جدوله.', 'Plan this period for your team and send it to HR before ' + dmy(p.deadline) + '. Once HR approves, each employee sees his schedule.']
-      : rsM() === 'adjust' ? ['عدّل أيام في الجدول المعتمد حسب التشغيل الفعلي (لحد ' + dmy(p.close) + '). التعديل بيروح لـ HR، ولو اترفض بيفضل الحساب على الجدول المعتمد.', 'Change days of the approved schedule to match the actual operation (until ' + dmy(p.close) + '). The change goes to HR; if rejected, the approved schedule still counts.']
+      : rsM() === 'adjust' ? ['عدّل أيام في الجدول المعتمد حسب التشغيل الفعلي (لحد ' + dmy(p.close) + '). التعديل بيروح لـ HR، ولو اترفض بيفضل الحساب على الجدول المعتمد. الموظف اللي مالوش جدول معتمد املا جدوله كله وابعته لـ HR كجدول جديد.', 'Change days of the approved schedule to match the actual operation (until ' + dmy(p.close) + '). The change goes to HR; if rejected, the approved schedule still counts. An employee with no approved schedule: fill the whole schedule and send it to HR as a new schedule.']
       : ['الفترة دي اتقفلت، للعرض بس.', 'This period is closed; view only.'];
     h += '<p class="small" style="margin:8px 0">' + esc(L(info[0], info[1])) + '</p>';
     if (p.mode === 'plan' && (RS.adj || Object.keys(d.eff).length) && !d.subs.some(function (s) { return s.Mine && s.Status === 'Pending' && (s.Kind === (RS.adj ? 'Adjust' : 'Plan')); })) h += '<div style="margin:0 0 8px"><button type="button" class="sec" data-rs="adjtg">' + (RS.adj ? bi('رجوع لتخطيط الجدول', 'Back to planning') : bi('طلب تعديل على الجدول المعتمد', 'Request a change to the approved schedule')) + '</button></div>';
@@ -3764,7 +3765,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     }).join('') + '</tr></thead><tbody>';
     d.team.forEach(function (t) {
       var lock = rsLocked(t), row = RS.grid[t.code], base = d.eff[t.code];
-      h += '<tr data-rc="' + esc(t.code) + '"' + (rsVis(t) ? '' : ' class="rsq-h"') + '><th class="rsn">' + (lock ? '' : '<input type="checkbox" class="rsSel" value="' + esc(t.code) + '"' + (RS.sel[t.code] ? ' checked' : '') + '> ') + '<b>' + esc(pair(t.name, t.nameEn)) + '</b><span class="small"> ' + esc(t.code) + '</span>' + (lock ? '<div class="small rslock">' + esc(lock) + '</div>' : '') + '</th>';
+      h += '<tr data-rc="' + esc(t.code) + '"' + (rsVis(t) ? '' : ' class="rsq-h"') + '><th class="rsn">' + (lock ? '' : '<input type="checkbox" class="rsSel" value="' + esc(t.code) + '"' + (RS.sel[t.code] ? ' checked' : '') + '> ') + '<b>' + esc(pair(t.name, t.nameEn)) + '</b><span class="small"> ' + esc(t.code) + '</span>' + (lock ? '<div class="small rslock">' + esc(lock) + '</div>' : rsNew(t) ? '<div class="small rslock">' + esc(L('جدول جديد (مفيش معتمد)', 'New schedule (none approved)')) + '</div>' : '') + '</th>';
       row.forEach(function (v, i) {
         var ch = rsM() === 'adjust' && base && v !== base[i];
         if (lock) h += '<td style="background:' + (rsColor(v) || '#fff') + '">' + esc(v ? rsLabel(v) : '—') + '</td>';
@@ -3890,17 +3891,21 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
   }
   function rsSend() {
     var d = RS.d, p = rsCur(), note = String(($('rsNote') || {}).value || '').trim(), days = {};
+    var plans = {}, adjs = {};
     d.team.forEach(function (t) {
       if (rsLocked(t)) return; var row = RS.grid[t.code];
-      if (rsM() === 'plan') { if (row.some(function (v) { return v; })) days[t.code] = row; }
-      else { var base = d.eff[t.code], ch = {}; row.forEach(function (v, i) { if (v && v !== base[i]) ch[i] = v; }); if (Object.keys(ch).length) days[t.code] = ch; }
+      if (rsM() === 'plan' || rsNew(t)) { if (row.some(function (v) { return v; })) plans[t.code] = row; }
+      else { var base = d.eff[t.code], ch = {}; row.forEach(function (v, i) { if (v && v !== base[i]) ch[i] = v; }); if (Object.keys(ch).length) adjs[t.code] = ch; }
     });
-    var n = Object.keys(days).length;
-    if (!n) { msg($('rsMsg'), rsM() === 'plan' ? 'املا جدول موظف واحد على الأقل | Fill the schedule of at least one employee' : 'مفيش أي تغيير عن الجدول المعتمد | Nothing differs from the approved schedule', 'err'); return; }
-    if (rsM() === 'plan') { var bad = Object.keys(days).filter(function (c) { return days[c].some(function (v) { return !v; }); }); if (bad.length) { msg($('rsMsg'), 'فيه أيام فاضية في جدول: ' + bad.join(', ') + ' | Some days are empty for: ' + bad.join(', '), 'err'); return; } }
-    if (rsM() === 'adjust' && note.length < 3) { msg($('rsMsg'), 'اكتب سبب التعديل | Write the reason for the change', 'err'); return; }
-    if (!window.confirm(L('إرسال ' + (rsM() === 'plan' ? 'جدول ' : 'تعديل ') + n + ' موظف لـ HR؟', 'Send ' + (rsM() === 'plan' ? 'the schedule' : 'the change') + ' of ' + n + ' employees to HR?'))) return;
-    api('rosterSubmit', { request: { period: d.period, kind: rsM() === 'plan' ? 'Plan' : 'Adjust', days: days, note: note } }).then(function (j) {
+    var np = Object.keys(plans).length, na = Object.keys(adjs).length;
+    if (!np && !na) { msg($('rsMsg'), rsM() === 'plan' ? 'املا جدول موظف واحد على الأقل | Fill the schedule of at least one employee' : 'مفيش أي تغيير عن الجدول المعتمد | Nothing differs from the approved schedule', 'err'); return; }
+    if (np) { var bad = Object.keys(plans).filter(function (c) { return plans[c].some(function (v) { return !v; }); }); if (bad.length) { msg($('rsMsg'), 'فيه أيام فاضية في جدول: ' + bad.join(', ') + ' | Some days are empty for: ' + bad.join(', '), 'err'); return; } }
+    if (na && note.length < 3) { msg($('rsMsg'), 'اكتب سبب التعديل | Write the reason for the change', 'err'); return; }
+    var what = (np ? L('جدول ' + np + ' موظف', 'the schedule of ' + np + ' employees') : '') + (np && na ? L(' + ', ' + ') : '') + (na ? L('تعديل ' + na + ' موظف', 'the change of ' + na + ' employees') : '');
+    if (!window.confirm(L('إرسال ' + what + ' لـ HR؟', 'Send ' + what + ' to HR?'))) return;
+    var send = function (kind, dd) { return api('rosterSubmit', { request: { period: d.period, kind: kind, days: dd, note: note } }); };
+    var step = np ? send('Plan', plans) : Promise.resolve(null);
+    step.then(function (j1) { return na ? send('Adjust', adjs) : j1; }).then(function (j) {
       rsSet(j); renderRoster(); msg($('rsMsg'), 'اتبعت لـ HR | Sent to HR', 'ok');
     }).catch(function (e) { if (!handleError(e)) msg($('rsMsg'), e.message, 'err'); });
   }
