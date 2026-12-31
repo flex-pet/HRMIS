@@ -611,6 +611,7 @@ html[data-theme="dark"] [style*="color:var(--teal)"]{color:#2dd4bf!important}
 html[data-theme="dark"] .card h2{color:var(--info,#9db8e6)}
 html[data-theme="dark"] .stat{background:var(--bg,#181f26)}
 .pd-star:hover:not(:disabled){background:var(--tint,#E4EEF8);color:var(--warn,#F59E0B);filter:none}html[data-theme="dark"] .pd-star:hover:not(:disabled){background:#26323f}.pd-it:hover:not(:disabled),.pd-it:focus-visible:not(:disabled),.pd-it:active:not(:disabled){background:var(--tint,#E4EEF8);color:var(--ink);filter:none}html[data-theme="dark"] .pd-it:hover:not(:disabled),html[data-theme="dark"] .pd-it:focus-visible:not(:disabled),html[data-theme="dark"] .pd-it:active:not(:disabled){background:#26323f;color:var(--ink)}
+button.qm{width:22px;height:22px;min-width:22px;padding:0;margin:0 8px;border-radius:50%;background:var(--tint,#E4EEF8);color:var(--brand);border:1px solid var(--line);font-size:13px;font-weight:700;line-height:1;vertical-align:middle;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}button.qm:hover:not(:disabled),button.qm:focus-visible:not(:disabled),button.qm.on:not(:disabled){background:var(--brand);color:var(--on-brand,#fff);border-color:var(--brand);filter:none}html[data-theme="dark"] button.qm{background:var(--bg,#181f26);color:var(--info,#9db8e6);border-color:var(--line)}html[data-theme="dark"] button.qm:hover:not(:disabled),html[data-theme="dark"] button.qm.on:not(:disabled){background:#26323f;color:#fff;border-color:#6aa6dd}#qmPop{position:absolute;z-index:95;max-width:340px;background:var(--surface,#fff);color:var(--fg,#1B2430);border:1px solid var(--brand2,#2E75B6);border-radius:10px;box-shadow:0 6px 22px rgba(0,0,0,.28);padding:10px 12px;font-size:13px;line-height:1.8}#qmPop p{margin:0 0 6px}#qmPop p:last-child{margin:0}html[data-theme="dark"] #qmPop{background:#1d2630;color:#E6ECF3;border-color:#6aa6dd}
 button.stat[data-dpk]{margin:0;color:var(--fg);background:var(--surface2,#EAF0F7);border:1px solid var(--line);transition:background .15s,border-color .15s}button.stat[data-dpk] b{color:var(--brand)}button.stat[data-dpk] span{color:var(--muted)}
 button.stat[data-dpk]:hover,button.stat[data-dpk]:focus-visible,button.stat[data-dpk]:active{background:var(--tint,#E4EEF8);border-color:var(--brand2,#2E75B6);color:var(--fg);filter:none}
 html[data-theme="dark"] button.stat[data-dpk]{background:var(--bg,#181f26);color:var(--fg)}html[data-theme="dark"] button.stat[data-dpk] b{color:var(--info,#9db8e6)}html[data-theme="dark"] button.stat[data-dpk] span{color:var(--muted)}html[data-theme="dark"] button.stat[data-dpk]:hover,html[data-theme="dark"] button.stat[data-dpk]:focus-visible,html[data-theme="dark"] button.stat[data-dpk]:active{background:#26323f;border-color:#6aa6dd}
@@ -729,7 +730,7 @@ html[dir="rtl"] .sbar .sb:first-child{clip-path:polygon(10px 0,100% 0,100% 100%,
 .sbar .sb b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sbar .sb small{display:block;font-size:11px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sbar .sb.done{background:var(--okBg,#dcfce7);color:var(--ok,#166534)}.sbar .sb.current{background:var(--warnBg,#fde68a);color:var(--warn,#78350f);font-weight:700}.sbar .sb.rejected{background:var(--critBg,#fee2e2);color:var(--crit,#991b1b)}.sbar .sb.skipped{opacity:.5}.sbar .sb.withdrawn{background:var(--soft,#e5e7eb);color:var(--fg,#374151)}
-html[data-theme="dark"] .sbar .sb{background:var(--bg,#1d2229);color:var(--fg,#cad2dc)}html[data-theme="dark"] .sbar .sb.done{background:var(--okBg,#133123);color:var(--ok,#bcf5e5)}html[data-theme="dark"] .sbar .sb.current{background:var(--warnBg,#4a3410);color:var(--warn,#fcd9a0)}html[data-theme="dark"] .sbar .sb.rejected{background:var(--critBg,#3a1414);color:var(--crit,#f2a3a3)}html[data-theme="dark"] .sbar .sb.withdrawn{background:var(--surface2,#2a2d31)}
+html[data-theme="dark"] .sbar .sb{background:#2b3745;color:#D5DDE8}html[data-theme="dark"] .sbar .sb.done{background:var(--okBg,#133123);color:var(--ok,#bcf5e5)}html[data-theme="dark"] .sbar .sb.current{background:var(--warnBg,#4a3410);color:var(--warn,#fcd9a0)}html[data-theme="dark"] .sbar .sb.rejected{background:var(--critBg,#3a1414);color:var(--crit,#f2a3a3)}html[data-theme="dark"] .sbar .sb.withdrawn{background:var(--surface2,#2a2d31)}
 .thbtn{margin-top:8px;font-size:13px;padding:5px 10px}
 #thModal{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:3000;display:flex;align-items:flex-start;justify-content:center;padding:4vh 10px;overflow:auto}
 #thModal.hidden{display:none}
@@ -1400,7 +1401,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       <div class="card hidden" data-ppane="f"><div id="perfBox"><p class="small">جاري التحميل... | Loading...</p></div></div>
       <div class="card hidden" data-ppane="e">
         <div class="fg" id="fgE"></div>
-        <p class="small bi" style="margin-top:14px"><span class="a">مستنداتك الأصلية (العقد، الشهادات...) محفوظة عند HR، اطلبها منهم لو احتجت نسخة.</span><span class="e">Your original documents (contract, certificates...) are kept by HR. Ask them if you need a copy.</span></p>
+        <p class="small bi" data-qm style="margin-top:14px"><span class="a">مستنداتك الأصلية (العقد، الشهادات...) محفوظة عند HR، اطلبها منهم لو احتجت نسخة.</span><span class="e">Your original documents (contract, certificates...) are kept by HR. Ask them if you need a copy.</span></p>
       </div>
       <div class="card hidden" data-ppane="x"><div id="expBox"><p class="small">جاري التحميل... | Loading...</p></div></div>
       <div class="card hidden" data-ppane="j"><div id="jdBox"><p class="small">جاري التحميل... | Loading...</p></div><div id="kmBox" style="margin-top:14px"></div></div>
@@ -1422,7 +1423,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
           <div class="stat"><b id="lvPend">0</b><span class="bi"><span class="a">أيام معلقة</span><span class="e">Pending days</span></span></div>
           <div class="stat"><b id="lvPm" dir="ltr">0 / 4</b><span class="bi"><span class="a" id="lvPmA">ساعات الأذن هذا الشهر</span><span class="e" id="lvPmE">Permission hours this month</span></span></div>
         </div>
-        <p class="small" style="margin-top:6px"><span class="bi"><span class="a">العارضة بتتخصم من الرصيد السنوي: يومين بالكتير في المرة و7 أيام في السنة.</span><span class="e">Casual leave comes out of the annual balance: at most 2 days at a time and 7 days a year.</span></span></p>
+        <p class="small" data-qm style="margin-top:6px"><span class="bi"><span class="a">العارضة بتتخصم من الرصيد السنوي: يومين بالكتير في المرة و7 أيام في السنة.</span><span class="e">Casual leave comes out of the annual balance: at most 2 days at a time and 7 days a year.</span></span></p>
         <p class="small hidden" id="lvAsOf" style="margin-top:4px"></p>
 
         </div>
@@ -1545,7 +1546,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
             </div>
             <label><span class="bi"><span class="a">نطاق الموافقات</span><span class="e">Approvals covered</span></span></label>
             <div class="deleg-types" id="dlLvTypes"></div>
-            <p class="small"><span class="bi"><span class="a">التفويض بيشتغل لما الإجازة تتوافق عليها نهائياً.</span><span class="e">The delegation starts once the leave is finally approved.</span></span></p>
+            <p class="small" data-qm><span class="bi"><span class="a">التفويض بيشتغل لما الإجازة تتوافق عليها نهائياً.</span><span class="e">The delegation starts once the leave is finally approved.</span></span></p>
           </div>
         </div>
         <button class="btn-block" id="submitBtn"><span class="bi"><span class="a">إرسال الطلب</span><span class="e">Submit request</span></span></button>
@@ -1566,7 +1567,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     <div data-pane="staff" class="hidden">
       <div class="card">
         <h2><span class="bi line"><span class="a">فريقي</span><span class="e">My team</span></span></h2>
-        <p class="small">اضغط على اسم الموظف لعرض بياناته (بدون الراتب، للاطلاع فقط). | Tap a name to view their data (no salary, read-only).</p>
+        <p class="small" data-qm>اضغط على اسم الموظف لعرض بياناته (بدون الراتب، للاطلاع فقط). | Tap a name to view their data (no salary, read-only).</p>
         <input type="search" id="staffQ" class="hidden" placeholder="بحث بالكود أو الاسم | Search by code or name" autocomplete="off" style="margin:6px 0 10px">
         <div id="staffList"><p class="small">جاري التحميل... | Loading...</p></div>
       </div>
@@ -1628,7 +1629,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
         </div></div></div>
 <div data-pane="links" class="hidden">
       <div class="card"><h2><span class="bi line"><span class="a">روابط مفيدة</span><span class="e">Useful links</span></span></h2>
-        <p class="small bi"><span class="a">روابط رسمية لجهات مرتبطة بالعمل في مصر. بتفتح في تبويب جديد. لو رابط اتغير أو مش شغال بلّغ HR.</span><span class="e">Official links for work-related bodies in Egypt. They open in a new tab. If a link has changed or does not work, tell HR.</span></p></div>
+        <p class="small bi" data-qm><span class="a">روابط رسمية لجهات مرتبطة بالعمل في مصر. بتفتح في تبويب جديد. لو رابط اتغير أو مش شغال بلّغ HR.</span><span class="e">Official links for work-related bodies in Egypt. They open in a new tab. If a link has changed or does not work, tell HR.</span></p></div>
       <div class="card lkx" style="--lkc:#2563EB"><h3 class="lkh"><span class="bi line"><span class="a">وزارة العمل</span><span class="e">Ministry of Manpower</span></span></h3><div class="lkl">
         <a class="lk" href="https://manpower.gov.eg/" target="_blank" rel="noopener noreferrer"><span class="lkt"><span class="bi"><span class="a">بوابة وزارة العمل</span><span class="e">Ministry of Manpower portal</span></span></span><span class="lkd bi"><span class="a">الموقع الرسمي للوزارة: الخدمات الرقمية وتسجيل العمالة والتراخيص.</span><span class="e">Official site: digital services, labour registration and licences.</span></span><span class="lkh2" dir="ltr">manpower.gov.eg ↗</span></a>
         <a class="lk" href="https://digital.gov.eg/" target="_blank" rel="noopener noreferrer"><span class="lkt"><span class="bi"><span class="a">خدمات العمل على مصر الرقمية</span><span class="e">Labour services on Digital Egypt</span></span></span><span class="lkd bi"><span class="a">خدمات الوزارة المتاحة إلكترونياً من خلال المنصة الحكومية الموحدة.</span><span class="e">Ministry services available online through the unified government platform.</span></span><span class="lkh2" dir="ltr">digital.gov.eg ↗</span></a>
@@ -1661,7 +1662,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     </div>
 <div data-pane="phones" class="hidden">
       <div class="card"><h2><span class="bi line"><span class="a">أرقام هامة</span><span class="e">Important numbers</span></span></h2>
-        <p class="small bi"><span class="a">اضغط على الرقم للاتصال مباشرة من الموبايل. لو رقم مش شغال بلّغ HR.</span><span class="e">Tap a number to call directly from your phone. If a number does not work, tell HR.</span></p></div>
+        <p class="small bi" data-qm><span class="a">اضغط على الرقم للاتصال مباشرة من الموبايل. لو رقم مش شغال بلّغ HR.</span><span class="e">Tap a number to call directly from your phone. If a number does not work, tell HR.</span></p></div>
       <div class="card lkx" style="--lkc:#DC2626"><h3 class="lkh"><span class="bi line"><span class="a">الطوارئ</span><span class="e">Emergency</span></span></h3><div class="lkl">
         <a class="lk phn" href="tel:123"><span class="phnum" dir="ltr">123</span><span class="phtx"><span class="lkt"><span class="bi"><span class="a">الإسعاف</span><span class="e">Ambulance</span></span></span><span class="lkd bi"><span class="a">حالات المرض المفاجئ والإصابات والحوادث (مجاني)</span><span class="e">Sudden illness, injuries and accidents (free)</span></span></span></a>
         <a class="lk phn" href="tel:122"><span class="phnum" dir="ltr">122</span><span class="phtx"><span class="lkt"><span class="bi"><span class="a">شرطة النجدة</span><span class="e">Police</span></span></span><span class="lkd bi"><span class="a">الإبلاغ عن جريمة أو خطر يحتاج تدخل الشرطة</span><span class="e">Report a crime or danger needing police</span></span></span></a>
@@ -1720,7 +1721,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     <div data-pane="mgr" class="hidden">
       <div class="card">
         <h2><span class="bi line"><span class="a">طلب جديد من الإدارة</span><span class="e">New management request</span></span></h2>
-        <p class="small">الطلب بيمشي على مسار الموافقات اللي HR محدده لنوعه. | The request follows the approval path HR set for its type.</p>
+        <p class="small" data-qm>الطلب بيمشي على مسار الموافقات اللي HR محدده لنوعه. | The request follows the approval path HR set for its type.</p>
         <div id="mEditBar" class="editbar hidden"><span class="bi"><span class="a">بتعدّل طلب موجود، ونوعه ثابت</span><span class="e">You are editing an existing request; its type stays the same</span></span><button type="button" class="sec" id="mEditCancel"><span class="bi"><span class="a">إلغاء التعديل</span><span class="e">Cancel edit</span></span></button></div>
         <label for="mKind"><span class="bi"><span class="a">نوع الطلب</span><span class="e">Request type</span></span></label>
         <select id="mKind">
@@ -1788,7 +1789,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       <div class="card" id="mgrReqCard">
         <div id="mgrReqDet">
           <h2><span class="bi line"><span class="a">طلباتي للإدارة</span><span class="e">My management requests</span></span> <span class="badge b-new" id="mgrReqCnt"></span></h2>
-          <p class="small">كل طلباتك الإدارية وطلبات جداول العمل بحالتها وتفاصيلها. | All your management and work-schedule requests with their status and details.</p>
+          <p class="small" data-qm>كل طلباتك الإدارية وطلبات جداول العمل بحالتها وتفاصيلها. | All your management and work-schedule requests with their status and details.</p>
           <div id="mgrReqMsg"></div>
           <div id="mgrReqList"><p class="small">جاري التحميل... | Loading...</p></div>
         </div>
@@ -1847,7 +1848,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     <div data-pane="hr" class="hidden">
       <div class="card">
         <h2><span class="bi line"><span class="a">موافقات HR</span><span class="e">HR approvals</span></span></h2>
-        <p class="small bi"><span class="a">الطلبات اللي وافق عليها المدير وبتنتظر القرار النهائي. بتشوف بس اللي ليك صلاحية عليه.</span><span class="e">Requests the manager has approved that wait for the final decision. You only see what you are permitted to decide.</span></p>
+        <p class="small bi" data-qm><span class="a">الطلبات اللي وافق عليها المدير وبتنتظر القرار النهائي. بتشوف بس اللي ليك صلاحية عليه.</span><span class="e">Requests the manager has approved that wait for the final decision. You only see what you are permitted to decide.</span></p>
         <div class="hrflt">
           <input type="search" id="hrQ" autocomplete="off" placeholder="">
           <div class="row2"><select id="hrSt"></select><select id="hrTy"></select></div>
@@ -1862,7 +1863,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       </div>
       <div class="card hidden" id="impCard">
         <h2><span class="bi line"><span class="a">الدخول كـ موظف</span><span class="e">Enter as an employee</span></span> <span class="rolebadge roleTag"></span></h2>
-        <p class="small bi"><span class="a">افتح حساب أي موظف في تبويب جديد من غير الـ PIN بتاعه، عشان تشوف اللي بيشوفه أو تعمل طلب نيابة عنه. للأدمن بس. الجلسة ساعة واحدة، ومينفعش تغيّر الـ PIN أو الأجهزة، وكل اللي تعمله بيتسجل باسمك.</span><span class="e">Open any employee's account in a new tab without their PIN, to see what they see or act for them. Admin only. One hour session, no PIN or device changes, and everything you do is logged under your name.</span></p>
+        <p class="small bi" data-qm><span class="a">افتح حساب أي موظف في تبويب جديد من غير الـ PIN بتاعه، عشان تشوف اللي بيشوفه أو تعمل طلب نيابة عنه. للأدمن بس. الجلسة ساعة واحدة، ومينفعش تغيّر الـ PIN أو الأجهزة، وكل اللي تعمله بيتسجل باسمك.</span><span class="e">Open any employee's account in a new tab without their PIN, to see what they see or act for them. Admin only. One hour session, no PIN or device changes, and everything you do is logged under your name.</span></p>
         <label for="impEmp"><span class="bi"><span class="a">الموظف (اكتب الكود أو الاسم)</span><span class="e">Employee (type the code or name)</span></span></label>
         <input id="impEmp" list="apprPeople" autocomplete="off"/>
         <div id="impMsg" style="margin-top:8px"></div>
@@ -1874,7 +1875,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     <div data-pane="perm" class="hidden">
       <div class="card" id="apprCard">
         <h2><span class="bi line"><span class="a">صلاحيات الموافقات</span><span class="e">Approval permissions</span></span> <span class="rolebadge roleTag"></span></h2>
-        <p class="small bi"><span class="a">اختار مين يوافق على طلبات HR، وعلى أنهي أنواع وإدارات. للأدمن بس.</span><span class="e">Choose who may give HR's decision, for which request types and departments. Admin only.</span></p>
+        <p class="small bi" data-qm><span class="a">اختار مين يوافق على طلبات HR، وعلى أنهي أنواع وإدارات. للأدمن بس.</span><span class="e">Choose who may give HR's decision, for which request types and departments. Admin only.</span></p>
         <div id="apprMsg"></div>
         <div id="apprList"></div>
         <h3 style="margin:14px 0 6px" id="apprFormTitle"></h3>
@@ -1897,7 +1898,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     <div data-pane="usr" class="hidden">
       <div class="card" id="usrCard">
         <h2><span class="bi line"><span class="a">المستخدمون والصلاحيات</span><span class="e">Users &amp; permissions</span></span> <span class="rolebadge roleTag"></span></h2>
-        <p class="small bi"><span class="a">مستخدمو برنامج HR: إضافة، وقالب الصلاحيات، والإيقاف، والكود المؤقت. للسوبر أدمن بس، وكل تغيير بيطلب الـ PIN بتاعك.</span><span class="e">HR program users: add, permission template, disable and temporary code. Super admin only; every change asks for your PIN.</span></p>
+        <p class="small bi" data-qm><span class="a">مستخدمو برنامج HR: إضافة، وقالب الصلاحيات، والإيقاف، والكود المؤقت. للسوبر أدمن بس، وكل تغيير بيطلب الـ PIN بتاعك.</span><span class="e">HR program users: add, permission template, disable and temporary code. Super admin only; every change asks for your PIN.</span></p>
         <div id="usrMsg"></div>
         <div id="usrBox"></div>
       </div>
@@ -1907,7 +1908,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     <div data-pane="dept" class="hidden">
       <div class="card" id="deptCard">
         <h2><span class="bi line"><span class="a">مؤشرات الإدارة</span><span class="e">Department indicators</span></span></h2>
-        <p class="small bi"><span class="a">أرقام الحضور والتوظيف ومعدل الدوران لإدارتك، مأخوذة من صفحات برنامج HR نفسها. بتتحدّث لما HR ينشر الأرقام.</span><span class="e">Attendance, hiring and turnover figures for your department, taken from the HR program pages. They refresh when HR publishes them.</span></p>
+        <p class="small bi" data-qm><span class="a">أرقام الحضور والتوظيف ومعدل الدوران لإدارتك، مأخوذة من صفحات برنامج HR نفسها. بتتحدّث لما HR ينشر الأرقام.</span><span class="e">Attendance, hiring and turnover figures for your department, taken from the HR program pages. They refresh when HR publishes them.</span></p>
         <div id="deptMsg"></div>
         <div id="deptBox"></div>
       </div>
@@ -1919,7 +1920,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
         <h2><span class="bi line"><span class="a">مستنداتي</span><span class="e">My documents</span></span></h2>
         <div id="docsMsg"></div>
         <div id="docsWrap"><p class="small">جاري التحميل... | Loading...</p></div>
-        <p class="small bi" style="margin-top:10px"><span class="a">المستندات دي من ملفك عند HR. لو في مستند ناقص أو غلط، كلم HR. أنت بس اللي بتشوف مستنداتك.</span><span class="e">These come from your file at HR. If a document is missing or wrong, contact HR. Only you can see your documents.</span></p>
+        <p class="small bi" data-qm style="margin-top:10px"><span class="a">المستندات دي من ملفك عند HR. لو في مستند ناقص أو غلط، كلم HR. أنت بس اللي بتشوف مستنداتك.</span><span class="e">These come from your file at HR. If a document is missing or wrong, contact HR. Only you can see your documents.</span></p>
       </div>
     </div>
     <div data-pane="cal" class="hidden">
@@ -1941,7 +1942,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       <div class="card">
         <h2><span class="bi line"><span class="a">قسيمة الراتب</span><span class="e">Payslip</span></span></h2>
         <div id="salaryWrap"><p class="small">جاري التحميل... | Loading...</p></div>
-        <p class="small bi" style="margin-top:10px"><span class="a">بيظهر الشهر لما HR يرفعه. أنت بس اللي بتشوف مرتبك.</span><span class="e">A month appears once HR uploads it. Only you can see your salary.</span></p>
+        <p class="small bi" data-qm style="margin-top:10px"><span class="a">بيظهر الشهر لما HR يرفعه. أنت بس اللي بتشوف مرتبك.</span><span class="e">A month appears once HR uploads it. Only you can see your salary.</span></p>
       </div>
     </div>
     <p class="small center" id="verLine"></p>
@@ -1988,6 +1989,48 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     return i < 0 ? t : (LANG === 'en' ? t.slice(i + 3) : t.slice(0, i));
   }
   function biText(t) { return esc(pickBi(t)); }
+  /* explanation text sits behind a small ? next to the title of its card (mark the paragraph with data-qm) */
+  var QM = { n: 0, src: {} };
+  function qmHeading(el) {
+    for (var p = el; p && p !== document.body; p = p.parentElement) {
+      for (var s = p.previousElementSibling; s; s = s.previousElementSibling) if (/^H[2-4]$/.test(s.tagName)) return s;
+      if (p.classList && p.classList.contains('card')) break;
+    }
+    var c = el.closest('.card'); return c ? c.querySelector('h2,h3') : null;
+  }
+  function qmRun(root) {
+    if (!root || !root.querySelectorAll) return;
+    var list = root.matches && root.matches('[data-qm]') ? [root] : [].slice.call(root.querySelectorAll('[data-qm]'));
+    list.forEach(function (el) {
+      var h = qmHeading(el); if (!h) { el.removeAttribute('data-qm'); return; }
+      var html = el.innerHTML; if (!String(el.textContent || '').trim()) { el.removeAttribute('data-qm'); return; }
+      var b = h.querySelector(':scope > .qm');
+      if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'qm'; b.textContent = '?'; b.setAttribute('aria-label', L('شرح', 'Help')); b.title = L('شرح', 'Help'); b.setAttribute('data-qid', 'q' + (++QM.n)); QM.src[b.getAttribute('data-qid')] = []; h.appendChild(b); }
+      var arr = QM.src[b.getAttribute('data-qid')]; if (arr.indexOf(html) < 0) arr.push(html);
+      el.remove();
+    });
+  }
+  function qmClose() { var o = document.getElementById('qmPop'); if (o) { var k = document.querySelector('.qm.on'); if (k) k.classList.remove('on'); o.remove(); } }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('.qm'), open = document.getElementById('qmPop');
+    if (!b) { if (open && !open.contains(ev.target)) qmClose(); return; }
+    ev.preventDefault(); ev.stopPropagation();
+    var same = open && open.getAttribute('data-for') === b.getAttribute('data-qid'); qmClose(); if (same) return;
+    var src = QM.src[b.getAttribute('data-qid')]; if (!src || !src.length) return;
+    var pop = document.createElement('div'); pop.id = 'qmPop'; pop.setAttribute('data-for', b.getAttribute('data-qid'));
+    pop.innerHTML = src.map(function (x) { return '<p>' + x + '</p>'; }).join('');
+    var tw = document.createTreeWalker(pop, NodeFilter.SHOW_TEXT, null), t, tl = []; while ((t = tw.nextNode())) tl.push(t);
+    tl.forEach(function (n) { if (n.nodeValue.indexOf(' | ') >= 0 && !n.parentElement.closest('.bi')) n.nodeValue = pickBi(n.nodeValue); });
+    document.body.appendChild(pop); b.classList.add('on');
+    var r = b.getBoundingClientRect(), w = Math.min(340, window.innerWidth - 16); pop.style.width = w + 'px';
+    var left = (document.documentElement.dir === 'rtl' ? r.right - w : r.left) + window.scrollX; left = Math.max(8 + window.scrollX, Math.min(left, window.scrollX + window.innerWidth - w - 8));
+    pop.style.left = left + 'px'; pop.style.top = (r.bottom + window.scrollY + 8) + 'px';
+  }, true);
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') qmClose(); });
+  (function () {
+    var go = function () { qmRun(document.body); try { new MutationObserver(function (rs) { rs.forEach(function (r) { r.addedNodes.forEach(function (n) { if (n.nodeType === 1) qmRun(n); }); }); }).observe(document.body, { childList: true, subtree: true }); } catch (e) { /* ignore */ } };
+    if (document.body) setTimeout(go, 0); else document.addEventListener('DOMContentLoaded', go);
+  })();
   /* a value that exists in both languages: the active one, or the other when it is missing */
   /* the plant name: Corporate shows as الإدارات المركزية in Arabic, CP-01 / CP-02 stay as they are */
   function plantLbl(v) { var t = String(v == null ? '' : v).trim(), u = t.toUpperCase(); return (u === 'CORPORATE' || u === 'CENTRAL') ? L('الإدارات المركزية', 'Corporate') : t; }

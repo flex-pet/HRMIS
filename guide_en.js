@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c20",
+ "version": "Flex-HRMIS_251226c22",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,19 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c22": {
+   "title": "Waiting approval step in dark mode",
+   "items": [
+    "Steps that have not had their turn yet in the request approval bar (such as HR) now show on a lighter background in dark mode instead of matching the card colour."
+   ]
+  },
+  "Flex-HRMIS_251226c21": {
+   "title": "Explanations behind a ? mark",
+   "items": [
+    "In the portal: page explanations (Department indicators, My team, approvals, documents, payslip and others) now sit behind a ? next to the title instead of taking up screen space.",
+    "In the HR app: more explanations (Recycle bin, Daily alert, attendance reports, Settings and others) moved behind a ? as well."
+   ]
+  },
   "Flex-HRMIS_251226c20": {
    "title": "Home menu item colours",
    "items": [
