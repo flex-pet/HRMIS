@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226b94",
+ "version": "Flex-HRMIS_251226b96",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,18 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226b96": {
+   "title": "Employee list in delegation",
+   "items": [
+    "The Delegate to box now opens the portal's own employee list (black with a light-blue border) instead of the browser's built-in list, which did not show on some phones. Type a code or name to filter, then tap the employee to choose."
+   ]
+  },
+  "Flex-HRMIS_251226b95": {
+   "title": "Access closes automatically after the last working day",
+   "items": [
+    "Once an employee has a last working day (service end date), their sign-in to the portal and the page closes by itself from the next day; open sessions and saved devices stop working, and they drop out of the active lists."
+   ]
+  },
   "Flex-HRMIS_251226b94": {
    "title": "Smaller photo buttons on desktop",
    "items": [

@@ -999,6 +999,7 @@ html[data-theme="dark"] .day-ck{background:transparent}html[data-theme="dark"] .
 .pd-foldbar{display:flex;justify-content:flex-end;margin:-2px 0 8px}
 .pd-foldall{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink);font:inherit;font-size:13px;font-weight:700;padding:5px 12px 5px 10px;border-radius:999px;cursor:pointer;width:auto}
 .pd-foldall:hover{border-color:var(--teal);color:var(--teal)}
+.dlwrap{position:relative}.dlsug{position:absolute;inset-inline:0;top:100%;margin-top:4px;z-index:40;max-height:240px;overflow-y:auto;background:#000;color:#fff;border:1px solid #7DD3FC;border-radius:10px}.dlsug.hidden{display:none}.dlsug .dlopt{display:block;width:100%;text-align:start;background:transparent!important;color:#fff!important;border:0;border-bottom:1px solid #7DD3FC;border-radius:0;padding:10px 12px;font:inherit;font-size:14px;box-shadow:none}.dlsug .dlopt:last-child{border-bottom:0}.dlsug .dlopt:hover,.dlsug .dlopt:active{background:#12263f!important}.dlsug .dlnone{padding:10px 12px;color:#cbd5e1;font-size:13px}
 .pd-foldall:hover:not(:disabled),.pd-foldall:active:not(:disabled),.pd-foldall:focus,.pd-foldall:focus-visible{background:var(--surface2,#eef2f7);color:var(--ink);border-color:var(--teal);filter:none;outline:none;box-shadow:none}
 html[data-theme="dark"] .pd-foldall:hover:not(:disabled),html[data-theme="dark"] .pd-foldall:active:not(:disabled),html[data-theme="dark"] .pd-foldall:focus,html[data-theme="dark"] .pd-foldall:focus-visible{background:#2a3444;color:#fff;border-color:#38BDF8}.pd-foldall .pd-pm{flex:0 0 18px;width:18px;height:18px;margin:0}.pd-foldall .pd-pm.pfa-open::after{transform:rotate(0)}
 #pdNavPunch{display:none!important}
@@ -1798,7 +1799,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
         <div id="delegForm" class="hidden">
           <h3 style="margin:12px 0 4px;font-size:15px"><span class="bi"><span class="a">تفويض جديد</span><span class="e">New delegation</span></span></h3>
           <label for="dlTo"><span class="bi"><span class="a">فوّض (اكتب الكود أو الاسم)</span><span class="e">Delegate to (type the code or name)</span></span></label>
-          <input type="text" id="dlTo" list="dlPeople" autocomplete="off"><datalist id="dlPeople"></datalist>
+          <div class="dlwrap"><input type="text" id="dlTo" autocomplete="off"><div id="dlSug" class="dlsug hidden"></div></div>
           <label><span class="bi"><span class="a">يعتمد بالنيابة عنك في</span><span class="e">Approves on your behalf for</span></span></label>
           <div class="deleg-types" id="dlTypes"></div>
           <div class="row2">
@@ -6925,7 +6926,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     }).join('') : '<p class="small" style="margin:6px 0">' + esc(L('مفيش تفويضات منك.', 'You have no delegations.')) + '</p>') : '';
     $('delegForm').classList.toggle('hidden', !j.canDelegate);
     if (j.canDelegate) {
-      $('dlPeople').innerHTML = j.people.map(function (p) { return '<option value="' + esc(dlPersonLabel(p)) + '"></option>'; }).join('');
+      dlSugShow(false);
       if (!$('dlTypes').children.length || $('dlTypes').getAttribute('data-lang') !== LANG) {
         $('dlTypes').setAttribute('data-lang', LANG);
         $('dlTypes').innerHTML = j.types.map(function (t) { return '<label><input type="checkbox" value="' + esc(t) + '"' + (/^(Leave|Permission|Mission|MissingPunch)$/.test(t) ? ' checked' : '') + '> ' + esc(apprTypeName(t)) + '</label>'; }).join('');
@@ -6935,6 +6936,26 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       dgArm($('delegForm'), $('dlSave'));
     }
   }
+  /* own suggestion list (the browser's built-in list does not show on some phones / installed apps) */
+  function dlSugShow(open) {
+    var box = $('dlSug'), inp = $('dlTo'); if (!box || !inp) return;
+    if (!open) { box.classList.add('hidden'); return; }
+    var j = state.deleg || { people: [] }, q = inp.value.trim().toLowerCase();
+    var list = (j.people || []).filter(function (x) { return !q || dlPersonLabel(x).toLowerCase().indexOf(q) >= 0; }).slice(0, 60);
+    box.innerHTML = list.length ? list.map(function (x) { return '<button type="button" class="dlopt" data-dlpick="' + esc(x.EmpCode) + '">' + esc(dlPersonLabel(x)) + '</button>'; }).join('')
+      : '<div class="dlnone">' + esc(L((j.people || []).length ? 'مفيش نتيجة مطابقة' : 'مفيش موظفين متاحين للتفويض', (j.people || []).length ? 'No match' : 'No employees available to delegate to')) + '</div>';
+    box.classList.remove('hidden');
+  }
+  $('dlTo').addEventListener('focus', function () { dlSugShow(true); });
+  $('dlTo').addEventListener('input', function () { dlSugShow(true); });
+  $('dlSug').addEventListener('mousedown', function (e) { e.preventDefault(); });
+  $('dlSug').addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-dlpick]'); if (!b) return;
+    var j = state.deleg || { people: [] }, c = b.getAttribute('data-dlpick'), p = j.people.filter(function (x) { return x.EmpCode === c; })[0];
+    if (p) { $('dlTo').value = dlPersonLabel(p); $('dlTo').dispatchEvent(new Event('change', { bubbles: true })); }
+    dlSugShow(false);
+  });
+  document.addEventListener('click', function (e) { if (!e.target.closest || !e.target.closest('.dlwrap')) dlSugShow(false); });
   $('dlSave').addEventListener('click', function () {
     var j = state.deleg || { people: [] }, v = $('dlTo').value.trim();
     var p = j.people.filter(function (x) { return dlPersonLabel(x) === v || x.EmpCode === v; })[0];
