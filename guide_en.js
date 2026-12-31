@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226b89",
+ "version": "Flex-HRMIS_251226b90",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226b90": {
+   "title": "Desktop view with the phone layout",
+   "items": [
+    "On a computer the page now keeps the phone layout (cards stacked) across the full page width."
+   ]
+  },
   "Flex-HRMIS_251226b89": {
    "title": "Portal uses the full screen width on a computer",
    "items": [
