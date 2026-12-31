@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226b85",
+ "version": "Flex-HRMIS_251226b86",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,15 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226b86": {
+   "title": "Security hardening after the review",
+   "items": [
+    "Entering as an employee is no longer possible for super admin accounts, and a regular admin cannot enter as another admin. Settings, approvals and backup actions are blocked during an enter-as session.",
+    "Account lock after wrong tries now uses the same limit (20 tries) even when the request has no device id, so nobody can lock a colleague with 5 tries.",
+    "A Forgot-PIN approval is now valid for 2 hours instead of 24.",
+    "Temporary codes are generated with stronger randomness, and internal server error text is hidden from users."
+   ]
+  },
   "Flex-HRMIS_251226b85": {
    "title": "Search in employee lists from 5 employees",
    "items": [
