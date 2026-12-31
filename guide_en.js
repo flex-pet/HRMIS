@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226b86",
+ "version": "Flex-HRMIS_251226b87",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226b87": {
+   "title": "Calendar open button",
+   "items": [
+    "The calendar open/close button on the home screen now has the same size, look and position as the other cards."
+   ]
+  },
   "Flex-HRMIS_251226b86": {
    "title": "Security hardening after the review",
    "items": [

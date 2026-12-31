@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226b86",
+ "version": "Flex-HRMIS_251226b87",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226b86",
-  "page": "Flex-HRMIS_251226b86",
-  "portal": "Flex-HRMIS_251226b86"
+  "code": "Flex-HRMIS_251226b87",
+  "page": "Flex-HRMIS_251226b87",
+  "portal": "Flex-HRMIS_251226b87"
  },
  "guides": [
   {
@@ -3542,6 +3542,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226b87",
+   "date": "2026-12-31",
+   "title": "زرار فتح التقويم",
+   "items": [
+    "زرار فتح وقفل التقويم في الرئيسية بقى بنفس حجم وشكل ومكان باقي الكروت."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226b86",
    "date": "2026-12-31",
