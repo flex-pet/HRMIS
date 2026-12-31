@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226c13",
+ "version": "Flex-HRMIS_251226c14",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226c13",
-  "page": "Flex-HRMIS_251226c13",
-  "portal": "Flex-HRMIS_251226c13"
+  "code": "Flex-HRMIS_251226c14",
+  "page": "Flex-HRMIS_251226c14",
+  "portal": "Flex-HRMIS_251226c14"
  },
  "guides": [
   {
@@ -3542,6 +3542,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226c14",
+   "date": "2026-12-31",
+   "title": "ترتيب أزرار الحالة",
+   "items": [
+    "في «محرك حساب الرواتب» بقى زرار الحالة والتحديث على صف العنوان، والفلاتر والأزرار تحتهم. وفي «الأداء» التبويبات اتلمّت جنب بعض وزرار الحالة في آخر نفس الصف."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226c13",
    "date": "2026-12-31",

@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c13",
+ "version": "Flex-HRMIS_251226c14",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c14": {
+   "title": "Status button layout",
+   "items": [
+    "On Payroll Calculation Engine the status and refresh buttons sit on the title row with the filters below. On Performance the tabs are packed together and the status button is at the end of the same row."
+   ]
+  },
   "Flex-HRMIS_251226c13": {
    "title": "Performance & training",
    "items": [
