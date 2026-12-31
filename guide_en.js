@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c5",
+ "version": "Flex-HRMIS_251226c11",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,42 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c11": {
+   "title": "El-Sayed with a hyphen",
+   "items": [
+    "English name tidying now joins El/Al to the next word with a hyphen, so El Sayed and Al Sayed become El-Sayed. This applies in the names review and on save."
+   ]
+  },
+  "Flex-HRMIS_251226c10": {
+   "title": "Calendar button in dark mode",
+   "items": [
+    "The + button on the Calendar card now matches the other buttons in dark mode."
+   ]
+  },
+  "Flex-HRMIS_251226c9": {
+   "title": "Role badge",
+   "items": [
+    "The role badge (Super admin / Admin) now always shows in the Enter as an employee window and on the Users & permissions page."
+   ]
+  },
+  "Flex-HRMIS_251226c8": {
+   "title": "Users & permissions from the account icon",
+   "items": [
+    "Users & permissions moved to the account icon menu in the top bar (super admin only) and left the Management & approvals menu."
+   ]
+  },
+  "Flex-HRMIS_251226c7": {
+   "title": "Enter as an employee from the account icon",
+   "items": [
+    "Enter as an employee moved from the HR approvals page to the account icon menu in the top bar and opens in a window. Admins only."
+   ]
+  },
+  "Flex-HRMIS_251226c6": {
+   "title": "Delegation icon",
+   "items": [
+    "The Delegation icon is now a person with a hand-over arrow instead of the My team icon."
+   ]
+  },
   "Flex-HRMIS_251226c5": {
    "title": "Delegation is its own page",
    "items": [

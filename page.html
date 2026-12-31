@@ -2948,7 +2948,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_251226c5';
+var HRA_CODE_EXPECTED='Flex-HRMIS_251226c11';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)(\d*)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]+('000'+(m[5]||'0')).slice(-3):''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -11930,7 +11930,7 @@ function ntArClean(t){
   s=s.replace(/[^\u0621-\u064A0-9\s]/g,'').replace(/\s+/g,' ');
   s=s.replace(/(^|\s)عبد\s+(?=\S)/g,'$1عبد');
   return s}
-/* English names: Title Case, one space, common names in one spelling, Abd/Abdel/Abdul glued to the next word (Abdullah stays), El/Al written as El */
+/* English names: Title Case, one space, common names in one spelling, Abd/Abdel/Abdul glued to the next word (Abdullah stays), El/Al written as El and joined to the next word with a hyphen (El-Sayed) */
 var NT_EN_STD={mohammed:'Mohamed',muhammad:'Mohamed',mohamad:'Mohamed',muhammed:'Mohamed',mohamed:'Mohamed',mohammad:'Mohamed',muhamed:'Mohamed',ahmad:'Ahmed',ahmed:'Ahmed',mahmod:'Mahmoud',mahmoud:'Mahmoud',mustafa:'Mostafa',moustafa:'Mostafa',mostafa:'Mostafa',ebrahim:'Ibrahim',ibrahem:'Ibrahim',ebrahem:'Ibrahim',ibrahim:'Ibrahim',esmail:'Ismail',ismael:'Ismail',esmael:'Ismail',ismail:'Ismail',hussien:'Hussein',hussain:'Hussein',hosein:'Hussein',hossein:'Hussein',husain:'Hussein',hosen:'Hussein',hussein:'Hussein',yousef:'Youssef',youssef:'Youssef',yusuf:'Youssef',yosef:'Youssef',yousif:'Youssef',saied:'Saeed',said:'Saeed',saeid:'Saeed',saaid:'Saeed',saeed:'Saeed',hasan:'Hassan',hassan:'Hassan'};
 var NT_ABDULLAH={abdullah:1,abdalla:1,abdulla:1,abdallah:1,abdalah:1,abdellah:1,abdelah:1,abdelleh:1,abdalah:1};
 function ntCap(w){return w.toLowerCase().replace(/(^|[-'’])([a-z])/g,function(m,a,b){return a+b.toUpperCase()})}
@@ -11958,7 +11958,7 @@ function ntEnClean(t){
     if(NT_ABDULLAH[l]){out.push('Abdullah');i++;continue}
     if(l==='el'||l==='al'){out.push('El');i++;continue}
     out.push(NT_EN_STD[l]||ntCap(w));i++}
-  return out.join(' ').replace(/Abdel([a-z])/g,function(m,c){return 'Abdel'+c}).trim()}
+  return out.join(' ').replace(/Abdel([a-z])/g,function(m,c){return 'Abdel'+c}).replace(/(^| )El (?=\S)/g,'$1El-').trim()}
 function ntNormAr(t){return String(t||'').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').trim()}
 
 /* ---- review of the Arabic names of all employees: shows every change first, then writes the ones that are ticked ---- */
@@ -11975,7 +11975,7 @@ function ntReviewHtml(){
   var it=NTR.items,n=it.filter(function(x){return NTR.sel[x.code]!==false}).length;
   var h='<div class="card" id="ntReviewBox" style="margin:10px 0;border:1px solid var(--line)"><h3 style="margin:0 0 6px">'+L('مراجعة الأسماء (عربي وإنجليزي)','Names review (Arabic and English)')+'</h3>';
   if(!it.length)return h+'<p class="sub">'+L('كل الأسماء سليمة، مفيش حاجة تتغير.','All names are already clean. Nothing to change.')+'</p><button class="mini" data-act="nt-review-close">'+L('إغلاق','Close')+'</button></div>';
-  h+='<p class="sub">'+L('عربي: أ إ آ تبقى ا، ى تبقى ي، حذف التشكيل والتطويل، لصق «عبد» بالكلمة اللي بعدها، مسافة واحدة، أرقام عادية، حذف الحروف الغريبة (الهمزة على و وي والتاء المربوطة بتفضل). إنجليزي: حرف كبير أول كل كلمة، مسافة واحدة، توحيد كتابة الأسماء الشائعة (Mohamed، Ahmed، Mahmoud…)، Abdel ملصوقة بالكلمة اللي بعدها (Abdullah زي ما هي)، وEl/Al تبقى El.','Arabic: أ إ آ become ا, ى becomes ي, diacritics and tatweel removed, Abd glued to the next word, single spaces, plain digits, foreign characters removed (hamza on و and ي and ة stay). English: Title Case, single spaces, one spelling for common names (Mohamed, Ahmed, Mahmoud…), Abdel glued to the next word (Abdullah stays), El/Al written as El.')+'</p>';
+  h+='<p class="sub">'+L('عربي: أ إ آ تبقى ا، ى تبقى ي، حذف التشكيل والتطويل، لصق «عبد» بالكلمة اللي بعدها، مسافة واحدة، أرقام عادية، حذف الحروف الغريبة (الهمزة على و وي والتاء المربوطة بتفضل). إنجليزي: حرف كبير أول كل كلمة، مسافة واحدة، توحيد كتابة الأسماء الشائعة (Mohamed، Ahmed، Mahmoud…)، Abdel ملصوقة بالكلمة اللي بعدها (Abdullah زي ما هي)، وEl/Al تبقى El وتتوصل بالكلمة اللي بعدها بشرطة (El-Sayed).','Arabic: أ إ آ become ا, ى becomes ي, diacritics and tatweel removed, Abd glued to the next word, single spaces, plain digits, foreign characters removed (hamza on و and ي and ة stay). English: Title Case, single spaces, one spelling for common names (Mohamed, Ahmed, Mahmoud…), Abdel glued to the next word (Abdullah stays), El/Al written as El and joined to the next word with a hyphen (El-Sayed).')+'</p>';
   var cell=function(o,nw,ch){return ch?'<span style="text-decoration:line-through;opacity:.7">'+esc(o)+'</span><br><b>'+esc(nw)+'</b>':esc(o)};
   h+='<div class="tw" style="max-height:340px;overflow:auto"><table><thead><tr><th></th><th>'+L('الكود','Code')+'</th><th>'+L('الاسم العربي','Arabic name')+'</th><th>'+L('الاسم الإنجليزي','English name')+'</th></tr></thead><tbody>'+it.map(function(x){return '<tr><td><input type="checkbox" data-ntsel="'+esc(x.code)+'"'+(NTR.sel[x.code]===false?'':' checked')+'></td><td>'+esc(x.code)+'</td><td>'+cell(x.oldAr,x.nwAr,x.cAr)+'</td><td>'+cell(x.oldEn,x.nwEn,x.cEn)+'</td></tr>'}).join('')+'</tbody></table></div>';
   h+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn" data-act="nt-review-apply"'+(NTR.busy||!n?' disabled':'')+'>'+L('تنفيذ التغييرات ('+n+')','Apply changes ('+n+')')+'</button><button class="mini" data-act="nt-review-close">'+L('إلغاء','Cancel')+'</button></div></div>';
