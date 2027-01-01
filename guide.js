@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226c51",
+ "version": "Flex-HRMIS_251226c52",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226c51",
-  "page": "Flex-HRMIS_251226c51",
-  "portal": "Flex-HRMIS_251226c51"
+  "code": "Flex-HRMIS_251226c52",
+  "page": "Flex-HRMIS_251226c52",
+  "portal": "Flex-HRMIS_251226c52"
  },
  "guides": [
   {
@@ -3820,6 +3820,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226c52",
+   "date": "2027-01-02",
+   "title": "ترتيب مركز التحكم",
+   "items": [
+    "«مركز التحكم» بقى يفتح على «بيانات الشركة»، وبقت أول تبويب."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226c51",
    "date": "2027-01-02",

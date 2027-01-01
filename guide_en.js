@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c51",
+ "version": "Flex-HRMIS_251226c52",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c52": {
+   "title": "Control center order",
+   "items": [
+    "The Control center now opens on Company details, which is the first tab."
+   ]
+  },
   "Flex-HRMIS_251226c51": {
    "title": "Country settings",
    "items": [
