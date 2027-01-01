@@ -3,7 +3,7 @@
 CODE MAP - Flex HRMIS page (page.html)
 
 EXTERNAL FILES (loaded by <script src> near the top; keep them in the same folder structure on GitHub Pages):
-  - assets/brand.js : FLEX_PET_PRINT_LOGO and SPLASH_SRC (logo and splash pictures as base64)
+  - assets/brand.js : FLEX_PET_PRINT_LOGO (the logo as base64)
   - vendor/sheetjs.js : SheetJS (XLSX), also read as text into LIBTXT.xl to build the Excel background worker
   - vendor/jszip-pptxgen.js : JSZip + PptxGenJS, also read as text into LIBTXT.jz (ZIP worker, PowerPoint export)
   If one of these files is missing the page still opens but Excel / PowerPoint export stops working.
@@ -1347,7 +1347,7 @@ td,th{font-size:var(--fs)}
 html[data-theme="dark"] .cal-d.sel,html[data-theme="dark"] .cal-d.today.sel{background:var(--btn);color:var(--fg,#fff)}
 </style>
 </head>
-<body><script src="assets/brand.js?v=291226b" charset="utf-8"></script>
+<body><script src="assets/brand.js?v=010127a" charset="utf-8"></script>
 <div class="app">
   <header class="top"><div class="brand" id="ttl"></div><div class="gsw"><input id="gs" autocomplete="off"></div><span class="tbs"><div class="tsx"><svg class="tsx-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="tsq" type="search" autocomplete="off" spellcheck="false" data-no-trx="1"><kbd class="tsx-k" data-no-trx="1"><bdi>Ctrl+K</bdi></kbd></div><span class="tgrp"><button class="tb" id="bViewBack" data-act="view-back" title="Back to previous page" aria-label="Back to previous page" disabled>←</button><button class="tb" id="bViewForward" data-act="view-forward" title="Forward to next page" aria-label="Forward to next page" disabled>→</button></span><span class="tgrp"><button class="tb" id="bAlerts" style="display:none;position:relative;width:36px;height:36px;min-width:36px;padding:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;border:none;align-items:center;justify-content:center"></button></span><span class="tgrp"><button class="tb" id="bTheme"></button><button class="tb" id="bLang" data-no-trx="1"></button><button class="tb" id="bSet"></button><button class="tb" id="bPrint"></button></span><span class="tgrp tgx"><button class="tb" id="bCloud" data-act="hr-cloud-pending" title="Google Drive" style="display:none;position:relative">☁<span id="bCloudN" style="position:absolute;top:-6px;inset-inline-end:-6px;min-width:18px;height:18px;border-radius:10px;font:700 11px/18px system-ui;text-align:center;padding:0 4px;display:none"></span></button><button class="tb" id="bRefresh"></button><button class="tb" id="bExit"></button><button type="button" class="tb nav-burger" id="bBurger" data-act="nav" data-v="home" aria-label="Home" title="الرئيسية / Home" data-no-trx="1"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6" stroke="#60A5FA"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6" stroke="#34D399"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6" stroke="#FBBF24"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6" stroke="#F472B6"/></svg></button></span></span></header>
   <nav class="side" id="side"></nav>
@@ -1356,9 +1356,9 @@ html[data-theme="dark"] .cal-d.sel,html[data-theme="dark"] .cal-d.today.sel{back
 <div id="busy"><div id="busyIc" class="ldic bz-ind" style="display:none"><svg viewBox="0 0 88 88" aria-hidden="true"><path class="bz-tr" d="M9.44 9.44A22 22 0 0 1 25 3H63A22 22 0 0 1 85 25V63A22 22 0 0 1 63 85H25A22 22 0 0 1 3 63V25A22 22 0 0 1 9.44 9.44Z" pathLength="100"/><path class="bz-pr" id="busyPr" d="M9.44 9.44A22 22 0 0 1 25 3H63A22 22 0 0 1 85 25V63A22 22 0 0 1 63 85H25A22 22 0 0 1 3 63V25A22 22 0 0 1 9.44 9.44Z" pathLength="100"/></svg><img id="busyLogo" alt=""></div><div id="busyMsg"></div></div>
 <div id="dlg"><div class="dbx"><div class="dh"><b id="dlgT"></b><button class="mini" data-act="e-close">×</button></div><div id="dlgB"></div></div></div><div id="pbar"></div>
 <input type="file" id="payEngineFile" accept=".xlsx,.xlsm" style="display:none"><input type="file" id="fin" multiple accept=".xlsx,.xlsm" style="display:none"><input type="file" id="fone" accept=".xlsx,.xlsm" style="display:none"><input type="file" id="empPhotoFile" accept="image/*" style="display:none"><input type="file" id="deFileInput" accept=".xlsx,.xlsm" style="display:none">
-<script src="vendor/sheetjs.js?v=151226c" charset="utf-8"></script>
-<script src="vendor/jszip-pptxgen.js?v=151226c" charset="utf-8"></script>
-<script>/* the Excel and ZIP libraries are also kept as text: the background workers are built from them (see dofWorkerSrc / deGetZipWorkerUrl) */var LIBTXT={};(function(){[["xl","vendor/sheetjs.js?v=151226c"],["jz","vendor/jszip-pptxgen.js?v=151226c"]].forEach(function(p){try{fetch(p[1]).then(function(r){return r.ok?r.text():""}).then(function(t){LIBTXT[p[0]]=t}).catch(function(){})}catch(e){}})})();</script>
+<script defer src="vendor/sheetjs.js?v=151226c" charset="utf-8"></script>
+<script defer src="vendor/jszip-pptxgen.js?v=151226c" charset="utf-8"></script>
+<script>/* the Excel and ZIP libraries are also kept as text: the background workers are built from them (see dofWorkerSrc / deGetZipWorkerUrl) */var LIBTXT={};var LIBS_READY=new Promise(function(res){document.addEventListener('DOMContentLoaded',function(){setTimeout(res,0)})});window.addEventListener('load',function(){[["xl","vendor/sheetjs.js?v=151226c"],["jz","vendor/jszip-pptxgen.js?v=151226c"]].forEach(function(p){try{fetch(p[1]).then(function(r){return r.ok?r.text():""}).then(function(t){LIBTXT[p[0]]=t}).catch(function(){})}catch(e){}})});</script>
 <script>/* V198: PPT export directory now uses the complete selected active Workforce population and merges cached + IndexedDB photos. */
 /* V180 performance audit: cached plant lookups, pre-indexed workforce codes, precomputed manpower matching, single-pass payroll scope, conditional expiry sync, batched Org Chart photo reads. */
 
@@ -1449,7 +1449,7 @@ var FLEX_MAX_WORKSHEET_ROWS=5000;
 var FLEX_ROWS_DEFAULT=5000,FLEX_ROWS_TM=500000,FLEX_ROWS_DEPTH=0;
 /* Every worksheet-to-array conversion is capped at 5,000 rows. This is an in-memory
    import/display limit only; source workbooks are never rewritten or truncated. */
-(function(){
+document.addEventListener('DOMContentLoaded',function(){
   if(typeof XLSX==='undefined'||!XLSX.utils||!XLSX.utils.sheet_to_json)return;
   var _flexSheetToJson=XLSX.utils.sheet_to_json;
   XLSX.utils.sheet_to_json=function(ws,opts){
@@ -1467,7 +1467,7 @@ var FLEX_ROWS_DEFAULT=5000,FLEX_ROWS_TM=500000,FLEX_ROWS_DEPTH=0;
     }catch(_flexRangeErr){}
     return _flexSheetToJson.call(this,ws,o);
   };
-})();
+});
 'use strict';
 /* ---------- helpers ---------- */
 var LANG=(function(){try{return localStorage.getItem('suite_lang')||'ar'}catch(e){return 'ar'}})();
@@ -2956,7 +2956,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_251226c37';
+var HRA_CODE_EXPECTED='Flex-HRMIS_251226c39';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)(\d*)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]+('000'+(m[5]||'0')).slice(-3):''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -4650,7 +4650,7 @@ var HOME_ICONS_B64={"gauge": "PHN2ZyB3aWR0aD0nNTYnIGhlaWdodD0nNTYnIHZpZXdCb3g9Jz
 var HOME_ICONS={};
 Object.keys(HOME_ICONS_B64).forEach(function(k){HOME_ICONS[k]=atob(HOME_ICONS_B64[k])});
 var HOME_SC=[{v:'dash',t:L('نظرة تنفيذية','Executive Overview'),i:'gauge'},{v:'tmx',t:L('الحضور','Attendance'),i:'fingerprint'},{v:'emps',t:L('دليل الموظفين','Employee Directory'),i:'contact-round'},{v:'cand',t:L('التوظيف','Recruitment'),i:'user-search'},{v:'leave',t:L('الإجازات والمأموريات','Leaves & Missions'),i:'plane'},{v:'payengine',t:L('حساب الرواتب','Payroll Calculation'),i:'wallet'},{v:'dq',t:L('التنبيهات','Alerts'),i:'bell'},{v:'hrperf',t:L('الأداء','Performance'),i:'star'}];
-(function(){var st=document.createElement('style');st.textContent='body:has(.homeWrap)::before{content:"";position:fixed;inset:0;background:url("'+SPLASH_SRC+'") center 30%/cover no-repeat;opacity:.5;pointer-events:none;z-index:0}body:has(.homeWrap){background:transparent!important}body:has(.homeWrap) .app,body:has(.homeWrap) #main{background:transparent!important;position:relative;z-index:1}.hsc{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:200px;min-height:150px;padding:20px 12px;cursor:pointer;background:rgba(255,255,255,.62);backdrop-filter:blur(2px);color:var(--text,#1a1a1a);border:1px solid rgba(0,0,0,.08);border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,.06);font-weight:700;font-size:15px;text-align:center}#recEvalSec .frm{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:end}#recEvalSec .frm>label{min-width:0}#recEvalSec .frm select,#recEvalSec .frm input{width:100%;box-sizing:border-box;height:38px;min-width:0}@media (max-width:900px){#recEvalSec .frm{grid-template-columns:repeat(2,minmax(0,1fr))}}.expiry-dashboard-table-wrap{max-height:360px!important;overflow-y:auto!important}.expiry-dashboard-table thead th{position:sticky;top:0;z-index:2;background:var(--surface,#ffffff)}.dbl-hidden{display:none!important}.hsc:hover{box-shadow:0 6px 18px rgba(0,0,0,.14);transform:translateY(-2px)}.hsc svg{color:#1F3864;width:56px;height:56px}';document.head.appendChild(st)})();
+(function(){var st=document.createElement('style');st.textContent='.hsc{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:200px;min-height:150px;padding:20px 12px;cursor:pointer;background:rgba(255,255,255,.62);backdrop-filter:blur(2px);color:var(--text,#1a1a1a);border:1px solid rgba(0,0,0,.08);border-radius:16px;box-shadow:0 2px 8px rgba(0,0,0,.06);font-weight:700;font-size:15px;text-align:center}#recEvalSec .frm{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:end}#recEvalSec .frm>label{min-width:0}#recEvalSec .frm select,#recEvalSec .frm input{width:100%;box-sizing:border-box;height:38px;min-width:0}@media (max-width:900px){#recEvalSec .frm{grid-template-columns:repeat(2,minmax(0,1fr))}}.expiry-dashboard-table-wrap{max-height:360px!important;overflow-y:auto!important}.expiry-dashboard-table thead th{position:sticky;top:0;z-index:2;background:var(--surface,#ffffff)}.dbl-hidden{display:none!important}.hsc:hover{box-shadow:0 6px 18px rgba(0,0,0,.14);transform:translateY(-2px)}.hsc svg{color:#1F3864;width:56px;height:56px}';document.head.appendChild(st)})();
 /* ---------- Separate export destinations: PPT, Audit and Backup are siblings of the Folders directory ---------- */
 var EXPORT_ROOT=null, EXPORT_ROOT_KEY='suite_export_root';
 var EXPORT_DIRS=['PPT','Audit','Backup','Employee Documents'];
@@ -4665,7 +4665,7 @@ var EMP_PH_DATA_RE=/^data:image\/(?:png|jpe?g|webp|gif);base64,[A-Za-z0-9+\/=]+$
       fetch(href).then(function(r){return r.arrayBuffer()}).then(function(buf){return exportToFolder(sub,name,new Uint8Array(buf),'')}).then(function(p){if(!p)back()}).catch(function(e){console.warn('export to folder',e);back()});return}}
   catch(e){}
   return raw.call(this)}})();
-(function(){var rawWriteFile=XLSX.writeFile;XLSX.writeFile=function(wb,name){var raw;try{raw=XLSX.write(wb,{bookType:'xlsx',type:'array'})}catch(e){return rawWriteFile.call(XLSX,wb,name)}xlsxFormatBytes(new Uint8Array(raw)).then(function(out){dlBytesXlsx(name,out)}).catch(function(){dlBytesXlsx(name,new Uint8Array(raw))})}})();
+document.addEventListener('DOMContentLoaded',function(){(function(){var rawWriteFile=XLSX.writeFile;XLSX.writeFile=function(wb,name){var raw;try{raw=XLSX.write(wb,{bookType:'xlsx',type:'array'})}catch(e){return rawWriteFile.call(XLSX,wb,name)}xlsxFormatBytes(new Uint8Array(raw)).then(function(out){dlBytesXlsx(name,out)}).catch(function(){dlBytesXlsx(name,new Uint8Array(raw))})}})();});
 /* the record form keeps what the user typed when the page is redrawn (for example after the lock prompt) */
 document.addEventListener('input',function(e){var t=e.target;if(t&&t.id&&t.id.indexOf('de_f_')===0&&typeof DE!=='undefined'&&DE&&DE.values)DE.values[t.id.slice(5)]=t.value},true);
 /* the values of the record form at the moment Save is pressed (a lock prompt can redraw the form before the save runs) */
@@ -6968,7 +6968,7 @@ function appCoverKill(){clearInterval(APP_COVER.iv);clearTimeout(APP_COVER.t);AP
 async function appCoverOff(now){var c=document.getElementById('appCover');if(!c||!APP_COVER.on)return;clearInterval(APP_COVER.iv);clearTimeout(APP_COVER.t);
  if(!now){await new Promise(function(res){var m=document.getElementById('main'),last=Date.now(),t0=last,done=false,fin=function(){if(done)return;done=true;try{mo.disconnect()}catch(e){}clearInterval(ck);res()};var mo=new MutationObserver(function(){last=Date.now()});try{mo.observe(m,{childList:true,subtree:true,characterData:true})}catch(e){}var ck=setInterval(function(){if(Date.now()-last>450||Date.now()-t0>3000)fin()},100)})}
  APP_COVER.on=false;if(APP_COVER.shown){APP_COVER.shown=false;try{busy(null)}catch(e){}}c.classList.add('out');document.documentElement.classList.remove('app-covered');setTimeout(function(){if(c.parentNode)c.remove()},320)}
-async function appStart(tok,me,remember){APP.me=me;APP.remember=!!remember;appTokSet(tok,remember);HRA.url=appUrl();HRA.token=tok;
+async function appStart(tok,me,remember){try{await LIBS_READY}catch(e){}APP.me=me;APP.remember=!!remember;appTokSet(tok,remember);HRA.url=appUrl();HRA.token=tok;
  HRA.me={name:me.name,isAdmin:!!me.super,isApprover:!!me.super,page:{role:me.super?'admin':'custom',r:me.r,w:me.w,ar:me.super?'سوبر أدمن':'أدمن',en:me.super?'Super admin':'Admin'}};
  try{cloudTokenSave()}catch(e){}try{cloudSetWanted(true)}catch(e){}APP_GATE={step:'login',setup:'',name:'',msg:'',err:false};appCoverOn();appGateHide();appAcctBtn();
  try{if(STATE.view&&!roleViewOk(STATE.view))STATE.view='home';render();try{if(typeof CLOUD!=='undefined'&&!CLOUD.busy)await cloudOpen()}catch(e){console.warn(e)}}finally{await appCoverOff()}}
@@ -6985,8 +6985,8 @@ async function appGateAct(a){var g=APP_GATE,v=function(id){return String((docume
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-ag]');if(!b)return;ev.preventDefault();appGateAct(b.getAttribute('data-ag'))});
 document.addEventListener('keydown',function(ev){if(ev.key!=='Enter'||!document.getElementById('appGate'))return;var t=ev.target;if(!t||!t.closest||!t.closest('#appGate'))return;ev.preventDefault();appGateAct(APP_GATE.step==='set'?'set':'login')});
 async function appBoot(){var t=appTokGet();if(!t){APP_GATE.step='login';appGateShow();return}APP_GATE.step='check';appGateShow();
- try{var j=await appApi('appMe',{},t);var rem=false;try{rem=localStorage.getItem('suite_app_tok')===t}catch(e){}await appStart(t,j.me,rem)}catch(e){appTokSet('');APP_GATE.step='login';appGateShow(String(e&&e.message||'').indexOf('Session')>=0||/انتهت/.test(String(e&&e.message))?L('انتهت الجلسة، ادخل تاني.','Your session ended, please sign in again.'):String(e&&e.message||e),true)}}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){appBoot()});else setTimeout(appBoot,0);
+ try{var j=await appApi('appMe',{},t);await LIBS_READY;var rem=false;try{rem=localStorage.getItem('suite_app_tok')===t}catch(e){}await appStart(t,j.me,rem)}catch(e){appTokSet('');APP_GATE.step='login';appGateShow(String(e&&e.message||'').indexOf('Session')>=0||/انتهت/.test(String(e&&e.message))?L('انتهت الجلسة، ادخل تاني.','Your session ended, please sign in again.'):String(e&&e.message||e),true)}}
+setTimeout(appBoot,0);/* not on DOMContentLoaded: the sign-in screen must not wait for the libraries (a timer runs after this whole script) */
 /* the old sign-in ways are gone: the portal admin form, the trusted portal device and the page/screen passwords */
 function hraDevGet(){return null}
 function cloudTokenRestore(){try{if(!HRA.token){var t=appTokGet();if(t){HRA.token=t;if(!HRA.me&&APP.me)HRA.me={name:APP.me.name,isAdmin:!!APP.me.super,isApprover:!!APP.me.super}}}}catch(e){}}
@@ -7102,7 +7102,7 @@ function appRoApply(){var root=document.getElementById('main');if(!root)return;i
  document.documentElement.classList.toggle('app-noprint',!appCan('print'));document.documentElement.classList.toggle('app-noexp',!appCan('export'));document.documentElement.classList.toggle('app-nobulk',!appCan('bulk'));
  root.querySelectorAll('[data-act]').forEach(function(b){var hide=!!appBlocked(b.getAttribute('data-act'));if(b.classList.contains('app-hide')!==hide)b.classList.toggle('app-hide',hide)})}
 (function(){var o=window.print;window.print=function(){if(!appCan('print')){alert(L('الطباعة مش ضمن صلاحياتك.','Printing is not in your permissions.'));return}return o.apply(window,arguments)}})();
-try{if(typeof XLSX!=='undefined'&&XLSX.writeFile){var __xw=XLSX.writeFile;XLSX.writeFile=function(){if(!appCan('export')){alert(L('التصدير مش ضمن صلاحياتك.','Export is not in your permissions.'));return}return __xw.apply(XLSX,arguments)}}}catch(e){}
+document.addEventListener('DOMContentLoaded',function(){try{if(typeof XLSX!=='undefined'&&XLSX.writeFile){var __xw=XLSX.writeFile;XLSX.writeFile=function(){if(!appCan('export')){alert(L('التصدير مش ضمن صلاحياتك.','Export is not in your permissions.'));return}return __xw.apply(XLSX,arguments)}}}catch(e){}});
 /* ---- the account button in the top bar: name, change password, sign out ---- */
 function appAcctBtn(){var tg=document.querySelector('header .tbs .tgx');if(!tg)return;var b=document.getElementById('bAcct');if(!b){b=document.createElement('button');b.type='button';b.className='tb';b.id='bAcct';b.setAttribute('data-act','app-acct');b.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';var ex=document.getElementById('bExit');tg.insertBefore(b,ex||null)}b.title=APP.me?(usrNm(APP.me.code,APP.me.name)+' · '+(APP.me.super?L('سوبر أدمن','Super admin'):L('أدمن','Admin'))):''}
 document.addEventListener('click',function(ev){var el=ev.target.closest&&ev.target.closest('[data-act^="app-"]');if(!el)return;var a=el.getAttribute('data-act');
@@ -14447,7 +14447,7 @@ function pltInjectSheet(ws){try{
   if(ws['!merges'])ws['!merges'].forEach(function(m){if(m.s.c>=d){m.s.c++;m.e.c++}else if(m.e.c>=d)m.e.c++});
   if(ws['!autofilter']&&ws['!autofilter'].ref){try{var af=U.decode_range(ws['!autofilter'].ref);if(af.e.c>=d){af.e.c++;ws['!autofilter'].ref=U.encode_range(af)}}catch(e){}}
   return}}catch(e){}}
-(function(){try{if(typeof XLSX!=='undefined'&&XLSX.writeFile&&!XLSX.__plt){var _wf=XLSX.writeFile;XLSX.__plt=1;XLSX.writeFile=function(wb,name){try{if(wb&&wb.Sheets&&!PLT_SKIPFILE.test(String(name||'')))Object.keys(wb.Sheets).forEach(function(n){pltInjectSheet(wb.Sheets[n])})}catch(e){}return _wf.apply(this,arguments)}}}catch(e){}})();
+document.addEventListener('DOMContentLoaded',function(){(function(){try{if(typeof XLSX!=='undefined'&&XLSX.writeFile&&!XLSX.__plt){var _wf=XLSX.writeFile;XLSX.__plt=1;XLSX.writeFile=function(wb,name){try{if(wb&&wb.Sheets&&!PLT_SKIPFILE.test(String(name||'')))Object.keys(wb.Sheets).forEach(function(n){pltInjectSheet(wb.Sheets[n])})}catch(e){}return _wf.apply(this,arguments)}}}catch(e){}})();});
 function mpDepartmentNames(){var w=STATE.model&&STATE.model.wf,seen={},a=[];function put(x){x=S(x);if(x&&!seen[norm(x)]){seen[norm(x)]=1;a.push(x)}}
   if(w){(w.emps||[]).forEach(function(e){put(e.dept)});(w.mp||[]).forEach(function(r){put(r.dept)})}
   var c=mpConfig();Object.keys(c.departments||{}).forEach(function(k){put(k)});return a.sort(function(x,y){return x.localeCompare(y)})}

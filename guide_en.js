@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c37",
+ "version": "Flex-HRMIS_251226c39",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,19 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c39": {
+   "title": "Faster opening",
+   "items": [
+    "The sign-in screen no longer waits for the Excel and PowerPoint libraries.",
+    "A picture that was no longer used was removed from the downloaded files."
+   ]
+  },
+  "Flex-HRMIS_251226c38": {
+   "title": "Home page",
+   "items": [
+    "The background picture was removed from the home page."
+   ]
+  },
   "Flex-HRMIS_251226c37": {
    "title": "Opening the page",
    "items": [
