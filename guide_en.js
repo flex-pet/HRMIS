@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c28",
+ "version": "Flex-HRMIS_251226c30",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c30": {
+   "title": "All lists in one place",
+   "items": [
+    "The request lists moved from the Control center to \"Lists & master data\".",
+    "Hiring reasons are now one list for the recruitment register and the portal."
+   ]
+  },
   "Flex-HRMIS_251226c28": {
    "title": "Home page box sizes",
    "items": [
@@ -4654,8 +4661,9 @@ window.FLEX_GUIDE_EN={
     [
      "list",
      [
-      "Leave types, penalties, work schedules, HR letters and asset categories are in the Control center.",
-      "The requisition reasons here belong to the recruitment register. The reasons managers see in the portal are in the Control center, \"Lists\" tab."
+      "The \"Request lists\" tab (super admin): HR letters, asset categories and mission expense items.",
+      "Requisition reasons are one list for the recruitment register and the portal hiring request; only the super admin edits it.",
+      "Leave types, penalties and work schedules are in the Control center."
      ]
     ],
     [
@@ -4718,19 +4726,19 @@ window.FLEX_GUIDE_EN={
    "where": ""
   },
   "ctrl2": {
-   "title": "Control center: lists and the penalty regulation",
+   "title": "Request lists and the penalty regulation",
    "tags": "control center lists letters assets hiring reasons mission expenses rewards penalties regulation violations",
    "blocks": [
     [
      "p",
-     "Two tabs of the Control center for the super admin: \"Lists\" and \"Penalties & rewards\". Each has its own Save button and change log."
+     "For the super admin: \"Request lists\" in \"Lists & master data\" and \"Penalties & rewards\" in the Control center. Each has its own Save button and change log."
     ],
     [
      "kv",
      [
       [
-       "Lists",
-       "HR letters, asset categories, hiring request reasons and mission expense items: add, rename, reorder and turn off."
+       "Request lists",
+       "HR letters, asset categories and mission expense items: add, rename, reorder and turn off."
       ],
       [
        "Penalty limits",

@@ -2041,6 +2041,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       var html = el.innerHTML; if (!String(el.textContent || '').trim()) { el.removeAttribute('data-qm'); return; }
       var b = h.querySelector(':scope > .qm');
       if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'qm'; b.textContent = '?'; b.setAttribute('aria-label', L('شرح', 'Help')); b.title = L('شرح', 'Help'); b.setAttribute('data-qid', 'q' + (++QM.n)); QM.src[b.getAttribute('data-qid')] = []; h.appendChild(b); }
+      if (el.classList.contains('bi')) html = '<span class="bi">' + html + '</span>';   // keeps one language in the pop-up
       var arr = QM.src[b.getAttribute('data-qid')]; if (arr.indexOf(html) < 0) arr.push(html);
       el.remove();
     });
