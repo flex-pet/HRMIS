@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c55",
+ "version": "Flex-HRMIS_251226c56",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c56": {
+   "title": "Change the loading logo from the program",
+   "items": [
+    "Control center → Appearance now has a Loading logo: the picture inside the yellow frame in the program and the portal. It can be put back to the original.",
+    "The icon of the installed phone app is still a fixed file."
+   ]
+  },
   "Flex-HRMIS_251226c55": {
    "title": "Control of the welcome cards and personal data",
    "items": [

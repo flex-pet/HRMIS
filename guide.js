@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226c55",
+ "version": "Flex-HRMIS_251226c56",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226c55",
-  "page": "Flex-HRMIS_251226c55",
-  "portal": "Flex-HRMIS_251226c55"
+  "code": "Flex-HRMIS_251226c56",
+  "page": "Flex-HRMIS_251226c56",
+  "portal": "Flex-HRMIS_251226c56"
  },
  "guides": [
   {
@@ -3820,6 +3820,15 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226c56",
+   "date": "2027-01-02",
+   "title": "تغيير لوجو التحميل من الصفحة",
+   "items": [
+    "من «مركز التحكم ← المظهر» تقدر تختار «لوجو التحميل» اللي بيظهر جوه الإطار الأصفر في البرنامج والبوابة، وترجع للأصلي.",
+    "أيقونة التطبيق المتثبت على الموبايل لسه ملف ثابت."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226c55",
    "date": "2027-01-02",
