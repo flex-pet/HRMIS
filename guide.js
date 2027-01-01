@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226c34",
+ "version": "Flex-HRMIS_251226c35",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226c34",
-  "page": "Flex-HRMIS_251226c34",
-  "portal": "Flex-HRMIS_251226c34"
+  "code": "Flex-HRMIS_251226c35",
+  "page": "Flex-HRMIS_251226c35",
+  "portal": "Flex-HRMIS_251226c35"
  },
  "guides": [
   {
@@ -3819,6 +3819,15 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226c35",
+   "date": "2027-01-01",
+   "title": "الرجوع لنفس المكان",
+   "items": [
+    "بعد التحديث (Refresh) البرنامج بيرجّعك لنفس الصفحة ونفس التبويب ونفس مكان السكرول.",
+    "زرار الرجوع بيفتح الصفحة السابقة في المكان اللي سبتها فيه."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226c34",
    "date": "2027-01-01",

@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c34",
+ "version": "Flex-HRMIS_251226c35",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c35": {
+   "title": "Back to the same place",
+   "items": [
+    "After a refresh the program returns to the same screen, tab and scroll position.",
+    "Back opens the previous screen where you left it."
+   ]
+  },
   "Flex-HRMIS_251226c34": {
    "title": "Control center",
    "items": [

@@ -2957,7 +2957,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_251226c34';
+var HRA_CODE_EXPECTED='Flex-HRMIS_251226c35';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)(\d*)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]+('000'+(m[5]||'0')).slice(-3):''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -5447,6 +5447,22 @@ document.addEventListener('change',function(ev){var el=ev.target;if(!el)return;i
     for(var i=0;i<a.length;i++){if(!n||!n.children||!n.children[a[i]])return null;n=n.children[a[i]];}
     return n;
   }
+  /* the tab open inside each screen is part of "where I was" */
+  function uiState(){
+    var u={};
+    try{if(typeof CTL!=='undefined')u['CTL.sec']=CTL.sec}catch(_){}try{if(typeof SLT!=='undefined')u['SLT.k']=SLT.k}catch(_){}try{if(typeof PS!=='undefined')u['PS.sec']=PS.sec}catch(_){}try{if(typeof PERF!=='undefined')u['PERF.tab']=PERF.tab}catch(_){}try{if(typeof TRN!=='undefined')u['TRN.tab']=TRN.tab}catch(_){}try{if(typeof OHSC!=='undefined')u['OHSC.tab']=OHSC.tab}catch(_){}try{if(typeof BUD!=='undefined')u['BUD.tab']=BUD.tab}catch(_){}try{if(typeof PMX!=='undefined')u['PMX.tab']=PMX.tab}catch(_){}try{if(typeof TMX!=='undefined')u['TMX.tab']=TMX.tab}catch(_){}try{if(typeof GV!=='undefined')u['GV.tab']=GV.tab}catch(_){}try{if(typeof SETL!=='undefined')u['SETL.sec']=SETL.sec}catch(_){}
+    try{u.emp=STATE.emp&&STATE.emp.code||'';u.empTab=STATE.emp&&STATE.emp.tab||'';u.dtab=STATE.dtab||'';u.lvTab=STATE.lvTab||'';if(typeof NAV_OPEN_GROUP!=='undefined')u.group=NAV_OPEN_GROUP}catch(_){}
+    return u;
+  }
+  function uiApply(u){
+    if(!u)return;
+    try{if(typeof u['CTL.sec']==='string'&&typeof CTL!=='undefined')CTL.sec=u['CTL.sec']}catch(_){}try{if(typeof u['SLT.k']==='string'&&typeof SLT!=='undefined')SLT.k=u['SLT.k']}catch(_){}try{if(typeof u['PS.sec']==='string'&&typeof PS!=='undefined')PS.sec=u['PS.sec']}catch(_){}try{if(typeof u['PERF.tab']==='string'&&typeof PERF!=='undefined')PERF.tab=u['PERF.tab']}catch(_){}try{if(typeof u['TRN.tab']==='string'&&typeof TRN!=='undefined')TRN.tab=u['TRN.tab']}catch(_){}try{if(typeof u['OHSC.tab']==='string'&&typeof OHSC!=='undefined')OHSC.tab=u['OHSC.tab']}catch(_){}try{if(typeof u['BUD.tab']==='string'&&typeof BUD!=='undefined')BUD.tab=u['BUD.tab']}catch(_){}try{if(typeof u['PMX.tab']==='string'&&typeof PMX!=='undefined')PMX.tab=u['PMX.tab']}catch(_){}try{if(typeof u['TMX.tab']==='string'&&typeof TMX!=='undefined')TMX.tab=u['TMX.tab']}catch(_){}try{if(typeof u['GV.tab']==='string'&&typeof GV!=='undefined')GV.tab=u['GV.tab']}catch(_){}try{if(typeof u['SETL.sec']==='string'&&typeof SETL!=='undefined')SETL.sec=u['SETL.sec']}catch(_){}
+    try{if(u.emp&&STATE.emp){STATE.emp.code=u.emp;STATE.emp.tab=u.empTab||'p'}if(u.dtab)STATE.dtab=u.dtab;if(u.lvTab)STATE.lvTab=u.lvTab;if(typeof u.group==='string'&&typeof NAV_OPEN_GROUP!=='undefined')NAV_OPEN_GROUP=u.group}catch(_){}
+  }
+  /* Back / forward return to the place the screen was left at */
+  var leftAt={},goingBack=0;
+  window.addEventListener('popstate',function(){goingBack=Date.now()},true);
+  document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('[data-act="view-back"],[data-act="view-forward"],[data-act="crumb"]');if(b)goingBack=Date.now()},true);
   function snapshot(){
     var nested=[];
     try{
@@ -5462,7 +5478,7 @@ document.addEventListener('change',function(ev){var el=ev.target;if(!el)return;i
       }
     }catch(_){ }
     return {view:STATE.view||'home',x:window.pageXOffset||document.documentElement.scrollLeft||0,
-      y:window.pageYOffset||document.documentElement.scrollTop||0,nested:nested,at:Date.now()};
+      y:window.pageYOffset||document.documentElement.scrollTop||0,nested:nested,ui:uiState(),at:Date.now()};
   }
   function restore(p){
     if(!p)return;
@@ -5497,6 +5513,11 @@ document.addEventListener('change',function(ev){var el=ev.target;if(!el)return;i
     writeRoute(STATE.view);
     /* opening a different screen always starts at its top; a refresh of the same screen keeps the place */
     if(navTopOn&&!restoring&&before!==STATE.view){try{window.scrollTo(0,0);document.querySelectorAll('#main .tw').forEach(function(e){e.scrollTop=0})}catch(_){ }}
+    if(before&&before!==STATE.view){
+      if(oldPos)leftAt[before]=oldPos;
+      var back=leftAt[STATE.view];
+      if(back&&Date.now()-goingBack<800){goingBack=0;setTimeout(function(){restore(back)},0);setTimeout(function(){restore(back)},90);setTimeout(function(){restore(back)},300)}
+    }
     if(oldPos&&before===STATE.view){setTimeout(function(){restore(oldPos)},0);setTimeout(function(){restore(oldPos)},90)}
     schedulePersist();
     return result;
@@ -5519,8 +5540,10 @@ document.addEventListener('change',function(ev){var el=ev.target;if(!el)return;i
   function restoreStartup(){
     if(!pending){navTopOn=true;return}
     var route=routeFromUrl();
-    if(route&&route!==STATE.view){STATE.view=route;try{render()}catch(_){ }}
     restoring=true;
+    uiApply(pending.ui);
+    if(route&&route!==STATE.view)STATE.view=route;
+    try{render()}catch(_){ }
     /* the screen may be built late (sign-in, data load): keep putting the page back at the saved place until the user touches it, or 10 s */
     var t0=Date.now(),iv=0,evs=['pointerdown','keydown','wheel','touchstart'];
     function stop(){if(!restoring)return;restoring=false;clearInterval(iv);evs.forEach(function(e){document.removeEventListener(e,stop,true)});persist();navTopOn=true}
