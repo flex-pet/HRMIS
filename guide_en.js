@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c39",
+ "version": "Flex-HRMIS_251226c43",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,31 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c43": {
+   "title": "Organization chart leadership",
+   "items": [
+    "A Chart leadership tab in the Control center: the head of the company, who leads the central departments, each plant manager and the direct reports.",
+    "The chart and the PowerPoint file now work with any number of plants."
+   ]
+  },
+  "Flex-HRMIS_251226c42": {
+   "title": "Plants from settings",
+   "items": [
+    "The plant list is now configurable, from one plant to any number: drop-downs, filters, employee codes, plant managers and approvals."
+   ]
+  },
+  "Flex-HRMIS_251226c41": {
+   "title": "Settings for another company",
+   "items": [
+    "The time zone and Drive folder names now come from settings, and the portal icons are files in assets/icons."
+   ]
+  },
+  "Flex-HRMIS_251226c40": {
+   "title": "Company settings file",
+   "items": [
+    "The company name, server link and weather location are now in one file (assets/company.js), for running the program for another company."
+   ]
+  },
   "Flex-HRMIS_251226c39": {
    "title": "Faster opening",
    "items": [
