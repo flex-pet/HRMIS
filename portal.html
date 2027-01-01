@@ -1266,6 +1266,13 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
 .rschip,.rschip b{color:#111827!important}
 .rsgrid td[style*="background"]{color:#111827}
 </style>
+<style id="boxCss">/* one shape for every entry box and drop-down list; smaller inside tables */
+html body input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]):not([type=hidden]):not([type=button]):not([type=submit]):not(#cmdkIn):not(#tsq),html body select:not([multiple]){box-sizing:border-box;height:46px;min-height:46px;padding-top:6px;padding-bottom:6px;border-radius:10px!important;border:1px solid var(--line)!important}
+html body table input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]):not([type=hidden]):not([type=button]):not([type=submit]):not(#cmdkIn):not(#tsq),html body table select:not([multiple]){min-height:38px!important;height:38px;padding-top:4px;padding-bottom:4px}
+html[data-theme="dark"] body input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]):not([type=button]):not([type=submit]):not(.dmy),html[data-theme="dark"] body select,html[data-theme="dark"] body textarea{background-color:var(--surface)!important;color:var(--ink)!important}
+html body textarea{border-radius:10px!important;border:1px solid var(--line)!important}
+html body input.dmy{height:46px!important;min-height:46px!important}
+</style>
 </head>
 <body>
 <header id="topHdr">

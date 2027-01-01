@@ -326,6 +326,11 @@ html,body{margin:0;height:100%}
 body{font-family:var(--font);background:var(--bg);color:var(--fg);font-size:14px;line-height:1.55}
 button,input,select{font-family:inherit;font-size:inherit;color:inherit}
 input[type=date],input[type=month],input[type=time],input[type=datetime-local]{min-height:46px;box-sizing:border-box}
+.orisg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-top:8px;align-items:end}
+.orisf{display:flex;flex-direction:column;gap:4px;font-size:12px;margin:0;min-width:0}
+.orisg .orisf input{width:100%!important;height:46px!important;min-height:46px;box-sizing:border-box;margin:0;padding:8px 12px!important;font:inherit;font-size:14px;text-align:center;border:1px solid var(--line)!important;border-radius:10px!important;background:var(--surface)!important;color:var(--fg)!important}
+.orisg .orisf input:focus{border-color:var(--brand)!important;outline:2px solid var(--brand);outline-offset:1px}
+.orisg .mini{height:46px;box-sizing:border-box;margin:0}
 .fld input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]),.fld select{min-height:46px;box-sizing:border-box}
 a{color:var(--brand2)}
 .app{display:grid;grid-template-columns:230px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100vh}
@@ -1345,6 +1350,12 @@ td,th{font-size:var(--fs)}
 .sub{color:var(--muted)}
 ::selection{background:var(--tint)}
 html[data-theme="dark"] .cal-d.sel,html[data-theme="dark"] .cal-d.today.sel{background:var(--btn);color:var(--fg,#fff)}
+</style>
+<style id="boxCss">/* one shape for every entry box and drop-down list; smaller inside tables */
+html body input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]):not([type=hidden]):not([type=button]):not([type=submit]):not(#cmdkIn):not(#tsq),html body select:not([multiple]){box-sizing:border-box;height:46px;min-height:46px;padding-top:6px;padding-bottom:6px;border-radius:10px!important;border:1px solid var(--line)!important}
+html body table input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]):not([type=hidden]):not([type=button]):not([type=submit]):not(#cmdkIn):not(#tsq),html body table select:not([multiple]){min-height:38px!important;height:38px;padding-top:4px;padding-bottom:4px}
+html[data-theme="dark"] body input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]):not([type=button]):not([type=submit]):not(.dmy),html[data-theme="dark"] body select,html[data-theme="dark"] body textarea{background-color:var(--surface)!important;color:var(--fg)!important}
+html body textarea{border-radius:10px!important;border:1px solid var(--line)!important}
 </style>
 </head>
 <body><script src="assets/company.js?v=020127b" charset="utf-8"></script><script src="assets/dir.js?v=020127a" charset="utf-8"></script><script src="assets/view.js?v=020127a" charset="utf-8"></script><script src="assets/brand.js?v=010127a" charset="utf-8"></script>
@@ -2967,7 +2978,7 @@ var PS_RULES=[
 var PS_TYPES={Leave:['إجازة','Leave'],Mission:['مأمورية / تدريب','Mission / Training'],MissionExp:['تسوية مصاريف المأمورية (اختيارية، بعد مأمورية موافق عليها)','Mission expense settlement (optional, after an approved mission)'],JobDescEdit:['طلب تعديل بند في التوصيف الوظيفي','Job description item edit request'],Permission:['إذن','Permission'],Letter:['خطاب HR','HR letter'],MissingPunch:['بصمة مفقودة','Missing punch'],Hiring:['طلب توظيف (للمديرين)','Hiring request (managers)'],Overtime:['تكليف بعمل إضافي (للمديرين)','Overtime assignment (managers)'],Action:['الإجراءات الإدارية: جزاء، مكافأة، تنبيه، تحقيق (للمديرين، سرية)','HR actions: penalty, reward, warning, investigation (managers, confidential)'],Experience:['إضافة / تعديل خبرة سابقة (بمرفقات)','Add / edit previous experience (with attachments)'],Profile:['طلب تعديل البيانات الشخصية (بمرفقات)','Personal data change request (with attachments)'],Roster:['جداول العمل الشهرية (للمديرين)','Monthly work schedules (managers)'],Surveys:['الاستبيانات واستطلاعات الرأي والاختبارات','Surveys, polls & quizzes'],Feedback:['الشكاوي والمقترحات','Complaints & suggestions']};
 var PS_KINDS={Leave:['إجازة','Leave'],Mission:['مأمورية','Mission'],Permission:['إذن','Permission']};
 /* newest Code.gs version this page expects: update together with CODE_VERSION in Code.gs */
-var HRA_CODE_EXPECTED='Flex-HRMIS_251226c56';
+var HRA_CODE_EXPECTED='Flex-HRMIS_251226c58';
 /* version = Flex-HRMIS_ddmmyy + letter; compared by real date (yy mm dd) then letter, so a new month or year still counts as newer */
 function verKey(v){var m=/_(\d\d)(\d\d)(\d\d)([a-z]+)(\d*)$/.exec(String(v||''));return m?'20'+m[3]+m[2]+m[1]+m[4]+('000'+(m[5]||'0')).slice(-3):''}
 function verOk(v){return verKey(v)>=verKey(HRA_CODE_EXPECTED)&&verKey(v)!==''}
@@ -24872,9 +24883,9 @@ function vOrientationEntry(){
   if(OE.code&&OE.found===false)h+='<p class="note" style="color:var(--crit,#b42318)">'+L('الكود ده مش موجود في ملف القوى العاملة؛ اكتب البيانات بإيدك أو اتأكد إن الملف متحمّل.','This code is not in the Workforce file; type the details by hand or make sure the file is loaded.')+'</p>';
   h+='<div style="margin-top:12px;padding:10px 12px;border:1px solid var(--line,#e2e8f0);border-radius:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px"><b>'+L('الإدارات والموضوعات اللي هتدخل في التهيئة','Departments and topics included in the orientation')+'</b><span><button class="mini" data-act="ori-sel-all">'+L('الكل','All')+'</button> <button class="mini" data-act="ori-sel-none">'+L('إلغاء الكل','None')+'</button></span></div><div style="display:flex;flex-wrap:wrap;gap:6px 16px">'+
     OALL.map(function(x){var nm=x.custom?(ar?(x.ar||x.en):(x.en||x.ar))||L('بند جديد','New row'):x.key;return '<label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap"><input type="checkbox" data-ori-sel="'+orientationEsc(x.key)+'"'+(OSEL[x.key]!==false?' checked':'')+'> '+orientationEsc(nm)+'</label>'}).join('')+'</div></div>';
-  var OS=oriSched(),sf=function(k,lab,tp,w){return '<label style="display:inline-flex;flex-direction:column;gap:3px;font-size:12px"><span>'+lab+'</span><input data-orisch="'+k+'" type="'+tp+'" value="'+orientationEsc(OS[k])+'" style="width:'+w+'px"'+(tp==='number'?' min="0" step="5"':'')+'></label>'};
-  h+='<div style="margin-top:12px;padding:10px 12px;border:1px solid var(--line,#e2e8f0);border-radius:10px"><b>'+L('المواعيد التلقائية','Automatic times')+'</b><div style="display:flex;flex-wrap:wrap;gap:10px 16px;margin-top:8px;align-items:flex-end">'+
-    sf('start',L('بداية اليوم','Day start'),'time',110)+sf('dur',L('مدة الجلسة (دقيقة)','Session (min)'),'number',90)+sf('gap',L('بين الإدارات (دقيقة)','Gap (min)'),'number',90)+sf('lunchAt',L('الغدا بعد','Lunch after'),'time',110)+sf('lunch',L('مدة الغدا (دقيقة)','Lunch (min)'),'number',90)+sf('end',L('نهاية اليوم','Day end'),'time',110)+
+  var OS=oriSched(),sf=function(k,lab,tp){return '<label class="orisf"><span>'+lab+'</span><input data-orisch="'+k+'" type="'+tp+'" value="'+orientationEsc(OS[k])+'" dir="ltr"'+(tp==='number'?' min="0" step="5"':'')+'></label>'};
+  h+='<div style="margin-top:12px;padding:10px 12px;border:1px solid var(--line,#e2e8f0);border-radius:10px"><b>'+L('المواعيد التلقائية','Automatic times')+'</b><div class="orisg">'+
+    sf('start',L('بداية اليوم','Day start'),'time')+sf('dur',L('مدة الجلسة (دقيقة)','Session (min)'),'number')+sf('gap',L('بين الإدارات (دقيقة)','Gap (min)'),'number')+sf('lunchAt',L('الغدا بعد','Lunch after'),'time')+sf('lunch',L('مدة الغدا (دقيقة)','Lunch (min)'),'number')+sf('end',L('نهاية اليوم','Day end'),'time')+
     '<button class="mini" data-act="ori-sched-reset">'+L('القيم الافتراضية','Defaults')+'</button></div><p class="note" style="margin:8px 0 0">'+orientationEsc(oriSummary(ar))+'</p></div></section>';
   h+='<section class="card full orientation-print-preview" style="margin-top:14px"><h3>'+L('خطة التهيئة والموضوعات والتوقيعات','Orientation Plan, Topics & Signatures')+'</h3><div class="tw"><table class="tbl orientation-task-table"><thead><tr><th>#</th><th>'+L('الإدارة / الموضوع','Area / Topic')+'</th><th>'+L('محتوى التهيئة','Orientation Content')+'</th><th>'+L('التاريخ والوقت (مرجعي)','Date & Time (Reference)')+'</th></tr></thead><tbody>';
   if(!oriListFor().length)h+='<tr><td colspan="4" style="background:var(--warnBg,#fff4e5);color:var(--warn,#8a5a00);font-weight:600">'+L('مفيش ولا إدارة متعلّم عليها.','No department is selected.')+'</td></tr>';

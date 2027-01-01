@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c56",
+ "version": "Flex-HRMIS_251226c58",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,18 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c58": {
+   "title": "One shape for every entry box",
+   "items": [
+    "Every entry box and drop-down list in the program and the portal now shares one height and style. Inside tables they are a little smaller."
+   ]
+  },
+  "Flex-HRMIS_251226c57": {
+   "title": "Even orientation time boxes",
+   "items": [
+    "The Automatic times boxes of the orientation now share one height, width and style."
+   ]
+  },
   "Flex-HRMIS_251226c56": {
    "title": "Change the loading logo from the program",
    "items": [
