@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c49",
+ "version": "Flex-HRMIS_251226c51",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,23 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c51": {
+   "title": "Country settings",
+   "items": [
+    "Control center > Company details: choose the country (Egypt, Saudi Arabia, UAE, Qatar, Kuwait). It sets the currency, the leave rules, the days off and the time zone.",
+    "The phone app names are typed on the same screen, with a button to download the app files and icons.",
+    "Egypt is unchanged.",
+    "Other countries: social insurance, end of service and the bank file are not built yet, and the rules need a local legal review."
+   ]
+  },
+  "Flex-HRMIS_251226c50": {
+   "title": "Company details tab in the Control center",
+   "items": [
+    "Control center > Company details: company name, legal name, country and work location, in Arabic and English.",
+    "These names apply to screens, printouts, exported Excel and PowerPoint files, notices and new Drive folders.",
+    "For another company, the orientation program no longer carries the Flex PET speakers and dates."
+   ]
+  },
   "Flex-HRMIS_251226c49": {
    "title": "Plants and central departments moved into Lists",
    "items": [

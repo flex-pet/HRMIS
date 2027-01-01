@@ -59,7 +59,7 @@ RULES: keep HRA_CODE_EXPECTED here equal to CODE_VERSION in Code.gs. Never put s
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' data: blob: https: https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://www.gstatic.com https://fcmregistrations.googleapis.com https://firebaseinstallations.googleapis.com https://www.googleapis.com; worker-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script src="assets/company.js?v=010127e" charset="utf-8"></script>
+<script src="assets/company.js?v=020127b" charset="utf-8"></script>
 <script>/* signed in already (page refresh): hide the login screen until the session is checked */try{if(sessionStorage.getItem('flexpet_portal_token'))document.documentElement.classList.add('resuming')}catch(e){}</script>
 <title>HR Portal</title>
 <link rel="icon" type="image/png" sizes="192x192" id="appIcon" href="assets/icons/portal-192.png">
@@ -75,11 +75,11 @@ RULES: keep HRA_CODE_EXPECTED here equal to CODE_VERSION in Code.gs. Never put s
 window.__appManifest = function (lang) {
   /* a real manifest file (portal.webmanifest) makes the portal installable in Chrome; a data: manifest is ignored. The app name is English only. */
   try {
-    var en = lang === 'en', app = 'HR Portal';
+    var en = lang === 'en', co = window.COMPANY || {}, app = co.portalName || 'HR Portal', own = app !== 'HR Portal';
     if (!document.querySelector('link[rel="manifest"]')) { var l = document.createElement('link'); l.rel = 'manifest'; l.href = 'portal.webmanifest'; document.head.appendChild(l); }
     var a = document.querySelector('meta[name="apple-mobile-web-app-title"]'); if (a) a.setAttribute('content', app);
     var b = document.querySelector('meta[name="application-name"]'); if (b) b.setAttribute('content', app);
-    document.title = en ? 'HR Portal' : 'بوابة HR';
+    document.title = own ? app : en ? 'HR Portal' : 'بوابة HR';
   } catch (e) {}
 };
 (function () { var lg = ''; try { lg = localStorage.getItem('flexpet_portal_lang') || ''; } catch (e) {} window.__appManifest(lg === 'en' ? 'en' : 'ar'); })();
@@ -3309,6 +3309,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       if (!j || !j.ok || !j.d) return; var r = { at: j.at, iv: j.d.iv || '', d: j.d, img: j.d.iv ? (j.img || o.img || {}) : {} }; window.__look = r;
       try { localStorage.setItem('flexpet_look_v1', JSON.stringify(r)); } catch (e) { try { localStorage.removeItem('flexpet_look_v1'); } catch (e2) {} }
       window.__lookCss(r); lookUse(r); scrRefresh();
+      if ('co' in j.d && typeof companyProfile === 'function') companyProfile(j.d.co);
       if ('plants' in j.d && typeof companyPlants === 'function' && companyPlants(j.d.plants, j.d.palias, j.d.central)) COMPANY.plants = j.d.plants || COMPANY.filePlants;
     }).catch(function () { /* the present look stays */ });
   }
@@ -5945,7 +5946,8 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       $('lvBal').textContent = Math.round((l.balance - l.pendingAnnual) * 100) / 100;
       $('lvAsOf').classList.toggle('hidden', !l.asOf);
       if (l.asOf) $('lvAsOf').innerHTML = biText('الرصيد محسوب من ملف الحضور لحد ' + dmy(l.asOf) + '، ومخصوم منه الإجازات المعتمدة على البوابة بعد التاريخ ده. أيام الراحة والإجازات الرسمية جوه الإجازة مش بتتخصم. | Balance from the attendance file up to ' + dmy(l.asOf) + ', less the leaves approved on the portal after that date. Rest days and official holidays inside a leave are not deducted.');
-      if (l.casualLimit != null) { var cn = !(l.casualLimit > 0); $('lvCas').textContent = cn ? l.casualUsed : l.casualLeft; $('lvCasA').textContent = cn ? 'العارضة المستخدمة السنة دي' : 'العارضة المتاحة (من ' + l.casualLimit + ')'; $('lvCasE').textContent = cn ? 'Casual used this year' : 'Casual left (of ' + l.casualLimit + ')'; }
+      if (l.casualLimit != null) { var cn = !(l.casualLimit > 0); $('lvCas').parentNode.classList.remove('hidden'); $('lvCas').textContent = cn ? l.casualUsed : l.casualLeft; $('lvCasA').textContent = cn ? 'العارضة المستخدمة السنة دي' : 'العارضة المتاحة (من ' + l.casualLimit + ')'; $('lvCasE').textContent = cn ? 'Casual used this year' : 'Casual left (of ' + l.casualLimit + ')'; }
+      else $('lvCas').parentNode.classList.add('hidden');
       var cp = l.comp;
       $('compCard').classList.toggle('hidden', !(cp && cp.has));
       if (cp && cp.has) {
@@ -6027,9 +6029,16 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       if (k === 'Leave' && E.reason) add('السبب إجباري', 'The reason is required');
       if (E.docs === 'req') add('المستند إجباري', 'A document is required');
     }
+    if (rule === 'bereavement') bvLabels();
     var hint = ha.length ? ha.join('. ') + '. | ' + he.join('. ') + '.' : '';
     $('ruleHint').innerHTML = hint ? biText(hint) : ''; $('ruleHint').classList.toggle('hidden', !hint);
     renderSickList();
+  }
+  /* the two degrees of kinship, with the country's wording and the days of the leave type */
+  function bvLabels() {
+    var D = curEff().deg || {}, C = (window.COMPANY_COUNTRIES || {})[(window.COMPANY || {}).country] || {}, B = C.bv || [['درجة أولى', 'First degree'], ['درجة ثانية', 'Second degree']];
+    var ar = function (n) { return n === 1 ? 'يوم واحد' : n === 2 ? 'يومين' : n + (n <= 10 ? ' أيام' : ' يوم'); };
+    [].forEach.call($('bvDeg').options, function (o) { var i = o.value === '2' ? 1 : 0, n = Number(D[o.value]); if (!o.value || !(n > 0)) return; o.textContent = B[i][0] + ' (' + ar(n) + ') | ' + B[i][1] + ' (' + n + (n === 1 ? ' day' : ' days') + ')'; });
   }
   /* the last allowed end date for a leave rule (from the start date), or '' when the rule has no limit of its own */
   function ruleMaxDays(rule) {
@@ -7706,7 +7715,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     var chips = mpAll.slice().sort(function (a, b) { return String(a.time || '').localeCompare(String(b.time || '')); }).map(function (p) { var s = st[p.status] || ['', ''], punchKind = p.kind === 'In' ? 'in' : 'out'; return '<span class="mpchip ' + s[1] + '">' + bi(p.kind === 'In' ? 'حضور' : 'انصراف', p.kind === 'In' ? 'In' : 'Out') + ' <b class="mp-time-' + punchKind + '" dir="ltr">' + esc(String(p.time || '').slice(0, 5)) + '</b> <small class="mp-src">' + (p.src === 'device' ? bi('جهاز البصمة', 'Fingerprint device') : bi('الموبايل', 'Mobile')) + '</small> ' + s[0] + '</span>'; }).join('');
     var mpLast = mpAll.filter(function (p) { return p.status !== 'Rejected'; }).slice().sort(function (a, b) { return String(a.time || '').localeCompare(String(b.time || '')); }).pop(), mpNext = !mpLast ? 'In' : (mpLast.kind === 'In' ? 'Out' : '');
     var h = '<h2 class="mph"><span class="pd-gic mph-gic" style="--gc:#FB923C" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 9.2V4.5a3 3 0 0 0-3-3H8a3 3 0 0 0-3 3v1.3M5 8v11.5a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-1.7M19 15.4v-1.6"/><path d="M9.6 1.5v.5a1.2 1.2 0 0 0 1.2 1.2h2.4a1.2 1.2 0 0 0 1.2-1.2v-.5"/><path d="M13.6 15.6L12 17.4l-3.1-3.6a4.7 4.7 0 1 1 7.1-.4"/><circle cx="12" cy="10.6" r="1.9"/></svg></span>' + bi('البصمة من الموبايل', 'Mobile clock-in') + '</h2>';
-    if ((j.sites || []).length) h += '<div class="small mpsub">' + bi('جوة مصنع فليكس بي اي تي (مصر) - العين السخنة', 'Inside Flex PET (Egypt) plant - Ain Shokhna') + '</div>';
+    if ((j.sites || []).length) h += '<div class="small mpsub">' + bi('جوة مصنع ' + ((window.COMPANY || {}).siteAr || 'فليكس بي إي تي مصر - العين السخنة'), 'Inside the plant: ' + ((window.COMPANY || {}).siteEn || 'Flex PET Egypt - Ain Sokhna')) + '</div>';
     h += '<div class="mpchips">' + (chips || '<span class="small">' + bi('لسه ما بصمتش النهارده', 'No punch yet today') + '</span>') + '</div>';
     if (noDev) h += '<div class="msg info">' + bi('البصمة من الموبايل بتشتغل من موبايلك المسجّل بس. فعّل «الدخول بالبصمة» من «الرئيسية» على الموبايل ده الأول.', 'Mobile clock-in works only from your registered phone. Turn on fingerprint sign-in from "Home" on this phone first.') + '</div>';
     if (MP.pending) {
