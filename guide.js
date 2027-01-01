@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226c32",
+ "version": "Flex-HRMIS_251226c33",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226c32",
-  "page": "Flex-HRMIS_251226c32",
-  "portal": "Flex-HRMIS_251226c32"
+  "code": "Flex-HRMIS_251226c33",
+  "page": "Flex-HRMIS_251226c33",
+  "portal": "Flex-HRMIS_251226c33"
  },
  "guides": [
   {
@@ -3819,6 +3819,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226c33",
+   "date": "2027-01-01",
+   "title": "تنسيق مركز التحكم",
+   "items": [
+    "خانات الإدخال بقت على صف واحد، وتبويبات القوائم الفرعية بقت أزرار أصغر مختلفة."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226c32",
    "date": "2027-01-01",
