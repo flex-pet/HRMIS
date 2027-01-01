@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c35",
+ "version": "Flex-HRMIS_251226c36",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c36": {
+   "title": "Offer letter",
+   "items": [
+    "The offer letter is now a button in Recruitment and on the candidate page, with Arabic and English templates and the company logo.",
+    "The Interviews & offers page was removed; candidates are rated with the evaluation form on the candidate page."
+   ]
+  },
   "Flex-HRMIS_251226c35": {
    "title": "Back to the same place",
    "items": [
@@ -3462,7 +3469,8 @@ window.FLEX_GUIDE_EN={
       "The \"Previous candidate\" and \"Next\" buttons move you between candidates.",
       "\"Next step\" shows what is required next.",
       "\"Candidate evaluation form\" prints the evaluation form.",
-      "\"Register new candidate\" adds a candidate to a hiring request."
+      "\"Register new candidate\" adds a candidate to a hiring request.",
+      "\"Offer letter\" (on Recruitment or a candidate page) produces an Arabic, English or bilingual letter with the company logo, to print or save as PDF; the template can be edited."
      ]
     ],
     [
