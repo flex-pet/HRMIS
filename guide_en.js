@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c30",
+ "version": "Flex-HRMIS_251226c32",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c32": {
+   "title": "Lists inside the Control center",
+   "items": [
+    "The lists screen is now the \"Lists\" tab of the Control center and is no longer a separate menu item."
+   ]
+  },
   "Flex-HRMIS_251226c30": {
    "title": "All lists in one place",
    "items": [
@@ -4643,7 +4649,7 @@ window.FLEX_GUIDE_EN={
    "blocks": [
     [
      "p",
-     "Two tabs of the \"Lists & master data\" screen."
+     "Two tabs of the Control center, \"Lists\" tab."
     ],
     [
      "kv",
@@ -4731,7 +4737,7 @@ window.FLEX_GUIDE_EN={
    "blocks": [
     [
      "p",
-     "For the super admin: \"Request lists\" in \"Lists & master data\" and \"Penalties & rewards\" in the Control center. Each has its own Save button and change log."
+     "For the super admin: \"Request lists\" in the \"Lists\" tab of the Control center and \"Penalties & rewards\" in the Control center. Each has its own Save button and change log."
     ],
     [
      "kv",
@@ -4938,7 +4944,7 @@ window.FLEX_GUIDE_EN={
    "blocks": [
     [
      "p",
-     "One screen for every dropdown list, instead of two. Tabs: departments & positions, reference lists, contract types, extra values and fixed lists."
+     "Every dropdown list is in the Control center, \"Lists\" tab. Tabs: departments & positions, reference lists, contract types, extra values and fixed lists."
     ],
     [
      "list",
