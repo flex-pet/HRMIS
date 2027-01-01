@@ -59,7 +59,7 @@ RULES: keep HRA_CODE_EXPECTED here equal to CODE_VERSION in Code.gs. Never put s
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' data: blob: https: https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://www.gstatic.com https://fcmregistrations.googleapis.com https://firebaseinstallations.googleapis.com https://www.googleapis.com; worker-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script src="assets/company.js?v=020127b" charset="utf-8"></script><script src="assets/dir.js?v=020127a" charset="utf-8"></script>
+<script src="assets/company.js?v=020127b" charset="utf-8"></script><script src="assets/dir.js?v=020127a" charset="utf-8"></script><script src="assets/view.js?v=020127a" charset="utf-8"></script>
 <script>/* signed in already (page refresh): hide the login screen until the session is checked */try{if(sessionStorage.getItem('flexpet_portal_token'))document.documentElement.classList.add('resuming')}catch(e){}</script>
 <title>HR Portal</title>
 <link rel="icon" type="image/png" sizes="192x192" id="appIcon" href="assets/icons/portal-192.png">
@@ -3128,9 +3128,10 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
   }
 
   /* list items: [arabic label, english label, value] */
-  function fields(list) {
+  function fields(list, group) {
     return list.map(function (f) {
-      return '<div class="fi"><span>' + bi(f[0], f[1]) + '</span><b>' + esc(f[2] ? f[2] : '—') + '</b></div>';
+      var vk = typeof viewFieldKey === 'function' ? viewFieldKey(group || 'f', f[1]) : '';
+      return '<div class="fi"' + (vk ? ' data-vk="' + vk + '"' : '') + '><span>' + bi(f[0], f[1]) + '</span><b>' + esc(f[2] ? f[2] : '—') + '</b></div>';
     }).join('');
   }
 
@@ -3141,6 +3142,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
   }
   function selectPTab(name, force) {
     if (name === 'l' && !state.viewCode) { selectTab('att'); return; }
+    if (typeof viewHidden === 'function' && viewHidden('t.' + name)) { var vb = [].filter.call(document.querySelectorAll('#pTabs button'), function (b) { var n = b.getAttribute('data-ptab'); return n !== 'l' && !viewHidden('t.' + n); })[0]; if (vb) name = vb.getAttribute('data-ptab'); }
     if (name === 'l') { try { attMount(false); } catch (e) {} }
     if (!state.viewCode && state.token) ssSet('flexpet_ptab', name);
     document.querySelectorAll('#pTabs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-ptab') === name); });
@@ -3311,6 +3313,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       window.__lookCss(r); lookUse(r); scrRefresh();
       if ('co' in j.d && typeof companyProfile === 'function') companyProfile(j.d.co);
       if ('dir' in j.d && typeof companyDir === 'function') companyDir(j.d.dir);
+      if ('view' in j.d && typeof companyView === 'function') companyView(j.d.view);
       if ('plants' in j.d && typeof companyPlants === 'function' && companyPlants(j.d.plants, j.d.palias, j.d.central)) COMPANY.plants = j.d.plants || COMPANY.filePlants;
     }).catch(function () { /* the present look stays */ });
   }
@@ -5905,8 +5908,8 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       $('pInfo').textContent = '';
       $('pInit').textContent = ((pair(p.NameAr, p.NameEn) || '؟').trim().charAt(0) || '؟').toUpperCase();
       var chips = '', posTxt = pair(p.PositionAr, p.Position);
-      if (posTxt) chips += '<span class="chip pos">' + esc(posTxt) + '</span><span class="chipbr" aria-hidden="true"></span>';
-      if (p.PlantID) chips += '<span class="chip plant">' + esc(plantLbl(p.PlantID)) + '</span>';
+      if (posTxt) chips += '<span class="chip pos" data-vk="c.pos">' + esc(posTxt) + '</span><span class="chipbr" aria-hidden="true"></span>';
+      if (p.PlantID) chips += '<span class="chip plant" data-vk="c.plant">' + esc(plantLbl(p.PlantID)) + '</span>';
       var mg = !state.viewCode && state.manager;
       setRoleTags();
       var roles = [];
@@ -5916,9 +5919,9 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
         else if (mg.isApprover) roles.push(['appr', 'موافق HR', 'HR approver']);
       }
       var rb = $('pRole'); if (rb) { rb.innerHTML = roles.map(function (r) { return '<span class="rolebadge" data-r="' + r[0] + '">' + esc(pair(r[1], r[2])) + '</span>'; }).join(''); rb.classList.toggle('hidden', !roles.length); }
-      if (p.Dept || p.DeptAr) chips += '<span class="chip">' + esc(pair(p.DeptAr, p.Dept)) + '</span>';
-      if (p.Classification) chips += '<span class="chip cls">' + esc(dict(CLASSIF, p.Classification)) + '</span>';
-      chips += '<span class="chip ' + (p.Status === 'Probation' ? 'warn' : 'ok') + '">' + esc(dict(STATUS, p.Status)) + '</span>';
+      if (p.Dept || p.DeptAr) chips += '<span class="chip" data-vk="c.dept">' + esc(pair(p.DeptAr, p.Dept)) + '</span>';
+      if (p.Classification) chips += '<span class="chip cls" data-vk="c.cls">' + esc(dict(CLASSIF, p.Classification)) + '</span>';
+      chips += '<span class="chip ' + (p.Status === 'Probation' ? 'warn' : 'ok') + '" data-vk="c.status">' + esc(dict(STATUS, p.Status)) + '</span>';
       $('pChips').innerHTML = chips;
       $('fgP').innerHTML = fields([
         ['الكود', 'Code', p.EmpCode], ['الاسم بالعربي', 'Name (Arabic)', p.NameAr], ['الاسم بالإنجليزي', 'Name (English)', p.NameEn],
@@ -5931,16 +5934,16 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
         ['الحالة', 'Status', dict(STATUS, p.Status)], ['الرقم التأميني', 'Social insurance no.', p.SocialInsuranceNo],
         ['التأمينات', 'Insurance', dict(INSURED, p.Insured)], ['الحالة الاجتماعية', 'Marital status', maritalText(p.MaritalStatus)], ['العنوان', 'Address', p.Address], ['رقم التليفون', 'Phone', p.Phone], ['الإيميل', 'E-mail', p.Email],
         ['شخص للطوارئ', 'Emergency contact', [p.EmergencyName, p.EmergencyRelation ? '(' + p.EmergencyRelation + ')' : '', p.EmergencyPhone].filter(Boolean).join(' ')]
-      ]));
+      ]), 'f');
       $('fgE').innerHTML = fields([
         ['المؤهل', 'Qualification', pair(p.QualificationAr, p.Qualification)], ['الجامعة / المعهد', 'University / institute', pair(p.UniversityAr, p.University)], ['التخصص', 'Specialization', pair(p.SpecializationAr, p.Specialization)],
         ['سنة التخرج', 'Graduation year', p.GraduationYear], ['التقدير العام', 'Overall grade', p.OverallGrade]
-      ]);
+      ], 'e');
       $('fgL').innerHTML = fields([['نوع الجدول', 'Schedule type', p.ScheduleType]]);
       $('fgO').innerHTML = fields([
         ['المصنع', 'Plant', plantLbl(p.PlantID)], ['الإدارة', 'Department', pair(p.DeptAr, p.Dept)], ['القسم', 'Section', pair(p.SectionAr, p.Section)], ['الوحدة', 'Unit', pair(p.UnitAr, p.Unit)],
         ['الوظيفة', 'Position', pair(p.PositionAr, p.Position)], ['الدرجة', 'Job grade', p.JobGrade], ['كود الوظيفة', 'Job code', p.JobCode], ['يتبع', 'Reports to', pair(p.ManagerAr, p.Manager)]
-      ]);
+      ], 'o');
       $('lvEnt').textContent = l.entitlement;
       $('lvTaken').textContent = l.taken;
       $('lvPend').textContent = l.pendingAnnual;

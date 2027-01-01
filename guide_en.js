@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c54",
+ "version": "Flex-HRMIS_251226c55",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,14 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c55": {
+   "title": "Control of the welcome cards and personal data",
+   "items": [
+    "Control center → Screens now shows or hides the greeting card and its parts, My day, the calendar and the parts of the employee card.",
+    "Any section of the employee file, or any personal, structure or qualification field, can be hidden in the program and the portal.",
+    "Hiding is on screen only; it is not a security permission on the data."
+   ]
+  },
   "Flex-HRMIS_251226c54": {
    "title": "Important numbers and useful links per country",
    "items": [
