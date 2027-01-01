@@ -93,6 +93,35 @@ window.__theme = function (mode) {
   return m;
 };
 window.__theme();
+/* logo, colours, backgrounds and effects set in the control center: the copy kept in this browser is applied at once, a newer one after the page opens */
+window.__lookFn = (function(){
+  function rgb(h){h=String(h||'').replace('#','');var n=parseInt(h,16);return [(n>>16)&255,(n>>8)&255,n&255]}
+  function hx(a){return '#'+a.map(function(v){return ('0'+Math.max(0,Math.min(255,Math.round(v))).toString(16)).slice(-2)}).join('').toUpperCase()}
+  function mix(a,b,p){var x=rgb(a),y=rgb(b);return hx(x.map(function(v,i){return v+(y[i]-v)*p}))}
+  function lum(h){var c=rgb(h).map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+  function ct(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+  function surf(m){return m==='dark'?'#18212C':'#FFFFFF'}
+  /* white text on the top bar and the buttons; the other colours are text on the page and on their own light tint */
+  function fits(m,k,c){if(k==='top'||k==='btn')return ct(c,'#FFFFFF')>=4.5;return ct(c,surf(m))>=4.5&&ct(c,mix(c,surf(m),.86))>=4.5}
+  function fixTo(c,to,ok){for(var p=0;p<=1;p+=.03){var z=mix(c,to,p);if(ok(z))return z}return to}
+  function fix(m,k,c){return fixTo(c,k==='top'||k==='btn'||m!=='dark'?'#000000':'#FFFFFF',function(z){return fits(m,k,z)})}
+  function vars(col,more){var o='';['light','dark'].forEach(function(m){var c=(col&&col[m])||{},v='',s=surf(m);
+    if(c.brand)v+='--brand:'+c.brand+';--brand2:'+mix(c.brand,'#FFFFFF',.14)+';--on-brand:'+(ct(c.brand,'#FFFFFF')>=4.5?'#FFFFFF':'#0B1520')+';--tint:'+mix(c.brand,s,.88)+';';
+    if(c.btn)v+='--btn:'+c.btn+';--btn-h:'+mix(c.btn,'#000000',.14)+';';
+    if(c.accent)v+='--accent:'+c.accent+';--teal:'+c.accent+';--accentBg:'+mix(c.accent,s,.86)+';';
+    ['ok','warn','crit','info'].forEach(function(k){if(c[k])v+='--'+k+':'+c[k]+';--'+k+'Bg:'+mix(c[k],s,.86)+';--'+k+'Bd:'+mix(c[k],s,.55)+';'});
+    if(c.crit)v+='--on-crit:'+(ct(c.crit,'#FFFFFF')>=4.5?'#FFFFFF':'#0B1520')+';';
+    if(v)o+=(m==='dark'?':root:root[data-theme="dark"]':':root:root:not([data-theme="dark"])')+'{'+v+'}';if(more)o+=more(m,c)});return o}
+  return {rgb:rgb,mix:mix,ct:ct,fits:fits,fix:fix,fixTo:fixTo,vars:vars}})();
+window.__lookCss = function (r) {
+  var d = (r && r.d) || {}, im = (r && r.img) || {}, F = window.__lookFn;
+  var css = F.vars(d.col, function (m, c) { if (!c.top) return ''; var S = m === 'dark' ? ':root:root[data-theme="dark"]' : ':root:root:not([data-theme="dark"])'; return S + '{--navy:' + c.top + '}' + S + ' header#topHdr,' + S + ' .tabs{background:' + c.top + '!important}'; });
+  if (im.top) { var tt = F.rgb((d.col && d.col.light && d.col.light.top) || '#081A33').join(','); css += 'html:root:root:root body header#topHdr{background:linear-gradient(rgba(' + tt + ',.6),rgba(' + tt + ',.6)),url("' + im.top + '") center/cover no-repeat!important}'; }
+  if (im.login) css += 'body:has(#loginView:not(.hidden))::before{background-image:url("' + im.login + '")!important}';
+  var st = document.getElementById('lookCss'); if (!st) { st = document.createElement('style'); st.id = 'lookCss'; } st.textContent = css; (document.body || document.head).appendChild(st);
+  document.documentElement.setAttribute('data-fxoff', (d.fx || []).join(' '));
+};
+try { window.__look = JSON.parse(localStorage.getItem('flexpet_look_v1') || 'null'); if (window.__look) window.__lookCss(window.__look); } catch (e) {}
 </script>
 <style>
 /* ===== Flex PET font: Cairo (Arabic + Latin), served from assets/fonts ===== */
@@ -134,6 +163,7 @@ header .logo,header h1,header .who,header .brand,header .hdr-btns button{transit
 .l3d{position:relative;display:inline-flex;line-height:0}
 .l3d img.logo{filter:none!important;box-shadow:none!important;background:transparent!important}.lgw,.l3d{background:transparent!important;box-shadow:none!important}
 .l3d::after{content:"";position:absolute;inset:0;pointer-events:none;-webkit-mask:var(--lg-src) center/100% 100% no-repeat;mask:var(--lg-src) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.9) 50%,transparent 62%) no-repeat;background-size:250% 100%;background-position:160% 0;animation:l3dShine 10s ease-in-out infinite}
+.scr-off{display:none!important}html[data-fxoff~="shine"] .l3d::after{animation:none!important;display:none!important}html[data-fxoff~="shine"] .l3d,html[data-fxoff~="shine"] .l3d img.logo{transform:none!important}html[data-fxoff~="login"] .login .card{animation:none!important}html[data-fxoff~="party"] .gbox,html[data-fxoff~="party"] .gfx{animation:none!important}html[data-fxoff~="punch"] .mpbtns button.mp-next,html[data-fxoff~="punch"] .mpbtns button.mp-next .mp-fp,html[data-fxoff~="punch"] .etarr{animation:none!important}html[data-fxoff~="alarm"] .day-alarm .dal-clock,html[data-fxoff~="alarm"] .day-alarm .dal-ring{animation:none!important}html[data-fxoff~="flash"] .psflash,html[data-fxoff~="flash"] .req.flash,html[data-fxoff~="flash"] #pdDay .day-it.day-focus{animation:none!important}html[data-fxoff~="move"] *:not(.bz-pr):not(.bz-ind *){transition:none!important}html[data-fxoff~="move"] .day-toast{animation:none!important}
 @keyframes l3dShine{0%,78%{background-position:160% 0}100%{background-position:-60% 0}}
 @media (prefers-reduced-motion:reduce){.l3d,.l3d::after{animation:none!important}.l3d img.logo{transform:none!important}}
 
@@ -1423,7 +1453,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
           <div class="stat"><b id="lvPend">0</b><span class="bi"><span class="a">أيام معلقة</span><span class="e">Pending days</span></span></div>
           <div class="stat"><b id="lvPm" dir="ltr">0 / 4</b><span class="bi"><span class="a" id="lvPmA">ساعات الأذن هذا الشهر</span><span class="e" id="lvPmE">Permission hours this month</span></span></div>
         </div>
-        <p class="small" data-qm style="margin-top:6px"><span class="bi"><span class="a">العارضة بتتخصم من الرصيد السنوي: يومين بالكتير في المرة و7 أيام في السنة.</span><span class="e">Casual leave comes out of the annual balance: at most 2 days at a time and 7 days a year.</span></span></p>
+        <p class="small" data-qm style="margin-top:6px"><span class="bi"><span class="a">حدود كل نوع إجازة (في المرة وفي السنة) بتظهر تحت النوع لما تختاره في طلب جديد.</span><span class="e">The limits of each leave type (per request and per year) show under the type when you choose it in a new request.</span></span></p>
         <p class="small hidden" id="lvAsOf" style="margin-top:4px"></p>
 
         </div>
@@ -1976,16 +2006,21 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
   var LS_LANG = 'flexpet_portal_lang';
   var LANG = localGet(LS_LANG) === 'en' ? 'en' : 'ar';   // two separate versions of the page: Arabic (RTL) or English (LTR)
   /* markup holding both languages: CSS shows only the active one (so a language switch is instant) */
+  /* texts changed in the control center: { 'Arabic|English': [new Arabic, new English] } (this browser's copy is used at once) */
+  function txMap() { var d = window.__look && window.__look.d; return d && d.txt; }
+  function tx(ar, en) { var m = txMap(), v = m && m[ar + '|' + en]; return v || null; }
   function bi(ar, en) {
+    var v = tx(ar, en); if (v) { ar = v[0]; en = v[1]; }
     return '<span class="bi"><span class="a">' + esc(ar) + '</span><span class="e">' + esc(en) + '</span></span>';
   }
   /* plain text in the active language */
-  function L(ar, en) { return LANG === 'en' ? (en || ar) : (ar || en); }
+  function L(ar, en) { var v = tx(ar, en); if (v) return LANG === 'en' ? v[1] : v[0]; return LANG === 'en' ? (en || ar) : (ar || en); }
   window.__pt = { selectTab: function (n, f) { return selectTab(n, f); }, L: L };
   /* "ar | en" text (also what the server sends in errors): the active side only */
   function pickBi(t) {
     t = String(t == null ? '' : t);
     var i = t.indexOf(' | ');
+    if (i >= 0) { var v = tx(t.slice(0, i), t.slice(i + 3)); if (v) return LANG === 'en' ? v[1] : v[0]; }
     return i < 0 ? t : (LANG === 'en' ? t.slice(i + 3) : t.slice(0, i));
   }
   function biText(t) { return esc(pickBi(t)); }
@@ -2036,6 +2071,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
   function plantLbl(v) { var t = String(v == null ? '' : v).trim(), u = t.toUpperCase(); return (u === 'CORPORATE' || u === 'CENTRAL') ? L('الإدارات المركزية', 'Corporate') : t; }
   function pair(ar, en) {
     ar = String(ar == null ? '' : ar).trim(); en = String(en == null ? '' : en).trim();
+    var v = tx(ar, en); if (v) { ar = v[0]; en = v[1]; }
     return LANG === 'en' ? (en || ar) : (ar || en);
   }
   function dict(map, v) {
@@ -2081,9 +2117,26 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
   function arHours(n) { return arN(n, 'ساعة واحدة', 'ساعتين', 'ساعات', 'ساعة'); }
   function arFiles(n) { return arN(n, 'ملف واحد', 'ملفين', 'ملفات', 'ملف'); }
   function setCfg(c) {
-    if (c && c.rules) { CFG.loans = !!c.loans; CFG.off = Array.isArray(c.off) ? c.off : []; CFG.menuOrder = Array.isArray(c.menuOrder) ? c.menuOrder : []; for (var k in c.rules) if (Object.prototype.hasOwnProperty.call(c.rules, k) && c.rules[k] != null) CFG.rules[k] = c.rules[k]; }
+    if (c && c.rules) { CFG.loans = !!c.loans; CFG.off = Array.isArray(c.off) ? c.off : []; CFG.menuOrder = Array.isArray(c.menuOrder) ? c.menuOrder : []; CFG.cyc = Array.isArray(c.cyc) ? c.cyc : []; if (c.lists) { try { listsApply(c.lists); } catch (e) {} } for (var k in c.rules) if (Object.prototype.hasOwnProperty.call(c.rules, k) && c.rules[k] != null) CFG.rules[k] = c.rules[k]; }
     applyCfg();
-    try { pnApply(CFG.menuOrder); pdRender(); } catch (e) {}
+    try { pnApply(CFG.menuOrder); scrApply(); pdRender(); } catch (e) {}
+  }
+  /* letters, asset categories, hiring reasons and expense items: the names and the order HR set in the control center */
+  function listFill(id, list) {
+    var sel = $(id); if (!sel || !list) return; var cur = sel.value;
+    sel.innerHTML = list.filter(function (x) { return x.on; }).map(function (x) { return '<option value="' + esc(x.k) + '">' + esc(pair(x.ar, x.en)) + '</option>'; }).join('');
+    if (cur) listPick(sel, cur); if (!sel.value && sel.options.length) sel.selectedIndex = 0;
+  }
+  /* chooses a value; one that was turned off since is added back for the request being edited */
+  function listPick(sel, v) {
+    var on = Array.prototype.some.call(sel.options, function (o) { return o.value === v; }), l = CFG.lists && CFG.lists[sel.id === 'ltSub' ? 'letter' : 'hireReason'], x = (l || []).filter(function (y) { return y.k === v; })[0];
+    if (!on && x && (state.editing || state.mEditing)) { var o = document.createElement('option'); o.value = v; o.textContent = pair(x.ar, x.en); sel.appendChild(o); on = true; }
+    if (on) sel.value = v;
+  }
+  function listsApply(l) {
+    CFG.lists = l; var put = function (m, a) { (a || []).forEach(function (x) { m[x.k] = [x.ar, x.en]; }); };
+    put(LABEL_SUB, l.letter); put(AS_CAT, l.asset); put(HIRE_REASON, l.hireReason); put(MX_KIND, l.mxKind);
+    listFill('ltSub', l.letter); listFill('hReason', l.hireReason);
   }
   function keepOpts(sel, list) {
     var cur = sel.value;
@@ -2106,6 +2159,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     $('permHint').textContent = pickBi($('permHint').dataset.bi);
     $('pHours').min = R.permMin; $('pHours').max = R.permMonth; if (Number($('pHours').value) < R.permMin) $('pHours').value = R.permMin;
     $('sickLbl').innerHTML = bi('مستندات المرضي (اختياري): صور أو PDF، لحد ' + arFiles(R.sickFiles) + '، الملف لحد ' + R.sickMB + ' ميجا', 'Sick-leave documents (optional): images or PDF, up to ' + R.sickFiles + ' files, ' + R.sickMB + ' MB each');
+    if (R.actFiles) { var acl = document.querySelector('label[for="acFiles"]'); if (acl) acl.innerHTML = bi('مرفقات (اختياري): صور أو PDF، لحد ' + arFiles(R.actFiles), 'Attachments (optional): images or PDF, up to ' + R.actFiles + ' files'); }
     if (state.token && (ch1 || ch2)) { if (ch1 && !state.editing) toggleFields(); if (ch2 && !state.mEditing) mgrKindToggle(); }
     if (state.token) applyManagerTab();
   }
@@ -3207,6 +3261,56 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
   /* summary tile -> day codes it covers + tile colour; tapping a tile frames those days in the calendars */
   var TILE_CODES = { Attended: ['P', 'L', 'E', 'LE', '?'], Absent: ['A'], Rest: ['R'], Holiday: ['H'], Annual: ['AL'], Casual: ['CL'], Sick: ['SL'], OtherPaid: ['OL'], UnpaidLeave: ['UL'], Mission: ['M'], LateDays: ['L', 'LE'], EarlyDays: ['E', 'LE'], MissingPunch: ['?'], UnpaidDays: ['A', 'UL'] };
   var TILE_FILL = { Attended: '#FFFFFF', Absent: ATT_FILL.absent, Rest: ATT_FILL.rest, Holiday: '#FFF2CC', Annual: '#EADFF5', Casual: '#EADFF5', Sick: '#EADFF5', OtherPaid: '#EADFF5', UnpaidLeave: '#CCB2E6', Mission: ATT_FILL.mission, LateDays: ATT_FILL.late, EarlyDays: ATT_FILL.late, MissingPunch: ATT_FILL.missing, UnpaidDays: ATT_FILL.absent };
+  /* texts written in the page itself (not by the script), and the names and hidden items of the menu */
+  function txStatic() {
+    Array.prototype.forEach.call(document.querySelectorAll('.bi'), function (s) {
+      var a = s.querySelector(':scope > .a'), e = s.querySelector(':scope > .e'); if (!a || !e || a.children.length || e.children.length) return;
+      var o = s.__tx || [a.textContent.replace(/\s+/g, ' ').trim(), e.textContent.replace(/\s+/g, ' ').trim()], v = tx(o[0], o[1]);
+      if (v) { s.__tx = o; a.textContent = v[0]; e.textContent = v[1]; } else if (s.__tx) { a.textContent = o[0]; e.textContent = o[1]; s.__tx = null; }
+    });
+  }
+  function scrCfg() { var d = window.__look && window.__look.d; return (d && d.scr && d.scr.por) || {}; }
+  function scrOff(t) { return (scrCfg().hide || []).indexOf(t) >= 0 && !/^(dash|home|rqmy|rqteam|rqhr)$/.test(t); }
+  var SCR0 = null;
+  function scrApply() {
+    var c = scrCfg(), nm = c.nm || {}, gn = c.gnm || {}, k;
+    if (!SCR0) { if (!c.nm && !c.gnm && !(c.hide || []).length) return; SCR0 = { rq: {}, g: {}, t: {} }; for (k in RQ) SCR0.rq[k] = [RQ[k].ar, RQ[k].en]; PD_GROUPS.forEach(function (g) { SCR0.g[g.id] = [g.ar, g.en]; }); }
+    var two = function (v, o) { return [(v && v[0]) || o[0], (v && v[1]) || o[1]]; };
+    for (k in RQ) { var r = two(nm[k], SCR0.rq[k]); RQ[k].ar = r[0]; RQ[k].en = r[1]; }
+    PD_GROUPS.forEach(function (g) { var v = two(g.sp ? nm[g.tabs[0]] : gn[g.id], SCR0.g[g.id]); g.ar = v[0]; g.en = v[1]; var h = document.querySelector('#tabs .pd-navg[data-g="' + g.id + '"] .pd-navgt'); if (h) h.innerHTML = bi(g.ar, g.en); });
+    Array.prototype.forEach.call(document.querySelectorAll('#tabs button[data-tab]'), function (b) {
+      var t = b.getAttribute('data-tab'), off = scrOff(t); if (b.classList.contains('scr-off') !== off) b.classList.toggle('scr-off', off);
+      if (RQ[t]) return; var a = b.querySelector('.bi > .a'), e = b.querySelector('.bi > .e'); if (!a || !e) return;
+      var put = b.getAttribute('data-nm'), cur = a.textContent + '|' + e.textContent; if (cur !== put) SCR0.t[t] = [a.textContent, e.textContent];
+      if (!SCR0.t[t]) return; var v = two(nm[t], SCR0.t[t]), w = v[0] + '|' + v[1]; if (cur !== w) { a.textContent = v[0]; e.textContent = v[1]; } b.setAttribute('data-nm', w);
+    });
+    try { rqSync(); } catch (x) {}
+  }
+  function scrRefresh() { try { txStatic(); scrApply(); pdMenuSync(); pdRender(); } catch (e) {} }
+  /* the shared look: logos and the day colours; the colours and backgrounds are applied by __lookCss */
+  var LOOK0 = null;
+  function lookUse(r) {
+    var a = (r && r.d && r.d.att) || {}, im = (r && r.img) || {}, k;
+    if (!LOOK0) LOOK0 = { f: Object.assign({}, ATT_FILL), c: Object.assign({}, CODE_FILL), t: Object.assign({}, TILE_FILL), l: LOGO, j: JD_LOGO, h: (document.querySelector('header .logo') || {}).src || '' };
+    for (k in LOOK0.f) ATT_FILL[k] = a[k] || LOOK0.f[k];
+    Object.assign(CODE_FILL, LOOK0.c, { L: ATT_FILL.late, LE: ATT_FILL.late, E: ATT_FILL.late, '?': ATT_FILL.missing, R: ATT_FILL.rest, M: ATT_FILL.mission, A: ATT_FILL.absent });
+    Object.assign(TILE_FILL, LOOK0.t, { Absent: ATT_FILL.absent, Rest: ATT_FILL.rest, Mission: ATT_FILL.mission, LateDays: ATT_FILL.late, EarlyDays: ATT_FILL.late, MissingPunch: ATT_FILL.missing, UnpaidDays: ATT_FILL.absent });
+    if (a.holiday) CODE_FILL.H = TILE_FILL.Holiday = a.holiday;
+    if (a.leave) { ['AL', 'CL', 'SL', 'OL'].forEach(function (x) { CODE_FILL[x] = a.leave; }); ['Annual', 'Casual', 'Sick', 'OtherPaid'].forEach(function (x) { TILE_FILL[x] = a.leave; }); }
+    if (a.unpaid) CODE_FILL.UL = TILE_FILL.UnpaidLeave = a.unpaid;
+    LOGO = im.logo || LOOK0.l; JD_LOGO = im.logo || LOOK0.j;
+    var h = document.querySelector('header .logo'), s = im.bar || im.logo || LOOK0.h; if (h && s && h.src !== s) { h.src = s; var w = h.closest('.l3d'); if (w) w.style.setProperty('--lg-src', 'url("' + s + '")'); }
+  }
+  function lookLoad() {
+    var url = apiUrl(), o = window.__look || {}; if (!url) return;
+    fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'look', request: { at: o.at || '', iv: o.iv || '' } }) }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.ok || !j.d) return; var r = { at: j.at, iv: j.d.iv || '', d: j.d, img: j.d.iv ? (j.img || o.img || {}) : {} }; window.__look = r;
+      try { localStorage.setItem('flexpet_look_v1', JSON.stringify(r)); } catch (e) { try { localStorage.removeItem('flexpet_look_v1'); } catch (e2) {} }
+      window.__lookCss(r); lookUse(r); scrRefresh();
+    }).catch(function () { /* the present look stays */ });
+  }
+  setTimeout(function () { try { if (window.__look) { window.__lookCss(window.__look); lookUse(window.__look); scrRefresh(); } } catch (e) {} }, 0);
+  setTimeout(lookLoad, 1500); setInterval(function () { if (!document.hidden) lookLoad(); }, 1800000);
   function applyHl() {
     var codes = state.hlTile && TILE_CODES[state.hlTile] ? TILE_CODES[state.hlTile] : null;
     Array.prototype.forEach.call(document.querySelectorAll('.cal .d[data-code]'), function (d) { d.classList.toggle('hl', !!codes && codes.indexOf(d.getAttribute('data-code')) >= 0); });
@@ -3253,9 +3357,11 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
   function dmy(iso) { return iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) + '/' + iso.slice(0, 4) : ''; }
 
   /* attendance months follow the payroll month: month M = from the 26th of the month before to the 25th of M */
-  function periodOf(day) { var y = +day.slice(0, 4), mo = +day.slice(5, 7), d = +day.slice(8, 10); if (!y || !mo) return ''; if (d >= 26) { mo++; if (mo > 12) { mo = 1; y++; } } return y + '-' + ('0' + mo).slice(-2); }
-  function periodFrom(m) { var y = +m.slice(0, 4), mo = +m.slice(5, 7) - 1; if (mo < 1) { mo = 12; y--; } return y + '-' + ('0' + mo).slice(-2) + '-26'; }
-  function periodTo(m) { return m + '-25'; }
+  /* the start day comes from the control center by payroll month (CFG.cyc); without it the month starts on the 26th */
+  function pmNext(m, n) { var i = +m.slice(0, 4) * 12 + +m.slice(5, 7) - 1 + n; return Math.floor(i / 12) + '-' + ('0' + (i % 12 + 1)).slice(-2); }
+  function periodFrom(m) { var d = 26; (CFG.cyc || []).forEach(function (h) { if (h.f <= m) d = Number(h.d) || 26; }); return d === 1 ? m + '-01' : pmNext(m, -1) + '-' + ('0' + d).slice(-2); }
+  function periodTo(m) { var d = new Date(periodFrom(pmNext(m, 1)) + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); }
+  function periodOf(day) { day = String(day || '').slice(0, 10); if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return ''; var k = day.slice(0, 7), n = pmNext(k, 1); return day >= periodFrom(n) ? n : k; }
   function renderDaily() {
     var f = state.attF || {}, from = f.from || '', to = f.to || '';
     var rows = state.daily.filter(function (r) { return (!from || r.Day >= from) && (!to || r.Day <= to); }).slice().sort(function (a, b) { return a.Day < b.Day ? -1 : 1; });
@@ -3326,7 +3432,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     $('attApply').addEventListener('click', function () {
       var a = $('attFrom').value, b = $('attTo').value;
       if (a && b && a > b) { var t = a; a = b; b = t; $('attFrom').value = a; $('attTo').value = b; }
-      var bm = b ? b.slice(0, 7) : '', m = a && b && a === periodFrom(bm) && b === periodTo(bm) && months.indexOf(bm) >= 0 ? bm : '';
+      var bm = b ? periodOf(b) : '', m = a && b && a === periodFrom(bm) && b === periodTo(bm) && months.indexOf(bm) >= 0 ? bm : '';
       state.attF = { month: m, from: a, to: b }; $('attMon').value = m; renderDaily();
     });
     $('attClear').addEventListener('click', function () { attSetMonth(''); });
@@ -3441,7 +3547,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       } else h += '<p class="small">' + biText('مفيش خبرات مسجّلة. | No experience recorded.') + '</p>';
       if (EXP.pending.length) {
         h += '<h3 class="xh">' + bi('طلبات الخبرة السابقة', 'Previous-experience requests') + '</h3>' + EXP.pending.map(function (x) {
-          var st = x.Stage === 'approved' ? ['اتعتمدت، وجاري تسجيلها في ملفك', 'Approved; being added to your file', 'Approved'] : ['قيد المراجعة', 'Under review', 'Pending'];
+          var st = x.Stage === 'approved' ? ['اعتمدت، وجاري تسجيلها في ملفك', 'Approved; being added to your file', 'Approved'] : ['قيد المراجعة', 'Under review', 'Pending'];
           return '<div class="req"><div class="top"><b>' + esc((x.SubType === 'Edit' ? L('تعديل: ', 'Edit: ') : L('إضافة: ', 'Add: ')) + x.Employer) + '</b><span class="badge b-' + st[2] + '">' + bi(st[0], st[1]) + '</span></div>' +
             '<div class="meta">' + esc(x.Position + ' · ' + expDate(x.From) + ' → ' + expDate(x.To)) + '</div>' +
             (x.SubType === 'Edit' && x.Old ? '<div class="meta">' + esc(L('بدل: ', 'Instead of: ') + x.Old.Employer + ' · ' + x.Old.Position + ' · ' + expDate(x.Old.From) + ' → ' + expDate(x.Old.To)) + '</div>' : '') +
@@ -3733,7 +3839,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     };
     if (open) h += card(open, ['قيد المراجعة عند HR', 'Under review by HR', 'Pending']);
     recent.forEach(function (r) {
-      var st = /^rejected/.test(r.Stage) ? ['اترفض', 'Rejected', 'Rejected'] : r.Prof && r.Prof.Applied ? ['اتحدّث (بيظهر هنا بعد رفع بيانات البوابة)', 'Updated (shows here after the next portal data upload)', 'Approved'] : ['اتعتمد، وجاري التحديث', 'Approved, being updated', 'Approved'];
+      var st = /^rejected/.test(r.Stage) ? ['اترفض', 'Rejected', 'Rejected'] : r.Prof && r.Prof.Applied ? ['اتحدّث (بيظهر هنا بعد رفع بيانات البوابة)', 'Updated (shows here after the next portal data upload)', 'Approved'] : ['اعتمد، وجاري التحديث', 'Approved, being updated', 'Approved'];
       h += card(r, st);
     });
     if (PF.form) h += pfFormHtml();
@@ -3767,7 +3873,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     if (!n) { msg($('pfFormMsg'), 'مفيش أي تغيير عن بياناتك الحالية | Nothing differs from your current data', 'err'); return; }
     var fs = Array.prototype.slice.call(($('pf_files') || {}).files || []);
     if (ph) fs.push(ph);
-    if (fs.length + (f.att || []).length > 3) { msg($('pfFormMsg'), 'الحد الأقصى 3 ملفات | At most 3 files', 'err'); return; }
+    var xf = Number(CFG.rules.expFiles) || 3; if (fs.length + (f.att || []).length > xf) { msg($('pfFormMsg'), 'الحد الأقصى ' + arFiles(xf) + ' | At most ' + xf + ' files', 'err'); return; }
     var payload = { type: 'Profile', changes: changes, reason: String(($('pf_note') || {}).value || '').trim() };
     $('pfSave').disabled = true;
     (f.reqId ? api('reqEdit', { source: 'Requests', reqId: f.reqId, request: payload }).then(function () { return { reqId: f.reqId }; }) : api('submit', { request: payload })).then(function (j) {
@@ -3874,7 +3980,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     if (rsM() !== 'view') h += '<button type="button" class="btn-block" data-rs="send" style="margin-top:10px">' + bi(rsM() === 'plan' ? 'إرسال الجدول لـ HR' : 'إرسال التعديل لـ HR', rsM() === 'plan' ? 'Send the schedule to HR' : 'Send the change to HR') + '</button>';
     h += '<div id="rsMsg"></div>';
     if (d.subs.length) h += '<h3 class="xh">' + bi('الطلبات على الفترة دي', 'Requests on this period') + '</h3>' + d.subs.map(function (s) {
-      var st = { Pending: ['تحت المراجعة عند HR', 'Under HR review', 'Pending'], Approved: ['اتعتمد', 'Approved', 'Approved'], Rejected: ['اترفض', 'Rejected', 'Rejected'], Withdrawn: ['اتسحب', 'Withdrawn', 'Withdrawn'] }[s.Status] || [s.Status, s.Status, ''];
+      var st = { Pending: ['تحت المراجعة عند HR', 'Under HR review', 'Pending'], Approved: ['اعتمد', 'Approved', 'Approved'], Rejected: ['اترفض', 'Rejected', 'Rejected'], Withdrawn: ['اتسحب', 'Withdrawn', 'Withdrawn'] }[s.Status] || [s.Status, s.Status, ''];
       return '<div class="req"><div class="top"><b>' + esc((s.Kind === 'Plan' ? L('جدول', 'Schedule') : L('تعديل', 'Change')) + ' · ' + s.Codes.length + ' ' + L('موظف', 'employees')) + '</b><span class="badge b-' + st[2] + '">' + bi(st[0], st[1]) + '</span></div>' +
         '<div class="meta">' + esc(pair(s.SubmittedName, s.SubmittedNameEn) + ' · ' + dmy(String(s.SubmittedAt).slice(0, 10))) + '</div>' + (s.Note ? '<div class="meta">' + esc(s.Note) + '</div>' : '') + (s.HRNote ? '<div class="meta">' + esc(L('ملاحظة HR: ', 'HR note: ') + s.HRNote) + '</div>' : '') +
         (s.Mine && s.Status === 'Pending' ? '<div class="req-acts"><button type="button" class="sec" data-rswd="' + esc(s.RosterID) + '">' + bi('سحب', 'Withdraw') + '</button></div>' : '') + '</div>';
@@ -4060,8 +4166,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
   function renderMyRoster(ros, shifts) {
     var box = $('rosMine'); if (!box) return;
     var days = Object.keys(ros || {}).sort(), today = new Date(), tIso = today.getFullYear() + '-' + ('0' + (today.getMonth() + 1)).slice(-2) + '-' + ('0' + today.getDate()).slice(-2);
-    var cur = tIso.slice(8, 10) >= '26' ? (function () { var d = new Date(Date.UTC(+tIso.slice(0, 4), +tIso.slice(5, 7), 1)); return d.toISOString().slice(0, 7); })() : tIso.slice(0, 7);
-    var start = (function () { var y = +cur.slice(0, 4), m = +cur.slice(5, 7) - 1; if (m < 1) { m = 12; y--; } return y + '-' + ('0' + m).slice(-2) + '-26'; })();
+    var start = periodFrom(periodOf(tIso));
     days = days.filter(function (d) { return d >= start; });
     var nn = $('rosNone'); if (nn) nn.classList.toggle('hidden', !!days.length);
     if (!days.length) { box.innerHTML = ''; box.classList.add('hidden'); return; }
@@ -4563,9 +4668,10 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
   /* HR actions: penalties per Egyptian Labour Law 14/2025 (Art. 139), rewards, warnings, referral to investigation */
   var AC_UNIT = { days: ['يوم', 'day(s)'], months: ['شهر', 'month(s)'], percent: ['% من العلاوة', '% of the increment'], EGP: ['جنيه', 'EGP'] };
   var AC_TYPE = { Penalty: ['جزاء', 'Penalty'], Reward: ['مكافأة', 'Reward'], Warning: ['تنبيه', 'Warning'], Investigation: ['إحالة للتحقيق', 'Referral to investigation'] };
-  var AC_OCC = 0, AC_OCC_SEQ = 0;
+  var AC_OCC = 0, AC_OCC_SEQ = 0, AC_STEPS = null;
   function acViol() { var id = $('acVio') && $('acVio').value; if (!id) return null; var l = acOpts().violations || []; for (var i = 0; i < l.length; i++) if (l[i][0] === id) return l[i]; return null; }
-  function acMaxCode() { var v = acViol(); return v ? v[4][Math.min(Math.max(AC_OCC, 1), 4) - 1] : null; }
+  function acSteps(v) { return AC_STEPS && AC_STEPS.id === v[0] ? AC_STEPS.s : v[4]; }   /* the steps of the incident's day, sent with the occurrence number */
+  function acMaxCode() { var v = acViol(); return v ? acSteps(v)[Math.min(Math.max(AC_OCC, 1), 4) - 1] : null; }
   var AC_VRANK = { W: 0, H: 6, D: 7, X: 8 };
   function acRank(c) { return typeof c === 'number' ? c : AC_VRANK[c]; }
   function acCodeOf(key, val) { return key === 'WrittenWarning' ? 'W' : key === 'Deduction' ? Number(val) : key === 'WithholdIncrement' && Number(val) === 50 ? 'H' : key === 'Demotion' ? 'D' : key === 'DismissalRequest' ? 'X' : null; }
@@ -4577,12 +4683,14 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     if (!vals.length) { var c0 = acCodeOf(it.key, 0); return c0 != null && acRank(c0) <= acRank(mx) ? [] : null; }
     return vals.filter(function (v) { var c = acCodeOf(it.key, v); return c != null && acRank(c) <= acRank(mx); });
   }
-  function acVioFill() {
-    var o = acOpts(), l = o.violations || [], g = o.violGroups || {}, oh = acTargetOhs(), h = '<option value="">' + esc(oh ? L('— اختر مخالفة السلامة والصحة المهنية —', '— Choose an EHS violation —') : L('— جزاء حر (بدون مخالفة محددة) —', '— Free penalty (no listed violation) —')) + '</option>';
-    for (var gi = oh ? 5 : 2; gi <= 5; gi++) {  /* group 1 (working hours: lateness, attendance, early leave, absence) is applied by the attendance engine, not picked by managers */
-      var items = l.filter(function (x) { return x[1] === gi; }); if (!items.length) continue;
+  /* the violation groups a person may pick from; group 1 (working hours) is applied by the attendance engine, not picked by managers */
+  function acGroups(g, oh) { return Object.keys(g).map(Number).sort(function (a, b) { return a - b; }).filter(function (k) { return oh ? k === 5 : k !== 1; }); }
+  function acVioFill(keep) {
+    var o = acOpts(), cv = keep || $('acVio').value, l = (o.violations || []).filter(function (x) { return x[5] !== false || x[0] === cv; }), g = o.violGroups || {}, oh = acTargetOhs(), h = '<option value="">' + esc(oh ? L('— اختر مخالفة السلامة والصحة المهنية —', '— Choose an EHS violation —') : L('— جزاء حر (بدون مخالفة محددة) —', '— Free penalty (no listed violation) —')) + '</option>';
+    acGroups(g, oh).forEach(function (gi) {
+      var items = l.filter(function (x) { return Number(x[1]) === gi; }); if (!items.length) return;
       h += '<optgroup label="' + esc(g[gi] ? pair(g[gi].ar, g[gi].en) : String(gi)) + '">' + items.map(function (x) { var nm = /^\d+/.exec(x[0])[0] + (/[a-z]$/.test(x[0]) ? ' (' + x[0].slice(-1) + ')' : ''); return '<option value="' + esc(x[0]) + '">' + esc(nm + ' – ' + pair(x[2], x[3])) + '</option>'; }).join('') + '</optgroup>';
-    }
+    });
     var cur = $('acVio').value; $('acVio').innerHTML = h; if (cur) $('acVio').value = cur;
     acVioBuild(l, g); acVioSync();
   }
@@ -4603,10 +4711,10 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       document.addEventListener('click', function (e) { var p = $('acVioPop'); if (p && !p.classList.contains('vp-off') && !(e.target.closest && e.target.closest('#acVioWrap'))) p.classList.add('vp-off'); });
     }
     var oh = acTargetOhs(), h = oh ? '' : '<button type="button" class="vp-it vp-free" data-vv=""><b></b>' + esc(L('— جزاء حر (بدون مخالفة محددة) —', '— Free penalty (no listed violation) —')) + '</button>';
-    for (var gi = oh ? 5 : 2; gi <= 5; gi++) {
-      var items = l.filter(function (x) { return x[1] === gi; }); if (!items.length) continue;
+    acGroups(g, oh).forEach(function (gi) {
+      var items = l.filter(function (x) { return Number(x[1]) === gi; }); if (!items.length) return;
       h += '<div class="vp-grp vp-g' + gi + '">' + esc(g[gi] ? pair(g[gi].ar, g[gi].en) : String(gi)) + '</div>' + items.map(function (x) { return '<button type="button" class="vp-it" data-vv="' + esc(x[0]) + '"><b>' + esc(acVioNm(x[0])) + '</b><span>' + esc(pair(x[2], x[3])) + '</span></button>'; }).join('');
-    }
+    });
     $('acVioPop').innerHTML = h;
   }
   function acVioSync() {
@@ -4620,21 +4728,21 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     if (!v || $('acType').value !== 'Penalty') { AC_OCC = 0; acVioHintRender(); return; }
     if (!$('acEmp').value || !$('acInc').value) { AC_OCC = 1; acVioHintRender(); acRender(); return; }
     api('actionOccur', { target: $('acEmp').value, violation: v[0], incidentDate: $('acInc').value, skipReq: state.mEditing ? state.mEditing.reqId : '' }).then(function (j) {
-      if (seq !== AC_OCC_SEQ) return; AC_OCC = j.occurrence || 1; acVioHintRender(); acRender(null, null, true);
+      if (seq !== AC_OCC_SEQ) return; AC_OCC = j.occurrence || 1; AC_STEPS = j.steps ? { id: v[0], s: j.steps } : null; acVioHintRender(); acRender(null, null, true);
     }).catch(function () { if (seq !== AC_OCC_SEQ) return; AC_OCC = 1; acVioHintRender(); acRender(null, null, true); });
   }
   function acVioHintRender() {
     var v = acViol(), el = $('acVioHint'); acVioSync(); if (!v) { el.innerHTML = ''; return; }
     var ord = [L('الأولى', '1st'), L('الثانية', '2nd'), L('الثالثة', '3rd'), L('الرابعة فأكثر', '4th or more')];
-    var tb = '<table class="vp-tbl"><caption>' + esc(L('الحد الأقصى للجزاء حسب التكرار في نفس الشهر', 'Maximum penalty by occurrence in the same month')) + '</caption><tr>' + ord.map(function (o, i) { return '<th class="c' + (i + 1) + '">' + esc(o) + '</th>'; }).join('') + '</tr><tr>' + ord.map(function (o, i) { return '<td class="c' + (i + 1) + (AC_OCC === i + 1 ? ' cur' : '') + '">' + esc(acPenTxt(v[4][i])) + '</td>'; }).join('') + '</tr></table>';
+    var tb = '<table class="vp-tbl"><caption>' + esc(L('الحد الأقصى للجزاء حسب التكرار في نفس الشهر', 'Maximum penalty by occurrence in the same month')) + '</caption><tr>' + ord.map(function (o, i) { return '<th class="c' + (i + 1) + '">' + esc(o) + '</th>'; }).join('') + '</tr><tr>' + ord.map(function (o, i) { return '<td class="c' + (i + 1) + (AC_OCC === i + 1 ? ' cur' : '') + '">' + esc(acPenTxt(acSteps(v)[i])) + '</td>'; }).join('') + '</tr></table>';
     if (!AC_OCC) { el.innerHTML = tb; return; }
-    el.innerHTML = tb + '<div class="vp-cur">' + esc(pickBi('المرة ' + L('رقم', 'no.') + ' ' + AC_OCC + ' (' + ord[AC_OCC - 1] + ') في نفس الشهر · الحد الأقصى للجزاء: ' + acPenTxt(v[4][AC_OCC - 1]) + ' | Occurrence no. ' + AC_OCC + ' in the same month · maximum penalty: ' + acPenTxt(v[4][AC_OCC - 1]))) + '</div>';
+    el.innerHTML = tb + '<div class="vp-cur">' + esc(pickBi('المرة ' + L('رقم', 'no.') + ' ' + AC_OCC + ' (' + ord[AC_OCC - 1] + ') في نفس الشهر · الحد الأقصى للجزاء: ' + acPenTxt(acSteps(v)[AC_OCC - 1]) + ' | Occurrence no. ' + AC_OCC + ' in the same month · maximum penalty: ' + acPenTxt(acSteps(v)[AC_OCC - 1]))) + '</div>';
   }
   function acOpts() { return (state.mgrOpt && state.mgrOpt.actions) || { penalties: [], rewards: [], monthMax: 5 }; }
   function acItem() { var t = $('acType').value, list = t === 'Penalty' ? acOpts().penalties : t === 'Reward' ? acOpts().rewards : []; return list.filter(function (x) { return x.key === $('acSub').value; })[0] || null; }
   function acValText(v, unit) { var u = AC_UNIT[unit]; var n = v === 0.25 ? L('ربع', '1/4') : v === 0.5 ? L('نص', '1/2') : String(v); return n + (u ? ' ' + pair(u[0], u[1]) : ''); }
   function acRender(keepSub, keepVal, suggest) {
-    var t = $('acType').value, list = t === 'Penalty' ? acOpts().penalties : t === 'Reward' ? acOpts().rewards : [];
+    var t = $('acType').value, list = (t === 'Penalty' ? acOpts().penalties : t === 'Reward' ? acOpts().rewards : []).filter(function (x) { return x.on !== false || x.key === keepSub; });
     $('acVioBox').classList.toggle('hidden', t !== 'Penalty' || !(acOpts().violations || []).length);
     if (t === 'Penalty' && !$('acVio').options.length && (acOpts().violations || []).length) acVioFill();
     if (t !== 'Penalty') $('acVio').value = '';
@@ -4665,15 +4773,15 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     $('acValLbl').innerHTML = money ? bi('المبلغ (جنيه)', 'Amount (EGP)') : it && it.unit === 'days' ? bi('عدد الأيام', 'Days') : it && it.unit === 'months' ? bi('المدة (شهور)', 'Duration (months)') : bi('النسبة', 'Percentage');
     var isPen = t === 'Penalty';
     $('acInvBox').classList.toggle('hidden', !isPen);
-    $('acSuspBox').classList.toggle('hidden', t !== 'Investigation');
+    $('acSuspBox').classList.toggle('hidden', t !== 'Investigation'); if (acOpts().suspMax != null) $('acSusp').max = acOpts().suspMax;
     if (isPen) {
       var v = Number($('acVal').value || 0), oral = it && (it.oral || (it.oralMax && v <= it.oralMax)), m = $('acInvMode').value;
       $('acInvMode').innerHTML = '<option value="written">' + esc(L('تحقيق كتابي', 'Written investigation')) + '</option>' + (oral ? '<option value="oral">' + esc(L('تحقيق شفهي', 'Oral investigation')) + '</option>' : '');
       if (m === 'oral' && oral) $('acInvMode').value = 'oral';
     }
     var h = '';
-    if (isPen) h = 'لازم تحقيق قبل الجزاء، والشفهي بيكفي بس للإنذار أو خصم لحد يوم (المادة 141). الجزاء خلال 30 يوم من انتهاء التحقيق (المادة 138). الخصم بحد أقصى ' + acOpts().monthMax + ' أيام في الشهر (المادتين 140 و143). جزاء واحد للمخالفة. | An investigation must come first; oral is enough only for a warning or a deduction up to one day (Art. 141). The penalty within 30 days of the end of the investigation (Art. 138). Deductions up to ' + acOpts().monthMax + ' days a month (Art. 140, 143). One penalty per violation.';
-    else if (t === 'Investigation') h = 'التحقيق يبدأ خلال 7 أيام من اكتشاف المخالفة (المادة 141). الوقف الاحتياطي لحد 60 يوم بأجر كامل (المادة 145). | The investigation starts within 7 days of discovering the violation (Art. 141). Precautionary suspension up to 60 days with full pay (Art. 145).';
+    if (isPen) h = 'لازم تحقيق قبل الجزاء، والشفهي بيكفي بس للإنذار أو خصم لحد يوم (المادة 141). الجزاء خلال ' + (acOpts().invDays || 30) + ' يوم من انتهاء التحقيق (المادة 138). الخصم بحد أقصى ' + acOpts().monthMax + ' أيام في الشهر (المادتين 140 و143). جزاء واحد للمخالفة. | An investigation must come first; oral is enough only for a warning or a deduction up to one day (Art. 141). The penalty within ' + (acOpts().invDays || 30) + ' days of the end of the investigation (Art. 138). Deductions up to ' + acOpts().monthMax + ' days a month (Art. 140, 143). One penalty per violation.';
+    else if (t === 'Investigation') h = 'التحقيق يبدأ خلال 7 أيام من اكتشاف المخالفة (المادة 141). الوقف الاحتياطي لحد ' + (acOpts().suspMax == null ? 60 : acOpts().suspMax) + ' يوم بأجر كامل (المادة 145). | The investigation starts within 7 days of discovering the violation (Art. 141). Precautionary suspension up to ' + (acOpts().suspMax == null ? 60 : acOpts().suspMax) + ' days with full pay (Art. 145).';
     $('acHint').textContent = h ? pickBi(h) : ''; $('acHint').classList.toggle('hidden', !h);
   }
   $('acType').addEventListener('change', function () { acRender(); acOccFetch(); });
@@ -4704,7 +4812,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
   }
   $('acFiles').addEventListener('change', function () {
     var fs = $('acFiles').files || [];
-    if (fs.length > 3) { msg($('mMsg'), 'الحد الأقصى 3 ملفات | At most 3 files', 'err'); $('acFiles').value = ''; return; }
+    var af = Number(CFG.rules.actFiles) || 3; if (fs.length > af) { msg($('mMsg'), 'الحد الأقصى ' + arFiles(af) + ' | At most ' + af + ' files', 'err'); $('acFiles').value = ''; return; }
     for (var i = 0; i < fs.length; i++) {
       if (!/^image\//.test(fs[i].type) && fs[i].type !== 'application/pdf') { msg($('mMsg'), 'الملف لازم يكون صورة أو PDF | The file must be an image or a PDF', 'err'); $('acFiles').value = ''; return; }
       if (fs[i].type === 'application/pdf' && fs[i].size > 5 * 1024 * 1024) { msg($('mMsg'), 'ملف الـ PDF أكبر من 5 ميجا | The PDF is larger than 5 MB', 'err'); $('acFiles').value = ''; return; }
@@ -4746,7 +4854,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     $('hGrade').placeholder = $('hCode').placeholder = isNew ? L('يحددها HR', 'Set by HR') : '';
     $('hPosNewBox').classList.toggle('hidden', !isNew);
     if (isNew) { $('hReason').value = 'New Position'; $('hReason').disabled = true; setTimeout(function () { $('hPosNew').focus(); }, 0); }
-    else { $('hReason').disabled = false; if ($('hReason').value === 'New Position') $('hReason').value = 'Replacement'; }
+    else { $('hReason').disabled = false; if ($('hReason').value === 'New Position') { var ho = Array.prototype.filter.call($('hReason').options, function (o) { return o.value !== 'New Position'; })[0]; if (ho) $('hReason').value = ho.value; } }
   }
   $('hSec').addEventListener('change', fillHireUnit);
   $('hUnit').addEventListener('change', fillHirePos);
@@ -4840,10 +4948,10 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
         $('hPos').value = idx >= 0 ? String(idx) : 'new'; hirePosChange();
         if (idx < 0) $('hPosNew').value = r.Position || '';
         $('hHC').value = r.RequiredHC || 1;
-        if (idx >= 0 && r.Reason) $('hReason').value = r.Reason;
+        if (idx >= 0 && r.Reason) listPick($('hReason'), r.Reason);
       } else if (r.Kind === 'Action') {
         $('acEmp').value = r.TargetCode || ''; $('acType').value = r.ActionType || 'Penalty'; $('acInc').value = r.IncidentDate || '';
-        acRender(); if (r.ViolationNo) { acVioFill(); $('acVio').value = r.ViolationNo; AC_OCC = Number(r.Occurrence) || 1; acVioHintRender(); }
+        acRender(); if (r.ViolationNo) { acVioFill(r.ViolationNo); $('acVio').value = r.ViolationNo; AC_OCC = Number(r.Occurrence) || 1; acVioHintRender(); }
         acRender(r.ActionSub, r.ActionValue);
         if (r.ActionType === 'Penalty') { $('acInvMode').value = r.InvestigationMode || 'written'; $('acInvDate').value = r.InvestigationDate || ''; }
         if (r.ActionType === 'Investigation') $('acSusp').value = r.SuspensionDays || 0;
@@ -5832,7 +5940,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       $('lvBal').textContent = Math.round((l.balance - l.pendingAnnual) * 100) / 100;
       $('lvAsOf').classList.toggle('hidden', !l.asOf);
       if (l.asOf) $('lvAsOf').innerHTML = biText('الرصيد محسوب من ملف الحضور لحد ' + dmy(l.asOf) + '، ومخصوم منه الإجازات المعتمدة على البوابة بعد التاريخ ده. أيام الراحة والإجازات الرسمية جوه الإجازة مش بتتخصم. | Balance from the attendance file up to ' + dmy(l.asOf) + ', less the leaves approved on the portal after that date. Rest days and official holidays inside a leave are not deducted.');
-      if (l.casualLimit != null) { $('lvCas').textContent = l.casualLeft; $('lvCasA').textContent = 'العارضة المتاحة (من ' + l.casualLimit + ')'; $('lvCasE').textContent = 'Casual left (of ' + l.casualLimit + ')'; }
+      if (l.casualLimit != null) { var cn = !(l.casualLimit > 0); $('lvCas').textContent = cn ? l.casualUsed : l.casualLeft; $('lvCasA').textContent = cn ? 'العارضة المستخدمة السنة دي' : 'العارضة المتاحة (من ' + l.casualLimit + ')'; $('lvCasE').textContent = cn ? 'Casual used this year' : 'Casual left (of ' + l.casualLimit + ')'; }
       var cp = l.comp;
       $('compCard').classList.toggle('hidden', !(cp && cp.has));
       if (cp && cp.has) {
@@ -5857,6 +5965,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
      sick may start up to 7 days back; reason required for casual / sick / unpaid (and for every non-leave request) */
   function leaveRuleOf(sub) {
     var t = TYPES.filter(function (x) { return x.Type === sub; })[0] || { Type: sub, NameAr: '' };
+    if (t.Eff) return t.Rule || '';   // the service sends the rule group chosen in the HR app
     var en = String(t.Type || '').toLowerCase(), ar = String(t.NameAr || '');
     if (/casual/.test(en) || /عارض/.test(ar)) return 'casual';
     if (/sick/.test(en) || /مرض/.test(ar)) return 'sick';
@@ -5872,49 +5981,61 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
   function isoLocal(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function todayLocal(off) { var d = new Date(); d.setDate(d.getDate() + (off || 0)); return isoLocal(d); }
   /* unpaid leave can start on a past day of the current payroll period (26th -> 25th) */
-  function payPeriodStart() { var d = new Date(); if (d.getDate() < 26) d.setMonth(d.getMonth() - 1, 26); else d.setDate(26); return isoLocal(d); }
+  function payPeriodStart() { return periodFrom(periodOf(isoLocal(new Date()))); }
+  /* the limits of the chosen type, as set in the HR app (Control center); an older service has no Eff, so the general rules are used */
+  function typeEff(sub) {
+    var t = TYPES.filter(function (x) { return x.Type === sub; })[0]; if (t && t.Eff) return t.Eff;
+    var ru = leaveRuleOf(sub), R = CFG.rules, M = R.leaveMax || {}, e = { max: M[ru] || 0, unit: 'day', year: 0, back: 0, reason: /^(casual|sick|unpaid)$/.test(ru), docs: ru === 'sick' || ru === 'paternity' ? 'opt' : 'no', times: 0, deg: R.bereave };
+    if (ru === 'annual') e.max = R.annualMax; if (ru === 'casual') { e.max = R.casualPerReq; e.year = R.casualYear; e.back = -1; } if (ru === 'sick') e.back = R.sickBack; if (ru === 'unpaid') e.back = -2; if (ru === 'maternity') { e.max = R.maternityMonths || 4; e.unit = 'month'; }
+    return e;
+  }
+  function curEff() { return typeEff($('lvSub').value); }
   function currentRule() { var k = $('rType').value; return k === 'Leave' ? leaveRuleOf($('lvSub').value) : ''; }
-  function reasonRequired() { var k = $('rType').value; return k !== 'Leave' || /^(casual|sick|unpaid)$/.test(currentRule()); }
+  function reasonRequired() { var k = $('rType').value; return k !== 'Leave' || !!curEff().reason; }
   function applyRules() {
     var k = $('rType').value, rule = currentRule(), isLv = k === 'Leave' || k === 'Mission';
-    var R = CFG.rules, min = !isLv ? '' : rule === 'casual' ? '' : rule === 'sick' ? todayLocal(-R.sickBack) : rule === 'unpaid' ? payPeriodStart() : todayLocal(0);
+    var R = CFG.rules, E = isLv ? curEff() : {}, min = !isLv || E.back === -1 ? '' : E.back === -2 ? payPeriodStart() : todayLocal(-(E.back || 0));
     ['lvFrom', 'lvTo'].forEach(function (id) { if (min) $(id).setAttribute('min', min); else $(id).removeAttribute('min'); });
     if ($('lvFrom').value) $('lvTo').setAttribute('min', $('lvFrom').value > (min || '') ? $('lvFrom').value : min);
     $('reasonLbl').innerHTML = reasonRequired() ? bi('السبب', 'Reason') : bi('السبب (اختياري)', 'Reason (optional)');
-    $('sickBox').classList.toggle('hidden', !(k === 'Leave' && (rule === 'sick' || rule === 'paternity')));
-    $('sickLbl').innerHTML = rule === 'paternity'
-      ? bi('مستندات (اختياري): شهادة الميلاد أو أي مستند، صور أو PDF، لحد ' + arFiles(R.sickFiles) + '، الملف لحد ' + R.sickMB + ' ميجا', 'Documents (optional): birth certificate or any document, images or PDF, up to ' + R.sickFiles + ' files, ' + R.sickMB + ' MB each')
-      : bi('مستندات المرضي (اختياري): صور أو PDF، لحد ' + arFiles(R.sickFiles) + '، الملف لحد ' + R.sickMB + ' ميجا', 'Sick-leave documents (optional): images or PDF, up to ' + R.sickFiles + ' files, ' + R.sickMB + ' MB each');
+    $('sickBox').classList.toggle('hidden', !(k === 'Leave' && E.docs && E.docs !== 'no'));
+    var dq = E.docs === 'req', dw = rule === 'paternity' ? ['شهادة الميلاد أو أي مستند', 'birth certificate or any document'] : rule === 'sick' ? ['مستندات المرضي', 'sick-leave documents'] : ['مستندات الإجازة', 'leave documents'];
+    $('sickLbl').innerHTML = bi(dw[0] + (dq ? ' (إجباري)' : ' (اختياري)') + ': صور أو PDF، لحد ' + arFiles(R.sickFiles) + '، الملف لحد ' + R.sickMB + ' ميجا', dw[1].charAt(0).toUpperCase() + dw[1].slice(1) + (dq ? ' (required)' : ' (optional)') + ': images or PDF, up to ' + R.sickFiles + ' files, ' + R.sickMB + ' MB each');
     $('bvBox').classList.toggle('hidden', !(k === 'Leave' && rule === 'bereavement'));
-    var mx = k === 'Leave' && rule === 'maternity' ? ruleMaxTo(rule, $('lvFrom').value) : '';
+    var mx = k === 'Leave' && E.unit === 'month' && E.max > 0 ? ruleMaxTo(rule, $('lvFrom').value) : '';
     previewDays(k, rule);
     if (mx) { $('lvTo').setAttribute('max', mx); if ($('lvTo').value && $('lvTo').value > mx) $('lvTo').value = mx; }
     else $('lvTo').removeAttribute('max');
     var cpx = state.leave && state.leave.comp;
-    var LM = R.leaveMax || {}, BV = R.bereave || {};
-    var hint = k !== 'Leave' ? '' : rule === 'annual' ? 'بحد أقصى ' + arDays(R.annualMax) + ' في الطلب | At most ' + R.annualMax + ' days per request'
-      : rule === 'casual' ? 'بحد أقصى ' + arDays(R.casualPerReq) + ' في المرة، و' + arDays(R.casualYear) + ' في السنة، وتتخصم من الرصيد السنوي. ينفع تتقدّم بتاريخ فات. | At most ' + R.casualPerReq + ' days at a time and ' + R.casualYear + ' days a year, taken from the annual balance. It can be requested after its date.'
-      : rule === 'sick' ? 'بحد أقصى ' + arDays(LM.sick) + ' في الطلب، وينفع تبدأ لحد ' + arDays(R.sickBack) + ' فاتوا. السبب إجباري. | At most ' + LM.sick + ' days per request; it can start up to ' + R.sickBack + ' days ago. The reason is required.'
-      : rule === 'unpaid' ? 'بحد أقصى ' + arDays(LM.unpaid) + ' في الطلب. السبب إجباري. | At most ' + LM.unpaid + ' days per request. The reason is required.'
-      : rule === 'paternity' ? 'يوم واحد بس. ممكن ترفع شهادة الميلاد أو أي مستند. | One day only. You can attach the birth certificate or any document.'
-      : rule === 'comp' ? 'بحد أقصى ' + arDays(LM.comp) + ' في الطلب. ' + (cpx && cpx.has ? 'المتاح من رصيد الأيام التعويضية: ' + cpx.available + ' | At most ' + LM.comp + ' days per request. Available compensatory days: ' + cpx.available : 'مفيش رصيد أيام تعويضية، الطلب مش هيتقبل. | At most ' + LM.comp + ' days per request. You have no compensatory balance; the request will not be accepted.')
-      : rule === 'maternity' ? 'بحد أقصى ' + (R.maternityMonths || 4) + ' شهور. | At most ' + (R.maternityMonths || 4) + ' months.'
-      : rule === 'hajj' ? 'بحد أقصى ' + arDays(LM.hajj) + '. | At most ' + LM.hajj + ' days.'
-      : rule === 'bereavement' ? 'درجة أولى بحد أقصى ' + arDays(BV['1']) + '، ودرجة ثانية ' + arDays(BV['2']) + '. | First degree at most ' + BV['1'] + ' days; second degree ' + BV['2'] + ' day.' : '';
+    /* the hint is built from the limits themselves, so it always says what the service will accept */
+    var ha = [], he = [], add = function (a, e) { ha.push(a); he.push(e); }, moA = function (n) { return n === 1 ? 'شهر' : n === 2 ? 'شهرين' : n <= 10 ? n + ' شهور' : n + ' شهر'; }, dE = function (n) { return n + (n === 1 ? ' day' : ' days'); };
+    if (isLv) {
+      if (rule === 'bereavement') { var BV = E.deg || {}; add('درجة أولى بحد أقصى ' + arDays(BV['1']) + '، ودرجة ثانية ' + arDays(BV['2']), 'First degree at most ' + dE(BV['1']) + '; second degree ' + dE(BV['2'])); }
+      else if (E.max > 0) add('بحد أقصى ' + (E.unit === 'month' ? moA(E.max) : arDays(E.max)) + ' في الطلب', 'At most ' + (E.unit === 'month' ? E.max + (E.max === 1 ? ' month' : ' months') : dE(E.max)) + ' per request');
+      if (E.year > 0) add(arDays(E.year) + ' في السنة', dE(E.year) + ' a year');
+      if (rule === 'casual') { var cd0 = TYPES.filter(function (x) { return x.Type === $('lvSub').value; })[0]; if (!cd0 || !cd0.Eff || cd0.DeductsAnnual) add('بتتخصم من الرصيد السنوي', 'Taken from the annual balance'); }
+      if (E.back === -1) add('ينفع تتقدّم بتاريخ فات', 'It can be requested after its date'); else if (E.back === -2) add('ينفع بتاريخ فات داخل فترة الرواتب الحالية', 'A past date is allowed inside the current payroll period'); else if (E.back > 0) add('ينفع تبدأ لحد ' + arDays(E.back) + ' فاتوا', 'It can start up to ' + dE(E.back) + ' ago');
+      if (E.times > 0) add(E.times === 1 ? 'مرة واحدة طول مدة الخدمة' : E.times === 2 ? 'مرتين طول مدة الخدمة' : E.times + ' مرات طول مدة الخدمة', (E.times === 1 ? 'Once' : E.times + ' times') + ' during the whole service');
+      if (E.minSvc > 0) add('بعد ' + moA(E.minSvc) + ' خدمة على الأقل', 'After at least ' + E.minSvc + ' months of service');
+      if (E.gender) add(E.gender === 'F' ? 'للسيدات بس' : 'للرجال بس', E.gender === 'F' ? 'For women only' : 'For men only');
+      if (rule === 'comp') { if (cpx && cpx.has) add('المتاح من رصيد الأيام التعويضية: ' + cpx.available, 'Available compensatory days: ' + cpx.available); else add('مفيش رصيد أيام تعويضية، الطلب مش هيتقبل', 'You have no compensatory balance; the request will not be accepted'); }
+      if (k === 'Leave' && E.reason) add('السبب إجباري', 'The reason is required');
+      if (E.docs === 'req') add('المستند إجباري', 'A document is required');
+    }
+    var hint = ha.length ? ha.join('. ') + '. | ' + he.join('. ') + '.' : '';
     $('ruleHint').innerHTML = hint ? biText(hint) : ''; $('ruleHint').classList.toggle('hidden', !hint);
     renderSickList();
   }
   /* the last allowed end date for a leave rule (from the start date), or '' when the rule has no limit of its own */
   function ruleMaxDays(rule) {
-    var R = CFG.rules, M = R.leaveMax || {};
-    if (rule === 'bereavement') return (R.bereave || {})[$('bvDeg').value] || 0;
-    if (rule === 'annual') return R.annualMax; if (rule === 'casual') return R.casualPerReq;
-    return M[rule] || 0;
+    var E = curEff();
+    if (rule === 'bereavement') return (E.deg || {})[$('bvDeg').value] || 0;
+    return E.unit === 'month' ? 0 : E.max || 0;
   }
   function ruleMaxTo(rule, from) {
     if (!from) return '';
     var d = new Date(from + 'T00:00:00Z');
-    if (rule === 'maternity') { d.setUTCMonth(d.getUTCMonth() + (CFG.rules.maternityMonths || 4)); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); }
+    var E = curEff(); if (E.unit === 'month') { if (!(E.max > 0)) return ''; d.setUTCMonth(d.getUTCMonth() + E.max); d.setUTCDate(d.getUTCDate() - 1); return d.toISOString().slice(0, 10); }
     var n = ruleMaxDays(rule); if (!n) return '';
     d.setUTCDate(d.getUTCDate() + n - 1); return d.toISOString().slice(0, 10);
   }
@@ -5962,7 +6083,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     if (keep && j.people.some(function (p) { return p.EmpCode === keep && !p.Busy; })) sel.value = keep;
     $('coverReq').textContent = j.required ? L('(إجباري)', '(required)') : L('(اختياري)', '(optional)');
     $('coverHint').textContent = !j.people.length ? L('مفيش زملاء في إدارتك تختار منهم.', 'There are no colleagues in your department to choose from.')
-      : j.required ? L('الإجازة أكتر من 6 أيام، فلازم تحدد زميل من إدارتك يقوم بشغلك.', 'The leave is longer than 6 days, so choose a colleague from your department to cover for you.') : '';
+      : j.required ? (LANG === 'en' ? 'The leave is ' + (j.minSpan || 7) + ' days or more, so choose a colleague from your department to cover for you.' : 'الإجازة ' + (j.minSpan || 7) + ' أيام أو أكتر، فلازم تحدد زميل من إدارتك يقوم بشغلك.') : '';
     $('dlLvBox').classList.toggle('hidden', !j.canDelegate);
     if (j.canDelegate) {
       var cur = $('dlLvTo').value || (ed.deleg && ed.deleg.to) || '';
@@ -6116,7 +6237,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       if (!state.editing || state.editing.reqId !== r.ReqID) return;
       $('rType').value = r.Type; toggleFields(); $('rType').disabled = true;
       var reason = String(r.Reason || ''), m = /^\[([^\]]+)\]\s*/.exec(reason);
-      if (r.Type === 'Letter') { $('ltSub').value = r.SubType; $('ltTo').value = m ? m[1] : ''; if (m) reason = reason.slice(m[0].length); }
+      if (r.Type === 'Letter') { listPick($('ltSub'), r.SubType); $('ltTo').value = m ? m[1] : ''; if (m) reason = reason.slice(m[0].length); }
       else if (r.Type === 'MissingPunch') { $('punchFields').classList.remove('hidden'); loadMissingDays(r.From, r.PunchIn, r.PunchOut); }
       else if (r.Type === 'Permission') { $('pSub').value = r.SubType; if (m && TIMING_VAL[m[1]]) { $('pTiming').value = TIMING_VAL[m[1]]; reason = reason.slice(m[0].length); } $('pDate').value = r.From; $('pHours').value = r.Hours; }
       else { $('lvSub').value = r.SubType; $('lvFrom').value = r.From; $('lvTo').value = r.To; if (m && BV_VAL[m[1]]) { $('bvDeg').value = BV_VAL[m[1]]; reason = reason.slice(m[0].length); } }
@@ -6155,13 +6276,15 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       payload.to = $('lvTo').value;
       if (!payload.from || !payload.to) { msg($('submitMsg'), 'اختار تاريخ البداية والنهاية | Choose the start and end dates', 'err'); return; }
       var rl = currentRule(), nd = Math.round((new Date(payload.to + 'T00:00:00Z') - new Date(payload.from + 'T00:00:00Z')) / 86400000) + 1;
-      var R = CFG.rules, mxTo = ruleMaxTo(rl, payload.from);
+      var EF = curEff(), mxTo = ruleMaxTo(rl, payload.from);
       if (rl === 'bereavement') payload.degree = $('bvDeg').value;
-      if (rl === 'maternity' && mxTo && payload.to > mxTo) { msg($('submitMsg'), (rl === 'maternity' ? 'إجازة الوضع بحد أقصى ' + (R.maternityMonths || 4) + ' شهور | Maternity leave is at most ' + (R.maternityMonths || 4) + ' months' : 'النوع ده بحد أقصى ' + arDays(ruleMaxDays(rl)) + ' في الطلب | This leave type is at most ' + ruleMaxDays(rl) + ' day(s) per request'), 'err'); return; }
-      var cd = state.lvCount && state.lvCount.key === payload.subType + '|' + payload.from + '|' + payload.to ? state.lvCount.days : nd;
-      if (rl !== 'maternity' && rl !== 'annual' && rl !== 'casual' && ruleMaxDays(rl) && cd > ruleMaxDays(rl)) { msg($('submitMsg'), 'النوع ده بحد أقصى ' + arDays(ruleMaxDays(rl)) + ' في الطلب | This leave type is at most ' + ruleMaxDays(rl) + ' day(s) per request', 'err'); return; }
-      if (rl === 'annual' && cd > R.annualMax) { msg($('submitMsg'), 'الإجازة الاعتيادية بحد أقصى ' + arDays(R.annualMax) + ' في الطلب | Annual leave is at most ' + R.annualMax + ' days per request', 'err'); return; }
-      if (rl === 'casual' && cd > R.casualPerReq) { msg($('submitMsg'), 'الإجازة العارضة بحد أقصى ' + arDays(R.casualPerReq) + ' في المرة | Casual leave is at most ' + R.casualPerReq + ' days at a time', 'err'); return; }
+      if (EF.unit === 'month' && mxTo && payload.to > mxTo) { msg($('submitMsg'), 'النوع ده بحد أقصى ' + EF.max + ' شهور | This type is at most ' + EF.max + ' months', 'err'); return; }
+      var cd = state.lvCount && state.lvCount.key === payload.subType + '|' + payload.from + '|' + payload.to ? state.lvCount.days : nd, mxd = ruleMaxDays(rl);
+      if (mxd && cd > mxd) { msg($('submitMsg'), 'النوع ده بحد أقصى ' + arDays(mxd) + ' في الطلب | This type is at most ' + mxd + ' day(s) per request', 'err'); return; }
+      if (type === 'Leave' && EF.docs && EF.docs !== 'no') {
+        payload.docs = $('sickFiles').files.length;
+        if (EF.docs === 'req' && !state.editing && !payload.docs) { msg($('submitMsg'), 'النوع ده محتاج مستند، ارفعه الأول | This type needs a document; attach it first', 'err'); return; }
+      }
     } else {
       payload.subType = $('pSub').value;
       payload.timing = $('pTiming').value;
@@ -6523,7 +6646,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
     return '<div class="req-acts"><button type="button" class="sec" data-mxnew="' + esc(r.ReqID) + '">&#129534; ' + bi('إضافة تسوية مصاريف (اختياري)', 'Add expense settlement (optional)') + '</button></div>';
   }
   function mxRowHtml(x, i) {
-    var m = MXF.m, opts = Object.keys(MX_KIND).map(function (k) { return '<option value="' + k + '"' + (x.k === k ? ' selected' : '') + '>' + esc(mxKind(k)) + '</option>'; }).join('');
+    var m = MXF.m, opts = (CFG.lists && CFG.lists.mxKind ? CFG.lists.mxKind.filter(function (z) { return z.on || z.k === x.k; }).map(function (z) { return z.k; }) : Object.keys(MX_KIND)).map(function (k) { return '<option value="' + k + '"' + (x.k === k ? ' selected' : '') + '>' + esc(mxKind(k)) + '</option>'; }).join('');
     return '<div class="mxrow" data-mxr="' + i + '"><div><label>' + bi('التاريخ', 'Date') + '</label><input type="date" data-mxi="' + i + '" data-mxf="d" min="' + esc(m.From) + '" max="' + esc(m.To) + '" value="' + esc(x.d || '') + '"></div>' +
       '<div><label>' + bi('النوع', 'Type') + '</label><select data-mxi="' + i + '" data-mxf="k">' + opts + '</select></div>' +
       '<div class="mxw"><label>' + bi('البيان', 'Description') + '</label><input type="text" maxlength="120" data-mxi="' + i + '" data-mxf="t" value="' + esc(x.t || '') + '"></div>' +
@@ -6649,7 +6772,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
            stepsHtml(r) + thBtn('Requests', r.ReqID) + reqActs(r, 'Requests') + '</div>';
   }
   function rosMineCard(s) {
-    var st = { Pending: ['تحت المراجعة عند HR', 'Under HR review', 'Pending'], Approved: ['اتعتمد', 'Approved', 'Approved'], Rejected: ['اترفض', 'Rejected', 'Rejected'], Withdrawn: ['اتسحب', 'Withdrawn', 'Withdrawn'] }[s.Status] || [s.Status, s.Status, ''];
+    var st = { Pending: ['تحت المراجعة عند HR', 'Under HR review', 'Pending'], Approved: ['اعتمد', 'Approved', 'Approved'], Rejected: ['اترفض', 'Rejected', 'Rejected'], Withdrawn: ['اتسحب', 'Withdrawn', 'Withdrawn'] }[s.Status] || [s.Status, s.Status, ''];
     return '<div class="req"><div class="top"><b>' + esc((s.Kind === 'Plan' ? L('جدول المناوبات', 'Roster') : L('تعديل جدول المناوبات', 'Roster change')) + ' · ' + s.Period + ' · ' + s.Codes.length + ' ' + L('موظف', 'employees')) + '</b><span class="badge b-' + st[2] + '">' + bi(st[0], st[1]) + '</span></div>' +
       '<div class="meta">' + esc(dmy(String(s.SubmittedAt).slice(0, 10))) + '</div>' + (s.Note ? '<div class="meta">' + esc(s.Note) + '</div>' : '') + (s.HRNote ? '<div class="meta">' + esc(L('ملاحظة HR: ', 'HR note: ') + s.HRNote) + '</div>' : '') +
       (s.Status === 'Pending' ? '<div class="req-acts"><button type="button" class="sec" data-rosmw="' + esc(s.RosterID) + '">' + bi('سحب', 'Withdraw') + '</button></div>' : '') + '</div>';
@@ -7687,7 +7810,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
   ];
   function pdGic(g, small) { return '<span class="pd-gic' + (small ? ' sm' : '') + '" style="--gc:' + g.c + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + g.ic + '</svg></span>'; }
   function pdTabBtn(t) { return document.querySelector('#tabs button[data-tab="' + t + '"]'); }
-  function pdVisible(t) { var b = pdTabBtn(t); return !!(b && !b.classList.contains('hidden')); }
+  function pdVisible(t) { var b = pdTabBtn(t); return !!(b && !b.classList.contains('hidden') && !scrOff(t)); }
   var PD_OPEN_KEY = 'flexpet_home_open';
   function pdOpenList() { try { var a = JSON.parse(localStorage.getItem(PD_OPEN_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
   /* greeting: 4 parts of the day, the name in the active language, the date, and the weather of Suez */
@@ -7876,7 +7999,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')wxPickClose(
   }
   var PD_NAV_KEY = 'flexpet_nav_open';
   function pdNavOpen() { try { var a = JSON.parse(localStorage.getItem(PD_NAV_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
-  function pdMenuSync() { var open = pdNavOpen(); PD_GROUPS.forEach(function (g) { var hd = document.querySelector('#tabs .pd-navg[data-g="' + g.id + '"]'), op = open.indexOf(g.id) >= 0;
+  function pdMenuSync() { try { scrApply(); } catch (e) {} var open = pdNavOpen(); PD_GROUPS.forEach(function (g) { var hd = document.querySelector('#tabs .pd-navg[data-g="' + g.id + '"]'), op = open.indexOf(g.id) >= 0;
     if (hd) { hd.classList.toggle('hidden', !g.tabs.some(pdVisible)); hd.classList.toggle('open', op); hd.setAttribute('aria-expanded', op ? 'true' : 'false'); }
     g.tabs.forEach(function (t) { var b = pdTabBtn(t); if (b) b.classList.toggle('pd-gclosed', !op); }); }); }
   function pdNavToggle(id) { var a = pdNavOpen(), k = a.indexOf(id); if (k < 0) a = [id]; else a.splice(k, 1); try { localStorage.setItem(PD_NAV_KEY, JSON.stringify(a)); } catch (e) {} pdMenuSync(); }

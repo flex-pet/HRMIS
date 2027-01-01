@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c22",
+ "version": "Flex-HRMIS_251226c27",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,48 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c27": {
+   "title": "Arabic wording of approvals",
+   "items": [
+    "Arabic notices and messages now use a corrected word for \"approved\"."
+   ]
+  },
+  "Flex-HRMIS_251226c26": {
+   "title": "Control center: requests, notices, screens and texts",
+   "items": [
+    "New tabs: \"Requests & limits\", \"Notices\", \"Screens\" and \"Texts\".",
+    "\"Master Data\" and \"Lists Setting\" are now one screen, \"Lists & master data\", without the lists that have a screen of their own.",
+    "Repeated settings were removed from Portal settings, Attendance settings and Settings & Sources, with a link to the Control center instead.",
+    "Fixed: the portal accepted only 3 attachments for an action even when the limit was higher."
+   ]
+  },
+  "Flex-HRMIS_251226c25": {
+   "title": "Control center: payroll, attendance and appearance",
+   "items": [
+    "\"Payroll & attendance\" tab: the payroll month start for the program and the portal together, the tax brackets, sick days from the attendance, and how any work schedule type is calculated.",
+    "\"Appearance\" tab: the logo, backgrounds, colours (light and dark), attendance day colours and effects, for every user.",
+    "Every change has a starting month or date and a change log; present values stay until you change them.",
+    "Fixed: the logo on PowerPoint covers did not show."
+   ]
+  },
+  "Flex-HRMIS_251226c24": {
+   "title": "Control center: lists and the penalty regulation",
+   "items": [
+    "\"Lists\" tab: HR letters, asset categories, hiring request reasons and mission expense items can be edited and added from the screen and show in the portal.",
+    "\"Penalties & rewards\" tab: the limits, the types and the whole violation regulation, with new violations and groups.",
+    "New penalty steps start from a date you choose, and apply to the attendance penalties from the same date."
+   ]
+  },
+  "Flex-HRMIS_251226c23": {
+   "title": "Control center: leave types and all their rules",
+   "items": [
+    "A new \"Control center\" screen for the super admin: add, edit or turn off any leave type with its pay, annual deduction, limits, documents and past dates, with a log of every change.",
+    "This list drives the portal, the attendance, the balance and the payroll together, so a new type is never counted as an absence.",
+    "A type taken from the annual balance is now deducted in the HR balance too, and turning a type off no longer gives its old days back.",
+    "A casual yearly limit of 0 now means no limit.",
+    "The portal shows the limits of each type as they are saved."
+   ]
+  },
   "Flex-HRMIS_251226c22": {
    "title": "Waiting approval step in dark mode",
    "items": [
@@ -3770,7 +3812,7 @@ window.FLEX_GUIDE_EN={
    "blocks": [
     [
      "p",
-     "Reviews leave and mission requests and attendance records within the payroll cycle (from the 26th to the 25th). It is an alert and reconciliation page only and does not calculate net pay."
+     "Reviews leave and mission requests and attendance records within the payroll cycle (from the payroll start day; originally the 26th to the 25th). It is an alert and reconciliation page only and does not calculate net pay."
     ],
     [
      "kv",
@@ -4583,26 +4625,31 @@ window.FLEX_GUIDE_EN={
    "where": "Menu ›  › بصمة الموبايل"
   },
   "masterdata": {
-   "title": "Master data",
-   "tags": "master data lists values add edit delete export reload",
+   "title": "Lists: reference lists and extra values",
+   "tags": "master data reference lists universities qualifications recruitment sources values add edit export",
    "blocks": [
     [
      "p",
-     "One place to manage the value lists that appear in the dropdowns on the other screens. Each list has a name and holds its items."
+     "Two tabs of the \"Lists & master data\" screen."
+    ],
+    [
+     "kv",
+     [
+      [
+       "Reference lists",
+       "Universities, specializations, qualifications, recruitment sources, requisition and service end reasons, exit summaries and overall grades. Kept on the server."
+      ],
+      [
+       "Extra values",
+       "For the lists without a screen of their own: locations, cost centers, training types, nationalities and others."
+      ]
+     ]
     ],
     [
      "list",
      [
-      "The lists include: departments, sections, units, positions, grades, employee status and classification, contract type, plants, cost centers, shifts, leave types, separation reasons, recruitment sources, candidate statuses, qualifications, majors, universities, training (type, category, method, status, priority), performance rating, competencies, KPIs, payment methods, nationality, absence type, disciplinary action and more.",
-      "Each list has buttons: add an item, edit, delete, toggle an item, export, and reload from the source."
-     ]
-    ],
-    [
-     "steps",
-     [
-      "Open the list you need.",
-      "Add a new item or edit an existing name.",
-      "If you delete an item make sure it is not used in records."
+      "Leave types, penalties, work schedules, HR letters and asset categories are in the Control center.",
+      "The requisition reasons here belong to the recruitment register. The reasons managers see in the portal are in the Control center, \"Lists\" tab."
      ]
     ],
     [
@@ -4612,13 +4659,272 @@ window.FLEX_GUIDE_EN={
    ],
    "where": "Menu ›  › البيانات الأساسية"
   },
+  "ctrl": {
+   "title": "Control center: leave types and their rules",
+   "tags": "control center leave types add edit annual deduction paid unpaid yearly limit change log super admin",
+   "blocks": [
+    [
+     "p",
+     "A screen for the super admin only. One list drives the portal requests, the attendance, the annual balance and the payroll together."
+    ],
+    [
+     "kv",
+     [
+      [
+       "Edit / + New type",
+       "Opens every rule of the type: name, pay, annual deduction, limits and documents."
+      ],
+      [
+       "Rule group",
+       "Decides which balance the type counts on (annual, casual, compensatory...). Choosing it fills in its original values."
+      ],
+      [
+       "Paid share of the day",
+       "100 = full pay. Below that, the difference is deducted when the payroll is linked to the attendance."
+      ],
+      [
+       "Pay and deduction start from",
+       "The change applies from this date; earlier days keep their old calculation."
+      ],
+      [
+       "Back to the original values",
+       "Puts the rules of the type back; nothing is saved until you press Save."
+      ],
+      [
+       "Change log",
+       "Who changed what and when, with the old and new values."
+      ]
+     ]
+    ],
+    [
+     "list",
+     [
+      "Turning a type off hides it from new requests only. Older leaves of it keep counting.",
+      "Zero in any limit means no limit.",
+      "New rules apply to new requests; approved requests do not change."
+     ]
+    ],
+    [
+     "note",
+     "The English name is fixed after the first save because older requests and attendance use it."
+    ]
+   ],
+   "where": ""
+  },
+  "ctrl2": {
+   "title": "Control center: lists and the penalty regulation",
+   "tags": "control center lists letters assets hiring reasons mission expenses rewards penalties regulation violations",
+   "blocks": [
+    [
+     "p",
+     "Two tabs of the Control center for the super admin: \"Lists\" and \"Penalties & rewards\". Each has its own Save button and change log."
+    ],
+    [
+     "kv",
+     [
+      [
+       "Lists",
+       "HR letters, asset categories, hiring request reasons and mission expense items: add, rename, reorder and turn off."
+      ],
+      [
+       "Penalty limits",
+       "The most deduction in a month, the time to impose a penalty, the precautionary suspension and the attachments. You can make them stricter, not looser than the labour law."
+      ],
+      [
+       "Penalty and reward types",
+       "The name, the allowed values and on or off. A new type is recorded as an action and does not affect the payroll."
+      ],
+      [
+       "Violation regulation",
+       "The text and group of each violation and the highest penalty each time, and new violations."
+      ]
+     ]
+    ],
+    [
+     "list",
+     [
+      "New penalty steps start from a date you choose; earlier incidents keep the old regulation.",
+      "Violations 1a, 1b, 2a, 2b, 3, 4, 6, 7 and 10 are applied by the attendance, so their steps are a warning or deduction days only, and they cannot be turned off.",
+      "What you turn off disappears from new requests; older requests stay as they are."
+     ]
+    ],
+    [
+     "note",
+     "Review changes to the regulation with legal affairs before saving them."
+    ]
+   ],
+   "where": ""
+  },
+  "ctrl3": {
+   "title": "Control center: payroll and attendance",
+   "tags": "control center payroll month start tax brackets sick leave work schedule rest absence",
+   "blocks": [
+    [
+     "p",
+     "The \"Payroll & attendance\" tab of the Control center, for the super admin. Every change has a starting month or date, so earlier months do not change."
+    ],
+    [
+     "kv",
+     [
+      [
+       "Payroll month start",
+       "One day for the attendance, payroll, penalties, work schedules and the portal. The table below it shows how many days the month before the change will have."
+      ],
+      [
+       "Payroll tax brackets",
+       "The start, tax and rate of each bracket, compared with the present ones before saving."
+      ],
+      [
+       "Sick leave in the payroll",
+       "Takes the sick days the attendance deducts instead of typing them. A figure typed for an employee wins."
+      ],
+      [
+       "Work schedule types",
+       "For any type besides the built-in ones, choose how it is calculated and its rest days. Without that no absence is worked out for it."
+      ]
+     ]
+    ],
+    [
+     "list",
+     [
+      "The sick-leave link needs the days source Time Management and \"Link attendance days\".",
+      "The month start cannot change for a month that already has a recorded work schedule; choose a later one.",
+      "The work schedule deadlines and the missing-punch grace move with the start day."
+     ]
+    ],
+    [
+     "note",
+     "Check the tax brackets with your tax accountant before saving."
+    ]
+   ],
+   "where": ""
+  },
+  "ctrl4": {
+   "title": "Control center: appearance",
+   "tags": "control center logo colours background effects movement dark light appearance",
+   "blocks": [
+    [
+     "p",
+     "The \"Appearance\" tab changes how the program and the portal look for every user."
+    ],
+    [
+     "kv",
+     [
+      [
+       "Logo and backgrounds",
+       "A logo on white for print-outs, a logo for the dark bar, and the bar, home and sign-in backgrounds."
+      ],
+      [
+       "Colours",
+       "Each colour has a light and a dark shade, with a preview before saving."
+      ],
+      [
+       "Attendance day colours",
+       "Late, absence, rest and leave colours in the portal calendar and the attendance sheet."
+      ],
+      [
+       "Effects and movement",
+       "Turn each group of movement on or off."
+      ]
+     ]
+    ],
+    [
+     "list",
+     [
+      "A colour that makes text hard to read is not saved; the button next to the warning fixes it.",
+      "An appearance set for one computer in Settings covers the shared one there.",
+      "\"Put the whole appearance back\" restores everything once you save."
+     ]
+    ],
+    [
+     "note",
+     "The app icon on the phone and the logo inside Word templates are fixed files and do not change from the screen."
+    ]
+   ],
+   "where": ""
+  },
+  "ctrl5": {
+   "title": "Control center: requests, limits and notices",
+   "tags": "control center request types on off limits numbers notices texts email variables",
+   "blocks": [
+    [
+     "p",
+     "Two tabs for the super admin: \"Requests & limits\" and \"Notices\"."
+    ],
+    [
+     "kv",
+     [
+      [
+       "Turn request types on and off",
+       "A type that is off disappears from the portal. Its older requests continue as usual."
+      ],
+      [
+       "Limits and numbers",
+       "Every number of the system: request, permission, missing punch, work schedule and delegation limits and how long data is kept, each with its original value and allowed range."
+      ],
+      [
+       "Notice texts",
+       "Change any notice in Arabic and English. A word between { } is replaced by the name, type or date."
+      ],
+      [
+       "The e-mail frame",
+       "The sender name, start of the subject, bar, button and last line."
+      ]
+     ]
+    ],
+    [
+     "list",
+     [
+      "Approval, decision and announcement notices can be reworded but not turned off.",
+      "Turning e-mails on and choosing who gets them is in Portal settings, \"E-mails\"."
+     ]
+    ]
+   ],
+   "where": ""
+  },
+  "ctrl6": {
+   "title": "Control center: screens and texts",
+   "tags": "control center screens menu order hide name texts button title message",
+   "blocks": [
+    [
+     "p",
+     "The \"Screens\" tab is for the menus and the \"Texts\" tab for any fixed wording on the screens. Changes show for every user."
+    ],
+    [
+     "kv",
+     [
+      [
+       "Program menu",
+       "The name of a screen and group, the order, moving between groups, and showing or hiding."
+      ],
+      [
+       "Portal menu",
+       "Names, showing and hiding. The order is changed with the \"Arrange\" button in the portal itself."
+      ],
+      [
+       "Texts",
+       "Search for any title, button or message and write the new text in Arabic and English."
+      ]
+     ]
+    ],
+    [
+     "list",
+     [
+      "Hiding from the menu is not a permission; who may open a screen is set in \"Users & permissions\".",
+      "A text changes everywhere it is written the same way.",
+      "A sentence with a changing number or name inside is not edited from \"Texts\"."
+     ]
+    ]
+   ],
+   "where": ""
+  },
   "setlists": {
-   "title": "Settings lists",
+   "title": "Lists & master data",
    "tags": "lists departments sections units positions grades unify",
    "blocks": [
     [
      "p",
-     "Manage the lists of departments, sections, units, positions and grades that appear in the dropdown lists across the program."
+     "One screen for every dropdown list, instead of two. Tabs: departments & positions, reference lists, contract types, extra values and fixed lists."
     ],
     [
      "list",
@@ -5015,7 +5321,7 @@ window.FLEX_GUIDE_EN={
    "blocks": [
     [
      "p",
-     "The \"Daily attendance\" tab shows your attendance day by day over the month period (from the 26th to the 25th). If you have an approved roster, \"My roster\" appears on the same screen."
+     "The \"Daily attendance\" tab shows your attendance day by day over the month period (originally from the 26th to the 25th). If you have an approved roster, \"My roster\" appears on the same screen."
     ],
     [
      "steps",
