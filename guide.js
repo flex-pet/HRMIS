@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226c27",
+ "version": "Flex-HRMIS_251226c28",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226c27",
-  "page": "Flex-HRMIS_251226c27",
-  "portal": "Flex-HRMIS_251226c27"
+  "code": "Flex-HRMIS_251226c28",
+  "page": "Flex-HRMIS_251226c28",
+  "portal": "Flex-HRMIS_251226c28"
  },
  "guides": [
   {
@@ -3818,6 +3818,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226c28",
+   "date": "2027-01-01",
+   "title": "أحجام بوكسات الصفحة الرئيسية",
+   "items": [
+    "زرار تغيير الأحجام اتنقل لمركز التحكم، تبويب «المظهر»، واتشال قسم المظهر من «الإعدادات والمصادر»."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226c27",
    "date": "2027-01-01",

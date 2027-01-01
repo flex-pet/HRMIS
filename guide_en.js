@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c27",
+ "version": "Flex-HRMIS_251226c28",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c28": {
+   "title": "Home page box sizes",
+   "items": [
+    "The resize buttons moved to the Control center, \"Appearance\" tab, and the Appearance section was removed from Settings & Sources."
+   ]
+  },
   "Flex-HRMIS_251226c27": {
    "title": "Arabic wording of approvals",
    "items": [
