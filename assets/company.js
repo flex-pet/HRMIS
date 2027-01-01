@@ -55,10 +55,19 @@ var coName = (function () {
 COMPANY.filePlants = (COMPANY.plants || []).slice();
 function companyPlantsOk(l) { return !!(l && l.length && l.every(function (p) { return /^[A-Z0-9\u0600-\u06FF][A-Z0-9\u0600-\u06FF _-]{0,14}$/.test(p); })); }
 try { (function () { var s = JSON.parse(localStorage.getItem('company_plants') || 'null'); if (companyPlantsOk(s)) COMPANY.plants = s; })(); } catch (e) { /* the list above */ }
+/* renamed plants (old name -> new) and the central departments saved on the server (null = never saved) */
+function companyPlantsMore() {
+  try { COMPANY.plantAlias = JSON.parse(localStorage.getItem('company_plant_alias') || '{}') || {}; } catch (e) { COMPANY.plantAlias = {}; }
+  try { var c = JSON.parse(localStorage.getItem('company_central') || 'null'); COMPANY.central = Array.isArray(c) ? c : null; } catch (e) { COMPANY.central = null; }
+}
+companyPlantsMore();
 /* keeps the server's list (null = none saved); true when the list to use is no longer the one this page started with */
-function companyPlants(list) {
+function companyPlants(list, alias, central) {
   try {
     if (companyPlantsOk(list)) localStorage.setItem('company_plants', JSON.stringify(list)); else localStorage.removeItem('company_plants');
+    if (alias !== undefined) localStorage.setItem('company_plant_alias', JSON.stringify(alias || {}));
+    if (central !== undefined) { if (Array.isArray(central)) localStorage.setItem('company_central', JSON.stringify(central)); else localStorage.removeItem('company_central'); }
+    companyPlantsMore();
     var s = JSON.parse(localStorage.getItem('company_plants') || 'null');
     return JSON.stringify(companyPlantsOk(s) ? s : COMPANY.filePlants) !== JSON.stringify(COMPANY.plants);
   } catch (e) { return false; }

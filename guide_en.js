@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c48",
+ "version": "Flex-HRMIS_251226c49",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,14 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c49": {
+   "title": "Plants and central departments moved into Lists",
+   "items": [
+    "Control center > Lists > Plants: add, order, rename and delete plants, and choose the central departments in the same place.",
+    "A new plant name is applied to the data saved under the old one, and older Excel files are read with the new name.",
+    "Central departments are now saved on the server instead of the browser, and their card left the manpower plan."
+   ]
+  },
   "Flex-HRMIS_251226c48": {
    "title": "Control center opens on Plants",
    "items": [

@@ -59,7 +59,7 @@ RULES: keep HRA_CODE_EXPECTED here equal to CODE_VERSION in Code.gs. Never put s
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' data: blob: https: https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://www.gstatic.com https://fcmregistrations.googleapis.com https://firebaseinstallations.googleapis.com https://www.googleapis.com; worker-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script src="assets/company.js?v=010127d" charset="utf-8"></script>
+<script src="assets/company.js?v=010127e" charset="utf-8"></script>
 <script>/* signed in already (page refresh): hide the login screen until the session is checked */try{if(sessionStorage.getItem('flexpet_portal_token'))document.documentElement.classList.add('resuming')}catch(e){}</script>
 <title>HR Portal</title>
 <link rel="icon" type="image/png" sizes="192x192" id="appIcon" href="assets/icons/portal-192.png">
@@ -3309,7 +3309,7 @@ header .hdr-btns button:hover:not(:disabled),header .hdr-btns button:focus-visib
       if (!j || !j.ok || !j.d) return; var r = { at: j.at, iv: j.d.iv || '', d: j.d, img: j.d.iv ? (j.img || o.img || {}) : {} }; window.__look = r;
       try { localStorage.setItem('flexpet_look_v1', JSON.stringify(r)); } catch (e) { try { localStorage.removeItem('flexpet_look_v1'); } catch (e2) {} }
       window.__lookCss(r); lookUse(r); scrRefresh();
-      if ('plants' in j.d && typeof companyPlants === 'function' && companyPlants(j.d.plants)) COMPANY.plants = j.d.plants || COMPANY.filePlants;
+      if ('plants' in j.d && typeof companyPlants === 'function' && companyPlants(j.d.plants, j.d.palias, j.d.central)) COMPANY.plants = j.d.plants || COMPANY.filePlants;
     }).catch(function () { /* the present look stays */ });
   }
   setTimeout(function () { try { if (window.__look) { window.__lookCss(window.__look); lookUse(window.__look); scrRefresh(); } } catch (e) {} }, 0);
