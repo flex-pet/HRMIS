@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226c43",
+ "version": "Flex-HRMIS_251226c45",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226c43",
-  "page": "Flex-HRMIS_251226c43",
-  "portal": "Flex-HRMIS_251226c43"
+  "code": "Flex-HRMIS_251226c45",
+  "page": "Flex-HRMIS_251226c45",
+  "portal": "Flex-HRMIS_251226c45"
  },
  "guides": [
   {
@@ -3820,6 +3820,22 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226c45",
+   "date": "2027-01-01",
+   "title": "شاشة المصانع",
+   "items": [
+    "تبويب «المصانع» في مركز التحكم: إضافة مصنع وترتيبه وحذفه، والمصنع اللي عليه موظفين مبيتحذفش."
+   ]
+  },
+  {
+   "v": "Flex-HRMIS_251226c44",
+   "date": "2027-01-01",
+   "title": "خانات قيادة الهيكل",
+   "items": [
+    "الأسماء الحالية بقت مكتوبة في الخانات كإدخال يتعدل أو يتمسح، والخانة الفاضية بتفضل فاضية."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226c43",
    "date": "2027-01-01",

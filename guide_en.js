@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c43",
+ "version": "Flex-HRMIS_251226c45",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,18 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c45": {
+   "title": "Plants screen",
+   "items": [
+    "A Plants tab in the Control center: add, order and delete plants; a plant with employees cannot be deleted."
+   ]
+  },
+  "Flex-HRMIS_251226c44": {
+   "title": "Chart leadership boxes",
+   "items": [
+    "The names in use are now written in the boxes as an entry you can change or delete; an empty box stays empty."
+   ]
+  },
   "Flex-HRMIS_251226c43": {
    "title": "Organization chart leadership",
    "items": [

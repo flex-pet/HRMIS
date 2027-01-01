@@ -19,7 +19,7 @@ var COMPANY = {
   lat: 29.9668,
   lon: 32.5498,
   timeZone: 'Africa/Cairo',              // clock on the home screen (the server: Script property COMPANY_TZ)
-  plants: ['CP-01', 'CP-02'],            // المصانع/الفروع، الأول هو الافتراضي (the server: Script property COMPANY_PLANTS)
+  plants: ['CP-01', 'CP-02'],            // المصانع/الفروع لو مفيش قايمة محفوظة من مركز التحكم («المصانع»)، الأول هو الافتراضي
   siteEn: 'Flex PET Egypt - Ain Sokhna',  // مكان العمل في التوصيف الوظيفي
   siteAr: 'فليكس بي إي تي مصر - العين السخنة'
 };
@@ -50,3 +50,16 @@ var coName = (function () {
   };
   return name;
 })();
+
+/* The plant list saved in the control center wins over the list above. The server sends it with the sign-in look; it is kept in this browser. */
+COMPANY.filePlants = (COMPANY.plants || []).slice();
+function companyPlantsOk(l) { return !!(l && l.length && l.every(function (p) { return /^[A-Z0-9\u0600-\u06FF][A-Z0-9\u0600-\u06FF _-]{0,14}$/.test(p); })); }
+try { (function () { var s = JSON.parse(localStorage.getItem('company_plants') || 'null'); if (companyPlantsOk(s)) COMPANY.plants = s; })(); } catch (e) { /* the list above */ }
+/* keeps the server's list (null = none saved); true when the list to use is no longer the one this page started with */
+function companyPlants(list) {
+  try {
+    if (companyPlantsOk(list)) localStorage.setItem('company_plants', JSON.stringify(list)); else localStorage.removeItem('company_plants');
+    var s = JSON.parse(localStorage.getItem('company_plants') || 'null');
+    return JSON.stringify(companyPlantsOk(s) ? s : COMPANY.filePlants) !== JSON.stringify(COMPANY.plants);
+  } catch (e) { return false; }
+}
