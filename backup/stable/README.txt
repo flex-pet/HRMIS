@@ -1,6 +1,6 @@
-آخر نسخة مستقرة (Last stable backup)
-تاريخ: 2026-12-18
-النسخة: page = Flex-HRMIS_181226a ، portal = Flex-HRMIS_171226c
-الأساس: commit 597b2d1
-الملفات: page.html, portal.html, firebase-messaging-sw.js (بدون Code.gs)
+آخر نسخة احتياطية (Last backup)
+تاريخ: 2027-01-01
+النسخة: page = Flex-HRMIS_251226c32 ، portal = Flex-HRMIS_251226c31
+الأساس: commit 719f26a
+الملفات: page.html, portal.html, guide.js, guide_en.js, firebase-messaging-sw.js (بدون ملفات السيرفر)
 للاسترجاع: انسخ الملفات من هنا لمكانها في الجذر.
