@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c52",
+ "version": "Flex-HRMIS_251226c54",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,21 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c54": {
+   "title": "Important numbers and useful links per country",
+   "items": [
+    "The portal’s important numbers and useful links now follow the country chosen under Company details (Egypt, Saudi Arabia, UAE, Qatar, Kuwait).",
+    "A super admin can add, edit and delete them under Control center → Lists → Numbers & links, or go back to the built-in list.",
+    "Check the numbers and links locally before relying on them.",
+    "The payslip now prints the current company logo."
+   ]
+  },
+  "Flex-HRMIS_251226c53": {
+   "title": "Payslip logo",
+   "items": [
+    "The payslip on the HR page now uses the logo uploaded under Appearance."
+   ]
+  },
   "Flex-HRMIS_251226c52": {
    "title": "Control center order",
    "items": [
