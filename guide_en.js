@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c45",
+ "version": "Flex-HRMIS_251226c47",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,18 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c47": {
+   "title": "Control center tab order",
+   "items": [
+    "The tabs now start with Plants, then Lists, then Chart leadership, then the rest."
+   ]
+  },
+  "Flex-HRMIS_251226c46": {
+   "title": "Help icon fix",
+   "items": [
+    "The help mark on the Plants and Chart leadership tabs now looks like the rest of the app."
+   ]
+  },
   "Flex-HRMIS_251226c45": {
    "title": "Plants screen",
    "items": [
