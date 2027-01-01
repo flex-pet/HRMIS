@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c36",
+ "version": "Flex-HRMIS_251226c37",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c37": {
+   "title": "Opening the page",
+   "items": [
+    "The company picture screen shown when the page opens was removed."
+   ]
+  },
   "Flex-HRMIS_251226c36": {
    "title": "Offer letter",
    "items": [

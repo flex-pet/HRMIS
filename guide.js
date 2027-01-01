@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226c36",
+ "version": "Flex-HRMIS_251226c37",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226c36",
-  "page": "Flex-HRMIS_251226c36",
-  "portal": "Flex-HRMIS_251226c36"
+  "code": "Flex-HRMIS_251226c37",
+  "page": "Flex-HRMIS_251226c37",
+  "portal": "Flex-HRMIS_251226c37"
  },
  "guides": [
   {
@@ -3820,6 +3820,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226c37",
+   "date": "2027-01-01",
+   "title": "فتح الصفحة",
+   "items": [
+    "اتشالت شاشة صورة الشركة اللي كانت بتظهر أول ما تفتح الصفحة."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226c36",
    "date": "2027-01-01",
