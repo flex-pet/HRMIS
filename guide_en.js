@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c33",
+ "version": "Flex-HRMIS_251226c34",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c34": {
+   "title": "Control center",
+   "items": [
+    "The Control center now opens on the Lists tab."
+   ]
+  },
   "Flex-HRMIS_251226c33": {
    "title": "Control center layout",
    "items": [
