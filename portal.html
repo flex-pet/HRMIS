@@ -1918,7 +1918,7 @@ html body input.dmy{height:46px!important;min-height:46px!important}
         <div id="kppMsgB"></div>
       </div>
       <div class="card rq-off" id="cmpCard">
-        <h2><span class="bi line"><span class="a">كفاءات الفريق</span><span class="e">Team competencies</span></span></h2>
+        <h2><span class="bi line"><span class="a">الكفاءات والنتيجة</span><span class="e">Competencies &amp; results</span></span></h2>
         <div id="cmpMsg"></div>
         <div id="cmpBody"><p class="small">جاري التحميل... | Loading...</p></div>
       </div>
@@ -3061,7 +3061,7 @@ html body input.dmy{height:46px!important;min-height:46px!important}
     rqteam: { ar: 'فريقي', en: 'My team', ico: 'staff', panes: ['staff', 'team'], subs: [
       { p: 'staff', v: '', ar: 'بيانات فريقي', en: 'My team' }, { p: 'team', v: 'pending', ar: 'طلبات فريقي', en: 'Team requests' }] },
     rqperf: { ar: 'إدارة الأداء', en: 'Performance management', ico: 'perf', panes: ['team'], subs: [
-      { p: 'team', v: 'kpp', ar: 'مؤشرات الأداء', en: 'Performance indicators' }, { p: 'team', v: 'krd', ar: 'قراءات المؤشرات', en: 'KPI readings' }, { p: 'team', v: 'cmp', ar: 'الكفاءات', en: 'Competencies' }] },
+      { p: 'team', v: 'kpp', ar: 'مؤشرات الأداء', en: 'Performance indicators' }, { p: 'team', v: 'krd', ar: 'قراءات المؤشرات', en: 'KPI readings' }, { p: 'team', v: 'cmp', ar: 'الكفاءات والنتيجة', en: 'Competencies & results' }] },
     rqmgr:  { ar: 'طلبات الإدارة', en: 'Management requests', ico: 'mgr', panes: ['mgr'], subs: [
       { p: 'mgr', v: 'new', ar: 'طلب جديد', en: 'New request' }, { p: 'mgr', v: 'status', ar: 'طلباتي للإدارة', en: 'My management requests' }] },
     rqhr:   { ar: 'موافقات HR', en: 'HR approvals', ico: 'hr', panes: ['hr', 'perm'], subs: [
@@ -4426,25 +4426,23 @@ html body input.dmy{height:46px!important;min-height:46px!important}
     api('performance', year ? { request: { year: year } } : undefined).then(function (j) {
       PERFY = j.years || [];
       var trH = perfTrainHtml(j.training);
-      if (!j.row) { $('perfBox').innerHTML = '<p class="small">' + biText('نتيجة تقييم الأداء بتظهر هنا بعد ما HR يعتمدها. | Your appraisal result appears here once HR approves it.') + '</p>' + trH; return; }
-      var r = j.row, f1 = function (x) { return x == null ? '—' : (Math.round(x * 1000) / 10) + '%'; }, sc = function (x) { return x == null ? '—' : String(Math.round(x * 100) / 100); };
-      var h = '';
+      if (!j.row) { $('perfBox').innerHTML = '<p class="small">' + biText('نتيجة تقييم الأداء بتظهر هنا بعد ما مديرك يعتمدها. | Your appraisal result appears here once your manager approves it.') + '</p>' + trH; return; }
+      var r = j.row, h = '';
       if (PERFY.length > 1) h += '<p style="margin:0 0 10px"><select id="perfYear">' + PERFY.map(function (y) { return '<option value="' + y + '"' + (y === r.year ? ' selected' : '') + '>' + y + '</option>'; }).join('') + '</select></p>';
-      h += '<div class="fg">' + fields([
-        ['السنة', 'Year', r.year], ['الدرجة النهائية', 'Final score', f1(r.final)], ['التقدير', 'Rating', r.rating],
-        ['درجة المؤشرات', 'KPI score', f1(r.kpiScore) + (r.kpiPct != null ? ' (' + Math.round(r.kpiPct * 100) + '%)' : '')],
-        ['درجة الكفاءات', 'Competency score', f1(r.compScore) + (r.kpiPct != null ? ' (' + Math.round((1 - r.kpiPct) * 100) + '%)' : '')],
-        ['تاريخ الاعتماد', 'Approved on', String(r.approvedAt || '').slice(0, 10)]]) + '</div>';
-      if (r.kpis && r.kpis.length) {
-        h += '<h4 style="margin:14px 0 6px">' + biText('المؤشرات | KPIs') + '</h4><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>' + biText('المؤشر | KPI') + '</th><th>' + biText('الوزن | Weight') + '</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>' + biText('السنوي | Annual') + '</th></tr></thead><tbody>' +
-          r.kpis.map(function (k) { return '<tr><td>' + esc(L(k.NameAr || k.NameEn, k.NameEn || k.NameAr)) + '</td><td>' + (k.Weight || 0) + '%</td>' + [0, 1, 2, 3].map(function (i) { var c = k.q && k.q[i]; return '<td>' + (c && c[2] != null ? f1(c[2]) : '—') + '</td>'; }).join('') + '<td><b>' + f1(k.annual) + '</b></td></tr>'; }).join('') + '</tbody></table></div>';
-      }
-      if (r.comps && r.comps.length) {
-        h += '<h4 style="margin:14px 0 6px">' + biText('الكفاءات | Competencies') + '</h4><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>' + biText('الكفاءة | Competency') + '</th><th>' + biText('التقييم | Rating') + '</th><th>' + biText('خطة التطوير | Development') + '</th></tr></thead><tbody>' +
-          r.comps.map(function (c) { return '<tr><td>' + esc(L(c.NameAr || c.NameEn, c.NameEn || c.NameAr)) + '</td><td>' + (c.Rating == null ? '—' : c.Rating) + (c.Gap ? ' ⚠' : '') + '</td><td>' + (c.Gap ? esc(c.DevAction || '') : '') + '</td></tr>'; }).join('') + (r.att ? '<tr><td>' + esc(L('الحضور والانتظام', 'Attendance')) + ' <span class="small">(' + Math.round(r.att.Pct * 100) + '%)</span></td><td>' + r.att.Rating + '</td><td></td></tr>' : '') + '</tbody></table></div>';
-      }
+      h += sumStage(r.stage, r.empResp, r.empNote) + sumHead(r) + sumTables(r);
+      if (r.empResp !== 'accept' && !state.viewCode) h += '<div id="pfRespMsg"></div><label>' + bi('ملاحظتك (لازمة لطلب المناقشة)', 'Your note (required to ask for a discussion)') + '</label><input type="text" id="pfRespNote" maxlength="300" value="' + esc(r.empNote || '') + '"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="xbtn" data-pfr="accept">' + bi('أوافق وأوقّع', 'Agree and sign') + '</button><button class="sec xbtn" data-pfr="discuss">' + bi('أطلب مناقشة', 'Ask for a discussion') + '</button></div>';
+      h += '<div style="margin-top:10px"><button class="sec xbtn" id="pfPrint">' + bi('طباعة', 'Print') + '</button></div>';
       $('perfBox').innerHTML = h + trH;
       var sel = $('perfYear'); if (sel) sel.onchange = function () { loadPerf(Number(sel.value)); };
+      var pr = $('pfPrint'); if (pr) pr.onclick = function () { var me = state.profile || state.me || {}; sumPrint(r, { code: me.EmpCode || '', name: L(me.NameAr || me.NameEn || '', me.NameEn || me.NameAr || ''), pos: L(me.PositionAr || me.Position || '', me.Position || me.PositionAr || '') }, { status: r.stage, resp: r.empResp, empAt: r.empAt }); };
+      Array.prototype.forEach.call(document.querySelectorAll('#perfBox button[data-pfr]'), function (bt) { bt.onclick = function () {
+        var resp = bt.getAttribute('data-pfr'), note = (($('pfRespNote') || {}).value || '').trim();
+        if (resp === 'discuss' && !note) { msg($('pfRespMsg'), L('اكتب اللي عايز تناقشه.', 'Write what you want to discuss.'), 'err'); return; }
+        if (!confirm(resp === 'accept' ? L('توقّع بالموافقة على النتيجة دي؟', 'Sign your agreement to this result?') : L('تبعت طلب المناقشة؟', 'Send the discussion request?'))) return;
+        bt.disabled = true;
+        api('perfRespond', { request: { year: r.year, response: resp, note: note } }).then(function () { toast(resp === 'accept' ? L('اتسجل توقيعك.', 'Your signature is recorded.') : L('اتبعت طلب المناقشة.', 'Discussion request sent.')); loadPerf(r.year); })
+          .catch(function (x) { bt.disabled = false; if (!handleError(x)) msg($('pfRespMsg'), x.message, 'err'); });
+      }; });
     }).catch(function (e) { if (!handleError(e)) $('perfBox').innerHTML = errHtml(e); });
   }
 
@@ -4670,7 +4668,8 @@ html body input.dmy{height:46px!important;min-height:46px!important}
     if (/^family-/.test(kind)) return { t: 'home', p: 'm' };
     if (kind === 'asset') return { t: 'home', p: 'a' };
     if (kind === 'profile-applied') return { t: 'home', p: 'p' };
-    if (/^kpi-/.test(kind) || kind === 'cmpsel') return { t: 'rqperf' };
+    if (/^kpi-/.test(kind) || kind === 'cmpsel' || kind === 'perfsum' || kind === 'perfsum-top') return { t: 'rqperf' };
+    if (kind === 'perfres') return { t: 'home', p: 'f' };
     if (kind === 'roster-hr') return { t: 'rqhr' };
     if (/^roster-/.test(kind)) return { t: 'ros' };
     if (/^delegation/.test(kind)) return { t: 'rqdlg' };
@@ -4687,7 +4686,7 @@ html body input.dmy{height:46px!important;min-height:46px!important}
     var tab = w.t;
     if (/^(new-for-manager|request-edited|request-withdrawn|withdraw-ask)$/.test(kind)) tab = isM ? 'mgr' : 'team';
     else if (/^(manager-|hr-|withdraw-|req-comment)/.test(kind)) tab = isM ? 'mgr' : 'mine';
-    else if (w.t === 'rqperf') { state.rqView.team = kind === 'cmpsel' ? 'cmp' : 'kpp'; if (kind === 'cmpsel') { CMP.tab = 'sel'; CSEL.d = null; CSEL.key = ''; } tab = 'team'; }
+    else if (w.t === 'rqperf') { state.rqView.team = kind === 'cmpsel' || kind === 'perfsum' || kind === 'perfsum-top' ? 'cmp' : 'kpp'; if (kind === 'cmpsel') { CMP.tab = 'sel'; CSEL.d = null; CSEL.key = ''; } if (kind === 'perfsum' || kind === 'perfsum-top') { CMP.tab = kind === 'perfsum' ? 'sum' : 'top'; SUM.d = null; SUM.sel = ''; } tab = 'team'; }
     selectTab(tab);
   }
   /* the red numbers: unread notices per place, plus what still waits for an action */
@@ -7255,6 +7254,84 @@ html body input.dmy{height:46px!important;min-height:46px!important}
     }
   });
 
+  /* the year's result: one summary used by the employee, his manager and the plant manager */
+  function sumPct(x) { return x == null || x === '' ? '—' : (Math.round(x * 1000) / 10) + '%'; }
+  function sumRate(r) { var b = (r.bands || []).filter(function (x) { return x.rating === r.rating; })[0]; return b ? (LANG === 'en' ? b.en : b.ar) : (r.rating || '—'); }
+  function sumTables(r) {
+    var h = '';
+    if (r.kpis && r.kpis.length) h += '<h4 style="margin:14px 0 6px">' + esc(L('المؤشرات', 'KPIs')) + '</h4><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>' + esc(L('المؤشر', 'KPI')) + '</th><th>' + esc(L('الوزن', 'Weight')) + '</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>' + esc(L('السنوي', 'Annual')) + '</th></tr></thead><tbody>' +
+      r.kpis.map(function (k) { return '<tr><td>' + esc(L(k.NameAr || k.NameEn, k.NameEn || k.NameAr)) + '</td><td>' + (k.Weight || 0) + '%</td>' + [0, 1, 2, 3].map(function (i) { var c = k.q && k.q[i]; return '<td>' + (c && c[2] != null ? sumPct(c[2]) : '—') + '</td>'; }).join('') + '<td><b>' + sumPct(k.annual) + '</b></td></tr>'; }).join('') + '</tbody></table></div>';
+    if (r.comps && r.comps.length) h += '<h4 style="margin:14px 0 6px">' + esc(L('الكفاءات', 'Competencies')) + '</h4><div style="overflow-x:auto"><table class="tbl"><thead><tr><th>' + esc(L('الكفاءة', 'Competency')) + '</th><th>' + esc(L('التقييم', 'Rating')) + '</th><th>' + esc(L('خطة التطوير', 'Development')) + '</th></tr></thead><tbody>' +
+      r.comps.map(function (c) { return '<tr><td>' + esc(L(c.NameAr || c.NameEn, c.NameEn || c.NameAr)) + '</td><td>' + (c.Rating == null ? '—' : c.Rating) + (c.Gap ? ' ⚠' : '') + '</td><td>' + (c.Gap ? esc(c.DevAction || '') : '') + '</td></tr>'; }).join('') + (r.att ? '<tr><td>' + esc(L('الحضور والانتظام', 'Attendance')) + ' <span class="small">(' + Math.round(r.att.Pct * 100) + '%)</span></td><td>' + r.att.Rating + '</td><td></td></tr>' : '') + '</tbody></table></div>';
+    return h;
+  }
+  function sumHead(r) {
+    return '<div class="fg">' + fields([['السنة', 'Year', r.year], ['الدرجة النهائية', 'Final score', sumPct(r.final)], ['التقدير', 'Rating', sumRate(r)],
+      ['درجة المؤشرات', 'KPI score', sumPct(r.kpiScore) + (r.kpiPct != null ? ' (' + Math.round(r.kpiPct * 100) + '%)' : '')],
+      ['درجة الكفاءات', 'Competency score', sumPct(r.compScore) + (r.kpiPct != null ? ' (' + Math.round((1 - r.kpiPct) * 100) + '%)' : '')]]) + '</div>';
+  }
+  /* where the result stands, for everyone who sees it */
+  function sumStage(st, resp, note, hrNote) {
+    var k = st === 'Approved' ? ['معتمدة نهائياً', 'Finally approved', 'Approved'] : st === 'HR' ? ['مستنية مدير المصنع', 'Waiting for the plant manager', 'Selected'] : st === 'Manager' ? ['اعتمدها المدير، مستنية HR', 'Approved by the manager, waiting for HR', 'Selected'] : st === 'Returned' ? ['مرتجعة للمدير', 'Returned to the manager', 'Rejected'] : ['من غير اعتماد', 'Not approved yet', 'Pending'];
+    var h = '<p style="margin:0 0 8px"><span class="badge b-' + k[2] + '">' + bi(k[0], k[1]) + '</span>';
+    if (resp) h += ' <span class="badge b-' + (resp === 'accept' ? 'Approved' : 'Pending') + '">' + (resp === 'accept' ? bi('الموظف وقّع بالموافقة', 'Signed by the employee') : bi('الموظف طالب مناقشة', 'Discussion requested')) + '</span>';
+    h += '</p>';
+    if (resp === 'discuss' && note) h += '<div class="msg info">' + esc(L('طلب المناقشة: ', 'To discuss: ') + note) + '</div>';
+    if (st === 'Returned' && hrNote) h += '<div class="msg err">' + esc(L('سبب الإرجاع: ', 'Reason: ') + hrNote) + '</div>';
+    return h;
+  }
+  function sumPrint(r, who, x) {
+    var dir = LANG === 'en' ? 'ltr' : 'rtl', T = function (a, e) { return esc(L(a, e)); };
+    var sign = x.resp === 'accept' ? L('وقّع إلكترونياً ', 'Signed electronically ') + String(x.empAt || '').slice(0, 10) : '';
+    var html = '<!doctype html><html dir="' + dir + '" lang="' + (LANG === 'en' ? 'en' : 'ar') + '"><head><meta charset="utf-8"><title>' + T('ملخص تقييم الأداء', 'Performance summary') + ' ' + r.year + ' - ' + esc(who.code) + '</title><style>@page{size:A4;margin:12mm}body{font:12px/1.5 "Segoe UI",Tahoma,Arial,sans-serif;margin:0;color:#111}img.lg{height:16mm}h1{font-size:17px;margin:6px 0}h4{margin:12px 0 4px;font-size:13px}table{width:100%;border-collapse:collapse}th,td{border:1px solid #999;padding:4px 6px;text-align:start;vertical-align:top}th{background:#eee}tr{page-break-inside:avoid}.sg{margin-top:22px}.sg td{height:56px;width:25%}</style></head><body>' +
+      '<img class="lg" alt="" src="' + JD_LOGO + '"><h1>' + T('ملخص تقييم الأداء', 'Performance summary') + ' ' + r.year + (x.status === 'Approved' ? '' : ' (' + T('غير نهائي', 'Not final') + ')') + '</h1>' +
+      '<table><tr><th>' + T('الاسم', 'Name') + '</th><td>' + esc(who.name) + '</td><th>' + T('الكود', 'Code') + '</th><td>' + esc(who.code) + '</td></tr><tr><th>' + T('الوظيفة', 'Position') + '</th><td colspan="3">' + esc(who.pos) + '</td></tr><tr><th>' + T('درجة المؤشرات', 'KPI score') + '</th><td>' + sumPct(r.kpiScore) + '</td><th>' + T('درجة الكفاءات', 'Competency score') + '</th><td>' + sumPct(r.compScore) + '</td></tr><tr><th>' + T('الدرجة النهائية', 'Final score') + '</th><td><b>' + sumPct(r.final) + '</b></td><th>' + T('التقدير', 'Rating') + '</th><td><b>' + esc(sumRate(r)) + '</b></td></tr></table>' +
+      sumTables(r).replace(/ class="[^"]*"/g, '') +
+      '<table class="sg"><tr><td><b>' + T('الموظف', 'Employee') + '</b><br>' + esc(sign) + '</td><td><b>' + T('المدير المباشر', 'Direct manager') + '</b></td><td><b>' + T('الموارد البشرية', 'HR') + '</b></td><td><b>' + T('مدير المصنع', 'Plant manager') + '</b></td></tr></table>' +
+      '<script>window.onload=function(){setTimeout(function(){window.print()},300)}<\/script></body></html>';
+    var w = window.open('', '_blank');
+    if (!w) { window.alert(L('المتصفح منع النافذة. اسمح بالنوافذ المنبثقة وجرّب تاني.', 'The browser blocked the window. Allow pop-ups and try again.')); return; }
+    w.document.open(); w.document.write(html); w.document.close();
+  }
+  var SUM = { d: null, busy: false, sel: '' };
+  function sumLoad() {
+    SUM.busy = true; if (CMP.tab === 'sum' || CMP.tab === 'top') cmpRender();
+    return api('perfSumTeam', { request: { year: CMP.y } }).then(function (j) { SUM.d = j; })
+      .catch(function (e) { SUM.d = { emps: [], top: [], isTop: false }; if (!handleError(e) && (CMP.tab === 'sum' || CMP.tab === 'top')) msg($('cmpMsg'), e.message, 'err'); })
+      .then(function () { SUM.busy = false; cmpRender(); });
+  }
+  function sumList() { return (SUM.d && (CMP.tab === 'top' ? SUM.d.top : SUM.d.emps)) || []; }
+  function sumTabHtml() {
+    if (!SUM.d || SUM.busy) return loadingHtml();
+    var list = sumList(), e = list.filter(function (x) { return x.EmpCode === SUM.sel; })[0];
+    if (!e) return list.length ? list.map(function (x) {
+      var st = x.status === 'Approved' ? ['معتمدة', 'Approved'] : x.status === 'HR' ? ['عند مدير المصنع', 'With the plant manager'] : x.status === 'Manager' ? ['عند HR', 'With HR'] : x.status === 'Returned' ? ['مرتجعة', 'Returned'] : ['مستنية اعتمادك', 'Waiting for you'];
+      return '<div class="kpp-pos"><div><b>' + esc(cmpNm(x)) + '</b> <span class="small">' + esc(x.EmpCode + ' · ' + sumPct(x.sum.final)) + ' · ' + esc(L(st[0], st[1])) + (x.empResp === 'discuss' ? ' · ' + esc(L('طالب مناقشة', 'wants a discussion')) : x.empResp === 'accept' ? ' · ' + esc(L('وقّع', 'signed')) : '') + '</span></div><button class="xbtn" data-cmp="sopen" data-e="' + esc(x.EmpCode) + '">' + bi('فتح', 'Open') + '</button></div>';
+    }).join('') : '<p class="small">' + esc(CMP.tab === 'top' ? L('مفيش نتايج مستنية اعتمادك.', 'No results are waiting for you.') : L('مفيش موظفين في فريقك.', 'You have no team members.')) + '</p>';
+    var r = e.sum, h = '<button class="sec xbtn" data-cmp="sback">' + bi('رجوع', 'Back') + '</button><h3 style="margin:10px 0 6px">' + esc(cmpNm(e) + ' · ' + e.EmpCode) + '</h3>' + sumStage(e.status, e.empResp, e.empNote, e.hrNote) + sumHead(r) + sumTables(r);
+    var btn = '';
+    if (CMP.tab === 'top') { if (e.status === 'HR') h += '<label>' + bi('ملاحظة (لازمة للإرجاع)', 'Note (required to return)') + '</label><input type="text" id="sumNote" maxlength="300">', btn = '<button class="xbtn" data-cmp="topok">' + bi('اعتماد', 'Approve') + '</button><button class="sec xbtn" data-cmp="topret">' + bi('إرجاع', 'Return') + '</button>'; }
+    else if (e.status === 'Manager') btn = '<button class="sec xbtn" data-cmp="sundo">' + bi('سحب اعتمادي', 'Take my approval back') + '</button>';
+    else if (e.status === '' || e.status === 'Returned') {
+      var ready = r.final != null && r.compRated >= r.compTotal;
+      if (!ready) h += '<p class="small">' + esc(L('الاعتماد بيتفتح لما قراءات المؤشرات وتقييم كل الكفاءات يكملوا.', 'Approval opens once the KPI readings and every competency rating are in.')) + '</p>';
+      btn = '<button class="xbtn" data-cmp="sok"' + (ready ? '' : ' disabled') + '>' + bi('اعتماد وإرسال', 'Approve and send') + '</button>';
+    }
+    return h + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">' + btn + '<button class="sec xbtn" data-cmp="sprint">' + bi('طباعة', 'Print') + '</button></div>';
+  }
+  function sumAct(a, t) {
+    if (a === 'sopen') { SUM.sel = t.getAttribute('data-e'); msg($('cmpMsg'), '', ''); cmpRender(); return; }
+    if (a === 'sback') { SUM.sel = ''; msg($('cmpMsg'), '', ''); cmpRender(); return; }
+    var e = sumList().filter(function (x) { return x.EmpCode === SUM.sel; })[0]; if (!e || SUM.busy) return;
+    if (a === 'sprint') { sumPrint(e.sum, { code: e.EmpCode, name: cmpNm(e), pos: L(e.PositionAr || e.Position, e.Position || e.PositionAr) }, { status: e.status, resp: e.empResp, empAt: e.empAt }); return; }
+    var act, q = { year: CMP.y, empCode: e.EmpCode }, ask, done;
+    if (a === 'sok' || a === 'sundo') { act = 'perfSumApprove'; q.approve = a === 'sok'; ask = a === 'sok' ? L('تعتمد النتيجة دي وتبعتها؟ الموظف هيشوفها، وتقييماتك ليه هتتقفل.', 'Approve and send this result? The employee will see it and your ratings of him are locked.') : L('تسحب اعتمادك؟', 'Take your approval back?'); done = a === 'sok' ? L('اتعمل الاعتماد.', 'Approved.') : L('اتسحب الاعتماد.', 'Approval taken back.'); }
+    else { act = 'perfTopDecide'; q.decision = a === 'topok' ? 'approve' : 'return'; q.note = ($('sumNote') || {}).value || ''; if (a === 'topret' && !q.note.trim()) { msg($('cmpMsg'), L('اكتب سبب الإرجاع.', 'Write the reason for returning.'), 'err'); return; } ask = a === 'topok' ? L('تعتمد النتيجة دي اعتماد نهائي؟', 'Give this result the final approval?') : L('ترجّع النتيجة للمدير؟', 'Return the result to the manager?'); done = a === 'topok' ? L('اتعمل الاعتماد.', 'Approved.') : L('اترجّعت.', 'Returned.'); }
+    if (!confirm(ask)) return;
+    SUM.busy = true; t.disabled = true;
+    api(act, { request: q }).then(function () { SUM.busy = false; CMP.loaded = false; CMP.d = null; toast(done); sumLoad().then(function () { msg($('cmpMsg'), done, 'ok'); }); })
+      .catch(function (x) { SUM.busy = false; t.disabled = false; if (!handleError(x)) msg($('cmpMsg'), x.message, 'err'); });
+  }
   /* manager: rates the competencies of his team (HR-entered ratings and approved appraisals stay locked) */
   var CMP = { tab: 'sel', q: '', d: null, busy: false, loaded: false, y: new Date().getFullYear(), sel: '' };
   function cmpLoad() {
@@ -7263,7 +7340,7 @@ html body input.dmy{height:46px!important;min-height:46px!important}
       .catch(function (e) { if (!handleError(e)) msg($('cmpMsg'), e.message, 'err'); })
       .then(function () { CMP.busy = false; cmpRender(); });
   }
-  function cmpShow() { if (CMP.tab === 'sel') { if (!CSEL.d && !CSEL.busy) cselLoad(); else cmpRender(); } else { if (!CMP.loaded && !CMP.busy) cmpLoad(); else cmpRender(); } }
+  function cmpShow() { if (CMP.tab === 'sum' || CMP.tab === 'top') { if (!SUM.d && !SUM.busy) sumLoad(); else cmpRender(); return; } if (!SUM.d && !SUM.busy) sumLoad(); if (CMP.tab === 'sel') { if (!CSEL.d && !CSEL.busy) cselLoad(); else cmpRender(); } else { if (!CMP.loaded && !CMP.busy) cmpLoad(); else cmpRender(); } }
   function cmpNm(o) { return LANG === 'en' ? (o.NameEn || o.NameAr || o.EmpCode || '') : (o.NameAr || o.NameEn || o.EmpCode || ''); }
   function cmpLv(c) {
     if (!c.Levels) return '';
@@ -7275,7 +7352,7 @@ html body input.dmy{height:46px!important;min-height:46px!important}
     b.querySelectorAll('.kpp-pos').forEach(function (c) { var f = c.querySelector('b'), sm = c.querySelector('.small'); c.style.display = !q || qNorm(c.getAttribute('data-q') || ((f ? f.textContent : '') + ' ' + (sm ? sm.textContent : ''))).indexOf(q) >= 0 ? '' : 'none'; });
   }
   document.addEventListener('input', function (ev) { if (ev.target && ev.target.id === 'cmpQ') { CMP.q = ev.target.value; cmpFilter(); } });
-  function cmpTabs() { return '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">' + [['sel', 'اختيار الكفاءات', 'Choose competencies'], ['rate', 'تقييم الفريق', 'Rate the team']].map(function (t) { return '<button class="xbtn' + (CMP.tab === t[0] ? '' : ' sec') + '" data-cmp="tab" data-t="' + t[0] + '">' + bi(t[1], t[2]) + '</button>'; }).join('') + '</div>'; }
+  function cmpTabs() { return '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">' + [['sel', 'اختيار الكفاءات', 'Choose competencies'], ['rate', 'تقييم الفريق', 'Rate the team'], ['sum', 'ملخص النتيجة', 'Result summary']].concat(SUM.d && SUM.d.isTop ? [['top', 'اعتماد مدير المصنع', 'Plant manager approval']] : []).map(function (t) { return '<button class="xbtn' + (CMP.tab === t[0] ? '' : ' sec') + '" data-cmp="tab" data-t="' + t[0] + '">' + bi(t[1], t[2]) + '</button>'; }).join('') + '</div>'; }
   /* the manager chooses the competencies of each position in his team; HR approves them */
   var CSEL = { d: null, busy: false, key: '', ids: [] };
   function cselLoad() {
@@ -7328,6 +7405,7 @@ html body input.dmy{height:46px!important;min-height:46px!important}
     var b = $('cmpBody'); if (!b) return; var d = CMP.d, mb = $('cmpMsg'); if (mb && b.contains(mb)) b.parentNode.insertBefore(mb, b);   /* the message may sit next to a button; keep it through the redraw */
     var h = cmpTabs() + '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px"><div><label>' + bi('السنة', 'Year') + '</label><input type="number" id="cmpY" min="2000" max="2100" value="' + CMP.y + '" style="width:90px"></div><button class="sec xbtn" data-cmp="go">' + bi('عرض', 'Show') + '</button></div>';
     if (CMP.tab === 'sel') { b.innerHTML = h + cselHtml(); return; }
+    if (CMP.tab === 'sum' || CMP.tab === 'top') { b.innerHTML = h + sumTabHtml(); return; }
     if (!d) { b.innerHTML = h + (CMP.busy ? loadingHtml() : ''); return; }
     if (!d.emps.length) { b.innerHTML = h + '<p class="small">' + esc(d.reports ? L('مفيش كفاءات تخص فريقك لسه. HR هو اللي بيضيفها.', 'No competencies apply to your team yet. HR adds them.') : L('مفيش موظفين في فريقك.', 'You have no team members.')) + '</p>'; return; }
     if (!CMP.sel) {
@@ -7349,8 +7427,9 @@ html body input.dmy{height:46px!important;min-height:46px!important}
   }
   document.addEventListener('click', function (ev) {
     var t = ev.target.closest && ev.target.closest('[data-cmp]'); if (!t || CMP.busy) return; var a = t.getAttribute('data-cmp');
-    if (a === 'go') { var y = Math.floor(Number(($('cmpY') || {}).value)); if (!(y >= 2000 && y <= 2100)) { msg($('cmpMsg'), L('السنة غير صحيحة', 'Invalid year'), 'err'); return; } CMP.y = y; CMP.sel = ''; msg($('cmpMsg'), '', ''); CSEL.d = null; CSEL.key = ''; CMP.d = null; CMP.loaded = false; cmpShow(); }
-    else if (a === 'tab') { CMP.tab = t.getAttribute('data-t'); CMP.sel = ''; CSEL.key = ''; msg($('cmpMsg'), '', ''); cmpShow(); }
+    if (a === 'go') { var y = Math.floor(Number(($('cmpY') || {}).value)); if (!(y >= 2000 && y <= 2100)) { msg($('cmpMsg'), L('السنة غير صحيحة', 'Invalid year'), 'err'); return; } CMP.y = y; CMP.sel = ''; msg($('cmpMsg'), '', ''); CSEL.d = null; CSEL.key = ''; SUM.d = null; SUM.sel = ''; CMP.d = null; CMP.loaded = false; cmpShow(); }
+    else if (/^(sopen|sback|sprint|sok|sundo|topok|topret)$/.test(a)) sumAct(a, t);
+    else if (a === 'tab') { CMP.tab = t.getAttribute('data-t'); CMP.sel = ''; CSEL.key = ''; SUM.sel = ''; if (CMP.tab === 'sum' || CMP.tab === 'top') SUM.d = null; msg($('cmpMsg'), '', ''); cmpShow(); }
     else if (a === 'pos') { msg($('cmpMsg'), '', ''); cselOpen(t.getAttribute('data-k')); }
     else if (a === 'posback') { CSEL.key = ''; msg($('cmpMsg'), '', ''); cmpRender(); }
     else if (a === 'cancel') { var rc = cselRow(); if (rc && confirm(L('تلغي التغييرات؟', 'Discard the changes?'))) { CSEL.ids = cselBase(rc); cmpRender(); toast(L('اتلغت التغييرات.', 'Changes discarded.')); } }

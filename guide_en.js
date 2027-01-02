@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c75",
+ "version": "Flex-HRMIS_251226c76",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,14 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c76": {
+   "title": "Performance result summary and approval",
+   "items": [
+    "A printable summary per employee: KPIs, competencies, attendance and final score.",
+    "Approval: manager, then the employee signs or asks for a discussion, then HR, then the plant manager.",
+    "HR can return a result to the manager with a reason."
+   ]
+  },
   "Flex-HRMIS_251226c75": {
    "title": "Managers choose position competencies",
    "items": [
@@ -4875,6 +4883,10 @@ window.FLEX_GUIDE_EN={
    "blocks": [
     [
      "p",
+     "Result approval runs: manager, then employee (signs or asks for a discussion), then HR, then the plant manager set for each plant. HR approves only after the manager (someone with no manager goes straight through) and can return a result with a reason."
+    ],
+    [
+     "p",
      "\"Managers’ selections\": a super admin approves the competencies a manager chose for each position, or returns them with a note. The minimum, maximum and fixed competencies are set in \"Settings\". The competency share, after attendance, is split equally over the approved ones."
     ],
     [
@@ -6131,6 +6143,10 @@ window.FLEX_GUIDE_EN={
       "Enter the reading for each employee in your team on each KPI, and a note if you like.",
       "Press save; each employee sees \"Achieved\" on his side, and HR is sent a notification."
      ]
+    ],
+    [
+     "p",
+     "Result summary: the manager approves under \"Competencies & results\" then \"Result summary\"; the employee sees it under \"Performance & training\" and signs or asks for a discussion; then HR, then the plant manager under \"Plant manager approval\"."
     ],
     [
      "p",
