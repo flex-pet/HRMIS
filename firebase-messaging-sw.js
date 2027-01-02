@@ -9,6 +9,15 @@ try { cfg = JSON.parse(new URL(self.location.href).searchParams.get('cfg') || '{
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
 
+/* the installed app's name and icon chosen in the control center: the page keeps them in the 'company-app' cache (assets/company.js)
+   and they are served here instead of the fixed files; every other request is left alone */
+self.addEventListener('fetch', function (e) {
+  var u = new URL(e.request.url);
+  if (u.origin !== self.location.origin || u.search.indexOf('orig') >= 0) return;
+  if (!/\/(page|portal)\.webmanifest$|\/assets\/icons\/(page|portal)-(180|192|512)\.png$/.test(u.pathname)) return;
+  e.respondWith(caches.open('company-app').then(function (c) { return c.match(u.origin + u.pathname); }).then(function (hit) { return hit || fetch(e.request); }));
+});
+
 function portalHome(u) {
   /* the notification must open the portal itself, never the folder (which shows the GitHub README) */
   u = String(u || self.registration.scope).split('#')[0];

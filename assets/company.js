@@ -44,7 +44,8 @@ var COMPANY_COUNTRIES = {
 };
 
 /* «بيانات الشركة» saved in the control center win over the values above (kept in this browser, sent with the sign-in look) */
-var COMPANY_FIELDS = ['nameEn', 'nameAr', 'legalEn', 'legalAr', 'countryEn', 'countryAr', 'siteEn', 'siteAr', 'country', 'appName', 'portalName'];
+var COMPANY_FIELDS = ['nameEn', 'nameAr', 'legalEn', 'legalAr', 'countryEn', 'countryAr', 'siteEn', 'siteAr', 'country', 'appName', 'portalName', 'wx'];
+COMPANY.wx = '';                          // weather city chosen in the control center: lat;lon;عربي;English
 var COMPANY_BUILTIN = {};
 COMPANY_FIELDS.forEach(function (k) { COMPANY_BUILTIN[k] = COMPANY[k]; });
 function companyProfileValues(p) {
@@ -55,6 +56,7 @@ function companyProfileValues(p) {
 try { (function () { var s = companyProfileValues(JSON.parse(localStorage.getItem('company_profile') || 'null')); COMPANY_FIELDS.forEach(function (k) { COMPANY[k] = s[k]; }); })(); } catch (e) { /* the values above */ }
 if (!COMPANY_COUNTRIES[COMPANY.country]) COMPANY.country = 'EG';
 (function () { var k = COMPANY_COUNTRIES[COMPANY.country]; if (k.tz) ['tz', 'cityAr', 'cityEn', 'lat', 'lon'].forEach(function (f) { COMPANY[f === 'tz' ? 'timeZone' : f] = k[f]; }); })();
+(function () { var w = String(COMPANY.wx || '').split(';'); if (w.length === 4 && isFinite(+w[0]) && isFinite(+w[1]) && w[0] && w[1]) { COMPANY.lat = +w[0]; COMPANY.lon = +w[1]; COMPANY.cityAr = w[2]; COMPANY.cityEn = w[3]; } })();
 /* the app names chosen for this company (the built-in ones are already in the pages) */
 function companyAppTitle() {
   var portal = /portal\.html/i.test(location.pathname), key = portal ? 'portalName' : 'appName', n = COMPANY[key];
@@ -63,6 +65,47 @@ function companyAppTitle() {
   ['apple-mobile-web-app-title', 'application-name'].forEach(function (m) { var e = document.querySelector('meta[name="' + m + '"]'); if (e) e.setAttribute('content', n); });
 }
 document.addEventListener('DOMContentLoaded', companyAppTitle);
+
+/* the installed app (phone / computer): name from «بيانات الشركة», icon from «المظهر»; served by firebase-messaging-sw.js */
+function companyIcon(src) {
+  src = /^data:image\/(png|jpeg|webp);base64,/.test(src || '') ? src : '';
+  var old = null; try { old = localStorage.getItem('company_icon') || ''; } catch (e) {}
+  if (src === old) return;
+  try { if (src) localStorage.setItem('company_icon', src); else localStorage.removeItem('company_icon'); } catch (e) {}
+  companyAppFiles(src);
+}
+function companyAppFiles(icon) {
+  if (icon === undefined) { try { icon = localStorage.getItem('company_icon') || ''; } catch (e) { icon = ''; } }
+  if (icon) ['appIcon', 'apple'].forEach(function (k) { var l = k === 'apple' ? document.querySelector('link[rel="apple-touch-icon"]') : document.getElementById(k); if (l) l.href = icon; });
+  if (!window.caches || !window.fetch || !('serviceWorker' in navigator) || !/^https:$/.test(location.protocol)) return Promise.resolve();
+  var names = { page: COMPANY.appName, portal: COMPANY.portalName }, built = { page: COMPANY_BUILTIN.appName, portal: COMPANY_BUILTIN.portalName };
+  var own = !!icon || names.page !== built.page || names.portal !== built.portal;
+  if (!own) return caches.delete('company-app').catch(function () {});
+  var abs = function (p) { return new URL(p, location.href).href.split('?')[0].split('#')[0]; };
+  return caches.open('company-app').then(function (c) {
+    var jobs = [];
+    ['page', 'portal'].forEach(function (p) {
+      jobs.push(fetch(p + '.webmanifest?orig').then(function (r) { return r.json(); }).then(function (m) {
+        if (names[p] !== built[p]) m.name = m.short_name = names[p];
+        if (m.description) m.description = m.description.replace('Flex PET', COMPANY.nameEn);
+        return c.put(abs(p + '.webmanifest'), new Response(JSON.stringify(m), { headers: { 'Content-Type': 'application/manifest+json' } }));
+      }));
+      [180, 192, 512].forEach(function (z) {
+        var at = abs('assets/icons/' + p + '-' + z + '.png');
+        if (!icon) { jobs.push(c.delete(at)); return; }
+        jobs.push(new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = icon; }).then(function (i) {
+          var cv = document.createElement('canvas'); cv.width = cv.height = z; var x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, z, z); x.drawImage(i, 0, 0, z, z);
+          return new Promise(function (ok) { cv.toBlob(ok, 'image/png'); });
+        }).then(function (b) { return c.put(at, new Response(b, { headers: { 'Content-Type': 'image/png' } })); }));
+      });
+    });
+    return Promise.all(jobs);
+  }).then(function () {
+    /* one worker for the whole site: never replace the portal's (it carries the reminder settings) */
+    return navigator.serviceWorker.getRegistration('./').then(function (r) { return r || navigator.serviceWorker.register('firebase-messaging-sw.js', { scope: './' }); });
+  }).catch(function () {});
+}
+window.addEventListener('load', function () { companyAppFiles(); });
 /* keeps the server's profile (null = never saved); true when it is not what this page started with */
 function companyProfile(p) {
   try {

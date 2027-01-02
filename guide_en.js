@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c58",
+ "version": "Flex-HRMIS_251226c59",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,15 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c59": {
+   "title": "App name, app icon and weather city from the page",
+   "items": [
+    "The installed app takes its name from Company details.",
+    "The app icon is uploaded under Appearance.",
+    "The default weather city is chosen in Company details.",
+    "An app already installed may need removing and installing again."
+   ]
+  },
   "Flex-HRMIS_251226c58": {
    "title": "One shape for every entry box",
    "items": [

@@ -59,7 +59,7 @@ RULES: keep HRA_CODE_EXPECTED here equal to CODE_VERSION in Code.gs. Never put s
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' data: blob: https: https://geocoding-api.open-meteo.com https://script.google.com https://script.googleusercontent.com https://api.open-meteo.com https://www.gstatic.com https://fcmregistrations.googleapis.com https://firebaseinstallations.googleapis.com https://www.googleapis.com; worker-src 'self' blob:; frame-src 'self' blob: data:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<script src="assets/company.js?v=020127b" charset="utf-8"></script><script src="assets/dir.js?v=020127a" charset="utf-8"></script><script src="assets/view.js?v=020127a" charset="utf-8"></script>
+<script src="assets/company.js?v=020127c" charset="utf-8"></script><script src="assets/dir.js?v=020127a" charset="utf-8"></script><script src="assets/view.js?v=020127a" charset="utf-8"></script>
 <script>/* signed in already (page refresh): hide the login screen until the session is checked */try{if(sessionStorage.getItem('flexpet_portal_token'))document.documentElement.classList.add('resuming')}catch(e){}</script>
 <title>HR Portal</title>
 <link rel="icon" type="image/png" sizes="192x192" id="appIcon" href="assets/icons/portal-192.png">
@@ -3310,6 +3310,7 @@ html body input.dmy{height:46px!important;min-height:46px!important}
     if (a.leave) { ['AL', 'CL', 'SL', 'OL'].forEach(function (x) { CODE_FILL[x] = a.leave; }); ['Annual', 'Casual', 'Sick', 'OtherPaid'].forEach(function (x) { TILE_FILL[x] = a.leave; }); }
     if (a.unpaid) CODE_FILL.UL = TILE_FILL.UnpaidLeave = a.unpaid;
     LOGO = im.logo || LOOK0.l; JD_LOGO = im.logo || LOOK0.j;
+    try { if (r && (!r.iv || Object.keys(im).length) && typeof companyIcon === 'function') companyIcon(im.app); } catch (e) {}
     var bl = document.getElementById('bootLogo'), ai = document.getElementById('appIcon'); if (bl && ai) bl.src = /^data:image\//.test(im.load || '') ? im.load : ai.href;
     var h = document.querySelector('header .logo'), s = im.bar || im.logo || LOOK0.h; if (h && s && h.src !== s) { h.src = s; var w = h.closest('.l3d'); if (w) w.style.setProperty('--lg-src', 'url("' + s + '")'); }
   }
