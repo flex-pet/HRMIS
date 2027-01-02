@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226c69",
+ "version": "Flex-HRMIS_251226c70",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226c69",
-  "page": "Flex-HRMIS_251226c69",
-  "portal": "Flex-HRMIS_251226c69"
+  "code": "Flex-HRMIS_251226c70",
+  "page": "Flex-HRMIS_251226c70",
+  "portal": "Flex-HRMIS_251226c70"
  },
  "guides": [
   {
@@ -3944,6 +3944,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226c70",
+   "date": "2027-01-02",
+   "title": "كروت البوابة",
+   "items": [
+    "صفين الكروت بقوا بنفس الارتفاع."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226c69",
    "date": "2027-01-02",

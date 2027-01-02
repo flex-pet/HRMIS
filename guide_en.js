@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c69",
+ "version": "Flex-HRMIS_251226c70",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c70": {
+   "title": "Portal tiles",
+   "items": [
+    "Both rows of tiles now have the same height."
+   ]
+  },
   "Flex-HRMIS_251226c69": {
    "title": "Portal tile colours",
    "items": [
