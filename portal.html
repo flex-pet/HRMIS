@@ -936,8 +936,9 @@ html[data-theme="dark"] .kpp-cat{background:var(--bg,#1c1c1c);border-color:var(-
 #pTabs.ptcards .ptc-ic svg{width:19px;height:19px}
 #pTabs.ptcards .pt-star{position:absolute;top:6px;inset-inline-end:4px}
 @media (max-width:520px){#pTabs.ptcards{gap:6px}#pTabs.ptcards button{flex-direction:row;align-items:center;justify-content:flex-start;min-height:56px;padding:8px 26px 8px 8px;gap:8px;font-size:13px}html[dir="rtl"] #pTabs.ptcards button,[dir="rtl"] #pTabs.ptcards button{padding:8px 8px 8px 26px}#pTabs.ptcards .ptc-ic{flex:0 0 30px;width:30px;height:30px}#pTabs.ptcards .ptc-ic svg{width:17px;height:17px}#pTabs.ptcards .pt-star{top:50%;transform:translateY(-50%);inset-inline-end:2px;font-size:16px}}
-/* profile tab titles stay on one line: each card is as wide as its title */
-#pTabs.ptcards button{width:auto!important;min-width:138px;white-space:nowrap!important}
+/* profile tabs: every card the same width and height; a long title takes two lines */
+#pTabs.ptcards button{width:160px!important;min-width:160px;max-width:160px;height:112px;box-sizing:border-box;white-space:normal!important;line-height:1.3;overflow-wrap:break-word}
+@media (max-width:520px){#pTabs.ptcards button{width:192px!important;min-width:192px;max-width:192px;height:68px}}
 /* red numbers on anything new */
 .nbadge{background:#dc2626;color:#fff;font-weight:700;border-radius:999px;font-size:11px;line-height:18px;min-width:18px;height:18px;padding:0 5px;text-align:center;box-sizing:border-box}
 .nbadge.tbadge{font-size:12px;line-height:20px;min-width:20px;height:20px}
@@ -961,6 +962,11 @@ html:not([data-theme="dark"]) #pdSpecial .pd-sp-talk{background:linear-gradient(
 html:not([data-theme="dark"]) #pdSpecial .pd-sp-fbk{background:linear-gradient(135deg,#f3e8ff,#e9d5ff)!important;color:#581c87!important}
 html:not([data-theme="dark"]) #pdSpecial .pd-sp-links{background:linear-gradient(135deg,#cffafe,#a5f3fc)!important;color:#0e5566!important}
 html:not([data-theme="dark"]) #pdSpecial .pd-sp-phones{background:linear-gradient(135deg,#fee2e2,#fecaca)!important;color:#991b1b!important}
+/* "Level descriptions" stands out as a button */
+details.cmp-lv>summary{width:fit-content;margin:6px 0;padding:6px 14px;border-radius:999px;border:1.5px solid #2563eb;background:#dbeafe;color:#1e3a8a;font-weight:700;cursor:pointer;font-size:13px}
+details.cmp-lv[open]>summary{background:#2563eb;color:#fff}
+html[data-theme="dark"] details.cmp-lv>summary{background:#1e3a8a;border-color:#60a5fa;color:#dbeafe}
+html[data-theme="dark"] details.cmp-lv[open]>summary{background:#2563eb;color:#fff}
 .day-card{border:1px solid var(--line);border-radius:12px;background:var(--card,#fff);padding:10px 12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
 .day-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .day-h b{font-size:14px}
@@ -1912,7 +1918,7 @@ html body input.dmy{height:46px!important;min-height:46px!important}
         <div id="kppMsgB"></div>
       </div>
       <div class="card rq-off" id="cmpCard">
-        <h2><span class="bi line"><span class="a">تقييم كفاءات الفريق</span><span class="e">Team competency ratings</span></span></h2>
+        <h2><span class="bi line"><span class="a">كفاءات الفريق</span><span class="e">Team competencies</span></span></h2>
         <div id="cmpMsg"></div>
         <div id="cmpBody"><p class="small">جاري التحميل... | Loading...</p></div>
       </div>
@@ -2998,6 +3004,7 @@ html body input.dmy{height:46px!important;min-height:46px!important}
     document.querySelectorAll('#tabs button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-tab') === name); });
     document.querySelectorAll('[data-pane]').forEach(function (p) { p.classList.toggle('hidden', p.getAttribute('data-pane') !== name); });
     if (name === 'home' && (force || state.viewCode || !state.profile || Date.now() - (state.meAt || 0) > 30000)) loadMe();
+    if (name === 'home') { var pon = document.querySelector('#pTabs button.on'); if (!pon || pon.getAttribute('data-ptab') === 'p') loadProfReq(); }   /* the "Update my data" card shows from the first opening */
     if (name === 'mine') loadRequests();
     if (name === 'salary') loadSalary();
     if (name === 'loan') loadLoan();
@@ -3054,7 +3061,7 @@ html body input.dmy{height:46px!important;min-height:46px!important}
     rqteam: { ar: 'فريقي', en: 'My team', ico: 'staff', panes: ['staff', 'team'], subs: [
       { p: 'staff', v: '', ar: 'بيانات فريقي', en: 'My team' }, { p: 'team', v: 'pending', ar: 'طلبات فريقي', en: 'Team requests' }] },
     rqperf: { ar: 'إدارة الأداء', en: 'Performance management', ico: 'perf', panes: ['team'], subs: [
-      { p: 'team', v: 'kpp', ar: 'مؤشرات الأداء', en: 'Performance indicators' }, { p: 'team', v: 'krd', ar: 'قراءات المؤشرات', en: 'KPI readings' }, { p: 'team', v: 'cmp', ar: 'تقييم الكفاءات', en: 'Competency ratings' }] },
+      { p: 'team', v: 'kpp', ar: 'مؤشرات الأداء', en: 'Performance indicators' }, { p: 'team', v: 'krd', ar: 'قراءات المؤشرات', en: 'KPI readings' }, { p: 'team', v: 'cmp', ar: 'الكفاءات', en: 'Competencies' }] },
     rqmgr:  { ar: 'طلبات الإدارة', en: 'Management requests', ico: 'mgr', panes: ['mgr'], subs: [
       { p: 'mgr', v: 'new', ar: 'طلب جديد', en: 'New request' }, { p: 'mgr', v: 'status', ar: 'طلباتي للإدارة', en: 'My management requests' }] },
     rqhr:   { ar: 'موافقات HR', en: 'HR approvals', ico: 'hr', panes: ['hr', 'perm'], subs: [
@@ -3127,7 +3134,7 @@ html body input.dmy{height:46px!important;min-height:46px!important}
     var v = state.rqView[p];
     if (!state.viewCode && state.token) ssSet('flexpet_rqv', JSON.stringify(state.rqView));   /* a refresh returns to the same sub-tab, not to the first one */
     if (p === 'team') {
-      rqTeamFilter(); var dvw = v === 'deleg', rvw = v === 'krd', kvw = v === 'kpp', cvw = v === 'cmp'; $('cmpCard').classList.toggle('rq-off', !cvw); if (cvw && !CMP.loaded && !CMP.busy) cmpLoad(); $('delegCard').classList.toggle('rq-off', !dvw); $('kppCard').classList.toggle('rq-off', !kvw); $('krdCard').classList.toggle('rq-off', !rvw); kvw = kvw || rvw || cvw; if (rvw && !KRD.loaded && !KRD.busy) krdLoad(); var tp = document.querySelector('[data-pane="team"]'), tc = tp && tp.querySelector(':scope > .card'); if (tc) tc.classList.toggle('rq-off', dvw || kvw); $('mInboxCard').classList.toggle('rq-off', dvw || kvw); if (v === 'kpp' && !KPPS.loaded && !KPPS.busy) kppLoad();
+      rqTeamFilter(); var dvw = v === 'deleg', rvw = v === 'krd', kvw = v === 'kpp', cvw = v === 'cmp'; $('cmpCard').classList.toggle('rq-off', !cvw); if (cvw) cmpShow(); $('delegCard').classList.toggle('rq-off', !dvw); $('kppCard').classList.toggle('rq-off', !kvw); $('krdCard').classList.toggle('rq-off', !rvw); kvw = kvw || rvw || cvw; if (rvw && !KRD.loaded && !KRD.busy) krdLoad(); var tp = document.querySelector('[data-pane="team"]'), tc = tp && tp.querySelector(':scope > .card'); if (tc) tc.classList.toggle('rq-off', dvw || kvw); $('mInboxCard').classList.toggle('rq-off', dvw || kvw); if (v === 'kpp' && !KPPS.loaded && !KPPS.busy) kppLoad();
       var th = $('teamH'); if (th) { var hl = bi('طلبات الفريق', 'Team requests'); if (th.getAttribute('data-hl') !== hl) { th.setAttribute('data-hl', hl); th.innerHTML = hl.replace('<span class="bi">', '<span class="bi line">'); } }
     }
     if (p === 'mgr') {
@@ -4663,7 +4670,7 @@ html body input.dmy{height:46px!important;min-height:46px!important}
     if (/^family-/.test(kind)) return { t: 'home', p: 'm' };
     if (kind === 'asset') return { t: 'home', p: 'a' };
     if (kind === 'profile-applied') return { t: 'home', p: 'p' };
-    if (/^kpi-/.test(kind)) return { t: 'rqperf' };
+    if (/^kpi-/.test(kind) || kind === 'cmpsel') return { t: 'rqperf' };
     if (kind === 'roster-hr') return { t: 'rqhr' };
     if (/^roster-/.test(kind)) return { t: 'ros' };
     if (/^delegation/.test(kind)) return { t: 'rqdlg' };
@@ -4680,7 +4687,7 @@ html body input.dmy{height:46px!important;min-height:46px!important}
     var tab = w.t;
     if (/^(new-for-manager|request-edited|request-withdrawn|withdraw-ask)$/.test(kind)) tab = isM ? 'mgr' : 'team';
     else if (/^(manager-|hr-|withdraw-|req-comment)/.test(kind)) tab = isM ? 'mgr' : 'mine';
-    else if (w.t === 'rqperf') { state.rqView.team = 'kpp'; tab = 'team'; }
+    else if (w.t === 'rqperf') { state.rqView.team = kind === 'cmpsel' ? 'cmp' : 'kpp'; if (kind === 'cmpsel') { CMP.tab = 'sel'; CSEL.d = null; CSEL.key = ''; } tab = 'team'; }
     selectTab(tab);
   }
   /* the red numbers: unread notices per place, plus what still waits for an action */
@@ -7249,27 +7256,78 @@ html body input.dmy{height:46px!important;min-height:46px!important}
   });
 
   /* manager: rates the competencies of his team (HR-entered ratings and approved appraisals stay locked) */
-  var CMP = { q: '', d: null, busy: false, loaded: false, y: new Date().getFullYear(), sel: '' };
+  var CMP = { tab: 'sel', q: '', d: null, busy: false, loaded: false, y: new Date().getFullYear(), sel: '' };
   function cmpLoad() {
     CMP.busy = true; $('cmpBody').innerHTML = loadingHtml();
     api('perfTeamGet', { request: { year: CMP.y } }).then(function (j) { CMP.d = j; CMP.loaded = true; })
       .catch(function (e) { if (!handleError(e)) msg($('cmpMsg'), e.message, 'err'); })
       .then(function () { CMP.busy = false; cmpRender(); });
   }
+  function cmpShow() { if (CMP.tab === 'sel') { if (!CSEL.d && !CSEL.busy) cselLoad(); else cmpRender(); } else { if (!CMP.loaded && !CMP.busy) cmpLoad(); else cmpRender(); } }
   function cmpNm(o) { return LANG === 'en' ? (o.NameEn || o.NameAr || o.EmpCode || '') : (o.NameAr || o.NameEn || o.EmpCode || ''); }
   function cmpLv(c) {
     if (!c.Levels) return '';
     var rows = [1, 2, 3, 4, 5].map(function (n) { var o = c.Levels[n] || {}, t = LANG === 'en' ? (o.en || o.ar) : (o.ar || o.en); return t ? '<div><b>' + n + '</b> · ' + esc(t) + '</div>' : ''; }).join('');
-    return rows ? '<details class="small" style="margin-top:4px"><summary>' + esc(L('وصف المستويات', 'Level descriptions')) + '</summary>' + rows + '</details>' : '';
+    return rows ? '<details class="small cmp-lv" style="margin-top:4px"><summary>' + esc(L('وصف المستويات', 'Level descriptions')) + '</summary>' + rows + '</details>' : '';
   }
   function cmpFilter() {
     var b = $('cmpBody'); if (!b) return; var q = qNorm(CMP.q);
     b.querySelectorAll('.kpp-pos').forEach(function (c) { var f = c.querySelector('b'), sm = c.querySelector('.small'); c.style.display = !q || qNorm(c.getAttribute('data-q') || ((f ? f.textContent : '') + ' ' + (sm ? sm.textContent : ''))).indexOf(q) >= 0 ? '' : 'none'; });
   }
   document.addEventListener('input', function (ev) { if (ev.target && ev.target.id === 'cmpQ') { CMP.q = ev.target.value; cmpFilter(); } });
+  function cmpTabs() { return '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">' + [['sel', 'اختيار الكفاءات', 'Choose competencies'], ['rate', 'تقييم الفريق', 'Rate the team']].map(function (t) { return '<button class="xbtn' + (CMP.tab === t[0] ? '' : ' sec') + '" data-cmp="tab" data-t="' + t[0] + '">' + bi(t[1], t[2]) + '</button>'; }).join('') + '</div>'; }
+  /* the manager chooses the competencies of each position in his team; HR approves them */
+  var CSEL = { d: null, busy: false, key: '', ids: [] };
+  function cselLoad() {
+    CSEL.busy = true; cmpRender();
+    return api('cmpSelMine', { request: { year: CMP.y } }).then(function (j) { CSEL.d = j; })
+      .catch(function (e) { if (!handleError(e)) msg($('cmpMsg'), e.message, 'err'); })
+      .then(function () { CSEL.busy = false; if (CSEL.key) cselOpen(CSEL.key); else cmpRender(); });
+  }
+  function cselRow() { return ((CSEL.d && CSEL.d.rows) || []).filter(function (r) { return r.key === CSEL.key; })[0] || null; }
+  function cselBase(r) {
+    var x = r.sel && !r.sel.Other && r.sel.Ids.length ? r.sel.Ids : (r.approved || []), have = {}; r.pool.forEach(function (c) { have[c.CompId] = 1; });
+    var ids = x.filter(function (id) { return have[id]; }); r.fixed.forEach(function (id) { if (ids.indexOf(id) < 0) ids.unshift(id); }); return ids;
+  }
+  function cselOpen(k) { CSEL.key = k; var r = cselRow(); if (!r) CSEL.key = ''; else CSEL.ids = cselBase(r); cmpRender(); }
+  function cselSig(a) { return a.slice().sort().join(','); }
+  function cselPos(r) { var sc = LANG === 'en' ? (r.ScopeEn || r.ScopeAr) : (r.ScopeAr || r.ScopeEn); return (LANG === 'en' ? (r.Position || r.PositionAr) : (r.PositionAr || r.Position)) + (sc ? ' — ' + sc : ''); }
+  function cselBadge(r) {
+    var st = r.sel && r.sel.Status, k = st === 'Submitted' || st === 'Returned' ? st : (r.approved ? 'Approved' : st === 'Draft' ? 'Draft' : '');
+    return k ? ' <span class="badge b-' + KPP_ST[k][2] + '">' + bi(KPP_ST[k][0], KPP_ST[k][1]) + '</span>' : ' <span class="small">' + esc(L('لسه ما اختارتش', 'Not chosen yet')) + '</span>';
+  }
+  function cselHtml() {
+    var d = CSEL.d; if (!d) return CSEL.busy ? loadingHtml() : '';
+    var r = CSEL.key && cselRow();
+    if (!r) return '<p class="small">' + esc(L('اختار الوظيفة، وعلّم على كفاءاتها وابعتها لـ HR. بعد الاعتماد التقييم بيبقى على المعتمد بس.', 'Choose a position, tick its competencies and send them to HR. Once approved, only those are rated.')) + '</p>' +
+      d.rows.map(function (x) { return '<div class="kpp-pos"><div><b>' + esc(cselPos(x)) + '</b> <span class="small">· ' + esc(L(x.Holders + ' موظف', x.Holders + ' employees')) + '</span>' + cselBadge(x) + '</div><button class="xbtn" data-cmp="pos" data-k="' + esc(x.key) + '">' + bi('فتح', 'Open') + '</button></div>'; }).join('');
+    var st = r.sel && r.sel.Status, other = r.sel && r.sel.Other, sent = st === 'Submitted', ro = sent || !!other;
+    var h = '<button class="sec xbtn" data-cmp="posback">' + bi('رجوع', 'Back') + '</button><h3 style="margin:10px 0 4px">' + esc(cselPos(r)) + '</h3><div>' + cselBadge(r) + '</div>';
+    if (!r.pool.length) return h + '<p class="small">' + esc(L('مفيش كفاءات للوظيفة دي لسه. HR هو اللي بيضيفها.', 'No competencies for this position yet. HR adds them.')) + '</p>';
+    if (other) h += '<div class="msg info">' + esc(L('مدير تاني بعت اختيار لنفس الوظيفة.', 'Another manager already sent a selection for this position.')) + '</div>';
+    if (st === 'Returned' && r.sel.HrNote) h += '<div class="msg err">' + esc(L('ملاحظة HR: ', 'HR note: ') + r.sel.HrNote) + '</div>';
+    if (!ro) h += '<div class="msg info">' + esc(L('اختار من ' + r.min + ' لـ ' + r.max + ' كفاءات. اخترت ' + CSEL.ids.length + '.', 'Choose ' + r.min + ' to ' + r.max + ' competencies. Chosen: ' + CSEL.ids.length + '.')) + '</div>';
+    h += r.pool.map(function (c) {
+      var on = CSEL.ids.indexOf(c.CompId) >= 0, fx = r.fixed.indexOf(c.CompId) >= 0, df = LANG === 'en' ? (c.DefEn || c.DefAr) : (c.DefAr || c.DefEn);
+      if (ro && !on) return '';
+      return '<div class="kpp-pool' + (on ? ' on' : '') + '" style="display:block"><label style="display:flex;gap:10px;align-items:flex-start;margin:0"><input type="checkbox" data-csel="' + esc(c.CompId) + '"' + (on ? ' checked' : '') + (fx || ro ? ' disabled' : '') + ' style="width:22px;height:22px;flex:none;margin:2px 0 0"><span><b>' + esc(cmpNm(c)) + '</b> <span class="small">· ' + esc(c.Type) + (fx ? ' · ' + esc(L('ثابتة', 'Fixed')) : '') + '</span>' + (df ? '<span class="small" style="display:block">' + esc(df) + '</span>' : '') + '</span></label>' + cmpLv(c) + '</div>';
+    }).join('');
+    if (sent && !other) return h + '<button class="sec xbtn" data-cmp="withdraw">' + bi('سحب الاختيار', 'Withdraw') + '</button>';
+    if (other) return h;
+    var n = CSEL.ids.length, chg = cselSig(CSEL.ids) !== cselSig(cselBase(r)), can = n >= r.min && n <= r.max && (chg || st === 'Draft');
+    return h + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="xbtn" data-cmp="send"' + (can && !CSEL.busy ? '' : ' disabled') + '>' + bi('ابعت لـ HR', 'Send to HR') + '</button><button class="sec xbtn" data-cmp="cancel"' + (chg ? '' : ' disabled') + '>' + bi('إلغاء', 'Cancel') + '</button></div>';
+  }
+  document.addEventListener('change', function (ev) {
+    var t = ev.target; if (!t || !t.getAttribute || !t.getAttribute('data-csel')) return; var id = t.getAttribute('data-csel'), r = cselRow(); if (!r) return;
+    var i = CSEL.ids.indexOf(id);
+    if (t.checked && i < 0) { if (CSEL.ids.length >= r.max) { t.checked = false; msg($('cmpMsg'), L('أقصى عدد ' + r.max + ' كفاءات.', 'At most ' + r.max + ' competencies.'), 'err'); return; } CSEL.ids.push(id); }
+    else if (!t.checked && i >= 0) CSEL.ids.splice(i, 1);
+    msg($('cmpMsg'), '', ''); var open = []; document.querySelectorAll('#cmpBody details').forEach(function (x) { open.push(x.open); }); var y = window.scrollY; cmpRender(); document.querySelectorAll('#cmpBody details').forEach(function (x, k) { x.open = !!open[k]; }); window.scrollTo(0, y);
+  });
   function cmpRender() {
-    var b = $('cmpBody'); if (!b) return; var d = CMP.d;
-    var h = '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px"><div><label>' + bi('السنة', 'Year') + '</label><input type="number" id="cmpY" min="2000" max="2100" value="' + CMP.y + '" style="width:90px"></div><button class="sec xbtn" data-cmp="go">' + bi('عرض', 'Show') + '</button></div>';
+    var b = $('cmpBody'); if (!b) return; var d = CMP.d, mb = $('cmpMsg'); if (mb && b.contains(mb)) b.parentNode.insertBefore(mb, b);   /* the message may sit next to a button; keep it through the redraw */
+    var h = cmpTabs() + '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px"><div><label>' + bi('السنة', 'Year') + '</label><input type="number" id="cmpY" min="2000" max="2100" value="' + CMP.y + '" style="width:90px"></div><button class="sec xbtn" data-cmp="go">' + bi('عرض', 'Show') + '</button></div>';
+    if (CMP.tab === 'sel') { b.innerHTML = h + cselHtml(); return; }
     if (!d) { b.innerHTML = h + (CMP.busy ? loadingHtml() : ''); return; }
     if (!d.emps.length) { b.innerHTML = h + '<p class="small">' + esc(d.reports ? L('مفيش كفاءات تخص فريقك لسه. HR هو اللي بيضيفها.', 'No competencies apply to your team yet. HR adds them.') : L('مفيش موظفين في فريقك.', 'You have no team members.')) + '</p>'; return; }
     if (!CMP.sel) {
@@ -7282,7 +7340,7 @@ html body input.dmy{height:46px!important;min-height:46px!important}
     }
     var e = d.emps.filter(function (x) { return x.EmpCode === CMP.sel; })[0]; if (!e) { CMP.sel = ''; cmpRender(); return; }
     var sc = d.scale.map(function (s) { return '<option value="' + s.rating + '">' + s.rating + ' · ' + esc(LANG === 'en' ? s.en : s.ar) + '</option>'; }).join('');
-    b.innerHTML = '<button class="sec xbtn" data-cmp="back">' + bi('رجوع', 'Back') + '</button><h3 style="margin:10px 0 4px">' + esc(cmpNm(e) + ' · ' + e.EmpCode) + '</h3>' + (e.Approved ? '<p class="small">' + esc(L('التقييم معتمد ومقفول.', 'The appraisal is approved and locked.')) + '</p>' : '') +
+    b.innerHTML = cmpTabs() + '<button class="sec xbtn" data-cmp="back">' + bi('رجوع', 'Back') + '</button><h3 style="margin:10px 0 4px">' + esc(cmpNm(e) + ' · ' + e.EmpCode) + '</h3>' + (e.Approved ? '<p class="small">' + esc(L('التقييم معتمد ومقفول.', 'The appraisal is approved and locked.')) + '</p>' : '') +
       e.comps.map(function (c, i) { var df = LANG === 'en' ? (c.DefEn || c.DefAr) : (c.DefAr || c.DefEn);
         return '<div class="kpp-pool" style="display:block"><div><b>' + esc(cmpNm(c)) + '</b> <span class="small">· ' + esc(c.Type) + '</span>' + (df ? '<div class="small">' + esc(df) + '</div>' : '') + cmpLv(c) + '</div>' +
           '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><select data-cmpr="' + esc(c.CompId) + '" data-o="' + (c.Rating == null ? '' : c.Rating) + '"' + (c.Locked ? ' disabled' : '') + '><option value="">—</option>' + sc.replace('value="' + c.Rating + '"', 'value="' + c.Rating + '" selected') + '</select>' +
@@ -7291,7 +7349,17 @@ html body input.dmy{height:46px!important;min-height:46px!important}
   }
   document.addEventListener('click', function (ev) {
     var t = ev.target.closest && ev.target.closest('[data-cmp]'); if (!t || CMP.busy) return; var a = t.getAttribute('data-cmp');
-    if (a === 'go') { var y = Math.floor(Number(($('cmpY') || {}).value)); if (!(y >= 2000 && y <= 2100)) { msg($('cmpMsg'), L('السنة غير صحيحة', 'Invalid year'), 'err'); return; } CMP.y = y; CMP.sel = ''; msg($('cmpMsg'), '', ''); cmpLoad(); }
+    if (a === 'go') { var y = Math.floor(Number(($('cmpY') || {}).value)); if (!(y >= 2000 && y <= 2100)) { msg($('cmpMsg'), L('السنة غير صحيحة', 'Invalid year'), 'err'); return; } CMP.y = y; CMP.sel = ''; msg($('cmpMsg'), '', ''); CSEL.d = null; CSEL.key = ''; CMP.d = null; CMP.loaded = false; cmpShow(); }
+    else if (a === 'tab') { CMP.tab = t.getAttribute('data-t'); CMP.sel = ''; CSEL.key = ''; msg($('cmpMsg'), '', ''); cmpShow(); }
+    else if (a === 'pos') { msg($('cmpMsg'), '', ''); cselOpen(t.getAttribute('data-k')); }
+    else if (a === 'posback') { CSEL.key = ''; msg($('cmpMsg'), '', ''); cmpRender(); }
+    else if (a === 'cancel') { var rc = cselRow(); if (rc && confirm(L('تلغي التغييرات؟', 'Discard the changes?'))) { CSEL.ids = cselBase(rc); cmpRender(); toast(L('اتلغت التغييرات.', 'Changes discarded.')); } }
+    else if (a === 'send' || a === 'withdraw') {
+      if (CSEL.busy || !confirm(a === 'send' ? L('تبعت الكفاءات دي لـ HR؟', 'Send these competencies to HR?') : L('تسحب الاختيار من HR؟', 'Withdraw the selection from HR?'))) return;
+      CSEL.busy = true; t.disabled = true;
+      api(a === 'send' ? 'cmpSelSubmit' : 'cmpSelWithdraw', { request: { year: CMP.y, jdKey: CSEL.key, ids: CSEL.ids } }).then(function () { var done = a === 'send' ? L('اتبعت لـ HR.', 'Sent to HR.') : L('اتسحب.', 'Withdrawn.'); CSEL.busy = false; cselLoad(); toast(done); msg($('cmpMsg'), done, 'ok'); })
+        .catch(function (e) { CSEL.busy = false; t.disabled = false; if (!handleError(e)) msg($('cmpMsg'), e.message, 'err'); });
+    }
     else if (a === 'open') { CMP.sel = t.getAttribute('data-e'); msg($('cmpMsg'), '', ''); cmpRender(); }
     else if (a === 'back') { CMP.sel = ''; cmpRender(); }
     else if (a === 'save') {

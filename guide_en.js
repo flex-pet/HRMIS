@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c70",
+ "version": "Flex-HRMIS_251226c75",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,38 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c75": {
+   "title": "Managers choose position competencies",
+   "items": [
+    "Portal: a manager chooses 5 to 8 competencies for each position in the team and sends them to HR.",
+    "HR program: a \"Managers’ selections\" tab to approve or return, and settings for the count and fixed competencies.",
+    "Once approved, only those are rated and they share the competency score equally."
+   ]
+  },
+  "Flex-HRMIS_251226c74": {
+   "title": "Safety competency wording",
+   "items": [
+    "An Arabic sentence in the safety competency that read as repetitive has been reworded."
+   ]
+  },
+  "Flex-HRMIS_251226c73": {
+   "title": "Level descriptions",
+   "items": [
+    "Level descriptions in competency ratings is now a clear button to open and close."
+   ]
+  },
+  "Flex-HRMIS_251226c72": {
+   "title": "Update my data",
+   "items": [
+    "The Update my data card now shows as soon as you open your profile, without refreshing."
+   ]
+  },
+  "Flex-HRMIS_251226c71": {
+   "title": "My profile tabs",
+   "items": [
+    "All tab buttons now have the same width and height; long titles take two lines."
+   ]
+  },
   "Flex-HRMIS_251226c70": {
    "title": "Portal tiles",
    "items": [
@@ -4843,7 +4875,11 @@ window.FLEX_GUIDE_EN={
    "blocks": [
     [
      "p",
-     "One screen with five tabs: \"Results\", \"Competency ratings\", \"Competency library\", \"Training needs\" and \"Settings\". It works out performance with no file: the KPIs of the \"KPIs library\" and their readings, the competency ratings, the final score and the rating."
+     "\"Managers’ selections\": a super admin approves the competencies a manager chose for each position, or returns them with a note. The minimum, maximum and fixed competencies are set in \"Settings\". The competency share, after attendance, is split equally over the approved ones."
+    ],
+    [
+     "p",
+     "One screen with six tabs: \"Results\", \"Competency ratings\", \"Managers’ selections\", \"Competency library\", \"Training needs\" and \"Settings\". It works out performance with no file: the KPIs of the \"KPIs library\" and their readings, the competency ratings, the final score and the rating."
     ],
     [
      "kv",
@@ -6097,9 +6133,13 @@ window.FLEX_GUIDE_EN={
      ]
     ],
     [
+     "p",
+     "Choosing competencies: under \"Competencies\" then \"Choose competencies\", open a position, tick its competencies (5 to 8; the fixed ones are already ticked) and send them to HR. Once approved only those are rated; until then every competency that applies to the employee is."
+    ],
+    [
      "list",
      [
-      "The \"Competency ratings\" tab (the third one beside \"KPI readings\" on the Performance management page): choose the year, open a team member and rate each competency from 1 to 5 with a note, then save. A rating HR entered is locked for you, and an approved appraisal is locked for everyone.",
+      "\"Competencies\" then \"Rate the team\" (the third tab beside \"KPI readings\" on the Performance management page): choose the year, open a team member and rate each competency from 1 to 5 with a note, then save. A rating HR entered is locked for you, and an approved appraisal is locked for everyone.",
       "A period closed by HR (a quarter or the year) accepts no new readings.",
       "You enter readings for all levels under you in the structure (not only direct reports).",
       "A reading HR entered is locked for you; only HR can change it.",
