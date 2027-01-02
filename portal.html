@@ -1272,6 +1272,8 @@ html body table input:not([type=checkbox]):not([type=radio]):not([type=file]):no
 html[data-theme="dark"] body input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]):not([type=button]):not([type=submit]):not(.dmy),html[data-theme="dark"] body select,html[data-theme="dark"] body textarea{background-color:var(--surface)!important;color:var(--ink)!important}
 html body textarea{border-radius:10px!important;border:1px solid var(--line)!important}
 html body input.dmy{height:46px!important;min-height:46px!important}
+.fammem{border-top:1px solid var(--line);padding:6px 0}.famfile{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}.famfile button{width:auto;min-height:0;padding:6px 10px;font-size:13px}
+.fammem-f .top button{width:auto;min-height:0;padding:4px 10px;font-size:13px}.famchk{display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-size:14px}.famchk input{width:20px;height:20px;min-height:0;flex:0 0 20px}.famdecl{border:1px solid var(--line);border-radius:10px;padding:10px;line-height:1.7}
 </style>
 </head>
 <body>
@@ -1318,6 +1320,7 @@ html body input.dmy{height:46px!important;min-height:46px!important}
       <button data-tab="perm" id="permTab" class="hidden"></button>
       <button data-tab="usr" id="usrTab" class="hidden"></button>
       <button data-tab="dept" id="deptTab" class="hidden"></button>
+      <button data-tab="ev" id="evTab"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M9 15l2 2 4-4"/></svg></span><span class="bi"><span class="a">الفعاليات والأنشطة</span><span class="e">Events &amp; activities</span></span><span id="evBadge" class="tbadge hidden"></span></button>
       <button data-tab="sv" id="svTab"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h.01M9 16h.01M12 12h4M12 16h4"/></svg></span><span class="bi"><span class="a">الاستبيانات والاختبارات</span><span class="e">Surveys &amp; quizzes</span></span><span id="svBadge" class="tbadge hidden"></span></button>
       <button data-tab="fb"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span><span class="bi"><span class="a">شكاوي ومقترحات</span><span class="e">Complaints &amp; suggestions</span></span></button>
       <button data-tab="links"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><span class="bi"><span class="a">روابط مفيدة</span><span class="e">Useful links</span></span></button>
@@ -1418,6 +1421,7 @@ html body input.dmy{height:46px!important;min-height:46px!important}
       </div>
       <nav class="etabs" id="pTabs">
         <button data-ptab="p" class="on"><span class="bi"><span class="a">البيانات الشخصية والوظيفية</span><span class="e">Personal &amp; job data</span></span></button>
+        <button data-ptab="m"><span class="bi"><span class="a">الأسرة والمعولين</span><span class="e">Family &amp; dependents</span></span></button>
         <button data-ptab="o"><span class="bi"><span class="a">الهيكل</span><span class="e">Structure</span></span></button>
         <button data-ptab="l"><span class="bi"><span class="a">الحضور والإجازات</span><span class="e">Attendance &amp; leave</span></span></button>
         <button data-ptab="f"><span class="bi"><span class="a">الأداء والتدريب</span><span class="e">Performance &amp; training</span></span></button>
@@ -1430,6 +1434,8 @@ html body input.dmy{height:46px!important;min-height:46px!important}
       <div class="card" data-ppane="p"><div class="fg" id="fgP"></div></div>
       <div class="card hidden" data-ppane="p" id="profCard"><div id="profBox"></div></div>
 
+
+      <div class="card hidden" data-ppane="m"><div id="famBox"></div></div>
 
       <div class="card hidden" data-ppane="o">
         <div class="fg" id="fgO"></div>
@@ -1635,6 +1641,15 @@ html body input.dmy{height:46px!important;min-height:46px!important}
       <div class="card hidden" id="rosTeamCard">
         <h2><span class="bi line"><span class="a">جدول المناوبات الشهري لفريقي</span><span class="e">My team's monthly roster</span></span></h2>
         <div id="rosBox"><p class="small">جاري التحميل... | Loading...</p></div>
+      </div>
+    </div>
+
+    <!-- EVENTS AND ACTIVITIES: the invitation and the employee's answer -->
+    <div data-pane="ev" class="hidden">
+      <div class="card">
+        <h2><span class="bi line"><span class="a">الفعاليات والأنشطة</span><span class="e">Events &amp; activities</span></span></h2>
+        <div id="evMsg"></div>
+        <div id="evList"></div>
       </div>
     </div>
 
@@ -2356,7 +2371,7 @@ html body input.dmy{height:46px!important;min-height:46px!important}
   }
   /* API: every data call sends the session token, never the PIN */
   /* a thin moving bar at the top while a request to the service takes longer than a moment (background polling is left out) */
-  var PGN = 0, PGT = null, PG_BG = /^(notes|notesRead|greetPending|greetImage|surveysMine|photo|mpunchInfo|pushCfg|pushSave|pushDisable|logout|menuOrderSave)$/;
+  var PGN = 0, PGT = null, PG_BG = /^(notes|notesRead|greetPending|greetImage|surveysMine|eventsMine|familyMine|familyFile|photo|mpunchInfo|pushCfg|pushSave|pushDisable|logout|menuOrderSave)$/;
   function pgStart(action) {
     if (PG_BG.test(action)) return function () {};
     var on = false, ended = false, t = setTimeout(function () { if (ended) return; on = true; PGN++; pgPaint(); }, 700), cap = setTimeout(function () { end(); }, 40000);
@@ -2375,7 +2390,7 @@ html body input.dmy{height:46px!important;min-height:46px!important}
   function api0(action, payload) {
     var url = apiUrl();
     if (!url) return Promise.reject(new Error('لازم تضيف رابط الخدمة من إعدادات الاتصال | Add the service link from Connection settings'));
-    if (!/^(me|org|attendance|performance|photo|requests|experience|assets|jdMine|surveysMine|greetPending|greetImage|notes|staff|staffLeave|salary|types|team|mgrOptions|mgrMine|mgrInbox|hrInbox|approversList|feedbackMine|feedbackTrack|login|deviceLogin|leaveDays|reqThread|myDocs|myDocGet|calendar|mpunchInfo|taskList|pushCfg|polMine)$/.test(action)) { state.loadedAt = {}; state.meAt = 0; }
+    if (!/^(me|org|attendance|performance|photo|requests|experience|assets|jdMine|surveysMine|eventsMine|familyMine|greetPending|greetImage|notes|staff|staffLeave|salary|types|team|mgrOptions|mgrMine|mgrInbox|hrInbox|approversList|feedbackMine|feedbackTrack|login|deviceLogin|leaveDays|reqThread|myDocs|myDocGet|calendar|mpunchInfo|taskList|pushCfg|polMine)$/.test(action)) { state.loadedAt = {}; state.meAt = 0; }
     var body = Object.assign({ action: action, token: state.token }, payload || {});
     if (state.viewCode && /^(me|org|attendance|performance|photo|requests|experience|assets|jdMine)$/.test(action)) {
       body.target = state.viewCode;
@@ -2969,6 +2984,7 @@ html body input.dmy{height:46px!important;min-height:46px!important}
     if (name === 'dept') loadDept();
     if (name === 'usr') loadUsr(); else { var _up = $('usrPin'); if (_up) _up.value = ''; }
     if (name === 'fb') { loadFb(); if (state.manager && (state.manager.isAdmin || state.manager.canFb)) { $('fbTabCard').classList.remove('hidden'); loadFbAdm(); } }
+    if (name === 'ev') loadEvents();
     if (name === 'sv') { loadSurveys(); if (state.manager && (state.manager.isAdmin || state.manager.canSv)) { $('svTabCard').classList.remove('hidden'); loadSvAdm(); } }
     if (name === 'ros') { try { var rtc = $('rosTeamCard'); if (state.manager && state.manager.isManager) { if (rtc) rtc.classList.remove('hidden'); loadRoster(); } else if (rtc) rtc.classList.add('hidden'); } catch (e) {} if (!fresh('rm')) loadAttendance(); }
     if (name === 'att' || name === 'lv' || name === 'mis') { if (!state.lastMe && !state.viewCode) loadMe(); try { attMount(true); } catch (e) {} if (!fresh('pl')) { loadAttendance(); loadLeaveHist(); } }
@@ -2978,7 +2994,7 @@ html body input.dmy{height:46px!important;min-height:46px!important}
     try { rqRender(name, rqg); } catch (e) { /* the sub-tabs are only a convenience */ }
   }
 
-  var TAB_ICONS = {dept:'<path d="M3 21h18"/><rect x="5" y="11" width="3.5" height="7" rx="1"/><rect x="10.2" y="6" width="3.5" height="12" rx="1"/><rect x="15.5" y="9" width="3.5" height="9" rx="1"/>',deleg:'<circle cx="8" cy="7" r="3"/><path d="M2 20v-1a5 5 0 0 1 5-5h2"/><path d="M13 15h8"/><path d="m18 12 3 3-3 3"/><path d="M13 20h4"/>',perf:'<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/><path d="M15 8h4v4"/>',mis:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',lv:'<path d="M12 22c0-5 .4-8.5 2-12"/><path d="M14 10c-.8-3-3.6-4.6-7-4"/><path d="M14 10c-.2-3 1.6-5.4 5-5.6"/><path d="M14 10c2.2-1.2 5-.4 6.4 2.4"/><path d="M14 10c-3 .2-5.2 2-5.6 4.6"/><path d="M7 22h10"/>',perm:'<path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6z"/><circle cx="12" cy="11" r="2"/><path d="M12 13v3"/>',loan:'<path d="M12 2v20M17 6.5C17 4.6 14.8 3.5 12 3.5S7 4.6 7 6.5 9 9.5 12 10.5s5 1.6 5 4S14.8 20.5 12 20.5 7 19.4 7 17.5"/>',home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>',new:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/>',mine:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="M9 10h6M9 14h6M9 18h4"/>',salary:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',mgr:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/>',staff:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',team:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="m9 13 2 2 4-4"/>',hr:'<path d="M20 6 9 17l-5-5"/><path d="M12 22a10 10 0 1 0 0-20"/>',ros:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h3M14 13h3M7 17h3"/>',sv:'<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h.01M9 16h.01M12 12h4M12 16h4"/>',fb:'<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>'};
+  var TAB_ICONS = {ev:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M9 15l2 2 4-4"/>',dept:'<path d="M3 21h18"/><rect x="5" y="11" width="3.5" height="7" rx="1"/><rect x="10.2" y="6" width="3.5" height="12" rx="1"/><rect x="15.5" y="9" width="3.5" height="9" rx="1"/>',deleg:'<circle cx="8" cy="7" r="3"/><path d="M2 20v-1a5 5 0 0 1 5-5h2"/><path d="M13 15h8"/><path d="m18 12 3 3-3 3"/><path d="M13 20h4"/>',perf:'<path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/><path d="M15 8h4v4"/>',mis:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',lv:'<path d="M12 22c0-5 .4-8.5 2-12"/><path d="M14 10c-.8-3-3.6-4.6-7-4"/><path d="M14 10c-.2-3 1.6-5.4 5-5.6"/><path d="M14 10c2.2-1.2 5-.4 6.4 2.4"/><path d="M14 10c-3 .2-5.2 2-5.6 4.6"/><path d="M7 22h10"/>',perm:'<path d="M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6z"/><circle cx="12" cy="11" r="2"/><path d="M12 13v3"/>',loan:'<path d="M12 2v20M17 6.5C17 4.6 14.8 3.5 12 3.5S7 4.6 7 6.5 9 9.5 12 10.5s5 1.6 5 4S14.8 20.5 12 20.5 7 19.4 7 17.5"/>',home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>',new:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 8v8M8 12h8"/>',mine:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="M9 10h6M9 14h6M9 18h4"/>',salary:'<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',mgr:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/>',staff:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7"/><path d="M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',team:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3"/><path d="m9 13 2 2 4-4"/>',hr:'<path d="M20 6 9 17l-5-5"/><path d="M12 22a10 10 0 1 0 0-20"/>',ros:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h3M14 13h3M7 17h3"/>',sv:'<path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h.01M9 16h.01M12 12h4M12 16h4"/>',fb:'<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>'};
   function tabIco(k) { return '<span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (TAB_ICONS[k] || '') + '</svg></span>'; }
   function applyManagerTab() {
     var m = state.manager;
@@ -3162,6 +3178,7 @@ html body input.dmy{height:46px!important;min-height:46px!important}
     if (name === 'x') loadExp();
     if (name === 'a') loadAssets();
     if (name === 'q') loadPol();
+    if (name === 'm') loadFam();
     if (name === 'j') loadJd();
     if (name === 'p') loadProfReq();
   }
@@ -3639,6 +3656,43 @@ html body input.dmy{height:46px!important;min-height:46px!important}
   }
 
 
+  /* ----- events and activities ----- */
+  var EV = { rows: [] };
+  function evBadge(n) { var b = $('evBadge'); if (!b) return; b.textContent = n > 9 ? '9+' : String(n || ''); b.classList.toggle('hidden', !n); }
+  function refreshEvBadge() { if (!state.token || state.viewCode) return; api('eventsMine').then(function (j) { evBadge(j.pending); }).catch(function () {}); }
+  function loadEvents() {
+    $('evList').innerHTML = loadingHtml(); msg($('evMsg'), '', '');
+    api('eventsMine').then(function (j) { EV.rows = j.rows || []; evBadge(j.pending); renderEvents(); }).catch(function (e) { if (!handleError(e)) $('evList').innerHTML = errHtml(e); });
+  }
+  function renderEvents() {
+    if (!EV.rows.length) { $('evList').innerHTML = '<p class="small">' + biText('مفيش دعوات دلوقتي. | There are no invitations right now.') + '</p>'; return; }
+    var ST = { open: ['مستني ردك', 'Waiting for your answer', 'b-Pending'], closed: ['الرد اتقفل', 'Answers closed', 'b-Pending'], ended: ['انتهت', 'Ended', 'b-Approved'], cancelled: ['اتلغت', 'Cancelled', 'b-Rejected'] };
+    var when = function (x) { return '<bdi dir="ltr">' + esc(stampText(x)) + '</bdi>'; };
+    $('evList').innerHTML = EV.rows.map(function (o) {
+      var open = o.State === 'open', st = open && o.Reply ? (o.Reply === 'Yes' ? ['هتحضر', 'You are attending', 'b-Approved'] : ['مش هتحضر', 'You are not attending', 'b-Rejected']) : ST[o.State] || ST.closed;
+      var h = '<div class="req evcard" data-ev="' + esc(o.EventID) + '"><div class="top"><b>' + esc(pickBi(o.Title)) + '</b><span class="badge ' + st[2] + '">' + bi(st[0], st[1]) + '</span></div>' +
+        '<div class="meta">' + esc(L('الميعاد: ', 'When: ')) + when(o.StartAt) + (o.EndAt ? ' - ' + when(o.EndAt) : '') + '</div>' +
+        (o.Place ? '<div class="meta">' + esc(L('المكان: ', 'Place: ') + pickBi(o.Place)) + '</div>' : '') +
+        (o.Details ? '<div class="svdesc" style="white-space:pre-wrap">' + esc(pickBi(o.Details)) + '</div>' : '');
+      if (!open && o.Reply && o.State !== 'cancelled') h += '<div class="small">' + esc(L('ردك: ', 'Your answer: ') + (o.Reply === 'Yes' ? L('هتحضر', 'attending') : L('مش هتحضر', 'not attending'))) + '</div>';
+      if (o.Attended === 'Yes') h += '<div class="svdone">&#10004; ' + esc(L('اتسجّل حضورك', 'Your attendance was recorded')) + '</div>';
+      if (open) h += '<div class="small" style="margin:6px 0">' + esc(L('آخر ميعاد للرد: ', 'Answer by: ')) + when(o.ReplyBy) + '</div>' + (state.viewCode ? '' : '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+        [['Yes', 'هحضر', 'I will attend'], ['No', 'مش هحضر', 'I will not attend']].map(function (x) { var on = o.Reply === x[0]; return '<button type="button" class="' + (on ? '' : 'sec') + '" style="flex:1 1 40%"' + (on ? ' disabled' : '') + ' data-evr="' + x[0] + '" data-id="' + esc(o.EventID) + '">' + (on ? '&#10004; ' : '') + bi(x[1], x[2]) + '</button>'; }).join('') + '</div>');
+      return h + '<div data-evmsg></div></div>';
+    }).join('');
+  }
+  $('evList').addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-evr]'); if (!b) return;
+    var id = b.getAttribute('data-id'), r = b.getAttribute('data-evr'), o = EV.rows.filter(function (x) { return x.EventID === id; })[0], card = b.closest('.evcard'); if (!o) return;
+    if (o.Reply && !window.confirm(L('تغيّر ردك؟', 'Change your answer?'))) return;
+    var all = card.querySelectorAll('[data-evr]'); Array.prototype.forEach.call(all, function (x) { x.disabled = true; });
+    api('eventSubmit', { request: { eventId: id, reply: r } }).then(function (j) {
+      EV.rows = j.rows || []; evBadge(j.pending); renderEvents();
+      msg($('evMsg'), r === 'Yes' ? 'اتأكد حضورك | Your attendance is confirmed' : 'اتسجّل اعتذارك | Your apology was recorded', 'ok');
+      $('evMsg').scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }).catch(function (e) { if (!handleError(e)) { msg(card.querySelector('[data-evmsg]'), e.message, 'err'); Array.prototype.forEach.call(all, function (x) { x.disabled = false; }); } });
+  });
+
   /* ----- surveys, polls and quizzes ----- */
   var SV = { rows: [], drafts: {} };
   var SV_KIND = { Survey: ['استبيان', 'Survey'], Poll: ['استطلاع رأي', 'Poll'], Quiz: ['اختبار', 'Quiz'] };
@@ -3823,8 +3877,7 @@ html body input.dmy{height:46px!important;min-height:46px!important}
 
   /* ----- personal data change request (personal data sub-tab; own profile only) ----- */
   var PF = { form: null, reqs: [], at: 0 };
-  var PF_FIELDS = [['PhoneNumber', 'رقم التليفون', 'Phone number', 'tel'], ['Address', 'العنوان', 'Address', 'text'], ['Email', 'الإيميل', 'E-mail', 'email'], ['MaritalStatus', 'الحالة الاجتماعية', 'Marital status', 'sel'],
-    ['EmergencyName', 'اسم شخص للطوارئ', 'Emergency contact name', 'text'], ['EmergencyRelation', 'صلة القرابة', 'Relationship', 'text'], ['EmergencyPhone', 'تليفون الطوارئ', 'Emergency phone', 'tel'],
+  var PF_FIELDS = [['PhoneNumber', 'رقم التليفون', 'Phone number', 'tel'], ['Address', 'العنوان', 'Address', 'text'], ['Email', 'الإيميل', 'E-mail', 'email'], ['EmergencyName', 'اسم شخص للطوارئ', 'Emergency contact name', 'text'], ['EmergencyRelation', 'صلة القرابة', 'Relationship', 'text'], ['EmergencyPhone', 'تليفون الطوارئ', 'Emergency phone', 'tel'],
     ['Qualification', 'المؤهل', 'Qualification', 'text'], ['University', 'الجامعة / المعهد', 'University / institute', 'text'], ['Specialization', 'التخصص', 'Specialization', 'text'], ['GraduationYear', 'سنة التخرج', 'Graduation year', 'number']];
   var MARITAL = { Single: ['أعزب', 'Single'], Married: ['متزوج', 'Married'], Divorced: ['مطلق', 'Divorced'], Widowed: ['أرمل', 'Widowed'] };
   function maritalText(v) { var m = MARITAL[v]; return m ? pair(m[0], m[1]) : (v || ''); }
@@ -3911,6 +3964,125 @@ html body input.dmy{height:46px!important;min-height:46px!important}
     else if (b.hasAttribute('data-pfedit')) { var r = PF.reqs.filter(function (x) { return x.ReqID === b.getAttribute('data-pfedit'); })[0]; if (r) { pfFromReq(r); renderProf(); } }
     else if (b.id === 'pfCancel') { PF.form = null; renderProf(); toast('تم الإلغاء | Cancelled'); }
     else if (b.id === 'pfSave') pfSubmit();
+  });
+
+
+  /* ----- marital status declaration: family members and dependents ----- */
+  var FAM = { d: null, form: null, busy: false };
+  var FAM_REL = { Spouse: ['زوج / زوجة', 'Spouse'], Son: ['ابن', 'Son'], Daughter: ['ابنة', 'Daughter'], Father: ['أب', 'Father'], Mother: ['أم', 'Mother'], Brother: ['أخ', 'Brother'], Sister: ['أخت', 'Sister'], Other: ['أخرى', 'Other'] };
+  var FAM_DECL = ['أقر بأن البيانات الواردة في هذا الإقرار صحيحة وكاملة، وأتعهد بإبلاغ الموارد البشرية بأي تغيير يطرأ عليها خلال 30 يوماً، وأتحمل المسؤولية عن أي بيانات غير صحيحة.', 'I declare that the information in this declaration is correct and complete. I will tell Human Resources of any change within 30 days, and I am responsible for any incorrect information.'];
+  function loadFam() {
+    if (!$('famBox')) return;
+    if (state.viewCode) { $('famBox').innerHTML = '<p class="small">' + biText('الإقرار بيظهر لصاحبه بس. | The declaration is visible to its owner only.') + '</p>'; return; }
+    if (FAM.form) { famRender(); return; }
+    ldFill('famBox');
+    api('familyMine').then(function (j) { FAM.d = j; famRender(); }).catch(function (e) { if (!handleError(e)) $('famBox').innerHTML = errHtml(e); });
+  }
+  function famRel(k) { var r = FAM_REL[k]; return r ? L(r[0], r[1]) : k; }
+  function famShow(o) {
+    var line = function (k, v) { return '<div class="meta">' + esc(k + ': ') + esc(v) + '</div>'; };
+    return line(L('الحالة الاجتماعية', 'Marital status'), maritalText(o.marital)) +
+      (o.members.length ? o.members.map(function (m) {
+        return '<div class="fammem"><b>' + esc(m.name) + '</b> <span class="small">(' + esc(famRel(m.rel)) + ')</span>' + (m.dep === 'Yes' ? ' <span class="badge b-Approved">' + bi('معال', 'Dependent') + '</span>' : '') +
+          '<div class="meta">' + esc(L('الميلاد: ', 'Born: ')) + '<bdi dir="ltr">' + esc(dmy(m.birth)) + '</bdi>' + (m.nid ? ' · ' + esc(L('الرقم القومي: ', 'ID: ')) + '<bdi dir="ltr">' + esc(m.nid) + '</bdi>' : '') + (m.work ? ' · ' + esc(m.work) : '') + '</div></div>';
+      }).join('') : '<div class="meta">' + esc(L('مفيش أفراد أسرة مسجلين.', 'No family members listed.')) + '</div>') +
+      (o.note ? line(L('ملاحظات', 'Notes'), o.note) : '');
+  }
+  function famFilesHtml(o, edit) {
+    return (o.files || []).map(function (f) {
+      return '<div class="famfile"><button type="button" class="sec" data-famopen="' + esc(o.id + '|' + f.id) + '">&#128206; <bdi>' + esc(f.name) + '</bdi></button>' + (edit ? '<button type="button" class="sec" data-famdel="' + esc(o.id + '|' + f.id) + '">' + bi('حذف', 'Remove') + '</button>' : '') + '</div>';
+    }).join('');
+  }
+  function famRender() {
+    var d = FAM.d; if (!d) return;
+    var h = '<h2><span class="bi line"><span class="a">إقرار الحالة الاجتماعية والمعولين</span><span class="e">Marital status &amp; dependents declaration</span></span></h2><div id="famMsg"></div>';
+    if (FAM.form) { $('famBox').innerHTML = h + famFormHtml(); famDirty(); return; }
+    var block = function (o, title, cls, edit) { return '<div class="req"><div class="top"><b>' + esc(title) + '</b><span class="badge b-' + cls[2] + '">' + bi(cls[0], cls[1]) + '</span></div>' + famShow(o) + famFilesHtml(o, edit) +
+      (o.hrNote && o.status === 'Rejected' ? '<div class="meta">' + esc(L('سبب الرفض: ', 'Reason: ') + o.hrNote) + '</div>' : '') +
+      (edit && (o.files || []).length < d.maxFiles ? '<label class="small" style="display:block;margin-top:8px">' + bi('أضف مستندات (قسيمة الزواج، شهادات الميلاد…)', 'Add documents (marriage certificate, birth certificates…)') + '<input type="file" data-famadd="' + esc(o.id) + '" accept="image/*,application/pdf" multiple></label>' : '') + '</div>'; };
+    if (d.pending) h += block(d.pending, L('إقرارك الأخير', 'Your latest declaration') + ' · ' + dmy(d.pending.submittedAt.slice(0, 10)), ['مستني مراجعة HR', 'Waiting for HR', 'Pending'], true);
+    if (d.rejected) h += block(d.rejected, L('إقرار مرفوض', 'Rejected declaration') + ' · ' + dmy(d.rejected.submittedAt.slice(0, 10)), ['اترفض', 'Rejected', 'Rejected'], false);
+    if (d.approved) h += block(d.approved, L('الإقرار المعتمد', 'Approved declaration') + ' · ' + dmy(d.approved.decidedAt.slice(0, 10)), ['معتمد', 'Approved', 'Approved'], false);
+    if (!d.pending && !d.approved && !d.rejected) h += '<p class="small">' + biText('لسه ما قدمتش الإقرار. | You have not submitted the declaration yet.') + '</p>';
+    h += '<button type="button" class="btn-block" data-famedit="1">' + (d.pending ? bi('تعديل الإقرار', 'Edit declaration') : d.approved ? bi('في تغيير؟ قدّم إقرار جديد', 'Something changed? Submit a new one') : bi('تقديم الإقرار', 'Fill in the declaration')) + '</button>';
+    $('famBox').innerHTML = h;
+  }
+  function famStart() {
+    var d = FAM.d, src = d.pending || d.rejected || d.approved, cur = String(d.marital || '');
+    var f = { marital: src ? src.marital : MARITAL[cur] ? cur : '', members: src ? JSON.parse(JSON.stringify(src.members)) : [], note: src ? src.note : '', agree: false, pend: !!d.pending, rej: !d.pending && !!d.rejected };
+    f.was = JSON.stringify([f.marital, f.members, f.note]); f.fresh = !src || !d.pending;
+    FAM.form = f; famRender();
+  }
+  function famFormHtml() {
+    var f = FAM.form, sel = function (v, map, ph) { return '<option value="">' + esc(ph) + '</option>' + Object.keys(map).map(function (k) { return '<option value="' + k + '"' + (k === v ? ' selected' : '') + '>' + esc(L(map[k][0], map[k][1])) + '</option>'; }).join(''); };
+    var inp = function (i, k, label, type, extra) { return '<div class="pfrow"><label>' + label + '</label><input type="' + type + '" data-fm="' + i + '" data-fk="' + k + '" value="' + esc(f.members[i][k] || '') + '" ' + (extra || '') + '></div>'; };
+    var h = '<div class="xform" id="famForm"><div class="pfrow"><label for="fam_marital">' + bi('الحالة الاجتماعية', 'Marital status') + '</label><select id="fam_marital">' + sel(f.marital, MARITAL, L('اختار', 'Choose')) + '</select></div>';
+    h += f.members.map(function (m, i) {
+      return '<div class="req fammem-f"><div class="top"><b>' + esc(L('فرد ', 'Member ') + (i + 1)) + '</b><button type="button" class="sec" data-famrm="' + i + '">' + bi('حذف', 'Remove') + '</button></div>' +
+        '<div class="pfrow"><label>' + bi('صلة القرابة', 'Relationship') + '</label><select data-fm="' + i + '" data-fk="rel">' + sel(m.rel, FAM_REL, L('اختار', 'Choose')) + '</select></div>' +
+        inp(i, 'name', bi('الاسم بالكامل', 'Full name'), 'text', 'maxlength="80"') + inp(i, 'birth', bi('تاريخ الميلاد', 'Date of birth'), 'date') +
+        inp(i, 'nid', bi('الرقم القومي (اختياري)', 'National ID (optional)'), 'text', 'maxlength="20" dir="ltr" inputmode="numeric"') + inp(i, 'work', bi('الدراسة أو العمل (اختياري)', 'Study or work (optional)'), 'text', 'maxlength="80"') +
+        '<label class="famchk"><input type="checkbox" data-fm="' + i + '" data-fk="dep"' + (m.dep === 'Yes' ? ' checked' : '') + '> ' + bi('بعوله (معال)', 'I support this person (dependent)') + '</label></div>';
+    }).join('');
+    h += '<button type="button" class="sec btn-block" data-famplus="1">' + bi('+ إضافة فرد من الأسرة', '+ Add a family member') + '</button>' +
+      '<div class="pfrow"><label for="fam_note">' + bi('ملاحظات (اختياري)', 'Notes (optional)') + '</label><textarea id="fam_note" maxlength="300">' + esc(f.note) + '</textarea></div>' +
+      '<label class="small" style="display:block">' + bi('مستندات (اختياري): قسيمة الزواج، شهادات الميلاد… صور أو PDF', 'Documents (optional): marriage certificate, birth certificates… images or PDF') + '<input type="file" id="fam_files" accept="image/*,application/pdf" multiple></label>' +
+      '<label class="famchk famdecl"><input type="checkbox" id="fam_agree"' + (f.agree ? ' checked' : '') + '> <span>' + esc(L(FAM_DECL[0], FAM_DECL[1])) + '</span></label>' +
+      '<div id="famFormMsg"></div><div class="row2" style="margin-top:10px"><button type="button" id="famSave">' + (f.pend ? bi('حفظ التعديل', 'Save changes') : bi('إرسال لـ HR', 'Send to HR')) + '</button><button type="button" class="sec" id="famCancel">' + bi('إلغاء', 'Cancel') + '</button></div></div>';
+    return h;
+  }
+  function famChanged() { var f = FAM.form, files = $('fam_files'); return !!f && (!f.pend || JSON.stringify([f.marital, f.members, f.note]) !== f.was || !!(files && files.files.length)); }
+  function famDirty() { var b = $('famSave'); if (b) b.disabled = FAM.busy || !FAM.form.agree || !famChanged(); }
+  function famRead(t) {
+    var f = FAM.form; if (!f) return;
+    if (t.id === 'fam_marital') f.marital = t.value;
+    else if (t.id === 'fam_note') f.note = t.value;
+    else if (t.id === 'fam_agree') f.agree = t.checked;
+    else if (t.hasAttribute('data-fm')) { var k = t.getAttribute('data-fk'); f.members[+t.getAttribute('data-fm')][k] = k === 'dep' ? (t.checked ? 'Yes' : 'No') : t.value; }
+    famDirty();
+  }
+  function famUpload(id, files) {
+    return files.reduce(function (pr, file) { return pr.then(function () { return fileB64(file).then(function (x) { return api('familyAttach', { declId: id, file: x }).then(function (j) { FAM.d = j; }); }); }); }, Promise.resolve());
+  }
+  function famSend() {
+    var f = FAM.form; if (!f || FAM.busy) return;
+    var files = Array.prototype.slice.call(($('fam_files') || {}).files || []);
+    if (!window.confirm(f.pend ? L('تحفظ التعديل؟', 'Save the changes?') : L('ترسل الإقرار لـ HR؟', 'Send the declaration to HR?'))) return;
+    FAM.busy = true; famDirty();
+    api('familySubmit', { request: { marital: f.marital, members: f.members, note: f.note, agree: f.agree } }).then(function (j) {
+      FAM.d = j; FAM.form = null;
+      return famUpload(j.pending.id, files).catch(function (e) { throw new Error('الإقرار اتسجّل، لكن رفع المرفقات فشل: ' + pickBi(e.message) + ' | The declaration was saved but the upload failed: ' + pickBi(e.message)); });
+    }).then(function () {
+      FAM.busy = false; famRender(); msg($('famMsg'), f.pend ? 'تم حفظ التعديل | Changes saved' : 'اتبعت الإقرار لـ HR | Your declaration was sent to HR', 'ok'); $('famMsg').scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }).catch(function (e) {
+      FAM.busy = false; if (handleError(e)) return;
+      if (FAM.form) { msg($('famFormMsg'), e.message, 'err'); famDirty(); } else { famRender(); msg($('famMsg'), e.message, 'err'); }
+    });
+  }
+  $('famBox').addEventListener('input', function (ev) { famRead(ev.target); });
+  $('famBox').addEventListener('change', function (ev) {
+    var t = ev.target, id = t.getAttribute('data-famadd');
+    if (!id) { famRead(t); return; }
+    var files = Array.prototype.slice.call(t.files || []); if (!files.length) return;
+    t.disabled = true; msg($('famMsg'), 'جاري رفع المستندات… | Uploading…', 'ok');
+    famUpload(id, files).then(function () { famRender(); msg($('famMsg'), 'اترفعت المستندات | Documents uploaded', 'ok'); }).catch(function (e) { if (handleError(e)) return; famRender(); msg($('famMsg'), e.message, 'err'); });
+  });
+  $('famBox').addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('button'); if (!b) return;
+    if (b.hasAttribute('data-famedit')) famStart();
+    else if (b.hasAttribute('data-famplus')) { FAM.form.members.push({ name: '', rel: '', birth: '', nid: '', work: '', dep: 'No' }); famRender(); }
+    else if (b.hasAttribute('data-famrm')) { if (window.confirm(L('تحذف الفرد ده من الإقرار؟', 'Remove this member?'))) { FAM.form.members.splice(+b.getAttribute('data-famrm'), 1); famRender(); } }
+    else if (b.id === 'famCancel') { if (famChanged() && JSON.stringify([FAM.form.marital, FAM.form.members, FAM.form.note]) !== FAM.form.was && !window.confirm(L('تلغي من غير حفظ؟', 'Discard without saving?'))) return; FAM.form = null; famRender(); toast('تم الإلغاء | Cancelled'); }
+    else if (b.id === 'famSave') famSend();
+    else if (b.hasAttribute('data-famdel')) { var k = b.getAttribute('data-famdel').split('|'); if (!window.confirm(L('تحذف المستند؟', 'Remove this document?'))) return; b.disabled = true; api('familyDetach', { declId: k[0], fileId: k[1] }).then(function (j) { FAM.d = j; famRender(); msg($('famMsg'), 'اتحذف المستند | Document removed', 'ok'); }).catch(function (e) { if (!handleError(e)) { b.disabled = false; msg($('famMsg'), e.message, 'err'); } }); }
+    else if (b.hasAttribute('data-famopen')) {
+      var o = b.getAttribute('data-famopen').split('|'), w = window.open('', '_blank'); b.disabled = true;
+      api('familyFile', { declId: o[0], fileId: o[1] }).then(function (j) {
+        var bin = atob(j.data), u = new Uint8Array(bin.length), i; for (i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+        var url = URL.createObjectURL(new Blob([u], { type: j.mime })); if (w) w.location = url; else { var a = document.createElement('a'); a.href = url; a.download = j.name; document.body.appendChild(a); a.click(); a.remove(); }
+        b.disabled = false;
+      }).catch(function (e) { if (w) w.close(); b.disabled = false; if (!handleError(e)) msg($('famMsg'), e.message, 'err'); });
+    }
   });
 
 
@@ -4400,6 +4572,7 @@ html body input.dmy{height:46px!important;min-height:46px!important}
       var before = state.notesSeen, newest = (j.rows && j.rows[0] && j.rows[0].At) || '';
       state.notesLoaded = true; state.notes = j.rows || []; state.unread = j.unread || 0; renderNotes();
       if (before !== undefined && newest && newest > before && (j.rows || []).some(function (n) { return n.Kind === 'survey' && !n.Read; })) refreshSvBadge();
+      if ((j.rows || []).some(function (n) { return n.Kind === 'event' && !n.Read; }) && (before === undefined || newest > before)) refreshEvBadge();
       checkGreetings();
       // a chime when a new unread notice arrives while the portal is open (not on the first load after sign-in)
       if (before !== undefined && newest && newest > before && state.unread > 0) playChime();
@@ -4457,6 +4630,8 @@ html body input.dmy{height:46px!important;min-height:46px!important}
     else if (/^(manager-|hr-)/.test(kind)) tab = isMgr ? 'mgr' : 'mine';
     else if (kind === 'fb-reply' || kind === 'fb-new') tab = 'fb';
     else if (kind === 'survey') tab = 'sv';
+    else if (kind === 'event') tab = 'ev';
+    else if (/^family-/.test(kind)) { tab = 'home'; try { ssSet('flexpet_ptab', 'm'); setTimeout(function () { selectPTab('m'); }, 300); } catch (e) {} }
     else if (kind === 'asset' && !state.viewCode) { $('notePanel').classList.add('hidden'); api('notesRead', { ids: [id] }).then(loadNotes).catch(function () {}); selectTab('home'); selectPTab('a', true); return; }
     api('notesRead', { ids: [id] }).then(loadNotes).catch(function () {});
     $('notePanel').classList.add('hidden');
@@ -7831,6 +8006,7 @@ html body input.dmy{height:46px!important;min-height:46px!important}
     { id: 'time', ar: 'جداول العمل', en: 'Work schedules', c: '#F59E0B', ic: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>', tabs: ['att', 'lv', 'mis', 'ros'] },
     { id: 'mgr', ar: 'الإدارة والموافقات', en: 'Management & approvals', c: '#7C3AED', ic: '<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-2h12v2"/>', tabs: ['rqteam', 'rqperf', 'rqmgr', 'rqhr', 'rqdept', 'rqdlg'] },
     { id: 'bio', ar: 'البصمة / Face ID', en: 'Fingerprint / Face ID', c: '#4F46E5', ic2: '<path d="M3 8V6a3 3 0 0 1 3-3h2"/><path d="M16 3h2a3 3 0 0 1 3 3v2"/><path d="M21 16v2a3 3 0 0 1-3 3h-2"/><path d="M8 21H6a3 3 0 0 1-3-3v-2"/><path d="M9 9v1.5M15 9v1.5"/><path d="M12 9v4h-1"/><path d="M9 15.5c.8.8 1.8 1.2 3 1.2s2.2-.4 3-1.2"/>', ic: '<path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" /><path d="M14 13.12c0 2.38 0 6.38-1 8.88" /><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" /><path d="M2 12a10 10 0 0 1 18-6" /><path d="M2 16h.01" /><path d="M21.8 16c.2-2 .131-5.354 0-6" /><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" /><path d="M8.65 22c.21-.66.45-1.32.57-2" /><path d="M9 6.8a6 6 0 0 1 9 5.2v2" />', tabs: ['bio'], sp: 1, g2: 'linear-gradient(135deg,#E8E6FA,#E3ECF9)', fg: '#4338CA' },
+    { id: 'evt', ar: 'الفعاليات', en: 'Events', c: '#059669', ic: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M9 15l2 2 4-4"/>', tabs: ['ev'], sp: 1, g2: 'linear-gradient(135deg,#D1FAE5,#E0F2FE)', fg: '#047857' },
     { id: 'talk', ar: 'الاستبيانات', en: 'Surveys', c: '#D97706', ic: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>', tabs: ['sv'], sp: 1, g2: 'linear-gradient(135deg,#FEF3C7,#FDE68A)', fg: '#92400E' },
     { id: 'fbk', ar: 'شكاوي ومقترحات', en: 'Complaints & suggestions', c: '#DB2777', ic: '<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>', tabs: ['fb'], sp: 1, g2: 'linear-gradient(135deg,#FCE7F3,#FFE4E6)', fg: '#BE185D' },
     { id: 'links', ar: 'روابط مفيدة', en: 'Useful links', c: '#0D9488', ic: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>', tabs: ['links'], sp: 1, g2: 'linear-gradient(135deg,#E3F2F1,#E4EEF8)', fg: '#2F6F6B' },
@@ -9085,7 +9261,7 @@ document.addEventListener('keydown',function(ev){if(ev.key==='Enter'&&ev.target&
   var _api = api;
   api = function (action) {
     var p = _api.apply(this, arguments);
-    if (/^(me|org|attendance|performance|photo|requests|experience|assets|jdMine|surveysMine|greetPending|greetImage|notes|notesRead|greetSeen|staff|staffLeave|salary|types|team|mgrOptions|mgrMine|mgrInbox|hrInbox|approversList|feedbackMine|feedbackTrack|login|deviceLogin|leaveDays|missingDays|logout|delegMine|reqFile|reqThread|myDocs|myDocGet|calendar)$/.test(action)) return p;
+    if (/^(me|org|attendance|performance|photo|requests|experience|assets|jdMine|surveysMine|eventsMine|familyMine|greetPending|greetImage|notes|notesRead|greetSeen|staff|staffLeave|salary|types|team|mgrOptions|mgrMine|mgrInbox|hrInbox|approversList|feedbackMine|feedbackTrack|login|deviceLogin|leaveDays|missingDays|logout|delegMine|reqFile|reqThread|myDocs|myDocGet|calendar)$/.test(action)) return p;
     var b = DR.btn, keys = DR.keys || [], recent = b && Date.now() - DR.btnAt < 120000;
     return p.then(function (j) { if (recent && !(j && (j.ok === false || j.error))) { var o = drAll(), ch = false; keys.forEach(function (k) { if (k in o) { delete o[k]; ch = true; } }); if (ch) drPut(o); if (b.isConnected) drClear(drScope(b)); } return j; });
   };

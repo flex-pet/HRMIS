@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c62",
+ "version": "Flex-HRMIS_251226c64",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,23 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c64": {
+   "title": "Marital status and dependents declaration",
+   "items": [
+    "A new My profile tab, Family & dependents: marital status, family members, dependents, documents and the declaration.",
+    "A new Personnel Management screen, Family declarations: approve or reject, see who has not submitted, print and export.",
+    "Marital status left \"Update my data\" and now lives only in the declaration."
+   ]
+  },
+  "Flex-HRMIS_251226c63": {
+   "title": "Events and activities",
+   "items": [
+    "A new screen under Employee Engagement: invite everyone, some departments or named employees to an event or activity.",
+    "Employees confirm or decline in the portal; follow the answers, send a reminder or cancel.",
+    "On the event day record who attended and export to Excel.",
+    "Fixed: the invited-people choice in surveys and greetings could jump back to an older choice."
+   ]
+  },
   "Flex-HRMIS_251226c62": {
    "title": "KPI readings only on their own tab",
    "items": [
@@ -4480,6 +4497,38 @@ window.FLEX_GUIDE_EN={
    ],
    "where": "Menu ›  › الاستبيانات والاختبارات"
   },
+  "hrev": {
+   "title": "Events and activities",
+   "tags": "event activity invitation attendance confirm decline reminder trip sports day",
+   "blocks": [
+    [
+     "p",
+     "Employee Engagement > Events & activities: create an invitation, see who confirmed or declined, and record who actually attended."
+    ],
+    [
+     "steps",
+     [
+      "\"+ Event or activity\": title, place, event date and time, an earlier reply deadline if you want one, and the details.",
+      "Choose who is invited: all employees, some departments or named employees, then \"Save and invite\".",
+      "\"Invitations\" shows the answers; filter by answer or search by name.",
+      "On the event day tick who attended (\"Tick those who confirmed\" helps) and press \"Save attendance\"."
+     ]
+    ],
+    [
+     "list",
+     [
+      "\"Remind\" notifies only those who have not answered, up to twice a day.",
+      "\"Cancel event\" tells the invited employees; \"Delete\" removes it from the portal and keeps the answers in the sheet.",
+      "\"Export Excel\" gives the answers and the attendance."
+     ]
+    ],
+    [
+     "note",
+     "The invitation reaches the notification bell in the portal, not a phone push notification."
+    ]
+   ],
+   "where": "Menu › Employee Engagement › Events & activities"
+  },
   "hrgr": {
    "title": "Greetings and occasions",
    "tags": "greetings birthdays occasions card message preview image seen",
@@ -4511,6 +4560,37 @@ window.FLEX_GUIDE_EN={
     ]
    ],
    "where": "Menu ›  › التهاني والمناسبات"
+  },
+  "hrfam": {
+   "title": "Family declarations",
+   "tags": "declaration marital status family dependents children spouse approve print",
+   "blocks": [
+    [
+     "p",
+     "Personnel Management > Family declarations: review what employees sent from the portal about marital status, family members and dependents."
+    ],
+    [
+     "steps",
+     [
+      "Open \"Waiting\" and press \"View\".",
+      "Check the details and documents, then \"Approve\", or write the reason and press \"Reject\".",
+      "\"Print\" puts the declaration on a page with the company logo, for the employee and HR to sign."
+     ]
+    ],
+    [
+     "list",
+     [
+      "\"Not submitted\" lists the employees who have not sent one yet.",
+      "\"Export Excel\" has the declarations, the family members and who has not submitted.",
+      "After approval the marital status updates in the portal, and in the Workforce file if it is loaded."
+     ]
+    ],
+    [
+     "note",
+     "This is personal data: only its owner and HR admins can see it."
+    ]
+   ],
+   "where": "Menu › Personnel Management › Family declarations"
   },
   "hras": {
    "title": "Assets",
@@ -5461,6 +5541,36 @@ window.FLEX_GUIDE_EN={
    ],
    "where": "\"My profile\" tab in the portal"
   },
+  "p-fam": {
+   "title": "Family & dependents",
+   "tags": "declaration marital status family dependents children spouse",
+   "blocks": [
+    [
+     "p",
+     "My profile > Family & dependents: send your marital status declaration and your family details."
+    ],
+    [
+     "steps",
+     [
+      "Press \"Fill in the declaration\" and choose the marital status.",
+      "Press \"+ Add a family member\" for each person and tick \"dependent\" if you support them.",
+      "Attach documents if you have them, accept the declaration and press \"Send to HR\"."
+     ]
+    ],
+    [
+     "list",
+     [
+      "You can edit it until HR reviews it.",
+      "If something changes after approval, submit a new one."
+     ]
+    ],
+    [
+     "note",
+     "Marital status is now changed here, not under \"Update my data\"."
+    ]
+   ],
+   "where": "\"My profile\" tab in the portal"
+  },
   "p-new": {
    "title": "Submitting a new request",
    "tags": "new request leave mission permission letter missing punch deputy delegation",
@@ -5781,6 +5891,25 @@ window.FLEX_GUIDE_EN={
     ]
    ],
    "where": "\"Surveys & quizzes\" tab in the portal"
+  },
+  "p-ev": {
+   "title": "Events and activities",
+   "tags": "event activity invitation attend decline",
+   "blocks": [
+    [
+     "p",
+     "The invitations to events and activities that HR sent you."
+    ],
+    [
+     "list",
+     [
+      "Press \"I will attend\" or \"I will not attend\". You can change your answer until the reply deadline.",
+      "If HR records your attendance you see \"Your attendance was recorded\".",
+      "An invitation stays listed until a week after the event."
+     ]
+    ]
+   ],
+   "where": "\"Events & activities\" tab in the portal"
   },
   "p-fb": {
    "title": "Complaints and suggestions",
