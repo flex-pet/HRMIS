@@ -38,6 +38,15 @@ function note(title, body, d) {
 self.addEventListener('notificationclick', function (e) {
   var n = e.notification, d = n.data || {};
   n.close();
+  /* a bell notice: open the portal on what it is about */
+  if (d.nid) {
+    var hash = '#note=' + [d.kind, d.ref, d.nid].map(function (x) { return encodeURIComponent(x || ''); }).join('~'), home = portalHome(d.url);
+    e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
+      for (var i = 0; i < list.length; i++) { var c = list[i]; if (sameDoc(c.url, home) && 'focus' in c) { c.postMessage({ type: 'flexpet-open-note', kind: d.kind, ref: d.ref, nid: d.nid }); return c.focus(); } }
+      return self.clients.openWindow(home + hash);
+    }));
+    return;
+  }
   /* the buttons: no need to open the portal */
   if ((e.action === 'snooze' || e.action === 'done') && d.api && d.id && d.ak) {
     var en = d.lang === 'en';
@@ -70,7 +79,7 @@ if (cfg && cfg.apiKey && cfg.messagingSenderId) {
     return self.registration.showNotification(d.title || 'Flex PET', {
       body: d.body || '', tag: d.tag || undefined, renotify: !!d.tag, requireInteraction: true, actions: acts,
       dir: d.lang === 'en' ? 'ltr' : 'rtl', lang: d.lang || 'ar',
-      data: { url: portalHome(d.url), id: d.id || '', day: d.day || '', ak: d.ak || '', api: d.api || '', tag: d.tag || '', lang: d.lang || 'ar', title: d.title || '' }
+      data: { url: portalHome(d.url), nid: d.nid || '', kind: d.kind || '', ref: d.ref || '', id: d.id || '', day: d.day || '', ak: d.ak || '', api: d.api || '', tag: d.tag || '', lang: d.lang || 'ar', title: d.title || '' }
     });
   });
 }

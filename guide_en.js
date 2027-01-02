@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c65",
+ "version": "Flex-HRMIS_251226c67",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,20 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c67": {
+   "title": "Phone notifications and red numbers",
+   "items": [
+    "Every bell notice now reaches the phone while the portal is closed, once turned on from the bell or from My day.",
+    "A red number marks menu items and buttons with something new; it goes away when you open them or act."
+   ]
+  },
+  "Flex-HRMIS_251226c66": {
+   "title": "Portal home tiles",
+   "items": [
+    "The Events tile has a clear green colour in dark mode.",
+    "Tiles are now 3 per row."
+   ]
+  },
   "Flex-HRMIS_251226c65": {
    "title": "My profile tabs",
    "items": [
