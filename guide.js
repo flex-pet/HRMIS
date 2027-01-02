@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226c68",
+ "version": "Flex-HRMIS_251226c69",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226c68",
-  "page": "Flex-HRMIS_251226c68",
-  "portal": "Flex-HRMIS_251226c68"
+  "code": "Flex-HRMIS_251226c69",
+  "page": "Flex-HRMIS_251226c69",
+  "portal": "Flex-HRMIS_251226c69"
  },
  "guides": [
   {
@@ -3944,6 +3944,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226c69",
+   "date": "2027-01-02",
+   "title": "ألوان كروت البوابة",
+   "items": [
+    "ألوان الكروت في الوضع الفاتح بقت مختلفة وواضحة زي الغامق."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226c68",
    "date": "2027-01-02",
