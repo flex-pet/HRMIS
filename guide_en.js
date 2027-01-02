@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c67",
+ "version": "Flex-HRMIS_251226c68",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c68": {
+   "title": "Portal tile colours",
+   "items": [
+    "Each home tile now has its own clearly different colour in dark mode."
+   ]
+  },
   "Flex-HRMIS_251226c67": {
    "title": "Phone notifications and red numbers",
    "items": [
