@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226c64",
+ "version": "Flex-HRMIS_251226c65",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226c64",
-  "page": "Flex-HRMIS_251226c64",
-  "portal": "Flex-HRMIS_251226c64"
+  "code": "Flex-HRMIS_251226c65",
+  "page": "Flex-HRMIS_251226c65",
+  "portal": "Flex-HRMIS_251226c65"
  },
  "guides": [
   {
@@ -3944,6 +3944,15 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226c65",
+   "date": "2027-01-02",
+   "title": "تبويبات ملفي الشخصي",
+   "items": [
+    "تبويب «الأسرة والمعولين» بقى له أيقونة.",
+    "عناوين التبويبات بقت في سطر واحد جوه الزرار."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226c64",
    "date": "2027-01-02",

@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c64",
+ "version": "Flex-HRMIS_251226c65",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,13 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c65": {
+   "title": "My profile tabs",
+   "items": [
+    "The Family & dependents tab now has an icon.",
+    "Tab titles stay on one line inside the button."
+   ]
+  },
   "Flex-HRMIS_251226c64": {
    "title": "Marital status and dependents declaration",
    "items": [
