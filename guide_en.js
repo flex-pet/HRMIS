@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c59",
+ "version": "Flex-HRMIS_251226c62",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,24 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c62": {
+   "title": "KPI readings only on their own tab",
+   "items": [
+    "Team KPI readings no longer show under Competency ratings in the portal."
+   ]
+  },
+  "Flex-HRMIS_251226c61": {
+   "title": "Personnel Management",
+   "items": [
+    "The \"Employees\" menu section is now called Personnel Management."
+   ]
+  },
+  "Flex-HRMIS_251226c60": {
+   "title": "Status and refresh buttons on the first line",
+   "items": [
+    "The system status button and the refresh button now sit on the page title line."
+   ]
+  },
   "Flex-HRMIS_251226c59": {
    "title": "App name, app icon and weather city from the page",
    "items": [
@@ -2598,7 +2616,7 @@ window.FLEX_GUIDE_EN={
    "desc": "Company and plants, organization structure and workforce planning."
   },
   "people": {
-   "title": "Employee records",
+   "title": "Personnel Management",
    "desc": "Employee directory and file, orientation, contracts, clearance, lifecycle and reviews."
   },
   "recruit": {
@@ -2672,7 +2690,7 @@ window.FLEX_GUIDE_EN={
    "blocks": [
     [
      "p",
-     "The side menu is split into groups (Dashboards, Structure & headcount, Employee records, Recruitment, Time & leave, Payroll, Performance & development, Reports & alerts, System & data). One group is open at a time."
+     "The side menu is split into groups (Dashboards, Structure & headcount, Personnel Management, Recruitment, Time & leave, Payroll, Performance & development, Reports & alerts, System & data). One group is open at a time."
     ],
     [
      "kv",
