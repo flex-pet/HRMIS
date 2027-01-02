@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c77",
+ "version": "Flex-HRMIS_251226c78",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c78": {
+   "title": "Competency name",
+   "items": [
+    "Competency names in selection and rating are larger and in a distinct colour."
+   ]
+  },
   "Flex-HRMIS_251226c77": {
    "title": "Level descriptions",
    "items": [

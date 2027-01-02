@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226c77",
+ "version": "Flex-HRMIS_251226c78",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226c77",
-  "page": "Flex-HRMIS_251226c77",
-  "portal": "Flex-HRMIS_251226c77"
+  "code": "Flex-HRMIS_251226c78",
+  "page": "Flex-HRMIS_251226c78",
+  "portal": "Flex-HRMIS_251226c78"
  },
  "guides": [
   {
@@ -3960,6 +3960,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226c78",
+   "date": "2027-01-02",
+   "title": "اسم الكفاءة",
+   "items": [
+    "اسم الكفاءة في الاختيار والتقييم بقى أكبر وبلون مميز."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226c77",
    "date": "2027-01-02",

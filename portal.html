@@ -963,6 +963,8 @@ html:not([data-theme="dark"]) #pdSpecial .pd-sp-fbk{background:linear-gradient(1
 html:not([data-theme="dark"]) #pdSpecial .pd-sp-links{background:linear-gradient(135deg,#cffafe,#a5f3fc)!important;color:#0e5566!important}
 html:not([data-theme="dark"]) #pdSpecial .pd-sp-phones{background:linear-gradient(135deg,#fee2e2,#fecaca)!important;color:#991b1b!important}
 /* "Level descriptions" stands out as a button */
+b.cmp-nm{font-size:17px;font-weight:800;color:#b45309}
+html[data-theme="dark"] b.cmp-nm{color:#fbbf24}
 details.cmp-lv>summary{width:fit-content;margin:4px 0;cursor:pointer;font-weight:800;font-size:13px;color:#1d4ed8}
 html[data-theme="dark"] details.cmp-lv>summary{color:#7dd3fc}
 .day-card{border:1px solid var(--line);border-radius:12px;background:var(--card,#fff);padding:10px 12px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
@@ -7385,7 +7387,7 @@ html body input.dmy{height:46px!important;min-height:46px!important}
     h += r.pool.map(function (c) {
       var on = CSEL.ids.indexOf(c.CompId) >= 0, fx = r.fixed.indexOf(c.CompId) >= 0, df = LANG === 'en' ? (c.DefEn || c.DefAr) : (c.DefAr || c.DefEn);
       if (ro && !on) return '';
-      return '<div class="kpp-pool' + (on ? ' on' : '') + '" style="display:block"><label style="display:flex;gap:10px;align-items:flex-start;margin:0"><input type="checkbox" data-csel="' + esc(c.CompId) + '"' + (on ? ' checked' : '') + (fx || ro ? ' disabled' : '') + ' style="width:22px;height:22px;flex:none;margin:2px 0 0"><span><b>' + esc(cmpNm(c)) + '</b> <span class="small">· ' + esc(c.Type) + (fx ? ' · ' + esc(L('ثابتة', 'Fixed')) : '') + '</span>' + (df ? '<span class="small" style="display:block">' + esc(df) + '</span>' : '') + '</span></label>' + cmpLv(c) + '</div>';
+      return '<div class="kpp-pool' + (on ? ' on' : '') + '" style="display:block"><label style="display:flex;gap:10px;align-items:flex-start;margin:0"><input type="checkbox" data-csel="' + esc(c.CompId) + '"' + (on ? ' checked' : '') + (fx || ro ? ' disabled' : '') + ' style="width:22px;height:22px;flex:none;margin:2px 0 0"><span><b class="cmp-nm">' + esc(cmpNm(c)) + '</b> <span class="small">· ' + esc(c.Type) + (fx ? ' · ' + esc(L('ثابتة', 'Fixed')) : '') + '</span>' + (df ? '<span class="small" style="display:block">' + esc(df) + '</span>' : '') + '</span></label>' + cmpLv(c) + '</div>';
     }).join('');
     if (sent && !other) return h + '<button class="sec xbtn" data-cmp="withdraw">' + bi('سحب الاختيار', 'Withdraw') + '</button>';
     if (other) return h;
@@ -7418,7 +7420,7 @@ html body input.dmy{height:46px!important;min-height:46px!important}
     var sc = d.scale.map(function (s) { return '<option value="' + s.rating + '">' + s.rating + ' · ' + esc(LANG === 'en' ? s.en : s.ar) + '</option>'; }).join('');
     b.innerHTML = cmpTabs() + '<button class="sec xbtn" data-cmp="back">' + bi('رجوع', 'Back') + '</button><h3 style="margin:10px 0 4px">' + esc(cmpNm(e) + ' · ' + e.EmpCode) + '</h3>' + (e.Approved ? '<p class="small">' + esc(L('التقييم معتمد ومقفول.', 'The appraisal is approved and locked.')) + '</p>' : '') +
       e.comps.map(function (c, i) { var df = LANG === 'en' ? (c.DefEn || c.DefAr) : (c.DefAr || c.DefEn);
-        return '<div class="kpp-pool" style="display:block"><div><b>' + esc(cmpNm(c)) + '</b> <span class="small">· ' + esc(c.Type) + '</span>' + (df ? '<div class="small">' + esc(df) + '</div>' : '') + cmpLv(c) + '</div>' +
+        return '<div class="kpp-pool" style="display:block"><div><b class="cmp-nm">' + esc(cmpNm(c)) + '</b> <span class="small">· ' + esc(c.Type) + '</span>' + (df ? '<div class="small">' + esc(df) + '</div>' : '') + cmpLv(c) + '</div>' +
           '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><select data-cmpr="' + esc(c.CompId) + '" data-o="' + (c.Rating == null ? '' : c.Rating) + '"' + (c.Locked ? ' disabled' : '') + '><option value="">—</option>' + sc.replace('value="' + c.Rating + '"', 'value="' + c.Rating + '" selected') + '</select>' +
           '<input type="text" maxlength="200" data-cmpn="' + esc(c.CompId) + '" data-o="' + esc(c.Note) + '" value="' + esc(c.Note) + '" placeholder="' + esc(L('ملاحظة', 'Note')) + '" style="flex:1;min-width:140px"' + (c.Locked ? ' disabled' : '') + '></div></div>'; }).join('') +
       (e.Approved ? '' : '<button class="xbtn" disabled data-cmp="save" data-e="' + esc(e.EmpCode) + '">' + bi('حفظ التقييم', 'Save ratings') + '</button>');
