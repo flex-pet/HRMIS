@@ -1,6 +1,6 @@
 /* English user guide. Keep in sync with guide.js: same article ids and block structure. */
 window.FLEX_GUIDE_EN={
- "version": "Flex-HRMIS_251226c76",
+ "version": "Flex-HRMIS_251226c77",
  "ui": {},
  "guides": {
   "hr": {
@@ -13,6 +13,12 @@ window.FLEX_GUIDE_EN={
   }
  },
  "news": {
+  "Flex-HRMIS_251226c77": {
+   "title": "Level descriptions",
+   "items": [
+    "\"Level descriptions\" in competency rating is back to its normal size, in bold and a clear colour."
+   ]
+  },
   "Flex-HRMIS_251226c76": {
    "title": "Performance result summary and approval",
    "items": [

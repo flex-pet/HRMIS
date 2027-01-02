@@ -1,11 +1,11 @@
 /* دليل المستخدم - Flex PET HRMIS. اتحدّث مع كل تعديل: غيّر version وأضف سطر في news. */
 window.FLEX_GUIDE={
- "version": "Flex-HRMIS_251226c76",
+ "version": "Flex-HRMIS_251226c77",
  "date": "2026-12-22",
  "for": {
-  "code": "Flex-HRMIS_251226c76",
-  "page": "Flex-HRMIS_251226c76",
-  "portal": "Flex-HRMIS_251226c76"
+  "code": "Flex-HRMIS_251226c77",
+  "page": "Flex-HRMIS_251226c77",
+  "portal": "Flex-HRMIS_251226c77"
  },
  "guides": [
   {
@@ -3960,6 +3960,14 @@ window.FLEX_GUIDE={
   }
  ],
  "news": [
+  {
+   "v": "Flex-HRMIS_251226c77",
+   "date": "2027-01-02",
+   "title": "وصف المستويات",
+   "items": [
+    "«وصف المستويات» في تقييم الكفاءات رجع حجمه العادي، بخط عريض ولون واضح."
+   ]
+  },
   {
    "v": "Flex-HRMIS_251226c76",
    "date": "2027-01-02",
